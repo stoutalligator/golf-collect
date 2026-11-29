@@ -10,7 +10,7 @@ import { DeleteRoundSheet, DiscardRoundSheet } from '@/components/round-actions'
 import { Button, Empty, SheetScreen, StatStrip } from '@/components/ui';
 import { formatToPar, type HoleResult } from '@/domain/stats';
 import { roundOwner, type Hole, type Round } from '@/domain/types';
-import { formatDate, oneDecimal, pct } from '@/lib/format';
+import { formatDate, oneDecimal } from '@/lib/format';
 import { useAppData } from '@/state/app-data';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 import { EarnedThisRound } from '@/components/earned-this-round';
@@ -151,7 +151,8 @@ export default function Scorecard() {
         items={[
           { label: 'Putts', value: summary.putts.entered ? String(summary.putts.total) : '—' },
           { label: 'Fairways', value: summary.fairways.entered ? `${summary.fairways.hit}/${summary.fairways.entered}` : '—' },
-          { label: 'GIR', value: summary.gir.entered ? pct(summary.gir.hit / summary.gir.entered) : '—' },
+          // Same hit/entered form as fairways: a percentage of one or two holes would overstate it.
+          { label: 'GIR', value: summary.gir.entered ? `${summary.gir.hit}/${summary.gir.entered}` : '—' },
           { label: 'Birdies', value: String(summary.birdies + summary.eagles) },
         ]}
       />

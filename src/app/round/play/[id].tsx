@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { AppState, ScrollView, StyleSheet, Text, View, type ScrollViewInstance, type ViewStyle } from 'react-native';
+import { AppState, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icons';
@@ -46,6 +46,8 @@ export default function PlayRound() {
   const [focusId, setFocusId] = useState<string | null>(null);
   const gridRef = useRef<ScrollViewInstance>(null);
   const [menu, setMenu] = useState(false);
+  // Shown when Finish finds holes with no score (cleared when you move to another hole).
+  const [notice, setNotice] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
   const [index, setIndex] = useState(() => {
     const first = base ? (base.scores[roundOwner(base)] ?? []).findIndex((s) => !s) : 0;
@@ -174,6 +176,7 @@ export default function PlayRound() {
 
   const go = async (i: number, focus: string | null = null, confirm = false) => {
     if (i !== index) await flush(confirm);
+    setNotice(null);
     setIndex(i);
     setFocusId(focus);
   };
@@ -196,6 +199,10 @@ export default function PlayRound() {
     const mine = [round, ...others.filter((r) => r.scoredBy === me && r.status === 'active')];
     const missing = mine.map((r) => (lists.get(r.id) ?? []).findIndex((s) => !s)).filter((i) => i >= 0).sort((a, b) => a - b)[0];
     if (missing !== undefined) {
+      // Say why Finish didn't finish: which holes still have no score on your card(s).
+      const blank = [...new Set(mine.flatMap((r) => (lists.get(r.id) ?? []).flatMap((s, i) => (s ? [] : [round.holeNumbers[i]]))))].sort((a, b) => a - b);
+      const holes = blank.length === 1 ? `Hole ${blank[0]} has` : `Holes ${blank.slice(0, -1).join(', ')} and ${blank[blank.length - 1]} have`;
+      setNotice(`${holes} no score yet. Enter ${blank.length === 1 ? 'it' : 'them'} (or tap Next to record par) to finish.`);
       setIndex(missing);
       return;
     }
@@ -220,6 +227,7 @@ export default function PlayRound() {
           <IconButton name="more" label="Round options" onPress={() => setMenu(true)} />
         </View>
         {editing ? <Text style={styles.editNote}>Editing a finished round · changes save when you leave</Text> : null}
+        {notice ? <Text style={styles.finishNote} accessibilityLiveRegion="polite">{notice}</Text> : null}
         <SyncNotices roundIds={[round.id, ...others.map((r) => r.id)]} />
         {data.sync.failing ? (
           <Tap onPress={data.retrySync} haptic="tap" scaleTo={0.97} accessibilityRole="button" accessibilityLabel="Offline. Scores are saved on this phone and will upload when you have signal. Tap to retry." style={styles.syncPill}>
@@ -337,7 +345,7 @@ export default function PlayRound() {
         </Field>
 
         {/* Tee shot and approach: where each finished. The green result sets GIR (kept in step for older builds). */}
-        <View style={styles.pads}>
+        <View style={[styles.pads, hole.par <= 3 && styles.padsSolo]}>
           {hole.par > 3 ? (
             <MissPad<FairwayResult> title="Fairway" hitLabel="Hit" value={sel.fairway} onChange={(v) => patch({ fairway: v })} />
           ) : null}
@@ -346,7 +354,7 @@ export default function PlayRound() {
             hitLabel="GIR"
             value={sel.green}
             onChange={(v) => patch({ green: v, gir: v === undefined ? undefined : v === 'hit' })}
-            style={hole.par > 3 ? undefined : styles.padSolo}
+            solo={hole.par <= 3}
           />
         </View>
 
@@ -412,8 +420,10 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
  * Where a shot finished, laid out like the shot: Long above, Short below, Left and Right either side, the target in
  * the middle. Tap to select, tap again to clear (back to "not entered").
  */
-function MissPad<T extends 'hit' | MissDirection>({ title, hitLabel, value, onChange, style }: {
-  title: string; hitLabel: string; value: T | undefined; onChange: (v: T | undefined) => void; style?: ViewStyle;
+function MissPad<T extends 'hit' | MissDirection>({ title, hitLabel, value, onChange, solo = false }: {
+  title: string; hitLabel: string; value: T | undefined; onChange: (v: T | undefined) => void;
+  /** Par 3s have no fairway: the green pad sits alone, centered at half width. */
+  solo?: boolean;
 }) {
   const cell = (v: T, label: string, center = false) => {
     const active = v === value;
@@ -432,7 +442,7 @@ function MissPad<T extends 'hit' | MissDirection>({ title, hitLabel, value, onCh
   };
   const gap = <View style={styles.padGap} />;
   return (
-    <View style={[styles.pad, style]}>
+    <View style={solo ? styles.padSolo : styles.pad}>
       <Text style={styles.fieldLabel}>{title} <Text style={styles.optional}>optional</Text></Text>
       <View style={styles.padRow}>{gap}{cell('long' as T, 'Long')}{gap}</View>
       <View style={styles.padRow}>{cell('left' as T, 'Left')}{cell('hit' as T, hitLabel, true)}{cell('right' as T, 'Right')}</View>
@@ -482,6 +492,7 @@ const styles = themed(() => StyleSheet.create({
   running: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.ink },
   strip: { gap: 4, paddingVertical: 2 },
   stripDot: { position: 'absolute', top: 3, right: 3, width: 5, height: 5, borderRadius: 3, backgroundColor: colors.gold },
+  finishNote: { ...type.caption, color: colors.ink, textAlign: 'center', backgroundColor: colors.goldSoft, borderRadius: radius.md, paddingVertical: 6, paddingHorizontal: space.md, overflow: 'hidden' },
   editNote: { ...type.caption, color: colors.fairway, textAlign: 'center' },
   syncPill: { flexDirection: 'row', alignItems: 'center', alignSelf: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: colors.goldSoft },
   syncDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.gold },
@@ -528,7 +539,8 @@ const styles = themed(() => StyleSheet.create({
   choiceRow: { flexDirection: 'row', gap: space.sm },
   pads: { flexDirection: 'row', gap: space.md },
   pad: { flex: 1, gap: 6 },
-  padSolo: { flex: 0, width: '50%', alignSelf: 'center' },
+  padsSolo: { justifyContent: 'center' },
+  padSolo: { width: '50%', gap: 6 },
   padRow: { flexDirection: 'row', gap: 6 },
   padGap: { flex: 1 },
   padCell: { flex: 1, minHeight: 40, borderRadius: radius.sm, borderWidth: 1.5, borderColor: colors.fairway, alignItems: 'center', justifyContent: 'center' },

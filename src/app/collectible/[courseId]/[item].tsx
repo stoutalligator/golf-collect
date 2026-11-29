@@ -13,6 +13,10 @@ import { useAppData, useCourse } from '@/state/app-data';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
 import { Animated, popIn } from '@/components/motion';
 
+/** Background circle and the collectible drawn inside it (~76%, so the ball marker's rim and wide patches keep a margin). */
+const DISC = 250;
+const ART = 190;
+
 
 export default function CollectibleDetail() {
   const { courseId, item } = useLocalSearchParams<{ courseId: string; item: string }>();
@@ -36,10 +40,12 @@ export default function CollectibleDetail() {
         <View style={[styles.topRow, { top: insets.top + space.sm }]}>
           <IconButton name="chevron-left" label="Back" onPress={() => router.back()} />
         </View>
-        <View style={styles.glow} />
-        <Animated.View style={styles.hero} entering={popIn(0, { from: 0.9, duration: 420 })}>
-          <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind={def.kind} id={def.id} tier={tier?.tier} label={short} size={230} dim={!state?.earned} />
-        </Animated.View>
+        {/* The circle and the art share one box, so the art is always centered in it with an even margin. */}
+        <View style={styles.disc}>
+          <Animated.View entering={popIn(0, { from: 0.9, duration: 420 })}>
+            <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind={def.kind} id={def.id} tier={tier?.tier} label={short} size={ART} dim={!state?.earned} />
+          </Animated.View>
+        </View>
       </View>
 
       <ScrollView style={styles.sheet} contentContainerStyle={styles.sheetContent}>
@@ -100,8 +106,7 @@ const styles = themed(() => StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.cream },
   stage: { height: 340, backgroundColor: colors.cream, alignItems: 'center', justifyContent: 'center' },
   topRow: { position: 'absolute', left: space.lg, right: space.lg, flexDirection: 'row', zIndex: 2 },
-  hero: { position: 'relative', zIndex: 1 },
-  glow: { position: 'absolute', width: 250, height: 250, borderRadius: 125, backgroundColor: colors.paper, bottom: 36 },
+  disc: { width: DISC, height: DISC, borderRadius: DISC / 2, backgroundColor: colors.paper, alignItems: 'center', justifyContent: 'center' },
   sheet: { flex: 1, backgroundColor: colors.cream },
   sheetContent: { padding: space.lg, gap: space.md, paddingBottom: space.xxl * 2 },
   title: { fontFamily: fonts.displayBold, fontSize: 30, lineHeight: 36, color: colors.fairway, textAlign: 'center' },

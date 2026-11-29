@@ -149,7 +149,9 @@ function InlineStats({ items }: { items: { label: string; value: string }[] }) {
   );
 }
 
-const pctOf = (hit: number, entered: number) => (entered ? `${Math.round((hit / entered) * 100)}%` : null);
+// A percentage of only a few holes overstates it ("100% GIR" from one hole): show the count until 9 holes have it.
+const pctOf = (hit: number, entered: number) =>
+  !entered ? null : entered < 9 ? `${hit}/${entered}` : `${Math.round((hit / entered) * 100)}%`;
 
 function quickStats(s: RoundSummary) {
   const out: { label: string; value: string }[] = [];

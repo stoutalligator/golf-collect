@@ -12,6 +12,10 @@ import { formatDate } from '@/lib/format';
 import { useAppData } from '@/state/app-data';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
 
+/** Background circle and the badge drawn inside it (~75%, so every shape keeps an even margin). */
+const DISC = 236;
+const ART = 178;
+
 const CATEGORY = { career: 'Career', game: 'Scoring', courses: 'Travel', collection: 'Collecting', sim: 'Simulator', secret: 'Secret' } as const;
 
 export default function AchievementDetail() {
@@ -31,10 +35,12 @@ export default function AchievementDetail() {
         <View style={[styles.topRow, { top: insets.top + space.sm }]}>
           <IconButton name="chevron-left" label="Back" onPress={() => router.back()} />
         </View>
-        <View style={styles.glow} />
-        <Animated.View entering={popIn(0, { from: 0.9, duration: 420 })}>
-          {hidden ? <Badge id="secret" name="?" earned={false} size={200} /> : <Badge id={a.def.id} name={a.def.name} sim={a.def.track === 'sim'} earned={a.earned} tier={a.tier} size={200} />}
-        </Animated.View>
+        {/* The circle and the art share one box, so the art is always centered in it with an even margin. */}
+        <View style={styles.disc}>
+          <Animated.View entering={popIn(0, { from: 0.9, duration: 420 })}>
+            {hidden ? <Badge id="secret" name="?" earned={false} size={ART} /> : <Badge id={a.def.id} name={a.def.name} sim={a.def.track === 'sim'} earned={a.earned} tier={a.tier} size={ART} />}
+          </Animated.View>
+        </View>
       </View>
 
       <ScrollView style={styles.sheet} contentContainerStyle={styles.sheetContent}>
@@ -108,7 +114,7 @@ const styles = themed(() => StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.cream },
   stage: { height: 320, backgroundColor: colors.cream, alignItems: 'center', justifyContent: 'center' },
   topRow: { position: 'absolute', left: space.lg, right: space.lg, flexDirection: 'row', zIndex: 2 },
-  glow: { position: 'absolute', width: 236, height: 236, borderRadius: 118, backgroundColor: colors.paper, bottom: 30 },
+  disc: { width: DISC, height: DISC, borderRadius: DISC / 2, backgroundColor: colors.paper, alignItems: 'center', justifyContent: 'center' },
   sheet: { flex: 1, backgroundColor: colors.cream },
   sheetContent: { padding: space.lg, gap: space.md, paddingBottom: space.xxl * 2 },
   title: { fontFamily: fonts.displayBold, fontSize: 30, lineHeight: 36, color: colors.fairway, textAlign: 'center' },

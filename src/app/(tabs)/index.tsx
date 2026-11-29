@@ -14,9 +14,10 @@ import { welcomeSeen } from '@/lib/welcome';
 import { Avatar, FeedCard } from '@/components/social';
 import { roundOwner } from '@/domain/types';
 import { Button, Chips, Empty, IconButton, SectionHeader, StatStrip, usePullToRefresh } from '@/components/ui';
-import { recentRounds } from '@/domain/analytics';
+import { rangeAverage, rangeLabel } from '@/domain/analytics';
 import { formatDay, formatTeeTime, greeting, todayISO } from '@/lib/format';
 import { useAppData } from '@/state/app-data';
+import { useStatsRange } from '@/state/stats-range';
 import { myEventRound, startEventRoundHref, useEventLists } from '@/state/events';
 import { colors, currentScheme, fonts, radius, shadow, space, themed, type } from '@/theme';
 
@@ -51,9 +52,10 @@ export default function Home() {
   const [limit, setLimit] = useState(PAGE);
   const firstName = data.me.name.split(' ')[0];
 
-  const mine = recentRounds([...data.roundsByDate].map((r) => data.summaries.get(r.id)!).filter((s) => s?.kind === 'course' && s.isFull18));
-  const last5 = mine.slice(-5).map((s) => s.strokes);
-  const avg5 = last5.length ? last5.reduce((a, b) => a + b, 0) / last5.length : null;
+  // Same average as Stats: over the range last picked there (Last 20 by default).
+  const [range] = useStatsRange();
+  const courseRounds = data.roundsByDate.map((r) => data.summaries.get(r.id)).filter((s): s is NonNullable<typeof s> => !!s && s.kind === 'course' && s.isComplete);
+  const avg = rangeAverage(courseRounds, range, todayISO());
   const active = data.roundsByDate.find((r) => r.status === 'active');
   const [discardActive, setDiscardActive] = useState(false);
   // Brand-new account (no rounds, no friends): show the welcome checklist once.
@@ -105,7 +107,7 @@ export default function Home() {
               style={styles.kpis}
               items={[
                 { icon: 'flag', label: 'Handicap', value: data.handicap === null ? '—' : data.handicap.toFixed(1), onPress: () => router.navigate('/stats') },
-                { icon: 'chart', label: 'Last 5 Avg', value: avg5 === null ? '—' : avg5.toFixed(1), onPress: () => router.navigate('/stats') },
+                { icon: 'chart', label: `Avg · ${rangeLabel(range)}`, value: avg === null ? '—' : avg.toFixed(1), onPress: () => router.navigate('/stats') },
                 { icon: 'layers', label: 'Collectibles', value: data.meData.collectiblesEarned, onPress: () => router.navigate('/collection') },
               ]}
             />
@@ -221,12 +223,15 @@ export default function Home() {
           </View>
         </View>
       </ScrollView>
+      {/* Solid strip behind the status bar so the feed scrolls under it instead of under the time and battery. */}
+      <View pointerEvents="none" style={[styles.statusBacking, { height: insets.top }]} />
     </View>
   );
 }
 
 const styles = themed(() => StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.cream },
+  statusBacking: { position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: colors.cream },
   header: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.lg, paddingBottom: space.md },
   wordmark: { fontFamily: fonts.displayBold, fontSize: 26, color: colors.fairway, marginLeft: 2 },
   body: { paddingHorizontal: space.lg, gap: space.xl },
