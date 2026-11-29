@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import seed from '@/data/seed/courses.ct.json';
 
-import { analytics, handicapIndex, pastYears, recentRounds, roundsInWindow, scoreDifferential, trendDelta } from './analytics';
+import { analytics, handicapIndex, isStatsRange, pastYears, rangeAverage, rangeLabel, recentRounds, roundsInWindow, scoreDifferential, trendDelta } from './analytics';
 import { summarizeRound } from './stats';
 import type { Course, HoleScore, Round } from './types';
 
@@ -93,6 +93,19 @@ describe('analytics', () => {
     expect(ids({ kind: 'year', year: 2025 })).toEqual(['b', 'c']);
     expect(ids({ kind: 'all' })).toHaveLength(5);
     expect(pastYears(rs, today)).toEqual([2025, 2024]);
+  });
+
+  it('one shared average per Stats range', () => {
+    const r = (id: string, d: string, over: number) => sum(round(id, d, par((p, i) => ({ strokes: p + (i < over ? 1 : 0) }))));
+    const rs = [r('a', '2025-06-01', 10), r('b', '2026-03-01', 4), r('c', '2026-11-01', 2)]; // 80, 74, 72 on a par-70
+    const today = '2026-11-27';
+    expect(rangeAverage(rs, 'all', today)).toBeCloseTo(75.33, 1);
+    expect(rangeAverage(rs, 'ytd', today)).toBe(73);
+    expect(rangeAverage(rs, 'y2025', today)).toBe(80);
+    expect(rangeAverage(rs, 'last10', today)).toBeCloseTo(75.33, 1);
+    expect(rangeLabel('12m')).toBe('Last 12 months');
+    expect(rangeLabel('y2025')).toBe('2025');
+    expect(isStatsRange('y2025') && isStatsRange('last20') && !isStatsRange('last5')).toBe(true);
   });
 
   it('trend delta compares the newer half to the older half', () => {

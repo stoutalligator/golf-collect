@@ -206,3 +206,25 @@ export function trendDelta(values: number[]): number | null {
   const b = avg(values.slice(-half))!;
   return b - a;
 }
+
+// ── Stats range (shared by Stats, Home and profiles) ───────────────────────
+
+/** A Stats range: last N rounds, this year, last 12 months, one past year (`y2025`), or everything. */
+export type StatsRange = 'last10' | 'last20' | 'ytd' | '12m' | 'all' | `y${number}`;
+
+export const DEFAULT_STATS_RANGE: StatsRange = 'last20';
+
+export const isStatsRange = (v: unknown): v is StatsRange =>
+  typeof v === 'string' && (['last10', 'last20', 'ytd', '12m', 'all'].includes(v) || /^y\d{4}$/.test(v));
+
+export const rangeWindow = (r: StatsRange): StatsWindow =>
+  r === 'last10' ? { kind: 'last', n: 10 } : r === 'last20' ? { kind: 'last', n: 20 } : r === 'ytd' ? { kind: 'ytd' }
+    : r === '12m' ? { kind: '12m' } : r === 'all' ? { kind: 'all' } : { kind: 'year', year: Number(r.slice(1)) };
+
+export const rangeLabel = (r: StatsRange): string =>
+  r === 'last10' ? 'Last 10' : r === 'last20' ? 'Last 20' : r === 'ytd' ? 'This year' : r === '12m' ? 'Last 12 months' : r === 'all' ? 'All' : r.slice(1);
+
+/** Average 18-hole score over a Stats range: the one "average score" shown everywhere (Stats, Home, profiles). */
+export function rangeAverage(summaries: RoundSummary[], r: StatsRange, today: string): number | null {
+  return analytics(roundsInWindow(summaries, rangeWindow(r), today)).avgScore;
+}

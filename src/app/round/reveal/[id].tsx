@@ -54,7 +54,8 @@ export default function Reveal() {
       ...(tier ? [{ kind: 'tier' as const, tier }] : []),
       ...earned.items.map((i) => ({ kind: 'item' as const, id: i.def.id, itemKind: i.def.kind, name: i.def.name, howToEarn: i.def.howToEarn })),
       ...earned.badges.map((b) => ({ kind: 'badge' as const, id: b.def.id, name: b.def.name, description: b.def.description, sim: b.def.track === 'sim', tier: b.tier, line: b.def.tiers ? tierLine(b) : undefined })),
-      { kind: 'done' },
+      // Nothing earned: the score screen carries the wrap-up itself (one screen, not three).
+      ...(tier || earned.items.length || earned.badges.length ? [{ kind: 'done' as const }] : []),
     ];
   });
   const [at, setAt] = useState(0);
@@ -101,6 +102,7 @@ export default function Reveal() {
               <Fact label="Pars" value={String(summary.pars)} />
               <Fact label="Putts" value={summary.putts.entered ? String(summary.putts.total) : '—'} />
             </View>
+            {rewards ? null : <WrapUp round={round} rewards={0} compact />}
           </>
         ) : step.kind === 'tier' && course ? (
           <Reward kicker={`${step.tier.name} tier`} title={`${step.tier.name} ball marker`} sub={`${step.tier.label} at ${short}`}>
@@ -129,8 +131,13 @@ export default function Reveal() {
             <Primary label="See scorecard" onPress={scorecard} />
             <Secondary label="Done" onPress={() => router.replace('/')} />
           </>
+        ) : step.kind === 'score' && !rewards ? (
+          <>
+            <Primary label="See scorecard" onPress={scorecard} />
+            <Secondary label="Done" onPress={() => router.replace('/')} />
+          </>
         ) : step.kind === 'score' ? (
-          <Primary label={rewards ? `Reveal ${rewards === 1 ? 'your reward' : `${rewards} rewards`}` : 'Continue'} onPress={next} />
+          <Primary label={`Reveal ${rewards === 1 ? 'your reward' : `${rewards} rewards`}`} onPress={next} />
         ) : (
           <>
             <Primary label={rewardNo === rewards ? 'Continue' : 'Next'} onPress={next} />
@@ -143,7 +150,8 @@ export default function Reveal() {
 }
 
 /** Last step: everything earned, the group's scores, and what to chase next at this course. */
-function WrapUp({ round, rewards }: { round: Round; rewards: number }) {
+/** Group leaderboard and "next here". `compact` = shown under the score (no rewards), without its own heading. */
+function WrapUp({ round, rewards, compact = false }: { round: Round; rewards: number; compact?: boolean }) {
   const data = useAppData();
   const course = round.kind === 'course' ? data.courseById(round.courseId) : undefined;
   const col = course ? data.collections.get(course.id) : undefined;
@@ -170,8 +178,12 @@ function WrapUp({ round, rewards }: { round: Round; rewards: number }) {
 
   return (
     <View style={{ gap: space.lg, alignSelf: 'stretch' }}>
-      <Text style={styles.kicker}>{round.format === 'scramble' ? 'Scramble saved · just for fun' : rewards ? `${rewards} earned this round` : 'Round saved'}</Text>
-      <Text style={styles.course}>{course ? shortCourseName(course.name) : data.roundCourseName(round)}</Text>
+      {compact ? null : (
+        <>
+          <Text style={styles.kicker}>{round.format === 'scramble' ? 'Scramble saved · just for fun' : rewards ? `${rewards} earned this round` : 'Round saved'}</Text>
+          <Text style={styles.course}>{course ? shortCourseName(course.name) : data.roundCourseName(round)}</Text>
+        </>
+      )}
       {group.length > 1 ? (
         <View style={styles.board}>
           {versus ? <Text style={styles.versus}>{versus} · match play</Text> : null}

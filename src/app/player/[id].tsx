@@ -6,9 +6,11 @@ import { Avatar } from '@/components/social';
 import { Card, Empty } from '@/components/ui';
 import { Tap } from '@/components/motion';
 import { roundOwner } from '@/domain/types';
-import { oneDecimal } from '@/lib/format';
+import { oneDecimal, todayISO } from '@/lib/format';
+import { rangeAverage, rangeLabel } from '@/domain/analytics';
 import { shortCourseName } from '@/lib/names';
 import { useAppData, type PlayerData } from '@/state/app-data';
+import { useStatsRange } from '@/state/stats-range';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
 
 /** A friend's profile, with a head-to-head comparison against you. */
@@ -27,6 +29,12 @@ export default function Player() {
 function HeadToHead({ them }: { them: PlayerData }) {
   const data = useAppData();
   const me = data.meData;
+  // Both averages over the Stats range last picked (the same number Stats, Home and profiles show).
+  const [range] = useStatsRange();
+  const avgOf = (rounds: typeof me.rounds) =>
+    rangeAverage(rounds.map((r) => data.summaries.get(r.id)).filter((s): s is NonNullable<typeof s> => !!s && s.kind === 'course' && s.isComplete), range, todayISO());
+  const myAvg = avgOf(me.rounds);
+  const theirAvg = avgOf(them.rounds);
   const together = data.roundsByDate.filter((r) => r.status === 'complete' && r.playerIds.includes(them.player.id)).length;
   const best = (pd: PlayerData, courseId: string) => {
     const s = pd.rounds
@@ -56,7 +64,7 @@ function HeadToHead({ them }: { them: PlayerData }) {
         </View>
       </View>
       <Row label="Handicap" a={me.handicap?.toFixed(1) ?? '—'} b={them.handicap?.toFixed(1) ?? '—'} lowerWins aNum={me.handicap} bNum={them.handicap} />
-      <Row label="Avg score" a={oneDecimal(me.courseStats.avgScore)} b={oneDecimal(them.courseStats.avgScore)} lowerWins aNum={me.courseStats.avgScore} bNum={them.courseStats.avgScore} />
+      <Row label={`Avg · ${rangeLabel(range)}`} a={oneDecimal(myAvg)} b={oneDecimal(theirAvg)} lowerWins aNum={myAvg} bNum={theirAvg} />
       <Row label="Courses played" a={String(me.coursesPlayed)} b={String(them.coursesPlayed)} aNum={me.coursesPlayed} bNum={them.coursesPlayed} />
       <Row label="Collectibles" a={String(me.collectiblesEarned)} b={String(them.collectiblesEarned)} aNum={me.collectiblesEarned} bNum={them.collectiblesEarned} />
       <Text style={styles.together}>{together ? `You've played ${together} ${together === 1 ? 'round' : 'rounds'} together.` : `You haven't played together yet.`}</Text>

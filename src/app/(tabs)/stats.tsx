@@ -7,19 +7,16 @@ import { Icon } from '@/components/icons';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import { RoundRow } from '@/components/round-card';
 import { Chips, Empty, Group, SheetScreen, StatStrip } from '@/components/ui';
-import { analytics, pastYears, roundsInWindow, trendDelta, type Analytics, type StatsWindow } from '@/domain/analytics';
+import { analytics, pastYears, rangeLabel, rangeWindow, roundsInWindow, trendDelta, type Analytics, type StatsRange } from '@/domain/analytics';
 import { formatToPar, type RoundSummary } from '@/domain/stats';
 import { formatDate, oneDecimal, pct, todayISO } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
 import { useAppData } from '@/state/app-data';
+import { useStatsRange } from '@/state/stats-range';
 import { chart, colors, currentScheme, fonts, radius, shadow, space, themed, type } from '@/theme';
 
 type View_ = 'overview' | 'rounds' | 'sim';
-/** Stats window: last N rounds, this year, last 12 months, one past year (`y2025`), or everything. */
-type Range = 'last10' | 'last20' | 'ytd' | '12m' | 'all' | `y${number}`;
-const toWindow = (r: Range): StatsWindow =>
-  r === 'last10' ? { kind: 'last', n: 10 } : r === 'last20' ? { kind: 'last', n: 20 } : r === 'ytd' ? { kind: 'ytd' }
-    : r === '12m' ? { kind: '12m' } : r === 'all' ? { kind: 'all' } : { kind: 'year', year: Number(r.slice(1)) };
+type Range = StatsRange;
 
 export default function Stats() {
   const params = useLocalSearchParams<{ courseId?: string; view?: View_ }>();
@@ -29,7 +26,8 @@ export default function Stats() {
   const [picked, setPicked] = useState<{ sig: string; view: View_ }>({ sig, view: linked });
   const view = picked.sig === sig ? picked.view : linked;
   const setView = (v: View_) => setPicked({ sig, view: v });
-  const [range, setRange] = useState<Range>('last20');
+  // Shared with Home and profiles: the average score everywhere follows the range picked here.
+  const [range, setRange] = useStatsRange();
 
   return (
     <SheetScreen title="Stats">
@@ -56,13 +54,10 @@ function Overview({ track, range, setRange }: { track: 'course' | 'sim'; range: 
     [data.roundsByDate, data.summaries, track],
   );
   const today = todayISO();
-  const scoped = roundsInWindow(all, toWindow(range), today);
-  const ranges: { value: Range; label: string }[] = [
-    { value: 'last10', label: 'Last 10' }, { value: 'last20', label: 'Last 20' }, { value: 'ytd', label: 'This year' },
-    { value: '12m', label: 'Last 12 months' },
-    ...pastYears(all, today).map((y) => ({ value: `y${y}` as Range, label: String(y) })),
-    { value: 'all', label: 'All' },
-  ];
+  const scoped = roundsInWindow(all, rangeWindow(range), today);
+  const ranges: { value: Range; label: string }[] = (['last10', 'last20', 'ytd', '12m'] as Range[])
+    .concat(pastYears(all, today).map((y) => `y${y}` as Range), ['all'])
+    .map((value) => ({ value, label: rangeLabel(value) }));
   const a = analytics(scoped);
   const nameOf = (id: string) => {
     const r = data.roundById(id);

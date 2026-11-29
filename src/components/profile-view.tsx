@@ -11,10 +11,12 @@ import { RoundRow } from '@/components/round-card';
 import { Avatar } from '@/components/social';
 import { Group, IconButton, ListRow, SectionHeader, StatStrip, usePullToRefresh } from '@/components/ui';
 import { tierRank } from '@/domain/collection';
-import { formatMonthYear, oneDecimal } from '@/lib/format';
+import { formatMonthYear, oneDecimal, todayISO } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
 import { useAppData, type PlayerData } from '@/state/app-data';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
+import { rangeAverage, rangeLabel } from '@/domain/analytics';
+import { useStatsRange } from '@/state/stats-range';
 
 /** Profile layout shared by your own profile and a friend's. */
 export function ProfileView({ pd, headerRight, children }: { pd: PlayerData; headerRight?: ReactNode; children?: ReactNode }) {
@@ -23,6 +25,8 @@ export function ProfileView({ pd, headerRight, children }: { pd: PlayerData; hea
   const pull = usePullToRefresh();
   const p = pd.player;
   const isMe = p.id === data.me.id;
+  // Average over the Stats range last picked, the same number Stats and Home show.
+  const [range] = useStatsRange();
   const home = p.homeCourseId ? data.courseById(p.homeCourseId) ?? data.courseSummary(p.homeCourseId) : undefined;
 
   const markers = data.courses
@@ -67,7 +71,7 @@ export function ProfileView({ pd, headerRight, children }: { pd: PlayerData; hea
               compact
               items={[
                 { label: 'Handicap', value: pd.handicap === null ? '—' : pd.handicap.toFixed(1) },
-                { label: 'Avg score', value: oneDecimal(pd.courseStats.avgScore) },
+                { label: 'Avg score', sub: rangeLabel(range), value: oneDecimal(rangeAverage(pd.rounds.map((r) => data.summaries.get(r.id)).filter((s): s is NonNullable<typeof s> => !!s && s.kind === 'course' && s.isComplete), range, todayISO())) },
                 { label: 'Courses', value: String(pd.coursesPlayed) },
                 { label: 'Collected', value: String(pd.collectiblesEarned) },
               ]}
