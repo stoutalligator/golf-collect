@@ -396,7 +396,7 @@ export function Empty({ title, body }: { title: string; body: string }) {
 
 const styles = themed(() => StyleSheet.create({
   sheetWrap: { flex: 1, justifyContent: 'flex-end' },
-  sheetBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.38)' },
+  sheetBackdrop: { flex: 1, backgroundColor: colors.scrim },
   sheet: { backgroundColor: colors.creamLight, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, paddingHorizontal: space.lg, paddingTop: space.sm, gap: space.sm, ...shadow.card },
   sheetGrip: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: colors.rule, marginBottom: space.sm },
   sheetTitle: { fontFamily: fonts.display, fontSize: 22, color: colors.fairway },

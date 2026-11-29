@@ -48,6 +48,8 @@ const light = {
   tabBar: '#FFFFFF',
   /** Soft green fill for round icon buttons (back, close, header actions). */
   tint: '#E6EEE7',
+  /** Dimmed backdrop behind sheets and dialogs. */
+  scrim: 'rgba(0,0,0,0.38)',
 };
 
 /**
@@ -80,6 +82,8 @@ const dark: typeof light = {
   segment: '#3A4740',
   tabBar: '#1B241F',
   tint: '#26352D',
+  /** Dimmed backdrop behind sheets and dialogs (deeper on dark). */
+  scrim: 'rgba(0,0,0,0.6)',
 };
 
 /**

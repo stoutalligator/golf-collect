@@ -6,6 +6,7 @@ import { summarizeCourse, type Comment, type Course, type CourseSummary, type Ho
 import { FRIENDS, generateFriendRounds, generateSampleRounds, ME } from './sample/generate';
 import { generateSocial } from './sample/social';
 import seed from './seed/courses.ct.json';
+import type { SideMatch } from '@/domain/sideMatch';
 
 /** Everything the app reads. `SupabaseRepository` (signed in) and `LocalRepository` (offline demo) both produce it. */
 export interface AppSnapshot {
@@ -30,6 +31,8 @@ export interface AppSnapshot {
   eventMembers: EventMember[];
   eventRounds: EventRound[];
   eventMatches: EventMatch[];
+  /** 2v2 best-ball side matches on groups you can see (one per group). */
+  sideMatches: SideMatch[];
 }
 
 /** Input for creating an event (the organizer is added automatically). */
@@ -87,6 +90,10 @@ export interface Repository {
   deleteRound(id: string): Promise<void>;
   /** Refetch just the rounds in one group (live scores while playing), merged into the snapshot. */
   refreshGroup(groupKey: string): Promise<AppSnapshot>;
+  /** Add or change a group's side match (while a round in the group is in progress). */
+  setSideMatch(sm: SideMatch): Promise<void>;
+  /** Remove a group's side match. */
+  removeSideMatch(groupKey: string): Promise<void>;
   setWishlist(courseIds: string[]): Promise<void>;
   /** Toggle my reaction on a round (same emoji again removes it). */
   react(roundId: string, emoji: ReactionEmoji): Promise<void>;
@@ -138,6 +145,7 @@ interface Stored {
   friendRounds: Round[];
   wishlist: string[];
   social: SocialState;
+  sideMatches?: SideMatch[];
 }
 
 const courses = seed.courses as Course[];
@@ -187,7 +195,7 @@ export class LocalRepository implements Repository {
     const s = await this.read();
     return {
       me: ME, friends: FRIENDS, others: [], requests: { incoming: [], outgoing: [] },
-      events: [], eventMembers: [], eventRounds: [], eventMatches: [],
+      events: [], eventMembers: [], eventRounds: [], eventMatches: [], sideMatches: s.sideMatches ?? [],
       courseIndex: courses.map(summarizeCourse), courses, simCourses: [], rounds: s.rounds, friendRounds: s.friendRounds, wishlist: s.wishlist, social: s.social,
     };
   }
@@ -251,6 +259,16 @@ export class LocalRepository implements Repository {
   }
 
   async refreshGroup() { return this.load(); }
+
+  async setSideMatch(sm: SideMatch) {
+    const s = await this.read();
+    await this.write({ ...s, sideMatches: [...(s.sideMatches ?? []).filter((x) => x.groupKey !== sm.groupKey), sm] });
+  }
+
+  async removeSideMatch(groupKey: string) {
+    const s = await this.read();
+    await this.write({ ...s, sideMatches: (s.sideMatches ?? []).filter((x) => x.groupKey !== groupKey) });
+  }
 
   // The offline demo already saves on the phone: queueing is just saving.
   async queueRound(round: Round) { await this.saveRound(round); return this.load(); }

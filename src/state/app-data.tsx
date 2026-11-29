@@ -10,6 +10,8 @@ import { useAuth } from '@/state/auth';
 import { evaluateAchievements, type AchievementState } from '@/domain/achievements';
 import { handicapIndex, scoreDifferential } from '@/domain/analytics';
 import { playLayout, ratingFor } from '@/domain/layout';
+import { courseHandicap, strokesPerHole } from '@/domain/competition';
+import { SIDE_MATCH_ALLOWANCE, sideMatchLine, sideMatchResult, sideMatchWinner, type SideCard, type SideMatch, type SideResult } from '@/domain/sideMatch';
 import { courseCollection, type CourseCollection, type ItemState } from '@/domain/collection';
 import { careerStats, summarizeRound, type CareerStats, type HoleLayout, type RoundSummary } from '@/domain/stats';
 import { countsForStats, roundGroupKey, roundOwner, type Comment, type Course, type CourseSummary, type HoleScore, type Player, type Reaction, type ReactionEmoji, type Round, type SimCourse, type Tier } from '@/domain/types';
@@ -32,6 +34,22 @@ export interface PlayerData {
 }
 
 /** What a single round earned its owner. */
+/** A group's side match as the screens show it. */
+export interface SideMatchView {
+  sm: SideMatch;
+  result: SideResult;
+  /** Team names, e.g. "You & Mike", "Dana & Chris". */
+  names: [string, string];
+  /** "You & Mike are 2 up thru 7", "Dana & Chris win 3 & 2", "You & Mike −3 · Dana & Chris −1 thru 7". */
+  line: string;
+  /** The winner once decided or finished ('halved' on a tie). */
+  winner: 0 | 1 | 'halved' | undefined;
+  /** Net only: players with no handicap (they play off scratch). */
+  noHandicap: string[];
+  /** A round in the group is still in progress (the side match can still be changed). */
+  open: boolean;
+}
+
 export interface RoundEarnings {
   tier: { tier: Tier } | null;
   items: ItemState[];
@@ -75,6 +93,11 @@ export interface AppData extends AppSnapshot {
   roundById(id: string): Round | undefined;
   /** Everyone's rounds from the same tee time (see `roundGroupKey`), including this one. */
   roundGroup(round: Round): Round[];
+  /** The 2v2 best-ball side match on this round's group, worked out from everyone's scores (or undefined). */
+  sideMatchFor(round: Round): SideMatchView | undefined;
+  /** Add or change a group's side match (while a round in the group is in progress). */
+  setSideMatch(sm: SideMatch): Promise<void>;
+  removeSideMatch(groupKey: string): Promise<void>;
   earnedInRound(round: Round): RoundEarnings;
   layoutFor(round: Round): HoleLayout | undefined;
   /** Full scorecard when loaded (see `useCourse` / `loadCourses`). */
@@ -135,7 +158,7 @@ const Ctx = createContext<AppData | null>(null);
 const EMPTY: AppSnapshot = {
   me: { id: 'me', name: '', initials: '', isMe: true }, friends: [], others: [], requests: { incoming: [], outgoing: [] },
   courseIndex: [], courses: [], simCourses: [], rounds: [], friendRounds: [], wishlist: [], social: { reactions: {}, comments: {} },
-  events: [], eventMembers: [], eventRounds: [], eventMatches: [],
+  events: [], eventMembers: [], eventRounds: [], eventMatches: [], sideMatches: [],
 };
 
 const byNewest = (a: Round, b: Round) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt);
@@ -309,7 +332,53 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         }];
       });
 
+    // Side match (2v2 best ball) for a round's group: team names, the result, and whose ball counts on each hole.
+    const sideMatches = new Map(snap.sideMatches.map((m) => [m.groupKey, m]));
+    const sideMatchFor = (round: Round): SideMatchView | undefined => {
+      const sm = sideMatches.get(roundGroupKey(round));
+      if (!sm) return undefined;
+      const group = roundGroup(round);
+      const layout = layoutFor(round);
+      const holes = round.holeNumbers.map((n) => layout?.holes.find((h) => h.number === n)).filter((h): h is NonNullable<typeof h> => !!h);
+      const pars = holes.map((h) => h.par);
+      const course = round.kind === 'course' || round.kind === 'sim' ? courseMap.get(round.courseId) : undefined;
+      const noHandicap: string[] = [];
+      const cards: SideCard[] = [...sm.teams[0], ...sm.teams[1]].map((pid) => {
+        const r = group.find((g) => roundOwner(g) === pid && g.format !== 'scramble');
+        const own = r?.scores[roundOwner(r)] ?? [];
+        // Line their card up with this round's holes.
+        const scores = round.holeNumbers.map((n) => {
+          const i = r ? r.holeNumbers.indexOf(n) : -1;
+          return i >= 0 ? own[i]?.strokes ?? null : null;
+        });
+        let strokes: number[] | undefined;
+        if (sm.basis === 'net') {
+          const index = playerDataMap.get(pid)?.handicap ?? null;
+          const tee = course?.tees.find((t) => t.id === (r?.teeId ?? round.teeId));
+          if (index === null || !tee) noHandicap.push(pid);
+          const ch = index !== null && tee ? courseHandicap(index, tee, { allowance: SIDE_MATCH_ALLOWANCE, holesPlayed: holes.length, courseHoles: course?.holes.length }) : 0;
+          const per = strokesPerHole(ch, holes);
+          strokes = holes.map((h) => per.get(h.number) ?? 0);
+        }
+        return { playerId: pid, scores, strokes };
+      });
+      const teamRounds = group.filter((g) => [...sm.teams[0], ...sm.teams[1]].includes(roundOwner(g)));
+      const final = teamRounds.length > 0 && teamRounds.every((g) => g.status === 'complete');
+      const result = sideMatchResult(sm, cards, pars, final);
+      const name = (pid: string) => (pid === snap.me.id ? 'You' : players.get(pid)?.name.split(' ')[0] ?? 'Player');
+      const teamName = (t: 0 | 1) => {
+        const [a, b] = sm.teams[t].map(name);
+        return b === 'You' ? `You & ${a}` : `${a} & ${b}`;
+      };
+      const names: [string, string] = [teamName(0), teamName(1)];
+      return {
+        sm, result, names, line: sideMatchLine(result, names[0], names[1]), winner: sideMatchWinner(result),
+        noHandicap: noHandicap.map(name), open: group.some((g) => g.status === 'active'),
+      };
+    };
+
     return {
+      sideMatchFor,
       summaries,
       roundsByDate: meData.rounds,
       courseStats: meData.courseStats,
@@ -371,6 +440,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         // Live scores are best effort; the next tick tries again.
       }
     },
+    setSideMatch: async (sm) => { await repo!.setSideMatch(sm); await reload(); },
+    removeSideMatch: async (key) => { await repo!.removeSideMatch(key); await reload(); },
     loadCourses: async (ids) => { await repo!.loadCourses(ids); await reload(); },
     searchPlayers: (q) => repo!.searchPlayers(q),
     sendFriendRequest: async (id) => { await repo!.sendFriendRequest(id); await reload(); },

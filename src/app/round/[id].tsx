@@ -16,6 +16,7 @@ import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 import { EarnedThisRound } from '@/components/earned-this-round';
 import { Tap } from '@/components/motion';
 import { SyncNotices } from '@/components/sync-notices';
+import { SideMatchCard } from '@/components/side-match';
 import { ScoreMark } from '@/components/score-mark';
 
 export default function Scorecard() {
@@ -30,6 +31,7 @@ export default function Scorecard() {
   }
 
   const name = data.roundCourseName(round);
+  const side = data.sideMatchFor(round);
   const course = round.kind === 'course' ? data.courseById(round.courseId) : undefined;
   const tee = course?.tees.find((t) => t.id === round.teeId);
   const byHole = new Map(summary.results.map((r) => [r.hole.number, r]));
@@ -144,6 +146,7 @@ export default function Scorecard() {
         <Legend mark="square" label="Bogey or worse" />
       </View>
 
+      {side ? <SideMatchCard view={side} holeNumbers={round.holeNumbers} /> : null}
       <EarnedThisRound round={round} celebrate={celebrate === '1'} />
 
       <StatStrip

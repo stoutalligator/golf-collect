@@ -170,6 +170,7 @@ function WrapUp({ round, rewards, compact = false }: { round: Round; rewards: nu
       .filter((x) => x.s && x.p)
       .sort((a, b) => a.s!.strokes - b.s!.strokes);
   }, [data, round]);
+  const side = data.sideMatchFor(round);
   const versus = group.length === 2 && group.every((g) => g.s!.isComplete)
     ? matchLine(matchStatus(group[0].r.scores[group[0].r.ownerId ?? data.me.id] ?? [], group[1].r.scores[group[1].r.ownerId ?? data.me.id] ?? [], round.holeNumbers.length),
       group[0].label ?? (group[0].p!.id === data.me.id ? 'You' : group[0].p!.name.split(' ')[0]),
@@ -186,7 +187,7 @@ function WrapUp({ round, rewards, compact = false }: { round: Round; rewards: nu
       )}
       {group.length > 1 ? (
         <View style={styles.board}>
-          {versus ? <Text style={styles.versus}>{versus} · match play</Text> : null}
+          {side ? <Text style={styles.versus}>Best ball{side.sm.basis === 'net' ? ' (net)' : ''}: {side.line}</Text> : versus ? <Text style={styles.versus}>{versus} · match play</Text> : null}
           {group.map(({ r, s, p, label, members }, i) => (
             <Animated.View key={r.id} entering={popIn(80 + i * 70, { from: 0.96 })} style={[styles.boardRow, i > 0 && styles.boardRule]}>
               <Text style={styles.boardPos}>{i + 1}</Text>

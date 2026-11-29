@@ -15,6 +15,7 @@ import { useAppData } from '@/state/app-data';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
 import { Tap } from '@/components/motion';
 import { SyncNotices } from '@/components/sync-notices';
+import { SideMatchBar, SideMatchSheet } from '@/components/side-match';
 import { ScoreMark } from '@/components/score-mark';
 import { haptics } from '@/lib/haptics';
 
@@ -34,7 +35,7 @@ const CELL_H = 32;
  * overwritten. The group is refetched every 30 seconds (and when the app comes back on screen).
  */
 export default function PlayRound() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, sideFailed } = useLocalSearchParams<{ id: string; sideFailed?: string }>();
   const insets = useSafeAreaInsets();
   const data = useAppData();
   const base = data.roundById(id);
@@ -46,6 +47,8 @@ export default function PlayRound() {
   const [focusId, setFocusId] = useState<string | null>(null);
   const gridRef = useRef<ScrollViewInstance>(null);
   const [menu, setMenu] = useState(false);
+  const [sideSheet, setSideSheet] = useState(false);
+  const [sideNotice, setSideNotice] = useState(sideFailed ? 'Couldn’t start the side match (no signal?). Add it from ⋯ once you’re back online.' : null);
   // Shown when Finish finds holes with no score (cleared when you move to another hole).
   const [notice, setNotice] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
@@ -128,6 +131,20 @@ export default function PlayRound() {
   const sel: HoleScore = (editingOther ? targetScore : scores[index]) ?? { strokes: hole.par };
   const targetStrokes = sel.strokes;
   const rows = [round, ...others];
+  // 2v2 best-ball side match on this group (if any), and who can be in one: you plus three others.
+  const side = data.sideMatchFor(round);
+  const sidePeople = [...new Set([roundOwner(round), ...round.playerIds, ...others.filter((r) => !isScramble(r)).map(roundOwner)])]
+    .map((pid) => (pid === me ? data.me : data.playerById(pid)))
+    .filter((p): p is NonNullable<typeof p> => !!p)
+    .sort((a, b) => (a.id === me ? -1 : b.id === me ? 1 : 0));
+  const canSide = !scramble && round.status === 'active' && sidePeople.length === 4 && sidePeople[0].id === me;
+  /** Team (0/1) whose best ball this card's score is on hole i, for the grid underline. */
+  const countsFor = (r: Round, i: number): 0 | 1 | undefined => {
+    if (!side) return undefined;
+    const pid = roundOwner(r);
+    const h = side.result.holes[i];
+    return h?.counting[0].includes(pid) ? 0 : h?.counting[1].includes(pid) ? 1 : undefined;
+  };
 
   const edit = (r: Round, i: number, score: HoleScore | null) =>
     setPending((p) => ({ ...p, [r.id]: { ...(p[r.id] ?? {}), [i]: score } }));
@@ -228,6 +245,7 @@ export default function PlayRound() {
         </View>
         {editing ? <Text style={styles.editNote}>Editing a finished round · changes save when you leave</Text> : null}
         {notice ? <Text style={styles.finishNote} accessibilityLiveRegion="polite">{notice}</Text> : null}
+        {sideNotice ? <Text style={styles.finishNote} accessibilityLiveRegion="polite">{sideNotice}</Text> : null}
         <SyncNotices roundIds={[round.id, ...others.map((r) => r.id)]} />
         {data.sync.failing ? (
           <Tap onPress={data.retrySync} haptic="tap" scaleTo={0.97} accessibilityRole="button" accessibilityLabel="Offline. Scores are saved on this phone and will upload when you have signal. Tap to retry." style={styles.syncPill}>
@@ -281,6 +299,7 @@ export default function PlayRound() {
                             <Text style={[styles.cellText, focused && styles.cellTextFocus]}>·</Text>
                           )}
                           {byOther ? <View style={[styles.cellDot, focused && { backgroundColor: colors.goldSoft }]} /> : null}
+                          {sc && countsFor(r, i) !== undefined ? <View style={[styles.cellCount, countsFor(r, i) === 1 && styles.cellCountB]} /> : null}
                         </Tap>
                       );
                     })}
@@ -290,7 +309,9 @@ export default function PlayRound() {
             </View>
           </ScrollView>
         </View>
-        {match && rival ? (
+        {side ? (
+          <SideMatchBar view={side} onPress={canSide && side.open ? () => setSideSheet(true) : undefined} />
+        ) : match && rival ? (
           <View style={styles.matchBar} accessibilityLiveRegion="polite">
             <Icon name="trophy" size={13} color={colors.gold} />
             <Text style={styles.matchText}>{matchLine(match, nameOf(round), nameOf(rival))}</Text>
@@ -390,10 +411,23 @@ export default function PlayRound() {
         body={canDiscard ? undefined : 'This is a teammate’s card. Your entries are saved as you go; its owner finishes or deletes it.'}
         onClose={() => setMenu(false)}
         actions={[
+          ...(canSide ? [{ label: side ? 'Side match' : 'Add a side match', icon: 'trophy' as const, onPress: () => { setMenu(false); setSideSheet(true); } }] : []),
           { label: canDiscard ? 'Save & exit' : 'Leave', icon: 'chevron-left', onPress: async () => { setMenu(false); await flush(); router.back(); } },
           ...(canDiscard ? [{ label: 'Discard round', icon: 'trash' as const, destructive: true, onPress: () => { setMenu(false); setDiscarding(true); } }] : []),
         ]}
       />
+      {canSide ? (
+        <SideMatchSheet
+          key={side ? `${side.sm.format}-${side.sm.basis}-${side.sm.teams.flat().join()}` : 'new'}
+          visible={sideSheet}
+          onClose={() => setSideSheet(false)}
+          players={sidePeople}
+          meId={me}
+          current={side ? { format: side.sm.format, basis: side.sm.basis, teams: side.sm.teams } : undefined}
+          onSave={async (d) => { await flush(); await data.setSideMatch({ groupKey: roundGroupKey(round), ...d }); setSideNotice(null); }}
+          onRemove={side ? () => data.removeSideMatch(roundGroupKey(round)) : undefined}
+        />
+      ) : null}
       <DiscardRoundSheet round={round} visible={discarding} onClose={() => setDiscarding(false)} onDone={() => { setDiscarding(false); setPending({}); router.replace('/'); }} />
     </View>
   );
@@ -514,6 +548,9 @@ const styles = themed(() => StyleSheet.create({
   cellFocus: { backgroundColor: colors.fairway, borderRadius: 6 },
   cellText: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.ink, fontVariant: ['tabular-nums'] },
   cellTextFocus: { color: colors.cream },
+  // Underline on a score that's counting for its team in the side match (team 1 green, team 2 gold).
+  cellCount: { position: 'absolute', bottom: 2, left: 9, right: 9, height: 2.5, borderRadius: 2, backgroundColor: colors.fairway },
+  cellCountB: { backgroundColor: colors.gold },
   cellDot: { position: 'absolute', top: 1, right: 1, width: 4, height: 4, borderRadius: 2, backgroundColor: colors.gold },
   backLink: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.fairway, textDecorationLine: 'underline' },
   matchBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 2 },

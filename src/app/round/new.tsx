@@ -18,6 +18,7 @@ import { linkableEventRounds, liveEventGroup, myEventRound } from '@/state/event
 import { isNineHole, playLayout } from '@/domain/layout';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
 import { Tap } from '@/components/motion';
+import { defaultDraft, SideMatchEditor, type SideMatchDraft } from '@/components/side-match';
 
 type Holes = '18' | 'front' | 'back';
 /** Play now, log one you've already played, or plan one. */
@@ -55,6 +56,8 @@ export default function NewRound() {
   const [holes, setHoles] = useState<Holes>(fromEvent?.holes === 'front' ? 'front' : fromEvent?.holes === 'back' ? 'back' : '18');
   const [eventRoundId, setEventRoundId] = useState<string | undefined>(fromEvent?.id);
   const [withIds, setWithIds] = useState<string[]>([]);
+  // Optional 2v2 best-ball side match (four-ball only): null = off.
+  const [side, setSide] = useState<SideMatchDraft | null>(null);
   // With friends along: keep everyone's card on this phone (each player gets their own round) or just yours.
   const [scoring, setScoring] = useState<'group' | 'me'>('group');
   // Apply the event round once (format, partners), including when its data arrives after the first render.
@@ -138,6 +141,17 @@ export default function NewRound() {
 
   // Team roster (index 0 = Team 1). Everyone playing: you plus the friends you picked.
   const roster = [data.me.id, ...withIds];
+  // A four-ball (you + three friends, individual rounds) can add a 2v2 best-ball side match.
+  const fourBall = !joinRound && !scramble && withIds.length === 3 && when !== 'later';
+  const sideIds = [data.me.id, ...withIds] as [string, string, string, string];
+  const sidePlayers = fourBall ? [data.me, ...withIds.map((id) => data.playerById(id)).filter((p): p is NonNullable<typeof p> => !!p)] : null;
+  // Changing who's playing resets the pairing.
+  const sideKey = fourBall ? [...withIds].sort().join(',') : '';
+  const [sideFor, setSideFor] = useState(sideKey);
+  if (sideFor !== sideKey) {
+    setSideFor(sideKey);
+    if (side) setSide(fourBall ? defaultDraft(sideIds) : null);
+  }
   const teams = scramble ? Math.max(1, Math.min(teamCount, roster.length)) : 1;
   const teamFor = (pid: string) => {
     const t = assigned[pid];
@@ -222,7 +236,16 @@ export default function NewRound() {
       // Queued (works with no signal). Friends' scored rounds first, so nobody you're scoring for gets a
       // "join this round" prompt.
       await data.queueRounds(group ? [...scoredFor.map(roundFor), mine] : [mine]);
-      router.replace(`/round/play/${mine.id}`);
+      // Side match on the new group (needs the rounds on the server first; with no signal it can be added later).
+      let sideFailed = false;
+      if (side && fourBall && groupId) {
+        try {
+          await data.setSideMatch({ groupKey: groupId, ...side });
+        } catch {
+          sideFailed = true;
+        }
+      }
+      router.replace(sideFailed ? `/round/play/${mine.id}?sideFailed=1` : `/round/play/${mine.id}`);
     } finally {
       setStarting(false);
     }
@@ -513,6 +536,20 @@ export default function NewRound() {
                     ? `You’ll enter strokes for the whole group. ${withIds.length === 1 ? 'Your friend gets their' : 'Each friend gets their own'} round, stats and collectibles, and a notification.`
                     : 'Tagged friends see the round in their feed. You keep score for yourself.'}
                 </Text>
+                {fourBall && sidePlayers ? (
+                  <>
+                    <Text style={styles.label}>Side match</Text>
+                    <Tap haptic="select" scaleTo={0.98} onPress={() => setSide((s) => (s ? null : defaultDraft(sideIds)))} accessibilityRole="switch" accessibilityState={{ checked: !!side }} style={[styles.sideToggle, side && styles.sideToggleOn]}>
+                      <Icon name="trophy" size={16} color={side ? colors.cream : colors.gold} />
+                      <View style={{ flex: 1 }}>
+                        <Text style={[styles.sideToggleTitle, side && { color: colors.cream }]}>2v2 best ball</Text>
+                        <Text style={[styles.sideToggleSub, side && { color: colors.onFillMuted }]}>{side ? 'On · set teams and format below' : 'Optional · a team game on top of your regular scores'}</Text>
+                      </View>
+                      {side ? <Icon name="check" size={16} color={colors.cream} strokeWidth={2.4} /> : null}
+                    </Tap>
+                    {side ? <SideMatchEditor players={sidePlayers} meId={data.me.id} value={side} onChange={setSide} /> : null}
+                  </>
+                ) : null}
               </>
             ) : (
               <Text style={styles.note}>Add friends to keep the whole group’s score on this phone.</Text>
@@ -536,6 +573,10 @@ export default function NewRound() {
 }
 
 const styles = themed(() => StyleSheet.create({
+  sideToggle: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, borderRadius: radius.md, backgroundColor: colors.paper },
+  sideToggleOn: { backgroundColor: colors.fairway },
+  sideToggleTitle: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.ink },
+  sideToggleSub: { ...type.caption, color: colors.inkMuted },
   root: { flex: 1, backgroundColor: colors.cream },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space.lg, paddingVertical: space.md },
   title: { ...type.displayL, color: colors.fairway },

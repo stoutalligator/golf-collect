@@ -16,6 +16,7 @@ import { formatDate, todayISO } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
 import { useAppData, type FeedPost } from '@/state/app-data';
 import { avatarTones, chart, colors, fonts, radius, shadow, space, themed, type } from '@/theme';
+import { sideTeamOf } from '@/domain/sideMatch';
 
 // ── Avatars ────────────────────────────────────────────────────────────────
 
@@ -187,6 +188,14 @@ export function FeedCard({ post }: { post: FeedPost }) {
   const open = () => router.push(`/round/${round.id}`);
   const nine = summary.holesPlanned === 9;
   const join = joinableRound(data, round);
+  // Side match result for this player: "Won best ball with Mike" / "Halved best ball" (once it's settled).
+  const side = data.sideMatchFor(round);
+  const sideTeam = side ? sideTeamOf(side.sm, owner.id) : undefined;
+  const partner = side && sideTeam !== undefined ? side.sm.teams[sideTeam].find((p) => p !== owner.id) : undefined;
+  const partnerName = partner ? (partner === data.me.id ? 'you' : data.playerById(partner)?.name.split(' ')[0] ?? 'partner') : '';
+  const sideChip = !side || side.winner === undefined || sideTeam === undefined ? null
+    : side.winner === 'halved' ? `Halved best ball with ${partnerName}`
+      : side.winner === sideTeam ? `Won best ball with ${partnerName}` : `Lost best ball with ${partnerName}`;
 
   return (
     <View style={styles.card}>
@@ -214,6 +223,13 @@ export function FeedCard({ post }: { post: FeedPost }) {
         </View>
 
         <RoundStrip results={summary.results} />
+
+        {sideChip ? (
+          <View style={styles.sideChip}>
+            <Icon name="trophy" size={13} color={colors.gold} />
+            <Text style={styles.sideChipText}>{sideChip}</Text>
+          </View>
+        ) : null}
 
         {quickStats(summary).length ? <InlineStats items={quickStats(summary)} /> : null}
 
@@ -266,6 +282,8 @@ export function FeedCard({ post }: { post: FeedPost }) {
 }
 
 const styles = themed(() => StyleSheet.create({
+  sideChip: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', backgroundColor: colors.tint, borderRadius: radius.pill, paddingVertical: 4, paddingHorizontal: 10 },
+  sideChipText: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.fairway },
   avatar: { alignItems: 'center', justifyContent: 'center' },
   avatarText: { fontFamily: fonts.bodySemibold, color: colors.cream, letterSpacing: 0.5 },
   stripLegend: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },

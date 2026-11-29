@@ -18,6 +18,7 @@ import { todayISO } from '@/lib/format';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import type { AppSnapshot, EventRoundChanges, NewEvent, NewEventRound, ProfileChanges, Repository, SyncNotice, SyncStatus } from './repository';
+import type { SideMatch } from '@/domain/sideMatch';
 
 // ── Row shapes (only the columns we read) ───────────────────────────────────
 
@@ -206,6 +207,7 @@ export class SupabaseRepository implements Repository {
   private outbox: OutboxOp[] = [];
   private outboxReady: Promise<void> | null = null;
   private flushing = false;
+  private flushRun: Promise<void> | null = null;
   private failing = false;
   private retryMs = 5_000;
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
@@ -349,6 +351,7 @@ export class SupabaseRepository implements Repository {
       eventMembers,
       eventRounds,
       eventMatches,
+      sideMatches: await this.loadSideMatches(),
     };
     this.reapplyOutbox();
     if (this.outbox.length) void this.flushOutbox();
@@ -465,8 +468,20 @@ export class SupabaseRepository implements Repository {
    */
   async flushOutbox(): Promise<void> {
     await this.readOutbox();
-    if (this.flushing || !this.outbox.length) return;
+    // Already uploading: wait for that run instead of returning early (callers like setSideMatch need the queued
+    // rounds on the server before they write).
+    if (this.flushing) return this.flushRun ?? undefined;
+    if (!this.outbox.length) return;
     this.flushing = true;
+    this.flushRun = this.runFlush();
+    try {
+      await this.flushRun;
+    } finally {
+      this.flushRun = null;
+    }
+  }
+
+  private async runFlush(): Promise<void> {
     if (this.retryTimer) { clearTimeout(this.retryTimer); this.retryTimer = null; }
     try {
       while (this.outbox.length) {
@@ -516,9 +531,36 @@ export class SupabaseRepository implements Repository {
     };
     // Everyone can edit every card while playing, so the server's copy wins; the play screen keeps its own unsaved
     // edits on top until they're saved.
-    this.snap = { ...snap, rounds: merge(snap.rounds, true), friendRounds: merge(snap.friendRounds, false) };
+    // The group's side match too, so a change on one phone shows on the others.
+    const side = await this.loadSideMatches(groupKey);
+    const sideMatches = [...snap.sideMatches.filter((x) => x.groupKey !== groupKey), ...side];
+    this.snap = { ...snap, rounds: merge(snap.rounds, true), friendRounds: merge(snap.friendRounds, false), sideMatches };
     this.reapplyOutbox();
     return this.snap;
+  }
+
+  /** Side matches you can see (or one group's). Tolerant: no table yet (migration not applied) = none. */
+  private async loadSideMatches(groupKey?: string): Promise<SideMatch[]> {
+    let q = this.db.from('side_matches').select('group_key, format, basis, team_a, team_b, created_by');
+    if (groupKey) q = q.eq('group_key', groupKey);
+    const { data, error } = await q;
+    if (error || !data) return [];
+    return (data as { group_key: string; format: SideMatch['format']; basis: SideMatch['basis']; team_a: string[]; team_b: string[]; created_by: string }[])
+      .map((r) => ({ groupKey: r.group_key, format: r.format, basis: r.basis, teams: [[r.team_a[0], r.team_a[1]], [r.team_b[0], r.team_b[1]]], createdBy: r.created_by }));
+  }
+
+  async setSideMatch(sm: SideMatch) {
+    // The database only accepts a side match on a group you have a round in: upload any queued rounds first.
+    await this.flushOutbox();
+    await this.must(this.db.from('side_matches').upsert({
+      group_key: sm.groupKey, format: sm.format, basis: sm.basis, team_a: sm.teams[0], team_b: sm.teams[1], updated_at: new Date().toISOString(),
+    }), 'save side match');
+    if (this.snap) this.patch({ sideMatches: [...this.snap.sideMatches.filter((x) => x.groupKey !== sm.groupKey), { ...sm, createdBy: sm.createdBy ?? this.userId }] });
+  }
+
+  async removeSideMatch(groupKey: string) {
+    await this.must(this.db.from('side_matches').delete().eq('group_key', groupKey), 'remove side match');
+    if (this.snap) this.patch({ sideMatches: this.snap.sideMatches.filter((x) => x.groupKey !== groupKey) });
   }
 
   private patch(next: Partial<AppSnapshot>) {
