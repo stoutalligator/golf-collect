@@ -39,9 +39,4 @@ The light-background emblem (generate on flat magenta; Claude keys it). `npm run
 
 - [ ] `assets/art/brand/splash.png`
 
-  ```text
-  The light-background brand emblem from the reference image (forest-green shield with a golf flag on a hill, pines and mountains inside, gold laurels either side), centered, filling about 80% of the square. No text, no letters.
-  The background is a perfectly flat, solid pure magenta (#FF00FF) with no shadow, gradient or texture.
-  Avoid: any text other than what is specified, app names, real golf course logos or trademarks, photorealism, 3D render look, neon or saturated greens, pure white background, people, watermark, signature.
-  ```
-
+*Prompts: see [brand/brand.md#splash-image](../_prompts/brand/brand.md#splash-image) (run `npm run art:prompts`).*

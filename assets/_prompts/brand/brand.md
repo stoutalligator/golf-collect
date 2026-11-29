@@ -48,6 +48,9 @@ An app icon: a deep forest green (#1F3D2F) square with a subtle paper texture an
 
 The brief logo iOS shows before the app loads (on cream), right before the painted splash fades in.
 
+**2026-11-29:** now the engraved tree-and-flag mark (the new app icon's artwork), made from the supplied transparent mark rather than generated: forest green on the light launch screen, and cream in `splash-dark.png` for the dark launch screen (#121915). The shield prompt below is kept for reference.
+
+- **Save as:** `assets/art/brand/splash-dark.png` (dark launch screen)
 - **Save as:** `assets/art/brand/splash.png`
 - **Size:** 1024×1024 PNG. Generate on **solid magenta (#FF00FF)**; shown 200 pt wide centered on cream.
 

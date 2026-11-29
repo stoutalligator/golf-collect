@@ -237,7 +237,7 @@ function sync() {
   writeFileSync(registryFile, lines.join('\n'));
 
   // App icon + splash are read by app.json from assets/images.
-  for (const [from, to] of [['brand/app-icon.png', 'assets/images/icon.png'], ['brand/splash.png', 'assets/images/splash-icon.png']]) {
+  for (const [from, to] of [['brand/app-icon.png', 'assets/images/icon.png'], ['brand/splash.png', 'assets/images/splash-icon.png'], ['brand/splash-dark.png', 'assets/images/splash-icon-dark.png']]) {
     if (existsSync(join(artDir, from))) {
       copyFileSync(join(artDir, from), join(root, to));
       console.log(`Copied assets/art/${from} → ${to}`);

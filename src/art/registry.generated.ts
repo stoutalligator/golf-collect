@@ -44,6 +44,7 @@ export const ART_REGISTRY = {
   'brand/app-icon': require('../../assets/art/brand/app-icon.png'),
   'brand/emblem-on-dark': require('../../assets/art/brand/emblem-on-dark.png'),
   'brand/emblem': require('../../assets/art/brand/emblem.png'),
+  'brand/splash-dark': require('../../assets/art/brand/splash-dark.png'),
   'brand/splash-scene': require('../../assets/art/brand/splash-scene.png'),
   'brand/splash': require('../../assets/art/brand/splash.png'),
   'collectibles/frames/bag-tag': require('../../assets/art/collectibles/frames/bag-tag.png'),
