@@ -222,7 +222,7 @@ export function FeedCard({ post }: { post: FeedPost }) {
               {earned.items.slice(0, 3).map((i) => (
                 <Collectible key={i.def.id} courseId={course.id} region={course.region} kind={i.def.kind} id={i.def.id} label={shortCourseName(course.name)} size={40} />
               ))}
-              {earned.badges.slice(0, 2).map((b) => <Badge key={b.def.id} id={b.def.id} name={b.def.name} size={40} />)}
+              {earned.badges.slice(0, 2).map((b) => <Badge key={b.def.id} id={b.def.id} name={b.def.name} tier={b.tier} size={40} />)}
             </View>
             <Text style={styles.earnedText} numberOfLines={2}>
               <Text style={styles.earnedLead}>{isMe ? 'You earned ' : 'Earned '}</Text>

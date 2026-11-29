@@ -92,7 +92,7 @@ export function ProfileView({ pd, headerRight, children }: { pd: PlayerData; hea
                   <View style={styles.caseRow}>
                     {badges.map((b) => (
                       <Tap key={b.def.id} onPress={() => router.push(`/achievement/${b.def.id}`)} scaleTo={0.92} accessibilityRole="button" accessibilityLabel={b.def.name} style={styles.badgeCell}>
-                        <Badge id={b.def.id} name={b.def.name} sim={b.def.track === 'sim'} size={60} />
+                        <Badge id={b.def.id} name={b.def.name} sim={b.def.track === 'sim'} tier={b.tier} size={60} />
                         <Text style={styles.badgeName} numberOfLines={1}>{b.def.name}</Text>
                       </Tap>
                     ))}

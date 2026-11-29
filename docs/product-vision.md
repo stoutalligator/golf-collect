@@ -104,7 +104,7 @@ Possible design:
 - Different tiers or treatments based on performance at that course.
 - A visual collection that users can browse and feel proud of completing.
 
-Illustrative tiers could include bronze, silver, gold, or platinum. The exact scoring thresholds should be configurable and tested rather than hard-coded as universal standards.
+Illustrative tiers could include bronze, silver, gold, or diamond. The exact scoring thresholds should be configurable and tested rather than hard-coded as universal standards.
 
 A user's course page could bring together:
 

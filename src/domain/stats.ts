@@ -40,6 +40,8 @@ export interface RoundSummary {
   bogeys: number;
   doublesPlus: number;
   results: HoleResult[];
+  /** Everyone on the card (you plus tagged players). */
+  players: number;
 }
 
 export function deriveGir(score: HoleScore, par: number): boolean | undefined {
@@ -81,6 +83,7 @@ export function summarizeRound(round: Round, layout: HoleLayout, playerId: strin
 
   return {
     roundId: round.id,
+    players: round.playerIds.length,
     kind: round.format === 'scramble' ? 'scramble' : round.kind,
     courseId: round.courseId,
     date: round.date,

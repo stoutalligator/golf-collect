@@ -21,7 +21,7 @@ export interface EarnedTier {
   roundId: string;
 }
 
-const TIER_ORDER: Tier[] = ['bronze', 'silver', 'gold', 'platinum'];
+const TIER_ORDER: Tier[] = ['bronze', 'silver', 'gold', 'diamond'];
 export const tierRank = (t: Tier) => TIER_ORDER.indexOf(t);
 
 function meetsTier(rule: TierRule, s: RoundSummary): boolean {

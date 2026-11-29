@@ -36,7 +36,7 @@ Coordinates are in pixels on the 1024 canvas (source of truth: `src/art/frames.j
 
 ## Notes
 
-No scene, no text, no course identity: these frames are shared by every course. Ball-marker tiers must be the same coin with a different rim (Silver: engraved border; Gold: double rim; Platinum: double rim plus a star), so they differ by more than color.
+No scene, no text, no course identity: these frames are shared by every course. Ball-marker tiers must be the same coin with a different rim (Silver: engraved border; Gold: double rim; Diamond: faceted icy rim plus a set diamond), so they differ by more than color.
 
 ## Acceptance checklist
 
@@ -77,10 +77,10 @@ No scene, no text, no course identity: these frames are shared by every course. 
   Avoid: any text other than what is specified, app names, real golf course logos or trademarks, photorealism, 3D render look, neon or saturated greens, pure white background, people, watermark, signature.
   ```
 
-- [ ] `assets/art/collectibles/frames/ball-marker-platinum.png`  (even par or better)
+- [ ] `assets/art/collectibles/frames/ball-marker-diamond.png`  (even par or better)
 
   ```text
-  Same poker-chip ball marker as the reference image, identical size, position, edge inserts and flat magenta (#FF00FF) center and background, but the chip body is lustrous ivory-platinum with a subtle pearlescent sheen and deep forest green edge inserts. The ring band between the center inlay and the edge inserts must stay one smooth, flat, evenly colored surface (the app prints the course name on it): no ridges, grooves, rings, bevels or texture inside the band; trim lines only at its very inner and outer edges. Thin polished platinum trim lines at the inner and outer edges of the band, and one small inlaid star on the outer rim at the top. No text.
+  Same poker-chip ball marker as the reference image, identical size, position, edge inserts and flat magenta (#FF00FF) center and background, but the chip body is icy white-blue with a crisp faceted, diamond-cut sheen that catches the light in small bright facets, and deep forest green edge inserts. The ring band between the center inlay and the edge inserts must stay one smooth, flat, evenly colored surface (the app prints the course name on it): no ridges, grooves, rings, bevels or texture inside the band; trim lines only at its very inner and outer edges. Thin brilliant silver-white trim lines at the inner and outer edges of the band, a ring of tiny pavé-set diamonds along the very outer edge of the chip, and one small brilliant-cut diamond set into the outer rim at the top. Clearly more precious than the gold chip, still restrained and classic, not bling. No text.
   Avoid: any text other than what is specified, app names, real golf course logos or trademarks, photorealism, 3D render look, neon or saturated greens, pure white background, people, watermark, signature.
   ```
 

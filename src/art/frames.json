@@ -1,9 +1,9 @@
 {
-  "_readme": "Layout of each standard collectible frame on its 1024\u00d71024 canvas. The painted frame PNG must leave the `window` TRANSPARENT: the app draws the region vignette underneath it, then the course name on top in `label`. Shared by the app, the vector placeholders and `npm run art:specs`. Ball markers are poker chips: the course name runs around the ring (`label.type: ring`), top arc = name, bottom arc = town \u00b7 state.",
+  "_readme": "Layout of each standard collectible frame on its 1024×1024 canvas. The painted frame PNG must leave the `window` TRANSPARENT: the app draws the region vignette underneath it, then the course name on top in `label`. Shared by the app, the vector placeholders and `npm run art:specs`. Ball markers are poker chips: the course name runs around the ring (`label.type: ring`), top arc = name, bottom arc = town · state.",
   "canvas": 1024,
   "frames": {
     "ball-marker": {
-      "_measured": "2026-11-25 from the painted chips: hole radius 287-291, ring band 320-390 (inserts start at ~390)",
+      "_measured": "2026-11-25 from the painted chips: hole radius 287-291, ring band 320-390 (inserts start at ~390); diamond chip (2026-11-29, v2): flat teal band 315-405, 6 o'clock gem starts ~381, so its bottom line sits at 364 for clearance",
       "window": {
         "type": "circle",
         "cx": 512,
@@ -22,8 +22,10 @@
         "color": "#F2E6CF",
         "colorByTier": {
           "silver": "#1F3D2F",
-          "gold": "#1F3D2F",
-          "platinum": "#1F3D2F"
+          "gold": "#1F3D2F"
+        },
+        "rBottomByTier": {
+          "diamond": 364
         },
         "font": "body"
       }

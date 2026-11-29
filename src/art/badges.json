@@ -98,6 +98,87 @@
       "maxWidth": 468,
       "maxFontSize": 59,
       "color": "#F2E6CF"
+    },
+    "break-70": {
+      "label": false
+    },
+    "red-number": {
+      "label": false
+    },
+    "clean-card": {
+      "label": false
+    },
+    "hole-in-one": {
+      "label": false
+    },
+    "eagle": {
+      "label": false
+    },
+    "back-to-back": {
+      "label": false
+    },
+    "birdie-hat-trick": {
+      "label": false
+    },
+    "hot-putter": {
+      "label": false
+    },
+    "fairway-finder": {
+      "label": false
+    },
+    "sandman": {
+      "label": false
+    },
+    "home-turf": {
+      "label": false
+    },
+    "four-seasons": {
+      "label": false
+    },
+    "full-foursome": {
+      "label": false
+    },
+    "century-club": {
+      "label": false
+    },
+    "sim-ace": {
+      "label": false
+    },
+    "albatross": {
+      "label": false
+    },
+    "snowman": {
+      "label": false
+    },
+    "four-putt-club": {
+      "label": false
+    },
+    "iron-man": {
+      "label": false
+    },
+    "comeback-kid": {
+      "label": false
+    },
+    "secret": {
+      "label": false
+    },
+    "pressure-makes-diamonds": {
+      "label": false
+    },
+    "choke-artist": {
+      "label": false
+    },
+    "bunker-boy": {
+      "label": false
+    },
+    "pars": {
+      "label": false
+    },
+    "birdies": {
+      "label": false
+    },
+    "eagles": {
+      "label": false
     }
   }
 }

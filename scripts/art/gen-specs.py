@@ -47,7 +47,7 @@ GEN = {
 }
 EXPORT_OPAQUE = 'PNG, sRGB, 8-bit per channel, **no alpha channel** (flatten onto the background)'
 EXPORT_ALPHA = 'PNG-32, sRGB, 8-bit per channel **with alpha**: transparent background (and transparent window for frames). No white halo at the edges.'
-TIERS = ('bronze', 'silver', 'gold', 'platinum')
+TIERS = ('bronze', 'silver', 'gold', 'diamond')
 BADGES = [('break-100', 'Break 100'), ('break-90', 'Break 90'), ('break-80', 'Break 80'), ('first-birdie', 'First Birdie'),
           ('100-birdies', '100 Birdies'), ('course-explorer', 'Course Explorer'), ('state-traveler', 'State Traveler'),
           ('golf-traveler', 'Golf Traveler'), ('parks-and-links', 'Parks & Links'), ('course-collector', 'Course Collector'),
@@ -152,14 +152,14 @@ SPECS = [
     dict(slug='collectible-frames', gen=GEN['square'], export=EXPORT_ALPHA, maxsize='≤ 600 KB each', title='Standard collectible frames', group='Collectibles', prompt='collectibles/frames.md',
          replaces='The vector collectibles. The app layers the region vignette **under** the frame and draws the course name **on top**.',
          files=[('assets/art/collectibles/frames/ball-marker.png', 'untiered: play a round')]
-               + [(f'assets/art/collectibles/frames/ball-marker-{t}.png', {'bronze': 'break 100', 'silver': 'break 90', 'gold': 'break 80', 'platinum': 'even par or better'}[t]) for t in TIERS]
+               + [(f'assets/art/collectibles/frames/ball-marker-{t}.png', {'bronze': 'break 100', 'silver': 'break 90', 'gold': 'break 80', 'diamond': 'even par or better'}[t]) for t in TIERS]
                + [(f'assets/art/collectibles/frames/{k}.png', '') for k in ('pitch-marker', 'patch', 'bag-tag', 'pin')],
          canvas='1024 × 1024 px', fmt='PNG with **transparent** background **and a transparent window**',
          shown=[('Collection grid', '118 pt', shot('06-collection', '06 Collection')), ('Course detail row', '78 pt', shot('04-course-detail', '04 Course detail')),
                 ('Collectible detail', '230 pt; tier row 58 pt', shot('07-collectible-detail', '07 Collectible detail'))],
          safe='\n'.join(f'- **{k}**: {window_text(k)}' for k in ('ball-marker', 'pitch-marker', 'patch', 'bag-tag', 'pin'))
               + '\n\nCoordinates are in pixels on the 1024 canvas (source of truth: `src/art/frames.json`). If your painted frame ends up slightly different, adjust the JSON to match the art rather than repainting.',
-         extra='No scene, no text, no course identity: these frames are shared by every course. Ball-marker tiers must be the same coin with a different rim (Silver: engraved border; Gold: double rim; Platinum: double rim plus a star), so they differ by more than color.',
+         extra='No scene, no text, no course identity: these frames are shared by every course. Ball-marker tiers must be the same coin with a different rim (Silver: engraved border; Gold: double rim; Diamond: faceted icy rim plus a set diamond), so they differ by more than color.',
          checks=['The window is truly transparent (check on a dark background).', 'The label areas (patch banner, lower bag tag) are blank.',
                  'All five ball markers line up exactly (same size and position).']),
     dict(slug='badge', gen=GEN['square'], export=EXPORT_ALPHA, maxsize='≤ 500 KB each', title='Achievement badges', group='Badges', prompt='badges/badges.md', replaces='The vector shield badges.',

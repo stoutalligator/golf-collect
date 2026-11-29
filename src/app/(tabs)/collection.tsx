@@ -54,7 +54,7 @@ export default function Collection() {
         <Shelf title="Badges" count={`${badgesEarned.length}/${badges.length}`} onOpen={() => router.push('/achievements')}>
           {badgesEarned.map((b) => (
             <Tap key={b.def.id} onPress={() => router.push(`/achievement/${b.def.id}`)} scaleTo={0.94} accessibilityRole="button" accessibilityLabel={b.def.name} style={styles.item}>
-              <Badge id={b.def.id} name={b.def.name} sim={b.def.track === 'sim'} size={84} />
+              <Badge id={b.def.id} name={b.def.name} sim={b.def.track === 'sim'} tier={b.tier} size={84} />
               <Text style={styles.itemName} numberOfLines={1}>{b.def.name}</Text>
             </Tap>
           ))}

@@ -7,11 +7,12 @@ import { Icon } from '@/components/icons';
 import { Animated, popIn, Tap } from '@/components/motion';
 import { Avatar } from '@/components/social';
 import { Card, Empty, IconButton, ProgressBar } from '@/components/ui';
+import { tierLine, tierName } from '@/domain/achievements';
 import { formatDate } from '@/lib/format';
 import { useAppData } from '@/state/app-data';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
 
-const CATEGORY = { game: 'Scoring', courses: 'Travel', collection: 'Collecting', sim: 'Simulator' } as const;
+const CATEGORY = { career: 'Career', game: 'Scoring', courses: 'Travel', collection: 'Collecting', sim: 'Simulator', secret: 'Secret' } as const;
 
 export default function AchievementDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -21,6 +22,8 @@ export default function AchievementDetail() {
   if (!a) return <Empty title="Badge not found" body="" />;
   const round = a.earnedRoundId ? data.roundById(a.earnedRoundId) : undefined;
   const friends = data.friends.map((f) => ({ f, s: data.playerData(f.id)?.achievements.find((x) => x.def.id === id) }));
+  // A secret badge you haven't earned stays a mystery (friends who have it are still listed).
+  const hidden = !!a.def.secret && !a.earned;
 
   return (
     <View style={styles.root}>
@@ -30,16 +33,36 @@ export default function AchievementDetail() {
         </View>
         <View style={styles.glow} />
         <Animated.View entering={popIn(0, { from: 0.9, duration: 420 })}>
-          <Badge id={a.def.id} name={a.def.name} sim={a.def.track === 'sim'} earned={a.earned} size={200} />
+          {hidden ? <Badge id="secret" name="?" earned={false} size={200} /> : <Badge id={a.def.id} name={a.def.name} sim={a.def.track === 'sim'} earned={a.earned} tier={a.tier} size={200} />}
         </Animated.View>
       </View>
 
       <ScrollView style={styles.sheet} contentContainerStyle={styles.sheetContent}>
-        <Text style={styles.title}>{a.def.name}</Text>
+        <Text style={styles.title}>{hidden ? 'Secret badge' : a.def.name}</Text>
         <Text style={styles.subtitle}>{CATEGORY[a.def.category]} badge{a.def.track === 'sim' ? ' · sim track' : ''}</Text>
-        <Text style={styles.body}>{a.def.description}</Text>
+        <Text style={styles.body}>{hidden ? 'Hidden until you earn it. It happens on the course, so keep playing.' : a.def.description}</Text>
 
-        {a.earned ? (
+        {a.def.tiers ? (
+          // Tier ladder: each tier with the date it was reached, then the running count toward the next.
+          <Card style={styles.progress}>
+            <View style={styles.progressHead}>
+              <Text style={styles.progressLabel}>{a.tier ? tierName(a.tier).toUpperCase() : 'NOT YET RANKED'}</Text>
+              <Text style={styles.progressValue}>{tierLine(a)}</Text>
+            </View>
+            <ProgressBar value={Math.min(a.current, a.target)} max={a.target} />
+            {a.def.tiers.map((t) => {
+              const reached = a.tierRounds?.[t.tier];
+              return (
+                <View key={t.tier} style={styles.tierRow}>
+                  <Badge id={a.def.id} name={a.def.name} earned={!!reached} tier={t.tier} size={30} />
+                  <Text style={[styles.tierName, !reached && { color: colors.inkMuted }]}>{tierName(t.tier)}</Text>
+                  <Text style={styles.tierAt}>{t.at.toLocaleString('en-US')}</Text>
+                  <Text style={styles.tierWhen}>{reached ? formatDate(reached.date) : '—'}</Text>
+                </View>
+              );
+            })}
+          </Card>
+        ) : a.earned ? (
           <Card style={styles.earned} onPress={round ? () => router.push(`/round/${round.id}`) : undefined}>
             <Icon name="check" size={18} color={colors.fairway} strokeWidth={2.2} />
             <View style={{ flex: 1 }}>
@@ -48,7 +71,7 @@ export default function AchievementDetail() {
             </View>
             {round ? <Icon name="chevron-right" size={16} color={colors.inkMuted} /> : null}
           </Card>
-        ) : (
+        ) : hidden ? null : (
           <Card style={styles.progress}>
             <View style={styles.progressHead}>
               <Text style={styles.progressLabel}>PROGRESS</Text>
@@ -65,9 +88,9 @@ export default function AchievementDetail() {
               <Avatar player={f} size={32} />
               <Text style={styles.friendName}>{f.name}</Text>
               {s?.earned ? (
-                <Text style={styles.friendHave}>Earned {s.earnedOn ? formatDate(s.earnedOn) : ''}</Text>
+                <Text style={styles.friendHave}>{s.def.tiers ? tierLine(s) : `Earned ${s.earnedOn ? formatDate(s.earnedOn) : ''}`}</Text>
               ) : (
-                <Text style={styles.friendProgress}>{s ? `${s.current}/${s.target}` : '—'}</Text>
+                <Text style={styles.friendProgress}>{hidden ? 'Not yet' : s ? `${s.current}/${s.target}` : '—'}</Text>
               )}
             </Tap>
           ))}
@@ -78,6 +101,10 @@ export default function AchievementDetail() {
 }
 
 const styles = themed(() => StyleSheet.create({
+  tierRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingTop: space.sm },
+  tierName: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.ink },
+  tierAt: { width: 56, ...type.caption, color: colors.inkMuted, textAlign: 'right', fontVariant: ['tabular-nums'] },
+  tierWhen: { width: 92, ...type.caption, color: colors.inkMuted, textAlign: 'right' },
   root: { flex: 1, backgroundColor: colors.cream },
   stage: { height: 320, backgroundColor: colors.cream, alignItems: 'center', justifyContent: 'center' },
   topRow: { position: 'absolute', left: space.lg, right: space.lg, flexDirection: 'row', zIndex: 2 },

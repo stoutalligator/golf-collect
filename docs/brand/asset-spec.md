@@ -96,10 +96,10 @@ isolated on a transparent background, object fills ~85% of the frame.
 | **Bronze** | Break 100 | `warm antique bronze coin rim, matte enamel, light patina` |
 | **Silver** | Break 90 | `polished sterling silver rim, fine engraved line border, cool satin finish` |
 | **Gold** | Break 80 | `bright polished gold double rim, fine engraved border, glossy enamel` |
-| **Platinum** | Even par or better | `brilliant platinum double rim, pearlescent sheen, engraved laurel border, small star` |
+| **Diamond** | Even par or better | `icy white-blue faceted, diamond-cut sheen, ring of tiny pavé diamonds on the outer edge, one small brilliant-cut diamond at the top` |
 
 - **The scene is identical across tiers.** Generate the untiered marker first, then make each tier by editing it (img2img) so the scene doesn't drift.
-- Tiers must be told apart without color: the engraved border (Silver), double rim (Gold), and star (Platinum) also survive color blindness and small sizes.
+- Tiers must be told apart without color: the engraved border (Silver), double rim (Gold), and set diamond (Diamond) also survive color blindness and small sizes.
 
 ### Per-course collectibles
 

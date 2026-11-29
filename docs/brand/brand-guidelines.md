@@ -132,7 +132,7 @@ Paper grain, wear and engraving are for the **keepsake scorecard and collectible
 | **Course detail** | Hero, back + bookmark. Name + engraved tree, location, description. List rows: **Log a Round**, **View Scorecards**. A "Course Collectibles" carousel. |
 | **Scorecard** | Fairway header (back · "Scorecard"). A paper card with an engraving at the top and bottom, the course name in italic, Out/In grids, highlighted score cells, and "Total *76 (+4)*". |
 | **My Collection** | Search icon. Chips: All · Bag Tags · Markers · Patches · Pins. A two-column grid of items on cream tiles. |
-| **Collectible detail** | The item shown large on a fairway backdrop, a title like "Course Patch", "Course Collectible · Patch", a description, and **Your Tier** (Bronze · Silver · Gold · Platinum) on the **ball marker only**; achievement items (patch, pitch marker, bag tag, pin) show how they were earned, with no tiers. |
+| **Collectible detail** | The item shown large on a fairway backdrop, a title like "Course Patch", "Course Collectible · Patch", a description, and **Your Tier** (Bronze · Silver · Gold · Diamond) on the **ball marker only**; achievement items (patch, pitch marker, bag tag, pin) show how they were earned, with no tiers. |
 | **Achievements** | Chips: All · Game · Courses · Collection. Rows: shield badge, title, rule, gold progress bar, x / y, and a check when earned. |
 | **Courses** | Search field. Chips: All · Played · Wishlist. Rows: landscape thumbnail, name, town, and a played check circle. |
 | **Rounds** | Chips (All · Scorecards · Stats on the board; we add a **Sim** chip for the separate sim track). Rows: thumbnail, course, date · score (+to-par). |

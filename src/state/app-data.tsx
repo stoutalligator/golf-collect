@@ -35,6 +35,7 @@ export interface PlayerData {
 export interface RoundEarnings {
   tier: { tier: Tier } | null;
   items: ItemState[];
+  /** Badges earned this round; tiered counters that reached a new tier here carry it as `tier`. */
   badges: AchievementState[];
   total: number;
 }
@@ -222,6 +223,12 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       if (layout) summaries.set(r.id, summarizeRound(r, layout, roundOwner(r)));
     }
 
+    // Everyone's completed, non-scramble rounds in a round's group (for group badges like Choke Artist).
+    const groupOf = (roundId: string) => {
+      const r = roundMap.get(roundId);
+      return r ? roundGroup(r).map((x) => summaries.get(x.id)).filter((s): s is RoundSummary => !!s && s.isComplete && s.kind === 'course') : [];
+    };
+
     const buildPlayer = (player: Player): PlayerData => {
       const rounds = allRounds.filter((r) => roundOwner(r) === player.id).sort(byNewest);
       // Scrambles are shown but never counted: no stats, collectibles, badges or handicap.
@@ -242,7 +249,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         courseStats: careerStats(done.filter((s) => s.kind === 'course')),
         simStats: careerStats(done.filter((s) => s.kind === 'sim')),
         collections,
-        achievements: evaluateAchievements(ACHIEVEMENTS, done, { courses: snap.courses, simCourses: snap.simCourses, tiers: TIERS, setFor: collectiblesForCourse }),
+        achievements: evaluateAchievements(ACHIEVEMENTS, done, { courses: snap.courses, simCourses: snap.simCourses, tiers: TIERS, setFor: collectiblesForCourse, groupOf }),
         handicap: handicapIndex([...differentials.values()]),
         differentials,
         coursesPlayed: cols.filter((c) => c.played).length,
@@ -258,7 +265,12 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       const col = pd && round.kind === 'course' ? pd.collections.get(round.courseId) : undefined;
       const tier = col?.tier?.roundId === round.id ? { tier: col.tier.tier } : null;
       const items = col?.items.filter((i) => i.roundId === round.id && !(tier && i.def.kind === 'ball-marker')) ?? [];
-      const badges = pd?.achievements.filter((a) => a.earnedRoundId === round.id) ?? [];
+      const badges = (pd?.achievements ?? []).flatMap((a): AchievementState[] => {
+        if (!a.def.tiers) return a.earnedRoundId === round.id ? [a] : [];
+        // Tiered counter: the highest tier this round reached, if any (shown as that tier, not today's).
+        const hit = a.def.tiers.filter((t) => a.tierRounds?.[t.tier]?.roundId === round.id).pop();
+        return hit ? [{ ...a, tier: hit.tier }] : [];
+      });
       return { tier, items, badges, total: items.length + badges.length + (tier ? 1 : 0) };
     };
 

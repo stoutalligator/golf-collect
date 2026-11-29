@@ -190,7 +190,8 @@ const CHIPS: Record<RimTier, { body: string; insert: string; band: string; text:
   bronze: { body: '#7A4A24', insert: '#F2E6CF', band: '#5E3819', text: '#F2E6CF' },
   silver: { body: '#8E989D', insert: '#FFFFFF', band: '#6F797E', text: '#FFFFFF' },
   gold: { body: '#B8902F', insert: '#1F3D2F', band: '#8E6B1E', text: '#FFF4D6' },
-  platinum: { body: '#DDE4E7', insert: '#1F3D2F', band: '#B5C1C6', text: '#1F3D2F' },
+  // Diamond: icy, faceted white-blue with a cut-gem mark (the top tier, even par or better).
+  diamond: { body: '#E3F1F7', insert: '#1F3D2F', band: '#B7D6E4', text: '#1F3D2F' },
 };
 
 /** Ring text on a circle: top arc reads left→right over the top; bottom arc reads upright under the bottom. */
@@ -203,12 +204,12 @@ export function ringPaths(cx: number, cy: number, rTop: number, rBottom: number)
 
 /** Fixed finish for non-tiered collectibles (patch, pitch marker, bag tag, pin). */
 const BRASS: [string, string, string] = ['#80602A', '#C7A35C', '#ECD7A2'];
-const RIMS: Record<RimTier, [string, string, string]> = {
+export const RIMS: Record<RimTier, [string, string, string]> = {
   base: ['#5F625D', '#A6A9A2', '#D4D6CF'],
   bronze: ['#7E5226', '#C99558', '#E8C28A'],
   silver: ['#7C8790', '#D7DFE4', '#F5F8FA'],
   gold: ['#9C6C12', '#E2B649', '#F8E3A0'],
-  platinum: ['#6F7F8A', '#E4ECF0', '#FFFFFF'],
+  diamond: ['#5B8DA3', '#CFE9F3', '#FFFFFF'],
 };
 
 /** Vector collectible. If a painted region `vignette` is given, it fills the window instead of the vector scene. */
@@ -274,7 +275,7 @@ export function CollectibleArt({ item, tier = 'base', courseId, label, sublabel,
             <Circle cx="60" cy="60" r="53" stroke="#000" strokeOpacity="0.18" strokeWidth="1" fill="none" />
             <Circle cx="60" cy="60" r="42" fill={c.band} />
             {tier !== 'base' && <Circle cx="60" cy="60" r="41.2" stroke={c.insert} strokeWidth="0.8" fill="none" />}
-            {(tier === 'gold' || tier === 'platinum') && <Circle cx="60" cy="60" r="32.6" stroke={c.insert} strokeWidth="0.8" fill="none" />}
+            {(tier === 'gold' || tier === 'diamond') && <Circle cx="60" cy="60" r="32.6" stroke={c.insert} strokeWidth="0.8" fill="none" />}
             {scene(`${idp}c`, 0, 32, 120, [27, 27, 66, 66])}
             <Circle cx="60" cy="60" r="31.5" stroke={c.band} strokeWidth="1.4" fill="none" />
             <SvgText fontSize={fit(text, 58, 5.6)} fontFamily={fonts.bodyBold} fill={c.text} letterSpacing={0.6} textAnchor="middle">
@@ -285,7 +286,7 @@ export function CollectibleArt({ item, tier = 'base', courseId, label, sublabel,
                 <TextPath href={`#${idp}rb`} startOffset="50%">{sublabel.toUpperCase()}</TextPath>
               </SvgText>
             ) : null}
-            {tier === 'platinum' && <Path d="M60 9.5 l1.6 3.4 3.7.4-2.8 2.5.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.8-2.5 3.7-.4Z" fill="#1F3D2F" />}
+            {tier === 'diamond' && <Path d="M57.4 9.4 h5.2 l2.6 3.1 -5.2 6.4 -5.2 -6.4 Z M54.8 12.5 h10.4 M58.2 9.4 l-0.8 3.1 2.6 6.4 2.6 -6.4 -0.8 -3.1" fill="#1F3D2F" stroke="#E3F1F7" strokeWidth="0.5" strokeLinejoin="round" />}
           </G>
         );
       })()}

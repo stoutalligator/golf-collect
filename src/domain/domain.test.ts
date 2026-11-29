@@ -4,7 +4,7 @@ import { ACHIEVEMENTS, COLLECTIBLES, collectiblesForCourse, TIERS } from '@/data
 import seed from '@/data/seed/courses.ct.json';
 import { generateSampleRounds, ME } from '@/data/sample/generate';
 
-import { evaluateAchievements } from './achievements';
+import { evaluateAchievements, tierLine } from './achievements';
 import { collectiblesFor, courseCollection, courseTier } from './collection';
 import { careerStats, deriveGir, summarizeRound } from './stats';
 import type { Course, HoleScore, Round } from './types';
@@ -86,7 +86,7 @@ describe('collection', () => {
     [29, 'bronze'], // 99
     [19, 'silver'], // 89
     [9, 'gold'], // 79
-    [0, 'platinum'], // 70 = even par
+    [0, 'diamond'], // 70 = even par
   ])('tier for %i over par', (over, tier) => {
     expect(courseTier([at(over, 'a', '2026-05-01')], TIERS)?.tier ?? null).toBe(tier);
   });
@@ -152,6 +152,115 @@ describe('achievements', () => {
     const states = evaluateAchievements(ACHIEVEMENTS, [sim], ctx);
     expect(states.find((s) => s.def.id === 'break-80')!.earned).toBe(false);
     expect(states.find((s) => s.def.id === 'sim-break-80')!.earned).toBe(true);
+  });
+
+  const earnedIds = (rounds: Round[]) =>
+    new Set(evaluateAchievements(ACHIEVEMENTS, rounds.map((r) => sum(r)), ctx).filter((x) => x.earned).map((x) => x.def.id));
+  const pars = keney.holes.map((h) => h.par);
+  const card = (edit: (strokes: number[]) => void) => { const st = [...pars]; edit(st); return st; };
+  const par3 = pars.indexOf(3);
+  const par4 = pars.indexOf(4);
+
+  it('hole badges: hole in one, eagle, albatross, snowman, four-putt', () => {
+    const ace = earnedIds([makeRound({ strokes: card((s) => { s[par3] = 1; }) })]);
+    expect(ace.has('hole-in-one') && ace.has('eagle')).toBe(true); // an ace on a par 3 is also an eagle
+    expect(ace.has('albatross')).toBe(false);
+    const alba = earnedIds([makeRound({ strokes: card((s) => { s[par4] = 1; }) })]);
+    expect(alba.has('albatross')).toBe(true);
+    expect(earnedIds([makeRound({ strokes: card((s) => { s[par4] = 8; }) })]).has('snowman')).toBe(true);
+    const putts = makeRound({ holeScores: pars.map((p, i) => ({ strokes: i === 0 ? p + 2 : p, putts: i === 0 ? 4 : 2 })) });
+    expect(earnedIds([putts]).has('four-putt-club')).toBe(true);
+  });
+
+  it('round badges: birdie streaks, clean card, under par, comeback', () => {
+    const two = earnedIds([makeRound({ strokes: card((s) => { s[0] -= 1; s[1] -= 1; s[5] += 1; }) })]);
+    expect(two.has('back-to-back')).toBe(true);
+    expect(two.has('birdie-hat-trick')).toBe(false);
+    expect(two.has('clean-card')).toBe(false); // the bogey on hole 6
+    const clean = earnedIds([makeRound({ strokes: card((s) => { s[0] -= 1; s[1] -= 1; s[2] -= 1; }) })]);
+    expect(clean.has('birdie-hat-trick') && clean.has('clean-card') && clean.has('red-number')).toBe(true);
+    // Front +7, back +1: six strokes better coming home.
+    const comeback = earnedIds([makeRound({ strokes: card((s) => { for (let i = 0; i < 7; i++) s[i] += 1; s[9] += 1; }) })]);
+    expect(comeback.has('comeback-kid')).toBe(true);
+  });
+
+  it('only counts putts and fairways when entered on every hole', () => {
+    const allEntered = makeRound({ holeScores: pars.map((p) => ({ strokes: p, putts: p === 3 ? 1 : 1, fairway: p > 3 ? ('hit' as const) : undefined })) });
+    const ids = earnedIds([allEntered]);
+    expect(ids.has('hot-putter') && ids.has('fairway-finder')).toBe(true);
+    const missing = makeRound({ holeScores: pars.map((p, i) => ({ strokes: p, putts: i === 0 ? undefined : 1 })) });
+    expect(earnedIds([missing]).has('hot-putter')).toBe(false);
+  });
+
+  it('career badges: iron man, four seasons, home turf', () => {
+    const sameDay = [makeRound({ id: 'a', date: '2026-07-04' }), makeRound({ id: 'b', date: '2026-07-04' })];
+    expect(earnedIds(sameDay).has('iron-man')).toBe(true);
+    const seasons = ['2026-01-10', '2026-04-10', '2026-07-10', '2026-10-10'].map((date, i) => makeRound({ id: `s${i}`, date }));
+    expect(earnedIds(seasons).has('four-seasons')).toBe(true);
+    expect(earnedIds(seasons.slice(0, 3)).has('four-seasons')).toBe(false);
+    const ten = Array.from({ length: 10 }, (_, i) => makeRound({ id: `h${i}`, date: `2026-06-${String(i + 1).padStart(2, '0')}` }));
+    expect(earnedIds(ten).has('home-turf')).toBe(true);
+  });
+
+  it('bunker boy counts bunker shots in one round; full foursome needs 50 rounds of four', () => {
+    const sandy = makeRound({ holeScores: pars.map((p, i) => ({ strokes: p + (i < 3 ? 1 : 0), sandShots: i < 3 ? 2 : undefined })) });
+    expect(earnedIds([sandy]).has('bunker-boy')).toBe(true);
+    const fours = Array.from({ length: 50 }, (_, i) => ({ ...makeRound({ id: `f${i}`, date: `2026-0${1 + (i % 9)}-${String(1 + (i % 28)).padStart(2, '0')}` }), playerIds: ['me', 'a', 'b', 'c'] }));
+    const st = (rs: Round[]) => evaluateAchievements(ACHIEVEMENTS, rs.map((r) => sum(r)), ctx).find((x) => x.def.id === 'full-foursome')!;
+    expect(st(fours.slice(0, 49)).earned).toBe(false);
+    expect(st(fours.slice(0, 49)).current).toBe(49);
+    expect(st(fours).earned).toBe(true);
+  });
+
+  it('group badges: choke artist and pressure makes diamonds (groups of four, no ties)', () => {
+    // Four players' rounds in one group. Front nine and total per player, built from per-hole overs.
+    const player = (id: string, frontOver: number, backOver: number) =>
+      sum(makeRound({ id, strokes: card((s) => { for (let i = 0; i < frontOver; i++) s[i] += 1; for (let i = 0; i < backOver; i++) s[9 + i] += 1; }) }));
+    const me = player('me', 0, 9); // best front (+0), worst total (+9)
+    const group = [me, player('a', 2, 1), player('b', 3, 1), player('c', 4, 1)]; // totals +3 +4 +5
+    const withGroup = { ...ctx, groupOf: () => group };
+    const ids = (s: typeof me, c = withGroup) => new Set(evaluateAchievements(ACHIEVEMENTS, [s], c).filter((x) => x.earned).map((x) => x.def.id));
+    expect(ids(me).has('choke-artist')).toBe(true);
+    expect(ids(me).has('pressure-makes-diamonds')).toBe(false);
+    // Worst front (+5), best total (+5 vs +6 +7 +8).
+    const hero = player('me', 5, 0);
+    const g2 = [hero, player('a', 1, 5), player('b', 2, 5), player('c', 3, 5)];
+    expect(ids(hero, { ...ctx, groupOf: () => g2 }).has('pressure-makes-diamonds')).toBe(true);
+    // A tie at the top of the front nine doesn't count, and neither does a group of three.
+    const tied = [me, player('a', 0, 1), player('b', 3, 1), player('c', 4, 1)];
+    expect(ids(me, { ...ctx, groupOf: () => tied }).has('choke-artist')).toBe(false);
+    expect(ids(me, { ...ctx, groupOf: () => group.slice(0, 3) }).has('choke-artist')).toBe(false);
+  });
+
+  it('tiered counters: exact par / birdie / eagle counts, tier rounds, and a count that runs past the top', () => {
+    const state = (rounds: Round[], id: string) => evaluateAchievements(ACHIEVEMENTS, rounds.map((r) => sum(r)), ctx).find((x) => x.def.id === id)!;
+    // Each round: 2 birdies (holes 1-2), 1 eagle (an ace on the par 3), 1 bogey, the rest pars.
+    const round = (i: number) => makeRound({ id: `t${String(i).padStart(3, '0')}`, date: `2026-0${1 + Math.floor(i / 28) % 9}-${String(1 + (i % 28)).padStart(2, '0')}`,
+      strokes: card((s) => { s[0] -= 1; s[1] -= 1; s[par3] = 1; s[17] += 1; }) });
+    const one = state([round(0)], 'birdies');
+    expect(one.current).toBe(2);
+    expect(one.tier).toBeUndefined();
+    expect(one.earned).toBe(false);
+    const eagles = state([round(0)], 'eagles');
+    expect(eagles.tier).toBe('bronze'); // 1 eagle = Bronze
+    expect(eagles.tierRounds?.bronze?.roundId).toBe('t000');
+    const five = Array.from({ length: 5 }, (_, i) => round(i));
+    const b5 = state(five, 'birdies'); // 10 birdies
+    expect(b5.tier).toBe('bronze');
+    expect(b5.tierRounds?.bronze?.roundId).toBe('t004');
+    expect(b5.target).toBe(50);
+    // 15 rounds → 15 eagles: past Diamond (10), the count keeps running against the top tier.
+    const e15 = state(Array.from({ length: 15 }, (_, i) => round(i)), 'eagles');
+    expect(e15.tier).toBe('diamond');
+    expect(e15.current).toBe(15);
+    expect(e15.target).toBe(10);
+    expect(tierLine(e15)).toBe('Diamond · 15 / 10');
+    expect(tierLine(one)).toBe('2 / 10 to Bronze');
+  });
+
+  it('every badge has a unique id and secret badges sit in the secret section', () => {
+    expect(new Set(ACHIEVEMENTS.map((a) => a.id)).size).toBe(ACHIEVEMENTS.length);
+    for (const a of ACHIEVEMENTS) expect(a.category === 'secret').toBe(!!a.secret);
   });
 
   it('records which round earned an achievement', () => {

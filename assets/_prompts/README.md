@@ -15,7 +15,7 @@ Every prompt names the **exact file to save**. For sizes, safe zones, frame wind
 | [brand/brand.md](brand/brand.md) | App icon, emblem, splash image, splash scene, home hero, scorecard tree |
 | [badges/badges.md](badges/badges.md) | Achievement badges |
 | `regions/<region>.md` | Hero, scorecard engraving and vignette for one region. Created automatically for every region that has courses; edit its `SCENE` line. |
-| [collectibles/frames.md](collectibles/frames.md) | The standard frames: ball marker (untiered + Bronze/Silver/Gold/Platinum), pitch marker, patch, bag tag, pin |
+| [collectibles/frames.md](collectibles/frames.md) | The standard frames: ball marker (untiered + Bronze/Silver/Gold/Diamond), pitch marker, patch, bag tag, pin |
 | `overrides/<course>.md` | One-off art for courses listed in `src/data/config/art-overrides.json` (destination hero, custom collectibles) |
 | `compiled/` | **Paste-ready** prompts with blocks filled in. Generated, so don't edit. `compiled/INDEX.md` is your checklist. |
 
@@ -36,7 +36,7 @@ assets/art/
   scorecard/tree-emblem.png
   badges/<badge-id>.png
   regions/<region>/          hero · scorecard-engraving · vignette
-  collectibles/frames/       ball-marker · ball-marker-bronze · -silver · -gold · -platinum
+  collectibles/frames/       ball-marker · ball-marker-bronze · -silver · -gold · -diamond
                              pitch-marker · patch · bag-tag · pin
   courses/<course-id>/       (optional overrides) hero · scorecard-engraving · collectibles/<id>
 ```

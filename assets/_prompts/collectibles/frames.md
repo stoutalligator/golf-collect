@@ -64,14 +64,14 @@ Same poker-chip ball marker as the reference image, identical size, position, ed
 {{NEGATIVE}}
 ```
 
-## Ball marker: Platinum (even par or better)
+## Ball marker: Diamond (even par or better)
 
-Optional redo: the first version's trim rings crowd the band slightly.
+**Repaint needed (2026-11-29):** the top tier is now Diamond, not Platinum. Until you repaint it, the app uses the old platinum chip, renamed to `ball-marker-diamond.png`.
 
-- **Save as:** `assets/art/collectibles/frames/ball-marker-platinum.png`
+- **Save as:** `assets/art/collectibles/frames/ball-marker-diamond.png`
 
 ```prompt
-Same poker-chip ball marker as the reference image, identical size, position, edge inserts and flat magenta (#FF00FF) center and background, but the chip body is lustrous ivory-platinum with a subtle pearlescent sheen and deep forest green edge inserts. The ring band between the center inlay and the edge inserts must stay one smooth, flat, evenly colored surface (the app prints the course name on it): no ridges, grooves, rings, bevels or texture inside the band; trim lines only at its very inner and outer edges. Thin polished platinum trim lines at the inner and outer edges of the band, and one small inlaid star on the outer rim at the top. No text.
+Same poker-chip ball marker as the reference image, identical size, position, edge inserts and flat magenta (#FF00FF) center and background, but the chip body is icy white-blue with a crisp faceted, diamond-cut sheen that catches the light in small bright facets, and deep forest green edge inserts. The ring band between the center inlay and the edge inserts must stay one smooth, flat, evenly colored surface (the app prints the course name on it): no ridges, grooves, rings, bevels or texture inside the band; trim lines only at its very inner and outer edges. Thin brilliant silver-white trim lines at the inner and outer edges of the band, a ring of tiny pavé-set diamonds along the very outer edge of the chip, and one small brilliant-cut diamond set into the outer rim at the top. Clearly more precious than the gold chip, still restrained and classic, not bling. No text.
 {{NEGATIVE}}
 ```
 

@@ -12,7 +12,7 @@ It covers the same everyday ground as apps like 18Birdies and Golf GameBook (sco
 
 ## What makes it different
 
-- **Course collectibles.** Each course has its own collectible, such as a ball marker, crest, destination medallion, illustrated tile or passport stamp. Its tier (bronze → platinum) reflects how well you've played there.
+- **Course collectibles.** Each course has its own collectible, such as a ball marker, crest, destination medallion, illustrated tile or passport stamp. Its tier (bronze → diamond) reflects how well you've played there.
 - **A visible golf journey.** Courses visited, states and regions covered, furthest trip, career birdies and eagles, and milestones like breaking 100 / 90 / 80.
 - **Keepsake scorecards.** Fast and legible during a round. Afterwards it becomes a polished, course-branded record worth revisiting and sharing.
 - **A friends-first social layer.** Share rounds, follow friends' live scores, comment and react. There's no public everyone-sees-everything feed.

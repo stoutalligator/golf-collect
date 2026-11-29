@@ -138,7 +138,7 @@ export interface Player {
 
 export type CollectibleItem = 'bag-tag' | 'ball-marker' | 'pitch-marker' | 'patch' | 'pin';
 export type CollectibleCategory = 'bag-tags' | 'markers' | 'patches' | 'pins';
-export type Tier = 'bronze' | 'silver' | 'gold' | 'platinum';
+export type Tier = 'bronze' | 'silver' | 'gold' | 'diamond';
 
 /** Where a missed shot finished: left, right, short of the target, or long (past / through it). */
 export type MissDirection = 'left' | 'right' | 'short' | 'long';

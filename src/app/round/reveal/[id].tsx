@@ -9,7 +9,8 @@ import { Avatar } from '@/components/social';
 import { TIERS } from '@/data/config/game';
 import { tierRank } from '@/domain/collection';
 import { formatToPar } from '@/domain/stats';
-import type { Round } from '@/domain/types';
+import type { Round, Tier } from '@/domain/types';
+import { tierLine, tierName } from '@/domain/achievements';
 import { haptics } from '@/lib/haptics';
 import { shortCourseName } from '@/lib/names';
 import { matchLine, matchStatus, teamNumbers } from '@/domain/teams';
@@ -28,7 +29,7 @@ type Step =
   | { kind: 'score' }
   | { kind: 'tier'; tier: (typeof TIERS)[number] }
   | { kind: 'item'; id: string; itemKind: string; name: string; howToEarn: string }
-  | { kind: 'badge'; id: string; name: string; description: string; sim: boolean }
+  | { kind: 'badge'; id: string; name: string; description: string; sim: boolean; tier?: Tier; line?: string }
   | { kind: 'done' };
 
 /**
@@ -52,7 +53,7 @@ export default function Reveal() {
       { kind: 'score' },
       ...(tier ? [{ kind: 'tier' as const, tier }] : []),
       ...earned.items.map((i) => ({ kind: 'item' as const, id: i.def.id, itemKind: i.def.kind, name: i.def.name, howToEarn: i.def.howToEarn })),
-      ...earned.badges.map((b) => ({ kind: 'badge' as const, id: b.def.id, name: b.def.name, description: b.def.description, sim: b.def.track === 'sim' })),
+      ...earned.badges.map((b) => ({ kind: 'badge' as const, id: b.def.id, name: b.def.name, description: b.def.description, sim: b.def.track === 'sim', tier: b.tier, line: b.def.tiers ? tierLine(b) : undefined })),
       { kind: 'done' },
     ];
   });
@@ -111,8 +112,11 @@ export default function Reveal() {
             <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind={step.itemKind as never} id={step.id} tier={null} label={short} size={190} />
           </Reward>
         ) : step.kind === 'badge' ? (
-          <Reward kicker="Badge unlocked" title={step.name} sub={step.description}>
-            <Badge id={step.id} name={step.name} sim={step.sim} size={170} />
+          <Reward
+            kicker={step.tier ? `${tierName(step.tier)} tier` : 'Badge unlocked'}
+            title={step.tier ? `${step.name} · ${tierName(step.tier)}` : step.name}
+            sub={step.line ?? step.description}>
+            <Badge id={step.id} name={step.name} sim={step.sim} tier={step.tier} size={170} />
           </Reward>
         ) : (
           <WrapUp round={round} rewards={rewards} />

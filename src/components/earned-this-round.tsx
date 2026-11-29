@@ -8,6 +8,7 @@ import type { Round } from '@/domain/types';
 import { shortCourseName } from '@/lib/names';
 import { useAppData } from '@/state/app-data';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
+import { tierLine, tierName } from '@/domain/achievements';
 
 /**
  * Everything a round earned: new collectibles, a ball-marker tier upgrade and achievements.
@@ -53,9 +54,9 @@ export function EarnedThisRound({ round, celebrate = false }: { round: Round; ce
         {badges.map((b) => (
           <Animated.View key={b.def.id} entering={enter()} style={styles.cell}>
             <Tap scaleTo={0.92} onPress={() => router.push('/achievements')} style={styles.tap}>
-              <Badge id={b.def.id} name={b.def.name} sim={b.def.track === 'sim'} size={76} />
-              <Text style={styles.name} numberOfLines={1}>{b.def.name}</Text>
-              <Text style={styles.sub} numberOfLines={2}>{b.def.description}</Text>
+              <Badge id={b.def.id} name={b.def.name} sim={b.def.track === 'sim'} tier={b.tier} size={76} />
+              <Text style={styles.name} numberOfLines={1}>{b.tier ? `${b.def.name} · ${tierName(b.tier)}` : b.def.name}</Text>
+              <Text style={styles.sub} numberOfLines={2}>{b.def.tiers ? tierLine(b) : b.def.description}</Text>
             </Tap>
           </Animated.View>
         ))}
