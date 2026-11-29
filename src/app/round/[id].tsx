@@ -15,6 +15,7 @@ import { useAppData } from '@/state/app-data';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 import { EarnedThisRound } from '@/components/earned-this-round';
 import { Tap } from '@/components/motion';
+import { SyncNotices } from '@/components/sync-notices';
 import { ScoreMark } from '@/components/score-mark';
 
 export default function Scorecard() {
@@ -64,13 +65,20 @@ export default function Scorecard() {
         <Tap haptic="press" scaleTo={0.92} onPress={() => router.replace(`/round/play/${resumeId}`)} accessibilityRole="button" hitSlop={8}>
           <Text style={styles.headerAction}>Resume</Text>
         </Tap>
+      ) : isMine && round.status === 'complete' ? (
+        // Your finished round: correct any hole (it stays finished; only the holes you change are saved).
+        <Tap haptic="tap" scaleTo={0.92} onPress={() => router.push(`/round/play/${round.id}`)} accessibilityRole="button" accessibilityLabel="Edit scores" hitSlop={8}>
+          <Text style={styles.headerAction}>Edit</Text>
+        </Tap>
       ) : undefined}>
+      <SyncNotices roundIds={[round.id]} />
       {!isMine && owner ? (
         <Tap onPress={() => router.push(`/player/${owner.id}`)} scaleTo={0.98} accessibilityRole="button" style={styles.ownerRow}>
           <Avatar player={owner} size={36} />
           <View style={{ flex: 1 }}>
             <Text style={styles.ownerName}>{owner.name}’s round</Text>
             {others.length ? <Text style={styles.ownerSub}>with {others.map((p) => (p!.id === data.me.id ? 'you' : p!.name.split(' ')[0])).join(', ')}</Text> : null}
+            {round.status === 'complete' ? <Text style={styles.ownerSub}>Finished · only {owner.name.split(' ')[0]} can change these scores</Text> : null}
           </View>
           <Icon name="chevron-right" size={16} color={colors.inkMuted} />
         </Tap>

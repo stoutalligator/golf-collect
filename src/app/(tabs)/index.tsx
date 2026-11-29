@@ -9,6 +9,7 @@ import { Emblem, SceneImage } from '@/art/components';
 import { Icon } from '@/components/icons';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import { DiscardRoundSheet } from '@/components/round-actions';
+import { SyncNotices } from '@/components/sync-notices';
 import { welcomeSeen } from '@/lib/welcome';
 import { Avatar, FeedCard } from '@/components/social';
 import { roundOwner } from '@/domain/types';
@@ -128,6 +129,7 @@ export default function Home() {
             </View>
           ) : null}
 
+          <SyncNotices />
           {data.sync.failing ? (
             <Tap onPress={data.retrySync} haptic="tap" scaleTo={0.98} accessibilityRole="button" style={styles.syncNote}>
               <Icon name="bell" size={14} color={colors.gold} />

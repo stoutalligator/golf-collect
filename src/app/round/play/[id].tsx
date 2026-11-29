@@ -14,6 +14,7 @@ import { roundGroupKey, roundOwner, type FairwayResult, type GreenResult, type H
 import { useAppData } from '@/state/app-data';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
 import { Tap } from '@/components/motion';
+import { SyncNotices } from '@/components/sync-notices';
 import { ScoreMark } from '@/components/score-mark';
 import { haptics } from '@/lib/haptics';
 
@@ -72,6 +73,12 @@ export default function PlayRound() {
   const layout = base ? data.layoutFor(base) : undefined;
   if (!base || !layout) return <Empty title="Round not found" body="" />;
   const round = base;
+  // A finished round can be corrected by its owner only (the database refuses anyone else).
+  const editing = round.status === 'complete';
+  if (editing && roundOwner(round) !== me) {
+    const owner = data.playerById(roundOwner(round))?.name.split(' ')[0] ?? 'its owner';
+    return <Empty title="This round is finished" body={`Only ${owner} can change these scores now.`} />;
+  }
 
   const pars = round.holeNumbers.map((n) => layout.holes.find((h) => h.number === n)?.par ?? 4);
   const holeNo = round.holeNumbers[index];
@@ -102,12 +109,13 @@ export default function PlayRound() {
   const teamOf = (r: Round) => teams.get(r.id);
   const membersOf = (r: Round) => r.playerIds.map((pid) => data.playerById(pid)).filter((p): p is NonNullable<typeof p> => !!p);
   const nameOf = (r: Round) => (scramble && teamOf(r) ? `Team ${teamOf(r)}` : roundOwner(r) === me ? 'You' : data.playerById(roundOwner(r))?.name.split(' ')[0] ?? 'Player');
-  const autoFill = [round, ...others.filter((r) => r.scoredBy === me && r.status === 'active')];
+  // Correcting a finished round never fills in par; only holes you change are saved.
+  const autoFill = editing ? [] : [round, ...others.filter((r) => r.scoredBy === me && r.status === 'active')];
   const joinedIds = new Set(group.flatMap((r) => (isScramble(r) ? r.playerIds : [roundOwner(r)])));
-  const waiting = scramble ? [] : round.playerIds.filter((pid) => !joinedIds.has(pid)).map((pid) => data.playerById(pid)).filter((p) => !!p);
+  const waiting = scramble || editing ? [] : round.playerIds.filter((pid) => !joinedIds.has(pid)).map((pid) => data.playerById(pid)).filter((p) => !!p);
   const isLast = index === round.holeNumbers.length - 1;
   const canFinish = ownsOrKeeps(round);
-  const canDiscard = discardTargets(data, round).length > 0;
+  const canDiscard = !editing && discardTargets(data, round).length > 0;
 
 
   const target = (focusId && others.find((r) => r.id === focusId)) || round;
@@ -173,6 +181,12 @@ export default function PlayRound() {
   const selectCell = (r: Round, i: number) => go(i, r.id === round.id ? null : r.id);
 
   const finish = async () => {
+    if (editing) {
+      // Corrections to a finished round: save the changed holes; it stays finished (same finish time).
+      await flush();
+      router.back();
+      return;
+    }
     const lists = await flush(true);
     if (!canFinish) {
       router.back();
@@ -205,6 +219,8 @@ export default function PlayRound() {
           <Text style={styles.running}>{mineNow.thru ? `${formatToPar(mineNow.toPar)} thru ${mineNow.thru}` : ''}</Text>
           <IconButton name="more" label="Round options" onPress={() => setMenu(true)} />
         </View>
+        {editing ? <Text style={styles.editNote}>Editing a finished round · changes save when you leave</Text> : null}
+        <SyncNotices roundIds={[round.id, ...others.map((r) => r.id)]} />
         {data.sync.failing ? (
           <Tap onPress={data.retrySync} haptic="tap" scaleTo={0.97} accessibilityRole="button" accessibilityLabel="Offline. Scores are saved on this phone and will upload when you have signal. Tap to retry." style={styles.syncPill}>
             <View style={styles.syncDot} />
@@ -354,7 +370,7 @@ export default function PlayRound() {
         <Button variant="secondary" label="Prev" icon="chevron-left" onPress={() => index > 0 && go(index - 1)} disabled={index === 0 || saving} haptic="tap" />
         <Button
           style={{ flex: 1 }}
-          label={isLast ? (canFinish ? 'Finish Round' : 'Save & close') : `Next · Hole ${round.holeNumbers[index + 1]}`}
+          label={isLast ? (editing ? 'Save changes' : canFinish ? 'Finish Round' : 'Save & close') : `Next · Hole ${round.holeNumbers[index + 1]}`}
           onPress={() => (isLast ? finish() : go(index + 1, null, true))}
           disabled={saving}
         />
@@ -466,6 +482,7 @@ const styles = themed(() => StyleSheet.create({
   running: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.ink },
   strip: { gap: 4, paddingVertical: 2 },
   stripDot: { position: 'absolute', top: 3, right: 3, width: 5, height: 5, borderRadius: 3, backgroundColor: colors.gold },
+  editNote: { ...type.caption, color: colors.fairway, textAlign: 'center' },
   syncPill: { flexDirection: 'row', alignItems: 'center', alignSelf: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: colors.goldSoft },
   syncDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.gold },
   syncText: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.ink },

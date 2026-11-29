@@ -76,6 +76,12 @@
         "projectId": "eafdd185-e1b7-4ab8-8586-f4acfd0f6045"
       }
     },
-    "owner": "stoutalligator"
+    "owner": "stoutalligator",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/eafdd185-e1b7-4ab8-8586-f4acfd0f6045"
+    }
   }
 }

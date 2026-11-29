@@ -12,7 +12,6 @@ import { join } from 'node:path';
 
 import { createClient } from '@supabase/supabase-js';
 
-import { SIM_COURSES } from '../../src/data/sample/sim-courses.ts';
 
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -82,10 +81,9 @@ await inChunks('course_sources', courses.flatMap((c) =>
   c.verification.sources.map((s) => ({ course_id: c.id, name: s.name, url: s.url, license: s.license ?? null, checked_on: s.checked }))), 1000,
 (chunk) => db.from('course_sources').insert(chunk));
 
-await run('sim_courses', db.from('sim_courses').upsert(SIM_COURSES.map((s) => ({ id: s.id, name: s.name, platform: s.platform ?? null, holes: s.holes }))));
 
 const holes = courses.reduce((n, c) => n + c.holes.length, 0);
 const tees = courses.reduce((n, c) => n + c.tees.length, 0);
 const byState = Object.entries(courses.reduce<Record<string, number>>((m, c) => ({ ...m, [c.state]: (m[c.state] ?? 0) + 1 }), {}))
   .map(([s, n]) => `${s} ${n}`).join(' · ');
-console.log(`Imported ${courses.length} courses (${holes} holes, ${tees} tees): ${byState}; plus ${SIM_COURSES.length} sim courses.`);
+console.log(`Imported ${courses.length} courses (${holes} holes, ${tees} tees): ${byState}.`);

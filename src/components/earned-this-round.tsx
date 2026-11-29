@@ -37,7 +37,7 @@ export function EarnedThisRound({ round, celebrate = false }: { round: Round; ce
             <Tap scaleTo={0.92} onPress={() => router.push(`/collectible/${course.id}/ball-marker`)} style={styles.tap}>
               <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind="ball-marker" tier={tierUp.tier} label={short} size={76} />
               <Text style={styles.name}>{tierUp.name} tier</Text>
-              <Text style={styles.sub}>Ball marker</Text>
+              <Text style={styles.sub} numberOfLines={2}>{tierUp.label}</Text>
             </Tap>
           </Animated.View>
         ) : null}
@@ -46,7 +46,7 @@ export function EarnedThisRound({ round, celebrate = false }: { round: Round; ce
             <Tap scaleTo={0.92} onPress={() => router.push(`/collectible/${course.id}/${i.def.id}`)} style={styles.tap}>
               <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind={i.def.kind} id={i.def.id} tier={null} label={short} size={76} />
               <Text style={styles.name} numberOfLines={1}>{i.def.name}</Text>
-              <Text style={styles.sub}>New collectible</Text>
+              <Text style={styles.sub} numberOfLines={2}>{i.def.howToEarn}</Text>
             </Tap>
           </Animated.View>
         ))}
@@ -55,7 +55,7 @@ export function EarnedThisRound({ round, celebrate = false }: { round: Round; ce
             <Tap scaleTo={0.92} onPress={() => router.push('/achievements')} style={styles.tap}>
               <Badge id={b.def.id} name={b.def.name} sim={b.def.track === 'sim'} size={76} />
               <Text style={styles.name} numberOfLines={1}>{b.def.name}</Text>
-              <Text style={styles.sub}>Achievement</Text>
+              <Text style={styles.sub} numberOfLines={2}>{b.def.description}</Text>
             </Tap>
           </Animated.View>
         ))}

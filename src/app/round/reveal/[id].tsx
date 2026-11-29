@@ -20,10 +20,14 @@ import { FadeIn } from 'react-native-reanimated';
 
 /** The reveal is an always-dark celebration: it looks the same in light and dark mode. */
 const colors = palettes.light;
+/** A collectible's condition with the course named instead of "here". */
+const atCourse = (howToEarn: string, course: string) =>
+  /here/i.test(howToEarn) ? howToEarn.replace(/here/i, `at ${course}`) : `${howToEarn} · ${course}`;
+
 type Step =
   | { kind: 'score' }
   | { kind: 'tier'; tier: (typeof TIERS)[number] }
-  | { kind: 'item'; id: string; itemKind: string; name: string }
+  | { kind: 'item'; id: string; itemKind: string; name: string; howToEarn: string }
   | { kind: 'badge'; id: string; name: string; description: string; sim: boolean }
   | { kind: 'done' };
 
@@ -47,7 +51,7 @@ export default function Reveal() {
     return [
       { kind: 'score' },
       ...(tier ? [{ kind: 'tier' as const, tier }] : []),
-      ...earned.items.map((i) => ({ kind: 'item' as const, id: i.def.id, itemKind: i.def.kind, name: i.def.name })),
+      ...earned.items.map((i) => ({ kind: 'item' as const, id: i.def.id, itemKind: i.def.kind, name: i.def.name, howToEarn: i.def.howToEarn })),
       ...earned.badges.map((b) => ({ kind: 'badge' as const, id: b.def.id, name: b.def.name, description: b.def.description, sim: b.def.track === 'sim' })),
       { kind: 'done' },
     ];
@@ -102,7 +106,8 @@ export default function Reveal() {
             <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind="ball-marker" tier={step.tier.tier} label={short} size={190} />
           </Reward>
         ) : step.kind === 'item' && course ? (
-          <Reward kicker="New collectible" title={step.name} sub={short}>
+          // What unlocked it, with the course named: "Make a birdie here" → "Make a birdie at Keney Park".
+          <Reward kicker="New collectible" title={step.name} sub={atCourse(step.howToEarn, short)}>
             <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind={step.itemKind as never} id={step.id} tier={null} label={short} size={190} />
           </Reward>
         ) : step.kind === 'badge' ? (

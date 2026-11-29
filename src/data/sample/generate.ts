@@ -2,7 +2,7 @@
  * Deterministic sample rounds across the researched CT courses (+ a few sim rounds).
  * Same seed → same rounds, so screenshots and tests are stable.
  */
-import type { Course, FairwayResult, HoleScore, Player, Round, SimCourse } from '@/domain/types';
+import type { Course, FairwayResult, HoleScore, Player, Round } from '@/domain/types';
 
 export const ME: Player = { id: 'me', name: 'John F.', initials: 'JF', homeState: 'CT', isMe: true, memberSince: '2026-04-01' };
 
@@ -25,14 +25,14 @@ const PLAN: Plan[] = [
   { courseId: 'airways', date: '2026-04-26' },
   { courseId: 'wintonbury-hills', date: '2026-05-03' },
   { courseId: 'keney-park', date: '2026-05-10', scoreOnly: true },
-  { courseId: 'sim-harbor-bluff', date: '2026-05-14', kind: 'sim' },
+  { courseId: 'shennecossett', date: '2026-05-14', kind: 'sim' },
   { courseId: 'simsbury-farms', date: '2026-05-24' },
   { courseId: 'airways', date: '2026-05-31', nine: true },
   { courseId: 'timberlin', date: '2026-06-07' },
   { courseId: 'lyman-orchards-jones', date: '2026-06-14' },
   { courseId: 'keney-park', date: '2026-06-21', skill: 0.4 },
   { courseId: 'shennecossett', date: '2026-06-28' },
-  { courseId: 'sim-saltgrass-dunes', date: '2026-07-02', kind: 'sim', skill: 0.3 },
+  { courseId: 'richter-park', date: '2026-07-02', kind: 'sim', skill: 0.3 },
   { courseId: 'wintonbury-hills', date: '2026-07-12' },
   { courseId: 'lake-of-isles-north', date: '2026-07-19' },
   { courseId: 'airways', date: '2026-07-26', skill: 0.5 },
@@ -40,16 +40,16 @@ const PLAN: Plan[] = [
   { courseId: 'lyman-orchards-player', date: '2026-08-09' },
   { courseId: 'keney-park', date: '2026-08-16', skill: 0.6 },
   { courseId: 'richter-park', date: '2026-08-23' },
-  { courseId: 'sim-granite-ridge', date: '2026-08-27', kind: 'sim' },
+  { courseId: 'wintonbury-hills', date: '2026-08-27', kind: 'sim' },
   { courseId: 'timberlin', date: '2026-09-06', skill: 0.3 },
   { courseId: 'shennecossett', date: '2026-09-13', skill: 0.5 },
   { courseId: 'simsbury-farms', date: '2026-09-20' },
   { courseId: 'airways', date: '2026-10-04', skill: 1.1 },
   { courseId: 'wintonbury-hills', date: '2026-10-11', skill: 0.5 },
-  { courseId: 'sim-harbor-bluff', date: '2026-10-15', kind: 'sim', skill: 1.0 },
+  { courseId: 'shennecossett', date: '2026-10-15', kind: 'sim', skill: 1.0 },
   { courseId: 'keney-park', date: '2026-10-25', skill: 0.7 },
   { courseId: 'tashua-knolls', date: '2026-11-08', skill: 0.4 },
-  { courseId: 'sim-saltgrass-dunes', date: '2026-11-12', kind: 'sim', skill: 0.6 },
+  { courseId: 'timberlin', date: '2026-11-12', kind: 'sim', skill: 0.6 },
   { courseId: 'shennecossett', date: '2026-11-22', skill: 0.8 },
 ];
 
@@ -90,11 +90,9 @@ function holeScore(r: () => number, par: number, handicap: number, skill: number
 
 type Layouts = Map<string, { holes: Course['holes']; teeId?: string }>;
 
-function layoutsFor(courses: Course[], simCourses: SimCourse[]): Layouts {
-  return new Map([
-    ...courses.map((c) => [c.id, { holes: c.holes, teeId: c.tees[Math.min(1, c.tees.length - 1)]?.id }] as const),
-    ...simCourses.map((s) => [s.id, { holes: s.holes }] as const),
-  ]);
+// Sim rounds are real courses played on a simulator, so every plan uses a real course's layout.
+function layoutsFor(courses: Course[]): Layouts {
+  return new Map(courses.map((c) => [c.id, { holes: c.holes, teeId: c.tees[Math.min(1, c.tees.length - 1)]?.id }] as const));
 }
 
 function buildRound(r: () => number, layouts: Layouts, p: Plan, id: string, ownerId: string, playerIds: string[]): Round | null {
@@ -126,9 +124,9 @@ const PLAYED_WITH: Record<number, string[]> = {
   9: ['f-mike'], 13: ['f-dana'], 17: ['f-mike', 'f-chris'], 20: ['f-chris'], 23: ['f-mike'], 26: ['f-dana', 'f-sam'], 29: ['f-mike'],
 };
 
-export function generateSampleRounds(courses: Course[], simCourses: SimCourse[], seed = 20261125): Round[] {
+export function generateSampleRounds(courses: Course[], seed = 20261125): Round[] {
   const r = rng(seed);
-  const layouts = layoutsFor(courses, simCourses);
+  const layouts = layoutsFor(courses);
   return PLAN.flatMap((p, i) => {
     const round = buildRound(r, layouts, p, `sample-${String(i + 1).padStart(2, '0')}`, ME.id, [ME.id, ...(PLAYED_WITH[i] ?? [])]);
     return round ? [round] : [];
@@ -162,9 +160,9 @@ const addDays = (iso: string, days: number) => {
  * Friends' rounds: their own rounds spread over the season, plus their side of every round
  * they played with you (same course and date, so the feed shows "played with").
  */
-export function generateFriendRounds(courses: Course[], simCourses: SimCourse[], seed = 20261126): Round[] {
+export function generateFriendRounds(courses: Course[], seed = 20261126): Round[] {
   const r = rng(seed);
-  const layouts = layoutsFor(courses, simCourses);
+  const layouts = layoutsFor(courses);
   const rounds: Round[] = [];
 
   FRIENDS.forEach((f, fi) => {

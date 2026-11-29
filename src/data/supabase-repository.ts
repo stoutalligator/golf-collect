@@ -17,7 +17,7 @@ import { makeJoinCode } from '@/domain/competition';
 import { todayISO } from '@/lib/format';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import type { AppSnapshot, EventRoundChanges, NewEvent, NewEventRound, ProfileChanges, Repository, SyncStatus } from './repository';
+import type { AppSnapshot, EventRoundChanges, NewEvent, NewEventRound, ProfileChanges, Repository, SyncNotice, SyncStatus } from './repository';
 
 // ── Row shapes (only the columns we read) ───────────────────────────────────
 
@@ -53,6 +53,12 @@ function toPlayer(p: ProfileRow, me: string): Player {
     isMe: p.id === me,
   };
 }
+
+/**
+ * The server refused a write for good: row-level security or privileges (42…), integrity (23…) or invalid data
+ * (22…). Anything else (no signal, timeouts, an expired session) is worth retrying.
+ */
+const isRefusal = (e: unknown) => /^(42|23|22)/.test((e as { code?: string } | null)?.code ?? '');
 
 function toHoleScore(h: HoleScoreRow): HoleScore {
   const s: HoleScore = { strokes: h.strokes };
@@ -204,6 +210,7 @@ export class SupabaseRepository implements Repository {
   private retryMs = 5_000;
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
   private outboxListeners = new Set<() => void>();
+  private rejected: SyncNotice[] = [];
   private get outboxKey() { return `gk.outbox.${this.userId}`; }
 
   private db: SupabaseClient;
@@ -214,9 +221,10 @@ export class SupabaseRepository implements Repository {
     this.userId = userId;
   }
 
-  private async must<T>(p: PromiseLike<{ data: T; error: { message: string } | null }>, what: string): Promise<T> {
+  private async must<T>(p: PromiseLike<{ data: T; error: { message: string; code?: string } | null }>, what: string): Promise<T> {
     const { data, error } = await p;
-    if (error) throw new Error(`${what}: ${error.message}`);
+    // Keep the database error code so the outbox can tell "no signal" (retry) from "refused" (drop).
+    if (error) throw Object.assign(new Error(`${what}: ${error.message}`), { code: error.code });
     return data;
   }
 
@@ -362,7 +370,21 @@ export class SupabaseRepository implements Repository {
   }
 
   outboxStatus(): SyncStatus {
-    return { pending: this.outbox.length, failing: this.failing && this.outbox.length > 0 };
+    return { pending: this.outbox.length, failing: this.failing && this.outbox.length > 0, rejected: this.rejected };
+  }
+
+  dismissSyncNotice(id: string) {
+    this.rejected = this.rejected.filter((n) => n.id !== id);
+    this.outboxListeners.forEach((l) => l());
+  }
+
+  /** A refused save, in words: whose card, and why it can't be changed from this phone. */
+  private refusalText(op: OutboxOp): string {
+    const owner = op.round.ownerId ?? this.userId;
+    if (owner === this.userId) return 'Some of your changes to this round couldn’t be saved. It’s been reloaded with what’s saved.';
+    const people = this.snap ? [this.snap.me, ...this.snap.friends, ...this.snap.others] : [];
+    const first = people.find((p) => p.id === owner)?.name.split(' ')[0] ?? 'Its owner';
+    return `Your changes to ${first}’s card weren’t saved: ${first} has finished the round, so only ${first} can change it now.`;
   }
 
   onOutboxChange(cb: () => void) {
@@ -436,7 +458,11 @@ export class SupabaseRepository implements Repository {
     return this.snap!;
   }
 
-  /** Upload queued saves in order; on failure, back off (5 s → 60 s) and try again. */
+  /**
+   * Upload queued saves in order. No signal: back off (5 s → 60 s) and try again. Refused by the server
+   * (permissions or invalid data): retrying can't help and would block every save behind it, so drop that save,
+   * reload its group from the server and tell the player.
+   */
   async flushOutbox(): Promise<void> {
     await this.readOutbox();
     if (this.flushing || !this.outbox.length) return;
@@ -445,8 +471,17 @@ export class SupabaseRepository implements Repository {
     try {
       while (this.outbox.length) {
         const op = this.outbox[0];
-        if (op.kind === 'round') await this.saveRound(op.round, op.holes ? { holes: op.holes } : {});
-        else await this.saveHoleScores(op.round, op.holes);
+        try {
+          if (op.kind === 'round') await this.saveRound(op.round, op.holes ? { holes: op.holes } : {});
+          else await this.saveHoleScores(op.round, op.holes);
+        } catch (e) {
+          if (!isRefusal(e)) throw e;
+          this.outbox.shift();
+          this.rejected = [...this.rejected, { id: `${op.round.id}:${Date.now()}`, roundId: op.round.id, text: this.refusalText(op) }];
+          this.persistOutbox();
+          void this.refreshGroup(op.round.groupId ?? op.round.id).catch(() => {});
+          continue;
+        }
         this.outbox.shift();
         this.reapplyOutbox();
         this.failing = false;

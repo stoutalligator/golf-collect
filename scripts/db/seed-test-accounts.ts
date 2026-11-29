@@ -19,7 +19,6 @@ import { createClient } from '@supabase/supabase-js';
 
 import { FRIENDS, generateFriendRounds, generateHoleScores, generateSampleRounds, ME } from '../../src/data/sample/generate';
 import { defaultFormat, roundRobin } from '../../src/domain/competition';
-import { SIM_COURSES } from '../../src/data/sample/sim-courses';
 import { generateSocial } from '../../src/data/sample/social';
 import type { Course, Round } from '../../src/domain/types';
 
@@ -96,7 +95,7 @@ await must('friendships', db.from('friendships').insert([
 
 // 4. Rounds, players and hole scores from the sample generators, re-keyed to the new accounts.
 const courses = (JSON.parse(readFileSync(join(root, 'src', 'data', 'seed', 'courses.ct.json'), 'utf8')) as { courses: Course[] }).courses;
-const sample: Round[] = [...generateSampleRounds(courses, SIM_COURSES), ...generateFriendRounds(courses, SIM_COURSES)];
+const sample: Round[] = [...generateSampleRounds(courses), ...generateFriendRounds(courses)];
 const roundId = new Map(sample.map((r) => [r.id, randomUUID()]));
 const owner = (r: Round) => idOf.get(r.ownerId ?? ME.id)!;
 

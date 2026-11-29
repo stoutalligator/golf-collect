@@ -5,7 +5,6 @@ import { summarizeCourse, type Comment, type Course, type CourseSummary, type Ho
 
 import { FRIENDS, generateFriendRounds, generateSampleRounds, ME } from './sample/generate';
 import { generateSocial } from './sample/social';
-import { SIM_COURSES } from './sample/sim-courses';
 import seed from './seed/courses.ct.json';
 
 /** Everything the app reads. `SupabaseRepository` (signed in) and `LocalRepository` (offline demo) both produce it. */
@@ -48,6 +47,15 @@ export interface SyncStatus {
   pending: number;
   /** The last upload attempt failed (no signal); it will keep retrying. */
   failing: boolean;
+  /** Saves the server refused (e.g. the round was finished, so only its owner can change it). Dropped, not retried. */
+  rejected: SyncNotice[];
+}
+
+/** A save the server refused, explained for the player. */
+export interface SyncNotice {
+  id: string;
+  roundId: string;
+  text: string;
 }
 
 export type NewEventRound = Omit<EventRound, 'id' | 'eventId' | 'seq'>;
@@ -74,6 +82,8 @@ export interface Repository {
   /** Outbox state for the "Offline · will sync" indicator; the callback fires on every change. */
   outboxStatus(): SyncStatus;
   onOutboxChange(cb: () => void): () => void;
+  /** Hide a refused-save notice once the player has read it. */
+  dismissSyncNotice(id: string): void;
   deleteRound(id: string): Promise<void>;
   /** Refetch just the rounds in one group (live scores while playing), merged into the snapshot. */
   refreshGroup(groupKey: string): Promise<AppSnapshot>;
@@ -133,8 +143,8 @@ interface Stored {
 const courses = seed.courses as Course[];
 
 const sample = (): Stored => {
-  const rounds = generateSampleRounds(courses, SIM_COURSES);
-  const friendRounds = generateFriendRounds(courses, SIM_COURSES);
+  const rounds = generateSampleRounds(courses);
+  const friendRounds = generateFriendRounds(courses);
   return {
     rounds,
     friendRounds,
@@ -178,7 +188,7 @@ export class LocalRepository implements Repository {
     return {
       me: ME, friends: FRIENDS, others: [], requests: { incoming: [], outgoing: [] },
       events: [], eventMembers: [], eventRounds: [], eventMatches: [],
-      courseIndex: courses.map(summarizeCourse), courses, simCourses: SIM_COURSES, rounds: s.rounds, friendRounds: s.friendRounds, wishlist: s.wishlist, social: s.social,
+      courseIndex: courses.map(summarizeCourse), courses, simCourses: [], rounds: s.rounds, friendRounds: s.friendRounds, wishlist: s.wishlist, social: s.social,
     };
   }
 
@@ -249,7 +259,9 @@ export class LocalRepository implements Repository {
 
   async flushOutbox() {}
 
-  outboxStatus() { return { pending: 0, failing: false }; }
+  outboxStatus() { return { pending: 0, failing: false, rejected: [] }; }
+
+  dismissSyncNotice() {}
 
   onOutboxChange() { return () => {}; }
 

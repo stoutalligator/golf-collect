@@ -97,19 +97,17 @@ export default function NewRound() {
 
   const options = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const real = data.courseIndex.map((c) => ({ id: c.id, name: c.name, sub: `${c.city}, ${c.state}` }));
-    const sims = data.simCourses.map((c) => ({ id: c.id, name: c.name, sub: c.platform ?? 'Simulator' }));
-    // On the simulator you can play a sim course or any real course; real courses show once you search.
-    const list = kind === 'course' ? real : q ? [...sims, ...real] : sims;
+    // Every course can be played on the course or on a simulator, so both pick from the same list.
+    const list = data.courseIndex.map((c) => ({ id: c.id, name: c.name, sub: `${c.city}, ${c.state}` }));
     return list.filter((o) => !q || o.name.toLowerCase().includes(q) || o.sub.toLowerCase().includes(q));
-  }, [kind, data.courseIndex, data.simCourses, query]);
+  }, [data.courseIndex, query]);
 
-  // Courses near you first (no search typed yet); ask for location only while picking a real course.
-  const picking = kind === 'course' && !courseId;
+  // Courses near you first (no search typed yet); ask for location only while picking a course.
+  const picking = !courseId;
   const loc = useLocation(picking);
   const nearby = useMemo(() => (loc.status === 'ready' ? nearest(data.courseIndex, loc.here, { limit: 8, maxMiles: 60 }) : []), [loc, data.courseIndex]);
   const recent = useMemo(() => {
-    const ids = [...new Set([data.me.homeCourseId, ...data.roundsByDate.filter((r) => r.kind === 'course').map((r) => r.courseId)].filter((x): x is string => !!x))];
+    const ids = [...new Set([data.me.homeCourseId, ...data.roundsByDate.map((r) => r.courseId)].filter((x): x is string => !!x))];
     const shown = new Set(nearby.map((c) => c.id));
     return ids.filter((id) => !shown.has(id)).map((id) => data.courseSummary(id)).filter((c) => !!c).slice(0, 5);
   }, [data, nearby]);
@@ -276,7 +274,7 @@ export default function NewRound() {
           onChange={(k) => { setKind(k); if (!course) { setCourseId(undefined); setTeeId(undefined); } if (k === 'sim' && when === 'later') setWhen('now'); }}
           options={[{ value: 'course', label: 'On the course' }, { value: 'sim', label: 'Simulator' }]}
         />
-        {kind === 'sim' ? <Text style={styles.note}>Sim rounds count toward sim stats and sim badges only, never real-course collectibles.</Text> : null}
+        {kind === 'sim' ? <Text style={styles.note}>Sim rounds count toward sim stats and sim badges only, never your handicap, course visits or collectibles.</Text> : null}
 
         </>
         )}
@@ -327,9 +325,8 @@ export default function NewRound() {
           <Loading label="Loading scorecard…" />
         ) : (
           <>
-            <SearchField value={query} onChange={setQuery} placeholder={kind === 'course' ? 'Search courses or towns...' : 'Search sim or real courses...'} />
-            {kind === 'sim' && !query.trim() ? <Text style={styles.note}>Or search any real course to play it on the simulator.</Text> : null}
-            {kind === 'course' && !query.trim() ? (
+            <SearchField value={query} onChange={setQuery} placeholder="Search courses or towns..." />
+            {!query.trim() ? (
               <>
                 <Text style={styles.label}>Near you</Text>
                 {loc.status === 'loading' ? (
@@ -379,8 +376,8 @@ export default function NewRound() {
                 ) : null}
               </>
             ) : null}
-            {kind === 'course' && !query.trim() ? null : options.length > 50 ? <Text style={styles.note}>Showing 50 of {options.length.toLocaleString('en-US')}. Type to narrow it down.</Text> : null}
-            {(kind === 'course' && !query.trim() ? [] : options.slice(0, 50)).map((o) => (
+            {!query.trim() ? null : options.length > 50 ? <Text style={styles.note}>Showing 50 of {options.length.toLocaleString('en-US')}. Type to narrow it down.</Text> : null}
+            {(!query.trim() ? [] : options.slice(0, 50)).map((o) => (
               <Tap key={o.id} haptic="select" scaleTo={0.985} dim onPress={() => setCourseId(o.id)} style={styles.option} accessibilityRole="button">
                 <View style={{ flex: 1 }}>
                   <Text style={styles.optionName}>{o.name}</Text>

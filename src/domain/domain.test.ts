@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { ACHIEVEMENTS, COLLECTIBLES, collectiblesForCourse, TIERS } from '@/data/config/game';
 import seed from '@/data/seed/courses.ct.json';
 import { generateSampleRounds, ME } from '@/data/sample/generate';
-import { SIM_COURSES } from '@/data/sample/sim-courses';
 
 import { evaluateAchievements } from './achievements';
 import { collectiblesFor, courseCollection, courseTier } from './collection';
@@ -147,7 +146,7 @@ describe('collection', () => {
 });
 
 describe('achievements', () => {
-  const ctx = { courses, simCourses: SIM_COURSES, tiers: TIERS, setFor: collectiblesForCourse };
+  const ctx = { courses, simCourses: [], tiers: TIERS, setFor: collectiblesForCourse };
   it('keeps course and sim tracks separate', () => {
     const sim = sum(makeRound({ id: 's', kind: 'sim', courseId: keney.id }));
     const states = evaluateAchievements(ACHIEVEMENTS, [sim], ctx);
@@ -164,15 +163,15 @@ describe('achievements', () => {
 });
 
 describe('sample data', () => {
-  const rounds = generateSampleRounds(courses, SIM_COURSES);
-  const layouts = new Map<string, { holes: Course['holes'] }>([...courses, ...SIM_COURSES].map((c) => [c.id, c]));
+  const rounds = generateSampleRounds(courses);
+  const layouts = new Map<string, { holes: Course['holes'] }>(courses.map((c) => [c.id, c]));
   const summaries = rounds.map((r) => summarizeRound(r, layouts.get(r.courseId)!, ME.id));
 
   it('is deterministic', () => {
-    expect(generateSampleRounds(courses, SIM_COURSES)).toEqual(rounds);
+    expect(generateSampleRounds(courses)).toEqual(rounds);
   });
 
-  it('only references real seeded courses or sim courses', () => {
+  it('only references real seeded courses (sim rounds included)', () => {
     for (const r of rounds) expect(layouts.has(r.courseId)).toBe(true);
   });
 

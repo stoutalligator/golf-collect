@@ -1,4 +1,5 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useIsFocused, useLocalSearchParams } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
@@ -35,9 +36,30 @@ function HeroFade() {
   );
 }
 
+/**
+ * Soft shade behind the status bar so the time and battery stay readable over any painting (pale skies included).
+ * Paired with light status-bar icons on this screen.
+ */
+function HeroTopShade({ height }: { height: number }) {
+  return (
+    <View style={[StyleSheet.absoluteFill, { height }]} pointerEvents="none">
+      <Svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1 1">
+        <Defs>
+          <LinearGradient id="courseTopShade" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={colors.fairwayDeep} stopOpacity="0.45" />
+            <Stop offset="1" stopColor={colors.fairwayDeep} stopOpacity="0" />
+          </LinearGradient>
+        </Defs>
+        <Rect x="0" y="0" width="1" height="1" fill="url(#courseTopShade)" />
+      </Svg>
+    </View>
+  );
+}
+
 export default function CourseDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
+  const focused = useIsFocused();
   const data = useAppData();
   const pull = usePullToRefresh();
   const { course, loading } = useCourse(id);
@@ -68,10 +90,13 @@ export default function CourseDetail() {
 
   return (
     <View style={styles.root}>
+      {/* Light icons over the hero, only while this screen is in front (screens opened on top keep their own). */}
+      {focused ? <StatusBar style="light" /> : null}
       <ScrollView refreshControl={pull} contentContainerStyle={{ paddingBottom: space.xxl * 3 }}>
         <View style={styles.hero}>
           <CourseScene course={course} style={StyleSheet.absoluteFill} />
           <HeroFade />
+          <HeroTopShade height={insets.top + 56} />
           <View style={[styles.heroButtons, { top: insets.top + space.xs }]}>
             <IconButton name="chevron-left" label="Back" onArt onPress={() => router.back()} />
             <SaveButton saved={saved} onPress={() => data.toggleWishlist(course.id)} />

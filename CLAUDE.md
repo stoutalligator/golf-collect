@@ -45,6 +45,7 @@ npx expo start            # dev server (scan QR with Expo Go on iPhone)
 npx expo start --web      # web preview
 npx tsc --noEmit          # typecheck
 npx expo lint             # lint (ESLint via eslint-config-expo)
+npm run update -- --message "..."   # ship JS/asset changes over the air to production builds (no new build); a new native module needs a new build
 npm run lock:fix          # after any `npx expo install`: rewrite package-lock with npm 10 (EAS uses npm 10; Windows npm 11 drops wasm optional deps and the cloud build fails)
 npm test                  # vitest (domain logic)
 node scripts/courses/build-ct-seed.mjs [--refresh]   # rebuild CT course seed
@@ -57,6 +58,11 @@ npm run db:seed-test      # recreate the @greenskeeper.test test accounts with g
 ```
 
 Requires Node >= 22.13 (Expo SDK 58).
+
+## Shipping
+
+- **Over-the-air updates** (`expo-updates`, from build 15): JS, styles, config and bundled art changes go out with `npm run update -- --message "..."`, no build or review. Phones pick it up on the next launch after it downloads. The runtime version uses the `fingerprint` policy, so an update only reaches builds with the same native code.
+- **New build needed** when native code changes: adding or upgrading a library with native code (e.g. `expo-image-picker`), permissions or plugins in `app.json`, or an Expo SDK upgrade. The free plan allows 15 iOS builds a month (resets on the 1st).
 
 ## Previewing
 

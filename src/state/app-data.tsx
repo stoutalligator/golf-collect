@@ -96,6 +96,8 @@ export interface AppData extends AppSnapshot {
   /** Saves waiting to upload, and whether the last try failed (no signal). */
   sync: SyncStatus;
   retrySync(): void;
+  /** Hide a refused-save notice. */
+  dismissSyncNotice(id: string): void;
   deleteRound(id: string): Promise<void>;
   updateProfile(changes: ProfileChanges): Promise<void>;
   /** Set your profile photo from a small JPEG (base64), or remove it with null. */
@@ -174,12 +176,12 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   }, [reload]);
 
   // Outbox status for the "Offline · will sync" indicator; when uploads finish, pick up the server's copy.
-  const [sync, setSync] = useState<SyncStatus>({ pending: 0, failing: false });
+  const [sync, setSync] = useState<SyncStatus>({ pending: 0, failing: false, rejected: [] });
   useEffect(() => {
     if (!repo) return;
     return repo.onOutboxChange(() => {
       const st = repo.outboxStatus();
-      setSync((prev) => (prev.pending === st.pending && prev.failing === st.failing ? prev : st));
+      setSync((prev) => (prev.pending === st.pending && prev.failing === st.failing && prev.rejected === st.rejected ? prev : st));
       // Show the phone's copy (server-confirmed holes plus anything still queued).
       repo.load().then(setSnap).catch(() => {});
     });
@@ -322,6 +324,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     queueHoleScores: async (r, holes) => { setSnap(await repo!.queueHoleScores(r, holes)); },
     sync,
     retrySync: () => { void repo?.flushOutbox(); },
+    dismissSyncNotice: (id) => repo?.dismissSyncNotice(id),
     updateProfile: async (changes) => { await repo!.updateProfile(changes); await reload(); },
     setAvatar: async (jpegBase64) => { await repo!.setAvatar(jpegBase64); await reload(); },
     deleteRound: async (id) => { await repo!.deleteRound(id); await reload(); },
