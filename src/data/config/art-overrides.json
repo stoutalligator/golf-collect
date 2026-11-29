@@ -51,6 +51,21 @@
     },
     "franconia-golf-course": {
       "hero": true
+    },
+    "edgewood-golf-course": {
+      "hero": true
+    },
+    "cold-spring-country-club": {
+      "hero": true
+    },
+    "heritage-country-club": {
+      "hero": true
+    },
+    "chicopee-country-club": {
+      "hero": true
+    },
+    "quaboag-country-club": {
+      "hero": true
     }
   }
 }

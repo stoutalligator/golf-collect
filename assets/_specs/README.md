@@ -21,6 +21,6 @@ One spec per asset type: what it replaces, the files to make, canvas and format,
 | [Region collectible vignette](region-vignette.md) | Regions | 1 | 1024 × 1024 px |
 | [Standard collectible frames](collectible-frames.md) | Collectibles | 9 | 1024 × 1024 px |
 | [Achievement badges](badge.md) | Badges | 13 | 1024 × 1024 px |
-| [Course overrides (optional, one-off)](course-overrides.md) | Overrides | 12 | Hero 1290 × 860 · engraving 1200 × 400 · collectible 1024 × 1024 |
+| [Course overrides (optional, one-off)](course-overrides.md) | Overrides | 17 | Hero 1290 × 860 · engraving 1200 × 400 · collectible 1024 × 1024 |
 
-**Total: 47 images**, independent of how many courses exist (+3 per new region, + any overrides). The app works with any subset; missing images keep their vector placeholder.
+**Total: 52 images**, independent of how many courses exist (+3 per new region, + any overrides). The app works with any subset; missing images keep their vector placeholder.

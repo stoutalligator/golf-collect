@@ -12,7 +12,7 @@
 | **Format** | Same as the shared asset it replaces; a collectible override is the **complete finished item** (the app adds no layers or text) |
 | **Export** | Same as the shared asset it replaces (hero: opaque; engraving and collectible: with alpha). |
 | **File size** | Same as the shared asset |
-| **Files to make** | 12 |
+| **Files to make** | 17 |
 
 ## Where it appears
 
@@ -58,3 +58,8 @@ List the course in `src/data/config/art-overrides.json` (`hero`, `scorecardEngra
 - [ ] `assets/art/courses/fox-run-golf-club/hero.png`  (destination hero)
 - [ ] `assets/art/courses/wintonbury-hills/hero.png`  (destination hero)
 - [ ] `assets/art/courses/franconia-golf-course/hero.png`  (destination hero)
+- [ ] `assets/art/courses/edgewood-golf-course/hero.png`  (destination hero)
+- [ ] `assets/art/courses/cold-spring-country-club/hero.png`  (destination hero)
+- [ ] `assets/art/courses/heritage-country-club/hero.png`  (destination hero)
+- [ ] `assets/art/courses/chicopee-country-club/hero.png`  (destination hero)
+- [ ] `assets/art/courses/quaboag-country-club/hero.png`  (destination hero)
