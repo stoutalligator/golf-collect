@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-27",
+  "generated": "2026-11-29",
   "state": "NH",
   "excluded": [
     {
@@ -169,6 +169,20 @@
       "city": "Waterville Valley",
       "holes": 9,
       "reason": "no tee data"
+    },
+    {
+      "ogapiId": "2e853913-f758-4654-935a-b382c0b74986",
+      "name": "Club De Golf Milby",
+      "city": "Lennoxville",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "0ed547a3-d617-4c37-a793-65cfc4cec6a4",
+      "name": "Club De Golf Waterville",
+      "city": "Waterville",
+      "holes": 9,
+      "reason": "outside the US (Canadian address)"
     },
     {
       "ogapiId": "e89ed848-c65a-4093-a548-39bd9f1914ca",

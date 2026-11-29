@@ -1,6 +1,6 @@
 {
   "_attribution": "© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution",
-  "generated": "2026-11-27",
+  "generated": "2026-11-29",
   "state": "VT",
   "courses": [
     {
@@ -226,7 +226,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/6aa15da4-5194-423a-9639-da5d1c0115fa",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -344,7 +344,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/fc4473a9-5cdb-4469-ac5b-d09db180a2c7",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -468,7 +468,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/4f16175d-47d4-4972-8df4-7234f4d2feab",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -661,7 +661,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/7641bedb-38a8-4ac2-9387-f601fe5789e1",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -868,7 +868,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/6aff90f4-90c9-4ba2-8b40-a013dca39c29",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -974,7 +974,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/42ebe7fd-b284-4a96-bbcb-604b0f9e0d92",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -1092,7 +1092,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/423ff900-c2c6-4de7-a970-eb22e12abb5a",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -1349,7 +1349,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/fd6d3031-1c08-4cc3-a6d3-757a7463b61e",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -1672,7 +1672,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/a0ed1a80-8dfc-482a-83a8-48993b824780",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -1823,7 +1823,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/31c85873-2941-4356-8169-719e3cf96092",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -2006,7 +2006,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/1fffd4fd-08b4-44ab-a7f3-a0839ea86ac6",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -2209,7 +2209,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/57f7ca96-ae5d-4f1c-b72a-e4721057fefe",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -2393,7 +2393,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/48235b09-d775-42c3-aff9-e3471b6a70fb",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -2577,7 +2577,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/98174af1-7d81-4b88-9c70-8fd9d9d81908",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -2839,806 +2839,12 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/6e698eac-8c5d-4306-9702-9bb55faacd6a",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
         "notes": [
           "White: hole yardages sum to 4974 vs. stated 4964.",
-          "Access type from the OpenGolfAPI listing; not yet confirmed."
-        ]
-      }
-    },
-    {
-      "id": "club-de-golf-chateau-bromont",
-      "name": "Club De Golf Chateau Bromont",
-      "city": "Bromont",
-      "state": "VT",
-      "region": "new-england",
-      "access": "public",
-      "location": {
-        "lat": 45.3052517509,
-        "lng": -72.6384472847
-      },
-      "website": "http://chateaubromont.com",
-      "yearOpened": 1964,
-      "description": "Public 18-hole course in Bromont, par 72, playing up to 6,687 yards, dating to 1964.",
-      "holes": [
-        {
-          "number": 1,
-          "par": 4,
-          "handicap": 7
-        },
-        {
-          "number": 2,
-          "par": 3,
-          "handicap": 9
-        },
-        {
-          "number": 3,
-          "par": 4,
-          "handicap": 15
-        },
-        {
-          "number": 4,
-          "par": 4,
-          "handicap": 11
-        },
-        {
-          "number": 5,
-          "par": 4,
-          "handicap": 1
-        },
-        {
-          "number": 6,
-          "par": 5,
-          "handicap": 13
-        },
-        {
-          "number": 7,
-          "par": 4,
-          "handicap": 3
-        },
-        {
-          "number": 8,
-          "par": 3,
-          "handicap": 17
-        },
-        {
-          "number": 9,
-          "par": 5,
-          "handicap": 5
-        },
-        {
-          "number": 10,
-          "par": 4,
-          "handicap": 4
-        },
-        {
-          "number": 11,
-          "par": 3,
-          "handicap": 18
-        },
-        {
-          "number": 12,
-          "par": 4,
-          "handicap": 6
-        },
-        {
-          "number": 13,
-          "par": 3,
-          "handicap": 16
-        },
-        {
-          "number": 14,
-          "par": 4,
-          "handicap": 10
-        },
-        {
-          "number": 15,
-          "par": 4,
-          "handicap": 12
-        },
-        {
-          "number": 16,
-          "par": 4,
-          "handicap": 2
-        },
-        {
-          "number": 17,
-          "par": 5,
-          "handicap": 14
-        },
-        {
-          "number": 18,
-          "par": 5,
-          "handicap": 8
-        }
-      ],
-      "tees": [
-        {
-          "id": "gold",
-          "name": "Gold",
-          "par": 72,
-          "totalYards": 6687,
-          "yardages": [
-            402,
-            191,
-            377,
-            389,
-            468,
-            483,
-            402,
-            176,
-            508,
-            405,
-            162,
-            392,
-            155,
-            394,
-            285,
-            448,
-            492,
-            557
-          ],
-          "ratings": {
-            "men": {
-              "rating": 73.1,
-              "slope": 132
-            }
-          }
-        },
-        {
-          "id": "blue",
-          "name": "Blue",
-          "par": 72,
-          "totalYards": 6295,
-          "yardages": null,
-          "ratings": {
-            "men": {
-              "rating": 71.2,
-              "slope": 126
-            }
-          }
-        },
-        {
-          "id": "white",
-          "name": "White",
-          "par": 72,
-          "totalYards": 5881,
-          "yardages": null,
-          "ratings": {
-            "men": {
-              "rating": 69.3,
-              "slope": 123
-            },
-            "women": {
-              "rating": 74.7,
-              "slope": 134
-            }
-          }
-        },
-        {
-          "id": "red",
-          "name": "Red",
-          "par": 72,
-          "totalYards": 5132,
-          "yardages": null,
-          "ratings": {
-            "women": {
-              "rating": 70.4,
-              "slope": 121
-            }
-          }
-        }
-      ],
-      "verification": {
-        "status": "single-source",
-        "sources": [
-          {
-            "name": "OpenGolfAPI",
-            "url": "https://api.opengolfapi.org/api/v1/courses/7079e4ea-eb9d-4b93-87f4-e84dd9e2e895",
-            "checked": "2026-11-27",
-            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
-          }
-        ],
-        "notes": [
-          "Gold: hole yardages sum to 6686 vs. stated 6687.",
-          "Blue: hole yardages sum to 6132 vs. stated 6295; hole breakdown omitted.",
-          "White: hole yardages sum to 5778 vs. stated 5881; hole breakdown omitted.",
-          "Red: hole yardages sum to 4744 vs. stated 5132; hole breakdown omitted.",
-          "Access type from the OpenGolfAPI listing; not yet confirmed."
-        ]
-      }
-    },
-    {
-      "id": "club-de-golf-de-cowansville",
-      "name": "Club De Golf De Cowansville",
-      "city": "Cowansville",
-      "state": "VT",
-      "region": "new-england",
-      "access": "semi-private",
-      "location": {
-        "lat": 45.2213169429,
-        "lng": -72.8246355057
-      },
-      "website": "http://www.golfcowansville.com",
-      "yearOpened": 1924,
-      "description": "Semi-private 18-hole course in Cowansville, par 72, playing up to 6,922 yards, dating to 1924.",
-      "holes": [
-        {
-          "number": 1,
-          "par": 4,
-          "handicap": 12
-        },
-        {
-          "number": 2,
-          "par": 3,
-          "handicap": 10
-        },
-        {
-          "number": 3,
-          "par": 4,
-          "handicap": 2
-        },
-        {
-          "number": 4,
-          "par": 5,
-          "handicap": 8
-        },
-        {
-          "number": 5,
-          "par": 3,
-          "handicap": 18
-        },
-        {
-          "number": 6,
-          "par": 4,
-          "handicap": 6
-        },
-        {
-          "number": 7,
-          "par": 4,
-          "handicap": 16
-        },
-        {
-          "number": 8,
-          "par": 5,
-          "handicap": 14
-        },
-        {
-          "number": 9,
-          "par": 4,
-          "handicap": 4
-        },
-        {
-          "number": 10,
-          "par": 4,
-          "handicap": 1
-        },
-        {
-          "number": 11,
-          "par": 5,
-          "handicap": 7
-        },
-        {
-          "number": 12,
-          "par": 4,
-          "handicap": 11
-        },
-        {
-          "number": 13,
-          "par": 4,
-          "handicap": 15
-        },
-        {
-          "number": 14,
-          "par": 3,
-          "handicap": 17
-        },
-        {
-          "number": 15,
-          "par": 5,
-          "handicap": 5
-        },
-        {
-          "number": 16,
-          "par": 4,
-          "handicap": 9
-        },
-        {
-          "number": 17,
-          "par": 3,
-          "handicap": 13
-        },
-        {
-          "number": 18,
-          "par": 4,
-          "handicap": 3
-        }
-      ],
-      "tees": [
-        {
-          "id": "black",
-          "name": "Black",
-          "par": 72,
-          "totalYards": 6922,
-          "yardages": [
-            377,
-            217,
-            424,
-            501,
-            165,
-            412,
-            356,
-            510,
-            426,
-            428,
-            536,
-            386,
-            381,
-            179,
-            546,
-            407,
-            196,
-            420
-          ],
-          "ratings": {
-            "men": {
-              "rating": 73,
-              "slope": 130
-            }
-          }
-        },
-        {
-          "id": "gold",
-          "name": "Gold",
-          "par": 72,
-          "totalYards": 6565,
-          "yardages": [
-            363,
-            205,
-            407,
-            490,
-            157,
-            380,
-            340,
-            507,
-            409,
-            413,
-            511,
-            362,
-            369,
-            163,
-            527,
-            382,
-            184,
-            405
-          ],
-          "ratings": {
-            "men": {
-              "rating": 71.5,
-              "slope": 125
-            }
-          }
-        },
-        {
-          "id": "blue",
-          "name": "Blue",
-          "par": 72,
-          "totalYards": 6366,
-          "yardages": [
-            363,
-            184,
-            370,
-            490,
-            157,
-            372,
-            340,
-            507,
-            399,
-            398,
-            511,
-            334,
-            369,
-            138,
-            527,
-            366,
-            184,
-            392
-          ],
-          "ratings": {
-            "men": {
-              "rating": 70.1,
-              "slope": 123
-            }
-          }
-        },
-        {
-          "id": "white",
-          "name": "White",
-          "par": 72,
-          "totalYards": 6135,
-          "yardages": [
-            355,
-            169,
-            370,
-            480,
-            142,
-            365,
-            330,
-            458,
-            399,
-            398,
-            487,
-            334,
-            356,
-            128,
-            508,
-            366,
-            163,
-            361
-          ],
-          "ratings": {
-            "men": {
-              "rating": 69.4,
-              "slope": 121
-            }
-          }
-        },
-        {
-          "id": "green",
-          "name": "Green",
-          "par": 72,
-          "totalYards": 5752,
-          "yardages": [
-            355,
-            160,
-            370,
-            480,
-            129,
-            353,
-            330,
-            450,
-            296,
-            342,
-            424,
-            326,
-            356,
-            107,
-            447,
-            353,
-            163,
-            344
-          ],
-          "ratings": {
-            "women": {
-              "rating": 73,
-              "slope": 125
-            }
-          }
-        },
-        {
-          "id": "combo",
-          "name": "Combo",
-          "par": 72,
-          "totalYards": 5380,
-          "yardages": [
-            300,
-            160,
-            316,
-            409,
-            129,
-            290,
-            330,
-            450,
-            296,
-            342,
-            424,
-            326,
-            305,
-            107,
-            447,
-            289,
-            163,
-            344
-          ],
-          "ratings": {
-            "men": {
-              "rating": 70.6,
-              "slope": 120
-            }
-          }
-        },
-        {
-          "id": "red",
-          "name": "Red",
-          "par": 72,
-          "totalYards": 5031,
-          "yardages": [
-            300,
-            129,
-            316,
-            409,
-            129,
-            290,
-            248,
-            390,
-            296,
-            294,
-            424,
-            326,
-            305,
-            107,
-            400,
-            289,
-            127,
-            267
-          ],
-          "ratings": {
-            "women": {
-              "rating": 68.4,
-              "slope": 115
-            }
-          }
-        },
-        {
-          "id": "orange",
-          "name": "Orange",
-          "par": 72,
-          "totalYards": 4154,
-          "yardages": [
-            224,
-            105,
-            233,
-            304,
-            129,
-            222,
-            232,
-            348,
-            232,
-            232,
-            366,
-            187,
-            233,
-            82,
-            367,
-            225,
-            127,
-            267
-          ],
-          "ratings": {
-            "women": {
-              "rating": 63.4,
-              "slope": 103
-            }
-          }
-        }
-      ],
-      "verification": {
-        "status": "single-source",
-        "sources": [
-          {
-            "name": "OpenGolfAPI",
-            "url": "https://api.opengolfapi.org/api/v1/courses/d5915e0b-4aba-4611-8784-488d6343124f",
-            "checked": "2026-11-27",
-            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
-          }
-        ],
-        "notes": [
-          "Black: hole yardages sum to 6867 vs. stated 6922.",
-          "Gold: hole yardages sum to 6574 vs. stated 6565.",
-          "Blue: hole yardages sum to 6401 vs. stated 6366.",
-          "White: hole yardages sum to 6169 vs. stated 6135.",
-          "Green: hole yardages sum to 5785 vs. stated 5752.",
-          "Combo: hole yardages sum to 5427 vs. stated 5380.",
-          "Red: hole yardages sum to 5046 vs. stated 5031.",
-          "Orange: hole yardages sum to 4115 vs. stated 4154.",
-          "Access type from the OpenGolfAPI listing; not yet confirmed."
-        ]
-      }
-    },
-    {
-      "id": "club-de-golf-inverness",
-      "name": "Club De Golf Inverness",
-      "city": "Knowlton",
-      "state": "VT",
-      "region": "new-england",
-      "access": "public",
-      "location": {
-        "lat": 45.250411779,
-        "lng": -72.5504171848
-      },
-      "website": "http://golf-inverness.com",
-      "yearOpened": 1992,
-      "description": "Public 18-hole course in Knowlton, par 71, playing up to 6,326 yards, dating to 1992.",
-      "holes": [
-        {
-          "number": 1,
-          "par": 4,
-          "handicap": 15
-        },
-        {
-          "number": 2,
-          "par": 3,
-          "handicap": 5
-        },
-        {
-          "number": 3,
-          "par": 4,
-          "handicap": 9
-        },
-        {
-          "number": 4,
-          "par": 5,
-          "handicap": 7
-        },
-        {
-          "number": 5,
-          "par": 4,
-          "handicap": 3
-        },
-        {
-          "number": 6,
-          "par": 5,
-          "handicap": 1
-        },
-        {
-          "number": 7,
-          "par": 4,
-          "handicap": 13
-        },
-        {
-          "number": 8,
-          "par": 3,
-          "handicap": 11
-        },
-        {
-          "number": 9,
-          "par": 4,
-          "handicap": 17
-        },
-        {
-          "number": 10,
-          "par": 4,
-          "handicap": 6
-        },
-        {
-          "number": 11,
-          "par": 3,
-          "handicap": 10
-        },
-        {
-          "number": 12,
-          "par": 4,
-          "handicap": 4
-        },
-        {
-          "number": 13,
-          "par": 4,
-          "handicap": 8
-        },
-        {
-          "number": 14,
-          "par": 4,
-          "handicap": 18
-        },
-        {
-          "number": 15,
-          "par": 5,
-          "handicap": 16
-        },
-        {
-          "number": 16,
-          "par": 3,
-          "handicap": 12
-        },
-        {
-          "number": 17,
-          "par": 4,
-          "handicap": 14
-        },
-        {
-          "number": 18,
-          "par": 4,
-          "handicap": 2
-        }
-      ],
-      "tees": [
-        {
-          "id": "blue",
-          "name": "Blue",
-          "par": 71,
-          "totalYards": 6326,
-          "yardages": [
-            332,
-            153,
-            348,
-            462,
-            393,
-            539,
-            327,
-            155,
-            359,
-            433,
-            195,
-            431,
-            415,
-            357,
-            535,
-            180,
-            310,
-            402
-          ],
-          "ratings": {}
-        },
-        {
-          "id": "white",
-          "name": "White",
-          "par": 71,
-          "totalYards": 5862,
-          "yardages": [
-            319,
-            140,
-            339,
-            452,
-            385,
-            482,
-            315,
-            140,
-            300,
-            372,
-            160,
-            385,
-            368,
-            350,
-            528,
-            172,
-            295,
-            360
-          ],
-          "ratings": {}
-        },
-        {
-          "id": "red",
-          "name": "Red",
-          "par": 72,
-          "totalYards": 5042,
-          "yardages": [
-            304,
-            128,
-            260,
-            370,
-            306,
-            407,
-            278,
-            131,
-            250,
-            400,
-            120,
-            335,
-            294,
-            289,
-            448,
-            122,
-            290,
-            310
-          ],
-          "ratings": {}
-        }
-      ],
-      "verification": {
-        "status": "single-source",
-        "sources": [
-          {
-            "name": "OpenGolfAPI",
-            "url": "https://api.opengolfapi.org/api/v1/courses/a2559e38-6f0e-4da1-8d8f-39d654135122",
-            "checked": "2026-11-27",
-            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
-          }
-        ],
-        "notes": [
-          "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -3738,7 +2944,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/b0bf4dd1-ab6a-4d41-b23d-1c8689c7d429",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -3953,7 +3159,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/a0c58708-4d36-4967-90b7-ed5f3187624c",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -4197,7 +3403,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/956000e0-5748-4ba9-8bd4-51d9e7859987",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -4423,7 +3629,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/f30d9b9f-0eda-4d5d-8ed7-77eab130acd2",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -4652,7 +3858,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/70251bd0-6fb6-44fe-bf5f-0096632085dc",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -4930,7 +4136,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/0394115c-a4cc-4525-a52b-9a04cd7facb1",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -5124,7 +4330,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/32603962-dddd-4ee9-91ef-01af6428e698",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -5305,7 +4511,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/ee3786cb-504c-4b81-8126-231c05578b2a",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -5526,7 +4732,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/9c3b5f74-827c-4126-9a56-98de45da3ccd",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -5706,161 +4912,13 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/cd24a07d-d432-4474-ab02-0e476b6d1c37",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
         "notes": [
           "Black: hole yardages sum to 6540 vs. stated 6400; hole breakdown omitted.",
           "White: hole yardages sum to 5838 vs. stated 5726; hole breakdown omitted.",
-          "Access type from the OpenGolfAPI listing; not yet confirmed."
-        ]
-      }
-    },
-    {
-      "id": "golf-hemmingford-frontier",
-      "name": "Golf Hemmingford Frontier",
-      "city": "Hemmingford",
-      "state": "VT",
-      "region": "new-england",
-      "access": "semi-private",
-      "location": {
-        "lat": 45.0428419284,
-        "lng": -73.5996437073
-      },
-      "website": "http://www.golfhemmingford.com",
-      "yearOpened": 1965,
-      "description": "Semi-private 18-hole course in Hemmingford, par 72, playing up to 6,355 yards, dating to 1965.",
-      "holes": [
-        {
-          "number": 1,
-          "par": 5,
-          "handicap": 13
-        },
-        {
-          "number": 2,
-          "par": 5,
-          "handicap": 17
-        },
-        {
-          "number": 3,
-          "par": 5,
-          "handicap": 3
-        },
-        {
-          "number": 4,
-          "par": 5,
-          "handicap": 5
-        },
-        {
-          "number": 5,
-          "par": 5,
-          "handicap": 9
-        },
-        {
-          "number": 6,
-          "par": 4,
-          "handicap": 1
-        },
-        {
-          "number": 7,
-          "par": 4,
-          "handicap": 11
-        },
-        {
-          "number": 8,
-          "par": 4,
-          "handicap": 7
-        },
-        {
-          "number": 9,
-          "par": 4,
-          "handicap": 15
-        },
-        {
-          "number": 10,
-          "par": 4,
-          "handicap": 14
-        },
-        {
-          "number": 11,
-          "par": 4,
-          "handicap": 12
-        },
-        {
-          "number": 12,
-          "par": 4,
-          "handicap": 18
-        },
-        {
-          "number": 13,
-          "par": 4,
-          "handicap": 10
-        },
-        {
-          "number": 14,
-          "par": 3,
-          "handicap": 2
-        },
-        {
-          "number": 15,
-          "par": 3,
-          "handicap": 8
-        },
-        {
-          "number": 16,
-          "par": 3,
-          "handicap": 4
-        },
-        {
-          "number": 17,
-          "par": 3,
-          "handicap": 16
-        },
-        {
-          "number": 18,
-          "par": 3,
-          "handicap": 6
-        }
-      ],
-      "tees": [
-        {
-          "id": "blue",
-          "name": "Blue",
-          "par": 72,
-          "totalYards": 6355,
-          "yardages": null,
-          "ratings": {}
-        },
-        {
-          "id": "white",
-          "name": "White",
-          "par": 72,
-          "totalYards": 6110,
-          "yardages": null,
-          "ratings": {}
-        },
-        {
-          "id": "yellow",
-          "name": "Yellow",
-          "par": 72,
-          "totalYards": 5220,
-          "yardages": null,
-          "ratings": {}
-        }
-      ],
-      "verification": {
-        "status": "single-source",
-        "sources": [
-          {
-            "name": "OpenGolfAPI",
-            "url": "https://api.opengolfapi.org/api/v1/courses/8bd8af43-cef8-463f-8aa9-798c7d449d44",
-            "checked": "2026-11-27",
-            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
-          }
-        ],
-        "notes": [
-          "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -5971,7 +5029,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/b8cca423-dd92-4468-a65d-889bddd09f55",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -6066,7 +5124,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/849e4089-649c-4e3e-9565-927f485cb8ba",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -6329,7 +5387,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/2ce96bfd-f366-41c4-922e-682dc9ec75db",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -6433,7 +5491,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/6d7f798b-5e22-40e5-8cf6-e56e50d27dca",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -6695,7 +5753,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/8b018416-9db6-4161-83b2-d1ca4a4489fd",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -6792,7 +5850,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/ac6147fd-bf56-478a-90df-44bbb7ad5839",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -6969,7 +6027,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/6195e76a-7081-4f9f-8cc3-794ef03bed4c",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -7190,7 +6248,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/b15a0a4c-bc5d-4487-a4ca-a0e2acf474bf",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -7366,7 +6424,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/1e15137c-9974-43a0-8225-b7255f88f97c",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -7598,7 +6656,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/0ac3757c-4391-476c-98d5-123c24dbadb1",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -7819,295 +6877,13 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/048504e7-1965-4f8c-a19f-037daff43411",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
         "notes": [
           "Professional/Black: hole yardages sum to 6830 vs. stated 6829.",
           "Championship/Gold: hole yardages sum to 6320 vs. stated 6297.",
-          "Access type from the OpenGolfAPI listing; not yet confirmed."
-        ]
-      }
-    },
-    {
-      "id": "memphremagog-golf-club",
-      "name": "Memphremagog Golf Club",
-      "city": "Magog",
-      "state": "VT",
-      "region": "new-england",
-      "access": "private",
-      "location": {
-        "lat": 45.1735909429,
-        "lng": -72.2081146744
-      },
-      "yearOpened": 2008,
-      "description": "Private 18-hole course in Magog, par 72, playing up to 7,498 yards, dating to 2008.",
-      "holes": [
-        {
-          "number": 1,
-          "par": 4,
-          "handicap": 9
-        },
-        {
-          "number": 2,
-          "par": 5,
-          "handicap": 7
-        },
-        {
-          "number": 3,
-          "par": 4,
-          "handicap": 3
-        },
-        {
-          "number": 4,
-          "par": 3,
-          "handicap": 17
-        },
-        {
-          "number": 5,
-          "par": 4,
-          "handicap": 1
-        },
-        {
-          "number": 6,
-          "par": 4,
-          "handicap": 5
-        },
-        {
-          "number": 7,
-          "par": 4,
-          "handicap": 11
-        },
-        {
-          "number": 8,
-          "par": 3,
-          "handicap": 13
-        },
-        {
-          "number": 9,
-          "par": 5,
-          "handicap": 15
-        },
-        {
-          "number": 10,
-          "par": 4,
-          "handicap": 6
-        },
-        {
-          "number": 11,
-          "par": 4,
-          "handicap": 4
-        },
-        {
-          "number": 12,
-          "par": 4,
-          "handicap": 18
-        },
-        {
-          "number": 13,
-          "par": 3,
-          "handicap": 14
-        },
-        {
-          "number": 14,
-          "par": 5,
-          "handicap": 8
-        },
-        {
-          "number": 15,
-          "par": 3,
-          "handicap": 16
-        },
-        {
-          "number": 16,
-          "par": 5,
-          "handicap": 12
-        },
-        {
-          "number": 17,
-          "par": 4,
-          "handicap": 10
-        },
-        {
-          "number": 18,
-          "par": 4,
-          "handicap": 2
-        }
-      ],
-      "tees": [
-        {
-          "id": "black",
-          "name": "Black",
-          "par": 72,
-          "totalYards": 7498,
-          "yardages": [
-            393,
-            566,
-            467,
-            177,
-            441,
-            525,
-            376,
-            234,
-            545,
-            465,
-            442,
-            365,
-            236,
-            596,
-            218,
-            565,
-            416,
-            471
-          ],
-          "ratings": {
-            "men": {
-              "rating": 77.3,
-              "slope": 144
-            }
-          }
-        },
-        {
-          "id": "blue",
-          "name": "Blue",
-          "par": 72,
-          "totalYards": 6925,
-          "yardages": [
-            370,
-            537,
-            424,
-            152,
-            419,
-            445,
-            355,
-            192,
-            521,
-            425,
-            418,
-            336,
-            185,
-            576,
-            194,
-            545,
-            379,
-            452
-          ],
-          "ratings": {
-            "men": {
-              "rating": 74.3,
-              "slope": 140
-            }
-          }
-        },
-        {
-          "id": "white",
-          "name": "White",
-          "par": 72,
-          "totalYards": 6358,
-          "yardages": [
-            346,
-            507,
-            398,
-            132,
-            393,
-            414,
-            325,
-            175,
-            504,
-            396,
-            369,
-            307,
-            165,
-            528,
-            159,
-            504,
-            350,
-            386
-          ],
-          "ratings": {
-            "men": {
-              "rating": 71.3,
-              "slope": 137
-            }
-          }
-        },
-        {
-          "id": "white-green",
-          "name": "White/Green",
-          "par": 72,
-          "totalYards": 6126,
-          "yardages": null,
-          "ratings": {
-            "men": {
-              "rating": 70.3,
-              "slope": 134
-            }
-          }
-        },
-        {
-          "id": "green",
-          "name": "Green",
-          "par": 72,
-          "totalYards": 5897,
-          "yardages": null,
-          "ratings": {
-            "men": {
-              "rating": 69.4,
-              "slope": 132
-            },
-            "women": {
-              "rating": 75.6,
-              "slope": 142
-            }
-          }
-        },
-        {
-          "id": "red",
-          "name": "Red",
-          "par": 72,
-          "totalYards": 5309,
-          "yardages": [
-            281,
-            444,
-            357,
-            114,
-            344,
-            327,
-            251,
-            135,
-            440,
-            351,
-            298,
-            241,
-            100,
-            472,
-            109,
-            464,
-            282,
-            299
-          ],
-          "ratings": {
-            "women": {
-              "rating": 72.2,
-              "slope": 130
-            }
-          }
-        }
-      ],
-      "verification": {
-        "status": "single-source",
-        "sources": [
-          {
-            "name": "OpenGolfAPI",
-            "url": "https://api.opengolfapi.org/api/v1/courses/26d91ebc-471c-4c24-9978-103681a3232d",
-            "checked": "2026-11-27",
-            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
-          }
-        ],
-        "notes": [
-          "White/Green: hole yardages sum to 5934 vs. stated 6126; hole breakdown omitted.",
-          "Green: hole yardages sum to 5705 vs. stated 5897; hole breakdown omitted.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -8323,7 +7099,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/495f6d01-6d34-445e-8807-d81535999b64",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -8427,7 +7203,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/abe937d8-72f6-4e27-9147-9eca79ea4fd5",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -8624,7 +7400,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/7105c9dc-86db-4b2b-a41f-2b6971a74d11",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -8730,7 +7506,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/69a94666-d053-447c-bcf1-2f1139e19dd5",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -8959,7 +7735,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/d3d0e6cc-c107-48e7-b43d-752ee27ef29f",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -9178,7 +7954,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/c2e82c65-0bed-4aa0-98f2-326b71a37508",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -9384,7 +8160,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/02cfda0d-b74e-45ab-b73c-10513ed1638f",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -9503,7 +8279,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/d1301f49-4e57-48be-a60b-596357626303",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -9765,7 +8541,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/93d1f812-e37b-402e-8589-b792ef781af5",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -10050,7 +8826,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/5758054e-d964-4758-9ea0-654c5c3f7f09",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -10281,7 +9057,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/a37448e1-ec50-4da0-a303-04c94dc184c5",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -10376,7 +9152,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/51c48919-1e3c-4c8f-9e9d-18d7a478b3ea",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -10574,7 +9350,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/100d3dd9-cbdd-4ece-b1f5-9e03374c1c46",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -10707,7 +9483,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/37457fd2-d01c-4945-8526-0b066776205d",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -10953,7 +9729,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/bd0fb206-592a-48ce-8d2a-8caaa8e9518b",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -11075,7 +9851,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/be19d73d-df8c-4ec7-ad44-064d6077cbd4",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -11339,7 +10115,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/6c264e2a-9883-4c29-8385-d5f0cf03bb8e",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -11425,7 +10201,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/6b2f980b-4c7c-47b3-9d11-c7f5441b5e59",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -11691,7 +10467,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/f467a85d-3913-48a0-bbfb-74c44ee2cf99",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -11828,7 +10604,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/9bdbb5a0-25e6-4dd4-9416-eccebc7f48fe",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -12087,7 +10863,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/3021891a-36e8-4170-a5c8-6a2d9c6fc4a6",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -12346,7 +11122,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/dd572e24-5788-405f-8d5a-fa30ee297444",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -12605,7 +11381,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/47c7cbd3-1725-492b-9976-605f8c3b0d23",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -12865,7 +11641,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/84ea18d0-fb73-4c6b-9108-ba427d6c537e",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -13027,7 +11803,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/25df9a17-a9e3-499f-8c96-dd741bdfb171",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -13394,7 +12170,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/2cebc79b-2dd4-4dfe-8d6c-79edbdad4e8d",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -13679,7 +12455,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/88721afe-82be-4235-a506-ca020dcf700b",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -13905,7 +12681,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/1f37d15d-9634-4ebc-8560-90d9412d806d",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -14040,7 +12816,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/39823387-e2cb-4eca-a3e1-e4cd2c19210a",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -14162,7 +12938,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/f1e00381-e338-4a98-b231-82547b23da5d",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -14262,7 +13038,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/913f4335-ff14-48b9-b93e-028cc076eaca",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -14507,7 +13283,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/16011bdb-60e1-4df1-a41c-70cdb6ca3fdf",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -14607,7 +13383,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/270e15f8-b500-4372-9d3c-9331b77d08e9",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -14893,7 +13669,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/1ec2ea55-9287-48ea-845d-93c28e996d6b",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],

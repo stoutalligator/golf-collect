@@ -113,6 +113,16 @@ async function buildState(state) {
     if (d.par && sum(par) !== d.par) notes.push(`Hole pars sum to ${sum(par)}; source lists ${d.par}.`);
     const access = ACCESS[String(d.type ?? entry.type ?? '').toLowerCase()];
     if (!access) return skip(`unknown access type "${d.type ?? entry.type}"`);
+    // The state index sometimes lists courses from over the border (e.g. Québec and New Brunswick under ME): trust the
+    // record's own address and postal code over the index.
+    const addr = String(d.address ?? '');
+    if (/,\s*Canada\s*$/i.test(addr) || /^[A-Za-z]\d[A-Za-z]\s?\d[A-Za-z]\d$/.test(String(d.postal_code ?? '').trim())) return skip('outside the US (Canadian address)');
+    const addrState = addr.match(/,\s*([A-Z]{2})\s+\d{5}(?:-\d{4})?(?:,\s*USA)?\s*$/)?.[1];
+    if (addrState && addrState !== state) return skip(`address is in ${addrState}, not ${state}`);
+    // The map, "near you" and the database all need a location (lat/lng are required columns); never guessed.
+    const lat = d.lat ?? entry.latitude;
+    const lng = d.lng ?? entry.longitude;
+    if (typeof lat !== 'number' || typeof lng !== 'number') return skip('no location (coordinates)');
     notes.push('Access type from the OpenGolfAPI listing; not yet confirmed.');
     const name = displayName(d.course_name ?? entry.name);
     const course = {
@@ -122,7 +132,7 @@ async function buildState(state) {
       state,
       region,
       access,
-      location: { lat: d.lat ?? entry.latitude, lng: d.lng ?? entry.longitude },
+      location: { lat, lng },
       website: d.website?.replace(/\?utm.*$/, '') || undefined,
       architect: d.architect || undefined,
       yearOpened: d.year_built || undefined,

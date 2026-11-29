@@ -8,7 +8,13 @@ export const here = dirname(fileURLToPath(import.meta.url));
 export const root = join(here, '..', '..');
 export const cacheDir = join(here, '.cache');
 export const API = 'https://api.opengolfapi.org';
-const UA = { 'User-Agent': 'course-research-client' };
+// OpenGolfAPI developer key from .env (OPENGOLFAPI_KEY), sent as a Bearer token; without it, requests are anonymous
+// (low daily limit). Never commit the key.
+try { process.loadEnvFile('.env'); } catch { /* no .env */ }
+const UA = {
+  'User-Agent': 'course-research-client',
+  ...(process.env.OPENGOLFAPI_KEY ? { Authorization: `Bearer ${process.env.OPENGOLFAPI_KEY}` } : {}),
+};
 export const YARDAGE_TOLERANCE = 0.015; // hole sum vs. stated tee total
 export const ATTRIBUTION = '© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution';
 export const OGAPI_LICENSE = 'ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI';

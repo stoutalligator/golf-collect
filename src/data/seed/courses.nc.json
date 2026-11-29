@@ -1,6 +1,6 @@
 {
   "_attribution": "© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution",
-  "generated": "2026-11-27",
+  "generated": "2026-11-29",
   "courses": [
     {
       "id": "pinehurst-no-2",
@@ -136,7 +136,16 @@
             205,
             451
           ],
-          "ratings": {}
+          "ratings": {
+            "men": {
+              "rating": 76.5,
+              "slope": 138
+            },
+            "women": {
+              "rating": 77.8,
+              "slope": 140
+            }
+          }
         },
         {
           "id": "blue",
@@ -163,7 +172,12 @@
             185,
             415
           ],
-          "ratings": {}
+          "ratings": {
+            "men": {
+              "rating": 73.7,
+              "slope": 133
+            }
+          }
         },
         {
           "id": "white",
@@ -190,7 +204,12 @@
             162,
             366
           ],
-          "ratings": {}
+          "ratings": {
+            "men": {
+              "rating": 70.7,
+              "slope": 126
+            }
+          }
         },
         {
           "id": "green",
@@ -217,7 +236,16 @@
             152,
             358
           ],
-          "ratings": {}
+          "ratings": {
+            "men": {
+              "rating": 68,
+              "slope": 123
+            },
+            "women": {
+              "rating": 73.3,
+              "slope": 129
+            }
+          }
         },
         {
           "id": "red",
@@ -244,7 +272,16 @@
             145,
             329
           ],
-          "ratings": {}
+          "ratings": {
+            "men": {
+              "rating": 65.5,
+              "slope": 117
+            },
+            "women": {
+              "rating": 70.3,
+              "slope": 127
+            }
+          }
         }
       ],
       "verification": {
@@ -253,27 +290,33 @@
           {
             "name": "Pinehurst No. 2 official scorecard, 2026 yardages (PDF)",
             "url": "https://www.pinehurst.com/wp-content/uploads/2025/10/Scorecard_No2_yardage26-1.pdf",
-            "checked": "2026-11-27"
+            "checked": "2026-11-29"
           },
           {
             "name": "Pinehurst No. 2 course page (scorecard tables, architect, opening year)",
             "url": "https://www.pinehurst.com/golf/courses/no-2/",
-            "checked": "2026-11-27"
+            "checked": "2026-11-29"
           },
           {
             "name": "OpenStreetMap (location)",
             "url": "https://www.openstreetmap.org/way/1358696570",
             "license": "ODbL-1.0 — © OpenStreetMap contributors",
-            "checked": "2026-11-27"
+            "checked": "2026-11-29"
+          },
+          {
+            "name": "OpenGolfAPI (Pinehurst No. 2)",
+            "url": "https://api.opengolfapi.org/api/v1/courses/b25a4e85-561a-4ca4-8028-7c3480c9bbc0",
+            "checked": "2026-11-29"
           },
           {
             "name": "Pinehurst Resort golf page (Golfers Guide)",
             "url": "https://www.pinehurst.com/golf/",
-            "checked": "2026-11-27"
+            "checked": "2026-11-29"
           }
         ],
         "notes": [
-          "OpenGolfAPI not consulted (daily limit reached); card-only course. Par, stroke index and hole yardages from the official 2026 scorecard PDF (every nine and total adds up); the course page's tables agree on par and yardages. Standard card is par 72; the card shows the U.S. Open tee at par 70 (holes 8 and 16 as par 4s), but the app scores every tee against the par-72 card. Stroke index is the men's row (U.S. Open/Blue/White); the card gives a separate women's index for Green/Red (9 5 3 1 11 17 13 15 7 | 10 14 12 6 8 18 4 16 2) that the app can't store yet. The course page also lists Ross (6,627) and Tufts (5,949) combo tees that aren't on the card; left out, and its White/Tufts index rows contain duplicate numbers (typos). Course rating and slope not published by the club and USGA NCRDB was unreachable, so no ratings. Architect Donald Ross, opened 1907, restored by Coore & Crenshaw (course page). Location is the OSM course-area centroid.",
+          "Built from the official card (card-only entry); OpenGolfAPI's listing, checked 2026-11-29, matches its par, stroke index and tee totals. Par, stroke index and hole yardages from the official 2026 scorecard PDF (every nine and total adds up); the course page's tables agree on par and yardages. Standard card is par 72; the card shows the U.S. Open tee at par 70 (holes 8 and 16 as par 4s), but the app scores every tee against the par-72 card. Stroke index is the men's row (U.S. Open/Blue/White); the card gives a separate women's index for Green/Red (9 5 3 1 11 17 13 15 7 | 10 14 12 6 8 18 4 16 2) that the app can't store yet. The course page also lists Ross (6,627) and Tufts (5,949) combo tees that aren't on the card; left out, and its White/Tufts index rows contain duplicate numbers (typos). Course rating and slope come from OpenGolfAPI only (the club doesn't publish them and USGA NCRDB was unreachable), so they're single-source; the U.S. Open tee's ratings are for its par-70 setup. Architect Donald Ross, opened 1907, restored by Coore & Crenshaw (course page). Location is the OSM course-area centroid.",
+          "Cross-checked: par and stroke index for all 18 holes, and the total yardage of every tee, against the official 2026 card.",
           "Site says \"To play Courses No. 2, 4, 6, 7, 8, 9, 10, or 11, you must be a member or resort guest\"; no walk-on play on No. 2, so recorded as semi-private (members plus resort guests)."
         ]
       }

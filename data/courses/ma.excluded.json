@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-27",
+  "generated": "2026-11-29",
   "state": "MA",
   "excluded": [
     {
@@ -428,6 +428,13 @@
       "city": "Worthington",
       "holes": 9,
       "reason": "no tee data"
+    },
+    {
+      "ogapiId": "9eafe6c3-1725-4d2e-ae01-1fee1c91aaf7",
+      "name": "Pine Grove Golf Course",
+      "city": "Sudbury",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
     },
     {
       "ogapiId": "bd4279cf-c4ac-4bf4-95f4-8a60169b5237",

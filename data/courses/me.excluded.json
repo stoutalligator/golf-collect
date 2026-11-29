@@ -1,0 +1,279 @@
+{
+  "generated": "2026-11-29",
+  "state": "ME",
+  "excluded": [
+    {
+      "ogapiId": "a15eb649-7512-447d-9679-12b3236ec9bc",
+      "name": "Willowdale Golf Course",
+      "city": "Scarborough",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "2848e774-9ad1-425f-960e-27f5f7d87eeb",
+      "name": "Country Fareways Par 3 Golf Course",
+      "city": "Bowdoin",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "d01a45b5-0025-49fd-9daf-5fe388162c60",
+      "name": "Hopkins Golf Center",
+      "city": "Brunswick",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "5700678f-1a81-495b-be22-15ba76ed7407",
+      "name": "Moose River Golf Course",
+      "city": "Moose River",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "76778108-8fdd-4a79-a3d9-7b6450dbc902",
+      "name": "Country View Golf Club",
+      "city": "Brooks",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "ff61517d-eb46-4f7b-ac9b-36c52f4a05ff",
+      "name": "Sunset Ridge Golf Links Par 3 Course",
+      "city": "Westbrook",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "46c217c5-139a-4df0-9b38-2ab59d0ecfc1",
+      "name": "The Bethel Resort & Suites Golf Course",
+      "city": "Bethel",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "113d499c-7e1d-4c37-ba79-62cb46727a4a",
+      "name": "Pine Hollow Little Par Three Golf Course",
+      "city": "Sanford",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "55cb3061-bcf6-4426-b7a5-b1170fce7f76",
+      "name": "Taber's on the Lake",
+      "city": "Auburn",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "0a5ee42c-5d53-4c37-8b23-313fdb522fc3",
+      "name": "York Par 3 Golf Course",
+      "city": "York",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "59916469-8169-4d84-8b44-7ecea9542256",
+      "name": "Bustins Island Golf Course",
+      "city": "Freeport",
+      "holes": 18,
+      "reason": "hole data has 6 holes"
+    },
+    {
+      "ogapiId": "f89f32b9-0611-4e7c-a1b3-d6a7ef73d41d",
+      "name": "Evergreen Golf Club",
+      "city": "Rangeley",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "9440fc46-c228-43db-8729-c5470ca66e92",
+      "name": "Lime Rock Golf Club",
+      "city": "Limestone",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "a8414467-822d-41cd-9513-b229e20f3fe0",
+      "name": "Moose Meadows Golf Course",
+      "city": "Eustis",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "0b670b4f-5244-4ad9-9dc9-d19d706579aa",
+      "name": "Squaw Mountain Village Golf Course",
+      "city": "Greenville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "a50d8215-c1b7-4134-b709-daeb2fd89b45",
+      "name": "Turner Highlands Country Club",
+      "city": "Turner",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "20ee0e88-90cb-40ea-89c5-1bcabff7edd5",
+      "name": "Bridgton Highlands Country Club",
+      "city": "Bridgton",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "ad3495be-0cc8-4ae2-a624-df43d7349936",
+      "name": "Plaster Rock Golf Club",
+      "city": null,
+      "holes": 18,
+      "reason": "missing town"
+    },
+    {
+      "ogapiId": "6f905c92-46ba-48c3-8f87-ee21e17691fe",
+      "name": "Apple Valley Golf Course",
+      "city": "Lewiston",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "f90901bc-6b5e-4ae9-bb07-7a1393909235",
+      "name": "Cobbossee Colony Golf",
+      "city": "Monmouth",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "9960a926-f7de-4c71-be71-fd90499f090a",
+      "name": "Island Country Club",
+      "city": "Deer Isle",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "6d20ae32-25a4-43c9-8a5f-90157cbc1c61",
+      "name": "Mt Kineo Golf Course",
+      "city": "Rockwood",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "3f09607b-8b62-4743-8bf9-1d5c0d8edbbe",
+      "name": "Paris Hill Country Club",
+      "city": "Paris",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "a0951d02-20a7-42be-b007-96a2ce760732",
+      "name": "Riverside Golf Course Practice Course",
+      "city": "Portland",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "b25fa93a-c653-4c82-9682-6e070870cece",
+      "name": "Sandy River Golf Course",
+      "city": "Newry",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "5383a711-4b6b-443f-9f51-88e39b8adb0f",
+      "name": "Sunset Ridge Golf Links",
+      "city": "Westbrook",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "15145daf-7887-411c-9122-d37fef40f9bd",
+      "name": "Wawenock Golf Club",
+      "city": "Walpole",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "7997636d-7378-4623-92c4-a3f6575205dc",
+      "name": "Algonquin Golf Course",
+      "city": "St. Andrews",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "4e25ab1d-016a-4486-95bb-8065817f74d5",
+      "name": "Club De Golf De La Vallee Du Temiscouata",
+      "city": "Saint-Louis-du-Ha! Ha!",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "e7390617-57a4-45e6-a11f-a8424ccb85a5",
+      "name": "Club De Golf Lac Megantic",
+      "city": "Frontenac",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "594f4150-31bd-4d7d-ac0f-9b43bf122a85",
+      "name": "Fraser Edmundston Golf Club",
+      "city": "Edmundston",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "5fbaf866-d0f2-4c17-813d-5b60ce56f9f2",
+      "name": "Golf Du Moulin Laflamme",
+      "city": "Saint-Benoît-Labre",
+      "holes": 9,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "39ac6b24-4ad9-46ba-948c-51519f5a1440",
+      "name": "Grand Falls Golf Club",
+      "city": "Grand Falls-Windsor",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "8393214e-b029-489b-ab8d-fd990ce2e95f",
+      "name": "Pheasant Glen Golf Resort",
+      "city": "Qualicum Beach",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "3df69fb1-4c8d-441e-aa84-afbe76faece9",
+      "name": "Meadows Golf Club",
+      "city": "Litchfield",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "c582bd74-99b4-4efb-af79-7c77209b7a09",
+      "name": "Pleasant Hill Disc Golf",
+      "city": "Scarborough",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "c46f7db0-e5d5-47d8-b4ae-8c067b897e37",
+      "name": "Va-Jo-Wa Golf Club",
+      "city": "Island Falls",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "653f5e39-9d10-49b9-b5f9-f350afebf92a",
+      "name": "Mere Creek Golf Course",
+      "city": "Brunswick",
+      "holes": 9,
+      "reason": "unknown access type \"Public/Military\""
+    },
+    {
+      "ogapiId": "91bf19e2-7eb8-4049-9a9f-a6f470eb5a09",
+      "name": "Dunegrass Country Club",
+      "city": "Old Orchard Beach",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Public\""
+    }
+  ]
+}

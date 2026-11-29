@@ -13,7 +13,13 @@ const STATE = (stateArg > 0 ? process.argv[stateArg + 1] : 'CT').toUpperCase();
 const st = STATE.toLowerCase();
 const outFile = join(root, 'src', 'data', 'seed', `courses.${st}.json`);
 const API = 'https://api.opengolfapi.org';
-const UA = { 'User-Agent': 'course-research-client' };
+// OpenGolfAPI developer key from .env (OPENGOLFAPI_KEY), sent as a Bearer token; without it, requests are anonymous
+// (low daily limit). Never commit the key.
+try { process.loadEnvFile('.env'); } catch { /* no .env */ }
+const UA = {
+  'User-Agent': 'course-research-client',
+  ...(process.env.OPENGOLFAPI_KEY ? { Authorization: `Bearer ${process.env.OPENGOLFAPI_KEY}` } : {}),
+};
 const refresh = process.argv.includes('--refresh');
 const YARDAGE_TOLERANCE = 0.015; // hole sum vs. stated tee total
 

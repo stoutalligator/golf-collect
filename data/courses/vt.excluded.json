@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-27",
+  "generated": "2026-11-29",
   "state": "VT",
   "excluded": [
     {
@@ -71,6 +71,41 @@
       "city": "Magog",
       "holes": 9,
       "reason": "no tee data"
+    },
+    {
+      "ogapiId": "7079e4ea-eb9d-4b93-87f4-e84dd9e2e895",
+      "name": "Club De Golf Chateau Bromont",
+      "city": "Bromont",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "d5915e0b-4aba-4611-8784-488d6343124f",
+      "name": "Club De Golf De Cowansville",
+      "city": "Cowansville",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "a2559e38-6f0e-4da1-8d8f-39d654135122",
+      "name": "Club De Golf Inverness",
+      "city": "Knowlton",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "8bd8af43-cef8-463f-8aa9-798c7d449d44",
+      "name": "Golf Hemmingford Frontier",
+      "city": "Hemmingford",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "26d91ebc-471c-4c24-9978-103681a3232d",
+      "name": "Memphremagog Golf Club",
+      "city": "Magog",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
     },
     {
       "ogapiId": "288c4e67-f986-4792-a016-853ad937c43c",
