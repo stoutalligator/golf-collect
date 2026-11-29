@@ -1,5 +1,5 @@
 {
-  "_readme": "Optional one-off art. By default every course uses its region's hero/engraving/vignette and the standard collectible frames with its name drawn in. List a course here to give it a destination hero and/or fully custom collectible images; `npm run art:prompts` then creates prompts for exactly these files. The app also picks up any of these files automatically if present.",
+  "_readme": "Optional one-off art. `heroFrom` shares another course's hero (e.g. the nines of one club) instead of a separate file. By default every course uses its region's hero/engraving/vignette and the standard collectible frames with its name drawn in. List a course here to give it a destination hero and/or fully custom collectible images; `npm run art:prompts` then creates prompts for exactly these files. The app also picks up any of these files automatically if present.",
   "courses": {
     "_example": {
       "_note": "Template only. Copy into a real course id.",
@@ -11,6 +11,45 @@
       ]
     },
     "connecticut-national-golf-club": {
+      "hero": true
+    },
+    "ticonderoga-golf-course": {
+      "hero": true
+    },
+    "keney-park": {
+      "hero": true
+    },
+    "rockledge-country-club": {
+      "hero": true
+    },
+    "tumble-brook-country-club-blue-nine": {
+      "hero": true
+    },
+    "tumble-brook-country-club-green-nine": {
+      "heroFrom": "tumble-brook-country-club-blue-nine"
+    },
+    "tumble-brook-country-club-red-nine": {
+      "heroFrom": "tumble-brook-country-club-blue-nine"
+    },
+    "grassmere-country-club": {
+      "hero": true
+    },
+    "mill-valley-country-club": {
+      "hero": true
+    },
+    "fairview-farm-golf-course": {
+      "hero": true
+    },
+    "tpc-river-highlands": {
+      "hero": true
+    },
+    "fox-run-golf-club": {
+      "hero": true
+    },
+    "wintonbury-hills": {
+      "hero": true
+    },
+    "franconia-golf-course": {
       "hero": true
     }
   }

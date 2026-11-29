@@ -3,6 +3,8 @@ import { Platform, type ImageSourcePropType } from 'react-native';
 import type { Tier } from '@/domain/types';
 import { SEASONS, seasonFor, type Season } from '@/lib/season';
 
+import overrides from '@/data/config/art-overrides.json';
+
 import { ART_REGISTRY } from './registry.generated';
 
 /**
@@ -60,6 +62,14 @@ export function homeHeroKeys(date = new Date()): string[] {
   return [...order.map((s) => `home/hero-${s}`), 'home/hero'];
 }
 
-/** Hero for a course: destination override → region hero. */
-export const courseHeroKeys = (c: { id: string; region: string }) => [artKeys.courseHero(c.id), artKeys.regionHero(c.region)];
+/** Courses that share another course's hero (`heroFrom` in art-overrides.json), e.g. the nines of one club. */
+const heroFrom = new Map(
+  Object.entries(overrides.courses as Record<string, { heroFrom?: string }>).flatMap(([id, o]) => (o.heroFrom ? [[id, o.heroFrom] as const] : [])),
+);
+
+/** Hero for a course: its own painting → a shared one (`heroFrom`) → region hero. */
+export const courseHeroKeys = (c: { id: string; region: string }) => {
+  const shared = heroFrom.get(c.id);
+  return [artKeys.courseHero(c.id), ...(shared ? [artKeys.courseHero(shared)] : []), artKeys.regionHero(c.region)];
+};
 export const courseEngravingKeys = (c: { id: string; region: string }) => [artKeys.courseEngraving(c.id), artKeys.regionEngraving(c.region)];

@@ -49,7 +49,10 @@ function parseVars(text) {
 function loadCourses() {
   const dir = join(root, 'data', 'courses');
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json') && !f.endsWith('.excluded.json')) : [];
-  const byId = new Map(readJson('src', 'data', 'seed', 'courses.ct.json').courses.map((c) => [c.id, c]));
+  // Every curated seed (courses.<st>.json), then the bulk state files on top.
+  const seedDir = join(root, 'src', 'data', 'seed');
+  const seeds = readdirSync(seedDir).filter((f) => /^courses\.[a-z]{2}\.json$/.test(f));
+  const byId = new Map(seeds.flatMap((f) => readJson('src', 'data', 'seed', f).courses.map((c) => [c.id, c])));
   for (const f of files) for (const c of JSON.parse(readFileSync(join(dir, f), 'utf8')).courses ?? []) byId.set(c.id, c);
   return [...byId.values()];
 }
@@ -143,6 +146,12 @@ function createOverrideFiles(courses) {
   for (const [courseId, o] of Object.entries(overrides)) {
     if (courseId.startsWith('_')) continue;
     const c = courses.find((x) => x.id === courseId);
+    // Shares another course's hero: nothing to paint for this one, just check the source is listed.
+    if (o.heroFrom && !o.hero && !o.scorecardEngraving && !o.collectibles?.length) {
+      if (!c) console.warn(`⚠ art-overrides.json lists unknown course "${courseId}"`);
+      if (!overrides[o.heroFrom]?.hero) console.warn(`⚠ ${courseId}: heroFrom "${o.heroFrom}" has no hero of its own`);
+      continue;
+    }
     if (!c) {
       console.warn(`⚠ art-overrides.json lists unknown course "${courseId}"`);
       continue;
@@ -157,7 +166,9 @@ function createOverrideFiles(courses) {
     const before = text;
     const add = (path, sec) => { if (!text.includes(path)) text = text.trimEnd() + '\n' + sec; };
     if (o.hero) {
-      const p = `assets/art/courses/${c.id}/hero.png`;
+      // A hero may be saved as PNG, JPEG or WebP (smaller files for photo-like paintings); default PNG.
+      const ext = ['jpg', 'jpeg', 'webp'].find((e) => existsSync(join(root, `assets/art/courses/${c.id}/hero.${e}`))) ?? 'png';
+      const p = `assets/art/courses/${c.id}/hero.${ext}`;
       add(p, heroSection(c, p));
     }
     if (o.scorecardEngraving) {
