@@ -172,9 +172,22 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     setSnap(EMPTY);
     setReady(false);
   }
+  // First load for this user. If the user changes (sign out / in) before it finishes, its result is dropped so one
+  // account's data never lands on another's screen.
   useEffect(() => {
-    reload();
-  }, [reload]);
+    if (!repo) return;
+    let current = true;
+    repo.load()
+      .then((s) => {
+        if (!current) return;
+        setSnap(s);
+        loadedAt.current = Date.now();
+        setError(null);
+      })
+      .catch((e) => { if (current) setError(e instanceof Error ? e.message : String(e)); })
+      .finally(() => { if (current) setReady(true); });
+    return () => { current = false; };
+  }, [repo]);
 
   // Outbox status for the "Offline · will sync" indicator; when uploads finish, pick up the server's copy.
   const [sync, setSync] = useState<SyncStatus>({ pending: 0, failing: false, rejected: [] });

@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, Platform, StyleSheet, Text, View } from 'react-native';
 
 import { Emblem, SceneImage } from '@/art/components';
@@ -13,7 +13,8 @@ const hold = Platform.OS === 'web' && typeof window !== 'undefined' && /[?&]spla
 /** Board 03 splash: painted coastal scene with emblem, wordmark and tagline; fades into the app. */
 export function LaunchOverlay() {
   const [done, setDone] = useState(false);
-  const opacity = useRef(new Animated.Value(1)).current;
+  // One animated value for the overlay's lifetime (state initializer: created once, no ref read during render).
+  const [opacity] = useState(() => new Animated.Value(1));
 
   useEffect(() => {
     if (hold) return;
