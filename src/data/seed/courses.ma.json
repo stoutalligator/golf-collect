@@ -1,6 +1,6 @@
 {
   "_attribution": "© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution",
-  "generated": "2026-11-27",
+  "generated": "2026-11-29",
   "courses": [
     {
       "id": "edgewood-golf-course",
@@ -245,17 +245,126 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/8caf9140-393a-4c79-b6ba-c7a50bb936c6",
-            "checked": "2026-11-27",
+            "checked": "2026-11-29",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           },
           {
             "name": "Edgewood Golf Course official scorecard (edgewoodgolfcourse.com, scorecard images)",
             "url": "https://www.edgewoodgolfcourse.com/pages/scorecard.php",
-            "checked": "2026-11-27"
+            "checked": "2026-11-29"
           }
         ],
         "notes": [
           "OpenGolfAPI lists a 9-hole par-32 card whose front nine doesn't match the course and whose back nine matches the official Blue yardages, so the whole card (par, stroke index, hole yardages, ratings) comes from the official scorecard. The card's White front-nine total is printed as 3,160 but the holes sum to 3,165; the hole yardages are used. Year opened from the card (\"Est. 1963\"); OpenGolfAPI's architect and 1932 date conflict with it and were dropped. Red rating/slope listed on the card without gender; recorded as women's. Access type (public) from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "quaboag-country-club",
+      "name": "Quaboag Country Club",
+      "city": "Monson",
+      "state": "MA",
+      "county": "Hampden",
+      "region": "new-england",
+      "access": "semi-private",
+      "location": {
+        "lat": 42.1194425,
+        "lng": -72.3118659
+      },
+      "description": "Semi-private 9-hole course in Monson, par 36, playing up to 2,975 yards (play it twice for 18).",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 4
+        }
+      ],
+      "tees": [
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 36,
+          "totalYards": 2975,
+          "yardages": null,
+          "ratings": {}
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 36,
+          "totalYards": 2890,
+          "yardages": null,
+          "ratings": {}
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 36,
+          "totalYards": 2745,
+          "yardages": null,
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 36,
+          "totalYards": 2660,
+          "yardages": null,
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/779de2ca-4542-4339-9a37-a3488e5930c7",
+            "checked": "2026-11-29",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "9-hole course. Hole pars (4 3 4 5 4 4 4 3 5, par 36) and stroke index from OpenGolfAPI; the hole pars were confirmed by a player at the course on 2026-11-29. OpenGolfAPI lists every tee as par 35, which contradicts its own hole pars and was disregarded. Tee totals from OpenGolfAPI; no hole-by-hole yardages published. OpenGolfAPI gives slopes (Gold 124, Blue 126, White 121 men / 122 women, Red 118 women) but no course ratings, so no ratings are recorded (handicap differentials need both). BlueGolf's scorecard (https://course.bluegolf.com/bluegolf/course/course/quaboagcc/detailedscorecard.htm) could not be read (bot check). Year opened in the listing (1900) looks like a placeholder and was dropped. Access type from the OpenGolfAPI listing; the club website could not be reached to confirm it."
         ]
       }
     }

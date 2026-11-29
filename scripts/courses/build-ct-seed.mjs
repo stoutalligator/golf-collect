@@ -62,16 +62,23 @@ const titleCase = (s) => s.replace(/\b\w/g, (c) => c.toUpperCase());
 const sum = (a) => a.reduce((x, y) => x + y, 0);
 
 function assertCard(id, par, handicap) {
-  if (par.length !== 18) throw new Error(`${id}: expected 18 holes, got ${par.length}`);
+  if (par.some((p) => p < 3 || p > 6)) throw new Error(`${id}: implausible par`);
+  if (par.length === 9) {
+    // 9-hole card (played as 9, or twice for 18): 9 distinct stroke indexes within 1..18, total par 27-38.
+    if (new Set(handicap).size !== 9 || handicap.some((h) => !Number.isInteger(h) || h < 1 || h > 18)) throw new Error(`${id}: stroke index is not 9 distinct values in 1..18`);
+    if (sum(par) < 27 || sum(par) > 38) throw new Error(`${id}: implausible total par ${sum(par)}`);
+    return;
+  }
+  if (par.length !== 18) throw new Error(`${id}: expected 9 or 18 holes, got ${par.length}`);
   const si = [...handicap].sort((a, b) => a - b).join(',');
   if (si !== Array.from({ length: 18 }, (_, i) => i + 1).join(',')) throw new Error(`${id}: stroke index is not 1..18`);
-  if (par.some((p) => p < 3 || p > 6)) throw new Error(`${id}: implausible par`);
 }
 
 function describe(c) {
   const access = { public: 'Public', municipal: 'Municipal', 'semi-private': 'Semi-private', private: 'Private' }[c.access];
   const maxYards = Math.max(...c.tees.map((t) => t.totalYards));
-  const parts = [`${access} 18-hole course in ${c.city}, par ${sum(c.holes.map((h) => h.par))}, playing up to ${maxYards.toLocaleString('en-US')} yards`];
+  const nine = c.holes.length === 9;
+  const parts = [`${access} ${nine ? 9 : 18}-hole course in ${c.city}, par ${sum(c.holes.map((h) => h.par))}, playing up to ${maxYards.toLocaleString('en-US')} yards${nine ? ' (play it twice for 18)' : ''}`];
   if (c.architect) parts.push(`designed by ${c.architect}`);
   if (c.yearOpened) parts.push(`dating to ${c.yearOpened}`);
   return parts.join(', ') + '.';
@@ -129,7 +136,8 @@ for (const entry of config.courses) {
   if (ov) {
     par = ov.par;
     handicap = ov.handicap;
-    tees = ov.tees.map((t) => ({ id: t.id, name: t.name, par: sum(ov.par), totalYards: sum(t.yardages), yardages: t.yardages, ratings: t.ratings }));
+    // A tee may give only its total (yardages: null) when no hole-by-hole breakdown is published.
+    tees = ov.tees.map((t) => ({ id: t.id, name: t.name, par: sum(ov.par), totalYards: t.yardages ? sum(t.yardages) : t.totalYards, yardages: t.yardages ?? null, ratings: t.ratings ?? {} }));
     sources.push({ ...ov.source, checked: config.checked });
     for (const s of ov.extraSources ?? []) sources.push({ ...s, checked: config.checked });
     notes.splice(0, notes.length, ov.note);
@@ -166,7 +174,8 @@ for (const entry of config.courses) {
     description: '',
     holes: par.map((p, i) => ({ number: i + 1, par: p, handicap: handicap[i] })),
     tees: tees.sort((a, b) => b.totalYards - a.totalYards),
-    verification: { status, sources, notes },
+    // Each source once (an override can cite the same OpenGolfAPI record the listing came from).
+    verification: { status, sources: sources.filter((x, i) => sources.findIndex((y) => y.url === x.url) === i), notes },
   };
   course.description = describe(course);
   courses.push(course);
