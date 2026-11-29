@@ -89,7 +89,9 @@ const SCREENS = [
   ['Events', 'outing', ids.outing ? `/event/${ids.outing}` : null],
   ['Events', 'schedule', '/schedule', 600],
   ['Events', 'new-event', '/events/new'],
-].filter(([, name, route]) => route && (!ONLY.length || ONLY.some((o) => name.includes(o))));
+].filter(([, , route]) => route)
+  .map(([g, name, route, scroll], i) => [g, name, route, scroll, i + 1]) // number by place in the full list, so a SCREENS_ONLY run overwrites the right file
+  .filter(([, name]) => !ONLY.length || ONLY.some((o) => name.includes(o)));
 
 if (!CHROME) {
   console.error('Chrome not found. Set CHROME_PATH to your Chrome executable.');
@@ -154,9 +156,8 @@ try {
       await page.waitForFunction(() => !document.querySelector('input[aria-label="Password"]'), { timeout: 30000 });
       await wait(2000);
     }
-    let n = 0;
-    for (const [group, name, route, scroll] of SCREENS) {
-      n++;
+
+    for (const [group, name, route, scroll, n] of SCREENS) {
       const base = `${String(n).padStart(2, '0')}-${name}`;
       try {
         await page.goto(`${BASE}${route}${route.includes('?') ? '&' : '?'}phone=1`, { waitUntil: 'networkidle0', timeout: 120000 });

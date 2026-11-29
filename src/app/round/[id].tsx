@@ -94,21 +94,6 @@ export default function Scorecard() {
           onPress={() => router.push(`/round/new?join=${round.id}`)}
         />
       ) : null}
-      {together.length > 1 ? (
-        <View style={styles.together}>
-          <Text style={styles.togetherTitle}>Played together</Text>
-          {together.map(({ r, p, s }) => (
-            <Tap key={r.id} onPress={() => (r.id === round.id ? undefined : router.push(`/round/${r.id}`))} disabled={r.id === round.id} scaleTo={0.98} accessibilityRole="button" style={styles.togetherRow}>
-              <Avatar player={p} size={30} />
-              <Text style={[styles.togetherName, r.id === round.id && { fontFamily: fonts.bodySemibold }]} numberOfLines={1}>
-                {teams.get(r.id) ? `Team ${teams.get(r.id)} · ${r.playerIds.map((pid) => (pid === data.me.id ? 'You' : data.playerById(pid)?.name.split(' ')[0])).filter(Boolean).join(', ')}` : p.id === data.me.id ? 'You' : p.name}
-              </Text>
-              <Text style={styles.togetherScore}>{r.status === 'active' ? 'Playing' : `${s?.strokes ?? '—'}${s ? ` (${formatToPar(s.toPar)})` : ''}`}</Text>
-              {r.id === round.id ? <View style={{ width: 14 }} /> : <Icon name="chevron-right" size={14} color={colors.inkMuted} />}
-            </Tap>
-          ))}
-        </View>
-      ) : null}
       {enteredByOthers.length ? (
         <Text style={styles.note}>{enteredByOthers.map(([who, holes]) => `${holes.length === round.holeNumbers.length ? 'All holes' : `${holes.length === 1 ? 'Hole' : 'Holes'} ${holes.join(', ')}`} entered by ${who}`).join(' · ')}</Text>
       ) : null}
@@ -146,6 +131,21 @@ export default function Scorecard() {
         <Legend mark="square" label="Bogey or worse" />
       </View>
 
+      {together.length > 1 ? (
+        <View style={styles.together}>
+          <Text style={styles.togetherTitle}>Played together</Text>
+          {together.map(({ r, p, s }) => (
+            <Tap key={r.id} onPress={() => (r.id === round.id ? undefined : router.push(`/round/${r.id}`))} disabled={r.id === round.id} scaleTo={0.98} accessibilityRole="button" style={styles.togetherRow}>
+              <Avatar player={p} size={30} />
+              <Text style={[styles.togetherName, r.id === round.id && { fontFamily: fonts.bodySemibold }]} numberOfLines={1}>
+                {teams.get(r.id) ? `Team ${teams.get(r.id)} · ${r.playerIds.map((pid) => (pid === data.me.id ? 'You' : data.playerById(pid)?.name.split(' ')[0])).filter(Boolean).join(', ')}` : p.id === data.me.id ? 'You' : p.name}
+              </Text>
+              <Text style={styles.togetherScore}>{r.status === 'active' ? 'Playing' : `${s?.strokes ?? '—'}${s ? ` (${formatToPar(s.toPar)})` : ''}`}</Text>
+              {r.id === round.id ? <View style={{ width: 14 }} /> : <Icon name="chevron-right" size={14} color={colors.inkMuted} />}
+            </Tap>
+          ))}
+        </View>
+      ) : null}
       {side ? <SideMatchCard view={side} holeNumbers={round.holeNumbers} /> : null}
       <EarnedThisRound round={round} celebrate={celebrate === '1'} />
 
