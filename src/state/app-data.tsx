@@ -10,7 +10,7 @@ import { useAuth } from '@/state/auth';
 import { evaluateAchievements, lockPremiumBadges, type AchievementState } from '@/domain/achievements';
 import { handicapIndex, scoreDifferential } from '@/domain/analytics';
 import { playLayout, ratingFor } from '@/domain/layout';
-import { courseHandicap, strokesPerHole } from '@/domain/competition';
+import { courseHandicap, seasonOver, strokesPerHole } from '@/domain/competition';
 import { SIDE_MATCH_ALLOWANCE, sideMatchLine, sideMatchResult, sideMatchWinner, sideTeamOf, type SideCard, type SideMatch, type SideResult } from '@/domain/sideMatch';
 import { todayISO } from '@/lib/format';
 import { buildEventView, type EventData } from '@/state/event-view';
@@ -393,15 +393,19 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       if (event.kind === 'outing') continue;
       const view = buildEventView(eventData, event);
       const played = view.rounds.filter((r) => r.linked.size > 0);
-      // Finished: every scheduled round is in the past. The badge lands on the player's last round in it.
-      if (!played.length || view.rounds.some((r) => r.status !== 'past')) continue;
+      if (!played.length) continue;
+      // A league the organizer ran to the end of its season (Commissioner), on their last round in it.
+      if (event.kind === 'league') {
+        const r = seasonOver(event, today) ? [...played].reverse().map((x) => x.linked.get(event.organizerId)).find((x): x is Round => !!x) : undefined;
+        if (r) featsOf(event.organizerId).commissioner.push(r.id);
+        continue;
+      }
+      // A finished tournament (every scheduled round in the past): the winner's last round in it (Champion).
+      if (view.rounds.some((r) => r.status !== 'past')) continue;
       const lastRoundOf = (pid: string) => [...played].reverse().map((r) => r.linked.get(pid)).find((r): r is Round => !!r);
       if (event.kind === 'tournament') {
         const top = (view.season ?? view.leaderboard ?? view.matchTable ?? []).filter((row) => row.position === 1).map((row) => row.playerId);
         for (const pid of top) { const r = lastRoundOf(pid); if (r) featsOf(pid).champion.push(r.id); }
-      } else if (event.endsOn && event.endsOn < today) {
-        const r = lastRoundOf(event.organizerId);
-        if (r) featsOf(event.organizerId).commissioner.push(r.id);
       }
     }
     const lateDefs = ACHIEVEMENTS.filter((d) => d.rule.type === 'sideMatch' || d.rule.type === 'eventFeat');

@@ -5,7 +5,7 @@
  */
 
 import {
-  courseHandicap, matchResult, playerRoundResult, pointsTable, roundLeaderboard, seasonStandings, strokesPerHole, tournamentLeaderboard, usesPoints,
+  afterSeasonEnd, courseHandicap, matchResult, playerRoundResult, pointsTable, roundLeaderboard, seasonStandings, strokesPerHole, tournamentLeaderboard, usesPoints,
   type CompetitionEvent, type EventMatch, type EventMember, type EventRound, type MatchResult, type PlayerRoundResult,
   type SeasonRow, type Standing,
 } from '@/domain/competition';
@@ -122,15 +122,17 @@ export function buildEventView(data: EventData, event: CompetitionEvent): EventV
     });
 
   const memberIds = joined.map((p) => p.id);
+  // League rounds after the season's end date don't count (and aren't next).
+  const counted = rounds.filter((r) => !afterSeasonEnd(event, r.round.scheduledOn));
   let season: SeasonRow[] | null = null;
   let leaderboard: Standing[] | null = null;
   let matchTable: MatchRow[] | null = null;
   // Points by finishing position (leagues, and tournaments set to points), or a tournament's total-score leaderboard.
-  if (usesPoints(event.kind, f)) season = seasonStandings(rounds.map((r) => r.board), { ...f, seasonPoints: pointsTable(f) }, memberIds);
-  else if (event.kind === 'tournament' && f.scoring !== 'match') leaderboard = tournamentLeaderboard(rounds.map((r) => r.results), f);
+  if (usesPoints(event.kind, f)) season = seasonStandings(counted.map((r) => r.board), { ...f, seasonPoints: pointsTable(f) }, memberIds);
+  else if (event.kind === 'tournament' && f.scoring !== 'match') leaderboard = tournamentLeaderboard(counted.map((r) => r.results), f);
   if (f.scoring === 'match' && event.kind !== 'outing') {
     const rows = new Map(memberIds.map((id) => [id, { playerId: id, played: 0, won: 0, lost: 0, halved: 0, points: 0, position: 0 }]));
-    for (const m of rounds.flatMap((r) => r.matches).filter((x) => x.finished)) {
+    for (const m of counted.flatMap((r) => r.matches).filter((x) => x.finished)) {
       for (const [id, pts] of [[m.playerA, m.pointsA], [m.playerB, m.pointsB]] as const) {
         const row = rows.get(id) ?? { playerId: id, played: 0, won: 0, lost: 0, halved: 0, points: 0, position: 0 };
         row.played++;
@@ -159,6 +161,6 @@ export function buildEventView(data: EventData, event: CompetitionEvent): EventV
     leaderboard,
     matchTable,
     noHandicap: f.basis === 'net' ? joined.filter((p) => handicapOf(p.id) === null) : [],
-    next: rounds.find((r) => r.status !== 'past'),
+    next: counted.find((r) => r.status !== 'past'),
   };
 }

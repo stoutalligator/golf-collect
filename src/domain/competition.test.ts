@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  normalizePoints, pointsTable, usesPoints,
+  afterSeasonEnd, normalizePoints, pointsTable, seasonOver, usesPoints,
   courseHandicap, defaultFormat, makeJoinCode, matchResult, playerRoundResult, positionLabel, rank, roundLeaderboard,
   roundRobin, seasonPointsFor, seasonStandings, stablefordPoints, strokesPerHole, tournamentLeaderboard, type EventFormat,
   type ScoredHole, type Standing, DEFAULT_SEASON_POINTS,
@@ -162,3 +162,18 @@ describe('custom points tables', () => {
   });
 });
 
+describe('league season end', () => {
+  const league = (seasonEndsOn?: string) => ({ kind: 'league' as const, format: { ...defaultFormat('league'), seasonEndsOn } });
+  it('is over from its end date, and never without one', () => {
+    expect(seasonOver(league('2026-12-01'), '2026-11-30')).toBe(false);
+    expect(seasonOver(league('2026-12-01'), '2026-12-01')).toBe(true); // "End season" sets today: over straight away
+    expect(seasonOver(league(), '2030-01-01')).toBe(false);
+    expect(seasonOver({ kind: 'tournament', format: { ...defaultFormat('tournament'), seasonEndsOn: '2026-01-01' } }, '2026-12-01')).toBe(false);
+  });
+
+  it('rounds scheduled after the end date are outside the season', () => {
+    expect(afterSeasonEnd(league('2026-12-01'), '2026-12-03')).toBe(true);
+    expect(afterSeasonEnd(league('2026-12-01'), '2026-12-01')).toBe(false); // the last day still counts
+    expect(afterSeasonEnd(league(), '2030-01-01')).toBe(false);
+  });
+});

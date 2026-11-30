@@ -8,8 +8,10 @@ import { OutingView } from '@/components/outing-view';
 import { PointsEditor, pointsSummary } from '@/components/points-editor';
 import { Tap } from '@/components/motion';
 import { Avatar } from '@/components/social';
-import { Button, Card, Chips, Empty, Group, IconButton, SectionHeader, SheetScreen } from '@/components/ui';
-import { KIND_LABEL, normalizePoints, pointsTable, positionLabel, usesPoints } from '@/domain/competition';
+import { DatePicker } from '@/components/date-time';
+import { ActionSheet, Button, Card, Chips, Empty, Group, IconButton, SectionHeader, SheetScreen } from '@/components/ui';
+import { KIND_LABEL, normalizePoints, pointsTable, positionLabel, seasonOver, usesPoints } from '@/domain/competition';
+import { addDaysISO, formatDay, todayISO } from '@/lib/format';
 import { useAppData } from '@/state/app-data';
 import { useEvent, type EventView } from '@/state/events';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
@@ -53,6 +55,7 @@ export default function EventScreen() {
   return (
     <SheetScreen title={KIND_LABEL[event.kind]} back right={<IconButton name="share" label="Share join code" onPress={share} />}>
       <EventCard eventId={event.id} header />
+      {event.kind === 'league' ? <SeasonCard view={view} /> : null}
 
       {view.myMembership?.status === 'invited' ? (
         <Card style={styles.invite}>
@@ -150,6 +153,73 @@ function Standings({ view }: { view: EventView }) {
       ) : null}
       {usesPoints(view.event.kind, f) ? <PointsLine view={view} /> : null}
     </View>
+  );
+}
+
+/** League season: when it ends (or that it has), the winner once it's over, and the organizer's controls. */
+function SeasonCard({ view }: { view: EventView }) {
+  const data = useAppData();
+  const { event } = view;
+  const f = event.format;
+  const today = todayISO();
+  const over = seasonOver(event, today);
+  const [draft, setDraft] = useState<string | null>(null);
+  const [confirmEnd, setConfirmEnd] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const save = async (seasonEndsOn: string | undefined) => {
+    setBusy(true);
+    setError(null);
+    try {
+      const { seasonEndsOn: _previous, ...rest } = f;
+      await data.updateEvent(event.id, { format: seasonEndsOn ? { ...rest, seasonEndsOn } : rest });
+      setDraft(null);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not save the season.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  // Once it's over: who won (the top of the points table, or the match play table).
+  const top = over ? (view.season ?? view.matchTable ?? []).filter((r) => r.position === 1) : [];
+  const nameOf = (id: string) => (id === data.me.id ? 'You' : data.playerById(id)?.name ?? 'Player');
+  const winner = top.length === 1
+    ? `${nameOf(top[0].playerId)} ${top[0].playerId === data.me.id ? 'win' : 'wins'} with ${top[0].points} points.`
+    : top.length > 1 ? `${top.map((r) => nameOf(r.playerId).split(' ')[0]).join(' & ')} share the title on ${top[0].points} points.` : '';
+
+  return (
+    <Card style={styles.seasonCard}>
+      <Text style={styles.seasonTitle}>{over ? 'Season over' : 'Season'}</Text>
+      <Text style={styles.help}>
+        {over ? `Ended ${formatDay(f.seasonEndsOn!)}. ${winner}` : f.seasonEndsOn ? `Ends ${formatDay(f.seasonEndsOn)}; the standings are final from then.` : 'No end date. The organizer ends the season when it’s done.'}
+      </Text>
+      {error ? <Text style={[styles.help, { color: colors.danger }]}>{error}</Text> : null}
+      {!view.isOrganizer ? null : draft ? (
+        <>
+          <DatePicker value={draft} onChange={setDraft} />
+          <View style={{ flexDirection: 'row', gap: space.sm }}>
+            <View style={{ flex: 1 }}><Button variant="secondary" label="Cancel" onPress={() => setDraft(null)} disabled={busy} /></View>
+            <View style={{ flex: 1 }}><Button label={busy ? 'Saving…' : 'Save'} onPress={() => save(draft)} disabled={busy} /></View>
+          </View>
+        </>
+      ) : over ? (
+        <Button variant="secondary" label={busy ? 'Reopening…' : 'Reopen season'} onPress={() => save(undefined)} disabled={busy} />
+      ) : (
+        <View style={{ flexDirection: 'row', gap: space.sm }}>
+          <View style={{ flex: 1 }}><Button variant="secondary" label={f.seasonEndsOn ? 'Change date' : 'Set end date'} onPress={() => setDraft(f.seasonEndsOn ?? addDaysISO(today, 30))} /></View>
+          <View style={{ flex: 1 }}><Button variant="secondary" label="End season now" haptic="warning" onPress={() => setConfirmEnd(true)} /></View>
+        </View>
+      )}
+      <ActionSheet
+        visible={confirmEnd}
+        title="End the season?"
+        body="The standings become final as of today and everyone sees the result. You can reopen it later if you need to."
+        onClose={() => setConfirmEnd(false)}
+        actions={[{ label: 'Yes, end the season', icon: 'check', onPress: async () => { await save(today); setConfirmEnd(false); } }]}
+      />
+    </Card>
   );
 }
 
@@ -286,6 +356,8 @@ const styles = themed(() => StyleSheet.create({
   section: { gap: space.md },
   listLabel: { ...type.label, color: colors.inkMuted, marginTop: space.sm },
   meta: { ...type.caption, fontSize: 13, color: colors.inkMuted },
+  seasonCard: { padding: space.lg, gap: space.sm },
+  seasonTitle: { fontFamily: fonts.display, fontSize: 19, color: colors.fairway },
   pointsRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   pointsEdit: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.fairway },
   pointsCard: { padding: space.lg, gap: space.md },

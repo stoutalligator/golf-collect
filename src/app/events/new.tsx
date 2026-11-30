@@ -33,6 +33,7 @@ export default function NewEvent() {
   const [leaderboard, setLeaderboard] = useState<'total' | 'points'>('total');
   const [points, setPoints] = useState<number[]>([...DEFAULT_SEASON_POINTS]);
   const [editPoints, setEditPoints] = useState(false);
+  const [seasonEnds, setSeasonEnds] = useState<string | undefined>(undefined);
   const [start, setStart] = useState(addDaysISO(todayISO(), 7));
   const [count, setCount] = useState(startKind === 'tournament' ? 2 : 1);
   const [teeTime, setTeeTime] = useState<string | undefined>('08:00');
@@ -63,6 +64,7 @@ export default function NewEvent() {
     ...defaultFormat(kind, scoring, basis),
     ...(kind === 'tournament' && scoring !== 'match' ? { leaderboard } : {}),
     ...(pointsBased ? { seasonPoints: normalizePoints(points) } : {}),
+    ...(kind === 'league' && seasonEnds ? { seasonEndsOn: seasonEnds } : {}),
   };
   const finalName = name.trim() || DEFAULT_NAME[kind];
 
@@ -137,6 +139,21 @@ export default function NewEvent() {
                 )}
               </>
             ) : null}
+          </>
+        ) : null}
+
+        {league ? (
+          <>
+            <Label>Season ends</Label>
+            <Chips
+              value={seasonEnds ? 'date' : 'open'}
+              onChange={(v) => setSeasonEnds(v === 'date' ? addDaysISO(todayISO(), 90) : undefined)}
+              options={[{ value: 'open', label: 'No end date' }, { value: 'date', label: 'Pick a date' }]}
+            />
+            {seasonEnds ? <DatePicker value={seasonEnds} onChange={setSeasonEnds} /> : null}
+            <Text style={styles.help}>
+              {seasonEnds ? `The season wraps up on ${formatDay(seasonEnds)} and the standings become final. You can change it or end it early from the league.` : 'Run it as long as you like and end the season from the league whenever you’re done.'}
+            </Text>
           </>
         ) : null}
 

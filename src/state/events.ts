@@ -4,6 +4,7 @@
  */
 import { useMemo } from 'react';
 
+import { afterSeasonEnd } from '@/domain/competition';
 import { roundOwner, type Round } from '@/domain/types';
 import { todayISO } from '@/lib/format';
 
@@ -31,7 +32,10 @@ export function useEventLists() {
     const active = data.events.filter((e) => statusOf(e.id) === 'joined' || e.organizerId === data.me.id);
     const today = todayISO();
     const upcoming = data.eventRounds
-      .filter((r) => active.some((e) => e.id === r.eventId) && r.scheduledOn >= today)
+      .filter((r) => {
+        const event = active.find((e) => e.id === r.eventId);
+        return !!event && r.scheduledOn >= today && !afterSeasonEnd(event, r.scheduledOn);
+      })
       .sort((a, b) => a.scheduledOn.localeCompare(b.scheduledOn) || (a.teeTime ?? '').localeCompare(b.teeTime ?? ''))
       .map((r) => ({ round: r, event: data.events.find((e) => e.id === r.eventId)!, courseName: data.courseById(r.courseId)?.name ?? data.courseSummary(r.courseId)?.name ?? 'Course' }));
     return { invitations, active, upcoming };
@@ -47,7 +51,7 @@ export function linkableEventRounds(data: AppData, courseId: string | undefined,
   return data.eventRounds
     .filter((r) => joined.has(r.eventId) && r.courseId === courseId && within(r.scheduledOn))
     .map((r) => ({ round: r, event: data.events.find((e) => e.id === r.eventId)! }))
-    .filter((x) => x.event);
+    .filter((x) => x.event && !afterSeasonEnd(x.event, x.round.scheduledOn));
 }
 
 /**

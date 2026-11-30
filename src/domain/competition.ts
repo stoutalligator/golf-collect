@@ -29,6 +29,11 @@ export interface EventFormat {
   seasonPoints?: number[];
   /** Tournament leaderboard: total score across its rounds (default), or points per round like a league. */
   leaderboard?: 'total' | 'points';
+  /**
+   * League season end, set by the organizer (at creation, later, or "End season" = today). The season is over from
+   * this date; none means it's still running. Kept here, not in events.ends_on, which tracks the last scheduled round.
+   */
+  seasonEndsOn?: ISODate;
   /** League season: only a player's best N event-round point totals count (undefined = all). */
   countBest?: number;
   /** Scheduled round: group size (2–4 = twosome…foursome); undefined = no limit. */
@@ -52,6 +57,14 @@ export function normalizePoints(values: number[]): number[] {
 
 /** The points table an event uses. */
 export const pointsTable = (f: Pick<EventFormat, 'seasonPoints'>): number[] => f.seasonPoints?.length ? f.seasonPoints : DEFAULT_SEASON_POINTS;
+
+/** A league whose season has ended (its end date has arrived). */
+export const seasonOver = (event: Pick<CompetitionEvent, 'kind' | 'format'>, today: ISODate): boolean =>
+  event.kind === 'league' && !!event.format.seasonEndsOn && event.format.seasonEndsOn <= today;
+
+/** A league round scheduled after the season's end date: outside the season, so it doesn't count or show as next. */
+export const afterSeasonEnd = (event: Pick<CompetitionEvent, 'kind' | 'format'>, scheduledOn: ISODate): boolean =>
+  event.kind === 'league' && !!event.format.seasonEndsOn && scheduledOn > event.format.seasonEndsOn;
 
 /** Whether an event's standings are points by finishing position (leagues; tournaments set to points). Not match play. */
 export const usesPoints = (kind: EventKind, f: Pick<EventFormat, 'scoring' | 'leaderboard'>): boolean =>
