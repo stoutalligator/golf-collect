@@ -1,9 +1,9 @@
 /**
  * Compact date and tee-time pickers (scheduling a round, league rounds). Pure JS, no native picker:
  * - DatePicker: Today · Tomorrow · Sat · Sun quick picks, plus "Other date" with a month calendar.
- * - TeeTimePicker: one big time with − / + (10 minutes a tap, hold to run) and a "No set time" toggle.
+ * - TeeTimePicker: tap the time to pick an hour (5 AM–8 PM) and minutes (:00–:50, ten-minute steps); or "No set time".
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/icons';
@@ -98,53 +98,71 @@ function MonthCalendar({ value, onChange, min }: { value: string; onChange: (d: 
   );
 }
 
-const shift = (t: string, minutes: number) => {
+/** Tee-time hours offered (5 AM to 8 PM) and minutes (ten-minute steps, like most tee sheets). */
+const HOURS = Array.from({ length: 16 }, (_, i) => i + 5);
+const MINUTES = [0, 10, 20, 30, 40, 50];
+const hourLabel = (h: number) => `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
+const parse = (t: string) => {
   const [h, m] = t.split(':').map(Number);
-  const total = Math.min(20 * 60, Math.max(5 * 60, h * 60 + m + minutes));
-  return `${pad(Math.floor(total / 60))}:${pad(total % 60)}`;
+  return { h, m: Math.min(50, Math.round(m / 10) * 10) };
 };
 
-/** Tee time: − / + ten minutes (hold to run), or no set time. */
+/**
+ * Tee time: the time as a field; tap it to pick the hour, then the minutes (8 AM → 4:10 PM is two taps). Or
+ * "No set time".
+ */
 export function TeeTimePicker({ value, onChange, fallback = '08:00' }: { value: string | undefined; onChange: (t: string | undefined) => void; fallback?: string }) {
-  const latest = useRef(value);
-  useEffect(() => { latest.current = value; }, [value]);
-  const nudge = (n: number) => onChange(shift(latest.current ?? fallback, n));
+  const [open, setOpen] = useState(false);
+  const { h, m } = parse(value ?? fallback);
+  const set = (hh: number, mm: number) => onChange(`${pad(hh)}:${pad(mm)}`);
   return (
-    <View style={styles.timeRow}>
-      <View style={[styles.timeBox, !value && { opacity: 0.45 }]}>
-        <HoldButton icon="minus" label="Ten minutes earlier" onStep={() => nudge(-10)} />
-        <Text style={styles.timeValue} accessibilityLiveRegion="polite">{formatTeeTime(value ?? fallback)}</Text>
-        <HoldButton icon="plus" label="Ten minutes later" onStep={() => nudge(10)} />
+    <View style={{ gap: space.sm }}>
+      <View style={styles.timeRow}>
+        <Tap
+          onPress={() => { if (!value) onChange(fallback); setOpen((o) => !o); }}
+          haptic="select"
+          scaleTo={0.97}
+          accessibilityRole="button"
+          accessibilityLabel={`Tee time ${value ? formatTeeTime(value) : 'not set'}. ${open ? 'Close' : 'Change'}`}
+          style={[styles.timeField, !value && { opacity: 0.5 }]}>
+          <Icon name="calendar" size={16} color={colors.inkMuted} />
+          <Text style={styles.timeValue} accessibilityLiveRegion="polite">{value ? formatTeeTime(value) : 'Set a time'}</Text>
+          <Icon name={open ? 'chevron-left' : 'chevron-right'} size={16} color={colors.inkMuted} />
+        </Tap>
+        <Tap onPress={() => { onChange(value ? undefined : fallback); setOpen(false); }} haptic="select" scaleTo={0.95} accessibilityRole="button" accessibilityState={{ selected: !value }} style={[styles.chip, !value && styles.on]}>
+          <Text style={[styles.chipText, !value && styles.onText]}>No set time</Text>
+        </Tap>
       </View>
-      <Tap onPress={() => onChange(value ? undefined : fallback)} haptic="select" scaleTo={0.95} accessibilityRole="button" accessibilityState={{ selected: !value }} style={[styles.chip, !value && styles.on]}>
-        <Text style={[styles.chipText, !value && styles.onText]}>No set time</Text>
-      </Tap>
+      {open && value ? (
+        <View style={styles.cal}>
+          <Text style={styles.pickLabel}>Hour</Text>
+          <View style={styles.timeGrid}>
+            {HOURS.map((hh) => {
+              const on = hh === h;
+              return (
+                <Tap key={hh} onPress={() => set(hh, m)} haptic={on ? 'none' : 'select'} scaleTo={0.94} accessibilityRole="button" accessibilityState={{ selected: on }} style={[styles.timeCell, on && styles.on]}>
+                  <Text style={[styles.timeCellText, on && styles.onText]}>{hourLabel(hh)}</Text>
+                </Tap>
+              );
+            })}
+          </View>
+          <Text style={styles.pickLabel}>Minutes</Text>
+          <View style={styles.minuteRow}>
+            {MINUTES.map((mm) => {
+              const on = mm === m;
+              return (
+                <Tap key={mm} onPress={() => set(h, mm)} haptic={on ? 'none' : 'select'} scaleTo={0.94} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={`${mm} minutes past`} style={[styles.minuteCell, on && styles.on]}>
+                  <Text style={[styles.timeCellText, on && styles.onText]}>:{pad(mm)}</Text>
+                </Tap>
+              );
+            })}
+          </View>
+          <Tap onPress={() => setOpen(false)} haptic="tap" scaleTo={0.96} accessibilityRole="button" style={styles.doneBtn}>
+            <Text style={styles.doneText}>Done · {formatTeeTime(`${pad(h)}:${pad(m)}`)}</Text>
+          </Tap>
+        </View>
+      ) : null}
     </View>
-  );
-}
-
-/** Steps once on tap; held, it keeps stepping (faster after a moment). */
-function HoldButton({ icon, label, onStep }: { icon: 'plus' | 'minus'; label: string; onStep: () => void }) {
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const repeated = useRef(false);
-  const stop = () => { if (timer.current) clearTimeout(timer.current); timer.current = null; };
-  const run = (delay: number, count: number) => {
-    timer.current = setTimeout(() => { repeated.current = true; onStep(); run(count > 6 ? 70 : 140, count + 1); }, delay);
-  };
-  useEffect(() => stop, []);
-  return (
-    <Tap
-      onPressIn={() => { repeated.current = false; run(420, 0); }}
-      onPressOut={stop}
-      onPress={() => { if (!repeated.current) onStep(); }}
-      haptic="select"
-      scaleTo={0.88}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      hitSlop={6}
-      style={styles.stepBtn}>
-      <Icon name={icon} size={18} color={colors.fairway} />
-    </Tap>
   );
 }
 
@@ -170,7 +188,14 @@ const styles = themed(() => StyleSheet.create({
   calDayText: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.ink, fontVariant: ['tabular-nums'] },
   calPast: { color: colors.rule },
   timeRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  timeBox: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: colors.paper, borderRadius: radius.pill, padding: 4 },
-  timeValue: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.ink, fontVariant: ['tabular-nums'] },
-  stepBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.creamLight, alignItems: 'center', justifyContent: 'center' },
+  timeField: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: 46, paddingHorizontal: space.md, backgroundColor: colors.paper, borderRadius: radius.pill },
+  timeValue: { flex: 1, fontFamily: fonts.displayBold, fontSize: 20, color: colors.ink, fontVariant: ['tabular-nums'] },
+  pickLabel: { ...type.caption, fontSize: 11, color: colors.inkMuted, marginBottom: 4 },
+  timeGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: space.md },
+  timeCell: { width: '23%' as never, minHeight: 38, borderRadius: radius.pill, backgroundColor: colors.paper, alignItems: 'center', justifyContent: 'center' },
+  timeCellText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.ink, fontVariant: ['tabular-nums'] },
+  minuteRow: { flexDirection: 'row', gap: 6, marginBottom: space.md },
+  minuteCell: { flex: 1, minHeight: 38, borderRadius: radius.pill, backgroundColor: colors.paper, alignItems: 'center', justifyContent: 'center' },
+  doneBtn: { alignSelf: 'center', paddingHorizontal: space.lg, paddingVertical: space.sm, borderRadius: radius.pill, backgroundColor: colors.fairway },
+  doneText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.cream },
 }));

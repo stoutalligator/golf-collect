@@ -7,11 +7,12 @@ import { Icon } from '@/components/icons';
 import { Tap } from '@/components/motion';
 import { Avatar } from '@/components/social';
 import { usePremiumGate } from '@/components/premium';
+import { DatePicker, TeeTimePicker } from '@/components/date-time';
 import { PointsEditor, pointsSummary } from '@/components/points-editor';
 import { Button, Chips, IconButton, Loading, SearchField } from '@/components/ui';
 import { DEFAULT_SEASON_POINTS, defaultFormat, FORMAT_LABEL, normalizePoints, usesPoints, type Basis, type EventKind, type EventRound, type Scoring } from '@/domain/competition';
 import { isNineHole } from '@/domain/layout';
-import { addDaysISO, formatDay, formatTeeTime, todayISO } from '@/lib/format';
+import { addDaysISO, formatDay, todayISO } from '@/lib/format';
 import { useAppData, useCourse } from '@/state/app-data';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
 
@@ -187,25 +188,12 @@ export default function NewEvent() {
         ) : null}
 
         <Label>{kind === 'outing' ? 'When' : 'First round'}</Label>
-        <Stepper
-          value={formatDay(start)}
-          onMinus={() => setStart((d) => (addDaysISO(d, -1) >= todayISO() ? addDaysISO(d, -1) : d))}
-          onPlus={() => setStart((d) => addDaysISO(d, 1))}
-          extra={{ label: '+1 week', onPress: () => setStart((d) => addDaysISO(d, 7)) }}
-        />
-        <Stepper
-          value={teeTime ? formatTeeTime(teeTime) : 'No tee time'}
-          onMinus={() => setTeeTime((t) => shiftTime(t ?? '08:00', -10))}
-          onPlus={() => setTeeTime((t) => shiftTime(t ?? '08:00', 10))}
-          extra={teeTime ? { label: 'Clear', onPress: () => setTeeTime(undefined) } : undefined}
-        />
+        <DatePicker value={start} onChange={setStart} />
+        <TeeTimePicker value={teeTime} onChange={setTeeTime} />
         {kind !== 'outing' ? (
           <>
-            <Stepper
-              value={`${count} ${count === 1 ? 'round' : 'rounds'}`}
-              onMinus={() => setCount((c) => Math.max(1, c - 1))}
-              onPlus={() => setCount((c) => Math.min(4, c + 1))}
-            />
+            <Label>Rounds</Label>
+            <Chips value={String(count)} onChange={(v) => setCount(Number(v))} options={['1', '2', '3', '4'].map((n) => ({ value: n, label: n }))} />
             <Text style={styles.help}>
               Consecutive days from {formatDay(start)}. You can play at the course on that date; each player logs their own round.
             </Text>
@@ -238,33 +226,8 @@ export default function NewEvent() {
   );
 }
 
-function shiftTime(t: string, minutes: number) {
-  const [h, m] = t.split(':').map(Number);
-  const total = Math.min(21 * 60, Math.max(5 * 60, h * 60 + m + minutes));
-  return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
-}
-
 function Label({ children }: { children: string }) {
   return <Text style={styles.label}>{children}</Text>;
-}
-
-function Stepper({ value, onMinus, onPlus, extra }: { value: string; onMinus: () => void; onPlus: () => void; extra?: { label: string; onPress: () => void } }) {
-  return (
-    <View style={styles.stepper}>
-      <Tap onPress={onMinus} haptic="select" scaleTo={0.9} accessibilityRole="button" accessibilityLabel={`Decrease ${value}`} style={styles.stepBtn}>
-        <Icon name="minus" size={16} color={colors.fairway} />
-      </Tap>
-      <Text style={styles.stepValue}>{value}</Text>
-      <Tap onPress={onPlus} haptic="select" scaleTo={0.9} accessibilityRole="button" accessibilityLabel={`Increase ${value}`} style={styles.stepBtn}>
-        <Icon name="plus" size={16} color={colors.fairway} />
-      </Tap>
-      {extra ? (
-        <Tap onPress={extra.onPress} haptic="select" scaleTo={0.94} accessibilityRole="button" style={styles.stepExtra}>
-          <Text style={styles.pillText}>{extra.label}</Text>
-        </Tap>
-      ) : null}
-    </View>
-  );
 }
 
 const styles = themed(() => StyleSheet.create({
@@ -288,9 +251,5 @@ const styles = themed(() => StyleSheet.create({
   pillText: { fontFamily: fonts.bodyMedium, fontSize: 13, color: colors.ink },
   pillTextOn: { color: colors.cream, fontFamily: fonts.bodySemibold },
   friend: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingLeft: 4, paddingRight: 12, height: 36, borderRadius: radius.pill, backgroundColor: colors.paper },
-  stepper: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  stepBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.tint, alignItems: 'center', justifyContent: 'center' },
-  stepValue: { minWidth: 120, textAlign: 'center', fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.ink },
-  stepExtra: { paddingHorizontal: 12, minHeight: 34, borderRadius: radius.pill, backgroundColor: colors.paper, justifyContent: 'center' },
   footer: { paddingHorizontal: space.lg, paddingTop: space.md, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.rule },
 }));
