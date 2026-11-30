@@ -35,6 +35,7 @@ An iOS golf app for tracking rounds, discovering courses, and **collecting the c
 - **Chrome & surfaces:** cream pages, headers and tab bar (see the brand guidelines' 2026-11-26 tokens). Use `SheetScreen` for standard screens, `IconButton` (round) for header actions, `Group` + rows for lists, `StatStrip` for headline numbers, `SectionHeader` (with pill action), `Chips` (segmented). Don't nest raised surfaces.
 - **Navigation:** tabs are Home/Feed · Courses · (+) · Stats · Collection. Profile (`/profile`) opens from the avatar on Home; friends are `/friends` and `/player/[id]`.
 - **Rounds have owners.** `Round.ownerId` (omitted = you); use `roundOwner(r)`. `data.roundsByDate`/`courseStats`/`collections`/`achievements` are yours; anyone's derived data comes from `data.playerData(id)`. **Shared scoring:** while a round is active, anyone playing it (owner, scorekeeper, tagged players, anyone with a round in the same group) can enter or fix its hole scores (`can_score_round`); once complete only the owner can. Every hole stores `enteredBy`. Save only the holes you changed (`saveRounds(r, { holes })` / `saveHoleScores`), never the whole card, so you don't overwrite someone else's entry. Players on a round are managed by the owner/scorekeeper only. Rounds played together share a group (`roundGroupKey(r)` = `groupId ?? id`; `data.roundGroup(r)`): a scorekeeper's group, or a friend who tapped "I played too" (`/round/new?join=<roundId>`) and logged their own round with `groupId` = your round's group key. Never write to someone else's round to add a player. Any round started with friends gets a `groupId` so friends on other phones can join live; the play screen polls the group with `data.refreshGroup(key)`.
+- **Premium** (`docs/plan/premium.md`): it gates *starting* things, never joining or playing ("one pays, the group plays"). Your status is `data.premium`; other players' is `player.premium` (the mark after names: `NameMark`). Gate an action with `usePremiumGate().gate(feature, run)` (opens `/premium` instead of failing) and label it with `PremiumTag`; database triggers enforce side matches and creating leagues/tournaments (outings stay free). Free stats are This year only (`allowedStatsRange`). Premium collectibles and badges are config (`premium: true` in `collectibles.json` / `game.ts`): free players see them locked (`ItemState.locked`, `AchievementState.locked`, earned silently so upgrading reveals them). Testers get Premium with `npm run db:premium -- <email> on|off`; payments come later.
 - **Charts** use `src/components/charts.tsx` and `chart` tokens in `src/theme` (diverging to-par scale). Text never takes a series color.
 - Keep the app name in `app.json` only (it will be rebranded).
 
@@ -56,7 +57,8 @@ npm run art:next          # played courses that don't have a hero yet
 npm run art:specs         # regenerate assets/_specs (after changing regions, frames or overrides)
 npm run screens           # phone-size screenshots → docs/screenshots (web preview on :8099; signs in as the test account)
 npm run db:import-courses # push researched courses + sim courses to Supabase (service-role key)
-npm run db:seed-test      # recreate the @greenskeeper.test test accounts with generated rounds
+npm run db:seed-test      # recreate the @greenskeeper.test test accounts with generated rounds (your test account gets Premium)
+npm run db:premium -- <email> on|off   # give or take away Premium by hand (testers, promos) until payments exist
 ```
 
 Requires Node >= 22.13 (Expo SDK 58).

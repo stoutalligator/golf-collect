@@ -22,7 +22,10 @@ export interface Shelf {
   earned: ShelfEntry[];
   /** Not yet earned: courses you've played first, then closest to done. */
   locked: ShelfEntry[];
+  /** What this player can earn (Premium pieces don't count for free players). */
   total: number;
+  /** Every piece on this shelf is Premium and this player doesn't have it (shown as a teaser). */
+  premiumLocked: boolean;
 }
 
 export const SHELF_ORDER: { kind: CollectibleItem; title: string; hint: string }[] = [
@@ -31,6 +34,7 @@ export const SHELF_ORDER: { kind: CollectibleItem; title: string; hint: string }
   { kind: 'bag-tag', title: 'Bag Tags', hint: 'Play a course three times to earn its bag tag.' },
   { kind: 'patch', title: 'Patches', hint: 'Birdie a par 5 at a course to earn its patch.' },
   { kind: 'pin', title: 'Pins', hint: 'Each course has its own challenge for the pin.' },
+  { kind: 'framed-scorecard', title: 'Framed Scorecards', hint: 'Premium: your best score on each hole at a course, framed and dated. Earned on your first round there.' },
 ];
 
 export const shelfTitle = (kind: string) => SHELF_ORDER.find((s) => s.kind === kind)?.title ?? 'Collectibles';
@@ -53,7 +57,8 @@ export function useShelves(pd: PlayerData): Shelf[] {
         hint,
         earned: mine.filter((e) => e.state.earned).sort((a, b) => (b.state.earnedOn ?? '').localeCompare(a.state.earnedOn ?? '')),
         locked: mine.filter((e) => !e.state.earned).sort((a, b) => Number(b.played) - Number(a.played) || progress(b) - progress(a) || a.course.name.localeCompare(b.course.name)),
-        total: mine.length,
+        total: mine.filter((e) => !e.state.locked).length,
+        premiumLocked: mine.length > 0 && mine.every((e) => e.state.locked),
       };
     });
   }, [courses, wishlist, pd]);

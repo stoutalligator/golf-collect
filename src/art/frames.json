@@ -84,6 +84,132 @@
       "_measured": "2026-11-25",
       "window": null,
       "label": null
+    },
+    "framed-scorecard": {
+      "_measured": "2026-11-30 from the painted frame: window x145-877 y268-504; score boxes in two rows of nine plus a total box each; brass plate x330-693 y789-852",
+      "window": {
+        "type": "path",
+        "d": "M145 268 L877 268 L877 504 L145 504 Z",
+        "box": [
+          145,
+          268,
+          877,
+          504
+        ]
+      },
+      "label": {
+        "x": 512,
+        "y": 821,
+        "maxWidth": 310,
+        "maxFontSize": 38,
+        "lines": 1,
+        "color": "#4A3517",
+        "font": "display"
+      },
+      "boxes": {
+        "rows": [
+          {
+            "y": [
+              566,
+              625
+            ],
+            "holes": [
+              [
+                170,
+                233
+              ],
+              [
+                237,
+                298
+              ],
+              [
+                303,
+                364
+              ],
+              [
+                368,
+                428
+              ],
+              [
+                433,
+                493
+              ],
+              [
+                498,
+                558
+              ],
+              [
+                562,
+                622
+              ],
+              [
+                626,
+                687
+              ],
+              [
+                691,
+                751
+              ]
+            ],
+            "total": [
+              769,
+              853
+            ]
+          },
+          {
+            "y": [
+              650,
+              709
+            ],
+            "holes": [
+              [
+                170,
+                233
+              ],
+              [
+                237,
+                298
+              ],
+              [
+                303,
+                364
+              ],
+              [
+                368,
+                428
+              ],
+              [
+                433,
+                493
+              ],
+              [
+                498,
+                558
+              ],
+              [
+                562,
+                622
+              ],
+              [
+                626,
+                687
+              ],
+              [
+                691,
+                751
+              ]
+            ],
+            "total": [
+              769,
+              853
+            ]
+          }
+        ],
+        "color": "#1F3D2F",
+        "underColor": "#9A2F22",
+        "dateColor": "#7A7464",
+        "font": "display"
+      }
     }
   }
 }

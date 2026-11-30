@@ -4,6 +4,7 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Animated, enterItem, Tap } from '@/components/motion';
 import { EventCard, EventRoundTicket } from '@/components/event-card';
+import { PremiumTag, usePremiumGate } from '@/components/premium';
 import { Button, Empty, Group, IconButton, SectionHeader, SheetScreen } from '@/components/ui';
 import { KIND_LABEL, type EventKind } from '@/domain/competition';
 import { todayISO } from '@/lib/format';
@@ -16,6 +17,7 @@ const SECTION: Record<EventKind, string> = { league: 'Leagues', tournament: 'Tou
 
 export default function Events() {
   const data = useAppData();
+  const { premium, gate } = usePremiumGate();
   const auth = useAuth();
   const { invitations, active, upcoming } = useEventLists();
   // Up next: the next few league / tournament rounds (scheduled rounds with friends have their own section).
@@ -50,7 +52,7 @@ export default function Events() {
   });
 
   return (
-    <SheetScreen title="Events" back right={<IconButton name="plus" label="Create an event" onPress={() => router.push('/events/new')} />}>
+    <SheetScreen title="Events" back right={<IconButton name="plus" label="Create an event" onPress={() => gate('leagues', () => router.push('/events/new'))} />}>
       {auth.offline ? <Text style={styles.note}>Leagues and events need an account. This is the offline demo.</Text> : null}
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
@@ -115,7 +117,8 @@ export default function Events() {
 
       <View style={styles.section}>
         <Button label="Schedule a round" icon="calendar" onPress={() => router.push('/schedule')} disabled={auth.offline} />
-        <Button variant="secondary" label="Start a league or tournament" icon="trophy" onPress={() => router.push('/events/new')} disabled={auth.offline} />
+        <Button variant="secondary" label="Start a league or tournament" icon="trophy" onPress={() => gate('leagues', () => router.push('/events/new'))} disabled={auth.offline} />
+        {premium || auth.offline ? null : <View style={{ alignItems: 'center' }}><PremiumTag /></View>}
         <View style={styles.join}>
           <TextInput
             value={code}

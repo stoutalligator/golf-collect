@@ -212,7 +212,15 @@ export function trendDelta(values: number[]): number | null {
 /** A Stats range: last N rounds, this year, last 12 months, one past year (`y2025`), or everything. */
 export type StatsRange = 'last10' | 'last20' | 'ytd' | '12m' | 'all' | `y${number}`;
 
-export const DEFAULT_STATS_RANGE: StatsRange = 'last20';
+export const DEFAULT_STATS_RANGE: StatsRange = 'ytd';
+
+/** Ranges free players can use (docs/plan/premium.md); every other range is Premium. */
+export const FREE_STATS_RANGES: readonly StatsRange[] = ['ytd'];
+
+export const isFreeStatsRange = (r: StatsRange): boolean => FREE_STATS_RANGES.includes(r);
+
+/** The range actually shown: a free player's saved Premium range falls back to This year (and returns if they upgrade). */
+export const allowedStatsRange = (r: StatsRange, premium: boolean): StatsRange => (premium || isFreeStatsRange(r) ? r : DEFAULT_STATS_RANGE);
 
 export const isStatsRange = (v: unknown): v is StatsRange =>
   typeof v === 'string' && (['last10', 'last20', 'ytd', '12m', 'all'].includes(v) || /^y\d{4}$/.test(v));

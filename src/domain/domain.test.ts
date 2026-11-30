@@ -4,7 +4,7 @@ import { ACHIEVEMENTS, COLLECTIBLES, collectiblesForCourse, TIERS } from '@/data
 import seed from '@/data/seed/courses.ct.json';
 import { generateSampleRounds, ME } from '@/data/sample/generate';
 
-import { evaluateAchievements, tierLine } from './achievements';
+import { evaluateAchievements, lockPremiumBadges, tierLine } from './achievements';
 import { collectiblesFor, courseCollection, courseTier } from './collection';
 import { careerStats, deriveGir, summarizeRound } from './stats';
 import type { Course, HoleScore, Round } from './types';
@@ -110,6 +110,19 @@ describe('collection', () => {
     expect(tag.earnedOn).toBe('2026-07-01');
   });
 
+  it('gives Premium players the Framed Scorecard on their first round; free players see it locked', () => {
+    const rounds = [at(15, 'a', '2026-05-01')];
+    const prem = courseCollection(keney, rounds, TIERS, set, true).items.find((i) => i.def.id === 'framed-scorecard')!;
+    expect(prem).toMatchObject({ earned: true, earnedOn: '2026-05-01' });
+    const free = courseCollection(keney, rounds, TIERS, set, false);
+    expect(free.items.find((i) => i.def.id === 'framed-scorecard')).toMatchObject({ earned: false, locked: true });
+    // A free player's full set is everything else: the locked Premium piece never blocks it.
+    const all = set.filter((d) => !d.premium).map((d) => ({ ...d, rule: { type: 'roundsAtCourse' as const, count: 1 } }));
+    const freeAll = courseCollection(keney, rounds, TIERS, [...all, set.find((d) => d.premium)!], false);
+    expect(freeAll.complete).toBe(true);
+    expect(freeAll.earnedCount).toBe(all.length);
+  });
+
   it('never credits sim rounds to a real course', () => {
     const col = courseCollection(keney, [at(0, 'a', '2026-05-01', 'sim')], TIERS, set);
     expect(col.played).toBe(false);
@@ -128,7 +141,7 @@ describe('collection', () => {
       },
     };
     const resolved = collectiblesFor('x', cfg);
-    expect(resolved.map((d) => d.id)).toEqual(['ball-marker', 'pitch-marker', 'patch', 'pin', 'extra']);
+    expect(resolved.map((d) => d.id)).toEqual(['ball-marker', 'pitch-marker', 'patch', 'pin', 'framed-scorecard', 'extra']);
     expect(resolved.find((d) => d.id === 'pin')!.rule).toEqual({ type: 'parOrBetterOnHole', hole: 3 });
     expect(collectiblesFor('unknown', cfg)).toHaveLength(COLLECTIBLES.default.length);
   });
@@ -258,9 +271,58 @@ describe('achievements', () => {
     expect(tierLine(one)).toBe('2 / 10 to Bronze');
   });
 
-  it('every badge has a unique id and secret badges sit in the secret section', () => {
+  it('every badge has a unique id; secret badges sit in Secret; Premium badges sit in the usual sections', () => {
     expect(new Set(ACHIEVEMENTS.map((a) => a.id)).size).toBe(ACHIEVEMENTS.length);
     for (const a of ACHIEVEMENTS) expect(a.category === 'secret').toBe(!!a.secret);
+    const premium = ACHIEVEMENTS.filter((a) => a.premium);
+    expect(premium).toHaveLength(11);
+    expect(new Set(premium.map((a) => a.category))).toEqual(new Set(['game', 'collection', 'secret']));
+  });
+
+  it('Premium round badges: Scrambler, Zero Three-Putts, One-Putt Wonder, Bounce Back', () => {
+    // Five missed greens saved for par (GIR entered as a miss), the rest pars with two putts.
+    const scramble = makeRound({ holeScores: pars.map((p, i) => ({ strokes: p, gir: i < 5 ? false : true, putts: i < 5 ? 1 : 2 })) });
+    const s = earnedIds([scramble]);
+    expect(s.has('scrambler')).toBe(true);
+    expect(s.has('zero-three-putts')).toBe(true);
+    expect(s.has('one-putt-wonder')).toBe(false); // only 5 one-putts
+    const tenOnes = makeRound({ holeScores: pars.map((p, i) => ({ strokes: p, putts: i < 10 ? 1 : 2 })) });
+    expect(earnedIds([tenOnes]).has('one-putt-wonder')).toBe(true);
+    const threePutt = makeRound({ holeScores: pars.map((p, i) => ({ strokes: p, putts: i === 3 ? 3 : 2 })) });
+    expect(earnedIds([threePutt]).has('zero-three-putts')).toBe(false);
+    const someUnentered = makeRound({ holeScores: pars.map((p, i) => ({ strokes: p, putts: i === 3 ? undefined : 2 })) });
+    expect(earnedIds([someUnentered]).has('zero-three-putts')).toBe(false);
+    expect(earnedIds([makeRound({ strokes: card((st) => { st[3] += 2; st[4] -= 1; }) })]).has('bounce-back')).toBe(true);
+    expect(earnedIds([makeRound({ strokes: card((st) => { st[3] += 2; st[5] -= 1; }) })]).has('bounce-back')).toBe(false); // not the very next hole
+  });
+
+  it('locks Premium badges for free players but remembers which they earned', () => {
+    const r = (id: string, date: string) => makeRound({ id, date, strokes: card((st) => { st[0] += 2; }) });
+    const states = evaluateAchievements(ACHIEVEMENTS, [sum(r('a', '2026-05-01')), sum(r('b', '2026-05-08'))], ctx);
+    const free = lockPremiumBadges(states, false).find((x) => x.def.id === 'groundhog-day')!;
+    expect(free).toMatchObject({ earned: false, locked: true, earnedSilently: true });
+    expect(free.earnedRoundId).toBeUndefined();
+    expect(lockPremiumBadges(states, true).find((x) => x.def.id === 'groundhog-day')).toMatchObject({ earned: true });
+    expect(lockPremiumBadges(states, false).find((x) => x.def.id === 'break-100')!.locked).toBeUndefined(); // free badges untouched
+  });
+
+  it('Groundhog Day: the same score in back-to-back full rounds', () => {
+    const r = (id: string, date: string, extra: number) => makeRound({ id, date, strokes: card((st) => { st[0] += extra; }) });
+    expect(earnedIds([r('a', '2026-05-01', 2), r('b', '2026-05-08', 2)]).has('groundhog-day')).toBe(true);
+    expect(earnedIds([r('a', '2026-05-01', 2), r('b', '2026-05-08', 3), r('c', '2026-05-15', 2)]).has('groundhog-day')).toBe(false);
+  });
+
+  it('Ace Witness, best-ball and event badges use what the app passes in', () => {
+    const mine = sum(makeRound({ id: 'mine' }));
+    const friend = { ...sum(makeRound({ id: 'theirs', strokes: card((st) => { st[par3] = 1; }) })), roundId: 'theirs' };
+    const has = (c: Parameters<typeof evaluateAchievements>[2], id: string) => evaluateAchievements(ACHIEVEMENTS, [mine], c).find((x) => x.def.id === id)!.earned;
+    expect(has({ ...ctx, groupOf: () => [mine, friend] }, 'ace-witness')).toBe(true);
+    expect(has({ ...ctx, groupOf: () => [mine] }, 'ace-witness')).toBe(false);
+    expect(has({ ...ctx, sideFeat: () => ({ counted: 12, clutch: false }) }, 'carry-the-team')).toBe(true);
+    expect(has({ ...ctx, sideFeat: () => ({ counted: 11, clutch: true }) }, 'carry-the-team')).toBe(false);
+    expect(has({ ...ctx, sideFeat: () => ({ counted: 11, clutch: true }) }, 'clutch')).toBe(true);
+    expect(has({ ...ctx, eventFeats: { champion: ['mine'], commissioner: [] } }, 'champion')).toBe(true);
+    expect(has({ ...ctx, eventFeats: { champion: [], commissioner: ['other'] } }, 'commissioner')).toBe(false);
   });
 
   it('records which round earned an achievement', () => {

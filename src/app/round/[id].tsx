@@ -7,6 +7,7 @@ import { Icon } from '@/components/icons';
 import { Avatar, joinableRound, ReactionBar } from '@/components/social';
 import { teamNumbers } from '@/domain/teams';
 import { DeleteRoundSheet, DiscardRoundSheet } from '@/components/round-actions';
+import { NameMark } from '@/components/premium';
 import { Button, Empty, SheetScreen, StatStrip } from '@/components/ui';
 import { formatToPar, type HoleResult } from '@/domain/stats';
 import { roundOwner, type Hole, type Round } from '@/domain/types';
@@ -137,9 +138,12 @@ export default function Scorecard() {
           {together.map(({ r, p, s }) => (
             <Tap key={r.id} onPress={() => (r.id === round.id ? undefined : router.push(`/round/${r.id}`))} disabled={r.id === round.id} scaleTo={0.98} accessibilityRole="button" style={styles.togetherRow}>
               <Avatar player={p} size={30} />
-              <Text style={[styles.togetherName, r.id === round.id && { fontFamily: fonts.bodySemibold }]} numberOfLines={1}>
-                {teams.get(r.id) ? `Team ${teams.get(r.id)} · ${r.playerIds.map((pid) => (pid === data.me.id ? 'You' : data.playerById(pid)?.name.split(' ')[0])).filter(Boolean).join(', ')}` : p.id === data.me.id ? 'You' : p.name}
-              </Text>
+              <View style={styles.togetherWho}>
+                <Text style={[styles.togetherName, r.id === round.id && { fontFamily: fonts.bodySemibold }]} numberOfLines={1}>
+                  {teams.get(r.id) ? `Team ${teams.get(r.id)} · ${r.playerIds.map((pid) => (pid === data.me.id ? 'You' : data.playerById(pid)?.name.split(' ')[0])).filter(Boolean).join(', ')}` : p.id === data.me.id ? 'You' : p.name}
+                </Text>
+                {teams.get(r.id) ? null : <NameMark player={p} size={15} />}
+              </View>
               <Text style={styles.togetherScore}>{r.status === 'active' ? 'Playing' : `${s?.strokes ?? '—'}${s ? ` (${formatToPar(s.toPar)})` : ''}`}</Text>
               {r.id === round.id ? <View style={{ width: 14 }} /> : <Icon name="chevron-right" size={14} color={colors.inkMuted} />}
             </Tap>
@@ -304,7 +308,8 @@ const styles = themed(() => StyleSheet.create({
   together: { backgroundColor: colors.creamLight, borderRadius: radius.lg, paddingVertical: space.sm, ...shadow.card },
   togetherTitle: { ...type.label, color: colors.inkMuted, paddingHorizontal: space.lg, paddingTop: space.sm, paddingBottom: space.xs },
   togetherRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.lg, paddingVertical: space.sm },
-  togetherName: { flex: 1, fontFamily: fonts.bodyMedium, fontSize: 15, color: colors.ink },
+  togetherWho: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 5 },
+  togetherName: { flexShrink: 1, fontFamily: fonts.bodyMedium, fontSize: 15, color: colors.ink },
   togetherScore: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.ink, fontVariant: ['tabular-nums'] },
   delete: { alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: space.lg, minHeight: 44, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.rule },
   ownerRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },

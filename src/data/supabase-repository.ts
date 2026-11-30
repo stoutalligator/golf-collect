@@ -25,7 +25,7 @@ import type { SideMatch } from '@/domain/sideMatch';
 
 type ProfileRow = {
   id: string; username: string | null; display_name: string; tagline: string | null; avatar_url: string | null;
-  home_state: string | null; home_course_id: string | null; created_at: string;
+  home_state: string | null; home_course_id: string | null; created_at: string; is_premium?: boolean;
 };
 type HoleScoreRow = {
   hole_number: number; strokes: number; putts: number | null; fairway: FairwayResult | null; green?: GreenResult | null; gir: boolean | null;
@@ -51,6 +51,7 @@ function toPlayer(p: ProfileRow, me: string): Player {
     homeCourseId: p.home_course_id ?? undefined,
     tagline: p.tagline ?? undefined,
     avatarUrl: p.avatar_url ?? undefined,
+    premium: p.is_premium || undefined,
     memberSince: p.created_at.slice(0, 10),
     isMe: p.id === me,
   };
@@ -559,9 +560,21 @@ export class SupabaseRepository implements Repository {
   async setSideMatch(sm: SideMatch) {
     // The database only accepts a side match on a group you have a round in: upload any queued rounds first.
     await this.flushOutbox();
-    await this.must(this.db.from('side_matches').upsert({
-      group_key: sm.groupKey, format: sm.format, basis: sm.basis, team_a: sm.teams[0], team_b: sm.teams[1], updated_at: new Date().toISOString(),
-    }), 'save side match');
+    // Starting a side match needs Premium (a database trigger on insert); changing an existing one doesn't, so update
+    // it in place rather than upsert (an upsert counts as an insert).
+    const row = { format: sm.format, basis: sm.basis, team_a: sm.teams[0], team_b: sm.teams[1], updated_at: new Date().toISOString() };
+    const exists = this.snap?.sideMatches.some((x) => x.groupKey === sm.groupKey);
+    const update = () => this.must(this.db.from('side_matches').update(row).eq('group_key', sm.groupKey), 'save side match');
+    if (exists) await update();
+    else {
+      try {
+        await this.must(this.db.from('side_matches').insert({ group_key: sm.groupKey, ...row }), 'save side match');
+      } catch (e) {
+        // Someone in the group set one up since we last loaded: change theirs instead.
+        if ((e as { code?: string }).code === '23505') await update();
+        else throw e;
+      }
+    }
     if (this.snap) this.patch({ sideMatches: [...this.snap.sideMatches.filter((x) => x.groupKey !== sm.groupKey), { ...sm, createdBy: sm.createdBy ?? this.userId }] });
   }
 

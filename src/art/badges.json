@@ -179,6 +179,42 @@
     },
     "eagles": {
       "label": false
+    },
+    "scrambler": {
+      "label": false
+    },
+    "zero-three-putts": {
+      "label": false
+    },
+    "one-putt-wonder": {
+      "label": false
+    },
+    "bounce-back": {
+      "label": false
+    },
+    "card-sharp": {
+      "label": false
+    },
+    "carry-the-team": {
+      "label": false
+    },
+    "clutch": {
+      "label": false
+    },
+    "champion": {
+      "label": false
+    },
+    "commissioner": {
+      "label": false
+    },
+    "groundhog-day": {
+      "label": false
+    },
+    "ace-witness": {
+      "label": false
+    },
+    "premium-locked": {
+      "label": false
     }
   }
 }

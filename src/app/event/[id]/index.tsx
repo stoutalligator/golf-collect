@@ -5,10 +5,11 @@ import { Share, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@/components/icons';
 import { EventCard, EventRoundTicket } from '@/components/event-card';
 import { OutingView } from '@/components/outing-view';
+import { PointsEditor, pointsSummary } from '@/components/points-editor';
 import { Tap } from '@/components/motion';
 import { Avatar } from '@/components/social';
 import { Button, Card, Chips, Empty, Group, IconButton, SectionHeader, SheetScreen } from '@/components/ui';
-import { KIND_LABEL, positionLabel } from '@/domain/competition';
+import { KIND_LABEL, normalizePoints, pointsTable, positionLabel, usesPoints } from '@/domain/competition';
 import { useAppData } from '@/state/app-data';
 import { useEvent, type EventView } from '@/state/events';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
@@ -147,8 +148,52 @@ function Standings({ view }: { view: EventView }) {
           </Group>
         )
       ) : null}
-      {view.event.kind === 'league' && f.scoring !== 'match' ? (
-        <Text style={styles.help}>Points each round by finishing position: {(f.seasonPoints ?? []).slice(0, 6).join(', ')}… Ties split the points.</Text>
+      {usesPoints(view.event.kind, f) ? <PointsLine view={view} /> : null}
+    </View>
+  );
+}
+
+/** The points table, and for the organizer an Edit that changes it (standings recalculate for every round). */
+function PointsLine({ view }: { view: EventView }) {
+  const data = useAppData();
+  const f = view.event.format;
+  const [draft, setDraft] = useState<number[] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const save = async () => {
+    if (!draft) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await data.updateEvent(view.event.id, { format: { ...f, seasonPoints: normalizePoints(draft) } });
+      setDraft(null);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not save the points.');
+    } finally {
+      setBusy(false);
+    }
+  };
+  if (draft) {
+    return (
+      <Card style={styles.pointsCard}>
+        <Text style={styles.pointsTitle}>Points by finishing place</Text>
+        <PointsEditor value={draft} onChange={setDraft} />
+        {view.rounds.some((r) => r.results.length) ? <Text style={styles.help}>Standings recalculate for rounds already played.</Text> : null}
+        {error ? <Text style={[styles.help, { color: colors.danger }]}>{error}</Text> : null}
+        <View style={{ flexDirection: 'row', gap: space.sm }}>
+          <View style={{ flex: 1 }}><Button variant="secondary" label="Cancel" onPress={() => setDraft(null)} disabled={busy} /></View>
+          <View style={{ flex: 1 }}><Button label={busy ? 'Saving…' : 'Save'} onPress={save} disabled={busy} /></View>
+        </View>
+      </Card>
+    );
+  }
+  return (
+    <View style={styles.pointsRow}>
+      <Text style={[styles.help, { flex: 1 }]}>Points each round by finishing place: {pointsSummary(pointsTable(f))}{pointsTable(f).length > 5 ? '' : '.'} Ties split the points.</Text>
+      {view.isOrganizer ? (
+        <Tap haptic="tap" scaleTo={0.95} onPress={() => setDraft([...pointsTable(f)])} accessibilityRole="button" accessibilityLabel="Edit points">
+          <Text style={styles.pointsEdit}>Edit</Text>
+        </Tap>
       ) : null}
     </View>
   );
@@ -241,6 +286,10 @@ const styles = themed(() => StyleSheet.create({
   section: { gap: space.md },
   listLabel: { ...type.label, color: colors.inkMuted, marginTop: space.sm },
   meta: { ...type.caption, fontSize: 13, color: colors.inkMuted },
+  pointsRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  pointsEdit: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.fairway },
+  pointsCard: { padding: space.lg, gap: space.md },
+  pointsTitle: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.ink },
   help: { ...type.caption, fontSize: 12, color: colors.inkMuted },
   error: { ...type.body, fontSize: 14, color: colors.danger },
   invite: { padding: space.lg, gap: space.md },

@@ -64,6 +64,8 @@ export interface CollectibleDef {
   name: string;
   howToEarn: string;
   rule: CollectibleRule;
+  /** Premium only (docs/plan/premium.md): free players see it locked and can't earn it. */
+  premium?: boolean;
 }
 
 export interface CourseSetConfig {
@@ -83,6 +85,7 @@ export const KIND_CATEGORY: Record<CollectibleItem, CollectibleCategory> = {
   'bag-tag': 'bag-tags',
   patch: 'patches',
   pin: 'pins',
+  'framed-scorecard': 'frames',
 };
 
 /** The resolved collectible set for one course: default set, then remove → override → add. */
@@ -104,6 +107,8 @@ export interface ItemState {
   earnedOn?: string;
   roundId?: string;
   progress?: { current: number; target: number };
+  /** A Premium item and this player doesn't have Premium: shown locked, never earned. */
+  locked?: boolean;
 }
 
 export interface CourseCollection {
@@ -119,7 +124,7 @@ export interface CourseCollection {
  * Collection state for one real course. Only completed `course` rounds count —
  * sim rounds never earn real-course collectibles.
  */
-export function courseCollection(course: Course, summaries: RoundSummary[], tiers: TierDef[], defs: CollectibleDef[]): CourseCollection {
+export function courseCollection(course: Course, summaries: RoundSummary[], tiers: TierDef[], defs: CollectibleDef[], premium = true): CourseCollection {
   const rounds = summaries
     .filter((s) => s.kind === 'course' && s.courseId === course.id && s.isComplete)
     .sort(byDate);
@@ -128,6 +133,7 @@ export function courseCollection(course: Course, summaries: RoundSummary[], tier
     s.results.some((r) => r.hole.number === hole && test(r.toPar));
 
   const items = defs.map((def): ItemState => {
+    if (def.premium && !premium) return { def, earned: false, locked: true };
     const rule = def.rule;
     const firstMatch = (test: (s: RoundSummary, i: number) => boolean): ItemState => {
       const i = rounds.findIndex(test);
@@ -164,12 +170,14 @@ export function courseCollection(course: Course, summaries: RoundSummary[], tier
   });
 
   const earnedCount = items.filter((s) => s.earned).length;
+  // A full set is everything this player can earn: Premium items don't count against free players.
+  const available = items.filter((s) => !s.locked).length;
   return {
     courseId: course.id,
     played: rounds.length > 0,
     tier: courseTier(rounds, tiers),
     items,
     earnedCount,
-    complete: items.length > 0 && earnedCount === items.length,
+    complete: available > 0 && earnedCount === available,
   };
 }

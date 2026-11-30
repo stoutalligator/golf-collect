@@ -194,7 +194,8 @@ export class LocalRepository implements Repository {
   async load(): Promise<AppSnapshot> {
     const s = await this.read();
     return {
-      me: ME, friends: FRIENDS, others: [], requests: { incoming: [], outgoing: [] },
+      me: { ...ME, premium: true }, // the offline demo shows everything, Premium included
+      friends: FRIENDS, others: [], requests: { incoming: [], outgoing: [] },
       events: [], eventMembers: [], eventRounds: [], eventMatches: [], sideMatches: s.sideMatches ?? [],
       courseIndex: courses.map(summarizeCourse), courses, simCourses: [], rounds: s.rounds, friendRounds: s.friendRounds, wishlist: s.wishlist, social: s.social,
     };

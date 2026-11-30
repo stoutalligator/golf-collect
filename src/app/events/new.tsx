@@ -6,8 +6,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/icons';
 import { Tap } from '@/components/motion';
 import { Avatar } from '@/components/social';
+import { usePremiumGate } from '@/components/premium';
+import { PointsEditor, pointsSummary } from '@/components/points-editor';
 import { Button, Chips, IconButton, Loading, SearchField } from '@/components/ui';
-import { defaultFormat, FORMAT_LABEL, type Basis, type EventKind, type EventRound, type Scoring } from '@/domain/competition';
+import { DEFAULT_SEASON_POINTS, defaultFormat, FORMAT_LABEL, normalizePoints, usesPoints, type Basis, type EventKind, type EventRound, type Scoring } from '@/domain/competition';
 import { isNineHole } from '@/domain/layout';
 import { addDaysISO, formatDay, formatTeeTime, todayISO } from '@/lib/format';
 import { useAppData, useCourse } from '@/state/app-data';
@@ -20,12 +22,16 @@ const DEFAULT_NAME: Record<EventKind, string> = { league: 'Thursday Night League
 export default function NewEvent() {
   const insets = useSafeAreaInsets();
   const data = useAppData();
+  const { premium, gate } = usePremiumGate();
   const params = useLocalSearchParams<{ kind?: EventKind; courseId?: string }>();
   const startKind: EventKind = params.kind === 'tournament' ? 'tournament' : 'league';
   const [kind, setKind] = useState<EventKind>(startKind);
   const [name, setName] = useState('');
   const [scoring, setScoring] = useState<Scoring>('stroke');
   const [basis, setBasis] = useState<Basis>('net');
+  const [leaderboard, setLeaderboard] = useState<'total' | 'points'>('total');
+  const [points, setPoints] = useState<number[]>([...DEFAULT_SEASON_POINTS]);
+  const [editPoints, setEditPoints] = useState(false);
   const [start, setStart] = useState(addDaysISO(todayISO(), 7));
   const [count, setCount] = useState(startKind === 'tournament' ? 2 : 1);
   const [teeTime, setTeeTime] = useState<string | undefined>('08:00');
@@ -51,7 +57,12 @@ export default function NewEvent() {
     name: kind === 'tournament' ? `Round ${i + 1}` : 'Round',
     scheduledOn: addDaysISO(start, i),
   }));
-  const format = { ...defaultFormat(kind, scoring, basis) };
+  const pointsBased = usesPoints(kind, { scoring, leaderboard });
+  const format = {
+    ...defaultFormat(kind, scoring, basis),
+    ...(kind === 'tournament' && scoring !== 'match' ? { leaderboard } : {}),
+    ...(pointsBased ? { seasonPoints: normalizePoints(points) } : {}),
+  };
   const finalName = name.trim() || DEFAULT_NAME[kind];
 
   const changeKind = (k: EventKind) => {
@@ -61,6 +72,8 @@ export default function NewEvent() {
 
   const create = async () => {
     if ((!league && !courseId) || busy) return;
+    // Leagues and tournaments need Premium to create (the database checks too); scheduled rounds (outings) don't.
+    if (kind !== 'outing' && !premium) return void gate('leagues');
     setBusy(true);
     setError(null);
     try {
@@ -101,9 +114,28 @@ export default function NewEvent() {
             <Chips value={basis} onChange={setBasis} options={[{ value: 'net', label: 'Net (handicaps)' }, { value: 'gross', label: 'Gross' }]} />
             <Text style={styles.help}>
               {FORMAT_LABEL(format)}{basis === 'net' ? ` · ${format.allowance}% handicap allowance` : ''}
-              {kind === 'league' && scoring !== 'match' ? ' · season points 25-18-15-12-10… by finish each round' : ''}
               {scoring === 'match' ? ' · pairings set per round' : ''}
             </Text>
+            {kind === 'tournament' && scoring !== 'match' ? (
+              <>
+                <Label>Leaderboard</Label>
+                <Chips value={leaderboard} onChange={setLeaderboard} options={[{ value: 'total', label: 'Total score' }, { value: 'points', label: 'Points per round' }]} />
+                <Text style={styles.help}>{leaderboard === 'total' ? (scoring === 'stableford' ? 'Most Stableford points across every round wins.' : 'Lowest total across every round wins.') : 'Each round awards points by finishing place, like a league; most points wins.'}</Text>
+              </>
+            ) : null}
+            {pointsBased ? (
+              <>
+                <View style={styles.pointsHead}>
+                  <Label>Points</Label>
+                  <Tap haptic="tap" scaleTo={0.95} onPress={() => setEditPoints((e) => !e)} accessibilityRole="button">
+                    <Text style={styles.pointsAction}>{editPoints ? 'Done' : 'Customize'}</Text>
+                  </Tap>
+                </View>
+                {editPoints ? <PointsEditor value={points} onChange={setPoints} /> : (
+                  <Text style={styles.help}>{pointsSummary(normalizePoints(points))} by finishing place each round. Ties split the points.</Text>
+                )}
+              </>
+            ) : null}
           </>
         ) : null}
 
@@ -241,6 +273,8 @@ const styles = themed(() => StyleSheet.create({
   title: { fontFamily: fonts.display, fontSize: 30, color: colors.fairway },
   content: { paddingHorizontal: space.lg, gap: space.md, paddingBottom: space.xxl },
   label: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.ink, marginTop: space.sm },
+  pointsHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  pointsAction: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.fairway },
   help: { ...type.caption, fontSize: 12, color: colors.inkMuted },
   error: { ...type.body, fontSize: 14, color: colors.danger },
   input: { height: 48, borderRadius: radius.md, backgroundColor: colors.paper, paddingHorizontal: space.md, fontFamily: fonts.body, fontSize: 16, color: colors.ink, outlineStyle: 'none' } as never,

@@ -8,6 +8,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Badge, Collectible } from '@/art/components';
 import { hashString } from '@/art/placeholders';
+import { NameMark } from '@/components/premium';
 import { Icon } from '@/components/icons';
 import { Tap } from '@/components/motion';
 import { formatToPar, type HoleResult, type RoundSummary } from '@/domain/stats';
@@ -202,25 +203,40 @@ export function FeedCard({ post }: { post: FeedPost }) {
       <Tap onPress={() => router.push(isMe ? '/profile' : `/player/${owner.id}`)} scaleTo={0.98} dim accessibilityRole="button" accessibilityLabel={`${owner.name} profile`} style={styles.head}>
         <Avatar player={owner} size={40} />
         <View style={{ flex: 1 }}>
-          <Text style={styles.who} numberOfLines={1}>{isMe ? 'You' : owner.name}</Text>
+          <View style={styles.whoRow}>
+            <Text style={[styles.who, { flexShrink: 1 }]} numberOfLines={1}>{isMe ? 'You' : owner.name}</Text>
+            <NameMark player={owner} />
+          </View>
           <Text style={styles.when} numberOfLines={1}>{formatDate(round.date)} · {course ? `${course.city}, ${course.state}` : 'Simulator'}</Text>
         </View>
         {round.kind === 'sim' ? <Text style={styles.simTag}>SIM</Text> : round.format === 'scramble' ? <Text style={styles.simTag}>SCRAMBLE</Text> : null}
       </Tap>
-      <Tap onPress={open} scaleTo={0.985} accessibilityRole="button" accessibilityLabel={`${owner.name} shot ${summary.strokes} at ${courseName}`} style={{ gap: space.md }}>
+      {/* The course name, score and the rest of the card open the scorecard; each "with" player opens their profile
+          (kept outside those taps, so no button sits inside another). */}
+      <View style={{ gap: space.md }}>
 
         <View style={styles.scoreRow}>
           <View style={{ flex: 1 }}>
-            <Text style={styles.course} numberOfLines={2}>{courseName}</Text>
+            <Tap onPress={open} scaleTo={0.985} accessibilityRole="button" accessibilityLabel={`${owner.name} shot ${summary.strokes} at ${courseName}`}>
+              <Text style={styles.course} numberOfLines={2}>{courseName}</Text>
+            </Tap>
             {post.with.length ? (
               <View style={styles.withRow}>
-                <AvatarStack players={post.with} size={20} />
-                <Text style={styles.withText} numberOfLines={1}>with {post.with.map((p) => (p.id === data.me.id ? 'you' : p.name.split(' ')[0])).join(', ')}</Text>
+                <Text style={styles.withText}>with</Text>
+                {post.with.map((p) => (
+                  <Tap key={p.id} haptic="tap" scaleTo={0.94} hitSlop={6} onPress={() => router.push(p.id === data.me.id ? '/profile' : `/player/${p.id}`)} accessibilityRole="button" accessibilityLabel={`${p.name} profile`} style={styles.withChip}>
+                    <Avatar player={p} size={20} />
+                    <Text style={styles.withName} numberOfLines={1}>{p.id === data.me.id ? 'you' : p.name.split(' ')[0]}</Text>
+                  </Tap>
+                ))}
               </View>
             ) : null}
           </View>
-          <ScoreBox strokes={summary.strokes} toPar={summary.toPar} note={nine ? '· 9' : undefined} />
+          <Tap onPress={open} scaleTo={0.97} accessibilityRole="button" accessibilityLabel="Open scorecard">
+            <ScoreBox strokes={summary.strokes} toPar={summary.toPar} note={nine ? '· 9' : undefined} />
+          </Tap>
         </View>
+        <Tap onPress={open} scaleTo={0.985} accessibilityRole="button" accessibilityLabel={`${owner.name} at ${courseName}: scorecard`} style={{ gap: space.md }}>
 
         <RoundStrip results={summary.results} />
 
@@ -252,7 +268,8 @@ export function FeedCard({ post }: { post: FeedPost }) {
             </Text>
           </View>
         ) : null}
-      </Tap>
+        </Tap>
+      </View>
 
       {join.tagged ? (
         <Tap onPress={() => router.push(`/round/new?join=${round.id}`)} haptic="press" scaleTo={0.98} swish accessibilityRole="button" style={styles.joinTagged}>
@@ -310,16 +327,19 @@ const styles = themed(() => StyleSheet.create({
   inlineLabel: { ...type.caption, fontSize: 11, color: colors.inkMuted },
   earnedLead: { fontFamily: fonts.bodySemibold, color: colors.fairway },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  whoRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   who: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.ink },
   when: { ...type.caption, color: colors.inkMuted },
   simTag: { ...type.label, fontSize: 9, color: colors.slate, borderWidth: 1, borderColor: colors.slate, borderRadius: 4, paddingHorizontal: 4, paddingVertical: 1 },
   scoreRow: { flexDirection: 'row', alignItems: 'flex-end', gap: space.md },
   course: { fontFamily: fonts.display, fontSize: 20, lineHeight: 25, color: colors.ink },
-  withRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6 },
+  withRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 6 },
+  withChip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingRight: 8, paddingVertical: 1, paddingLeft: 1, borderRadius: radius.pill, backgroundColor: colors.paper },
   joinTagged: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, minHeight: 44, borderRadius: radius.pill, backgroundColor: colors.fairway },
   joinTaggedText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.cream },
   joinLink: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', marginTop: -space.xs },
   joinLinkText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.fairway },
+  withName: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.ink },
   withText: { ...type.caption, color: colors.inkMuted, flexShrink: 1 },
   earned: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingTop: space.md, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.rule },
   earnedText: { flex: 1, ...type.caption, fontSize: 13, color: colors.ink },

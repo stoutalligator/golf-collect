@@ -15,6 +15,7 @@ import { useAppData } from '@/state/app-data';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
 import { Tap } from '@/components/motion';
 import { SyncNotices } from '@/components/sync-notices';
+import { usePremiumGate } from '@/components/premium';
 import { SideMatchBar, SideMatchSheet } from '@/components/side-match';
 import { ScoreMark } from '@/components/score-mark';
 import { haptics } from '@/lib/haptics';
@@ -38,6 +39,7 @@ export default function PlayRound() {
   const { id, sideFailed } = useLocalSearchParams<{ id: string; sideFailed?: string }>();
   const insets = useSafeAreaInsets();
   const data = useAppData();
+  const { premium, gate } = usePremiumGate();
   const base = data.roundById(id);
   const me = data.me.id;
   const [pending, setPending] = useState<Pending>({});
@@ -411,7 +413,7 @@ export default function PlayRound() {
         body={canDiscard ? undefined : 'This is a teammate’s card. Your entries are saved as you go; its owner finishes or deletes it.'}
         onClose={() => setMenu(false)}
         actions={[
-          ...(canSide ? [{ label: side ? 'Side match' : 'Add a side match', icon: 'trophy' as const, onPress: () => { setMenu(false); setSideSheet(true); } }] : []),
+          ...(canSide ? [{ label: side ? 'Side match' : premium ? 'Add a side match' : 'Add a side match · Premium', icon: 'trophy' as const, onPress: () => { setMenu(false); if (side) setSideSheet(true); else gate('side-match', () => setSideSheet(true)); } }] : []),
           { label: canDiscard ? 'Save & exit' : 'Leave', icon: 'chevron-left', onPress: async () => { setMenu(false); await flush(); router.back(); } },
           ...(canDiscard ? [{ label: 'Discard round', icon: 'trash' as const, destructive: true, onPress: () => { setMenu(false); setDiscarding(true); } }] : []),
         ]}

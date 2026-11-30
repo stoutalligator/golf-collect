@@ -211,5 +211,12 @@ await seedEvent({
   dates: [addDays(today, 3)], label: () => 'Saturday round',
 });
 
+// Premium (docs/plan/premium.md): the account you sign in with has it; the other test players stay free, so "one pays,
+// the group plays" can be tried. Flip either way with `npm run db:premium -- <email> on|off`.
+{
+  const { error } = await db.from('entitlements').upsert({ profile_id: me, premium: true, source: 'tester', updated_at: new Date().toISOString() });
+  if (error) console.warn(`Couldn't give ${myEmail} Premium: ${error.message}`);
+}
+
 console.log(`Test accounts ready: ${accounts.length + 1} accounts, ${sample.length} rounds + ${eventRounds} event rounds (4 events), ${scoreRows.length} hole scores, ${reactions.length} reactions, ${comments.length} comments.`);
 console.log(`Sign in as ${myEmail} (password in .env as TEST_ACCOUNT_PASSWORD).`);

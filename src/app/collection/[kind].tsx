@@ -4,7 +4,8 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Collectible } from '@/art/components';
 import { Animated, enterItem, Tap } from '@/components/motion';
-import { Chips, Empty, LockMark, ProgressBar, SheetScreen } from '@/components/ui';
+import { PremiumTag } from '@/components/premium';
+import { Button, Chips, Empty, LockMark, ProgressBar, SheetScreen } from '@/components/ui';
 import { TIERS } from '@/data/config/game';
 import type { CollectibleItem } from '@/domain/types';
 import { formatDate } from '@/lib/format';
@@ -32,13 +33,14 @@ export default function CollectionCase() {
     <SheetScreen title={shelf.title} back>
       <View style={styles.summary}>
         <View style={styles.summaryTop}>
-          <Text style={styles.count}>{shelf.earned.length}<Text style={styles.of}> of {shelf.total}</Text></Text>
+          {shelf.premiumLocked ? <PremiumTag /> : <Text style={styles.count}>{shelf.earned.length}<Text style={styles.of}> of {shelf.total}</Text></Text>}
           {tierCounts.length ? (
             <Text style={styles.tiers}>{tierCounts.map((t) => `${t.n} ${t.name}`).join(' · ')}</Text>
           ) : null}
         </View>
-        <ProgressBar value={shelf.earned.length} max={shelf.total} />
+        {shelf.premiumLocked ? null : <ProgressBar value={shelf.earned.length} max={shelf.total} />}
         <Text style={styles.hint}>{shelf.hint}</Text>
+        {shelf.premiumLocked ? <Button label="See Premium" onPress={() => router.push('/premium?feature=framed-scorecard')} /> : null}
       </View>
 
       <Chips

@@ -1,4 +1,5 @@
 import { courseCollection, type CollectibleDef, type TierDef } from './collection';
+import { totalEclecticImprovements } from './eclectic';
 import type { HoleResult, RoundSummary } from './stats';
 import type { Course, RoundKind, SimCourse, Tier } from './types';
 
@@ -7,7 +8,8 @@ export type AchievementCategory = 'career' | 'game' | 'courses' | 'collection' |
 /** Something that happens on a single hole (counted across your career). */
 export type HoleFeat = 'ace' | 'eagle' | 'albatross' | 'snowman' | 'fourPutt' | 'sandSave';
 /** Something a whole round does (earned by the first round that does it). */
-export type RoundFeat = 'birdieStreak2' | 'birdieStreak3' | 'bogeyFree' | 'underPar' | 'putts25' | 'allFairways' | 'comeback';
+export type RoundFeat = 'birdieStreak2' | 'birdieStreak3' | 'bogeyFree' | 'underPar' | 'putts25' | 'allFairways' | 'comeback'
+  | 'scrambler' | 'zeroThreePutts' | 'onePutt10' | 'bounceBack';
 
 export type AchievementRule =
   | { type: 'roundUnder'; score: number } // full 18, strokes < score
@@ -26,7 +28,12 @@ export type AchievementRule =
   | { type: 'groupSwing'; swing: 'choke' | 'diamonds' } // a group of four, front-nine leader vs. final standings
   | { type: 'holeCount'; result: 'par' | 'birdie' | 'eagle' } // career count of holes at exactly par / one under / two or more under
   | { type: 'seasons'; count: number } // distinct seasons played in (Dec–Feb winter, Mar–May spring, …)
-  | { type: 'fullRoundsInADay'; count: number };
+  | { type: 'fullRoundsInADay'; count: number }
+  | { type: 'sameScoreBackToBack' } // two full rounds in a row with the same score
+  | { type: 'eclecticImprovements'; count: number } // hole bests beaten on your eclectic cards, all courses
+  | { type: 'aceWitness' } // someone else in your group made a hole in one
+  | { type: 'sideMatch'; feat: 'carry' | 'clutch' } // best ball: your ball counted on 12+ holes / won the match on the 18th
+  | { type: 'eventFeat'; feat: 'champion' | 'commissioner' }; // won a tournament / ran a league to the end of its season
 
 export interface AchievementDef {
   id: string;
@@ -38,6 +45,11 @@ export interface AchievementDef {
   rule: AchievementRule;
   /** Hidden until earned: no name, description or progress on the badge wall. */
   secret?: boolean;
+  /**
+   * Premium badge (docs/plan/premium.md), shown in its usual section. Everyone earns it, but free players only see a
+   * locked Premium tile, so upgrading reveals any they already have.
+   */
+  premium?: boolean;
   /**
    * Tiered counter badge (with a `holeCount` rule): one badge that levels up Bronze → Silver → Gold → Diamond at
    * these counts. Earned at the first tier; the count keeps running past the last one.
@@ -57,7 +69,17 @@ export interface AchievementState {
   tier?: Tier;
   /** Tiered badges: the round (and date) that reached each tier. */
   tierRounds?: Partial<Record<Tier, { roundId: string; date: string }>>;
+  /** A Premium badge and the player doesn't have Premium: shown as a locked tile, never as earned. */
+  locked?: boolean;
+  /** Locked, but already earned: upgrading reveals it. */
+  earnedSilently?: boolean;
 }
+
+/** Premium badges for a player without Premium: kept, but locked and not shown as earned (upgrading reveals them). */
+export const lockPremiumBadges = (states: AchievementState[], premium: boolean): AchievementState[] =>
+  premium ? states : states.map((a) => (a.def.premium
+    ? { ...a, earned: false, earnedOn: undefined, earnedRoundId: undefined, current: 0, locked: true, earnedSilently: a.earned }
+    : a));
 
 export interface AchievementContext {
   courses: Course[];
@@ -67,6 +89,12 @@ export interface AchievementContext {
   setFor: (courseId: string) => CollectibleDef[];
   /** Every completed round in the same group as this one (each player's own round, this one included). */
   groupOf?: (roundId: string) => RoundSummary[];
+  /** The player has Premium: Premium collectibles count, and Premium badges are shown (free players earn them silently). */
+  premium?: boolean;
+  /** Best-ball side match on this round, from this player's side: holes their ball counted, and won on the 18th. */
+  sideFeat?: (roundId: string) => { counted: number; clutch: boolean } | undefined;
+  /** The player's rounds that won a tournament / finished a league they ran (computed from events after handicaps). */
+  eventFeats?: { champion: string[]; commissioner: string[] };
 }
 
 /**
@@ -117,6 +145,13 @@ const ROUND_FEATS: Record<RoundFeat, (s: RoundSummary) => boolean> = {
   },
   // Back nine at least 6 strokes better (relative to par) than the front.
   comeback: (s) => !!s.front && !!s.back && (s.front.strokes - s.front.par) - (s.back.strokes - s.back.par) >= 6,
+  // Par or better on 5 holes where the green was missed (GIR entered as a miss).
+  scrambler: (s) => s.results.filter((h) => h.gir === false && h.toPar <= 0).length >= 5,
+  // A full round, putts entered on every hole, none of them three or more.
+  zeroThreePutts: (s) => s.isFull18 && s.putts.entered === s.holesPlayed && s.results.every((h) => (h.score.putts ?? 0) <= 2),
+  onePutt10: (s) => s.results.filter((h) => h.score.putts === 1).length >= 10,
+  // A birdie (or better) on the hole right after a double bogey (or worse), in play order.
+  bounceBack: (s) => s.results.some((h, i) => i > 0 && s.results[i - 1].toPar >= 2 && h.toPar <= -1),
 };
 
 /** Holes in one round at exactly par, exactly one under, or two or more under (aces on a par 3 included). */
@@ -171,9 +206,32 @@ function progress(rule: AchievementRule, rounds: RoundSummary[], ctx: Achievemen
       return { current: new Set(complete.map((s) => seasonOf(s.date))).size, target: rule.count };
     case 'fullRoundsInADay':
       return { current: maxCount(complete.filter((s) => s.isFull18).map((s) => s.date)), target: rule.count };
+    case 'sameScoreBackToBack': {
+      const full = complete.filter((s) => s.isFull18);
+      return { current: full.some((s, i) => i > 0 && full[i - 1].strokes === s.strokes) ? 1 : 0, target: 1 };
+    }
+    case 'eclecticImprovements':
+      return { current: totalEclecticImprovements(ctx.courses, complete), target: rule.count };
+    case 'aceWitness':
+      return {
+        current: complete.some((s) => (ctx.groupOf?.(s.roundId) ?? []).some((o) => o.roundId !== s.roundId && o.results.some((h) => h.score.strokes === 1))) ? 1 : 0,
+        target: 1,
+      };
+    case 'sideMatch':
+      return {
+        current: complete.some((s) => {
+          const f = ctx.sideFeat?.(s.roundId);
+          return !!f && (rule.feat === 'carry' ? f.counted >= 12 : f.clutch);
+        }) ? 1 : 0,
+        target: 1,
+      };
+    case 'eventFeat': {
+      const ids = new Set(ctx.eventFeats?.[rule.feat] ?? []);
+      return { current: complete.some((s) => ids.has(s.roundId)) ? 1 : 0, target: 1 };
+    }
     case 'completeCollections':
     case 'collectiblesEarned': {
-      const cols = ctx.courses.map((c) => courseCollection(c, rounds, ctx.tiers, ctx.setFor(c.id)));
+      const cols = ctx.courses.map((c) => courseCollection(c, rounds, ctx.tiers, ctx.setFor(c.id), ctx.premium ?? true));
       const current = rule.type === 'completeCollections'
         ? cols.filter((c) => c.complete).length
         : cols.reduce((a, c) => a + c.earnedCount, 0);

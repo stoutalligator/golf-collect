@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  normalizePoints, pointsTable, usesPoints,
   courseHandicap, defaultFormat, makeJoinCode, matchResult, playerRoundResult, positionLabel, rank, roundLeaderboard,
   roundRobin, seasonPointsFor, seasonStandings, stablefordPoints, strokesPerHole, tournamentLeaderboard, type EventFormat,
-  type ScoredHole,
+  type ScoredHole, type Standing, DEFAULT_SEASON_POINTS,
 } from './competition';
 
 const holes18 = Array.from({ length: 18 }, (_, i) => ({ number: i + 1, handicap: [7, 11, 17, 3, 1, 9, 15, 13, 5, 6, 18, 2, 10, 8, 4, 16, 14, 12][i], par: [4, 4, 3, 5, 4, 4, 3, 4, 5, 4, 3, 4, 5, 4, 4, 3, 4, 5][i] }));
@@ -133,3 +134,31 @@ it('join codes avoid ambiguous characters', () => {
   const code = makeJoinCode();
   expect(code).toMatch(/^[A-HJ-NP-Z2-9]{6}$/);
 });
+
+describe('custom points tables', () => {
+  it('cleans up a custom table and falls back to the default', () => {
+    expect(normalizePoints([10, 7.6, 5, -2, 0, 0])).toEqual([10, 8, 5]);
+    expect(normalizePoints([0, 0])).toEqual(DEFAULT_SEASON_POINTS);
+    expect(normalizePoints(Array(30).fill(1))).toHaveLength(20);
+    expect(normalizePoints([5000])).toEqual([999]);
+  });
+
+  it('uses the event table, or the default', () => {
+    expect(pointsTable({})).toEqual(DEFAULT_SEASON_POINTS);
+    expect(pointsTable({ seasonPoints: [3, 2, 1] })).toEqual([3, 2, 1]);
+  });
+
+  it('leagues always use points; tournaments only when set to points; never match play', () => {
+    expect(usesPoints('league', { scoring: 'stroke' })).toBe(true);
+    expect(usesPoints('league', { scoring: 'match' })).toBe(false);
+    expect(usesPoints('tournament', { scoring: 'stableford' })).toBe(false);
+    expect(usesPoints('tournament', { scoring: 'stroke', leaderboard: 'points' })).toBe(true);
+  });
+
+  it('a custom table drives the season standings', () => {
+    const board = (ids: string[]): Standing[] => ids.map((playerId, i) => ({ playerId, position: i + 1, tied: false, value: 70 + i, rounds: 1 }));
+    const rows = seasonStandings([board(['a', 'b']), board(['b', 'a'])], { ...defaultFormat('league'), seasonPoints: [10, 1] }, ['a', 'b']);
+    expect(rows.map((r) => [r.playerId, r.points])).toEqual([['a', 11], ['b', 11]]);
+  });
+});
+

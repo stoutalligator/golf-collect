@@ -7,11 +7,13 @@ import type { EventFormat } from '@/domain/competition';
 import { SupabaseRepository } from '@/data/supabase-repository';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/state/auth';
-import { evaluateAchievements, type AchievementState } from '@/domain/achievements';
+import { evaluateAchievements, lockPremiumBadges, type AchievementState } from '@/domain/achievements';
 import { handicapIndex, scoreDifferential } from '@/domain/analytics';
 import { playLayout, ratingFor } from '@/domain/layout';
 import { courseHandicap, strokesPerHole } from '@/domain/competition';
-import { SIDE_MATCH_ALLOWANCE, sideMatchLine, sideMatchResult, sideMatchWinner, type SideCard, type SideMatch, type SideResult } from '@/domain/sideMatch';
+import { SIDE_MATCH_ALLOWANCE, sideMatchLine, sideMatchResult, sideMatchWinner, sideTeamOf, type SideCard, type SideMatch, type SideResult } from '@/domain/sideMatch';
+import { todayISO } from '@/lib/format';
+import { buildEventView, type EventData } from '@/state/event-view';
 import { courseCollection, type CourseCollection, type ItemState } from '@/domain/collection';
 import { careerStats, summarizeRound, type CareerStats, type HoleLayout, type RoundSummary } from '@/domain/stats';
 import { countsForStats, roundGroupKey, roundOwner, type Comment, type Course, type CourseSummary, type HoleScore, type Player, type Reaction, type ReactionEmoji, type Round, type SimCourse, type Tier } from '@/domain/types';
@@ -75,6 +77,11 @@ export interface AppData extends AppSnapshot {
   error: string | null;
   /** True when running on bundled sample data instead of Supabase. */
   offline: boolean;
+  /**
+   * You have Premium (docs/plan/premium.md). Gates *starting* side matches and leagues, extra stats windows, the
+   * Framed Scorecard and Premium badges; never joining or playing. The offline demo has everything.
+   */
+  premium: boolean;
   /** Summary of every round (yours and friends'), for the round's owner. */
   summaries: Map<string, RoundSummary>;
   /** Your rounds, newest first. */
@@ -269,7 +276,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       const rounds = allRounds.filter((r) => roundOwner(r) === player.id).sort(byNewest);
       // Scrambles are shown but never counted: no stats, collectibles, badges or handicap.
       const done = rounds.map((r) => summaries.get(r.id)).filter((s): s is RoundSummary => !!s && s.isComplete && s.kind !== 'scramble');
-      const collections = new Map(snap.courses.map((c) => [c.id, courseCollection(c, done, TIERS, collectiblesForCourse(c.id))]));
+      const collections = new Map(snap.courses.map((c) => [c.id, courseCollection(c, done, TIERS, collectiblesForCourse(c.id), !!player.premium)]));
       const differentials = new Map<string, number>();
       for (const r of [...rounds].reverse()) {
         const s = summaries.get(r.id);
@@ -285,7 +292,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         courseStats: careerStats(done.filter((s) => s.kind === 'course')),
         simStats: careerStats(done.filter((s) => s.kind === 'sim')),
         collections,
-        achievements: evaluateAchievements(ACHIEVEMENTS, done, { courses: snap.courses, simCourses: snap.simCourses, tiers: TIERS, setFor: collectiblesForCourse, groupOf }),
+        achievements: evaluateAchievements(ACHIEVEMENTS, done, { courses: snap.courses, simCourses: snap.simCourses, tiers: TIERS, setFor: collectiblesForCourse, groupOf, premium: !!player.premium }),
         handicap: handicapIndex([...differentials.values()]),
         differentials,
         coursesPlayed: cols.filter((c) => c.played).length,
@@ -309,28 +316,6 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       });
       return { tier, items, badges, total: items.length + badges.length + (tier ? 1 : 0) };
     };
-
-    const feed: FeedPost[] = allRounds
-      .filter((r) => r.status === 'complete')
-      .sort(byNewest)
-      .flatMap((round) => {
-        const owner = players.get(roundOwner(round));
-        const summary = summaries.get(round.id);
-        if (!owner || !summary) return [];
-        return [{
-          round,
-          owner,
-          summary,
-          // Tagged players plus anyone who logged their own round in the same group.
-          with: [...new Set([...round.playerIds, ...roundGroup(round).map(roundOwner)])]
-            .filter((id) => id !== owner.id)
-            .map((id) => players.get(id))
-            .filter((p): p is Player => !!p),
-          earned: earnedInRound(round),
-          reactions: snap.social.reactions[round.id] ?? [],
-          comments: snap.social.comments[round.id] ?? [],
-        }];
-      });
 
     // Side match (2v2 best ball) for a round's group: team names, the result, and whose ball counts on each hole.
     const sideMatches = new Map(snap.sideMatches.map((m) => [m.groupKey, m]));
@@ -377,6 +362,80 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       };
     };
 
+    // Badges that need everyone's handicap, so they're worked out once every player's data exists: best-ball feats
+    // (net matches use handicaps) and tournament / league results. Then merged into each player's badges.
+    const sideFeat = (roundId: string) => {
+      const r = roundMap.get(roundId);
+      const view = r ? sideMatchFor(r) : undefined;
+      if (!r || !view || !view.result.final) return undefined;
+      const pid = roundOwner(r);
+      const team = sideTeamOf(view.sm, pid);
+      if (team === undefined) return undefined;
+      const holes = view.result.holes;
+      const counted = holes.filter((h) => h.winner !== null && h.counting[team].includes(pid)).length;
+      // Won on the 18th: an 18-hole match play win that wasn't settled before the last hole.
+      const upBefore = holes.slice(0, -1).reduce((up, h) => up + (h.winner === team ? 1 : h.winner === 1 - team ? -1 : 0), 0);
+      const clutch = view.sm.format === 'match' && holes.length === 18 && view.winner === team && Math.abs(upBefore) <= 1;
+      return { counted, clutch };
+    };
+    const eventData: EventData = {
+      eventMembers: snap.eventMembers, eventRounds: snap.eventRounds, eventMatches: snap.eventMatches, rounds: snap.rounds, friendRounds: snap.friendRounds,
+      me: snap.me, summaries, playerById: (id) => players.get(id), playerData: (id) => playerDataMap.get(id),
+      courseById: (id) => courseMap.get(id), courseSummary: (id) => indexMap.get(id),
+    };
+    const eventFeats = new Map<string, { champion: string[]; commissioner: string[] }>();
+    const featsOf = (pid: string) => {
+      if (!eventFeats.has(pid)) eventFeats.set(pid, { champion: [], commissioner: [] });
+      return eventFeats.get(pid)!;
+    };
+    const today = todayISO();
+    for (const event of snap.events) {
+      if (event.kind === 'outing') continue;
+      const view = buildEventView(eventData, event);
+      const played = view.rounds.filter((r) => r.linked.size > 0);
+      // Finished: every scheduled round is in the past. The badge lands on the player's last round in it.
+      if (!played.length || view.rounds.some((r) => r.status !== 'past')) continue;
+      const lastRoundOf = (pid: string) => [...played].reverse().map((r) => r.linked.get(pid)).find((r): r is Round => !!r);
+      if (event.kind === 'tournament') {
+        const top = (view.season ?? view.leaderboard ?? view.matchTable ?? []).filter((row) => row.position === 1).map((row) => row.playerId);
+        for (const pid of top) { const r = lastRoundOf(pid); if (r) featsOf(pid).champion.push(r.id); }
+      } else if (event.endsOn && event.endsOn < today) {
+        const r = lastRoundOf(event.organizerId);
+        if (r) featsOf(event.organizerId).commissioner.push(r.id);
+      }
+    }
+    const lateDefs = ACHIEVEMENTS.filter((d) => d.rule.type === 'sideMatch' || d.rule.type === 'eventFeat');
+    for (const pd of playerDataMap.values()) {
+      const done = pd.rounds.map((r) => summaries.get(r.id)).filter((x): x is RoundSummary => !!x && x.isComplete && x.kind !== 'scramble');
+      const late = evaluateAchievements(lateDefs, done, {
+        courses: snap.courses, simCourses: snap.simCourses, tiers: TIERS, setFor: collectiblesForCourse, premium: !!pd.player.premium, sideFeat, eventFeats: eventFeats.get(pd.player.id),
+      });
+      const byId = new Map(late.map((a) => [a.def.id, a]));
+      pd.achievements = lockPremiumBadges(pd.achievements.map((a) => byId.get(a.def.id) ?? a), !!pd.player.premium);
+    }
+
+    const feed: FeedPost[] = allRounds
+      .filter((r) => r.status === 'complete')
+      .sort(byNewest)
+      .flatMap((round) => {
+        const owner = players.get(roundOwner(round));
+        const summary = summaries.get(round.id);
+        if (!owner || !summary) return [];
+        return [{
+          round,
+          owner,
+          summary,
+          // Tagged players plus anyone who logged their own round in the same group.
+          with: [...new Set([...round.playerIds, ...roundGroup(round).map(roundOwner)])]
+            .filter((id) => id !== owner.id)
+            .map((id) => players.get(id))
+            .filter((p): p is Player => !!p),
+          earned: earnedInRound(round),
+          reactions: snap.social.reactions[round.id] ?? [],
+          comments: snap.social.comments[round.id] ?? [],
+        }];
+      });
+
     return {
       sideMatchFor,
       summaries,
@@ -407,6 +466,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     ready,
     error,
     offline: auth.offline,
+    premium: !!snap.me.premium,
     saveRound: async (r) => { await repo!.saveRound(r); await reload(); },
     saveRounds: async (rs, opts) => { await Promise.all(rs.map((r) => repo!.saveRound(r, opts))); await reload(); },
     saveHoleScores: async (r, holes) => { await repo!.saveHoleScores(r, holes); await reload(); },

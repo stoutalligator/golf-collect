@@ -27,7 +27,7 @@ export default function Profile() {
         />
         <ProfileLink icon="calendar" label="Leagues & events" sub={`${data.events.length} ${data.events.length === 1 ? 'event' : 'events'}`} onPress={() => router.push('/events')} />
         <ProfileLink icon="chart" label="Your stats" sub="Trends, scoring and strokes by category" onPress={() => router.navigate('/stats')} />
-        <ProfileLink icon="trophy" label="Badges" sub={`${data.achievements.filter((a) => a.earned).length} of ${data.achievements.length} earned`} onPress={() => router.push('/achievements')} />
+        <ProfileLink icon="trophy" label="Badges" sub={`${data.achievements.filter((a) => a.earned).length} of ${data.achievements.filter((a) => !a.locked).length} earned`} onPress={() => router.push('/achievements')} />
         <ProfileLink icon="settings" label="Settings" sub="Appearance, notifications, privacy, account" onPress={() => router.push('/settings')} />
       </Group>
     </ProfileView>

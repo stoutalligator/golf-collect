@@ -18,6 +18,7 @@ import { linkableEventRounds, liveEventGroup, myEventRound } from '@/state/event
 import { isNineHole, playLayout } from '@/domain/layout';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
 import { Tap } from '@/components/motion';
+import { PremiumTag, usePremiumGate } from '@/components/premium';
 import { defaultDraft, SideMatchEditor, type SideMatchDraft } from '@/components/side-match';
 
 type Holes = '18' | 'front' | 'back';
@@ -38,6 +39,7 @@ const dayParts = (iso: string) => {
 export default function NewRound() {
   const insets = useSafeAreaInsets();
   const data = useAppData();
+  const { premium, gate } = usePremiumGate();
   const params = useLocalSearchParams<{ courseId?: string; eventRound?: string; join?: string; when?: 'earlier'; start?: string; sim?: string }>();
   // Joining a friend's round: log your own round in the same group, same course, holes and day.
   const joinRound = params.join ? data.roundById(params.join) : undefined;
@@ -539,13 +541,13 @@ export default function NewRound() {
                 {fourBall && sidePlayers ? (
                   <>
                     <Text style={styles.label}>Side match</Text>
-                    <Tap haptic="select" scaleTo={0.98} onPress={() => setSide((s) => (s ? null : defaultDraft(sideIds)))} accessibilityRole="switch" accessibilityState={{ checked: !!side }} style={[styles.sideToggle, side && styles.sideToggleOn]}>
+                    <Tap haptic="select" scaleTo={0.98} onPress={() => (side ? setSide(null) : gate('side-match', () => setSide(defaultDraft(sideIds))))} accessibilityRole="switch" accessibilityState={{ checked: !!side }} accessibilityHint={premium ? undefined : 'Premium'} style={[styles.sideToggle, side && styles.sideToggleOn]}>
                       <Icon name="trophy" size={16} color={side ? colors.cream : colors.gold} />
                       <View style={{ flex: 1 }}>
                         <Text style={[styles.sideToggleTitle, side && { color: colors.cream }]}>2v2 best ball</Text>
                         <Text style={[styles.sideToggleSub, side && { color: colors.onFillMuted }]}>{side ? 'On · set teams and format below' : 'Optional · a team game on top of your regular scores'}</Text>
                       </View>
-                      {side ? <Icon name="check" size={16} color={colors.cream} strokeWidth={2.4} /> : null}
+                      {side ? <Icon name="check" size={16} color={colors.cream} strokeWidth={2.4} /> : premium ? null : <PremiumTag />}
                     </Tap>
                     {side ? <SideMatchEditor players={sidePlayers} meId={data.me.id} value={side} onChange={setSide} /> : null}
                   </>

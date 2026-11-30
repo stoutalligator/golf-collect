@@ -6,7 +6,7 @@ import { Badge } from '@/art/components';
 import { Icon } from '@/components/icons';
 import { Animated, popIn, Tap } from '@/components/motion';
 import { Avatar } from '@/components/social';
-import { Card, Empty, IconButton, ProgressBar } from '@/components/ui';
+import { Button, Card, Empty, IconButton, ProgressBar } from '@/components/ui';
 import { tierLine, tierName } from '@/domain/achievements';
 import { formatDate } from '@/lib/format';
 import { useAppData } from '@/state/app-data';
@@ -26,8 +26,10 @@ export default function AchievementDetail() {
   if (!a) return <Empty title="Badge not found" body="" />;
   const round = a.earnedRoundId ? data.roundById(a.earnedRoundId) : undefined;
   const friends = data.friends.map((f) => ({ f, s: data.playerData(f.id)?.achievements.find((x) => x.def.id === id) }));
-  // A secret badge you haven't earned stays a mystery (friends who have it are still listed).
+  // A secret badge you haven't earned stays a mystery (friends who have it are still listed). A Premium badge stays
+  // locked for free players, earned or not.
   const hidden = !!a.def.secret && !a.earned;
+  const locked = !!a.locked;
 
   return (
     <View style={styles.root}>
@@ -38,17 +40,22 @@ export default function AchievementDetail() {
         {/* The circle and the art share one box, so the art is always centered in it with an even margin. */}
         <View style={styles.disc}>
           <Animated.View entering={popIn(0, { from: 0.9, duration: 420 })}>
-            {hidden ? <Badge id="secret" name="?" earned={false} size={ART} /> : <Badge id={a.def.id} name={a.def.name} sim={a.def.track === 'sim'} earned={a.earned} tier={a.tier} size={ART} />}
+            {locked ? <Badge id="premium-locked" name="Premium" earned={!!a.earnedSilently} size={ART} /> : hidden ? <Badge id="secret" name="?" earned={false} size={ART} /> : <Badge id={a.def.id} name={a.def.name} sim={a.def.track === 'sim'} earned={a.earned} tier={a.tier} size={ART} />}
           </Animated.View>
         </View>
       </View>
 
       <ScrollView style={styles.sheet} contentContainerStyle={styles.sheetContent}>
-        <Text style={styles.title}>{hidden ? 'Secret badge' : a.def.name}</Text>
-        <Text style={styles.subtitle}>{CATEGORY[a.def.category]} badge{a.def.track === 'sim' ? ' · sim track' : ''}</Text>
-        <Text style={styles.body}>{hidden ? 'Hidden until you earn it. It happens on the course, so keep playing.' : a.def.description}</Text>
+        <Text style={styles.title}>{locked ? 'Premium badge' : hidden ? 'Secret badge' : a.def.name}</Text>
+        <Text style={styles.subtitle}>{CATEGORY[a.def.category]} badge{a.def.premium ? ' · Premium' : ''}{a.def.track === 'sim' ? ' · sim track' : ''}</Text>
+        <Text style={styles.body}>
+          {locked
+            ? a.earnedSilently ? 'You’ve already earned this one. Premium reveals it.' : 'One of eleven Premium badges. Any you earn before upgrading are waiting for you.'
+            : hidden ? 'Hidden until you earn it. It happens on the course, so keep playing.' : a.def.description}
+        </Text>
+        {locked ? <Button label="See Premium" onPress={() => router.push('/premium?feature=badges')} /> : null}
 
-        {a.def.tiers ? (
+        {locked ? null : a.def.tiers ? (
           // Tier ladder: each tier with the date it was reached, then the running count toward the next.
           <Card style={styles.progress}>
             <View style={styles.progressHead}>

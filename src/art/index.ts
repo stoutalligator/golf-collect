@@ -65,6 +65,7 @@ export const artKeys = {
   appIcon: 'brand/app-icon',
   markLight: 'brand/mark',
   markDark: 'brand/mark-dark',
+  premiumMark: 'brand/premium-mark',
   scorecardTree: 'scorecard/tree-emblem',
   // Shared, per region
   regionHero: (region: string) => `regions/${region}/hero`,

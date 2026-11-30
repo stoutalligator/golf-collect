@@ -19,7 +19,7 @@ export const TIERS: TierDef[] = [
 export const COLLECTIBLES = collectiblesJson as unknown as CollectiblesConfig;
 export const collectiblesForCourse = (courseId: string) => collectiblesFor(courseId, COLLECTIBLES);
 
-export const CATEGORY_LABELS = { 'bag-tags': 'Bag Tags', markers: 'Markers', patches: 'Patches', pins: 'Pins' } as const;
+export const CATEGORY_LABELS = { 'bag-tags': 'Bag Tags', markers: 'Markers', patches: 'Patches', pins: 'Pins', frames: 'Framed Scorecards' } as const;
 
 export const ACHIEVEMENTS: AchievementDef[] = [
   // Career counters: one badge each that levels up; the count keeps running past Diamond.
@@ -69,4 +69,17 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: 'choke-artist', name: 'Choke Artist', description: 'In a group of four, lead after the front nine, then finish last.', category: 'secret', track: 'course', secret: true, rule: { type: 'groupSwing', swing: 'choke' } },
   { id: 'bunker-boy', name: 'Bunker Boy', description: 'Play six or more bunker shots in one round.', category: 'secret', track: 'course', secret: true, rule: { type: 'roundTotal', stat: 'sandShots', atLeast: 6 } },
   { id: 'comeback-kid', name: 'Comeback Kid', description: 'Play the back nine at least 6 strokes better than the front.', category: 'secret', track: 'course', secret: true, rule: { type: 'roundFeat', feat: 'comeback' } },
+  // Premium (docs/plan/premium.md), each in its usual section: Premium players see them like any other badge (the two
+  // secret ones stay hidden until earned); free players earn them silently and see a locked tile, so upgrading reveals them.
+  { id: 'scrambler', name: 'Scrambler', description: 'Make par or better on 5 holes where you missed the green, in one round.', category: 'game', track: 'course', premium: true, rule: { type: 'roundFeat', feat: 'scrambler' } },
+  { id: 'zero-three-putts', name: 'Zero Three-Putts', description: 'Play a full round without a three-putt (putts entered on every hole).', category: 'game', track: 'course', premium: true, rule: { type: 'roundFeat', feat: 'zeroThreePutts' } },
+  { id: 'one-putt-wonder', name: 'One-Putt Wonder', description: 'Make 10 one-putts in one round.', category: 'game', track: 'course', premium: true, rule: { type: 'roundFeat', feat: 'onePutt10' } },
+  { id: 'bounce-back', name: 'Bounce Back', description: 'Make a birdie right after a double bogey or worse.', category: 'game', track: 'course', premium: true, rule: { type: 'roundFeat', feat: 'bounceBack' } },
+  { id: 'card-sharp', name: 'Card Sharp', description: 'Improve holes on your Framed Scorecards 100 times, at any courses you go back to.', category: 'collection', track: 'course', premium: true, rule: { type: 'eclecticImprovements', count: 100 } },
+  { id: 'carry-the-team', name: 'Carry the Team', description: 'Have your ball count on 12 or more holes in a best-ball match.', category: 'game', track: 'course', premium: true, rule: { type: 'sideMatch', feat: 'carry' } },
+  { id: 'clutch', name: 'Clutch', description: 'Win a best-ball match on the 18th.', category: 'game', track: 'course', premium: true, rule: { type: 'sideMatch', feat: 'clutch' } },
+  { id: 'champion', name: 'Champion', description: 'Win a tournament.', category: 'game', track: 'course', premium: true, rule: { type: 'eventFeat', feat: 'champion' } },
+  { id: 'commissioner', name: 'Commissioner', description: 'Run a league to the end of its season.', category: 'game', track: 'course', premium: true, rule: { type: 'eventFeat', feat: 'commissioner' } },
+  { id: 'groundhog-day', name: 'Groundhog Day', description: 'Shoot the same score in back-to-back rounds.', category: 'secret', track: 'course', secret: true, premium: true, rule: { type: 'sameScoreBackToBack' } },
+  { id: 'ace-witness', name: 'Ace Witness', description: 'Be in the group when a friend makes a hole in one.', category: 'secret', track: 'course', secret: true, premium: true, rule: { type: 'aceWitness' } },
 ];

@@ -132,12 +132,14 @@ export interface Player {
   tagline?: string;
   /** Profile photo (public URL); initials show when there's none. */
   avatarUrl?: string;
+  /** Has Premium (shows the Premium mark after their name; for yourself, unlocks Premium features). */
+  premium?: boolean;
 }
 
 // ── Collection ─────────────────────────────────────────────────────────────
 
-export type CollectibleItem = 'bag-tag' | 'ball-marker' | 'pitch-marker' | 'patch' | 'pin';
-export type CollectibleCategory = 'bag-tags' | 'markers' | 'patches' | 'pins';
+export type CollectibleItem = 'bag-tag' | 'ball-marker' | 'pitch-marker' | 'patch' | 'pin' | 'framed-scorecard';
+export type CollectibleCategory = 'bag-tags' | 'markers' | 'patches' | 'pins' | 'frames';
 export type Tier = 'bronze' | 'silver' | 'gold' | 'diamond';
 
 /** Where a missed shot finished: left, right, short of the target, or long (past / through it). */

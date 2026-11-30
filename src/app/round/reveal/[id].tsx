@@ -8,7 +8,8 @@ import { Animated, CountUp, popIn, Tap } from '@/components/motion';
 import { Avatar } from '@/components/social';
 import { TIERS } from '@/data/config/game';
 import { tierRank } from '@/domain/collection';
-import { formatToPar } from '@/domain/stats';
+import { eclecticChanges } from '@/domain/eclectic';
+import { formatToPar, type RoundSummary } from '@/domain/stats';
 import type { Round, Tier } from '@/domain/types';
 import { tierLine, tierName } from '@/domain/achievements';
 import { haptics } from '@/lib/haptics';
@@ -171,6 +172,11 @@ function WrapUp({ round, rewards, compact = false }: { round: Round; rewards: nu
       .sort((a, b) => a.s!.strokes - b.s!.strokes);
   }, [data, round]);
   const side = data.sideMatchFor(round);
+  // Framed Scorecard (Premium): holes this round improved, once the card already existed (the first round frames it).
+  const framed = col?.items.find((i) => i.def.kind === 'framed-scorecard');
+  const better = course && framed?.earned && framed.roundId !== round.id
+    ? eclecticChanges(course, data.roundsByDate.map((r) => data.summaries.get(r.id)).filter((x): x is RoundSummary => !!x), round.id)
+    : [];
   const versus = group.length === 2 && group.every((g) => g.s!.isComplete)
     ? matchLine(matchStatus(group[0].r.scores[group[0].r.ownerId ?? data.me.id] ?? [], group[1].r.scores[group[1].r.ownerId ?? data.me.id] ?? [], round.holeNumbers.length),
       group[0].label ?? (group[0].p!.id === data.me.id ? 'You' : group[0].p!.name.split(' ')[0]),
@@ -185,6 +191,11 @@ function WrapUp({ round, rewards, compact = false }: { round: Round; rewards: nu
           <Text style={styles.course}>{course ? shortCourseName(course.name) : data.roundCourseName(round)}</Text>
         </>
       )}
+      {better.length ? (
+        <Text style={styles.versus}>
+          Framed Scorecard · {better.length} {better.length === 1 ? 'hole' : 'holes'} better: {better.slice(0, 3).map((c) => `${c.number} (${c.was}→${c.now})`).join(', ')}{better.length > 3 ? '…' : ''}
+        </Text>
+      ) : null}
       {group.length > 1 ? (
         <View style={styles.board}>
           {side ? <Text style={styles.versus}>Best ball{side.sm.basis === 'net' ? ' (net)' : ''}: {side.line}</Text> : versus ? <Text style={styles.versus}>{versus} · match play</Text> : null}

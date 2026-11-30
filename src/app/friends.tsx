@@ -13,6 +13,7 @@ import { ActivityIndicator, Share, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@/components/icons';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import { Avatar } from '@/components/social';
+import { NameMark } from '@/components/premium';
 import { Button, Chips, Empty, Group, IconButton, SearchField, SectionHeader, SheetScreen } from '@/components/ui';
 import type { Player } from '@/domain/types';
 import { formatDate } from '@/lib/format';
@@ -108,7 +109,7 @@ function FriendsTab({ onFind }: { onFind: () => void }) {
               <Tap key={f.id} onPress={() => router.push(`/player/${f.id}`)} scaleTo={0.985} accessibilityRole="button" accessibilityLabel={f.name} style={styles.row}>
                 <Avatar player={f} size={48} />
                 <View style={{ flex: 1, gap: 2 }}>
-                  <Text style={styles.name}>{f.name}</Text>
+                  <View style={styles.nameRow}><Text style={styles.name}>{f.name}</Text><NameMark player={f} /></View>
                   <Text style={styles.meta} numberOfLines={1}>
                     {f.username ? `@${f.username}  ·  ` : ''}Handicap {pd?.handicap?.toFixed(1) ?? '—'}  ·  {pd?.coursesPlayed ?? 0} courses
                   </Text>
@@ -271,7 +272,7 @@ function PersonRow({ player, sub, onPress, children }: { player: Player; sub?: s
     <>
       <Avatar player={player} size={42} />
       <View style={{ flex: 1, gap: 1 }}>
-        <Text style={styles.name} numberOfLines={1}>{player.name}</Text>
+        <View style={styles.nameRow}><Text style={[styles.name, { flexShrink: 1 }]} numberOfLines={1}>{player.name}</Text><NameMark player={player} /></View>
         {sub || player.username ? <Text style={styles.meta} numberOfLines={1}>{sub ?? `@${player.username}`}</Text> : null}
       </View>
       {children}
@@ -298,6 +299,7 @@ const styles = themed(() => StyleSheet.create({
   note: { ...type.caption, fontSize: 13, color: colors.inkMuted },
   error: { ...type.body, fontSize: 14, color: colors.danger },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.md, paddingHorizontal: space.lg },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   name: { fontFamily: fonts.display, fontSize: 17, color: colors.ink },
   meta: { ...type.caption, fontSize: 13, color: colors.inkMuted },
   last: { ...type.caption, color: colors.inkMuted },

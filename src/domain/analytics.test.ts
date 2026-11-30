@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import seed from '@/data/seed/courses.ct.json';
 
-import { analytics, handicapIndex, isStatsRange, pastYears, rangeAverage, rangeLabel, recentRounds, roundsInWindow, scoreDifferential, trendDelta } from './analytics';
+import { allowedStatsRange, analytics, DEFAULT_STATS_RANGE, handicapIndex, isStatsRange, pastYears, rangeAverage, rangeLabel, recentRounds, roundsInWindow, scoreDifferential, trendDelta } from './analytics';
 import { summarizeRound } from './stats';
 import type { Course, HoleScore, Round } from './types';
 
@@ -106,6 +106,14 @@ describe('analytics', () => {
     expect(rangeLabel('12m')).toBe('Last 12 months');
     expect(rangeLabel('y2025')).toBe('2025');
     expect(isStatsRange('y2025') && isStatsRange('last20') && !isStatsRange('last5')).toBe(true);
+  });
+
+  it('free players get This year only; a saved Premium range falls back and returns on upgrade', () => {
+    expect(DEFAULT_STATS_RANGE).toBe('ytd');
+    expect(allowedStatsRange('ytd', false)).toBe('ytd');
+    expect(allowedStatsRange('last20', false)).toBe('ytd');
+    expect(allowedStatsRange('y2025', false)).toBe('ytd');
+    expect(allowedStatsRange('last20', true)).toBe('last20');
   });
 
   it('trend delta compares the newer half to the older half', () => {

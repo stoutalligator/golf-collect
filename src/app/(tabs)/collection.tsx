@@ -19,7 +19,7 @@ export default function Collection() {
   const total = shelves.reduce((n, s) => n + s.total, 0);
   const owned = shelves.reduce((n, s) => n + s.earned.length, 0);
   const complete = [...data.collections.values()].filter((c) => c.complete).length;
-  const badges = data.achievements;
+  const badges = data.achievements.filter((b) => !b.locked);
   const badgesEarned = badges.filter((b) => b.earned).sort((a, b) => (b.earnedOn ?? '').localeCompare(a.earnedOn ?? ''));
 
   return (
@@ -41,7 +41,7 @@ export default function Collection() {
         <Animated.View key={s.kind} entering={enterItem(i + 1)}>
           <Shelf
             title={s.title}
-            count={`${s.earned.length}/${s.total}`}
+            count={s.premiumLocked ? 'Premium' : `${s.earned.length}/${s.total}`}
             onOpen={() => router.push(`/collection/${s.kind}`)}
             empty={s.earned.length === 0 ? s.hint : undefined}>
             {s.earned.map((e) => <ShelfItem key={`${e.course.id}-${e.def.id}`} entry={e} kind={s.kind} />)}

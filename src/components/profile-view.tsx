@@ -9,6 +9,7 @@ import { Animated, enterItem, Tap } from '@/components/motion';
 import type { IconName } from '@/components/icons';
 import { RoundRow } from '@/components/round-card';
 import { Avatar } from '@/components/social';
+import { NameMark } from '@/components/premium';
 import { Group, IconButton, ListRow, SectionHeader, StatStrip, usePullToRefresh } from '@/components/ui';
 import { tierRank } from '@/domain/collection';
 import { formatMonthYear, oneDecimal, todayISO } from '@/lib/format';
@@ -57,7 +58,10 @@ export function ProfileView({ pd, headerRight, children }: { pd: PlayerData; hea
           </View>
 
           <View style={styles.identity}>
-            <Text style={styles.name}>{p.name}</Text>
+            <View style={styles.nameRow}>
+              <Text style={styles.name}>{p.name}</Text>
+              <NameMark player={p} size={22} />
+            </View>
             {p.username ? <Text style={styles.since}>@{p.username}</Text> : null}
             {p.tagline ? <Text style={styles.tagline}>{p.tagline}</Text> : null}
             <Text style={styles.since}>
@@ -133,6 +137,7 @@ const styles = themed(() => StyleSheet.create({
   cover: { height: 150, borderRadius: radius.xl, overflow: 'hidden', backgroundColor: colors.paper },
   avatarWrap: { alignSelf: 'center', marginTop: -48, padding: 4, borderRadius: 52, backgroundColor: colors.cream, ...shadow.control },
   identity: { alignItems: 'center', gap: 2, marginTop: -space.md },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   name: { fontFamily: fonts.displayBold, fontSize: 30, lineHeight: 36, color: colors.fairway, textAlign: 'center' },
   tagline: { fontFamily: fonts.displayItalic, fontSize: 16, color: colors.ink, textAlign: 'center' },
   since: { ...type.caption, fontSize: 13, color: colors.inkMuted, textAlign: 'center', marginTop: 4 },

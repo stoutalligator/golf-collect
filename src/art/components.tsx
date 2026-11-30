@@ -58,8 +58,15 @@ type FrameLayout = {
     | { type?: 'lines'; x: number; y: number; maxWidth: number; maxFontSize: number; lines: number; lineHeight?: number; color: string; font: string }
     | { type: 'ring'; cx: number; cy: number; rTop: number; rBottom: number; maxFontSize: number; subMaxFontSize: number; maxArc: number; color: string; colorByTier?: Partial<Record<Tier, string>>; rBottomByTier?: Partial<Record<Tier, number>>; font: string }
     | null;
+  /** Score boxes (the Framed Scorecard): rows of nine hole boxes plus a total box, in canvas units. */
+  boxes?: { rows: { y: number[]; holes: number[][]; total: number[] }[]; color: string; underColor: string; dateColor: string; font: string };
 };
-const FRAMES = frames.frames as Record<CollectibleItem, FrameLayout>;
+const FRAMES = frames.frames as unknown as Record<CollectibleItem, FrameLayout>;
+
+/** What the Framed Scorecard writes into its boxes: best score per hole (with par, and the date it was made). */
+export interface FrameCard {
+  holes: { best: number | null; par: number; date?: string }[];
+}
 const CANVAS = frames.canvas;
 
 /** Font size that fits `t` within `maxWidth` (approx. glyph width 0.72em for Playfair bold caps). */
@@ -80,10 +87,13 @@ function splitLines(text: string, lines: number): string[] {
  * A one-off image at courses/<id>/collectibles/<itemId> replaces the whole thing.
  * Any missing layer falls back to the vector placeholder.
  */
-export function Collectible({ courseId, region, kind, id = kind, tier, label, sublabel, size = 120, dim = false }: {
+export function Collectible({ courseId, region, kind, id = kind, tier, label, sublabel, size = 120, dim = false, card }: {
   courseId: string; region: string; kind: CollectibleItem; id?: string; tier?: Tier | null; label: string; sublabel?: string; size?: number; dim?: boolean;
+  /** Framed Scorecard: the eclectic card to write into the boxes (left empty when omitted, e.g. small thumbnails). */
+  card?: FrameCard;
 }) {
   const clipId = `cw${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  useArtRevision(); // the Framed Scorecard's window can show a downloaded course hero
   const opacity = dim ? 0.28 : 1;
   // Only ball markers are tiered (by best score at the course); other collectibles have one fixed look.
   if (kind !== 'ball-marker') tier = null;
@@ -97,7 +107,9 @@ export function Collectible({ courseId, region, kind, id = kind, tier, label, su
   if (!frame) return <CollectibleArt courseId={region} item={kind} tier={tier ?? 'base'} label={label} sublabel={sublabel} size={size} dim={dim} vignette={getArt(artKeys.regionVignette(region))} />;
 
   const layout = FRAMES[kind];
-  const vignette = getArt(artKeys.regionVignette(region));
+  // The Framed Scorecard hangs the course's own painting (or its region's) in its window; others use the vignette.
+  const hero = kind === 'framed-scorecard' ? firstArt(courseHeroKeys({ id: courseId, region })) : undefined;
+  const vignette = hero ? (size < 240 ? hero.thumb : hero.src) : getArt(artKeys.regionVignette(region));
   const text = label.toUpperCase();
   return (
     <Svg width={size} height={size} viewBox={`0 0 ${CANVAS} ${CANVAS}`} opacity={opacity}>
@@ -119,7 +131,42 @@ export function Collectible({ courseId, region, kind, id = kind, tier, label, su
       {layout.label?.type === 'ring'
         ? <RingLabel id={clipId} text={text} sub={sublabel?.toUpperCase()} tier={tier} layout={layout.label} />
         : layout.label ? <FrameLabel text={text} layout={layout.label} /> : null}
+      {card && layout.boxes ? <CardScores card={card} boxes={layout.boxes} dates={size >= 300} /> : null}
     </Svg>
+  );
+}
+
+/** The eclectic card written into the Framed Scorecard's boxes: holes 1–9 on the top row, 10–18 below, nine totals. */
+function CardScores({ card, boxes, dates }: { card: FrameCard; boxes: NonNullable<FrameLayout['boxes']>; dates: boolean }) {
+  const family = boxes.font === 'display' ? fonts.displayBold : fonts.bodyBold;
+  const short = (d?: string) => (d ? `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}` : '');
+  return (
+    <>
+      {boxes.rows.map((row, r) => {
+        const nine = card.holes.slice(r * 9, r * 9 + 9);
+        if (!nine.length) return null;
+        const [y0, y1] = row.y;
+        const h = y1 - y0;
+        const cy = dates ? y0 + h * 0.42 : y0 + h / 2;
+        const total = nine.every((x) => x.best !== null) ? nine.reduce((t, x) => t + x.best!, 0) : null;
+        return (
+          <G key={r}>
+            {nine.map((hole, i) => {
+              const [x0, x1] = row.holes[i];
+              return hole.best === null ? null : (
+                <G key={i}>
+                  <SvgText x={(x0 + x1) / 2} y={cy} fontSize={h * 0.5} fontFamily={family} fill={hole.best < hole.par ? boxes.underColor : boxes.color} textAnchor="middle" alignmentBaseline="middle">{hole.best}</SvgText>
+                  {dates ? <SvgText x={(x0 + x1) / 2} y={y1 - h * 0.12} fontSize={h * 0.17} fontFamily={fonts.bodySemibold} fill={boxes.dateColor} textAnchor="middle">{short(hole.date)}</SvgText> : null}
+                </G>
+              );
+            })}
+            {total === null ? null : (
+              <SvgText x={(row.total[0] + row.total[1]) / 2} y={y0 + h / 2} fontSize={h * 0.5} fontFamily={family} fill={boxes.color} textAnchor="middle" alignmentBaseline="middle">{total}</SvgText>
+            )}
+          </G>
+        );
+      })}
+    </>
   );
 }
 

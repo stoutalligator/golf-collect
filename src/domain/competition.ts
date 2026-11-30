@@ -22,8 +22,13 @@ export interface EventFormat {
   basis: Basis;
   /** Percent of course handicap used for net scoring (WHS recommends 95% stroke play, 100% match play). */
   allowance: number;
-  /** League season: points by finishing position each event round (1st, 2nd, …); later finishers get 0. */
+  /**
+   * Points by finishing position each event round (1st, 2nd, …); later finishers get 0. Leagues always use them;
+   * tournaments when `leaderboard` is 'points'. Defaults to DEFAULT_SEASON_POINTS; the organizer can set their own.
+   */
   seasonPoints?: number[];
+  /** Tournament leaderboard: total score across its rounds (default), or points per round like a league. */
+  leaderboard?: 'total' | 'points';
   /** League season: only a player's best N event-round point totals count (undefined = all). */
   countBest?: number;
   /** Scheduled round: group size (2–4 = twosome…foursome); undefined = no limit. */
@@ -35,6 +40,22 @@ export interface EventFormat {
 }
 
 export const DEFAULT_SEASON_POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
+/** Most finishing places a points table can list. */
+export const MAX_POINTS_PLACES = 20;
+
+/** A custom points table, cleaned up: whole numbers 0–999, at most 20 places, no trailing zeros (empty = default). */
+export function normalizePoints(values: number[]): number[] {
+  const clean = values.slice(0, MAX_POINTS_PLACES).map((v) => (Number.isFinite(v) ? Math.min(999, Math.max(0, Math.round(v))) : 0));
+  while (clean.length && clean[clean.length - 1] === 0) clean.pop();
+  return clean.length ? clean : [...DEFAULT_SEASON_POINTS];
+}
+
+/** The points table an event uses. */
+export const pointsTable = (f: Pick<EventFormat, 'seasonPoints'>): number[] => f.seasonPoints?.length ? f.seasonPoints : DEFAULT_SEASON_POINTS;
+
+/** Whether an event's standings are points by finishing position (leagues; tournaments set to points). Not match play. */
+export const usesPoints = (kind: EventKind, f: Pick<EventFormat, 'scoring' | 'leaderboard'>): boolean =>
+  f.scoring !== 'match' && (kind === 'league' || (kind === 'tournament' && f.leaderboard === 'points'));
 
 export const defaultFormat = (kind: EventKind, scoring: Scoring = 'stroke', basis: Basis = 'net'): EventFormat => ({
   scoring,

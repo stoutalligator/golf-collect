@@ -124,6 +124,7 @@ function AppStack() {
         <Stack.Screen name="event/[id]/round/[roundId]" />
         <Stack.Screen name="data-sources" />
         <Stack.Screen name="settings" />
+        <Stack.Screen name="premium" />
       </Stack.Protected>
       <Stack.Protected guard={!auth.signedIn}>
         <Stack.Screen name="sign-in" />

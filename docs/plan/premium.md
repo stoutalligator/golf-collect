@@ -1,6 +1,7 @@
 # Premium: free and paid tiers
 
-**Status:** planned (decided 2026-11-30). Nothing is built yet.
+**Status:** Phase 1 built 2026-11-30 (gates, Framed Scorecard, Premium badges, Premium mark; no payments yet). Phase 2
+(payments) and Phase 3 (new Premium features) are not started.
 
 ## The model
 

@@ -74,13 +74,17 @@ const SCREENS = [
   ['Collection', 'collection-case', '/collection/ball-marker'],
   ['Collection', 'collectible-ball-marker', '/collectible/keney-park/ball-marker', 600],
   ['Collection', 'collectible-patch', '/collectible/keney-park/patch'],
+  ['Collection', 'framed-scorecard', '/collectible/keney-park/framed-scorecard', 600],
   ['Badges', 'badges', '/achievements', 900],
   ['Badges', 'badge-career', '/achievement/birdies', 500],
   ['Badges', 'badge-scoring', '/achievement/break-90'],
   ['Badges', 'badge-secret', '/achievement/albatross'],
+  ['Badges', 'badge-premium', '/achievement/scrambler'],
   ['People', 'profile', '/profile'],
   ['People', 'edit-profile', '/account', 700],
   ['People', 'friends', '/friends'],
+  ['People', 'settings', '/settings'],
+  ['People', 'premium', '/premium', 700],
   ['People', 'friend-profile', ids.friend ? `/player/${ids.friend}` : null, 700],
   ['Events', 'events', '/events', 800],
   ['Events', 'league', ids.league ? `/event/${ids.league}` : null, 700],
@@ -118,6 +122,10 @@ if (!ONLY.length && !SCHEMES.includes('dark') && existsSync(join(OUT, 'dark'))) 
 
 /** Extra context shown under a screen in the gallery. */
 const CAPTIONS = {
+  'framed-scorecard': 'Premium collectible: your eclectic card at the course (best score on each hole, dated).',
+  'badge-premium': 'A Premium badge (hidden until earned; free players see a locked tile).',
+  settings: 'Settings: appearance, notifications, Premium, course data credits, privacy, terms, account.',
+  premium: 'Premium: what it includes and the (placeholder) price.',
   'round-complete': 'Opened directly from a link, so it lands on the last step; after Finish in the app it also shows the score (and any rewards first).',
   play: "The test account's round in progress (Alling Memorial, with Mike).",
   splash: 'Held on screen with ?splash=hold; in the app it fades after ~1.5 s.',

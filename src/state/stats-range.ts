@@ -1,11 +1,13 @@
 /**
- * The Stats range the player last picked (Last 10, Last 20, This year, …). The same range drives every "average
- * score" in the app (Stats, Home, profiles), so they always agree. Stored on this device.
+ * The Stats range the player last picked (This year, Last 10, Last 20, …). The same range drives every "average
+ * score" in the app (Stats, Home, profiles), so they always agree. Stored on this device. Free players only get This
+ * year (`allowedStatsRange`); a Premium pick is kept and comes back if they upgrade.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 
-import { DEFAULT_STATS_RANGE, isStatsRange, type StatsRange } from '@/domain/analytics';
+import { allowedStatsRange, DEFAULT_STATS_RANGE, isStatsRange, type StatsRange } from '@/domain/analytics';
+import { useAppData } from '@/state/app-data';
 
 const KEY = 'gk.statsRange';
 let current: StatsRange = DEFAULT_STATS_RANGE;
@@ -26,7 +28,8 @@ export function setStatsRange(r: StatsRange) {
 const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
 const get = () => current;
 
-/** The shared Stats range and its setter. */
+/** The shared Stats range (as allowed for this player) and its setter. */
 export function useStatsRange(): [StatsRange, (r: StatsRange) => void] {
-  return [useSyncExternalStore(subscribe, get, get), setStatsRange];
+  const { premium } = useAppData();
+  return [allowedStatsRange(useSyncExternalStore(subscribe, get, get), premium), setStatsRange];
 }

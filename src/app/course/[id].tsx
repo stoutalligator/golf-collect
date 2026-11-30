@@ -10,6 +10,7 @@ import { Icon } from '@/components/icons';
 import { Animated, enterItem, popIn, Tap } from '@/components/motion';
 import { RoundRow } from '@/components/round-card';
 import { Avatar } from '@/components/social';
+import { PremiumTag } from '@/components/premium';
 import { Button, Empty, Group, IconButton, Loading, SectionHeader, StatStrip, usePullToRefresh } from '@/components/ui';
 import { TIERS } from '@/data/config/game';
 import { formatToPar } from '@/domain/stats';
@@ -137,13 +138,13 @@ export default function CourseDetail() {
           ) : null}
 
           <View style={{ gap: space.md }}>
-            <SectionHeader title="Collectibles" count={`${col?.earnedCount ?? 0}/${col?.items.length ?? 0}`} action={tierName ? `${tierName} marker` : undefined} />
+            <SectionHeader title="Collectibles" count={`${col?.earnedCount ?? 0}/${col?.items.filter((i) => !i.locked).length ?? 0}`} action={tierName ? `${tierName} marker` : undefined} />
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.collectRow} style={styles.collectScroll}>
-              {(col?.items ?? []).map(({ def, earned }) => (
-                <Tap key={def.id} scaleTo={0.94} onPress={() => router.push(`/collectible/${course.id}/${def.id}`)} style={styles.collectible} accessibilityRole="button" accessibilityLabel={`${def.name}${earned ? ', earned' : ', not yet earned'}`}>
+              {(col?.items ?? []).map(({ def, earned, locked }) => (
+                <Tap key={def.id} scaleTo={0.94} onPress={() => router.push(`/collectible/${course.id}/${def.id}`)} style={styles.collectible} accessibilityRole="button" accessibilityLabel={`${def.name}${earned ? ', earned' : locked ? ', Premium' : ', not yet earned'}`}>
                   <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind={def.kind} id={def.id} tier={col?.tier?.tier} label={shortCourseName(course.name)} size={80} dim={!earned} />
                   <Text style={styles.collectibleLabel} numberOfLines={1}>{def.name}</Text>
-                  <Text style={styles.collectibleState}>{earned ? 'Collected' : def.howToEarn}</Text>
+                  {locked ? <PremiumTag style={{ alignSelf: 'center' }} /> : <Text style={styles.collectibleState}>{earned ? 'Collected' : def.howToEarn}</Text>}
                 </Tap>
               ))}
             </ScrollView>

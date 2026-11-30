@@ -6,8 +6,9 @@ import { ChartCard, LineChart, MeterRow, Ring, SegmentedBar, Sparkline } from '@
 import { Icon } from '@/components/icons';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import { RoundRow } from '@/components/round-card';
+import { PremiumMark, PremiumTag, usePremiumGate } from '@/components/premium';
 import { Chips, Empty, Group, SheetScreen, StatStrip } from '@/components/ui';
-import { analytics, pastYears, rangeLabel, rangeWindow, roundsInWindow, trendDelta, type Analytics, type StatsRange } from '@/domain/analytics';
+import { analytics, isFreeStatsRange, pastYears, rangeLabel, rangeWindow, roundsInWindow, trendDelta, type Analytics, type StatsRange } from '@/domain/analytics';
 import { formatToPar, type RoundSummary } from '@/domain/stats';
 import { formatDate, oneDecimal, pct, todayISO } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
@@ -47,15 +48,28 @@ export default function Stats() {
 
 // ── Overview ───────────────────────────────────────────────────────────────
 
+/** A Premium section for free players: its title, what it shows, and the Premium tag; tapping opens Premium. */
+function LockedCard({ title, body }: { title: string; body: string }) {
+  const { gate } = usePremiumGate();
+  return (
+    <Tap onPress={() => gate('stats')} haptic="tap" scaleTo={0.98} accessibilityRole="button" accessibilityLabel={`${title}. Premium`}>
+      <ChartCard title={title} right={<PremiumTag />}>
+        <Text style={styles.foot}>{body}</Text>
+      </ChartCard>
+    </Tap>
+  );
+}
+
 function Overview({ track, range, setRange }: { track: 'course' | 'sim'; range: Range; setRange: (r: Range) => void }) {
   const data = useAppData();
+  const { premium, gate } = usePremiumGate();
   const all = useMemo(
     () => data.roundsByDate.map((r) => data.summaries.get(r.id)).filter((s): s is RoundSummary => !!s && s.kind === track && s.isComplete),
     [data.roundsByDate, data.summaries, track],
   );
   const today = todayISO();
   const scoped = roundsInWindow(all, rangeWindow(range), today);
-  const ranges: { value: Range; label: string }[] = (['last10', 'last20', 'ytd', '12m'] as Range[])
+  const ranges: { value: Range; label: string }[] = (['ytd', 'last10', 'last20', '12m'] as Range[])
     .concat(pastYears(all, today).map((y) => `y${y}` as Range), ['all'])
     .map((value) => ({ value, label: rangeLabel(value) }));
   const a = analytics(scoped);
@@ -78,8 +92,9 @@ function Overview({ track, range, setRange }: { track: 'course' | 'sim'; range: 
         <Text style={styles.rangeLabel}>{track === 'sim' ? 'Sim rounds · separate track' : 'Course rounds'}</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.rangeScroll} contentContainerStyle={styles.rangeChips}>
           {ranges.map(({ value: r, label }) => (
-            <Tap key={r} haptic={range === r ? 'none' : 'select'} scaleTo={0.94} onPress={() => setRange(r)} accessibilityRole="tab" accessibilityState={{ selected: range === r }} style={[styles.rangeChip, range === r && styles.rangeChipOn]}>
-              <Text style={[styles.rangeText, range === r && styles.rangeTextOn]}>{label}</Text>
+            <Tap key={r} haptic={range === r ? 'none' : 'select'} scaleTo={0.94} onPress={() => (premium || isFreeStatsRange(r) ? setRange(r) : gate('stats'))} accessibilityRole="tab" accessibilityState={{ selected: range === r }} accessibilityHint={premium || isFreeStatsRange(r) ? undefined : 'Premium'} style={[styles.rangeChip, range === r && styles.rangeChipOn]}>
+              <Text style={[styles.rangeText, range === r && styles.rangeTextOn, !premium && !isFreeStatsRange(r) && styles.rangeTextLocked]}>{label}</Text>
+              {premium || isFreeStatsRange(r) ? null : <PremiumMark size={12} />}
             </Tap>
           ))}
         </ScrollView>
@@ -121,6 +136,7 @@ function Overview({ track, range, setRange }: { track: 'course' | 'sim'; range: 
         ]}
       />
 
+      {!premium ? <LockedCard title="Scoring trend" body="How your scores and differentials are moving, round by round." /> : (
       <ChartCard
         title="Scoring trend"
         subtitle="Full 18-hole rounds · press and drag to inspect"
@@ -134,6 +150,7 @@ function Overview({ track, range, setRange }: { track: 'course' | 'sim'; range: 
           </View>
         ) : null}
       </ChartCard>
+      )}
 
       <ChartCard title="Scoring" subtitle={`${a.scoring.holes} holes`}>
         <ScoringBar a={a} />
@@ -143,6 +160,10 @@ function Overview({ track, range, setRange }: { track: 'course' | 'sim'; range: 
         </View>
       </ChartCard>
 
+      {!premium ? (
+        <LockedCard title="By par, off the tee, approach & putting" body="Strokes on par 3s, 4s and 5s, where your drives and approaches miss, scrambling, putting and penalties." />
+      ) : (
+      <>
       <ChartCard title="By par" subtitle="Average strokes per hole">
         {a.parTypes.map((p) => (
           <MeterRow
@@ -207,6 +228,8 @@ function Overview({ track, range, setRange }: { track: 'course' | 'sim'; range: 
           <MiniFigure label="Penalties / 18" value={oneDecimal(a.penaltiesPer18)} />
         </View>
       </ChartCard>
+      </>
+      )}
 
       {track === 'course' ? <CourseAverages rounds={scoped} /> : null}
       </>
@@ -337,9 +360,10 @@ const styles = themed(() => StyleSheet.create({
   rangeScroll: { marginHorizontal: -space.lg },
   rangeLabel: { ...type.caption, color: colors.inkMuted },
   rangeChips: { flexDirection: 'row', gap: 6, paddingHorizontal: space.lg },
-  rangeChip: { paddingHorizontal: 12, minHeight: 32, justifyContent: 'center', borderRadius: radius.pill, backgroundColor: colors.paper },
+  rangeChip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, minHeight: 32, justifyContent: 'center', borderRadius: radius.pill, backgroundColor: colors.paper },
   rangeChipOn: { backgroundColor: colors.fairway },
   rangeText: { fontFamily: fonts.bodyMedium, fontSize: 12, color: colors.ink },
+  rangeTextLocked: { color: colors.inkMuted },
   rangeTextOn: { color: colors.cream },
   hero: { flexDirection: 'row', backgroundColor: colors.fairway, borderRadius: radius.xl, padding: space.xl, gap: space.lg, ...shadow.card },
   heroMain: { flex: 1.25, justifyContent: 'center' },

@@ -6,6 +6,7 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { PremiumMark } from '@/components/premium';
 import { ActionSheet, Button, Card, Chips, Group, ListRow, SheetScreen } from '@/components/ui';
 import { pushEnabled, pushSupported, setPushEnabled } from '@/lib/push';
 import { useAppData } from '@/state/app-data';
@@ -35,6 +36,11 @@ export default function Settings() {
 
   return (
     <SheetScreen title="Settings" back refreshable={false}>
+      {auth.offline ? null : (
+        <Group>
+          <ListRow label="Premium" sub={data.premium ? 'You have Premium' : 'Side matches, leagues, every stats window and more'} onPress={() => router.push('/premium')} right={<PremiumMark size={22} />} />
+        </Group>
+      )}
       <Card style={styles.card}>
         <Text style={styles.label}>Appearance</Text>
         <Chips<AppearancePref>
