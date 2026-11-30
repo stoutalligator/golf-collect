@@ -7,12 +7,13 @@ export type IconName =
   | 'home' | 'flag' | 'pin' | 'layers' | 'bell' | 'plus' | 'chart'
   | 'bookmark' | 'bookmark-filled' | 'chevron-right' | 'chevron-left' | 'search' | 'user' | 'trophy'
   | 'check' | 'book' | 'minus' | 'x' | 'settings' | 'users' | 'message' | 'grid' | 'trend' | 'lock' | 'calendar' | 'share'
-  | 'more' | 'trash';
+  | 'more' | 'trash' | 'crosshair';
 
 const paths: Record<IconName, string[]> = {
   home: ['M4 11.5 12 5l8 6.5', 'M6 10v9h4.5v-5h3v5H18v-9'],
   more: ['M5 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0', 'M10.8 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0', 'M16.6 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0'],
   trash: ['M5 7h14', 'M10 4h4', 'M7 7l1 12.5h8L17 7', 'M10.5 10.5v6', 'M13.5 10.5v6'],
+  crosshair: ['M12 2.5v4', 'M12 17.5v4', 'M2.5 12h4', 'M17.5 12h4'],
   flag: ['M6 21V4', 'M6 4.5h10.5l-2.5 3.5 2.5 3.5H6'],
   pin: ['M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z'],
   layers: ['M12 4 3.5 8.5 12 13l8.5-4.5L12 4Z', 'm3.5 12.5 8.5 4.5 8.5-4.5', 'm3.5 16.5 8.5 4.5 8.5-4.5'],
@@ -42,6 +43,7 @@ const paths: Record<IconName, string[]> = {
 
 const circles: Partial<Record<IconName, { cx: number; cy: number; r: number }>> = {
   pin: { cx: 12, cy: 10, r: 2.3 },
+  crosshair: { cx: 12, cy: 12, r: 5.5 },
   search: { cx: 10.5, cy: 10.5, r: 6 },
   user: { cx: 12, cy: 8.5, r: 3.8 },
   settings: { cx: 12, cy: 12, r: 3.6 },

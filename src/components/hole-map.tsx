@@ -13,7 +13,7 @@ import Svg, { Circle, Defs, G, Line, Path, Pattern, Polygon, Rect } from 'react-
 import { clampToView, holeView, NEAR_HOLE_YARDS, yardsBetween, yardsFromLine, type HoleMapShapes, type LngLat } from '@/domain/holeMap';
 import type { LatLng } from '@/domain/geo';
 import { haptics } from '@/lib/haptics';
-import { colors, fonts, radius, themed } from '@/theme';
+import { colors, fonts, radius, shadow, themed } from '@/theme';
 
 /** Marker colour for a tee by its name ("Blue", "Gold/White" → the first colour named); white when unknown. */
 export function teeMarkerColor(name?: string): string {
@@ -31,26 +31,20 @@ export function shotOrigin(hole: HoleMapShapes, here: LatLng | null | undefined,
   return me && yardsFromLine(hole, me) <= NEAR_HOLE_YARDS ? { from: me, isYou: true } : { from: tee, isYou: false };
 }
 
-const CHIP_W = 84;
+const CHIP_W = 96;
 
 /**
  * The ground: rough, fairways, water, tees, the green and bunkers, with drawn textures. Mowing stripes across the
- * line of play on fairways, tees and the green; a stipple in the rough; speckled sand with a shaded lip; rippled
+ * line of play on fairways, tees and the green; plain rough as a calm canvas; speckled sand with a shaded lip; rippled
  * water; a soft shadow and a fringe collar around the green. Everything is a vector pattern from theme colours, so it
  * follows light and dark mode. (Painted tiles were tried and set aside: assets/map-textures/README.md.)
  */
-function Ground({ hole, pts, green, width, height }: { hole: HoleMapShapes; pts: (ring: LngLat[]) => string; green: [number, number]; width: number; height: number }) {
+function Ground({ hole, pts, green, width, height, corner }: { hole: HoleMapShapes; pts: (ring: LngLat[]) => string; green: [number, number]; width: number; height: number; corner: number }) {
   const id = (name: string) => `${name}-${hole.number}`;
   const shift = (ring: LngLat[], dx: number, dy: number) => pts(ring).split(' ').map((p) => p.split(',').map(Number)).map(([x, y]) => `${x + dx},${y + dy}`).join(' ');
   return (
     <>
       <Defs>
-        <Pattern id={id('rough')} patternUnits="userSpaceOnUse" width={14} height={14}>
-          <Rect width={14} height={14} fill={colors.mapRough} />
-          <Circle cx={3} cy={4} r={1.1} fill={colors.mapFairway} opacity={0.45} />
-          <Circle cx={10} cy={10} r={0.9} fill={colors.mapGreen} opacity={0.25} />
-          <Circle cx={11} cy={3} r={0.6} fill={colors.white} opacity={0.18} />
-        </Pattern>
         <Pattern id={id('fairway')} patternUnits="userSpaceOnUse" width={width} height={28}>
           <Rect width={width} height={28} fill={colors.mapFairway} />
           <Rect width={width} height={14} fill={colors.white} opacity={0.08} />
@@ -69,7 +63,7 @@ function Ground({ hole, pts, green, width, height }: { hole: HoleMapShapes; pts:
           <Path d="M0 6 Q6 3 12 6 T24 6" stroke={colors.white} strokeOpacity={0.35} strokeWidth={1} fill="none" />
         </Pattern>
       </Defs>
-      <Rect x={0} y={0} width={width} height={height} rx={18} fill={`url(#${id('rough')})`} />
+      <Rect x={0} y={0} width={width} height={height} rx={corner} fill={colors.mapRough} />
       <G>
         {hole.fairways.map((r, i) => <Polygon key={`f${i}`} points={pts(r)} fill={`url(#${id('fairway')})`} stroke={colors.mapGreen} strokeOpacity={0.35} strokeWidth={1} />)}
         {hole.water.map((r, i) => <Polygon key={`w${i}`} points={pts(r)} fill={`url(#${id('water')})`} stroke={colors.white} strokeOpacity={0.3} strokeWidth={1.5} />)}
@@ -96,8 +90,13 @@ function Ground({ hole, pts, green, width, height }: { hole: HoleMapShapes; pts:
   );
 }
 
-export function HoleMap({ hole, here, tee, teeColor, target, onTarget, width, height }: {
+export function HoleMap({ hole, here, tee, teeColor, target, onTarget, width, height, insetTop = 0, insetBottom = 0, corner = 18 }: {
   hole: HoleMapShapes;
+  /** Space covered by overlays (header, bottom card) when the map runs full screen: the hole is laid out between. */
+  insetTop?: number;
+  insetBottom?: number;
+  /** Corner radius of the map (0 when it fills the screen). */
+  corner?: number;
   /** Live position; null/undefined when previewing (lines then start at your tees). */
   here?: LatLng | null;
   tee: LngLat;
@@ -109,13 +108,15 @@ export function HoleMap({ hole, here, tee, teeColor, target, onTarget, width, he
   height: number;
 }) {
   const { from, isYou } = shotOrigin(hole, here, tee);
-  const view = holeView(hole, width, height, { tee });
+  const view = holeView(hole, width, height, { tee, top: insetTop + 56, bottom: insetBottom + 44 });
   const v = (p: LngLat) => view.toView(p);
   const pts = (ring: LngLat[]) => ring.map((p) => v(p).map((n) => n.toFixed(1)).join(',')).join(' ');
   const [fx, fy] = v(hole.greenCenter);
   const line = hole.line.map((p, i) => `${i ? 'L' : 'M'}${v(p).map((n) => n.toFixed(1)).join(' ')}`).join(' ');
   const raw = isYou ? v(from) : null;
-  const pos = raw ? clampToView(raw, width, height, 22) : null;
+  // Kept in the visible band between the overlays.
+  const band = height - insetTop - insetBottom;
+  const pos = raw ? (({ at, clamped }) => ({ at: [at[0], at[1] + insetTop] as [number, number], clamped }))(clampToView([raw[0], raw[1] - insetTop], width, band, 22)) : null;
   const you = pos?.at ?? null;
   // Off the map: an arrow from the edge dot toward where you really are.
   const arrow = pos?.clamped && raw && you ? Math.atan2(raw[1] - you[1], raw[0] - you[0]) : null;
@@ -125,14 +126,18 @@ export function HoleMap({ hole, here, tee, teeColor, target, onTarget, width, he
   const aim = target ? v(target) : null;
 
   // Distances shown on the map: start → target → flag with a plan, start → flag when you're on the hole.
-  const chips: { at: [number, number]; yards: number }[] = aim && target
+  // A chip sits at the middle of its segment; a segment too short on screen to hold one without covering the
+  // markers at its ends gets none (the distance panel shows the same number).
+  const roomy = (a: [number, number], b: [number, number]) => Math.hypot(a[0] - b[0], a[1] - b[1]) >= 90;
+  const chips: { at: [number, number]; yards: number }[] = (aim && target
     ? [
-        { at: [(start[0] + aim[0]) / 2, (start[1] + aim[1]) / 2], yards: Math.round(yardsBetween(from, target)) },
-        { at: [(aim[0] + fx) / 2, (aim[1] + fy) / 2], yards: Math.round(yardsBetween(target, hole.greenCenter)) },
+        { from: start, to: aim, yards: Math.round(yardsBetween(from, target)) },
+        { from: aim, to: [fx, fy] as [number, number], yards: Math.round(yardsBetween(target, hole.greenCenter)) },
       ]
     : isYou && you
-      ? [{ at: [(you[0] + fx) / 2, (you[1] + fy) / 2], yards: Math.round(yardsBetween(from, hole.greenCenter)) }]
-      : [];
+      ? [{ from: you, to: [fx, fy] as [number, number], yards: Math.round(yardsBetween(from, hole.greenCenter)) }]
+      : []
+  ).filter((c) => roomy(c.from, c.to)).map((c) => ({ at: [(c.from[0] + c.to[0]) / 2, (c.from[1] + c.to[1]) / 2], yards: c.yards }));
 
   const place = (e: GestureResponderEvent, first: boolean) => {
     if (!onTarget) return;
@@ -145,7 +150,7 @@ export function HoleMap({ hole, here, tee, teeColor, target, onTarget, width, he
   return (
     <View style={{ width, height }}>
       <Svg width={width} height={height}>
-        <Ground hole={hole} pts={pts} green={[fx, fy]} width={width} height={height} />
+        <Ground hole={hole} pts={pts} green={[fx, fy]} width={width} height={height} corner={corner} />
         {/* The playing line, faint. */}
         <Path d={line} stroke={colors.white} strokeOpacity={0.55} strokeWidth={1.5} strokeDasharray="4 6" fill="none" />
         {/* Your tees: a pair of markers in the tee colour. */}
@@ -201,8 +206,8 @@ export function HoleMap({ hole, here, tee, teeColor, target, onTarget, width, he
         />
       ) : null}
       {chips.map((c, i) => (
-        <View key={i} pointerEvents="none" style={[styles.chip, { left: Math.min(width - CHIP_W - 8, Math.max(8, c.at[0] - CHIP_W / 2)), top: Math.min(height - 36, Math.max(8, c.at[1] - 14)) }]}>
-          <Text style={styles.chipText}>{c.yards} yds</Text>
+        <View key={i} pointerEvents="none" style={[styles.chip, { left: Math.min(width - CHIP_W - 8, Math.max(8, c.at[0] - CHIP_W / 2)), top: Math.min(height - insetBottom - 40, Math.max(insetTop + 8, c.at[1] - 16)) }]}>
+          <Text style={styles.chipText}>{c.yards}<Text style={styles.chipUnit}> yds</Text></Text>
         </View>
       ))}
     </View>
@@ -210,6 +215,7 @@ export function HoleMap({ hole, here, tee, teeColor, target, onTarget, width, he
 }
 
 const styles = themed(() => StyleSheet.create({
-  chip: { position: 'absolute', width: CHIP_W, alignItems: 'center', paddingVertical: 4, borderRadius: radius.pill, backgroundColor: colors.fairwayDeep },
-  chipText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.onDark, fontVariant: ['tabular-nums'] },
+  chip: { position: 'absolute', width: CHIP_W, alignItems: 'center', paddingVertical: 5, borderRadius: radius.pill, backgroundColor: colors.fairwayDeep, borderWidth: 1, borderColor: colors.mapGlassBorder, ...shadow.floatSmall },
+  chipText: { fontFamily: fonts.display, fontSize: 16, color: colors.onDark, fontVariant: ['tabular-nums'] },
+  chipUnit: { fontFamily: fonts.body, fontSize: 12, color: colors.onDarkMuted },
 }));

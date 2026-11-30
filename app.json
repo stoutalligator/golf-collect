@@ -58,7 +58,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Greens Keeper uses your location to show golf courses near you when you log a round."
+          "locationWhenInUsePermission": "Greens Keeper uses your location to show golf courses near you and your distance to the green on hole maps."
         }
       ],
       "expo-image"

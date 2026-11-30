@@ -50,13 +50,19 @@ const light = {
   tint: '#E6EEE7',
   /** Dimmed backdrop behind sheets and dialogs. */
   scrim: 'rgba(0,0,0,0.38)',
-  // Hole maps (illustrated, from OpenStreetMap shapes): rough, fairway, green, tee, sand, water.
-  mapRough: '#B9CBA0',
-  mapFairway: '#93B676',
-  mapGreen: '#6FA35A',
-  mapTee: '#86AE6C',
-  mapSand: '#EADFC2',
-  mapWater: '#8FB4C4',
+  // Hole maps (from OpenStreetMap shapes): a muted forest palette, the same in light and dark (the map screen's
+  // chrome is always dark).
+  mapRough: '#466645',
+  mapFairway: '#5F8A4C',
+  mapGreen: '#7BAA5E',
+  mapTee: '#6A9553',
+  mapSand: '#E3D4AE',
+  mapWater: '#4E7A8E',
+  /** Translucent forest controls floating over the hole map (always-dark chrome), and their hairline. */
+  mapGlass: 'rgba(14,38,30,0.84)',
+  mapGlassBorder: 'rgba(205,176,115,0.34)',
+  /** The distance panel: a touch more solid, so map shapes don't show through the numbers. */
+  mapPanel: 'rgba(14,38,30,0.94)',
   // Tee markers on hole maps: the physical marker colours, the same in light and dark.
   teeBlue: '#2F5FA8',
   teeWhite: '#F7F5EE',
@@ -99,12 +105,17 @@ const dark: typeof light = {
   tint: '#26352D',
   /** Dimmed backdrop behind sheets and dialogs (deeper on dark). */
   scrim: 'rgba(0,0,0,0.6)',
-  mapRough: '#2C3B2F',
-  mapFairway: '#3D5A3B',
-  mapGreen: '#54804A',
-  mapTee: '#466844',
-  mapSand: '#8C8266',
-  mapWater: '#3E6070',
+  mapRough: '#466645',
+  mapFairway: '#5F8A4C',
+  mapGreen: '#7BAA5E',
+  mapTee: '#6A9553',
+  mapSand: '#E3D4AE',
+  mapWater: '#4E7A8E',
+  /** Translucent forest controls floating over the hole map (always-dark chrome), and their hairline. */
+  mapGlass: 'rgba(14,38,30,0.84)',
+  mapGlassBorder: 'rgba(205,176,115,0.34)',
+  /** The distance panel: a touch more solid, so map shapes don't show through the numbers. */
+  mapPanel: 'rgba(14,38,30,0.94)',
   // Tee markers on hole maps: the physical marker colours, the same in light and dark.
   teeBlue: '#2F5FA8',
   teeWhite: '#F7F5EE',
@@ -162,6 +173,22 @@ const shadowFor = (s: Scheme) => ({
     shadowRadius: 6,
     shadowOffset: { width: 0, height: 2 },
     elevation: 2,
+  },
+  /** Controls floating over the hole map (always-dark chrome over green, so the same in both schemes). */
+  float: {
+    shadowColor: '#000000',
+    shadowOpacity: 0.34,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 6,
+  },
+  /** Labels on the hole map: a lighter lift. */
+  floatSmall: {
+    shadowColor: '#000000',
+    shadowOpacity: 0.26,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 3,
   },
 });
 const shadows = { light: shadowFor('light'), dark: shadowFor('dark') };
