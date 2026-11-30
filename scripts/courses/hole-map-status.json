@@ -6565,6 +6565,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-11-30"
  },
+ "pinehurst-no-2": {
+  "name": "Pinehurst No. 2",
+  "state": "nc",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
  "pinewood-country-club": {
   "name": "Pinewood Country Club",
   "state": "ny",

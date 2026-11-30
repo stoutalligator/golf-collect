@@ -40,8 +40,14 @@ const ids = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--stat
 
 // Our course id → OpenGolfAPI id, hole count, tees and state, from each course's OpenGolfAPI source.
 const courses = new Map();
-for (const f of readdirSync(join(root, 'data', 'courses')).filter((x) => /^[a-z]{2}\.json$/.test(x))) {
-  for (const c of JSON.parse(readFileSync(join(root, 'data', 'courses', f), 'utf8')).courses) {
+// State files (curated + bulk), plus curated seeds for states with no state file yet (e.g. NC: Pinehurst No. 2).
+const stateFiles = readdirSync(join(root, 'data', 'courses')).filter((x) => /^[a-z]{2}\.json$/.test(x)).map((f) => join(root, 'data', 'courses', f));
+const seedFiles = readdirSync(join(root, 'src', 'data', 'seed'))
+  .filter((x) => /^courses\.[a-z]{2}\.json$/.test(x) && !stateFiles.some((p) => p.endsWith(`${x.slice(8, 10)}.json`)))
+  .map((f) => join(root, 'src', 'data', 'seed', f));
+for (const file of [...stateFiles, ...seedFiles]) {
+  const f = file.replace(/^.*[\\/](courses\.)?/, '');
+  for (const c of JSON.parse(readFileSync(file, 'utf8')).courses) {
     const og = (c.verification?.sources ?? []).map((s) => s.url?.match(/api\.opengolfapi\.org\/api\/v1\/courses\/([0-9a-f-]{36})/)?.[1]).find(Boolean);
     courses.set(c.id, { og, name: c.name, holes: c.holes.length, tees: c.tees, state: f.slice(0, 2) });
   }
