@@ -125,6 +125,7 @@ function AppStack() {
         <Stack.Screen name="data-sources" />
         <Stack.Screen name="settings" />
         <Stack.Screen name="looks" />
+        <Stack.Screen name="map/[courseId]" />
         <Stack.Screen name="premium/index" />
         <Stack.Screen name="premium/checkout" />
       </Stack.Protected>

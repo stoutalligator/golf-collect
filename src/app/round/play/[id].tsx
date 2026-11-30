@@ -7,6 +7,7 @@ import { Icon } from '@/components/icons';
 import { Avatar, AvatarStack } from '@/components/social';
 import { DiscardRoundSheet, discardTargets } from '@/components/round-actions';
 import { ActionSheet, Button, Empty, IconButton } from '@/components/ui';
+import { holeMapFor } from '@/data/hole-maps';
 import { realHoleNumber } from '@/domain/layout';
 import { deriveGir, formatToPar } from '@/domain/stats';
 import { isScramble, matchLine, matchStatus, teamNumbers, toParThru } from '@/domain/teams';
@@ -243,6 +244,10 @@ export default function PlayRound() {
           <IconButton name="chevron-left" label="Save and exit" onPress={async () => { await flush(); router.back(); }} />
           <Text style={styles.courseName} numberOfLines={1}>{data.roundCourseName(round)}</Text>
           <Text style={styles.running}>{mineNow.thru ? `${formatToPar(mineNow.toPar)} thru ${mineNow.thru}` : ''}</Text>
+          {/* Hole map: only for courses that have one (every hole mapped). */}
+          {round.kind === 'course' && course && holeMapFor(round.courseId) ? (
+            <IconButton name="pin" label="Hole map" onPress={() => router.push(`/map/${round.courseId}?hole=${realHoleNumber(course, holeNo)}${round.teeId ? `&tee=${round.teeId}` : ''}`)} />
+          ) : null}
           <IconButton name="more" label="Round options" onPress={() => setMenu(true)} />
         </View>
         {editing ? <Text style={styles.editNote}>Editing a finished round · changes save when you leave</Text> : null}

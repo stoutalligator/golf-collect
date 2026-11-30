@@ -50,6 +50,21 @@ const light = {
   tint: '#E6EEE7',
   /** Dimmed backdrop behind sheets and dialogs. */
   scrim: 'rgba(0,0,0,0.38)',
+  // Hole maps (illustrated, from OpenStreetMap shapes): rough, fairway, green, tee, sand, water.
+  mapRough: '#B9CBA0',
+  mapFairway: '#93B676',
+  mapGreen: '#6FA35A',
+  mapTee: '#86AE6C',
+  mapSand: '#EADFC2',
+  mapWater: '#8FB4C4',
+  // Tee markers on hole maps: the physical marker colours, the same in light and dark.
+  teeBlue: '#2F5FA8',
+  teeWhite: '#F7F5EE',
+  teeRed: '#C23B32',
+  teeGold: '#D4A52C',
+  teeBlack: '#1E1E1E',
+  teeGreen: '#3E8A4A',
+  teeSilver: '#B8BCC0',
 };
 
 /**
@@ -84,6 +99,20 @@ const dark: typeof light = {
   tint: '#26352D',
   /** Dimmed backdrop behind sheets and dialogs (deeper on dark). */
   scrim: 'rgba(0,0,0,0.6)',
+  mapRough: '#2C3B2F',
+  mapFairway: '#3D5A3B',
+  mapGreen: '#54804A',
+  mapTee: '#466844',
+  mapSand: '#8C8266',
+  mapWater: '#3E6070',
+  // Tee markers on hole maps: the physical marker colours, the same in light and dark.
+  teeBlue: '#2F5FA8',
+  teeWhite: '#F7F5EE',
+  teeRed: '#C23B32',
+  teeGold: '#D4A52C',
+  teeBlack: '#1E1E1E',
+  teeGreen: '#3E8A4A',
+  teeSilver: '#B8BCC0',
 };
 
 /**

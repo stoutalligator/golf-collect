@@ -55,3 +55,31 @@ export function useLocation(ask = true): LocationState & { retry: () => void } {
 
   return { ...state, retry: () => { setState({ status: 'loading' }); setAttempt((n) => n + 1); } };
 }
+
+/**
+ * Your position, kept up to date as you walk (hole maps). Asks for permission if it can; null until there's a fix or
+ * when location is off. Stops when the screen goes away.
+ */
+export function useLivePosition(active = true): LatLng | null {
+  const [here, setHere] = useState<LatLng | null>(null);
+  useEffect(() => {
+    if (!active) return;
+    let alive = true;
+    let sub: Location.LocationSubscription | undefined;
+    (async () => {
+      let perm = await Location.getForegroundPermissionsAsync();
+      if (!perm.granted && perm.canAskAgain) perm = await Location.requestForegroundPermissionsAsync();
+      if (!perm.granted || !alive) return;
+      sub = await Location.watchPositionAsync({ accuracy: Location.Accuracy.High, distanceInterval: 2, timeInterval: 2000 }, (loc) => {
+        if (alive) setHere({ lat: loc.coords.latitude, lng: loc.coords.longitude });
+      });
+      if (!alive) sub.remove();
+    })().catch(() => {});
+    return () => {
+      alive = false;
+      sub?.remove();
+    };
+  }, [active]);
+  return here;
+}
+
