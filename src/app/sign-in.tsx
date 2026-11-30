@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -131,8 +132,19 @@ export default function SignIn() {
           ) : null}
           {message ? <Text style={[styles.message, message.kind === 'error' && styles.error]} accessibilityLiveRegion="polite">{message.text}</Text> : null}
           <Button label={action} onPress={submit} disabled={!valid || busy} />
-          {flow === 'main' && !signUp ? (
-            <LinkText label="Forgot password?" onPress={() => go('forgot')} />
+          {flow === 'main' && signUp ? (
+            <View style={styles.agreeBlock}>
+              <Text style={styles.agree}>By creating an account you agree to the</Text>
+              <View style={styles.agreeLinks}>
+                <LinkText label="Terms of service" onPress={() => router.push('/terms')} />
+                <LinkText label="Privacy policy" onPress={() => router.push('/privacy')} />
+              </View>
+            </View>
+          ) : flow === 'main' && !signUp ? (
+            <View style={styles.agreeLinks}>
+              <LinkText label="Forgot password?" onPress={() => go('forgot')} />
+              <LinkText label="Privacy" onPress={() => router.push('/privacy')} />
+            </View>
           ) : flow !== 'main' ? (
             <View style={styles.links}>
               {flow !== 'forgot' ? <LinkText label="Send a new code" onPress={resend} /> : null}
@@ -196,4 +208,7 @@ const styles = themed(() => StyleSheet.create({
   flowTitle: { fontFamily: fonts.display, fontSize: 22, color: colors.fairway },
   links: { flexDirection: 'row', justifyContent: 'center', gap: space.xl },
   link: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.fairway, textDecorationLine: 'underline' },
+  agreeBlock: { gap: 2 },
+  agree: { ...type.caption, color: colors.inkMuted, textAlign: 'center' },
+  agreeLinks: { flexDirection: 'row', justifyContent: 'center', gap: space.lg },
 }));

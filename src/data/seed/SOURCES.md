@@ -1,5 +1,7 @@
 # Course data sources
 
+**Licence:** this course data is published under the Open Database License 1.0; see [data/courses/LICENSE.md](../../../data/courses/LICENSE.md).
+
 *Generated from `courses.ct.json` on 2026-11-25. Rebuild with `node scripts/courses/build-ct-seed.mjs` (add `--state MA` for other states, `--refresh` to re-fetch).*
 
 ## Method

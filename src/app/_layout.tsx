@@ -5,10 +5,10 @@ import {
   PlayfairDisplay_700Bold,
 } from '@expo-google-fonts/playfair-display';
 import { useFonts } from 'expo-font';
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, router, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { Fragment, useEffect } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { LaunchOverlay } from '@/components/launch-overlay';
@@ -79,6 +79,14 @@ function AppStack() {
     if (auth.ready) SplashScreen.hideAsync();
   }, [auth.ready]);
 
+  // Signing out (or deleting the account) lands on sign-in. Without this the router falls back to another screen that
+  // stays available signed out (privacy, terms).
+  const wasSignedIn = useRef(auth.signedIn);
+  useEffect(() => {
+    if (wasSignedIn.current && !auth.signedIn) router.replace('/sign-in');
+    wasSignedIn.current = auth.signedIn;
+  }, [auth.signedIn]);
+
   if (!auth.ready) return null;
   if (auth.signedIn && data.error && !data.rounds.length && !data.courseIndex.length) {
     return <LoadError message={data.error} onRetry={data.refresh} />;
@@ -90,6 +98,9 @@ function AppStack() {
       // Screens don't re-render on their own when the scheme flips, so remount each screen's content for the new
       // palette. The navigation stack (and the selected tab) lives in navigator state and survives.
       screenLayout={({ children }) => <Fragment key={scheme}>{children}</Fragment>}>
+      {/* Readable signed in or out (linked from sign-up). */}
+      <Stack.Screen name="privacy" />
+      <Stack.Screen name="terms" />
       <Stack.Protected guard={auth.signedIn}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="round/new" options={{ presentation: 'modal' }} />
@@ -111,6 +122,8 @@ function AppStack() {
         <Stack.Screen name="schedule" options={{ presentation: 'modal' }} />
         <Stack.Screen name="event/[id]/index" />
         <Stack.Screen name="event/[id]/round/[roundId]" />
+        <Stack.Screen name="data-sources" />
+        <Stack.Screen name="settings" />
       </Stack.Protected>
       <Stack.Protected guard={!auth.signedIn}>
         <Stack.Screen name="sign-in" />

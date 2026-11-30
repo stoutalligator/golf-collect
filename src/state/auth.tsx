@@ -32,6 +32,11 @@ export interface Auth {
   /** Signed in: change your password. Returns an error message or null. */
   updatePassword(password: string): Promise<string | null>;
   signOut(): Promise<void>;
+  /**
+   * Permanently delete your account and everything that's yours (rounds, friends, comments, events you organise,
+   * profile photo), then sign out. Returns an error message or null.
+   */
+  deleteAccount(): Promise<string | null>;
 }
 
 const Ctx = createContext<Auth | null>(null);
@@ -108,6 +113,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     signOut: async () => {
       await forgetDevice().catch(() => {}); // this phone stops receiving this account's notifications
       await supabase?.auth.signOut();
+    },
+    deleteAccount: async () => {
+      const uid = session?.user.id;
+      if (!supabase || !uid) return 'You’re not signed in.';
+      // Profile photos are Storage files the database can't remove, so delete them first (best effort).
+      const photos = await supabase.storage.from('avatars').list(uid);
+      if (photos.data?.length) await supabase.storage.from('avatars').remove(photos.data.map((f) => `${uid}/${f.name}`));
+      await forgetDevice().catch(() => {});
+      const { error } = await supabase.rpc('delete_my_account');
+      if (error) return `Couldn’t delete your account: ${error.message}`;
+      await supabase.auth.signOut({ scope: 'local' }); // the account is gone; just clear this phone's session
+      return null;
     },
   }), [ready, session]);
 

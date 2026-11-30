@@ -15,6 +15,7 @@ import { TIERS } from '@/data/config/game';
 import { formatToPar } from '@/domain/stats';
 import { countsForStats, roundOwner } from '@/domain/types';
 import { ACCESS_LABEL } from '@/lib/format';
+import { COURSE_DATA_CREDIT } from '@/lib/credits';
 import { shortCourseName } from '@/lib/names';
 import { useAppData, useCourse } from '@/state/app-data';
 import { colors, fonts, shadow, space, themed, type } from '@/theme';
@@ -179,9 +180,12 @@ export default function CourseDetail() {
             </View>
           ) : null}
 
-          <Text style={styles.source}>
-            Course data: {course.verification.sources.map((s) => s.name).join(' · ')} · {course.verification.status}
-          </Text>
+          <Tap onPress={() => router.push(`/data-sources?course=${course.id}`)} haptic="tap" scaleTo={0.98} accessibilityRole="link" accessibilityLabel="Course data sources and licence" style={styles.sourceTap}>
+            <Text style={styles.source}>
+              Course data: {course.verification.sources.map((s) => s.name).join(' · ')} · {course.verification.status}
+            </Text>
+            <Text style={[styles.source, styles.sourceLink]}>{COURSE_DATA_CREDIT}</Text>
+          </Tap>
         </View>
       </ScrollView>
     </View>
@@ -217,6 +221,8 @@ const styles = themed(() => StyleSheet.create({
   collectibleLabel: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.ink, textAlign: 'center', marginTop: 4 },
   collectibleState: { ...type.caption, fontSize: 11, color: colors.inkMuted, textAlign: 'center' },
   source: { ...type.caption, fontSize: 11, color: colors.inkMuted, textAlign: 'center' },
+  sourceTap: { gap: 2, paddingVertical: space.xs },
+  sourceLink: { textDecorationLine: 'underline' },
   boardRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: 12, paddingHorizontal: space.lg },
   boardPos: { width: 16, fontFamily: fonts.displayBold, fontSize: 15, color: colors.gold, textAlign: 'center' },
   boardName: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.ink },
