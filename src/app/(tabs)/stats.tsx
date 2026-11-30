@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { ChartCard, HandicapChart, LineChart, MeterRow, Ring, SegmentedBar, Sparkline } from '@/components/charts';
+import { ChartCard, FairwayMap, GreenMap, HandicapChart, LineChart, MeterRow, Ring, SegmentedBar, Sparkline } from '@/components/charts';
 import { Icon } from '@/components/icons';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import { RoundRow } from '@/components/round-card';
@@ -201,42 +201,29 @@ function Overview({ track, range, setRange }: { track: 'course' | 'sim'; range: 
 
       <ChartCard title="Off the tee" subtitle={a.driving.entered ? `${a.driving.entered} par 4s and 5s tracked` : 'Not tracked yet'}>
         {a.driving.entered ? (
-          <>
-            <SegmentedBar
-              segments={[
-                { key: 'left', label: 'Left', value: a.driving.left, color: chart.bogey, ink: colors.white },
-                { key: 'hit', label: 'Fairway', value: a.driving.hit, color: chart.line, ink: colors.cream },
-                { key: 'right', label: 'Right', value: a.driving.right, color: chart.double, ink: currentScheme() === 'dark' ? colors.cream : colors.white },
-                { key: 'short', label: 'Short', value: a.driving.short, color: chart.par, ink: colors.ink },
-                { key: 'long', label: 'Long', value: a.driving.long, color: chart.muted, ink: colors.ink },
-              ]}
-            />
-            <Text style={styles.foot}>{missNote(a)}</Text>
-          </>
+          <FairwayMap hit={a.driving.hit} left={a.driving.left} right={a.driving.right} short={a.driving.short} long={a.driving.long} summary={`${missNote(a)} Tap a zone for the count.`} />
         ) : <Text style={styles.foot}>Record fairway results during a round to see your miss pattern.</Text>}
       </ChartCard>
 
-      <ChartCard title="Approach, short game & putting">
+      <ChartCard title="Approach" subtitle={a.approach.entered ? `${a.approach.entered} approaches tracked · ${a.approach.hit} greens in regulation` : 'Not tracked yet'}>
+        {a.approach.entered ? (
+          <GreenMap
+            entered={a.approach.entered}
+            hit={a.approach.hit}
+            left={a.approach.misses.left}
+            right={a.approach.misses.right}
+            short={a.approach.misses.short}
+            long={a.approach.misses.long}
+            summary={`${a.approach.misses.entered ? greenMissNote(a) : 'Record where you miss greens to see the pattern.'} Tap a zone for the count.`}
+          />
+        ) : <Text style={styles.foot}>Record greens in regulation during a round to see your approach pattern.</Text>}
+      </ChartCard>
+
+      <ChartCard title="Short game & putting">
         <View style={styles.rings}>
-          <Ring value={a.approach.pct} label="Greens in reg." sub={a.approach.entered ? `${a.approach.hit}/${a.approach.entered}` : undefined} />
           <Ring value={a.scrambling.pct} label="Scrambling" sub={a.scrambling.chances ? `${a.scrambling.saves}/${a.scrambling.chances}` : undefined} />
           <Ring value={a.putting.onePuttPct} label="One-putts" sub={a.putting.entered ? `${a.putting.entered} holes` : undefined} />
         </View>
-        {a.approach.misses.entered ? (
-          <>
-            <View style={styles.divider} />
-            <Text style={styles.subhead}>Where you miss greens</Text>
-            <SegmentedBar
-              segments={[
-                { key: 'left', label: 'Left', value: a.approach.misses.left, color: chart.bogey, ink: colors.white },
-                { key: 'short', label: 'Short', value: a.approach.misses.short, color: chart.par, ink: colors.ink },
-                { key: 'long', label: 'Long', value: a.approach.misses.long, color: chart.muted, ink: colors.ink },
-                { key: 'right', label: 'Right', value: a.approach.misses.right, color: chart.double, ink: currentScheme() === 'dark' ? colors.cream : colors.white },
-              ]}
-            />
-            <Text style={styles.foot}>{greenMissNote(a)}</Text>
-          </>
-        ) : null}
         <View style={styles.divider} />
         <View style={styles.twoUp}>
           <MiniFigure label="Putts / round" value={oneDecimal(a.putting.perRound)} />
@@ -408,7 +395,7 @@ const styles = themed(() => StyleSheet.create({
   divider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.rule },
   foot: { ...type.caption, fontSize: 11, color: colors.inkMuted },
   subhead: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.ink },
-  rings: { flexDirection: 'row', justifyContent: 'space-between' },
+  rings: { flexDirection: 'row', justifyContent: 'space-around' },
   delta: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: colors.paper },
   deltaGood: { backgroundColor: colors.goldSoft },
   deltaBad: { backgroundColor: colors.paper },

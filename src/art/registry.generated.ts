@@ -86,4 +86,6 @@ export const ART_REGISTRY = {
   'regions/southeast/scorecard-engraving': require('../../assets/art/regions/southeast/scorecard-engraving.png'),
   'regions/southeast/vignette': require('../../assets/art/regions/southeast/vignette.png'),
   'scorecard/tree-emblem': require('../../assets/art/scorecard/tree-emblem.png'),
+  'stats/fairway': require('../../assets/art/stats/fairway.jpg'),
+  'stats/green': require('../../assets/art/stats/green.jpg'),
 } as const;
