@@ -7,7 +7,7 @@ import { Icon } from '@/components/icons';
 import { Avatar, AvatarStack } from '@/components/social';
 import { DiscardRoundSheet, discardTargets } from '@/components/round-actions';
 import { ActionSheet, Button, Empty, IconButton } from '@/components/ui';
-import { holeMapFor } from '@/data/hole-maps';
+import { hasHoleMap } from '@/data/hole-maps';
 import { realHoleNumber } from '@/domain/layout';
 import { deriveGir, formatToPar } from '@/domain/stats';
 import { isScramble, matchLine, matchStatus, teamNumbers, toParThru } from '@/domain/teams';
@@ -245,7 +245,7 @@ export default function PlayRound() {
           <Text style={styles.courseName} numberOfLines={1}>{data.roundCourseName(round)}</Text>
           <Text style={styles.running}>{mineNow.thru ? `${formatToPar(mineNow.toPar)} thru ${mineNow.thru}` : ''}</Text>
           {/* Hole map: only for courses that have one (every hole mapped). */}
-          {round.kind === 'course' && course && holeMapFor(round.courseId) ? (
+          {round.kind === 'course' && course && hasHoleMap(round.courseId) ? (
             <IconButton name="pin" label="Hole map" onPress={() => router.push(`/map/${round.courseId}?hole=${realHoleNumber(course, holeNo)}${round.teeId ? `&tee=${round.teeId}` : ''}`)} />
           ) : null}
           <IconButton name="more" label="Round options" onPress={() => setMenu(true)} />

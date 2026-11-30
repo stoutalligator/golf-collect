@@ -12,8 +12,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HoleMap, shotOrigin, teeMarkerColor } from '@/components/hole-map';
 import { Icon } from '@/components/icons';
 import { Tap } from '@/components/motion';
-import { Empty, IconButton } from '@/components/ui';
-import { holeMapFor } from '@/data/hole-maps';
+import { Button, Empty, IconButton, Loading } from '@/components/ui';
+import { useHoleMap } from '@/data/hole-maps';
 import { lineYards, teeSpot, yardsBetween, type LngLat } from '@/domain/holeMap';
 import { useLivePosition } from '@/lib/location';
 import { shortCourseName } from '@/lib/names';
@@ -24,7 +24,7 @@ export default function HoleMapScreen() {
   const { courseId, hole: holeParam, tee: teeParam, preview } = useLocalSearchParams<{ courseId: string; hole?: string; tee?: string; preview?: string }>();
   const insets = useSafeAreaInsets();
   const { course } = useCourse(courseId);
-  const map = holeMapFor(courseId);
+  const { map, loading, failed, retry } = useHoleMap(courseId);
   const [n, setN] = useState(() => Math.max(1, Number(holeParam) || 1));
   const [size, setSize] = useState({ w: 0, h: 0 });
   const previewing = preview === '1';
@@ -34,6 +34,15 @@ export default function HoleMapScreen() {
   // A planned shot belongs to the hole it was planned on.
   const [plan, setPlan] = useState<{ hole: number; at: LngLat } | null>(null);
 
+  if (loading) return <Loading label="Loading hole map…" />;
+  if (failed) {
+    return (
+      <View style={[styles.root, styles.center, { paddingTop: insets.top }]}>
+        <Empty title="Couldn’t load the map" body="Check your connection. Once a course’s map has loaded, it works offline." />
+        <Button label="Try again" variant="secondary" onPress={retry} />
+      </View>
+    );
+  }
   if (!map) return <Empty title="No map for this course yet" body="Hole maps come from OpenStreetMap; this course hasn’t been mapped there." />;
   const count = map.holes.length;
   const hole = map.holes[(n - 1) % count];
@@ -108,6 +117,7 @@ export default function HoleMapScreen() {
 
 const styles = themed(() => StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.cream },
+  center: { justifyContent: 'center', paddingHorizontal: space.lg, gap: space.lg },
   header: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.lg, paddingBottom: space.sm },
   title: { fontFamily: fonts.display, fontSize: 24, color: colors.fairway },
   sub: { ...type.caption, color: colors.inkMuted },

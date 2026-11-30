@@ -16,7 +16,7 @@ import { TIERS } from '@/data/config/game';
 import { formatToPar } from '@/domain/stats';
 import { countsForStats, roundOwner } from '@/domain/types';
 import { ACCESS_LABEL } from '@/lib/format';
-import { holeMapFor } from '@/data/hole-maps';
+import { useHasHoleMap } from '@/data/hole-maps';
 import { COURSE_DATA_CREDIT } from '@/lib/credits';
 import { shortCourseName } from '@/lib/names';
 import { useAppData, useCourse } from '@/state/app-data';
@@ -67,6 +67,7 @@ export default function CourseDetail() {
   const pull = usePullToRefresh();
   const { course, loading } = useCourse(id);
   useArtRevision(); // re-render when uploaded heroes arrive (the hero lookup below)
+  const mapped = useHasHoleMap(id);
   if (loading) return <Loading label="Loading course…" />;
   if (!course) return <Empty title="Course not found" body="It may have been removed." />;
 
@@ -134,7 +135,7 @@ export default function CourseDetail() {
           </View>
           {/* Every course can be played on a simulator: a sim round (sim stats and badges only, no real-course credit). */}
           <Button label="Play on the Simulator" variant="secondary" onPress={() => router.push(`/round/new?courseId=${course.id}&sim=1`)} />
-          {holeMapFor(course.id) ? <Button label="Hole maps" icon="pin" variant="secondary" onPress={() => router.push(`/map/${course.id}?preview=1`)} /> : null}
+          {mapped ? <Button label="Hole maps" icon="pin" variant="secondary" onPress={() => router.push(`/map/${course.id}?preview=1`)} /> : null}
           {rounds.length ? (
             <Button label={`Your rounds here (${rounds.length})`} variant="secondary" onPress={() => router.navigate(`/stats?view=rounds&courseId=${course.id}`)} />
           ) : null}

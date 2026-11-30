@@ -1,8 +1,12 @@
 # Hole maps
 
-**Status:** mock (2026-11-30), bundled for 14 played courses (1.8 MB of JSON). Free feature. Decide whether to roll out or scrap.
+**Status:** live (2026-11-30). Served from Supabase Storage, not bundled: 91 courses (every CT course that passes, plus 8 played courses in MA/VT). Free feature.
 
-Built with `node scripts/courses/build-hole-maps.mjs <course-id…>`, which also regenerates `src/data/hole-maps/index.ts`. A course is skipped when any hole has no line, or when a line's length is outside 0.65–1.5× the card's longest yardage for that hole (OSM hole numbers that don't match the card; Twin Hills fails this). Before mapping many more courses, move the files to Supabase Storage and download per course, like course heroes, instead of bundling them.
+How it works:
+- `node scripts/courses/build-hole-maps.mjs --state CT --upload` (or course ids) builds each map from OpenGolfAPI's `/features` endpoint (OpenStreetMap shapes; sends `OPENGOLFAPI_KEY`, 10,000 requests a day; responses cached in `scripts/courses/.cache/features/`), writes it to `scripts/courses/.hole-maps/` (not committed), uploads it to the public `hole-maps` bucket as `<course id>/<content hash>.json`, records it in the `hole_maps` table and updates `src/data/hole-maps/maps.json` (the list shipped with the app). A course that stops passing is unpublished.
+- A course gets a map only when every hole has a line and each line is within 0.65–1.5× the card's longest yardage for that hole (catches OSM hole numbers that don't match the card).
+- The app knows which courses have maps from `maps.json`, the list cached on the phone and the `hole_maps` table read at launch; Map buttons show only for those. A map downloads the first time it's opened (and ahead of time for an active round, home course and scheduled rounds) and is kept on the phone for play without signal.
+- CT results (193 checked incl. 8 out-of-state played courses): 91 built; 58 have no hole lines in OSM, 36 have some holes missing, 8 have lines that disagree with the card (e.g. Crestbrook Park and E. Gaynor Brennan look renumbered; Alling Memorial, Airways, Gainfield Farms, Pomperaug, Portland and Woodstock differ on one to three holes).
 
 ## What it is
 

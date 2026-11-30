@@ -16,6 +16,7 @@ import { makeJoinCode } from '@/domain/competition';
 
 import { todayISO } from '@/lib/format';
 import { prefetchCourseArt, setCourseArt, type CourseArtRow } from '@/art/remote';
+import { prefetchHoleMaps, setHoleMaps, type HoleMapRow } from '@/data/hole-maps';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import type { AppSnapshot, CourseReport, EventRoundChanges, NewEvent, NewEventRound, PremiumStatus, ProfileChanges, Repository, SyncNotice, SyncStatus } from './repository';
@@ -250,6 +251,9 @@ export class SupabaseRepository implements Repository {
     // Which courses have uploaded heroes (Storage). Optional: without it the app uses what it shipped with.
     const art = await this.db.from('course_art').select('course_id, kind, version, path, thumb_path');
     if (!art.error && art.data) setCourseArt(art.data as CourseArtRow[]);
+    // Which courses have hole maps (Storage); the files themselves download when opened.
+    const maps = await this.db.from('hole_maps').select('course_id, path');
+    if (!maps.error && maps.data) setHoleMaps(maps.data as HoleMapRow[]);
     SupabaseRepository.reference = {
       index: index.sort((a, b) => a.name.localeCompare(b.name)),
       simCourses: (sims as { id: string; name: string; platform: string | null; holes: SimCourse['holes'] }[])
@@ -372,6 +376,7 @@ export class SupabaseRepository implements Repository {
     if (this.outbox.length) void this.flushOutbox();
     // Heroes you're likely to need soon, so they show even with no signal on the course.
     const active = rounds.filter((r) => r.status === 'active').map((r) => r.courseId);
+    prefetchHoleMaps([...active, mine.homeCourseId ?? '', ...eventRounds.map((r) => r.courseId)]);
     prefetchCourseArt([...active, mine.homeCourseId ?? '', ...rounds.filter((r) => r.ownerId === me).slice(0, 20).map((r) => r.courseId), ...wishlist, ...eventRounds.map((r) => r.courseId)]);
     return this.snap;
   }

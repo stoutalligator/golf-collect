@@ -49,3 +49,6 @@ assets/_prompts/compiled/
 
 # Reference photos for course art (usually not ours to publish; see assets/_prompts/overrides/README.md)
 assets/_refs/
+
+# Hole maps build output (published to Storage; see docs/plan/hole-maps.md)
+scripts/courses/.hole-maps/
