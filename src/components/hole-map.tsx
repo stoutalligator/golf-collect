@@ -8,7 +8,7 @@
  * on the hole, else your tees) to the target and on to the flag, each with its yards.
  */
 import { StyleSheet, Text, View, type GestureResponderEvent } from 'react-native';
-import Svg, { Circle, G, Line, Path, Polygon, Rect } from 'react-native-svg';
+import Svg, { Circle, Defs, G, Line, Path, Pattern, Polygon, Rect } from 'react-native-svg';
 
 import { clampToView, holeView, NEAR_HOLE_YARDS, yardsBetween, yardsFromLine, type HoleMapShapes, type LngLat } from '@/domain/holeMap';
 import type { LatLng } from '@/domain/geo';
@@ -32,6 +32,69 @@ export function shotOrigin(hole: HoleMapShapes, here: LatLng | null | undefined,
 }
 
 const CHIP_W = 84;
+
+/**
+ * The ground: rough, fairways, water, tees, the green and bunkers, with drawn textures. Mowing stripes across the
+ * line of play on fairways, tees and the green; a stipple in the rough; speckled sand with a shaded lip; rippled
+ * water; a soft shadow and a fringe collar around the green. Everything is a vector pattern from theme colours, so it
+ * follows light and dark mode. (Painted tiles were tried and set aside: assets/map-textures/README.md.)
+ */
+function Ground({ hole, pts, green, width, height }: { hole: HoleMapShapes; pts: (ring: LngLat[]) => string; green: [number, number]; width: number; height: number }) {
+  const id = (name: string) => `${name}-${hole.number}`;
+  const shift = (ring: LngLat[], dx: number, dy: number) => pts(ring).split(' ').map((p) => p.split(',').map(Number)).map(([x, y]) => `${x + dx},${y + dy}`).join(' ');
+  return (
+    <>
+      <Defs>
+        <Pattern id={id('rough')} patternUnits="userSpaceOnUse" width={14} height={14}>
+          <Rect width={14} height={14} fill={colors.mapRough} />
+          <Circle cx={3} cy={4} r={1.1} fill={colors.mapFairway} opacity={0.45} />
+          <Circle cx={10} cy={10} r={0.9} fill={colors.mapGreen} opacity={0.25} />
+          <Circle cx={11} cy={3} r={0.6} fill={colors.white} opacity={0.18} />
+        </Pattern>
+        <Pattern id={id('fairway')} patternUnits="userSpaceOnUse" width={width} height={28}>
+          <Rect width={width} height={28} fill={colors.mapFairway} />
+          <Rect width={width} height={14} fill={colors.white} opacity={0.08} />
+        </Pattern>
+        <Pattern id={id('green')} patternUnits="userSpaceOnUse" width={width} height={10}>
+          <Rect width={width} height={10} fill={colors.mapGreen} />
+          <Rect width={width} height={5} fill={colors.white} opacity={0.07} />
+        </Pattern>
+        <Pattern id={id('sand')} patternUnits="userSpaceOnUse" width={6} height={6}>
+          <Rect width={6} height={6} fill={colors.mapSand} />
+          <Circle cx={1.5} cy={2} r={0.6} fill={colors.inkMuted} opacity={0.22} />
+          <Circle cx={4.5} cy={4.6} r={0.5} fill={colors.white} opacity={0.5} />
+        </Pattern>
+        <Pattern id={id('water')} patternUnits="userSpaceOnUse" width={24} height={10}>
+          <Rect width={24} height={10} fill={colors.mapWater} />
+          <Path d="M0 6 Q6 3 12 6 T24 6" stroke={colors.white} strokeOpacity={0.35} strokeWidth={1} fill="none" />
+        </Pattern>
+      </Defs>
+      <Rect x={0} y={0} width={width} height={height} rx={18} fill={`url(#${id('rough')})`} />
+      <G>
+        {hole.fairways.map((r, i) => <Polygon key={`f${i}`} points={pts(r)} fill={`url(#${id('fairway')})`} stroke={colors.mapGreen} strokeOpacity={0.35} strokeWidth={1} />)}
+        {hole.water.map((r, i) => <Polygon key={`w${i}`} points={pts(r)} fill={`url(#${id('water')})`} stroke={colors.white} strokeOpacity={0.3} strokeWidth={1.5} />)}
+        {hole.tees.map((r, i) => <Polygon key={`t${i}`} points={pts(r)} fill={`url(#${id('fairway')})`} stroke={colors.mapGreen} strokeOpacity={0.5} strokeWidth={1} />)}
+        {hole.green ? (
+          <>
+            {/* Soft shadow, then the collar (a ring of fringe), then the putting surface. */}
+            <Polygon points={shift(hole.green, 2, 3)} fill={colors.fairwayDeep} opacity={0.18} />
+            <Polygon points={pts(hole.green)} fill={colors.mapFairway} stroke={colors.mapFairway} strokeWidth={7} strokeLinejoin="round" />
+            <Polygon points={pts(hole.green)} fill={`url(#${id('green')})`} stroke={colors.mapGreen} strokeWidth={1} />
+          </>
+        ) : (
+          <Circle cx={green[0]} cy={green[1]} r={14} fill={`url(#${id('green')})`} />
+        )}
+        {hole.bunkers.map((r, i) => (
+          <G key={`b${i}`}>
+            {/* A shaded lip on the far side, then the sand. */}
+            <Polygon points={shift(r, 0, -1.5)} fill={colors.fairwayDeep} opacity={0.22} />
+            <Polygon points={pts(r)} fill={`url(#${id('sand')})`} />
+          </G>
+        ))}
+      </G>
+    </>
+  );
+}
 
 export function HoleMap({ hole, here, tee, teeColor, target, onTarget, width, height }: {
   hole: HoleMapShapes;
@@ -82,14 +145,7 @@ export function HoleMap({ hole, here, tee, teeColor, target, onTarget, width, he
   return (
     <View style={{ width, height }}>
       <Svg width={width} height={height}>
-        <Rect x={0} y={0} width={width} height={height} rx={18} fill={colors.mapRough} />
-        <G>
-          {hole.fairways.map((r, i) => <Polygon key={`f${i}`} points={pts(r)} fill={colors.mapFairway} />)}
-          {hole.water.map((r, i) => <Polygon key={`w${i}`} points={pts(r)} fill={colors.mapWater} />)}
-          {hole.tees.map((r, i) => <Polygon key={`t${i}`} points={pts(r)} fill={colors.mapTee} stroke={colors.mapFairway} strokeWidth={1} />)}
-          {hole.green ? <Polygon points={pts(hole.green)} fill={colors.mapGreen} stroke={colors.mapFairway} strokeWidth={1.5} /> : <Circle cx={fx} cy={fy} r={14} fill={colors.mapGreen} />}
-          {hole.bunkers.map((r, i) => <Polygon key={`b${i}`} points={pts(r)} fill={colors.mapSand} />)}
-        </G>
+        <Ground hole={hole} pts={pts} green={[fx, fy]} width={width} height={height} />
         {/* The playing line, faint. */}
         <Path d={line} stroke={colors.white} strokeOpacity={0.55} strokeWidth={1.5} strokeDasharray="4 6" fill="none" />
         {/* Your tees: a pair of markers in the tee colour. */}

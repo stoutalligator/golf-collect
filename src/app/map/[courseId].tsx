@@ -128,5 +128,5 @@ const styles = themed(() => StyleSheet.create({
   unit: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.inkMuted },
   clear: { position: 'absolute', top: space.md, right: space.md, flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: space.md, paddingVertical: 6, borderRadius: radius.pill, backgroundColor: colors.paper },
   clearText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.fairway },
-  credit: { position: 'absolute', right: space.lg + 8, ...type.caption, fontSize: 10, color: colors.inkMuted },
+  credit: { position: 'absolute', right: space.lg + 6, ...type.caption, fontSize: 10, color: colors.inkMuted, backgroundColor: colors.cream, opacity: 0.85, paddingHorizontal: 6, paddingVertical: 1, borderRadius: radius.pill, overflow: 'hidden' },
 }));
