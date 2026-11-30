@@ -9,8 +9,8 @@ Every course in **Southeast** (VA, WV, NC, SC, GA, KY, TN, AL, MS) uses these th
 ```vars
 REGION_NAME: Southeast
 SCENE: Southeastern golf: tall longleaf pines, pine-straw edges, sandy waste areas, warm humid light
-SCENE_SKETCH: the region, drawn with a few signature trees and landforms
-VIGNETTE: a single signature tree of the region standing beside a round green with an orange-pennant flag, simple landforms behind
+SCENE_SKETCH: Southeastern sandhills golf, drawn with a few tall longleaf pines with tufted crowns and low sandy waste areas
+VIGNETTE: a single tall longleaf pine with a tufted crown beside a round green edged with sandy waste area and wiregrass, an orange-pennant flag on the green
 ```
 
 ---

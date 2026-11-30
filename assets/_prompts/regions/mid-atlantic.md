@@ -9,8 +9,8 @@ Every course in **Mid-Atlantic** (NY, NJ, PA, DE, MD, DC) uses these three image
 ```vars
 REGION_NAME: Mid-Atlantic
 SCENE: classic Mid-Atlantic parkland: broad tree-lined fairways, deep bunkers, mature oaks, a stone clubhouse on a rise
-SCENE_SKETCH: the region, drawn with a few signature trees and landforms
-VIGNETTE: a single signature tree of the region standing beside a round green with an orange-pennant flag, simple landforms behind
+SCENE_SKETCH: rolling Mid-Atlantic parkland, drawn with a few broad spreading oaks and a low stone wall
+VIGNETTE: a single broad, spreading white oak beside a round green with an orange-pennant flag, a low fieldstone wall and soft rolling hills behind
 ```
 
 ---
