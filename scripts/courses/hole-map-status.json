@@ -1,0 +1,3468 @@
+{
+ "acushnet-river-valley-golf-course": {
+  "name": "Acushnet River Valley Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "agawam-municipal-golf-course": {
+  "name": "Agawam Municipal Golf Course",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 5",
+  "checked": "2026-11-30"
+ },
+ "airways": {
+  "name": "Airways Golf Course",
+  "state": "ct",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#13 91 vs 160)",
+  "checked": "2026-11-30"
+ },
+ "allendale-country-club": {
+  "name": "Allendale Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "alling-memorial": {
+  "name": "Alling Memorial Golf Course",
+  "state": "ct",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#4 198 vs 495)",
+  "checked": "2026-11-30"
+ },
+ "amesbury-golf-country-club": {
+  "name": "Amesbury Golf Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "amherst-golf-club": {
+  "name": "Amherst Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "aspetuck-valley-country-club": {
+  "name": "Aspetuck Valley Country Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 8",
+  "checked": "2026-11-30"
+ },
+ "atlantic-country-club": {
+  "name": "Atlantic Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "bas-ridge-golf-course": {
+  "name": "Bas Ridge Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "bass-river-golf-course": {
+  "name": "Bass River Golf Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "bass-rocks-golf-club": {
+  "name": "Bass Rocks Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "bay-path-golf-course": {
+  "name": "Bay Path Golf Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "bay-pointe-country-club": {
+  "name": "Bay Pointe Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "bayberry-hills-golf-course": {
+  "name": "Bayberry Hills Golf Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "bayberry-hills-golf-course-links-nine": {
+  "name": "Bayberry Hills Golf Course Links Nine",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "bear-hill-golf-club": {
+  "name": "Bear Hill Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "beaver-brook-golf-club": {
+  "name": "Beaver Brook Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "bedrock-golf-club": {
+  "name": "Bedrock Golf Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "belmont-country-club": {
+  "name": "Belmont Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "berkshire-hills-country-club": {
+  "name": "Berkshire Hills Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "berlin-country-club": {
+  "name": "Berlin Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "beverly-golf-tennis-club": {
+  "name": "Beverly Golf Tennis Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 14, 15, 16",
+  "checked": "2026-11-30"
+ },
+ "birchwood-country-club": {
+  "name": "Birchwood Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "black-birch-golf-club": {
+  "name": "Black Birch Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "black-hall-club": {
+  "name": "Black Hall Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "black-swan-country-club": {
+  "name": "Black Swan Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "blackhawk-country-club": {
+  "name": "Blackhawk Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "blackledge-country-club-andersons-glen": {
+  "name": "Blackledge Country Club Andersons Glen",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "blackledge-country-club-gilead-highlands": {
+  "name": "Blackledge Country Club Gilead Highlands",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "blackstone-national-golf-club": {
+  "name": "Blackstone National Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "blissful-meadows-golf-club": {
+  "name": "Blissful Meadows Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "blue-fox-run-golf-club-blue-nine": {
+  "name": "Blue Fox Run Golf Club Blue Nine",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "blue-fox-run-golf-club-red-nine": {
+  "name": "Blue Fox Run Golf Club Red Nine",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "blue-fox-run-golf-club-white-nine": {
+  "name": "Blue Fox Run Golf Club White Nine",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "blue-hill-country-club-challenger-course": {
+  "name": "Blue Hill Country Club (Challenger Course)",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "blue-hill-country-club-championship-course": {
+  "name": "Blue Hill Country Club (Championship Course)",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "boston-golf-club": {
+  "name": "Boston Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 3, 4, 5, 6",
+  "checked": "2026-11-30"
+ },
+ "bradford-country-club": {
+  "name": "Bradford Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 11, 17",
+  "checked": "2026-11-30"
+ },
+ "brae-burn-country-club": {
+  "name": "Brae Burn Country Club",
+  "state": "ma",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#2 345 vs 532; #4 162 vs 330; #5 413 vs 162; #6 156 vs 384; #9 154 vs 515; #11 460 vs 209; #12 158 vs 456; #15 306 vs 525; #16 398 vs 172; #17 256 vs 434)",
+  "checked": "2026-11-30"
+ },
+ "brae-burn-country-club-highland-course": {
+  "name": "Brae Burn Country Club (Highland Course)",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "braintree-municipal-golf-course": {
+  "name": "Braintree Municipal Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "bridgewater-olde-scotland-links-course": {
+  "name": "Bridgewater (Olde Scotland Links Course)",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "brockton-country-club": {
+  "name": "Brockton Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "brooklawn-country-club": {
+  "name": "Brooklawn Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "brookmeadow-country-club": {
+  "name": "Brookmeadow Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "brownson-country-club": {
+  "name": "Brownson Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "buena-vista-golf-course": {
+  "name": "Buena Vista Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "bulls-bridge-golf-club": {
+  "name": "Bulls Bridge Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "bungay-brook-golf-club": {
+  "name": "Bungay Brook Golf Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "burning-tree-country-club": {
+  "name": "Burning Tree Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "butterbrook-golf-club": {
+  "name": "Butterbrook Golf Club",
+  "state": "ma",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#3 93 vs 210; #14 119 vs 199; #18 203 vs 355)",
+  "checked": "2026-11-30"
+ },
+ "butternut-farm-golf-club": {
+  "name": "Butternut Farm Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 12",
+  "checked": "2026-11-30"
+ },
+ "candlewood-golf-club": {
+  "name": "Candlewood Golf Club",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "candlewood-lake-club": {
+  "name": "Candlewood Lake Club",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "candlewood-lake-club-brookfield": {
+  "name": "Candlewood Lake Club",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "candlewood-valley-country-club": {
+  "name": "Candlewood Valley Country Club",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "cape-ann-golf-course": {
+  "name": "Cape Ann Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "cape-cod-country-club": {
+  "name": "Cape Cod Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "cape-cod-national-golf-club": {
+  "name": "Cape Cod National Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 4, 7, 8, 11",
+  "checked": "2026-11-30"
+ },
+ "captains-golf-course-port": {
+  "name": "Captains Golf Course Port",
+  "state": "ma",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#2 133 vs 407; #3 508 vs 173; #6 291 vs 543; #15 384 vs 189)",
+  "checked": "2026-11-30"
+ },
+ "captains-golf-course-starboard": {
+  "name": "Captains Golf Course Starboard",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "carl-dickman-par-3-golf-course": {
+  "name": "Carl Dickman Par 3 Golf Course",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "cedar-glen-golf-club": {
+  "name": "Cedar Glen Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "cedar-hill-golf-club": {
+  "name": "Cedar Hill Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "cedar-knob-golf-course": {
+  "name": "Cedar Knob Golf Course",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "cedar-ridge-golf-course": {
+  "name": "Cedar Ridge Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "charles-river-country-club": {
+  "name": "Charles River Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "charter-oak-country-club": {
+  "name": "Charter Oak Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "chatham-seaside-links": {
+  "name": "Chatham Seaside Links",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "chelmsford-country-club": {
+  "name": "Chelmsford Country Club",
+  "state": "ma",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#9 119 vs 198)",
+  "checked": "2026-11-30"
+ },
+ "chemawa-golf-course": {
+  "name": "Chemawa Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "chequessett-yacht-country-club": {
+  "name": "Chequessett Yacht Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "chicopee-country-club": {
+  "name": "Chicopee Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "chippanee-golf-club": {
+  "name": "Chippanee Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "clearview-country-club": {
+  "name": "Clearview Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "clinton-country-club": {
+  "name": "Clinton Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "cohasse-country-club": {
+  "name": "Cohasse Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "cohasset-golf-club": {
+  "name": "Cohasset Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "cold-spring-country-club": {
+  "name": "Cold Spring Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "concord-country-club": {
+  "name": "Concord Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "connecticut-golf-club": {
+  "name": "Connecticut Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "connecticut-national-golf-club": {
+  "name": "Connecticut National Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "copper-hill-golf-club": {
+  "name": "Copper Hill Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "cotuit-highground-country-club": {
+  "name": "Cotuit Highground Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "country-club-of-billerica": {
+  "name": "Country Club Of Billerica",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "country-club-of-darien": {
+  "name": "Country Club Of Darien",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 11",
+  "checked": "2026-11-30"
+ },
+ "country-club-of-fairfield": {
+  "name": "Country Club Of Fairfield",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "country-club-of-farmington": {
+  "name": "Country Club Of Farmington",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 5, 6, 9, 10",
+  "checked": "2026-11-30"
+ },
+ "country-club-of-halifax": {
+  "name": "Country Club Of Halifax",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "country-club-of-new-bedford": {
+  "name": "Country Club Of New Bedford",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 7, 8, 9, 10, 11, 12",
+  "checked": "2026-11-30"
+ },
+ "country-club-of-new-canaan": {
+  "name": "Country Club Of New Canaan",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "country-club-of-pittsfield": {
+  "name": "Country Club Of Pittsfield",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "country-club-of-waterbury": {
+  "name": "Country Club Of Waterbury",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 3",
+  "checked": "2026-11-30"
+ },
+ "country-club-of-wilbraham": {
+  "name": "Country Club Of Wilbraham",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "country-club-the-main-course": {
+  "name": "Country Club The (Main Course)",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "country-club-the-primrose-course": {
+  "name": "Country Club The (Primrose Course)",
+  "state": "ma",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#3 477 vs 303; #6 308 vs 191; #7 188 vs 325)",
+  "checked": "2026-11-30"
+ },
+ "country-view-golf-club": {
+  "name": "Country View Golf Club",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "cranberry-valley-golf-course": {
+  "name": "Cranberry Valley Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "crestbrook-park": {
+  "name": "Crestbrook Park Golf Course",
+  "state": "ct",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#3 174 vs 435; #4 328 vs 542; #5 367 vs 191; #7 224 vs 437; #8 327 vs 217; #12 422 vs 183; #14 157 vs 374; #16 388 vs 228; #17 206 vs 330)",
+  "checked": "2026-11-30"
+ },
+ "crestview-country-club": {
+  "name": "Crestview Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 18",
+  "checked": "2026-11-30"
+ },
+ "crestwood-country-club": {
+  "name": "Crestwood Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "crosswinds-golf-club": {
+  "name": "Crosswinds Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 12, 13, 15, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "crosswinds-golf-club-jones-ouimet": {
+  "name": "Crosswinds Golf Club Jones Ouimet",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "crosswinds-golf-club-ouimet-zaharias": {
+  "name": "Crosswinds Golf Club Ouimet Zaharias",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "crosswinds-golf-club-zaharias-jones": {
+  "name": "Crosswinds Golf Club Zaharias Jones",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "crumpin-fox-club": {
+  "name": "Crumpin Fox Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "crystal-lake-golf-club-haverhill": {
+  "name": "Crystal Lake Golf Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "cummaquid-golf-club": {
+  "name": "Cummaquid Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "cyprian-keyes-golf-club": {
+  "name": "Cyprian Keyes Golf Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "cyprian-keyes-golf-club-championship-course": {
+  "name": "Cyprian Keyes Golf Club (Championship Course)",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "cyprian-keyes-golf-club-par-3-course": {
+  "name": "Cyprian Keyes Golf Club (Par 3 Course)",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "d-fairchild-wheeler-golf-course-black-course": {
+  "name": "D Fairchild Wheeler Golf Course (Black Course)",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "d-fairchild-wheeler-golf-course-red-course": {
+  "name": "D Fairchild Wheeler Golf Course (Red Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "d-w-field-golf-course": {
+  "name": "D W Field Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "dedham-country-polo-club": {
+  "name": "Dedham Country Polo Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15",
+  "checked": "2026-11-30"
+ },
+ "dennis-highlands-golf-course": {
+  "name": "Dennis Highlands Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "dennis-pines-golf-course": {
+  "name": "Dennis Pines Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "dudley-hill-golf-club": {
+  "name": "Dudley Hill Golf Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "duxbury-yacht-club": {
+  "name": "Duxbury Yacht Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 17",
+  "checked": "2026-11-30"
+ },
+ "e-gaynor-brennan-golf-course": {
+  "name": "E Gaynor Brennan Golf Course",
+  "state": "ct",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#1 354 vs 152; #2 376 vs 213; #4 446 vs 278; #8 341 vs 159; #9 105 vs 45; #11 318 vs 206; #14 388 vs 160; #15 171 vs 112; #17 427 vs 130; #18 313 vs 176)",
+  "checked": "2026-11-30"
+ },
+ "east-hartford-golf-club": {
+  "name": "East Hartford Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "east-mountain-country-club": {
+  "name": "East Mountain Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "east-mountain-golf-course": {
+  "name": "East Mountain Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "easton-country-club": {
+  "name": "Easton Country Club",
+  "state": "ma",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#7 162 vs 350)",
+  "checked": "2026-11-30"
+ },
+ "eastward-ho-club": {
+  "name": "Eastward Ho Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 11, 15",
+  "checked": "2026-11-30"
+ },
+ "eastwood-country-club": {
+  "name": "Eastwood Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "edgewood-golf-course": {
+  "name": "Edgewood Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "egremont-country-club": {
+  "name": "Egremont Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "ellington-ridge-country-club": {
+  "name": "Ellington Ridge Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "ellinwood-country-club": {
+  "name": "Ellinwood Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "elmcrest-country-club": {
+  "name": "Elmcrest Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "elmridge-golf-club-north-south-course": {
+  "name": "Elmridge Golf Club (North South Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "elmridge-golf-club-south-west-course": {
+  "name": "Elmridge Golf Club (South West Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "elmridge-golf-club-west-north-course": {
+  "name": "Elmridge Golf Club (West North Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "essex-county-club": {
+  "name": "Essex County Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "evergreen-valley-golf-course": {
+  "name": "Evergreen Valley Golf Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "fairview-country-club": {
+  "name": "Fairview Country Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 7, 11, 14",
+  "checked": "2026-11-30"
+ },
+ "fairview-farm-golf-course": {
+  "name": "Fairview Farm Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "fall-river-country-club": {
+  "name": "Fall River Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "falmouth-country-club-eighteen-hole-course": {
+  "name": "Falmouth Country Club Eighteen Hole Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "falmouth-country-club-talon-course": {
+  "name": "Falmouth Country Club Talon Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "far-corner-golf-fox-heron-course": {
+  "name": "Far Corner Golf Fox Heron Course",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "far-corner-golf-hawk-fox-course": {
+  "name": "Far Corner Golf Hawk Fox Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "far-corner-golf-heron-hawk-course": {
+  "name": "Far Corner Golf Heron Hawk Course",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "farm-neck-golf-club": {
+  "name": "Farm Neck Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "farmingbury-hills-golf-club": {
+  "name": "Farmingbury Hills Golf Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 6",
+  "checked": "2026-11-30"
+ },
+ "farmington-woods-golf-course": {
+  "name": "Farmington Woods Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "fenwick-golf-club": {
+  "name": "Fenwick Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "ferncroft-country-club-championship-course": {
+  "name": "Ferncroft Country Club (Championship Course)",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "firefly-golf-course": {
+  "name": "Firefly Golf Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "fore-kicks-golf-club": {
+  "name": "Fore Kicks Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "forest-park-country-club": {
+  "name": "Forest Park Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "four-oaks-golf-course": {
+  "name": "Four Oaks Golf Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "fox-hopyard": {
+  "name": "Fox Hopyard Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "fox-run-golf-club": {
+  "name": "Fox Run Golf Club",
+  "state": "vt",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "foxborough-country-club": {
+  "name": "Foxborough Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "framingham-country-club": {
+  "name": "Framingham Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "franconia-golf-course": {
+  "name": "Franconia Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "franklin-country-club": {
+  "name": "Franklin Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "fresh-pond-golf-course": {
+  "name": "Fresh Pond Golf Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "furnace-brook-golf-club": {
+  "name": "Furnace Brook Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 4, 5, 7, 8, 9",
+  "checked": "2026-11-30"
+ },
+ "gainfield-farms-golf-course": {
+  "name": "Gainfield Farms Golf Course",
+  "state": "ct",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#8 321 vs 127)",
+  "checked": "2026-11-30"
+ },
+ "gardner-municipal-golf-course": {
+  "name": "Gardner Municipal Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "general-electric-athletic-club": {
+  "name": "General Electric Athletic Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "george-wright-golf-course": {
+  "name": "George Wright Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "gillette-ridge": {
+  "name": "Gillette Ridge",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 6, 11, 12, 13, 17",
+  "checked": "2026-11-30"
+ },
+ "glastonbury-hills-country-club": {
+  "name": "Glastonbury Hills Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "glen-ellen-country-club": {
+  "name": "Glen Ellen Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "golf-club-of-avon-blue-course": {
+  "name": "Golf Club Of Avon (Blue Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "golf-club-of-avon-red-course": {
+  "name": "Golf Club Of Avon (Red Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "golf-club-of-avon-white-course": {
+  "name": "Golf Club Of Avon (White Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "goodwin-golf-course-goodwin-course": {
+  "name": "Goodwin Golf Course (Goodwin Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "goodwin-golf-course-the-north-course": {
+  "name": "Goodwin Golf Course (The North Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "grandview-golf-course": {
+  "name": "Grandview Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "grassmere-country-club": {
+  "name": "Grassmere Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "grassy-hill-country-club": {
+  "name": "Grassy Hill Country Club",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "great-neck-country-club": {
+  "name": "Great Neck Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "greathorse-golf-course": {
+  "name": "Greathorse Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "green-gables-golf-course": {
+  "name": "Green Gables Golf Course",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "green-gables-golf-course-worcester": {
+  "name": "Green Gables Golf Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "green-harbor-golf-club": {
+  "name": "Green Harbor Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 8, 9, 10, 11, 12, 13, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "green-hill-golf-club": {
+  "name": "Green Hill Golf Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "green-woods-country-club": {
+  "name": "Green Woods Country Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 6, 7, 8, 9",
+  "checked": "2026-11-30"
+ },
+ "greenock-country-club": {
+  "name": "Greenock Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "griffith-e-harris-golf-course": {
+  "name": "Griffith E Harris Golf Course",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 3, 4, 5, 6, 7, 8",
+  "checked": "2026-11-30"
+ },
+ "groton-country-club": {
+  "name": "Groton Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "guilford-lakes-golf-course": {
+  "name": "Guilford Lakes Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "h-smith-richardson": {
+  "name": "H. Smith Richardson Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "hardwick-crossing-country-club": {
+  "name": "Hardwick Crossing Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "harmon-golf-fitness-club": {
+  "name": "Harmon Golf Fitness Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "harrisville-golf-course": {
+  "name": "Harrisville Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "hartford-golf-club-blue-course": {
+  "name": "Hartford Golf Club Blue Course",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "hartford-golf-club-green-course": {
+  "name": "Hartford Golf Club Green Course",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "hartford-golf-club-red-course": {
+  "name": "Hartford Golf Club Red Course",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "harwich-port-golf-club": {
+  "name": "Harwich Port Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "hatherly-country-club": {
+  "name": "Hatherly Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "haverhill-country-club": {
+  "name": "Haverhill Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "hawks-landing-country-club": {
+  "name": "Hawks Landing Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "hazelton-golf-club": {
+  "name": "Hazelton Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "hemlock-ridge-golf-course": {
+  "name": "Hemlock Ridge Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "heritage-country-club": {
+  "name": "Heritage Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "hickory-hills-golf-course": {
+  "name": "Hickory Hills Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "hidden-hollow-country-club": {
+  "name": "Hidden Hollow Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "highfields-golf-country-club": {
+  "name": "Highfields Golf Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "highland-golf-club": {
+  "name": "Highland Golf Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 4, 5, 7",
+  "checked": "2026-11-30"
+ },
+ "highland-greens-golf-course": {
+  "name": "Highland Greens Golf Course",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "hillcrest-country-club": {
+  "name": "Hillcrest Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "hillview-golf-course": {
+  "name": "Hillview Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "holden-hills-country-club": {
+  "name": "Holden Hills Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "holly-ridge-golf-club": {
+  "name": "Holly Ridge Golf Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "homewood-acres-golf-course": {
+  "name": "Homewood Acres Golf Course",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 8",
+  "checked": "2026-11-30"
+ },
+ "hop-brook-golf-course": {
+  "name": "Hop Brook Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "hop-meadow-country-club": {
+  "name": "Hop Meadow Country Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 12, 13, 14",
+  "checked": "2026-11-30"
+ },
+ "hopedale-country-club": {
+  "name": "Hopedale Country Club",
+  "state": "ma",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#3 179 vs 107)",
+  "checked": "2026-11-30"
+ },
+ "hopkinton-country-club": {
+  "name": "Hopkinton Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "hotchkiss-school-golf-course": {
+  "name": "Hotchkiss School Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "hunter-golf-club": {
+  "name": "Hunter Golf Club",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "hyannis-golf-club": {
+  "name": "Hyannis Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "hyannisport-club": {
+  "name": "Hyannisport Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "indian-hill-country-club": {
+  "name": "Indian Hill Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "indian-meadows-golf-club": {
+  "name": "Indian Meadows Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "indian-pond-country-club": {
+  "name": "Indian Pond Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "indian-ridge-country-club": {
+  "name": "Indian Ridge Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "indian-springs-golf-club": {
+  "name": "Indian Springs Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "innis-arden-golf-club": {
+  "name": "Innis Arden Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "international-golf-club-oaks-course": {
+  "name": "International Golf Club Oaks Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "ipswich-country-club": {
+  "name": "Ipswich Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "juniper-hill-golf-course-lakeside-course": {
+  "name": "Juniper Hill Golf Course (Lakeside Course)",
+  "state": "ma",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#1 355 vs 188; #2 331 vs 512; #3 488 vs 289; #7 152 vs 474; #8 409 vs 138; #14 359 vs 178; #15 132 vs 479; #18 467 vs 170)",
+  "checked": "2026-11-30"
+ },
+ "juniper-hill-golf-course-riverside-course": {
+  "name": "Juniper Hill Golf Course (Riverside Course)",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "juniper-hill-golf-teaching-center": {
+  "name": "Juniper Hill - Golf Teaching Center",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18",
+  "checked": "2026-11-30"
+ },
+ "kelley-greens-golf-course": {
+  "name": "Kelley Greens Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "keney-park": {
+  "name": "Keney Park Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "kernwood-country-club": {
+  "name": "Kernwood Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "kettle-brook-golf-club": {
+  "name": "Kettle Brook Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "kimball-farm-golf-club": {
+  "name": "Kimball Farm Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "kings-way-golf-club": {
+  "name": "Kings Way Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "lake-of-isles-north": {
+  "name": "Lake of Isles (North Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "lake-of-isles-south-course": {
+  "name": "Lake Of Isles (South Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "lake-waramaug-country-club": {
+  "name": "Lake Waramaug Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "lakeview-golf-club": {
+  "name": "Lakeview Golf Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "lakeville-country-club": {
+  "name": "Lakeville Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "larry-gannon-municipal-golf-course": {
+  "name": "Larry Gannon Municipal Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "lebaron-hills-country-club": {
+  "name": "Lebaron Hills Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "ledgemont-country-club": {
+  "name": "Ledgemont Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 3, 4, 5, 6, 7, 8, 9, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "ledges-golf-club": {
+  "name": "Ledges Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "leicester-country-club": {
+  "name": "Leicester Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "leo-j-martin-memorial-golf-course": {
+  "name": "Leo J Martin Memorial Golf Course",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 5, 7, 8, 9, 10, 11, 12, 13",
+  "checked": "2026-11-30"
+ },
+ "little-harbor-country-club": {
+  "name": "Little Harbor Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "longhis-golf": {
+  "name": "Longhis Golf",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "longmeadow-country-club": {
+  "name": "Longmeadow Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 9",
+  "checked": "2026-11-30"
+ },
+ "longshore-golf-course": {
+  "name": "Longshore Golf Course",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 18",
+  "checked": "2026-11-30"
+ },
+ "lost-brook-golf-club": {
+  "name": "Lost Brook Golf Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "ludlow-country-club": {
+  "name": "Ludlow Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "lyman-orchards-golf-club-apple-nine-course": {
+  "name": "Lyman Orchards Golf Club (Apple Nine Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "lyman-orchards-jones": {
+  "name": "Lyman Orchards (Jones Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "lyman-orchards-player": {
+  "name": "Lyman Orchards (Player Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "mamantapett-mga-links-course": {
+  "name": "Mamantapett (Mga Links Course)",
+  "state": "ma",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#17 228 vs 135)",
+  "checked": "2026-11-30"
+ },
+ "manchester-country-club": {
+  "name": "Manchester Country Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16",
+  "checked": "2026-11-30"
+ },
+ "maplegate-country-club": {
+  "name": "Maplegate Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "marion-golf-club": {
+  "name": "Marion Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "marlborough-country-club": {
+  "name": "Marlborough Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "marshfield-country-club": {
+  "name": "Marshfield Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 4, 5, 6, 9, 10, 18",
+  "checked": "2026-11-30"
+ },
+ "maynard-golf-course": {
+  "name": "Maynard Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "merrimack-valley-golf-club": {
+  "name": "Merrimack Valley Golf Club",
+  "state": "ma",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#2 219 vs 388; #5 81 vs 144; #6 119 vs 209; #12 311 vs 491; #13 90 vs 158; #17 104 vs 185)",
+  "checked": "2026-11-30"
+ },
+ "miacomet-golf-course": {
+  "name": "Miacomet Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "middlebrook-country-club": {
+  "name": "Middlebrook Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "middleton-golf-course": {
+  "name": "Middleton Golf Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "milford-country-club": {
+  "name": "Milford Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "mill-valley-country-club": {
+  "name": "Mill Valley Country Club",
+  "state": "ma",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#16 112 vs 180)",
+  "checked": "2026-11-30"
+ },
+ "millwood-farms-golf-course": {
+  "name": "Millwood Farms Golf Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "miner-hills-golf-course": {
+  "name": "Miner Hills Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "mink-meadows-golf-club": {
+  "name": "Mink Meadows Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 5, 7, 8, 9",
+  "checked": "2026-11-30"
+ },
+ "minnechaug-golf-course": {
+  "name": "Minnechaug Golf Course",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 4, 5, 6, 7, 8",
+  "checked": "2026-11-30"
+ },
+ "mohegan-sun-golf-club": {
+  "name": "Mohegan Sun Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "monoosnock-country-club": {
+  "name": "Monoosnock Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "mount-hood-golf-course": {
+  "name": "Mount Hood Golf Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "mt-pleasant-golf-club": {
+  "name": "Mt Pleasant Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "murphys-garrison-golf-center": {
+  "name": "Murphys Garrison Golf Center",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "myopia-hunt-club": {
+  "name": "Myopia Hunt Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "nabnasset-lake-country-club": {
+  "name": "Nabnasset Lake Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "nantucket-golf-club": {
+  "name": "Nantucket Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 4, 5, 12, 14, 15, 16, 17",
+  "checked": "2026-11-30"
+ },
+ "nashawtuc-country-club": {
+  "name": "Nashawtuc Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "needham-golf-club": {
+  "name": "Needham Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "new-bedford-whaling-city-golf-course": {
+  "name": "New Bedford (Whaling City Golf Course)",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "new-haven-country-club": {
+  "name": "New Haven Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "newton-commonwealth-golf-course": {
+  "name": "Newton Commonwealth Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "newtown-country-club": {
+  "name": "Newtown Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "nonquitt-golf-club": {
+  "name": "Nonquitt Golf Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "norfolk-country-club": {
+  "name": "Norfolk Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "norfolk-golf-club": {
+  "name": "Norfolk Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "north-adams-country-club": {
+  "name": "North Adams Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "north-andover-country-club": {
+  "name": "North Andover Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "north-ridge-golf-club": {
+  "name": "North Ridge Golf Club",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "northampton-country-club": {
+  "name": "Northampton Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "northfield-golf-club": {
+  "name": "Northfield Golf Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "norton-country-club": {
+  "name": "Norton Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "norwich-golf-club": {
+  "name": "Norwich Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "norwood-country-club": {
+  "name": "Norwood Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "oak-hill-country-club": {
+  "name": "Oak Hill Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "oak-hills-park-golf-course": {
+  "name": "Oak Hills Park Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "oak-lane-tradition-golf-club-course": {
+  "name": "Oak Lane (Tradition Golf Club Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "oak-ridge-golf-club": {
+  "name": "Oak Ridge Golf Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "oak-ridge-golf-club-gill": {
+  "name": "Oak Ridge Golf Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "oakley-country-club": {
+  "name": "Oakley Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 4, 5, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "olde-barnstable-fairgrounds-golf-club": {
+  "name": "Olde Barnstable Fairgrounds Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "orange-hills-country-club": {
+  "name": "Orange Hills Country Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 6, 7, 10, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "orchards-golf-club": {
+  "name": "Orchards Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "ould-newbury-golf-club": {
+  "name": "Ould Newbury Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "oxford-greens-the-golf-club-course": {
+  "name": "Oxford Greens (The Golf Club Course)",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "oyster-harbors-club": {
+  "name": "Oyster Harbors Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "patterson-club": {
+  "name": "Patterson Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "paul-harney-golf-club": {
+  "name": "Paul Harney Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "peabody-the-meadow-course": {
+  "name": "Peabody (The Meadow Course)",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "pembroke-country-club": {
+  "name": "Pembroke Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "pequabuck-golf-club": {
+  "name": "Pequabuck Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "pequot-golf-club": {
+  "name": "Pequot Golf Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "pine-brook-country-club": {
+  "name": "Pine Brook Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "pine-knoll-executive-golf-course": {
+  "name": "Pine Knoll Executive Golf Course",
+  "state": "ma",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#1 37 vs 86; #4 23 vs 92; #5 27 vs 78; #7 24 vs 72; #15 30 vs 124; #16 35 vs 115; #17 25 vs 85; #18 41 vs 74)",
+  "checked": "2026-11-30"
+ },
+ "pine-meadows-golf-course": {
+  "name": "Pine Meadows Golf Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "pine-ridge-country-club": {
+  "name": "Pine Ridge Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "pine-valley-country-club": {
+  "name": "Pine Valley Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 3, 5, 6, 7, 8, 9",
+  "checked": "2026-11-30"
+ },
+ "pinecrest-golf-club": {
+  "name": "Pinecrest Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "pinehills-golf-club": {
+  "name": "Pinehills Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 8, 9",
+  "checked": "2026-11-30"
+ },
+ "pinehills-golf-club-jones-course": {
+  "name": "Pinehills Golf Club Jones Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "pinehills-golf-club-nicklaus-course": {
+  "name": "Pinehills Golf Club Nicklaus Course",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "pleasant-valley-country-club": {
+  "name": "Pleasant Valley Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "plymouth-country-club": {
+  "name": "Plymouth Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "pocasset-golf-club": {
+  "name": "Pocasset Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "pomperaug-golf-club": {
+  "name": "Pomperaug Golf Club",
+  "state": "ct",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#5 387 vs 171; #7 156 vs 388)",
+  "checked": "2026-11-30"
+ },
+ "ponkapoag-golf-club-course-1": {
+  "name": "Ponkapoag Golf Club (Course 1)",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "ponkapoag-golf-club-course-2": {
+  "name": "Ponkapoag Golf Club (Course 2)",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "ponkapoag-golf-course": {
+  "name": "Ponkapoag Golf Course",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 9, 10, 18",
+  "checked": "2026-11-30"
+ },
+ "poquoy-brook-golf-course": {
+  "name": "Poquoy Brook Golf Course",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 4, 5, 13, 14",
+  "checked": "2026-11-30"
+ },
+ "portland-golf-course": {
+  "name": "Portland Golf Course",
+  "state": "ct",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#7 235 vs 383; #16 146 vs 494; #17 470 vs 190)",
+  "checked": "2026-11-30"
+ },
+ "portland-golf-course-west": {
+  "name": "Portland Golf Course West",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "presidents-golf-course": {
+  "name": "Presidents Golf Course",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "quaboag-country-club": {
+  "name": "Quaboag Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "quail-hollow-country-club": {
+  "name": "Quail Hollow Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "quail-ridge-country-club": {
+  "name": "Quail Ridge Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "quarry-hills-granite-nine-granite-links-golf-club-course": {
+  "name": "Quarry Hills Granite Nine (Granite Links Golf Club Course)",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "quarry-hills-milton-nine-granite-links-golf-club-course": {
+  "name": "Quarry Hills Milton Nine (Granite Links Golf Club Course)",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "quarry-hills-quincy-nine-granite-links-golf-club-course": {
+  "name": "Quarry Hills Quincy Nine (Granite Links Golf Club Course)",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 6, 7, 8, 9",
+  "checked": "2026-11-30"
+ },
+ "quarry-ridge-golf-course": {
+  "name": "Quarry Ridge Golf Course",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 6, 12, 16",
+  "checked": "2026-11-30"
+ },
+ "quarry-view-golf-course": {
+  "name": "Quarry View Golf Course",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "quashnet-valley-country-club": {
+  "name": "Quashnet Valley Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "quinnatisset-country-club": {
+  "name": "Quinnatisset Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "race-brook-country-club": {
+  "name": "Race Brook Country Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 4, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "race-brook-country-club-eighteen-course": {
+  "name": "Race Brook Country Club (Eighteen Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "race-brook-country-club-nine-hole-course": {
+  "name": "Race Brook Country Club (Nine Hole Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "raceway-golf-club": {
+  "name": "Raceway Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "red-farm-golf": {
+  "name": "Red Farm Golf",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "red-tail-golf-club": {
+  "name": "Red Tail Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "redding-country-club": {
+  "name": "Redding Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "reedy-meadow-golf-course": {
+  "name": "Reedy Meadow Golf Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "richter-park": {
+  "name": "Richter Park Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "ridder-farm-golf-country-club": {
+  "name": "Ridder Farm Golf Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "ridge-club": {
+  "name": "Ridge Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "ridgefield-golf-course": {
+  "name": "Ridgefield Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "ridgewood-country-club": {
+  "name": "Ridgewood Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "river-oaks-club-course": {
+  "name": "River Oaks (Club Course)",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17",
+  "checked": "2026-11-30"
+ },
+ "river-ridge-golf-course": {
+  "name": "River Ridge Golf Course",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "rivers-edge-golf-club": {
+  "name": "Rivers Edge Golf Club",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "robert-t-lynch-municipal-brookline-golf-course": {
+  "name": "Robert T Lynch Municipal Brookline Golf Course",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 14",
+  "checked": "2026-11-30"
+ },
+ "rochester-golf-club": {
+  "name": "Rochester Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "rockledge-country-club": {
+  "name": "Rockledge Country Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 3, 4, 5, 8, 11, 12, 13, 14, 15, 16, 17",
+  "checked": "2026-11-30"
+ },
+ "rockrimmon-country-club": {
+  "name": "Rockrimmon Country Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 5",
+  "checked": "2026-11-30"
+ },
+ "rolling-hills-country-club": {
+  "name": "Rolling Hills Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "rolling-meadows-country-club": {
+  "name": "Rolling Meadows Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "round-hill-club": {
+  "name": "Round Hill Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "rowley-country-club": {
+  "name": "Rowley Country Club",
+  "state": "ma",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#8 306 vs 473)",
+  "checked": "2026-11-30"
+ },
+ "royal-crest-country-club": {
+  "name": "Royal Crest Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "sacconnesset-the-golf-club-course": {
+  "name": "Sacconnesset (The Golf Club Course)",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "sagamore-spring-golf-club": {
+  "name": "Sagamore Spring Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "salem-country-club": {
+  "name": "Salem Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "sandwich-hollows-golf-club": {
+  "name": "Sandwich Hollows Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "sandy-burr-country-club": {
+  "name": "Sandy Burr Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 3, 4, 5, 6, 7, 8, 9, 13, 15, 16, 17",
+  "checked": "2026-11-30"
+ },
+ "sankaty-head-golf-club": {
+  "name": "Sankaty Head Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 3, 4, 7, 13",
+  "checked": "2026-11-30"
+ },
+ "sassamon-trace-golf-course": {
+  "name": "Sassamon Trace Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "scituate-country-club": {
+  "name": "Scituate Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "segregansett-country-club": {
+  "name": "Segregansett Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "settlers-crossing-golf-course": {
+  "name": "Settlers Crossing Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "shaker-farms-country-club": {
+  "name": "Shaker Farms Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "shaker-hills-country-club": {
+  "name": "Shaker Hills Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "sharon-country-club": {
+  "name": "Sharon Country Club",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "sharon-country-club-sharon": {
+  "name": "Sharon Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17",
+  "checked": "2026-11-30"
+ },
+ "shennecossett": {
+  "name": "Shennecossett Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "shining-rock-golf-club": {
+  "name": "Shining Rock Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "shorehaven-golf-club": {
+  "name": "Shorehaven Golf Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 15",
+  "checked": "2026-11-30"
+ },
+ "short-beach-golf-course": {
+  "name": "Short Beach Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "shuttle-meadow-country-club": {
+  "name": "Shuttle Meadow Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "siasconset-golf-course": {
+  "name": "Siasconset Golf Course",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 3",
+  "checked": "2026-11-30"
+ },
+ "silo-point-country-club": {
+  "name": "Silo Point Country Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 3, 4, 5, 6, 7, 8",
+  "checked": "2026-11-30"
+ },
+ "silver-spring-country-club": {
+  "name": "Silver Spring Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "silvermine-golf-club-pro-shop-9-course": {
+  "name": "Silvermine Golf Club Pro Shop 9 Course",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "silvermine-golf-club-woods-9-barn-9-course": {
+  "name": "Silvermine Golf Club Woods 9 Barn 9 Course",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "simsbury-farms": {
+  "name": "Simsbury Farms Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "skungamaug-river-golf-club": {
+  "name": "Skungamaug River Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "sleeping-giant-golf-course": {
+  "name": "Sleeping Giant Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "south-shore-country-club": {
+  "name": "South Shore Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "southampton-country-club": {
+  "name": "Southampton Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "southborough-golf-club": {
+  "name": "Southborough Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2",
+  "checked": "2026-11-30"
+ },
+ "southers-marsh-golf-club": {
+  "name": "Southers Marsh Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "southington-country-club": {
+  "name": "Southington Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "southwick-country-club": {
+  "name": "Southwick Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "springfield-country-club": {
+  "name": "Springfield Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "squirrel-run-country-club": {
+  "name": "Squirrel Run Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13",
+  "checked": "2026-11-30"
+ },
+ "st-anne-country-club": {
+  "name": "St Anne Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 11, 12, 13, 14, 15",
+  "checked": "2026-11-30"
+ },
+ "stanley-golf-course-blue-white": {
+  "name": "Stanley Golf Course Blue White",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "stanley-golf-course-red-blue": {
+  "name": "Stanley Golf Course Red Blue",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "stanley-golf-course-white-red": {
+  "name": "Stanley Golf Course White Red",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "stanwich-club": {
+  "name": "Stanwich Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "sterling-farms-golf-course": {
+  "name": "Sterling Farms Golf Course",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 3, 4, 5",
+  "checked": "2026-11-30"
+ },
+ "sterling-national-country-club": {
+  "name": "Sterling National Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "stockbridge-golf-club": {
+  "name": "Stockbridge Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "stone-e-lea-golf-course": {
+  "name": "Stone E Lea Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "stone-meadow-golf": {
+  "name": "Stone Meadow Golf",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "stonington-country-club": {
+  "name": "Stonington Country Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 6, 7, 8, 9",
+  "checked": "2026-11-30"
+ },
+ "stonybrook-golf-course": {
+  "name": "Stonybrook Golf Course",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 9",
+  "checked": "2026-11-30"
+ },
+ "stonybrook-golf-course-southborough": {
+  "name": "Stonybrook Golf Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "stow-acres-country-club-stow-north-course": {
+  "name": "Stow Acres Country Club (Stow North Course)",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "stow-acres-country-club-stow-south-course": {
+  "name": "Stow Acres Country Club (Stow South Course)",
+  "state": "ma",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#7 228 vs 494; #8 331 vs 520; #9 377 vs 212)",
+  "checked": "2026-11-30"
+ },
+ "stowaway-golf-course": {
+  "name": "Stowaway Golf Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "sunset-hill-golf-club": {
+  "name": "Sunset Hill Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "swansea-country-club": {
+  "name": "Swansea Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "swansea-country-club-par-3-course": {
+  "name": "Swansea Country Club Par 3 Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "swanson-meadows-golf-course": {
+  "name": "Swanson Meadows Golf Course",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 6",
+  "checked": "2026-11-30"
+ },
+ "taconic-golf-club": {
+  "name": "Taconic Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "tallwood-country-club": {
+  "name": "Tallwood Country Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10",
+  "checked": "2026-11-30"
+ },
+ "tamarack-country-club": {
+  "name": "Tamarack Country Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 3, 6, 7, 12, 13, 18",
+  "checked": "2026-11-30"
+ },
+ "tashua-knolls": {
+  "name": "Tashua Knolls Golf Course",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "tashua-knolls-golf-club-tashua-glen": {
+  "name": "Tashua Knolls Golf Club Tashua Glen",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "tatnuck-country-club": {
+  "name": "Tatnuck Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "tedesco-country-club": {
+  "name": "Tedesco Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "tekoa-country-club": {
+  "name": "Tekoa Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "templewood-golf-course": {
+  "name": "Templewood Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "the-back-nine-club": {
+  "name": "The Back Nine Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "the-blandford-golf-tennis-club": {
+  "name": "The Blandford Golf Tennis Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "the-brookside-club": {
+  "name": "The Brookside Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 14",
+  "checked": "2026-11-30"
+ },
+ "the-cape-club": {
+  "name": "The Cape Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "the-cape-club-of-sharon": {
+  "name": "The Cape Club Of Sharon",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "the-country-club-of-greenfield": {
+  "name": "The Country Club Of Greenfield",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "the-farms-country-club": {
+  "name": "The Farms Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "the-haven-country-club": {
+  "name": "The Haven Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "the-kittansett-club": {
+  "name": "The Kittansett Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "the-new-england-country-club": {
+  "name": "The New England Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "the-orchards-golf-course": {
+  "name": "The Orchards Golf Course",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 5, 6, 7, 8, 9",
+  "checked": "2026-11-30"
+ },
+ "the-ranch-golf-club": {
+  "name": "The Ranch Golf Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "the-royal-ancient-chappaquiddick-links": {
+  "name": "The Royal Ancient Chappaquiddick Links",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "the-vue": {
+  "name": "The Vue",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "the-woods-of-westminster": {
+  "name": "The Woods Of Westminster",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "thomas-memorial-golf-country-club": {
+  "name": "Thomas Memorial Golf Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "thomson-country-club": {
+  "name": "Thomson Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 12, 13, 14",
+  "checked": "2026-11-30"
+ },
+ "thorny-lea-golf-club": {
+  "name": "Thorny Lea Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "timberlin": {
+  "name": "Timberlin Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "topstone-golf-course": {
+  "name": "Topstone Golf Course",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "torrington-country-club": {
+  "name": "Torrington Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "tpc-boston": {
+  "name": "Tpc Boston",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "tpc-river-highlands": {
+  "name": "TPC River Highlands",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "trull-brook-golf-course": {
+  "name": "Trull Brook Golf Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "tumble-brook-country-club-blue-nine": {
+  "name": "Tumble Brook Country Club Blue Nine",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "tumble-brook-country-club-green-nine": {
+  "name": "Tumble Brook Country Club Green Nine",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "tumble-brook-country-club-red-nine": {
+  "name": "Tumble Brook Country Club Red Nine",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "tunxis-country-club-green-course": {
+  "name": "Tunxis Country Club (Green Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "tunxis-country-club-red-course": {
+  "name": "Tunxis Country Club (Red Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "tunxis-country-club-white-course": {
+  "name": "Tunxis Country Club (White Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "turner-hill-golf-racquet-club": {
+  "name": "Turner Hill Golf Racquet Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "twin-brooks-golf-course": {
+  "name": "Twin Brooks Golf Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "twin-hills-country-club": {
+  "name": "Twin Hills Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "twin-hills-country-club-longmeadow": {
+  "name": "Twin Hills Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 3, 4, 7, 8",
+  "checked": "2026-11-30"
+ },
+ "twin-lakes-golf-course": {
+  "name": "Twin Lakes Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "twin-springs-golf-course": {
+  "name": "Twin Springs Golf Course",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 5, 6, 7, 8, 9",
+  "checked": "2026-11-30"
+ },
+ "tyngsboro-country-club": {
+  "name": "Tyngsboro Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "tyngsboro-country-club-tyngsborough": {
+  "name": "Tyngsboro Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "unicorn-golf-course": {
+  "name": "Unicorn Golf Course",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 4, 5, 7, 8",
+  "checked": "2026-11-30"
+ },
+ "vesper-country-club": {
+  "name": "Vesper Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 6",
+  "checked": "2026-11-30"
+ },
+ "veterans-memorial-golf-course": {
+  "name": "Veterans Memorial Golf Course",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 3, 4, 5, 8",
+  "checked": "2026-11-30"
+ },
+ "village-links-golf-club": {
+  "name": "Village Links Golf Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "vineyard-golf-club": {
+  "name": "Vineyard Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "vineyard-valley-golf-club": {
+  "name": "Vineyard Valley Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "wachusett-country-club": {
+  "name": "Wachusett Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "wahconah-country-club": {
+  "name": "Wahconah Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "wallingford-country-club": {
+  "name": "Wallingford Country Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "walpole-country-club": {
+  "name": "Walpole Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "wampanoag-country-club": {
+  "name": "Wampanoag Country Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "wampanoag-golf-course": {
+  "name": "Wampanoag Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "watertown-golf-club": {
+  "name": "Watertown Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "waubeeka-golf-links": {
+  "name": "Waubeeka Golf Links",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "waverly-oaks-golf-club": {
+  "name": "Waverly Oaks Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 4, 5, 6, 8, 9",
+  "checked": "2026-11-30"
+ },
+ "wayland-country-club": {
+  "name": "Wayland Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "weathervane-golf-club": {
+  "name": "Weathervane Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 7",
+  "checked": "2026-11-30"
+ },
+ "wedgewood-pines-country-club": {
+  "name": "Wedgewood Pines Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 4, 10, 14, 18",
+  "checked": "2026-11-30"
+ },
+ "wee-burn-country-club": {
+  "name": "Wee Burn Country Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 3, 12, 15",
+  "checked": "2026-11-30"
+ },
+ "wellesley-college-nehoiden-golf-club-course": {
+  "name": "Wellesley College (Nehoiden Golf Club Course)",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "wellesley-country-club": {
+  "name": "Wellesley Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "wenham-country-club": {
+  "name": "Wenham Country Club",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "wentworth-hills-golf-country-club-semi-private": {
+  "name": "Wentworth Hills Golf Country Club Semi Private",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-11-30"
+ },
+ "west-bridgewater-country-club": {
+  "name": "West Bridgewater Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "westborough-country-club": {
+  "name": "Westborough Country Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 5",
+  "checked": "2026-11-30"
+ },
+ "western-hills-golf-course": {
+  "name": "Western Hills Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "westminster-country-club": {
+  "name": "Westminster Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "weston-golf-club": {
+  "name": "Weston Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16",
+  "checked": "2026-11-30"
+ },
+ "westover-golf-club": {
+  "name": "Westover Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "westwoods-golf-club": {
+  "name": "Westwoods Golf Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "wethersfield-country-club": {
+  "name": "Wethersfield Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "wheeler-family-traditions-golf-club": {
+  "name": "Wheeler Family Traditions Golf Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 5, 6, 9, 10, 11, 12, 13, 14, 15, 18",
+  "checked": "2026-11-30"
+ },
+ "white-cliffs-country-club": {
+  "name": "White Cliffs Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "whitney-farms-chris-bargas-golf-club-course": {
+  "name": "Whitney Farms (Chris Bargas Golf Club Course)",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "wianno-club": {
+  "name": "Wianno Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 4, 5, 6",
+  "checked": "2026-11-30"
+ },
+ "widows-walk-golf-course": {
+  "name": "Widows Walk Golf Course",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "william-j-devine-franklin-park-golf-course": {
+  "name": "William J Devine Franklin Park Golf Course",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "willow-brook-golf-course": {
+  "name": "Willow Brook Golf Course",
+  "state": "ct",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "willowbend-country-club-bay-nine": {
+  "name": "Willowbend Country Club Bay Nine",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "willowbend-country-club-bend-nine": {
+  "name": "Willowbend Country Club Bend Nine",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 8, 9",
+  "checked": "2026-11-30"
+ },
+ "willowbend-country-club-bog-nine": {
+  "name": "Willowbend Country Club Bog Nine",
+  "state": "ma",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-11-30"
+ },
+ "winchester-country-club": {
+  "name": "Winchester Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "windham-golf-course": {
+  "name": "Windham Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "winthrop-golf-club": {
+  "name": "Winthrop Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "wintonbury-hills": {
+  "name": "Wintonbury Hills Golf Course",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "woburn-country-club": {
+  "name": "Woburn Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "wollaston-golf-club": {
+  "name": "Wollaston Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 11, 12, 13",
+  "checked": "2026-11-30"
+ },
+ "woodhaven-country-club": {
+  "name": "Woodhaven Country Club",
+  "state": "ct",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "woodland-golf-club": {
+  "name": "Woodland Golf Club",
+  "state": "ma",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 5, 6, 7, 8, 9",
+  "checked": "2026-11-30"
+ },
+ "woods-hole-golf-club": {
+  "name": "Woods Hole Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "woodstock-golf-course": {
+  "name": "Woodstock Golf Course",
+  "state": "ct",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#3 195 vs 305)",
+  "checked": "2026-11-30"
+ },
+ "woodway-country-club": {
+  "name": "Woodway Country Club",
+  "state": "ct",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 11, 12, 13, 16",
+  "checked": "2026-11-30"
+ },
+ "worcester-country-club": {
+  "name": "Worcester Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "worthington-golf-club": {
+  "name": "Worthington Golf Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "wyantenuck-country-club": {
+  "name": "Wyantenuck Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "wyckoff-country-club": {
+  "name": "Wyckoff Country Club",
+  "state": "ma",
+  "map": true,
+  "checked": "2026-11-30"
+ },
+ "wyndhurst-manor-club-the-golf-club-course": {
+  "name": "Wyndhurst Manor Club (The Golf Club Course)",
+  "state": "ma",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#14 253 vs 168)",
+  "checked": "2026-11-30"
+ }
+}
