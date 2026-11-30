@@ -1,5 +1,6 @@
+import { Image as ExpoImage, type ImageSource } from 'expo-image';
 import { useId } from 'react';
-import { Image, View, type ImageSourcePropType, type ViewStyle } from 'react-native';
+import { Image, View, type ImageSourcePropType, type ImageStyle, type ViewStyle } from 'react-native';
 import Svg, { Circle, ClipPath, Defs, G, Image as SvgImage, LinearGradient, Path, Stop, Text as SvgText, TextPath } from 'react-native-svg';
 
 import type { CollectibleItem, Tier } from '@/domain/types';
@@ -8,17 +9,38 @@ import { fonts } from '@/theme';
 
 import badgeLayouts from './badges.json';
 import frames from './frames.json';
-import { artKeys, courseEngravingKeys, courseHeroKeys, firstArt, getArt } from './index';
+import { artKeys, courseEngravingKeys, courseHeroKeys, firstArt, getArt, useArtRevision, type ArtHit } from './index';
 import { BadgeArt, CollectibleArt, EmblemMark, EngravingStrip, Landscape, RIMS, ringPaths, TreeMark } from './placeholders';
 
 export { courseEngravingKeys, courseHeroKeys };
 
-/** Landscape: first painted PNG found in `artKeys` (e.g. course override → region), else the vector scene. */
+/**
+ * A downloaded painting (an uploaded course hero): cached on disk after the first view, with the bundled fallback
+ * (e.g. the region hero) showing while it loads or when there's no connection.
+ */
+export function RemoteArt({ hit, size = 'full', style }: { hit: ArtHit; size?: 'full' | 'thumb'; style?: ImageStyle }) {
+  return (
+    <ExpoImage
+      // Remote art is always { uri }; the placeholder is a bundled require() (a number).
+      source={(size === 'thumb' ? hit.thumb : hit.src) as ImageSource}
+      placeholder={hit.placeholder as number | undefined}
+      placeholderContentFit="cover"
+      contentFit="cover"
+      cachePolicy="disk"
+      transition={200}
+      style={style}
+    />
+  );
+}
+
+/** Landscape: first painting found in `artKeys` (e.g. course hero → region), else the vector scene. */
 export function SceneImage({ artKeys: keys, seed, style }: { artKeys?: string | string[]; seed: string; style?: ViewStyle }) {
+  useArtRevision();
   const hit = keys ? firstArt(Array.isArray(keys) ? keys : [keys]) : undefined;
+  const fill = { width: '100%', height: '100%' } as const;
   return (
     <View style={[{ overflow: 'hidden' }, style]}>
-      {hit ? <Image source={hit.src} style={{ width: '100%', height: '100%' }} resizeMode="cover" /> : <Landscape seed={seed} />}
+      {!hit ? <Landscape seed={seed} /> : hit.remote ? <RemoteArt hit={hit} style={fill} /> : <Image source={hit.src} style={fill} resizeMode="cover" />}
     </View>
   );
 }

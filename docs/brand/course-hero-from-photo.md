@@ -42,7 +42,7 @@ People, golf carts, cars, signs, text, logos, flags with writing, yardage marker
 
 ## After you get the image
 
-Send it to Claude with the course name (or save it yourself as `assets/art/courses/<course-id>/hero.png` and run `npm run art:sync`). The course page uses it right away, and every other course keeps its region's painting.
+Send it to Claude with the course name (or run `npm run art:upload -- <course-id> <painting>` yourself). It's uploaded to Supabase Storage and phones show it on their next launch, with no app build or update; every other course keeps its region's painting.
 
 **Quick check before using it:**
 - [ ] Someone who plays the course would recognize the hole.

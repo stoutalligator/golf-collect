@@ -4,7 +4,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import { courseHeroKeys, firstArt } from '@/art';
+import { courseHeroKeys, firstArt, useArtRevision } from '@/art';
 import { Collectible, CourseScene } from '@/art/components';
 import { Icon } from '@/components/icons';
 import { Animated, enterItem, popIn, Tap } from '@/components/motion';
@@ -63,6 +63,7 @@ export default function CourseDetail() {
   const data = useAppData();
   const pull = usePullToRefresh();
   const { course, loading } = useCourse(id);
+  useArtRevision(); // re-render when uploaded heroes arrive (the hero lookup below)
   if (loading) return <Loading label="Loading course…" />;
   if (!course) return <Empty title="Course not found" body="It may have been removed." />;
 

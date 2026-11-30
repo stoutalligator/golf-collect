@@ -1,6 +1,21 @@
 # Course-specific art: where to store it
 
-**Status:** open, revisit when we have ~10 course heroes (noted 2026-11-26). Today there's **one**: Connecticut National.
+**Status:** done 2026-11-30 (option A). All course heroes (16 courses, 17 files) moved to Supabase Storage; none are bundled any more. The rest of this page is the original analysis, kept for the reasoning.
+
+## How it works now
+
+| Piece | What it does |
+|---|---|
+| `course-art` bucket (public) | `heroes/<course id>/v<n>.jpg` (1290 × 860, ~190 KB) and `v<n>-thumb.jpg` (600 × 400, ~40 KB). Versioned paths: a repaint gets a new URL, old versions are deleted. |
+| `art-sources` bucket (private) | The original painting (`<course id>/v<n>.<ext>`) and, with `--credit`, a `v<n>.json` recording the source photo's permission. Service role only. |
+| `course_art` table | One row per course and kind (`hero` for now): version and paths. Readable by everyone, written only by the service role. Migrations `20261130002000_course_art.sql`, `20261130002100_service_role_grants.sql`. |
+| `src/art/remote-art.json` | The repo's record of what's uploaded (id → version). Shipped with the app, so it knows the URLs with no connection. |
+| `npm run art:upload -- <id> <file> [--credit "…"]` | Sizes (`scripts/art/size-hero.py`, strips metadata), uploads both sizes and the original, upserts the row, removes old versions, updates `remote-art.json`. `--bundled` moves any hero still in `assets/art/courses/`. |
+| `npm run art:next` | Played courses (real rounds, test accounts excluded) with no hero yet, most players first. |
+| App (`src/art/remote.ts`) | Knows heroes from `remote-art.json` → the list cached from the last launch → the `course_art` rows read with the course index. `getArt`/`firstArt` resolve `courses/<id>/hero` to the remote image; `RemoteArt` shows it with expo-image (disk cache, region hero as placeholder). Cards use the thumbnail. After loading, heroes for the active round, home course, recent rounds, saved and scheduled courses are downloaded ahead. |
+
+`heroFrom` in `art-overrides.json` still works (e.g. Tumble Brook's three nines share one upload).
+
 
 ## How it works today
 

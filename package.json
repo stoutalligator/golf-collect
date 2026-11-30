@@ -57,6 +57,8 @@
     "test": "node scripts/vitest.mjs run",
     "art:prompts": "node scripts/art/art.mjs prompts",
     "art:sync": "node scripts/art/art.mjs sync",
+    "art:upload": "node --env-file=.env scripts/art/upload-hero.mjs",
+    "art:next": "node --env-file=.env scripts/art/paint-next.mjs",
     "screens": "node scripts/screens.mjs",
     "art:specs": "node scripts/art/art.mjs prompts && python scripts/art/gen-specs.py",
     "update": "npx -y eas-cli@latest update --channel production --environment production",

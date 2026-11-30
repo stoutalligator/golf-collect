@@ -1,7 +1,8 @@
 import { router } from 'expo-router';
 import { Image, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { courseHeroKeys, firstArt } from '@/art';
+import { courseHeroKeys, firstArt, useArtRevision } from '@/art';
+import { RemoteArt } from '@/art/components';
 import { hashString, Landscape } from '@/art/placeholders';
 import { Icon } from '@/components/icons';
 import { Tap } from '@/components/motion';
@@ -18,6 +19,7 @@ import { colors, fonts, radius, space, themed, type } from '@/theme';
  * (seeded by id) of a larger render: rows look distinct without implying course-specific art.
  */
 export function CourseThumb({ course, style }: { course?: { id: string; region: string }; style?: StyleProp<ViewStyle> }) {
+  useArtRevision();
   if (!course) {
     return (
       <View style={[styles.thumb, style]}>
@@ -26,6 +28,14 @@ export function CourseThumb({ course, style }: { course?: { id: string; region: 
     );
   }
   const hit = firstArt(courseHeroKeys(course));
+  // The course's own (uploaded) painting: shown whole, from the small copy.
+  if (hit?.remote) {
+    return (
+      <View style={[styles.thumb, style]}>
+        <RemoteArt hit={hit} size="thumb" style={{ width: '100%', height: '100%' }} />
+      </View>
+    );
+  }
   const h = hashString(course.id);
   const zoom = 1.6;
   // Offsets within the overflow: −(zoom−1) .. 0 of the box, on both axes.

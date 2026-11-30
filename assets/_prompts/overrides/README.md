@@ -2,7 +2,7 @@
 
 Every course shows its **region's** painted hero until it gets its own. This is how to give a course a hero painted from what it really looks like: a photo guides the layout and landmarks, and the region hero sets the style, so the course looks like itself but still belongs in the same set.
 
-**Where it shows:** the top of the course page (full width and edge to edge: the status bar and the back and save buttons sit over its top, and its bottom fades into the page above the course name), the course's round cards on Home and in the feed (a thin strip from the middle band), and list thumbnails. The app uses `assets/art/courses/<course-id>/hero.png` as soon as that file exists and has been synced; until then it falls back to the region hero.
+**Where it shows:** the top of the course page (full width and edge to edge: the status bar and the back and save buttons sit over its top, and its bottom fades into the page above the course name), the course's round cards on Home and in the feed (a thin strip from the middle band), and list thumbnails. Course heroes aren't bundled: once uploaded with `npm run art:upload` the app downloads it (and caches it on the phone); until then it falls back to the region hero.
 
 ## What you need
 
@@ -10,7 +10,7 @@ Every course shows its **region's** painted hero until it gets its own. This is 
 |---|---|
 | **Reference photo** | One photo of the course's signature view (see below). Saved in `assets/_refs/courses/<course-id>/`, which git ignores. |
 | **Style reference** | The region hero, e.g. `assets/art/regions/new-england/hero.png`. Always attach it, so every course hero matches. |
-| **Output** | `assets/art/courses/<course-id>/hero.png`, 1290 × 860 PNG (3:2), opaque |
+| **Output** | 1290 × 860 (3:2), opaque, any of PNG/JPEG/WebP; uploaded with `npm run art:upload` (not saved in `assets/art/`) |
 | **Generate at** | 1536 × 1024 (any 3:2), then downscale to 1290 × 860 without cropping |
 
 ### Choosing the photo
@@ -34,8 +34,8 @@ Every course shows its **region's** painted hero until it gets its own. This is 
 4. **Compile:** `npm run art:prompts`, then open `assets/_prompts/compiled/overrides/<course-id>.md`.
 5. **Generate:** paste the prompt into the image tool and attach **both** images in this order: (1) the course photo, (2) the region hero. Ask for 3:2 landscape.
 6. **Check** it against the list below, and iterate (tips below) until it passes.
-7. **Save** it as `assets/art/courses/<course-id>/hero.png` (lowercase, `.png`, 1290 × 860).
-8. **Sync:** `npm run art:sync`, then open `/course/<course-id>` in the app and look at the course page and a round card from that course.
+7. **Upload:** `npm run art:upload -- <course-id> <file>` (add `--credit "…"` to record the source photo's permission privately). It's cropped to 1290 × 860 with a 600 × 400 thumbnail.
+8. **Check:** open `/course/<course-id>` in the app and look at the course page and a round card from that course.
 
 ## The prompt, line by line
 

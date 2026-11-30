@@ -1,0 +1,90 @@
+{
+  "_readme": "Course heroes served from Supabase Storage (bucket course-art). Written by `npm run art:upload`; do not edit by hand. The app builds each URL from the id and version, and also reads the course_art table at launch so heroes uploaded after this build still show.",
+  "heroes": {
+    "chicopee-country-club": {
+      "version": 1,
+      "width": 1290,
+      "height": 860
+    },
+    "cold-spring-country-club": {
+      "version": 1,
+      "width": 1290,
+      "height": 860
+    },
+    "connecticut-national-golf-club": {
+      "version": 1,
+      "width": 1290,
+      "height": 860
+    },
+    "edgewood-golf-course": {
+      "version": 1,
+      "width": 1290,
+      "height": 860
+    },
+    "fairview-farm-golf-course": {
+      "version": 1,
+      "width": 1290,
+      "height": 860
+    },
+    "fox-run-golf-club": {
+      "version": 1,
+      "width": 1290,
+      "height": 860
+    },
+    "franconia-golf-course": {
+      "version": 1,
+      "width": 1290,
+      "height": 860
+    },
+    "grassmere-country-club": {
+      "version": 1,
+      "width": 1290,
+      "height": 860
+    },
+    "heritage-country-club": {
+      "version": 1,
+      "width": 1290,
+      "height": 860
+    },
+    "keney-park": {
+      "version": 1,
+      "width": 1290,
+      "height": 860
+    },
+    "mill-valley-country-club": {
+      "version": 1,
+      "width": 1290,
+      "height": 860
+    },
+    "quaboag-country-club": {
+      "version": 1,
+      "width": 1290,
+      "height": 860
+    },
+    "rockledge-country-club": {
+      "version": 1,
+      "width": 1290,
+      "height": 860
+    },
+    "ticonderoga-golf-course": {
+      "version": 1,
+      "width": 1290,
+      "height": 860
+    },
+    "tpc-river-highlands": {
+      "version": 1,
+      "width": 1290,
+      "height": 860
+    },
+    "tumble-brook-country-club-blue-nine": {
+      "version": 1,
+      "width": 1290,
+      "height": 860
+    },
+    "wintonbury-hills": {
+      "version": 1,
+      "width": 1290,
+      "height": 860
+    }
+  }
+}
