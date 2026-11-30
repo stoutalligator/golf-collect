@@ -1,6 +1,6 @@
 {
   "_attribution": "© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution",
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "state": "ME",
   "courses": [
     {
@@ -116,7 +116,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/c0d253a4-7b01-4759-b09e-9dab3296291e",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -340,7 +340,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/ecfc2935-7fe6-4bca-b925-18715b7fcc02",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -585,7 +585,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/c02a0945-1107-4e5b-8597-36989d8834e1",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -769,7 +769,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/0ef194d2-e737-464a-98a3-a69131bbfb1f",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -904,7 +904,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/35aff6b6-eed7-4ebb-8a70-01ee90a064e2",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -1039,7 +1039,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/c6a0680c-d41a-48ff-b60f-cb7fcea370f2",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -1292,7 +1292,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/1f934fd6-cbff-46e7-8cfe-020f2e44b3e7",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -1560,7 +1560,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/052a3252-7623-4c70-a7cc-12135cf1c22c",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -1820,7 +1820,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/3ccb5861-2b28-42b8-a15a-8dda9c37fc01",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -1920,7 +1920,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/871f782c-a042-4c70-82d6-3b748b71a80d",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -2019,7 +2019,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/7b040660-fee3-4092-86c6-ec9b722919a6",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -2294,7 +2294,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/2138c6b0-26ad-48f6-a2af-9df2a01eb23f",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -2527,7 +2527,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/84e5d11f-2256-4c84-aa6c-7b911be9b728",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -2643,7 +2643,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/b7fda046-5f02-4f0f-834c-fb6c8aa63b19",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -2831,7 +2831,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/2230f73b-9759-49ef-ac43-ff7ba8e665a7",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -3064,7 +3064,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/81139dc0-2abd-4742-bc26-433b14c9fce6",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -3163,7 +3163,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/ab475e66-b02c-4769-b1b0-8c814ca5b18c",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -3263,7 +3263,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/1d1ac1f7-9389-4024-963e-e21ca5fe1f0b",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -3363,7 +3363,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/6f46ca56-a3ee-4ad9-a954-6f8967c4e07a",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -3462,7 +3462,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/9ef92e14-c492-4e4b-8859-f13004352b7b",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -3596,7 +3596,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/8ab84add-bbdb-4c5e-aa3d-f306a2c24b52",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -3694,7 +3694,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/30cc2d56-886d-456f-8338-28ee002fafa7",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -3826,7 +3826,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/96c32fac-2f71-4c4c-8b50-2eaddacf1807",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -4042,7 +4042,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/17309e89-9649-4153-b7cc-7f8b73e3da29",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -4244,7 +4244,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/49cf8267-5c7c-4b64-8ec2-cc205dc452fc",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -4474,7 +4474,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/f2422d73-020a-4c26-839c-6b73f907fd51",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -4593,7 +4593,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/5e66754f-8ee2-4ad4-bea2-17fd3d32c307",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -4845,7 +4845,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/98512a00-17ff-4c59-b308-9b9d7885db8c",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -4939,7 +4939,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/8f72c30c-591b-4c9b-806a-cfad6c9897c8",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -5063,7 +5063,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/f38a0059-16a9-40b7-8ef7-51d8817c2c8d",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -5162,7 +5162,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/4ca123ef-6d3f-49f7-b066-deb01f8f32c0",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -5327,7 +5327,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/ad310437-9145-425b-90bc-cdc3573f9914",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -5426,7 +5426,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/9f1bd8a7-2572-442b-8b0c-0b26f3d74a11",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -5544,7 +5544,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/3cc8c641-7633-4370-8dbc-725d91d06cee",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -5667,7 +5667,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/2471e045-106f-4c27-8e13-ce8fdff639f0",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -5770,7 +5770,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/4b3f0deb-ef77-433b-93a6-3b41ad6aeee8",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -6049,7 +6049,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/ed654394-b9a1-45b3-8e22-42a08e4e6c4b",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -6201,7 +6201,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/8439c8e4-b800-469f-a728-f46a4bfaa85e",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -6356,7 +6356,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/4a8c6e46-aadc-4bf3-8451-297c5ef6241a",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -6454,7 +6454,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/5a049fe8-11ee-4090-933e-9340b344c17c",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -6560,7 +6560,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/3fd39286-80a7-4756-ac44-6a9f4a7304f3",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -6738,7 +6738,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/6702a4c2-2bee-4b5a-b24c-141b818eb32c",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -6855,7 +6855,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/5b7718f4-094d-49a7-b332-761256378800",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -6943,7 +6943,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/d12abdb3-7421-4092-8712-290ade60ae4c",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -7145,7 +7145,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/6805a49d-26f6-49a8-aa4b-1a9d42e6cfdd",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -7250,7 +7250,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/cccc9b5a-b23d-4e53-8dc7-fc107f3e053b",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -7504,7 +7504,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/10519753-5a45-4d1a-8d93-2155bd25daa3",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -7656,7 +7656,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/2bddd425-90ac-4f1c-852a-12664a935e87",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -7754,7 +7754,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/a42054f4-68e2-440c-9d57-8c748a113067",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -7877,7 +7877,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/301fec18-0c8b-482b-a1be-9c2a99146cd0",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -7982,7 +7982,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/418adb8c-6649-4e90-a94a-f844be98c4a2",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -8113,7 +8113,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/433023db-16cc-4c78-9483-fdba827aef7f",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -8208,7 +8208,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/67991892-b284-465f-b354-1b37f6610e6d",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -8411,7 +8411,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/6b3f8579-b773-44d2-8af0-5f33c10ba953",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -8665,7 +8665,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/b8c8b280-5dd9-41c8-8672-9456f99bafc3",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -8788,7 +8788,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/63a991be-ecdd-4edb-bff7-1c17592e75f0",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -8894,7 +8894,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/ef43287b-9457-4da8-adf5-a6122085164b",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -8991,7 +8991,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/48bf3334-6002-434d-b121-7e3cbc76e8a2",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -9155,7 +9155,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/06eb8706-e59f-40ab-afac-b976ccb55e5a",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -9320,7 +9320,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/b5b9c63c-75e0-4d0b-ad64-fe7ee1d18547",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -9483,7 +9483,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/294fc228-2e22-4cf4-8e8b-8480a38f0fee",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -9735,7 +9735,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/360dd6b4-16f7-4269-ba4d-6fccb7769ce0",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -9862,7 +9862,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/0c1e37d4-1256-41aa-bd57-ca12bd3851c7",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -10066,7 +10066,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/aa1da9ad-e8ad-492d-a9d1-60ece86856a7",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -10174,7 +10174,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/86372c6e-29c9-4dc0-9bb2-09e16a1c8526",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -10282,7 +10282,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/0db86c16-4cbc-4086-b8f3-0996bb717cc0",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -10371,7 +10371,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/2551601f-fa79-4090-8666-9e7d9b87e2fa",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -10625,7 +10625,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/3bf6b99b-8ede-4f70-a19e-c9326425b7df",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -10882,7 +10882,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/9ec70cd0-fcbb-4e8d-b4db-6e5c2ac54976",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -11115,7 +11115,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/c119f16c-722a-46c4-bd39-5969a46d8ef0",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -11295,7 +11295,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/aa377137-e915-4e9f-ba39-2e96c7b1534c",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -11400,7 +11400,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/5622470d-9dfb-4403-a129-155522e3b5e2",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -11542,7 +11542,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/855f180b-a35d-4029-9829-e41167b3eafa",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -11646,7 +11646,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/7b208a85-cf01-4d5d-8800-37e564edf4eb",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -11881,7 +11881,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/8a55effc-9b4c-4c7d-955f-40687a35ad19",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -12136,7 +12136,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/91ccb732-3b55-4b58-acc1-3fb09657290a",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -12232,7 +12232,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/46fff9ce-29a6-4043-b4cf-abe92455b6fe",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -12467,7 +12467,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/27827199-3944-40b8-9873-36d1efd8eb5f",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -12689,7 +12689,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/54fe1893-2646-43d8-bee5-0cd6922dd1d3",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -12840,7 +12840,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/eb505a04-45aa-49e6-8d7a-51ebe1859a38",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -13047,7 +13047,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/b983b006-590c-40ab-9d53-df3c43876be2",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -13373,7 +13373,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/268a3611-5983-408e-b56d-e3c6cf90f95b",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -13548,7 +13548,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/c71df89b-3271-464b-9802-ba0973a1d060",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -13699,7 +13699,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/a966bd06-9ce5-4dc1-b54c-c14935827a29",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -13831,7 +13831,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/8949447e-3bac-4ed0-85ac-29dc60d59af9",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -14087,7 +14087,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/72255b28-c9a1-4eb6-8628-79a3ed763f76",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -14341,7 +14341,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/3af4f885-ad76-4ad9-aadd-54dd8ead53a9",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -14455,7 +14455,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/639b4ea0-95fd-416e-bbfc-2cfc98325b89",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -14711,7 +14711,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/09c627a7-4ae9-4558-8c3f-6c43b6885cd0",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -14808,7 +14808,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/17675aca-c0f6-47d5-ae26-bd0416568b6b",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -14985,7 +14985,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/e368e851-bc6a-4fea-8ae1-b05bb1d13b11",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -15229,7 +15229,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/7cdca313-51b2-42bd-a476-96f48dc33930",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -15342,7 +15342,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/a0b94de8-aac6-42ad-a368-7e2ac616e3e2",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -15459,7 +15459,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/3d37d76d-e069-4cc5-9d77-d3cec27cf860",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -15570,7 +15570,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/2d3b3205-34ca-46ee-9244-db9bc9c20a04",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -15698,7 +15698,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/b2b9dfaf-33be-4347-b9e8-fcb14046d772",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -15834,7 +15834,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/9661bf7c-56f4-4f97-8857-158bae289763",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -15921,7 +15921,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/c5ebf32c-e89f-45d4-8f5d-68ba73f24978",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -16141,7 +16141,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/fca8b8e8-2a02-47ee-bdb8-3f982fd3b481",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -16319,7 +16319,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/ab23952d-2586-46aa-98dc-7e8a5f85c8d1",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -16418,7 +16418,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/c113259f-957d-4471-8603-4a8e6a6ff1b9",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -16553,7 +16553,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/0cdc31f7-c5f3-4230-a8f6-f1e4a2fcbbfe",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -16837,7 +16837,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/cda2f19f-d08a-4ac5-a4a3-06eceaf2abad",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -17121,7 +17121,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/efa7cd11-44dc-4b96-944b-8ab803888a36",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -17208,7 +17208,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/89228bea-9bb5-43b0-9295-b66cdb096981",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -17462,7 +17462,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/ca57ae08-ca7c-45d6-86b2-5359419c8667",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -17552,7 +17552,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/677d9502-e2fd-4abd-a30c-ae174678e9fa",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -17786,7 +17786,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/c88fe081-b730-42c7-a500-908d622aedb0",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -18080,7 +18080,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/6a4f1f4b-53f3-476c-89f1-98defb898f0f",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -18293,7 +18293,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/d36fa043-4d51-4f1d-925d-b466c8d25dde",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -18430,7 +18430,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/bd67186e-a4bd-4e8d-a742-e6d5fa84c57a",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -18593,7 +18593,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/ae4016d4-868d-4215-9db6-eb608d352f22",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -18860,7 +18860,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/3a3008cf-3c38-4291-a206-9dbfe1e67652",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -19028,7 +19028,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/c093a5ed-09dd-4416-aa81-a5987997c5a2",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -19167,7 +19167,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/17542cc2-e122-4e8d-8268-c07325fe378e",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -19253,7 +19253,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/814d020c-b95e-4437-8aa4-bb263bda87df",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -19476,7 +19476,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/a19fa38e-82e9-418e-9be1-3e3a4198187f",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -19564,7 +19564,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/69dfb2a9-bac1-484d-bc45-b791180bcdc1",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -19907,7 +19907,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/ddc13321-eac5-409c-91ad-c4a12a361ace",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -20141,7 +20141,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/95c3a977-105c-4ad0-ad83-3a87a0c60723",
-            "checked": "2026-11-29",
+            "checked": "2026-11-30",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],

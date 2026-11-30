@@ -123,6 +123,9 @@ async function buildState(state) {
     const lat = d.lat ?? entry.latitude;
     const lng = d.lng ?? entry.longitude;
     if (typeof lat !== 'number' || typeof lng !== 'number') return skip('no location (coordinates)');
+    // NY and VT meet Québec along the 45th parallel: north of it is Canada, even with no Canadian address on file
+    // (e.g. Club de Golf St-Anicet, listed under NY with only a street address).
+    if ((state === 'NY' || state === 'VT') && lat > 45.01) return skip('outside the US (north of the border at the 45th parallel)');
     notes.push('Access type from the OpenGolfAPI listing; not yet confirmed.');
     const name = displayName(d.course_name ?? entry.name);
     const course = {
