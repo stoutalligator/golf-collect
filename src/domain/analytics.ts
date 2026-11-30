@@ -72,6 +72,54 @@ export function handicapIndex(differentials: number[]): number | null {
   return Math.round(Math.min(54, index) * 10) / 10;
 }
 
+export interface HandicapPoint {
+  roundId: string;
+  date: string;
+  index: number;
+}
+
+/** Your index after each rated round (differentials oldest first), from the first round that gives one (WHS needs 3). */
+export function handicapHistory(diffs: { roundId: string; date: string; value: number }[]): HandicapPoint[] {
+  const out: HandicapPoint[] = [];
+  for (let i = 0; i < diffs.length; i++) {
+    const index = handicapIndex(diffs.slice(0, i + 1).map((d) => d.value));
+    if (index !== null) out.push({ roundId: diffs[i].roundId, date: diffs[i].date, index });
+  }
+  return out;
+}
+
+export interface HandicapProjection {
+  /** Rounds ahead. */
+  rounds: number;
+  /** Projected index, and a likely range around it. */
+  index: number;
+  low: number;
+  high: number;
+  /** Trend per round (negative = improving). */
+  perRound: number;
+}
+
+/**
+ * Where your index is heading (Premium): a straight-line trend through your last 12 index values, carried on from
+ * today's index for `ahead` rounds, with a likely range from how much it moves around that trend. Needs 6 values.
+ * A guide, not a prediction: the WHS index itself moves in steps as old rounds drop out.
+ */
+export function handicapProjection(history: number[], ahead = 5): HandicapProjection | null {
+  const ys = history.slice(-12);
+  const n = ys.length;
+  if (n < 6) return null;
+  const mx = (n - 1) / 2;
+  const my = ys.reduce((a, b) => a + b, 0) / n;
+  const sxx = ys.reduce((a, _, i) => a + (i - mx) ** 2, 0);
+  const slope = ys.reduce((a, y, i) => a + (i - mx) * (y - my), 0) / sxx;
+  const fit = (i: number) => my + slope * (i - mx);
+  const sd = Math.sqrt(ys.reduce((a, y, i) => a + (y - fit(i)) ** 2, 0) / Math.max(1, n - 2));
+  const clamp = (v: number) => Math.round(Math.min(54, Math.max(-10, v)) * 10) / 10;
+  const index = ys[n - 1] + slope * ahead;
+  const spread = Math.max(0.3, 1.5 * sd + Math.abs(slope) * ahead * 0.25);
+  return { rounds: ahead, index: clamp(index), low: clamp(index - spread), high: clamp(index + spread), perRound: Math.round(slope * 100) / 100 };
+}
+
 // ── Dashboard ──────────────────────────────────────────────────────────────
 
 export interface TrendPoint {

@@ -134,6 +134,8 @@ export interface Player {
   avatarUrl?: string;
   /** Has Premium (shows the Premium mark after their name; for yourself, unlocks Premium features). */
   premium?: boolean;
+  /** Premium look (applied only while they have Premium): the course whose painting is on their Home and profile header. */
+  homeHero?: string;
 }
 
 // ── Collection ─────────────────────────────────────────────────────────────

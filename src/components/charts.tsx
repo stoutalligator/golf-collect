@@ -22,6 +22,65 @@ const niceStep = (span: number, ticks: number) => {
   return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * pow;
 };
 
+// ── Handicap chart ─────────────────────────────────────────────────────────
+
+/**
+ * Handicap index over time (one point per rated round), and optionally where it's heading: a dashed line to the
+ * projected index with a soft band for the likely range (Premium). Lower is better.
+ */
+export function HandicapChart({ history, projection, height = 150 }: {
+  history: number[];
+  projection?: { rounds: number; index: number; low: number; high: number } | null;
+  height?: number;
+}) {
+  const [width, onLayout] = useWidth();
+  if (history.length < 2) return <Text style={styles.emptyChart}>Your index appears after a few rated rounds.</Text>;
+  const padL = 30;
+  const padR = 40;
+  const padT = 10;
+  const padB = 8;
+  const all = [...history, ...(projection ? [projection.low, projection.high] : [])];
+  const lo = Math.min(...all);
+  const hi = Math.max(...all);
+  const step = niceStep(Math.max(hi - lo, 1), 3);
+  const yMin = Math.floor(lo / step) * step;
+  const yMax = Math.max(Math.ceil(hi / step) * step, yMin + step);
+  const ticks: number[] = [];
+  for (let v = yMin; v <= yMax + 1e-9; v += step) ticks.push(Math.round(v * 10) / 10);
+  const span = history.length - 1 + (projection ? projection.rounds : 0);
+  const innerW = Math.max(1, width - padL - padR);
+  const innerH = height - padT - padB;
+  const x = (i: number) => padL + (i / span) * innerW;
+  const y = (v: number) => padT + (1 - (v - yMin) / (yMax - yMin)) * innerH;
+  const last = history.length - 1;
+  const line = history.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+  const end = projection ? x(span) : 0;
+  return (
+    <View onLayout={onLayout} style={{ height }} accessibilityRole="image" accessibilityLabel={`Handicap index ${history[last].toFixed(1)}${projection ? `, heading to about ${projection.index.toFixed(1)} in ${projection.rounds} rounds` : ''}`}>
+      {width > 0 ? (
+        <>
+          <Svg width={width} height={height}>
+            {ticks.map((t) => <Line key={t} x1={padL} x2={width - padR} y1={y(t)} y2={y(t)} stroke={chart.grid} strokeWidth={1} />)}
+            {projection ? (
+              <>
+                <Path d={`M${x(last)} ${y(history[last])} L${end} ${y(projection.high)} L${end} ${y(projection.low)} Z`} fill={chart.muted} opacity={0.22} />
+                <Line x1={x(last)} y1={y(history[last])} x2={end} y2={y(projection.index)} stroke={chart.line} strokeWidth={2} strokeDasharray="5 5" strokeLinecap="round" />
+                <Circle cx={end} cy={y(projection.index)} r={4} fill={colors.creamLight} stroke={chart.line} strokeWidth={2} />
+              </>
+            ) : null}
+            <Path d={line} stroke={chart.line} strokeWidth={2} fill="none" strokeLinejoin="round" strokeLinecap="round" />
+            <Circle cx={x(last)} cy={y(history[last])} r={4.5} fill={chart.line} stroke={colors.creamLight} strokeWidth={2} />
+          </Svg>
+          {ticks.map((t) => <Text key={t} style={[styles.tick, { top: y(t) - 7, left: 0, width: padL - 6 }]}>{t.toFixed(t % 1 ? 1 : 0)}</Text>)}
+          <Text style={[styles.endLabel, { top: y(projection ? projection.index : history[last]) - 8, left: width - padR + 6 }]}>
+            {(projection ? projection.index : history[last]).toFixed(1)}
+          </Text>
+        </>
+      ) : null}
+    </View>
+  );
+}
+
 // ── Line chart ─────────────────────────────────────────────────────────────
 
 export interface LinePoint {

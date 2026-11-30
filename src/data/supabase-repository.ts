@@ -26,6 +26,7 @@ import type { SideMatch } from '@/domain/sideMatch';
 type ProfileRow = {
   id: string; username: string | null; display_name: string; tagline: string | null; avatar_url: string | null;
   home_state: string | null; home_course_id: string | null; created_at: string; is_premium?: boolean;
+  home_hero?: string | null;
 };
 type HoleScoreRow = {
   hole_number: number; strokes: number; putts: number | null; fairway: FairwayResult | null; green?: GreenResult | null; gir: boolean | null;
@@ -52,6 +53,7 @@ function toPlayer(p: ProfileRow, me: string): Player {
     tagline: p.tagline ?? undefined,
     avatarUrl: p.avatar_url ?? undefined,
     premium: p.is_premium || undefined,
+    homeHero: p.home_hero ?? undefined,
     memberSince: p.created_at.slice(0, 10),
     isMe: p.id === me,
   };
@@ -740,6 +742,7 @@ export class SupabaseRepository implements Repository {
       row.home_course_id = changes.homeCourseId;
       row.home_state = changes.homeCourseId ? this.snap?.courseIndex.find((c) => c.id === changes.homeCourseId)?.state ?? null : null;
     }
+    if (changes.homeHero !== undefined) row.home_hero = changes.homeHero;
     const { error } = await this.db.from('profiles').update(row).eq('id', this.userId);
     if (error) {
       if (error.code === '23505' || /username/.test(error.message) && /duplicate|unique/i.test(error.message)) throw new Error('That username is taken.');

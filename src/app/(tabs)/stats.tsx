@@ -2,13 +2,13 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { ChartCard, LineChart, MeterRow, Ring, SegmentedBar, Sparkline } from '@/components/charts';
+import { ChartCard, HandicapChart, LineChart, MeterRow, Ring, SegmentedBar, Sparkline } from '@/components/charts';
 import { Icon } from '@/components/icons';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import { RoundRow } from '@/components/round-card';
 import { PremiumMark, PremiumTag, usePremiumGate } from '@/components/premium';
 import { Chips, Empty, Group, SheetScreen, StatStrip } from '@/components/ui';
-import { analytics, isFreeStatsRange, pastYears, rangeLabel, rangeWindow, roundsInWindow, trendDelta, type Analytics, type StatsRange } from '@/domain/analytics';
+import { analytics, handicapHistory, handicapProjection, isFreeStatsRange, pastYears, rangeLabel, rangeWindow, roundsInWindow, trendDelta, type Analytics, type StatsRange } from '@/domain/analytics';
 import { formatToPar, type RoundSummary } from '@/domain/stats';
 import { formatDate, oneDecimal, pct, todayISO } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
@@ -85,6 +85,9 @@ function Overview({ track, range, setRange }: { track: 'course' | 'sim'; range: 
   const trendPoints = a.trend.map((t) => ({ value: t.strokes, label: formatDate(t.date), detail: nameOf(t.roundId) }));
   const diffs = [...data.meData.differentials.entries()].filter(([id]) => scoped.some((s) => s.roundId === id)).map(([, d]) => d);
   const scoreDelta = trendDelta(a.trend.map((t) => t.strokes));
+  // Handicap history is free (all your rated rounds); where it's heading is Premium.
+  const hcHistory = handicapHistory([...data.meData.differentials.entries()].map(([roundId, value]) => ({ roundId, value, date: data.roundById(roundId)?.date ?? '' })));
+  const hcProjection = handicapProjection(hcHistory.map((h) => h.index));
 
   return (
     <>
@@ -135,6 +138,25 @@ function Overview({ track, range, setRange }: { track: 'course' | 'sim'; range: 
           { label: 'GIR', value: pct(a.approach.pct) },
         ]}
       />
+
+      {track === 'course' && hcHistory.length >= 2 ? (
+        <ChartCard title="Handicap" subtitle={`Index after each rated round · now ${hcHistory[hcHistory.length - 1].index.toFixed(1)}`}>
+          <HandicapChart history={hcHistory.map((h) => h.index)} projection={premium ? hcProjection : null} />
+          {premium ? (
+            <Text style={styles.foot}>
+              {hcProjection
+                ? `Heading to about ${hcProjection.index.toFixed(1)} in ${hcProjection.rounds} rounds (likely ${hcProjection.low.toFixed(1)}–${hcProjection.high.toFixed(1)}), ${hcProjection.perRound < -0.05 ? 'coming down' : hcProjection.perRound > 0.05 ? 'creeping up' : 'holding steady'}. A guide from your recent trend.`
+                : 'Log a few more rated rounds to see where it’s heading.'}
+            </Text>
+          ) : (
+            <Tap onPress={() => gate('handicap')} haptic="tap" scaleTo={0.98} accessibilityRole="button" style={styles.hcTeaser}>
+              <PremiumMark size={14} />
+              <Text style={styles.hcTeaserText}>See where your handicap is heading</Text>
+              <PremiumTag />
+            </Tap>
+          )}
+        </ChartCard>
+      ) : null}
 
       {!premium ? <LockedCard title="Scoring trend" body="How your scores and differentials are moving, round by round." /> : (
       <ChartCard
@@ -360,6 +382,8 @@ const styles = themed(() => StyleSheet.create({
   rangeScroll: { marginHorizontal: -space.lg },
   rangeLabel: { ...type.caption, color: colors.inkMuted },
   rangeChips: { flexDirection: 'row', gap: 6, paddingHorizontal: space.lg },
+  hcTeaser: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingTop: space.xs },
+  hcTeaserText: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.fairway },
   rangeChip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, minHeight: 32, justifyContent: 'center', borderRadius: radius.pill, backgroundColor: colors.paper },
   rangeChipOn: { backgroundColor: colors.fairway },
   rangeText: { fontFamily: fonts.bodyMedium, fontSize: 12, color: colors.ink },

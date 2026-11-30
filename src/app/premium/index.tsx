@@ -22,8 +22,10 @@ const FEATURES: { id: PremiumFeature | 'mark'; icon: IconName; title: string; bo
   { id: 'side-match', icon: 'users', title: 'Side matches', body: 'Start a 2v2 best-ball match for your group, match or stroke play, gross or net. Everyone in the group plays it for free.' },
   { id: 'leagues', icon: 'calendar', title: 'Leagues & tournaments', body: 'Create and run them: schedules, standings, custom points and seasons. Members join and play for free.' },
   { id: 'stats', icon: 'chart', title: 'Every stats window', body: 'Last 10 and 20 rounds, the last 12 months, past seasons and all time, plus scoring by hole type, misses and putting.' },
+  { id: 'handicap', icon: 'trend', title: 'Handicap projection', body: 'See where your index is heading over your next few rounds, with a likely range, on top of your handicap history.' },
   { id: 'framed-scorecard', icon: 'layers', title: 'Framed Scorecard', body: 'A sixth collectible at every course: your best score on each hole there, dated, getting better every time you go back.' },
   { id: 'badges', icon: 'trophy', title: 'Premium badges', body: 'Eleven more badges, from Scrambler to Ace Witness. Any you earn before upgrading are waiting for you.' },
+  { id: 'looks', icon: 'home', title: 'Your painting', body: 'Put the painting of a course you’ve played at the top of your Home screen and your profile.' },
   { id: 'mark', icon: 'check', title: 'The Premium mark', body: 'A small gold seal after your name, on your profile, in the feed and on scorecards.' },
 ];
 

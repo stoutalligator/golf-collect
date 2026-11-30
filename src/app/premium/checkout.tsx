@@ -55,7 +55,7 @@ export default function Checkout() {
           <Text style={styles.lede}>{data.premiumStatus.until ? `Your Premium lasts until ${formatDate(done)}.` : 'Your Premium is active.'}</Text>
         </Animated.View>
         <Card style={styles.unlocked}>
-          {['Start side matches for your group', 'Create and run leagues and tournaments', 'Every stats window and the deeper breakdowns', 'Framed Scorecards at every course', 'Premium badges, plus any you’d already earned', 'The Premium mark after your name'].map((line) => (
+          {['Start side matches for your group', 'Create and run leagues and tournaments', 'Every stats window, the deeper breakdowns and your handicap projection', 'Framed Scorecards at every course', 'Premium badges, plus any you’d already earned', 'Your own painting on Home and your profile', 'The Premium mark after your name'].map((line) => (
             <View key={line} style={styles.unlockRow}>
               <Icon name="check" size={16} color={colors.gold} strokeWidth={2.4} />
               <Text style={styles.unlockText}>{line}</Text>

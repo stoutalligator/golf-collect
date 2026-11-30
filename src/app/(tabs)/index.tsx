@@ -4,7 +4,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import { homeHeroKeys } from '@/art';
+import { homePaintingKeys } from '@/art';
 import { Mark, SceneImage } from '@/art/components';
 import { Icon } from '@/components/icons';
 import { Animated, enterItem, Tap } from '@/components/motion';
@@ -97,7 +97,7 @@ export default function Home() {
         <View style={styles.body}>
           <View>
             <View style={styles.hero}>
-              <SceneImage artKeys={homeHeroKeys()} seed="home-hero" style={StyleSheet.absoluteFill} />
+              <SceneImage artKeys={homePaintingKeys(data.premium, data.me.homeHero ? data.courseSummary(data.me.homeHero) : undefined)} seed="home-hero" style={StyleSheet.absoluteFill} />
               <GreetingFade />
               <Text style={styles.kicker}>{greeting().toUpperCase()},</Text>
               <Text style={styles.greeting}>{firstName}</Text>

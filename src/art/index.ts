@@ -107,4 +107,11 @@ export const courseHeroKeys = (c: { id: string; region: string }) => {
   const shared = heroFrom.get(c.id);
   return [artKeys.courseHero(c.id), ...(shared ? [artKeys.courseHero(shared)] : []), artKeys.regionHero(c.region)];
 };
+/**
+ * Your painting (Premium look): a course you've played, shown at the top of Home and of your profile while you have
+ * Premium; otherwise the seasonal painting.
+ */
+export const homePaintingKeys = (premium: boolean, course?: { id: string; region: string }): string[] =>
+  premium && course ? courseHeroKeys(course) : homeHeroKeys();
+
 export const courseEngravingKeys = (c: { id: string; region: string }) => [artKeys.courseEngraving(c.id), artKeys.regionEngraving(c.region)];

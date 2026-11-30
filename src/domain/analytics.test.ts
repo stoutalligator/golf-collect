@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import seed from '@/data/seed/courses.ct.json';
 
-import { allowedStatsRange, analytics, DEFAULT_STATS_RANGE, handicapIndex, isStatsRange, pastYears, rangeAverage, rangeLabel, recentRounds, roundsInWindow, scoreDifferential, trendDelta } from './analytics';
+import { allowedStatsRange, analytics, DEFAULT_STATS_RANGE, handicapHistory, handicapIndex, handicapProjection, isStatsRange, pastYears, rangeAverage, rangeLabel, recentRounds, roundsInWindow, scoreDifferential, trendDelta } from './analytics';
 import { summarizeRound } from './stats';
 import type { Course, HoleScore, Round } from './types';
 
@@ -121,3 +121,29 @@ describe('analytics', () => {
     expect(trendDelta([90, 80])).toBeNull();
   });
 });
+
+describe('handicap history and projection', () => {
+  it('records the index after each rated round, from the third', () => {
+    const diffs = [20, 18, 16, 15, 14].map((value, i) => ({ roundId: `r${i}`, date: `2026-05-0${i + 1}`, value }));
+    const h = handicapHistory(diffs);
+    expect(h.map((p) => p.roundId)).toEqual(['r2', 'r3', 'r4']);
+    expect(h[0].index).toBe(handicapIndex([20, 18, 16]));
+  });
+
+  it('projects a falling index downwards, with a range around it', () => {
+    const falling = [16, 15.6, 15.1, 14.8, 14.2, 13.9, 13.5, 13.0];
+    const p = handicapProjection(falling, 5)!;
+    expect(p.perRound).toBeLessThan(0);
+    expect(p.index).toBeLessThan(13.0);
+    expect(p.low).toBeLessThanOrEqual(p.index);
+    expect(p.high).toBeGreaterThanOrEqual(p.index);
+  });
+
+  it('a flat index stays put; too little history gives no projection', () => {
+    const p = handicapProjection([10, 10, 10, 10, 10, 10], 5)!;
+    expect(p.index).toBe(10);
+    expect(p.high - p.low).toBeCloseTo(0.6, 5); // minimum range ±0.3
+    expect(handicapProjection([10, 9, 8, 7, 6])).toBeNull();
+  });
+});
+

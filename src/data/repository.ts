@@ -148,6 +148,8 @@ export interface ProfileChanges {
   username?: string | null;
   tagline?: string | null;
   homeCourseId?: string | null;
+  /** Premium look: the course painting for Home and the profile header (null = the seasonal one). */
+  homeHero?: string | null;
 }
 
 export const COURSE_DATA_ATTRIBUTION = seed._attribution;

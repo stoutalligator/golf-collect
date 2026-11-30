@@ -3,8 +3,11 @@
 **Status:** Phase 1 built 2026-11-30 (gates, Framed Scorecard, Premium badges, Premium mark), plus a **preview
 checkout**: any Premium feature opens Premium Features (what's included, both prices, Buy now); Buy now picks Monthly
 or Yearly and Start Premium grants it for that long with no payment and no card (`claim_premium`, source `preview`;
-Cancel Premium = `end_premium`; migration 002500). Phase 2 swaps the checkout for App Store payments; Phase 3 (new
-Premium features) is not started.
+Cancel Premium = `end_premium`; migration 002500). Phase 2 swaps the checkout for App Store payments (not started).
+**Phase 3 built 2026-11-30:** handicap history (free) with a projection (Premium) on Stats; Personalize (`/looks`): one
+painting choice (seasonal, or a course you've played that has its own painting) for both Home and the profile header
+(`homePaintingKeys`, `profiles.home_hero`). Premium ends by date (the last second of its end date) unless it auto-renews
+(3 days' grace); a daily `pg_cron` job at midnight Eastern clears expired marks (migrations 002600, 002700).
 
 ## The model
 

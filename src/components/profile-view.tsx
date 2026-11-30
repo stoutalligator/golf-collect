@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { homeHeroKeys } from '@/art';
+import { homePaintingKeys } from '@/art';
 import { Badge, Collectible, SceneImage } from '@/art/components';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import type { IconName } from '@/components/icons';
@@ -50,7 +50,7 @@ export function ProfileView({ pd, headerRight, children }: { pd: PlayerData; hea
         <View style={styles.body}>
           <View>
             <View style={styles.cover}>
-              <SceneImage artKeys={homeHeroKeys()} seed={`profile-${p.id}`} style={StyleSheet.absoluteFill} />
+              <SceneImage artKeys={homePaintingKeys(!!p.premium, p.homeHero ? data.courseSummary(p.homeHero) : undefined)} seed={`profile-${p.id}`} style={StyleSheet.absoluteFill} />
             </View>
             <View style={styles.avatarWrap}>
               <Avatar player={p} size={88} />
