@@ -21,7 +21,6 @@ const UA = {
   ...(process.env.OPENGOLFAPI_KEY ? { Authorization: `Bearer ${process.env.OPENGOLFAPI_KEY}` } : {}),
 };
 const refresh = process.argv.includes('--refresh');
-const YARDAGE_TOLERANCE = 0.015; // hole sum vs. stated tee total
 
 const config = JSON.parse(readFileSync(join(here, `${st}-courses.json`), 'utf8'));
 const { regions } = JSON.parse(readFileSync(join(root, 'src', 'data', 'config', 'regions.json'), 'utf8'));
@@ -120,14 +119,11 @@ for (const entry of config.courses) {
   }
   for (const tee of teeMap.values()) {
     const ys = d.holes_data.map((h) => h.yardages?.[tee.id] ?? h.yardages?.[tee.name.toLowerCase()]);
-    if (ys.every((y) => typeof y === 'number' && y > 0)) {
-      const diff = Math.abs(sum(ys) - tee.totalYards) / tee.totalYards;
-      if (diff <= YARDAGE_TOLERANCE) {
-        tee.yardages = ys;
-        if (sum(ys) !== tee.totalYards) notes.push(`${tee.name}: hole yardages sum to ${sum(ys)} vs. stated ${tee.totalYards}.`);
-      } else {
-        notes.push(`${tee.name}: hole yardages sum to ${sum(ys)} vs. stated ${tee.totalYards}; hole breakdown omitted.`);
-      }
+    // Per-hole yardages win: when a tee has one for every hole, use them and derive the total from them.
+    if (ys.length && ys.every((y) => typeof y === 'number' && y > 0)) {
+      tee.yardages = ys;
+      if (tee.totalYards && sum(ys) !== tee.totalYards) notes.push(`${tee.name}: listed as ${tee.totalYards} yards; total taken from the hole yardages (${sum(ys)}).`);
+      tee.totalYards = sum(ys);
     }
   }
   let tees = [...teeMap.values()];

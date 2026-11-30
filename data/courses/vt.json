@@ -16,7 +16,7 @@
       },
       "website": "http://www.alburggolflinks.com",
       "yearOpened": 1964,
-      "description": "Semi-private 18-hole course in South Alburg, par 72, playing up to 6,537 yards, dating to 1964.",
+      "description": "Semi-private 18-hole course in South Alburg, par 72, playing up to 6,562 yards, dating to 1964.",
       "holes": [
         {
           "number": 1,
@@ -114,7 +114,7 @@
           "id": "blue",
           "name": "Blue",
           "par": 72,
-          "totalYards": 6537,
+          "totalYards": 6562,
           "yardages": [
             342,
             360,
@@ -146,7 +146,7 @@
           "id": "white",
           "name": "White",
           "par": 72,
-          "totalYards": 5958,
+          "totalYards": 5930,
           "yardages": [
             310,
             314,
@@ -178,7 +178,7 @@
           "id": "gold",
           "name": "Gold",
           "par": 72,
-          "totalYards": 5338,
+          "totalYards": 5305,
           "yardages": [
             275,
             266,
@@ -210,8 +210,27 @@
           "id": "red",
           "name": "Red",
           "par": 72,
-          "totalYards": 5060,
-          "yardages": null,
+          "totalYards": 4918,
+          "yardages": [
+            275,
+            266,
+            310,
+            240,
+            100,
+            310,
+            400,
+            102,
+            300,
+            405,
+            141,
+            355,
+            400,
+            270,
+            250,
+            106,
+            400,
+            288
+          ],
           "ratings": {
             "women": {
               "rating": 66.4,
@@ -231,10 +250,10 @@
           }
         ],
         "notes": [
-          "Blue: hole yardages sum to 6562 vs. stated 6537.",
-          "White: hole yardages sum to 5930 vs. stated 5958.",
-          "Gold: hole yardages sum to 5305 vs. stated 5338.",
-          "Red: hole yardages sum to 4918 vs. stated 5060; hole breakdown omitted.",
+          "Blue: listed as 6537 yards; total taken from the hole yardages (6562).",
+          "White: listed as 5958 yards; total taken from the hole yardages (5930).",
+          "Gold: listed as 5338 yards; total taken from the hole yardages (5305).",
+          "Red: listed as 5060 yards; total taken from the hole yardages (4918).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -368,7 +387,7 @@
       },
       "website": "http://www.arrowheadvt.com",
       "yearOpened": 1997,
-      "description": "Public 9-hole course in Milton, par 27, playing up to 1,434 yards (play it twice for 18), dating to 1997.",
+      "description": "Public 9-hole course in Milton, par 27, playing up to 1,542 yards (play it twice for 18), dating to 1997.",
       "holes": [
         {
           "number": 1,
@@ -421,15 +440,25 @@
           "id": "blue",
           "name": "Blue",
           "par": 27,
-          "totalYards": 1434,
-          "yardages": null,
+          "totalYards": 1542,
+          "yardages": [
+            187,
+            161,
+            213,
+            115,
+            150,
+            210,
+            150,
+            138,
+            218
+          ],
           "ratings": {}
         },
         {
           "id": "white",
           "name": "White",
           "par": 27,
-          "totalYards": 1350,
+          "totalYards": 1330,
           "yardages": [
             165,
             148,
@@ -447,7 +476,7 @@
           "id": "red",
           "name": "Red",
           "par": 27,
-          "totalYards": 1013,
+          "totalYards": 1005,
           "yardages": [
             124,
             112,
@@ -473,9 +502,9 @@
           }
         ],
         "notes": [
-          "Blue: hole yardages sum to 1542 vs. stated 1434; hole breakdown omitted.",
-          "White: hole yardages sum to 1330 vs. stated 1350.",
-          "Red: hole yardages sum to 1005 vs. stated 1013.",
+          "Blue: listed as 1434 yards; total taken from the hole yardages (1542).",
+          "White: listed as 1350 yards; total taken from the hole yardages (1330).",
+          "Red: listed as 1013 yards; total taken from the hole yardages (1005).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -605,8 +634,27 @@
           "id": "blue",
           "name": "Blue",
           "par": 70,
-          "totalYards": 5904,
-          "yardages": null,
+          "totalYards": 6014,
+          "yardages": [
+            295,
+            327,
+            189,
+            380,
+            482,
+            195,
+            510,
+            157,
+            378,
+            341,
+            391,
+            420,
+            445,
+            132,
+            375,
+            140,
+            485,
+            372
+          ],
           "ratings": {
             "men": {
               "rating": 66.2,
@@ -618,8 +666,27 @@
           "id": "white",
           "name": "White",
           "par": 70,
-          "totalYards": 5697,
-          "yardages": null,
+          "totalYards": 5816,
+          "yardages": [
+            295,
+            313,
+            172,
+            380,
+            474,
+            185,
+            490,
+            157,
+            362,
+            341,
+            378,
+            420,
+            438,
+            118,
+            345,
+            140,
+            448,
+            360
+          ],
           "ratings": {
             "men": {
               "rating": 65.5,
@@ -631,7 +698,7 @@
           "id": "red",
           "name": "Red",
           "par": 70,
-          "totalYards": 4830,
+          "totalYards": 4883,
           "yardages": [
             267,
             286,
@@ -666,9 +733,9 @@
           }
         ],
         "notes": [
-          "Blue: hole yardages sum to 6014 vs. stated 5904; hole breakdown omitted.",
-          "White: hole yardages sum to 5816 vs. stated 5697; hole breakdown omitted.",
-          "Red: hole yardages sum to 4883 vs. stated 4830.",
+          "Blue: listed as 5904 yards; total taken from the hole yardages (6014).",
+          "White: listed as 5697 yards; total taken from the hole yardages (5816).",
+          "Red: listed as 4830 yards; total taken from the hole yardages (4883).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -797,7 +864,7 @@
           "id": "white",
           "name": "White",
           "par": 72,
-          "totalYards": 6218,
+          "totalYards": 6210,
           "yardages": [
             345,
             345,
@@ -829,7 +896,7 @@
           "id": "red",
           "name": "Red",
           "par": 72,
-          "totalYards": 5625,
+          "totalYards": 5600,
           "yardages": [
             330,
             300,
@@ -873,8 +940,8 @@
           }
         ],
         "notes": [
-          "White: hole yardages sum to 6210 vs. stated 6218.",
-          "Red: hole yardages sum to 5600 vs. stated 5625.",
+          "White: listed as 6218 yards; total taken from the hole yardages (6210).",
+          "Red: listed as 5625 yards; total taken from the hole yardages (5600).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -1847,7 +1914,7 @@
       },
       "website": "https://www.cedarknollgolf.com/",
       "architect": "Raymond Ayer",
-      "description": "Public 18-hole course in Hinesburg, par 72, playing up to 6,480 yards, designed by Raymond Ayer.",
+      "description": "Public 18-hole course in Hinesburg, par 72, playing up to 6,598 yards, designed by Raymond Ayer.",
       "holes": [
         {
           "number": 1,
@@ -1945,8 +2012,27 @@
           "id": "blue",
           "name": "Blue",
           "par": 72,
-          "totalYards": 6480,
-          "yardages": null,
+          "totalYards": 6598,
+          "yardages": [
+            510,
+            170,
+            378,
+            368,
+            568,
+            161,
+            405,
+            408,
+            452,
+            545,
+            188,
+            306,
+            398,
+            164,
+            285,
+            355,
+            361,
+            576
+          ],
           "ratings": {
             "men": {
               "rating": 70.8,
@@ -1958,7 +2044,7 @@
           "id": "white",
           "name": "White",
           "par": 72,
-          "totalYards": 6023,
+          "totalYards": 6018,
           "yardages": [
             500,
             156,
@@ -1990,8 +2076,27 @@
           "id": "red",
           "name": "Red",
           "par": 72,
-          "totalYards": 5076,
-          "yardages": null,
+          "totalYards": 4891,
+          "yardages": [
+            383,
+            148,
+            255,
+            331,
+            468,
+            119,
+            298,
+            271,
+            292,
+            415,
+            94,
+            217,
+            297,
+            147,
+            219,
+            242,
+            255,
+            440
+          ],
           "ratings": {
             "women": {
               "rating": 70.4,
@@ -2011,9 +2116,9 @@
           }
         ],
         "notes": [
-          "Blue: hole yardages sum to 6598 vs. stated 6480; hole breakdown omitted.",
-          "White: hole yardages sum to 6018 vs. stated 6023.",
-          "Red: hole yardages sum to 4891 vs. stated 5076; hole breakdown omitted.",
+          "Blue: listed as 6480 yards; total taken from the hole yardages (6598).",
+          "White: listed as 6023 yards; total taken from the hole yardages (6018).",
+          "Red: listed as 5076 yards; total taken from the hole yardages (4891).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -2031,7 +2136,7 @@
       },
       "website": "http://www.cedarknollgolf.com",
       "yearOpened": 1994,
-      "description": "Public 18-hole course in Hinesburg, par 71, playing up to 6,045 yards, dating to 1994.",
+      "description": "Public 18-hole course in Hinesburg, par 71, playing up to 6,067 yards, dating to 1994.",
       "holes": [
         {
           "number": 1,
@@ -2129,7 +2234,7 @@
           "id": "blue",
           "name": "Blue",
           "par": 71,
-          "totalYards": 6045,
+          "totalYards": 6067,
           "yardages": [
             545,
             188,
@@ -2161,7 +2266,7 @@
           "id": "white",
           "name": "White",
           "par": 71,
-          "totalYards": 5700,
+          "totalYards": 5675,
           "yardages": [
             494,
             169,
@@ -2193,8 +2298,27 @@
           "id": "red",
           "name": "Red",
           "par": 71,
-          "totalYards": 4698,
-          "yardages": null,
+          "totalYards": 4491,
+          "yardages": [
+            415,
+            94,
+            217,
+            297,
+            147,
+            219,
+            242,
+            255,
+            440,
+            287,
+            134,
+            291,
+            116,
+            399,
+            297,
+            351,
+            89,
+            201
+          ],
           "ratings": {
             "women": {
               "rating": 68.7,
@@ -2214,9 +2338,9 @@
           }
         ],
         "notes": [
-          "Blue: hole yardages sum to 6067 vs. stated 6045.",
-          "White: hole yardages sum to 5675 vs. stated 5700.",
-          "Red: hole yardages sum to 4491 vs. stated 4698; hole breakdown omitted.",
+          "Blue: listed as 6045 yards; total taken from the hole yardages (6067).",
+          "White: listed as 5700 yards; total taken from the hole yardages (5675).",
+          "Red: listed as 4698 yards; total taken from the hole yardages (4491).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -2234,7 +2358,7 @@
       },
       "website": "http://www.cedarknollgolf.com",
       "yearOpened": 1994,
-      "description": "Public 18-hole course in Hinesburg, par 72, playing up to 6,480 yards, dating to 1994.",
+      "description": "Public 18-hole course in Hinesburg, par 72, playing up to 6,598 yards, dating to 1994.",
       "holes": [
         {
           "number": 1,
@@ -2332,8 +2456,27 @@
           "id": "blue",
           "name": "Blue",
           "par": 72,
-          "totalYards": 6480,
-          "yardages": null,
+          "totalYards": 6598,
+          "yardages": [
+            510,
+            170,
+            378,
+            368,
+            568,
+            161,
+            405,
+            408,
+            452,
+            545,
+            188,
+            306,
+            398,
+            164,
+            285,
+            355,
+            361,
+            576
+          ],
           "ratings": {
             "men": {
               "rating": 70.8,
@@ -2345,7 +2488,7 @@
           "id": "white",
           "name": "White",
           "par": 72,
-          "totalYards": 6023,
+          "totalYards": 6018,
           "yardages": [
             500,
             156,
@@ -2377,8 +2520,27 @@
           "id": "red",
           "name": "Red",
           "par": 72,
-          "totalYards": 5076,
-          "yardages": null,
+          "totalYards": 4891,
+          "yardages": [
+            383,
+            148,
+            255,
+            331,
+            468,
+            119,
+            298,
+            271,
+            292,
+            415,
+            94,
+            217,
+            297,
+            147,
+            219,
+            242,
+            255,
+            440
+          ],
           "ratings": {
             "women": {
               "rating": 70.4,
@@ -2398,9 +2560,9 @@
           }
         ],
         "notes": [
-          "Blue: hole yardages sum to 6598 vs. stated 6480; hole breakdown omitted.",
-          "White: hole yardages sum to 6018 vs. stated 6023.",
-          "Red: hole yardages sum to 4891 vs. stated 5076; hole breakdown omitted.",
+          "Blue: listed as 6480 yards; total taken from the hole yardages (6598).",
+          "White: listed as 6023 yards; total taken from the hole yardages (6018).",
+          "Red: listed as 5076 yards; total taken from the hole yardages (4891).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -2418,7 +2580,7 @@
       },
       "website": "http://www.cedarknollgolf.com",
       "yearOpened": 1994,
-      "description": "Public 18-hole course in Hinesburg, par 71, playing up to 6,213 yards, dating to 1994.",
+      "description": "Public 18-hole course in Hinesburg, par 71, playing up to 6,309 yards, dating to 1994.",
       "holes": [
         {
           "number": 1,
@@ -2516,8 +2678,27 @@
           "id": "blue",
           "name": "Blue",
           "par": 71,
-          "totalYards": 6213,
-          "yardages": null,
+          "totalYards": 6309,
+          "yardages": [
+            510,
+            170,
+            378,
+            368,
+            568,
+            161,
+            405,
+            408,
+            452,
+            371,
+            189,
+            393,
+            139,
+            489,
+            326,
+            564,
+            111,
+            307
+          ],
           "ratings": {
             "men": {
               "rating": 68.5,
@@ -2529,7 +2710,7 @@
           "id": "white",
           "name": "White",
           "par": 71,
-          "totalYards": 5897,
+          "totalYards": 5835,
           "yardages": [
             500,
             156,
@@ -2561,8 +2742,27 @@
           "id": "red",
           "name": "Red",
           "par": 71,
-          "totalYards": 4920,
-          "yardages": null,
+          "totalYards": 4730,
+          "yardages": [
+            383,
+            148,
+            255,
+            331,
+            468,
+            119,
+            298,
+            271,
+            292,
+            287,
+            134,
+            291,
+            116,
+            399,
+            297,
+            351,
+            89,
+            201
+          ],
           "ratings": {
             "women": {
               "rating": 68.9,
@@ -2582,9 +2782,9 @@
           }
         ],
         "notes": [
-          "Blue: hole yardages sum to 6309 vs. stated 6213; hole breakdown omitted.",
-          "White: hole yardages sum to 5835 vs. stated 5897.",
-          "Red: hole yardages sum to 4730 vs. stated 4920; hole breakdown omitted.",
+          "Blue: listed as 6213 yards; total taken from the hole yardages (6309).",
+          "White: listed as 5897 yards; total taken from the hole yardages (5835).",
+          "Red: listed as 4920 yards; total taken from the hole yardages (4730).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -2800,7 +3000,7 @@
           "id": "white",
           "name": "White",
           "par": 71,
-          "totalYards": 4964,
+          "totalYards": 4974,
           "yardages": [
             339,
             353,
@@ -2844,7 +3044,7 @@
           }
         ],
         "notes": [
-          "White: hole yardages sum to 4974 vs. stated 4964.",
+          "White: listed as 4964 yards; total taken from the hole yardages (4974).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -2968,7 +3168,7 @@
       },
       "website": "http://www.ccofbarre.com",
       "yearOpened": 1924,
-      "description": "Semi-private 18-hole course in Plainfield, par 71, playing up to 6,315 yards, dating to 1924.",
+      "description": "Semi-private 18-hole course in Plainfield, par 71, playing up to 6,485 yards, dating to 1924.",
       "holes": [
         {
           "number": 1,
@@ -3066,8 +3266,27 @@
           "id": "black",
           "name": "Black",
           "par": 71,
-          "totalYards": 6315,
-          "yardages": null,
+          "totalYards": 6485,
+          "yardages": [
+            434,
+            401,
+            269,
+            206,
+            472,
+            351,
+            157,
+            429,
+            414,
+            545,
+            406,
+            323,
+            182,
+            473,
+            484,
+            144,
+            362,
+            433
+          ],
           "ratings": {
             "men": {
               "rating": 71,
@@ -3079,7 +3298,7 @@
           "id": "white",
           "name": "White",
           "par": 71,
-          "totalYards": 5962,
+          "totalYards": 5956,
           "yardages": [
             368,
             383,
@@ -3108,23 +3327,10 @@
           }
         },
         {
-          "id": "red",
-          "name": "Red",
-          "par": 71,
-          "totalYards": 5126,
-          "yardages": null,
-          "ratings": {
-            "women": {
-              "rating": 69.8,
-              "slope": 123
-            }
-          }
-        },
-        {
           "id": "gold",
           "name": "Gold",
           "par": 71,
-          "totalYards": 5126,
+          "totalYards": 5050,
           "yardages": [
             359,
             285,
@@ -3151,6 +3357,38 @@
               "slope": 115
             }
           }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 71,
+          "totalYards": 4952,
+          "yardages": [
+            359,
+            285,
+            209,
+            155,
+            426,
+            287,
+            128,
+            298,
+            323,
+            344,
+            280,
+            250,
+            150,
+            370,
+            340,
+            109,
+            334,
+            305
+          ],
+          "ratings": {
+            "women": {
+              "rating": 69.8,
+              "slope": 123
+            }
+          }
         }
       ],
       "verification": {
@@ -3164,10 +3402,10 @@
           }
         ],
         "notes": [
-          "Black: hole yardages sum to 6485 vs. stated 6315; hole breakdown omitted.",
-          "White: hole yardages sum to 5956 vs. stated 5962.",
-          "Red: hole yardages sum to 4952 vs. stated 5126; hole breakdown omitted.",
-          "Gold: hole yardages sum to 5050 vs. stated 5126.",
+          "Black: listed as 6315 yards; total taken from the hole yardages (6485).",
+          "White: listed as 5962 yards; total taken from the hole yardages (5956).",
+          "Red: listed as 5126 yards; total taken from the hole yardages (4952).",
+          "Gold: listed as 5126 yards; total taken from the hole yardages (5050).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -3186,7 +3424,7 @@
       "website": "http://www.countryclubvt.com",
       "architect": "Graham Cooke",
       "yearOpened": 1998,
-      "description": "Private 18-hole course in Waterbury Center, par 72, playing up to 6,788 yards, designed by Graham Cooke, dating to 1998.",
+      "description": "Private 18-hole course in Waterbury Center, par 72, playing up to 6,801 yards, designed by Graham Cooke, dating to 1998.",
       "holes": [
         {
           "number": 1,
@@ -3284,7 +3522,7 @@
           "id": "black",
           "name": "Black",
           "par": 71,
-          "totalYards": 6788,
+          "totalYards": 6801,
           "yardages": [
             385,
             433,
@@ -3316,7 +3554,7 @@
           "id": "blue",
           "name": "Blue",
           "par": 71,
-          "totalYards": 6520,
+          "totalYards": 6447,
           "yardages": [
             375,
             414,
@@ -3348,8 +3586,27 @@
           "id": "white",
           "name": "White",
           "par": 71,
-          "totalYards": 6182,
-          "yardages": null,
+          "totalYards": 5899,
+          "yardages": [
+            356,
+            378,
+            442,
+            143,
+            324,
+            356,
+            374,
+            150,
+            501,
+            341,
+            167,
+            457,
+            366,
+            150,
+            460,
+            151,
+            260,
+            523
+          ],
           "ratings": {
             "men": {
               "rating": 68.3,
@@ -3361,8 +3618,27 @@
           "id": "yellow",
           "name": "Yellow",
           "par": 71,
-          "totalYards": 5700,
-          "yardages": null,
+          "totalYards": 5437,
+          "yardages": [
+            328,
+            341,
+            415,
+            133,
+            300,
+            329,
+            344,
+            140,
+            451,
+            328,
+            149,
+            435,
+            338,
+            130,
+            410,
+            150,
+            248,
+            468
+          ],
           "ratings": {
             "men": {
               "rating": 66.4,
@@ -3374,8 +3650,27 @@
           "id": "red",
           "name": "Red",
           "par": 71,
-          "totalYards": 5284,
-          "yardages": null,
+          "totalYards": 5079,
+          "yardages": [
+            300,
+            331,
+            383,
+            123,
+            283,
+            309,
+            327,
+            127,
+            441,
+            318,
+            131,
+            400,
+            311,
+            110,
+            387,
+            115,
+            237,
+            446
+          ],
           "ratings": {
             "women": {
               "rating": 70.1,
@@ -3387,8 +3682,27 @@
           "id": "green",
           "name": "Green",
           "par": 71,
-          "totalYards": 4802,
-          "yardages": null,
+          "totalYards": 4361,
+          "yardages": [
+            292,
+            260,
+            351,
+            123,
+            243,
+            225,
+            283,
+            127,
+            290,
+            210,
+            131,
+            389,
+            301,
+            110,
+            334,
+            115,
+            227,
+            350
+          ],
           "ratings": {
             "women": {
               "rating": 68.4,
@@ -3408,12 +3722,12 @@
           }
         ],
         "notes": [
-          "Black: hole yardages sum to 6801 vs. stated 6788.",
-          "Blue: hole yardages sum to 6447 vs. stated 6520.",
-          "White: hole yardages sum to 5899 vs. stated 6182; hole breakdown omitted.",
-          "Yellow: hole yardages sum to 5437 vs. stated 5700; hole breakdown omitted.",
-          "Red: hole yardages sum to 5079 vs. stated 5284; hole breakdown omitted.",
-          "Green: hole yardages sum to 4361 vs. stated 4802; hole breakdown omitted.",
+          "Black: listed as 6788 yards; total taken from the hole yardages (6801).",
+          "Blue: listed as 6520 yards; total taken from the hole yardages (6447).",
+          "White: listed as 6182 yards; total taken from the hole yardages (5899).",
+          "Yellow: listed as 5700 yards; total taken from the hole yardages (5437).",
+          "Red: listed as 5284 yards; total taken from the hole yardages (5079).",
+          "Green: listed as 4802 yards; total taken from the hole yardages (4361).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -3432,7 +3746,7 @@
       "website": "http://www.crownpointcountryclub.com",
       "architect": "William F. Mitchell",
       "yearOpened": 1953,
-      "description": "Semi-private 18-hole course in Springfield, par 72, playing up to 6,832 yards, designed by William F. Mitchell, dating to 1953.",
+      "description": "Semi-private 18-hole course in Springfield, par 72, playing up to 6,713 yards, designed by William F. Mitchell, dating to 1953.",
       "holes": [
         {
           "number": 1,
@@ -3530,8 +3844,27 @@
           "id": "black",
           "name": "Black",
           "par": 72,
-          "totalYards": 6832,
-          "yardages": null,
+          "totalYards": 6713,
+          "yardages": [
+            383,
+            448,
+            367,
+            367,
+            194,
+            395,
+            534,
+            403,
+            182,
+            390,
+            509,
+            423,
+            169,
+            360,
+            554,
+            421,
+            384,
+            230
+          ],
           "ratings": {
             "men": {
               "rating": 72.4,
@@ -3543,29 +3876,31 @@
           "id": "green",
           "name": "Green",
           "par": 72,
-          "totalYards": 6507,
-          "yardages": null,
+          "totalYards": 6089,
+          "yardages": [
+            370,
+            426,
+            344,
+            337,
+            168,
+            365,
+            487,
+            376,
+            154,
+            349,
+            463,
+            365,
+            143,
+            360,
+            468,
+            381,
+            350,
+            183
+          ],
           "ratings": {
             "men": {
               "rating": 70.9,
               "slope": 129
-            }
-          }
-        },
-        {
-          "id": "white",
-          "name": "White",
-          "par": 72,
-          "totalYards": 6089,
-          "yardages": null,
-          "ratings": {
-            "men": {
-              "rating": 69,
-              "slope": 119
-            },
-            "women": {
-              "rating": 74.5,
-              "slope": 128
             }
           }
         },
@@ -3587,10 +3922,46 @@
           }
         },
         {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 5571,
+          "yardages": [
+            355,
+            385,
+            327,
+            325,
+            145,
+            332,
+            447,
+            317,
+            100,
+            328,
+            431,
+            357,
+            133,
+            304,
+            440,
+            355,
+            340,
+            150
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69,
+              "slope": 119
+            },
+            "women": {
+              "rating": 74.5,
+              "slope": 128
+            }
+          }
+        },
+        {
           "id": "yellow",
           "name": "Yellow",
           "par": 72,
-          "totalYards": 4985,
+          "totalYards": 4953,
           "yardages": [
             278,
             385,
@@ -3634,10 +4005,10 @@
           }
         ],
         "notes": [
-          "Black: hole yardages sum to 6713 vs. stated 6832; hole breakdown omitted.",
-          "Green: hole yardages sum to 6089 vs. stated 6507; hole breakdown omitted.",
-          "White: hole yardages sum to 5571 vs. stated 6089; hole breakdown omitted.",
-          "Yellow: hole yardages sum to 4953 vs. stated 4985.",
+          "Black: listed as 6832 yards; total taken from the hole yardages (6713).",
+          "Green: listed as 6507 yards; total taken from the hole yardages (6089).",
+          "White: listed as 6089 yards; total taken from the hole yardages (5571).",
+          "Yellow: listed as 4985 yards; total taken from the hole yardages (4953).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -3655,7 +4026,7 @@
       },
       "website": "http://www.dorsetfieldclub.com",
       "yearOpened": 1886,
-      "description": "Private 18-hole course in Dorset, par 71, playing up to 6,194 yards, dating to 1886.",
+      "description": "Private 18-hole course in Dorset, par 71, playing up to 6,186 yards, dating to 1886.",
       "holes": [
         {
           "number": 1,
@@ -3753,7 +4124,7 @@
           "id": "back-blue",
           "name": "Back/Blue",
           "par": 70,
-          "totalYards": 6194,
+          "totalYards": 6186,
           "yardages": [
             511,
             385,
@@ -3802,7 +4173,7 @@
           "id": "middle-yellow",
           "name": "Middle/Yellow",
           "par": 70,
-          "totalYards": 5303,
+          "totalYards": 5260,
           "yardages": [
             425,
             273,
@@ -3863,8 +4234,8 @@
           }
         ],
         "notes": [
-          "Back/Blue: hole yardages sum to 6186 vs. stated 6194.",
-          "Middle/Yellow: hole yardages sum to 5260 vs. stated 5303.",
+          "Back/Blue: listed as 6194 yards; total taken from the hole yardages (6186).",
+          "Middle/Yellow: listed as 5303 yards; total taken from the hole yardages (5260).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -3882,7 +4253,7 @@
       },
       "website": "http://ekwanok.com",
       "yearOpened": 1900,
-      "description": "Private 18-hole course in Manchester, par 70, playing up to 6,568 yards, dating to 1900.",
+      "description": "Private 18-hole course in Manchester, par 70, playing up to 6,553 yards, dating to 1900.",
       "holes": [
         {
           "number": 1,
@@ -3980,7 +4351,7 @@
           "id": "black",
           "name": "Black",
           "par": 70,
-          "totalYards": 6568,
+          "totalYards": 6553,
           "yardages": [
             420,
             428,
@@ -4012,7 +4383,7 @@
           "id": "blue",
           "name": "Blue",
           "par": 70,
-          "totalYards": 6209,
+          "totalYards": 6193,
           "yardages": [
             401,
             382,
@@ -4044,7 +4415,7 @@
           "id": "white",
           "name": "White",
           "par": 70,
-          "totalYards": 5812,
+          "totalYards": 5787,
           "yardages": [
             370,
             355,
@@ -4080,7 +4451,7 @@
           "id": "yellow",
           "name": "Yellow",
           "par": 70,
-          "totalYards": 5472,
+          "totalYards": 5490,
           "yardages": [
             343,
             345,
@@ -4116,8 +4487,27 @@
           "id": "green",
           "name": "Green",
           "par": 70,
-          "totalYards": 4987,
-          "yardages": null,
+          "totalYards": 4750,
+          "yardages": [
+            343,
+            325,
+            282,
+            121,
+            273,
+            122,
+            240,
+            267,
+            290,
+            419,
+            114,
+            284,
+            161,
+            268,
+            312,
+            305,
+            304,
+            320
+          ],
           "ratings": {
             "men": {
               "rating": 64.3,
@@ -4141,11 +4531,11 @@
           }
         ],
         "notes": [
-          "Black: hole yardages sum to 6553 vs. stated 6568.",
-          "Blue: hole yardages sum to 6193 vs. stated 6209.",
-          "White: hole yardages sum to 5787 vs. stated 5812.",
-          "Yellow: hole yardages sum to 5490 vs. stated 5472.",
-          "Green: hole yardages sum to 4750 vs. stated 4987; hole breakdown omitted.",
+          "Black: listed as 6568 yards; total taken from the hole yardages (6553).",
+          "Blue: listed as 6209 yards; total taken from the hole yardages (6193).",
+          "White: listed as 5812 yards; total taken from the hole yardages (5787).",
+          "Yellow: listed as 5472 yards; total taken from the hole yardages (5490).",
+          "Green: listed as 4987 yards; total taken from the hole yardages (4750).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -4352,7 +4742,7 @@
       },
       "website": "http://www.playequinox.com",
       "yearOpened": 1926,
-      "description": "Public 18-hole course in Manchester, par 71, playing up to 6,423 yards, dating to 1926.",
+      "description": "Public 18-hole course in Manchester, par 71, playing up to 6,069 yards, dating to 1926.",
       "holes": [
         {
           "number": 1,
@@ -4447,19 +4837,6 @@
       ],
       "tees": [
         {
-          "id": "gold",
-          "name": "Gold",
-          "par": 71,
-          "totalYards": 6423,
-          "yardages": null,
-          "ratings": {
-            "men": {
-              "rating": 70.8,
-              "slope": 129
-            }
-          }
-        },
-        {
           "id": "white",
           "name": "White",
           "par": 71,
@@ -4492,6 +4869,38 @@
           }
         },
         {
+          "id": "gold",
+          "name": "Gold",
+          "par": 71,
+          "totalYards": 5471,
+          "yardages": [
+            320,
+            350,
+            338,
+            131,
+            307,
+            316,
+            443,
+            330,
+            283,
+            329,
+            330,
+            319,
+            325,
+            104,
+            429,
+            137,
+            346,
+            334
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.8,
+              "slope": 129
+            }
+          }
+        },
+        {
           "id": "green",
           "name": "Green",
           "par": 71,
@@ -4516,7 +4925,7 @@
           }
         ],
         "notes": [
-          "Gold: hole yardages sum to 5471 vs. stated 6423; hole breakdown omitted.",
+          "Gold: listed as 6423 yards; total taken from the hole yardages (5471).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -5094,7 +5503,7 @@
         "lng": -73.1096742
       },
       "website": "http://honeypondfarmvt.com",
-      "description": "Semi-private 9-hole course in Middletown Springs, par 36, playing up to 2,544 yards (play it twice for 18).",
+      "description": "Semi-private 9-hole course in Middletown Springs, par 36, playing up to 2,771 yards (play it twice for 18).",
       "holes": [
         {
           "number": 1,
@@ -5147,16 +5556,36 @@
           "id": "back",
           "name": "Back",
           "par": 36,
-          "totalYards": 2544,
-          "yardages": null,
+          "totalYards": 2771,
+          "yardages": [
+            274,
+            335,
+            316,
+            230,
+            326,
+            131,
+            371,
+            584,
+            204
+          ],
           "ratings": {}
         },
         {
           "id": "forward",
           "name": "Forward",
           "par": 36,
-          "totalYards": 2011,
-          "yardages": null,
+          "totalYards": 2111,
+          "yardages": [
+            187,
+            242,
+            258,
+            140,
+            279,
+            131,
+            329,
+            352,
+            193
+          ],
           "ratings": {}
         }
       ],
@@ -5171,8 +5600,8 @@
           }
         ],
         "notes": [
-          "Back: hole yardages sum to 2771 vs. stated 2544; hole breakdown omitted.",
-          "Forward: hole yardages sum to 2111 vs. stated 2011; hole breakdown omitted.",
+          "Back: listed as 2544 yards; total taken from the hole yardages (2771).",
+          "Forward: listed as 2011 yards; total taken from the hole yardages (2111).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -5512,7 +5941,7 @@
           "id": "white",
           "name": "White",
           "par": 34,
-          "totalYards": 2643,
+          "totalYards": 2649,
           "yardages": [
             332,
             188,
@@ -5538,7 +5967,7 @@
           }
         ],
         "notes": [
-          "White: hole yardages sum to 2649 vs. stated 2643.",
+          "White: listed as 2643 yards; total taken from the hole yardages (2649).",
           "Red: tee par 36 doesn't match the card (par 34); tee left out.",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
@@ -5558,7 +5987,7 @@
       },
       "website": "http://www.killington.com",
       "yearOpened": 1984,
-      "description": "Public 18-hole course in Killington, par 72, playing up to 6,186 yards, dating to 1984.",
+      "description": "Public 18-hole course in Killington, par 72, playing up to 6,168 yards, dating to 1984.",
       "holes": [
         {
           "number": 1,
@@ -5656,7 +6085,7 @@
           "id": "blue",
           "name": "Blue",
           "par": 72,
-          "totalYards": 6186,
+          "totalYards": 6168,
           "yardages": [
             368,
             510,
@@ -5688,7 +6117,7 @@
           "id": "white",
           "name": "White",
           "par": 72,
-          "totalYards": 5876,
+          "totalYards": 5854,
           "yardages": [
             354,
             485,
@@ -5800,8 +6229,8 @@
           }
         ],
         "notes": [
-          "Blue: hole yardages sum to 6168 vs. stated 6186.",
-          "White: hole yardages sum to 5854 vs. stated 5876.",
+          "Blue: listed as 6186 yards; total taken from the hole yardages (6168).",
+          "White: listed as 5876 yards; total taken from the hole yardages (5854).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -6024,32 +6453,6 @@
           }
         },
         {
-          "id": "white",
-          "name": "White",
-          "par": 72,
-          "totalYards": 6601,
-          "yardages": null,
-          "ratings": {
-            "men": {
-              "rating": 71.7,
-              "slope": 126
-            }
-          }
-        },
-        {
-          "id": "gold",
-          "name": "Gold",
-          "par": 72,
-          "totalYards": 5800,
-          "yardages": null,
-          "ratings": {
-            "men": {
-              "rating": 67.5,
-              "slope": 121
-            }
-          }
-        },
-        {
           "id": "red",
           "name": "Red",
           "par": 72,
@@ -6059,6 +6462,70 @@
             "women": {
               "rating": 70.4,
               "slope": 117
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 5235,
+          "yardages": [
+            335,
+            185,
+            337,
+            101,
+            510,
+            168,
+            430,
+            456,
+            118,
+            387,
+            307,
+            256,
+            111,
+            180,
+            420,
+            330,
+            282,
+            322
+          ],
+          "ratings": {
+            "men": {
+              "rating": 67.5,
+              "slope": 121
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 4492,
+          "yardages": [
+            242,
+            157,
+            294,
+            87,
+            420,
+            134,
+            388,
+            397,
+            103,
+            336,
+            308,
+            218,
+            104,
+            109,
+            374,
+            310,
+            236,
+            275
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.7,
+              "slope": 126
             }
           }
         }
@@ -6074,8 +6541,8 @@
           }
         ],
         "notes": [
-          "White: hole yardages sum to 4492 vs. stated 6601; hole breakdown omitted.",
-          "Gold: hole yardages sum to 5235 vs. stated 5800; hole breakdown omitted.",
+          "White: listed as 6601 yards; total taken from the hole yardages (4492).",
+          "Gold: listed as 5800 yards; total taken from the hole yardages (5235).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -6255,7 +6722,7 @@
           "id": "red",
           "name": "Red",
           "par": 70,
-          "totalYards": 4942,
+          "totalYards": 5015,
           "yardages": [
             203,
             418,
@@ -6295,7 +6762,7 @@
           }
         ],
         "notes": [
-          "Red: hole yardages sum to 5015 vs. stated 4942.",
+          "Red: listed as 4942 yards; total taken from the hole yardages (5015).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -6313,7 +6780,7 @@
       },
       "website": "http://www.lsccc.net",
       "yearOpened": 1924,
-      "description": "Semi-private 18-hole course in Poultney, par 72, playing up to 6,414 yards, dating to 1924.",
+      "description": "Semi-private 18-hole course in Poultney, par 72, playing up to 6,302 yards, dating to 1924.",
       "holes": [
         {
           "number": 1,
@@ -6411,8 +6878,27 @@
           "id": "blue",
           "name": "Blue",
           "par": 72,
-          "totalYards": 6414,
-          "yardages": null,
+          "totalYards": 6302,
+          "yardages": [
+            425,
+            340,
+            156,
+            405,
+            354,
+            333,
+            517,
+            186,
+            444,
+            522,
+            343,
+            391,
+            320,
+            125,
+            374,
+            166,
+            388,
+            513
+          ],
           "ratings": {
             "men": {
               "rating": 70,
@@ -6424,8 +6910,27 @@
           "id": "white",
           "name": "White",
           "par": 72,
-          "totalYards": 6054,
-          "yardages": null,
+          "totalYards": 5813,
+          "yardages": [
+            339,
+            302,
+            146,
+            385,
+            339,
+            305,
+            478,
+            161,
+            424,
+            522,
+            332,
+            315,
+            313,
+            110,
+            335,
+            155,
+            368,
+            484
+          ],
           "ratings": {
             "men": {
               "rating": 68.2,
@@ -6437,8 +6942,27 @@
           "id": "gold",
           "name": "Gold",
           "par": 72,
-          "totalYards": 5319,
-          "yardages": null,
+          "totalYards": 4899,
+          "yardages": [
+            324,
+            260,
+            75,
+            344,
+            260,
+            274,
+            415,
+            135,
+            385,
+            445,
+            272,
+            224,
+            252,
+            86,
+            337,
+            108,
+            283,
+            420
+          ],
           "ratings": {
             "men": {
               "rating": 64,
@@ -6450,8 +6974,27 @@
           "id": "red",
           "name": "Red",
           "par": 72,
-          "totalYards": 4951,
-          "yardages": null,
+          "totalYards": 4678,
+          "yardages": [
+            319,
+            249,
+            74,
+            327,
+            253,
+            269,
+            365,
+            118,
+            379,
+            445,
+            265,
+            214,
+            252,
+            75,
+            277,
+            103,
+            283,
+            411
+          ],
           "ratings": {
             "women": {
               "rating": 68.2,
@@ -6471,10 +7014,10 @@
           }
         ],
         "notes": [
-          "Blue: hole yardages sum to 6302 vs. stated 6414; hole breakdown omitted.",
-          "White: hole yardages sum to 5813 vs. stated 6054; hole breakdown omitted.",
-          "Gold: hole yardages sum to 4899 vs. stated 5319; hole breakdown omitted.",
-          "Red: hole yardages sum to 4678 vs. stated 4951; hole breakdown omitted.",
+          "Blue: listed as 6414 yards; total taken from the hole yardages (6302).",
+          "White: listed as 6054 yards; total taken from the hole yardages (5813).",
+          "Gold: listed as 5319 yards; total taken from the hole yardages (4899).",
+          "Red: listed as 4951 yards; total taken from the hole yardages (4678).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -6720,7 +7263,7 @@
       },
       "website": "http://www.mccvt.com",
       "yearOpened": 1970,
-      "description": "Private 18-hole course in Manchester, par 72, playing up to 6,829 yards, dating to 1970.",
+      "description": "Private 18-hole course in Manchester, par 72, playing up to 6,830 yards, dating to 1970.",
       "holes": [
         {
           "number": 1,
@@ -6818,7 +7361,7 @@
           "id": "professional-black",
           "name": "Professional/Black",
           "par": 72,
-          "totalYards": 6829,
+          "totalYards": 6830,
           "yardages": [
             360,
             535,
@@ -6850,7 +7393,7 @@
           "id": "championship-gold",
           "name": "Championship/Gold",
           "par": 72,
-          "totalYards": 6297,
+          "totalYards": 6320,
           "yardages": [
             335,
             510,
@@ -6924,8 +7467,8 @@
           }
         ],
         "notes": [
-          "Professional/Black: hole yardages sum to 6830 vs. stated 6829.",
-          "Championship/Gold: hole yardages sum to 6320 vs. stated 6297.",
+          "Professional/Black: listed as 6829 yards; total taken from the hole yardages (6830).",
+          "Championship/Gold: listed as 6297 yards; total taken from the hole yardages (6320).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -7163,7 +7706,7 @@
       },
       "website": "http://www.montpelierelkscc.com",
       "yearOpened": 1902,
-      "description": "Semi-private 9-hole course in Montpelier, par 35, playing up to 2,584 yards (play it twice for 18), dating to 1902.",
+      "description": "Semi-private 9-hole course in Montpelier, par 35, playing up to 2,583 yards (play it twice for 18), dating to 1902.",
       "holes": [
         {
           "number": 1,
@@ -7216,7 +7759,7 @@
           "id": "men",
           "name": "Men",
           "par": 35,
-          "totalYards": 2584,
+          "totalYards": 2583,
           "yardages": [
             358,
             143,
@@ -7250,7 +7793,7 @@
           }
         ],
         "notes": [
-          "Men: hole yardages sum to 2583 vs. stated 2584.",
+          "Men: listed as 2584 yards; total taken from the hole yardages (2583).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -7400,8 +7943,27 @@
           "id": "white",
           "name": "White",
           "par": 72,
-          "totalYards": 6518,
-          "yardages": null,
+          "totalYards": 6074,
+          "yardages": [
+            345,
+            512,
+            140,
+            384,
+            350,
+            142,
+            467,
+            388,
+            374,
+            384,
+            344,
+            134,
+            336,
+            449,
+            172,
+            507,
+            298,
+            348
+          ],
           "ratings": {
             "men": {
               "rating": 71.9,
@@ -7426,8 +7988,27 @@
           "id": "red",
           "name": "Red",
           "par": 72,
-          "totalYards": 5384,
-          "yardages": null,
+          "totalYards": 5213,
+          "yardages": [
+            340,
+            473,
+            131,
+            300,
+            295,
+            136,
+            379,
+            342,
+            294,
+            314,
+            270,
+            120,
+            263,
+            440,
+            117,
+            451,
+            293,
+            255
+          ],
           "ratings": {
             "women": {
               "rating": 70.4,
@@ -7447,8 +8028,8 @@
           }
         ],
         "notes": [
-          "White: hole yardages sum to 6074 vs. stated 6518; hole breakdown omitted.",
-          "Red: hole yardages sum to 5213 vs. stated 5384; hole breakdown omitted.",
+          "White: listed as 6518 yards; total taken from the hole yardages (6074).",
+          "Red: listed as 5384 yards; total taken from the hole yardages (5213).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -8018,7 +8599,7 @@
       },
       "website": "http://www.newportscountryclub.com",
       "yearOpened": 1922,
-      "description": "Semi-private 18-hole course in Newport, par 72, playing up to 6,453 yards, dating to 1922.",
+      "description": "Semi-private 18-hole course in Newport, par 72, playing up to 6,576 yards, dating to 1922.",
       "holes": [
         {
           "number": 1,
@@ -8116,8 +8697,27 @@
           "id": "blue",
           "name": "Blue",
           "par": 72,
-          "totalYards": 6453,
-          "yardages": null,
+          "totalYards": 6576,
+          "yardages": [
+            412,
+            205,
+            380,
+            520,
+            328,
+            161,
+            411,
+            388,
+            500,
+            495,
+            435,
+            400,
+            153,
+            421,
+            399,
+            317,
+            167,
+            484
+          ],
           "ratings": {
             "men": {
               "rating": 69.8,
@@ -8129,8 +8729,27 @@
           "id": "white",
           "name": "White",
           "par": 72,
-          "totalYards": 6143,
-          "yardages": null,
+          "totalYards": 6258,
+          "yardages": [
+            402,
+            190,
+            360,
+            496,
+            317,
+            144,
+            403,
+            330,
+            473,
+            485,
+            395,
+            392,
+            146,
+            398,
+            393,
+            310,
+            154,
+            470
+          ],
           "ratings": {
             "men": {
               "rating": 68.6,
@@ -8146,7 +8765,7 @@
           "id": "gold",
           "name": "Gold",
           "par": 72,
-          "totalYards": 5500,
+          "totalYards": 5554,
           "yardages": [
             349,
             176,
@@ -8182,8 +8801,27 @@
           "id": "red",
           "name": "Red",
           "par": 72,
-          "totalYards": 5155,
-          "yardages": null,
+          "totalYards": 5247,
+          "yardages": [
+            295,
+            158,
+            281,
+            416,
+            270,
+            144,
+            356,
+            300,
+            419,
+            416,
+            312,
+            319,
+            136,
+            341,
+            289,
+            247,
+            133,
+            415
+          ],
           "ratings": {
             "women": {
               "rating": 69.9,
@@ -8207,10 +8845,10 @@
           }
         ],
         "notes": [
-          "Blue: hole yardages sum to 6576 vs. stated 6453; hole breakdown omitted.",
-          "White: hole yardages sum to 6258 vs. stated 6143; hole breakdown omitted.",
-          "Gold: hole yardages sum to 5554 vs. stated 5500.",
-          "Red: hole yardages sum to 5247 vs. stated 5155; hole breakdown omitted.",
+          "Blue: listed as 6453 yards; total taken from the hole yardages (6576).",
+          "White: listed as 6143 yards; total taken from the hole yardages (6258).",
+          "Gold: listed as 5500 yards; total taken from the hole yardages (5554).",
+          "Red: listed as 5155 yards; total taken from the hole yardages (5247).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -8508,7 +9146,7 @@
           "id": "red",
           "name": "Red",
           "par": 72,
-          "totalYards": 5392,
+          "totalYards": 5352,
           "yardages": [
             432,
             250,
@@ -8544,7 +9182,7 @@
           "id": "gold",
           "name": "Gold",
           "par": 72,
-          "totalYards": 5121,
+          "totalYards": 5081,
           "yardages": [
             432,
             250,
@@ -8588,8 +9226,8 @@
           }
         ],
         "notes": [
-          "Red: hole yardages sum to 5352 vs. stated 5392.",
-          "Gold: hole yardages sum to 5081 vs. stated 5121.",
+          "Red: listed as 5392 yards; total taken from the hole yardages (5352).",
+          "Gold: listed as 5121 yards; total taken from the hole yardages (5081).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -8608,7 +9246,7 @@
       "website": "http://www.proctor-pittsford.com",
       "architect": "F. Ray Keyser Jr.",
       "yearOpened": 1928,
-      "description": "Semi-private 18-hole course in Pittsford, par 70, playing up to 6,048 yards, designed by F. Ray Keyser Jr., dating to 1928.",
+      "description": "Semi-private 18-hole course in Pittsford, par 70, playing up to 6,098 yards, designed by F. Ray Keyser Jr., dating to 1928.",
       "holes": [
         {
           "number": 1,
@@ -8706,7 +9344,7 @@
           "id": "blue",
           "name": "Blue",
           "par": 70,
-          "totalYards": 6048,
+          "totalYards": 6098,
           "yardages": [
             331,
             417,
@@ -8818,7 +9456,7 @@
           }
         ],
         "notes": [
-          "Blue: hole yardages sum to 6098 vs. stated 6048.",
+          "Blue: listed as 6048 yards; total taken from the hole yardages (6098).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -8836,7 +9474,7 @@
       },
       "website": "http://prospectpointgc.wix.com/prospectpointgc",
       "yearOpened": 1953,
-      "description": "Semi-private 9-hole course in Bomoseen, par 35, playing up to 2,505 yards (play it twice for 18), dating to 1953.",
+      "description": "Semi-private 9-hole course in Bomoseen, par 35, playing up to 2,557 yards (play it twice for 18), dating to 1953.",
       "holes": [
         {
           "number": 1,
@@ -8889,16 +9527,36 @@
           "id": "white",
           "name": "White",
           "par": 35,
-          "totalYards": 2505,
-          "yardages": null,
+          "totalYards": 2557,
+          "yardages": [
+            405,
+            155,
+            311,
+            283,
+            268,
+            335,
+            298,
+            370,
+            132
+          ],
           "ratings": {}
         },
         {
           "id": "red",
           "name": "Red",
           "par": 35,
-          "totalYards": 2210,
-          "yardages": null,
+          "totalYards": 2294,
+          "yardages": [
+            385,
+            155,
+            248,
+            275,
+            265,
+            320,
+            243,
+            293,
+            110
+          ],
           "ratings": {}
         }
       ],
@@ -8913,8 +9571,8 @@
           }
         ],
         "notes": [
-          "White: hole yardages sum to 2557 vs. stated 2505; hole breakdown omitted.",
-          "Red: hole yardages sum to 2294 vs. stated 2210; hole breakdown omitted.",
+          "White: listed as 2505 yards; total taken from the hole yardages (2557).",
+          "Red: listed as 2210 yards; total taken from the hole yardages (2294).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -8934,7 +9592,7 @@
       "website": "http://www.ralphmyhregolfcourse.com",
       "architect": "Ron Prichard",
       "yearOpened": 1920,
-      "description": "Public 18-hole course in Middlebury, par 71, playing up to 6,376 yards, designed by Ron Prichard, dating to 1920.",
+      "description": "Public 18-hole course in Middlebury, par 71, playing up to 6,484 yards, designed by Ron Prichard, dating to 1920.",
       "holes": [
         {
           "number": 1,
@@ -9032,8 +9690,27 @@
           "id": "blue",
           "name": "Blue",
           "par": 71,
-          "totalYards": 6376,
-          "yardages": null,
+          "totalYards": 6484,
+          "yardages": [
+            548,
+            364,
+            325,
+            230,
+            363,
+            404,
+            157,
+            366,
+            400,
+            420,
+            542,
+            198,
+            343,
+            147,
+            379,
+            523,
+            370,
+            405
+          ],
           "ratings": {
             "men": {
               "rating": 70.8,
@@ -9058,8 +9735,27 @@
           "id": "white",
           "name": "White",
           "par": 71,
-          "totalYards": 6014,
-          "yardages": null,
+          "totalYards": 6106,
+          "yardages": [
+            522,
+            342,
+            314,
+            167,
+            349,
+            379,
+            144,
+            354,
+            374,
+            409,
+            528,
+            152,
+            335,
+            132,
+            367,
+            513,
+            345,
+            380
+          ],
           "ratings": {
             "men": {
               "rating": 69.2,
@@ -9071,7 +9767,7 @@
           "id": "red",
           "name": "Red",
           "par": 71,
-          "totalYards": 5337,
+          "totalYards": 5286,
           "yardages": [
             436,
             300,
@@ -9111,9 +9807,9 @@
           }
         ],
         "notes": [
-          "Blue: hole yardages sum to 6484 vs. stated 6376; hole breakdown omitted.",
-          "White: hole yardages sum to 6106 vs. stated 6014; hole breakdown omitted.",
-          "Red: hole yardages sum to 5286 vs. stated 5337.",
+          "Blue: listed as 6376 yards; total taken from the hole yardages (6484).",
+          "White: listed as 6014 yards; total taken from the hole yardages (6106).",
+          "Red: listed as 5337 yards; total taken from the hole yardages (5286).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -9507,7 +10203,7 @@
       },
       "website": "http://ryderbrookgc.com",
       "yearOpened": 1970,
-      "description": "Public 9-hole course in Morrisville, par 36, playing up to 3,037 yards (play it twice for 18), dating to 1970.",
+      "description": "Public 9-hole course in Morrisville, par 36, playing up to 3,019 yards (play it twice for 18), dating to 1970.",
       "holes": [
         {
           "number": 1,
@@ -9560,7 +10256,7 @@
           "id": "blue",
           "name": "Blue",
           "par": 36,
-          "totalYards": 3037,
+          "totalYards": 3019,
           "yardages": [
             344,
             300,
@@ -9578,7 +10274,7 @@
           "id": "white",
           "name": "White",
           "par": 36,
-          "totalYards": 2847,
+          "totalYards": 2829,
           "yardages": [
             331,
             290,
@@ -9596,8 +10292,18 @@
           "id": "red",
           "name": "Red",
           "par": 36,
-          "totalYards": 2517,
-          "yardages": null,
+          "totalYards": 2214,
+          "yardages": [
+            190,
+            185,
+            310,
+            134,
+            134,
+            462,
+            326,
+            138,
+            335
+          ],
           "ratings": {}
         }
       ],
@@ -9612,9 +10318,9 @@
           }
         ],
         "notes": [
-          "Blue: hole yardages sum to 3019 vs. stated 3037.",
-          "White: hole yardages sum to 2829 vs. stated 2847.",
-          "Red: hole yardages sum to 2214 vs. stated 2517; hole breakdown omitted.",
+          "Blue: listed as 3037 yards; total taken from the hole yardages (3019).",
+          "White: listed as 2847 yards; total taken from the hole yardages (2829).",
+          "Red: listed as 2517 yards; total taken from the hole yardages (2214).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -9893,7 +10599,7 @@
       },
       "website": "http://www.stonehedgegolf.com",
       "yearOpened": 1993,
-      "description": "Semi-private 9-hole course in North Clarendon, par 27, playing up to 1,186 yards (play it twice for 18), dating to 1993.",
+      "description": "Semi-private 9-hole course in North Clarendon, par 27, playing up to 1,150 yards (play it twice for 18), dating to 1993.",
       "holes": [
         {
           "number": 1,
@@ -9946,8 +10652,18 @@
           "id": "white",
           "name": "White",
           "par": 27,
-          "totalYards": 1186,
-          "yardages": null,
+          "totalYards": 1150,
+          "yardages": [
+            153,
+            84,
+            181,
+            152,
+            86,
+            77,
+            180,
+            93,
+            144
+          ],
           "ratings": {}
         }
       ],
@@ -9962,7 +10678,7 @@
           }
         ],
         "notes": [
-          "White: hole yardages sum to 1150 vs. stated 1186; hole breakdown omitted.",
+          "White: listed as 1186 yards; total taken from the hole yardages (1150).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -11098,7 +11814,7 @@
           "id": "red",
           "name": "Red",
           "par": 71,
-          "totalYards": 5091,
+          "totalYards": 5163,
           "yardages": [
             297,
             114,
@@ -11142,7 +11858,7 @@
           }
         ],
         "notes": [
-          "Red: hole yardages sum to 5163 vs. stated 5091.",
+          "Red: listed as 5091 yards; total taken from the hole yardages (5163).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -11419,7 +12135,7 @@
       },
       "website": "http://www.okemo.com",
       "yearOpened": 1964,
-      "description": "Semi-private 18-hole course in Chester, par 71, playing up to 6,400 yards, dating to 1964.",
+      "description": "Semi-private 18-hole course in Chester, par 71, playing up to 5,937 yards, dating to 1964.",
       "holes": [
         {
           "number": 1,
@@ -11517,8 +12233,27 @@
           "id": "green",
           "name": "Green",
           "par": 71,
-          "totalYards": 6400,
-          "yardages": null,
+          "totalYards": 5937,
+          "yardages": [
+            171,
+            388,
+            415,
+            371,
+            350,
+            156,
+            520,
+            322,
+            365,
+            423,
+            142,
+            175,
+            361,
+            139,
+            458,
+            379,
+            303,
+            499
+          ],
           "ratings": {
             "men": {
               "rating": 71.4,
@@ -11530,8 +12265,27 @@
           "id": "white",
           "name": "White",
           "par": 71,
-          "totalYards": 6015,
-          "yardages": null,
+          "totalYards": 5326,
+          "yardages": [
+            150,
+            335,
+            347,
+            292,
+            338,
+            150,
+            462,
+            295,
+            345,
+            395,
+            130,
+            159,
+            320,
+            95,
+            405,
+            371,
+            274,
+            463
+          ],
           "ratings": {
             "men": {
               "rating": 68.7,
@@ -11543,8 +12297,27 @@
           "id": "gold",
           "name": "Gold",
           "par": 71,
-          "totalYards": 4979,
-          "yardages": null,
+          "totalYards": 4812,
+          "yardages": [
+            135,
+            326,
+            347,
+            292,
+            265,
+            129,
+            418,
+            228,
+            335,
+            385,
+            100,
+            150,
+            273,
+            85,
+            325,
+            340,
+            219,
+            460
+          ],
           "ratings": {
             "men": {
               "rating": 68.1,
@@ -11564,9 +12337,9 @@
           }
         ],
         "notes": [
-          "Green: hole yardages sum to 5937 vs. stated 6400; hole breakdown omitted.",
-          "White: hole yardages sum to 5326 vs. stated 6015; hole breakdown omitted.",
-          "Gold: hole yardages sum to 4812 vs. stated 4979; hole breakdown omitted.",
+          "Green: listed as 6400 yards; total taken from the hole yardages (5937).",
+          "White: listed as 6015 yards; total taken from the hole yardages (5326).",
+          "Gold: listed as 4979 yards; total taken from the hole yardages (4812).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -11584,7 +12357,7 @@
       },
       "website": "http://www.quecheeclub.com",
       "yearOpened": 1970,
-      "description": "Private 18-hole course in Quechee, par 72, playing up to 6,670 yards, dating to 1970.",
+      "description": "Private 18-hole course in Quechee, par 72, playing up to 6,671 yards, dating to 1970.",
       "holes": [
         {
           "number": 1,
@@ -11682,7 +12455,7 @@
           "id": "black",
           "name": "Black",
           "par": 72,
-          "totalYards": 6670,
+          "totalYards": 6671,
           "yardages": [
             438,
             410,
@@ -11746,7 +12519,7 @@
           "id": "blue-white",
           "name": "Blue/White",
           "par": 72,
-          "totalYards": 6028,
+          "totalYards": 6009,
           "yardages": [
             350,
             371,
@@ -11810,8 +12583,27 @@
           "id": "white-green",
           "name": "White/Green",
           "par": 72,
-          "totalYards": 5685,
-          "yardages": null,
+          "totalYards": 5478,
+          "yardages": [
+            331,
+            341,
+            334,
+            163,
+            425,
+            144,
+            459,
+            151,
+            285,
+            254,
+            450,
+            294,
+            170,
+            329,
+            410,
+            158,
+            315,
+            465
+          ],
           "ratings": {
             "men": {
               "rating": 66.5,
@@ -11859,7 +12651,7 @@
           "id": "green-gold",
           "name": "Green/Gold",
           "par": 72,
-          "totalYards": 4999,
+          "totalYards": 5059,
           "yardages": [
             331,
             273,
@@ -11891,7 +12683,7 @@
           "id": "gold",
           "name": "Gold",
           "par": 72,
-          "totalYards": 4899,
+          "totalYards": 4898,
           "yardages": [
             291,
             273,
@@ -11931,11 +12723,11 @@
           }
         ],
         "notes": [
-          "Black: hole yardages sum to 6671 vs. stated 6670.",
-          "Blue/White: hole yardages sum to 6009 vs. stated 6028.",
-          "White/Green: hole yardages sum to 5478 vs. stated 5685; hole breakdown omitted.",
-          "Green/Gold: hole yardages sum to 5059 vs. stated 4999.",
-          "Gold: hole yardages sum to 4898 vs. stated 4899.",
+          "Black: listed as 6670 yards; total taken from the hole yardages (6671).",
+          "Blue/White: listed as 6028 yards; total taken from the hole yardages (6009).",
+          "White/Green: listed as 5685 yards; total taken from the hole yardages (5478).",
+          "Green/Gold: listed as 4999 yards; total taken from the hole yardages (5059).",
+          "Gold: listed as 4899 yards; total taken from the hole yardages (4898).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -12065,8 +12857,27 @@
           "id": "black",
           "name": "Black",
           "par": 72,
-          "totalYards": 6842,
-          "yardages": null,
+          "totalYards": 7067,
+          "yardages": [
+            336,
+            553,
+            357,
+            188,
+            580,
+            469,
+            427,
+            227,
+            411,
+            441,
+            607,
+            400,
+            197,
+            417,
+            207,
+            495,
+            198,
+            557
+          ],
           "ratings": {
             "men": {
               "rating": 73.1,
@@ -12078,8 +12889,27 @@
           "id": "gold",
           "name": "Gold",
           "par": 72,
-          "totalYards": 6477,
-          "yardages": null,
+          "totalYards": 6623,
+          "yardages": [
+            326,
+            525,
+            334,
+            177,
+            549,
+            427,
+            403,
+            204,
+            373,
+            421,
+            573,
+            375,
+            168,
+            396,
+            178,
+            478,
+            186,
+            530
+          ],
           "ratings": {
             "men": {
               "rating": 71,
@@ -12091,7 +12921,7 @@
           "id": "blue",
           "name": "Blue",
           "par": 72,
-          "totalYards": 6108,
+          "totalYards": 6128,
           "yardages": [
             305,
             504,
@@ -12123,8 +12953,27 @@
           "id": "white",
           "name": "White",
           "par": 72,
-          "totalYards": 5443,
-          "yardages": null,
+          "totalYards": 5560,
+          "yardages": [
+            272,
+            478,
+            251,
+            144,
+            484,
+            339,
+            344,
+            131,
+            303,
+            365,
+            487,
+            336,
+            129,
+            349,
+            141,
+            445,
+            145,
+            417
+          ],
           "ratings": {
             "men": {
               "rating": 66.1,
@@ -12140,7 +12989,7 @@
           "id": "green",
           "name": "Green",
           "par": 72,
-          "totalYards": 5003,
+          "totalYards": 4998,
           "yardages": [
             233,
             451,
@@ -12176,7 +13025,7 @@
           "id": "red",
           "name": "Red",
           "par": 72,
-          "totalYards": 4065,
+          "totalYards": 4093,
           "yardages": [
             200,
             360,
@@ -12216,12 +13065,12 @@
           }
         ],
         "notes": [
-          "Black: hole yardages sum to 7067 vs. stated 6842; hole breakdown omitted.",
-          "Gold: hole yardages sum to 6623 vs. stated 6477; hole breakdown omitted.",
-          "Blue: hole yardages sum to 6128 vs. stated 6108.",
-          "White: hole yardages sum to 5560 vs. stated 5443; hole breakdown omitted.",
-          "Green: hole yardages sum to 4998 vs. stated 5003.",
-          "Red: hole yardages sum to 4093 vs. stated 4065.",
+          "Black: listed as 6842 yards; total taken from the hole yardages (7067).",
+          "Gold: listed as 6477 yards; total taken from the hole yardages (6623).",
+          "Blue: listed as 6108 yards; total taken from the hole yardages (6128).",
+          "White: listed as 5443 yards; total taken from the hole yardages (5560).",
+          "Green: listed as 5003 yards; total taken from the hole yardages (4998).",
+          "Red: listed as 4065 yards; total taken from the hole yardages (4093).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -12240,7 +13089,7 @@
       "website": "http://www.westboltongolfclub.com",
       "architect": "Zen Wheeler/Brown",
       "yearOpened": 1983,
-      "description": "Public 18-hole course in Bolton, par 72, playing up to 5,937 yards, designed by Zen Wheeler/Brown, dating to 1983.",
+      "description": "Public 18-hole course in Bolton, par 72, playing up to 6,007 yards, designed by Zen Wheeler/Brown, dating to 1983.",
       "holes": [
         {
           "number": 1,
@@ -12338,7 +13187,7 @@
           "id": "blue",
           "name": "Blue",
           "par": 72,
-          "totalYards": 5937,
+          "totalYards": 6007,
           "yardages": [
             303,
             600,
@@ -12442,7 +13291,7 @@
           }
         ],
         "notes": [
-          "Blue: hole yardages sum to 6007 vs. stated 5937.",
+          "Blue: listed as 5937 yards; total taken from the hole yardages (6007).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -12594,7 +13443,7 @@
       },
       "website": "http://www.whiterivergolf.com",
       "yearOpened": 1972,
-      "description": "Public 9-hole course in Rochester, par 34, playing up to 2,635 yards (play it twice for 18), dating to 1972.",
+      "description": "Public 9-hole course in Rochester, par 34, playing up to 2,657 yards (play it twice for 18), dating to 1972.",
       "holes": [
         {
           "number": 1,
@@ -12647,7 +13496,7 @@
           "id": "blue",
           "name": "Blue",
           "par": 34,
-          "totalYards": 2635,
+          "totalYards": 2657,
           "yardages": [
             185,
             545,
@@ -12665,7 +13514,7 @@
           "id": "white",
           "name": "White",
           "par": 34,
-          "totalYards": 2315,
+          "totalYards": 2345,
           "yardages": [
             175,
             485,
@@ -12683,8 +13532,18 @@
           "id": "red",
           "name": "Red",
           "par": 34,
-          "totalYards": 2141,
-          "yardages": null,
+          "totalYards": 1978,
+          "yardages": [
+            150,
+            405,
+            208,
+            95,
+            105,
+            300,
+            208,
+            272,
+            235
+          ],
           "ratings": {}
         }
       ],
@@ -12699,9 +13558,9 @@
           }
         ],
         "notes": [
-          "Blue: hole yardages sum to 2657 vs. stated 2635.",
-          "White: hole yardages sum to 2345 vs. stated 2315.",
-          "Red: hole yardages sum to 1978 vs. stated 2141; hole breakdown omitted.",
+          "Blue: listed as 2635 yards; total taken from the hole yardages (2657).",
+          "White: listed as 2315 yards; total taken from the hole yardages (2345).",
+          "Red: listed as 2141 yards; total taken from the hole yardages (1978).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -12817,7 +13676,7 @@
       },
       "website": "http://www.willistongolfclub.com",
       "yearOpened": 1927,
-      "description": "Semi-private 18-hole course in Williston, par 71, playing up to 6,137 yards, dating to 1927.",
+      "description": "Semi-private 18-hole course in Williston, par 71, playing up to 6,129 yards, dating to 1927.",
       "holes": [
         {
           "number": 1,
@@ -12915,7 +13774,7 @@
           "id": "black",
           "name": "Black",
           "par": 71,
-          "totalYards": 6137,
+          "totalYards": 6129,
           "yardages": [
             386,
             396,
@@ -12947,7 +13806,7 @@
           "id": "white",
           "name": "White",
           "par": 71,
-          "totalYards": 5834,
+          "totalYards": 5816,
           "yardages": [
             325,
             390,
@@ -12983,8 +13842,27 @@
           "id": "gold",
           "name": "Gold",
           "par": 71,
-          "totalYards": 5259,
-          "yardages": null,
+          "totalYards": 5372,
+          "yardages": [
+            314,
+            371,
+            301,
+            327,
+            295,
+            327,
+            141,
+            364,
+            420,
+            319,
+            260,
+            243,
+            185,
+            249,
+            388,
+            151,
+            340,
+            377
+          ],
           "ratings": {
             "men": {
               "rating": 65.4,
@@ -13000,7 +13878,7 @@
           "id": "green",
           "name": "Green",
           "par": 71,
-          "totalYards": 4903,
+          "totalYards": 4892,
           "yardages": [
             304,
             349,
@@ -13044,10 +13922,10 @@
           }
         ],
         "notes": [
-          "Black: hole yardages sum to 6129 vs. stated 6137.",
-          "White: hole yardages sum to 5816 vs. stated 5834.",
-          "Gold: hole yardages sum to 5372 vs. stated 5259; hole breakdown omitted.",
-          "Green: hole yardages sum to 4892 vs. stated 4903.",
+          "Black: listed as 6137 yards; total taken from the hole yardages (6129).",
+          "White: listed as 5834 yards; total taken from the hole yardages (5816).",
+          "Gold: listed as 5259 yards; total taken from the hole yardages (5372).",
+          "Green: listed as 4903 yards; total taken from the hole yardages (4892).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -13065,7 +13943,7 @@
       },
       "website": "http://www.woodburygolf.com",
       "yearOpened": 2003,
-      "description": "Semi-private 9-hole course in Woodbury, par 27, playing up to 1,264 yards (play it twice for 18), dating to 2003.",
+      "description": "Semi-private 9-hole course in Woodbury, par 27, playing up to 1,247 yards (play it twice for 18), dating to 2003.",
       "holes": [
         {
           "number": 1,
@@ -13118,7 +13996,7 @@
           "id": "back",
           "name": "Back",
           "par": 27,
-          "totalYards": 1264,
+          "totalYards": 1247,
           "yardages": [
             120,
             145,
@@ -13144,7 +14022,7 @@
           }
         ],
         "notes": [
-          "Back: hole yardages sum to 1247 vs. stated 1264.",
+          "Back: listed as 1264 yards; total taken from the hole yardages (1247).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]

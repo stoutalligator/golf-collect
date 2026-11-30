@@ -775,7 +775,7 @@
       "website": "http://www.simsburyfarms.com/",
       "architect": "Geoff Cornish",
       "yearOpened": 1971,
-      "description": "Public 18-hole course in Simsbury, par 72, playing up to 6,509 yards, designed by Geoff Cornish, dating to 1971.",
+      "description": "Public 18-hole course in Simsbury, par 72, playing up to 6,597 yards, designed by Geoff Cornish, dating to 1971.",
       "holes": [
         {
           "number": 1,
@@ -873,7 +873,7 @@
           "id": "blue",
           "name": "Blue",
           "par": 72,
-          "totalYards": 6509,
+          "totalYards": 6597,
           "yardages": [
             373,
             400,
@@ -905,7 +905,7 @@
           "id": "white",
           "name": "White",
           "par": 72,
-          "totalYards": 6119,
+          "totalYards": 6178,
           "yardages": [
             341,
             381,
@@ -937,7 +937,7 @@
           "id": "gold",
           "name": "Gold",
           "par": 72,
-          "totalYards": 5800,
+          "totalYards": 5781,
           "yardages": [
             335,
             360,
@@ -969,8 +969,27 @@
           "id": "red",
           "name": "Red",
           "par": 72,
-          "totalYards": 5400,
-          "yardages": null,
+          "totalYards": 4655,
+          "yardages": [
+            325,
+            240,
+            210,
+            109,
+            345,
+            263,
+            361,
+            265,
+            125,
+            320,
+            240,
+            360,
+            128,
+            390,
+            297,
+            155,
+            217,
+            305
+          ],
           "ratings": {
             "men": {
               "rating": 70.8,
@@ -990,10 +1009,10 @@
           }
         ],
         "notes": [
-          "Blue: hole yardages sum to 6597 vs. stated 6509.",
-          "White: hole yardages sum to 6178 vs. stated 6119.",
-          "Gold: hole yardages sum to 5781 vs. stated 5800.",
-          "Red: hole yardages sum to 4655 vs. stated 5400; hole breakdown omitted."
+          "Blue: listed as 6509 yards; total taken from the hole yardages (6597).",
+          "White: listed as 6119 yards; total taken from the hole yardages (6178).",
+          "Gold: listed as 5800 yards; total taken from the hole yardages (5781).",
+          "Red: listed as 5400 yards; total taken from the hole yardages (4655)."
         ]
       }
     },
@@ -1294,7 +1313,7 @@
       },
       "website": "http://tpc.com/riverhighlands",
       "yearOpened": 1928,
-      "description": "Private 18-hole course in Cromwell, par 70, playing up to 6,841 yards, dating to 1928.",
+      "description": "Private 18-hole course in Cromwell, par 70, playing up to 6,852 yards, dating to 1928.",
       "holes": [
         {
           "number": 1,
@@ -1392,7 +1411,7 @@
           "id": "tournament",
           "name": "Tournament",
           "par": 70,
-          "totalYards": 6841,
+          "totalYards": 6852,
           "yardages": [
             434,
             341,
@@ -1600,7 +1619,7 @@
           }
         ],
         "notes": [
-          "Tournament: hole yardages sum to 6852 vs. stated 6841."
+          "Tournament: listed as 6841 yards; total taken from the hole yardages (6852)."
         ]
       }
     },
@@ -1619,7 +1638,7 @@
       "website": "https://lymangolf.com/",
       "architect": "Gary Player",
       "yearOpened": 1994,
-      "description": "Public 18-hole course in Middlefield, par 71, playing up to 6,725 yards, designed by Gary Player, dating to 1994.",
+      "description": "Public 18-hole course in Middlefield, par 71, playing up to 6,115 yards, designed by Gary Player, dating to 1994.",
       "holes": [
         {
           "number": 1,
@@ -1714,24 +1733,30 @@
       ],
       "tees": [
         {
-          "id": "gold",
-          "name": "Gold",
-          "par": 71,
-          "totalYards": 6725,
-          "yardages": null,
-          "ratings": {
-            "men": {
-              "rating": 72.7,
-              "slope": 133
-            }
-          }
-        },
-        {
           "id": "blue",
           "name": "Blue",
           "par": 71,
-          "totalYards": 6325,
-          "yardages": null,
+          "totalYards": 6115,
+          "yardages": [
+            370,
+            364,
+            336,
+            175,
+            345,
+            341,
+            186,
+            567,
+            358,
+            344,
+            185,
+            415,
+            176,
+            474,
+            317,
+            155,
+            498,
+            509
+          ],
           "ratings": {
             "men": {
               "rating": 71,
@@ -1743,8 +1768,27 @@
           "id": "white",
           "name": "White",
           "par": 71,
-          "totalYards": 5890,
-          "yardages": null,
+          "totalYards": 5633,
+          "yardages": [
+            349,
+            332,
+            324,
+            153,
+            307,
+            315,
+            174,
+            455,
+            343,
+            303,
+            166,
+            395,
+            146,
+            455,
+            299,
+            142,
+            484,
+            491
+          ],
           "ratings": {
             "men": {
               "rating": 68.9,
@@ -1753,11 +1797,62 @@
           }
         },
         {
+          "id": "gold",
+          "name": "Gold",
+          "par": 71,
+          "totalYards": 4698,
+          "yardages": [
+            290,
+            291,
+            200,
+            135,
+            261,
+            301,
+            141,
+            378,
+            258,
+            244,
+            135,
+            302,
+            141,
+            409,
+            253,
+            116,
+            422,
+            421
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.7,
+              "slope": 133
+            }
+          }
+        },
+        {
           "id": "red",
           "name": "Red",
           "par": 71,
-          "totalYards": 4900,
-          "yardages": null,
+          "totalYards": 3744,
+          "yardages": [
+            244,
+            244,
+            196,
+            112,
+            224,
+            207,
+            110,
+            305,
+            240,
+            175,
+            121,
+            230,
+            118,
+            314,
+            191,
+            102,
+            297,
+            314
+          ],
           "ratings": {
             "women": {
               "rating": 68.3,
@@ -1777,10 +1872,10 @@
           }
         ],
         "notes": [
-          "Gold: hole yardages sum to 4698 vs. stated 6725; hole breakdown omitted.",
-          "Blue: hole yardages sum to 6115 vs. stated 6325; hole breakdown omitted.",
-          "White: hole yardages sum to 5633 vs. stated 5890; hole breakdown omitted.",
-          "Red: hole yardages sum to 3744 vs. stated 4900; hole breakdown omitted."
+          "Gold: listed as 6725 yards; total taken from the hole yardages (4698).",
+          "Blue: listed as 6325 yards; total taken from the hole yardages (6115).",
+          "White: listed as 5890 yards; total taken from the hole yardages (5633).",
+          "Red: listed as 4900 yards; total taken from the hole yardages (3744)."
         ]
       }
     },
@@ -2180,8 +2275,27 @@
           "id": "blue",
           "name": "Blue",
           "par": 71,
-          "totalYards": 6512,
-          "yardages": null,
+          "totalYards": 6382,
+          "yardages": [
+            352,
+            386,
+            501,
+            177,
+            481,
+            362,
+            360,
+            162,
+            392,
+            384,
+            168,
+            387,
+            424,
+            177,
+            530,
+            203,
+            425,
+            511
+          ],
           "ratings": {
             "men": {
               "rating": 72.6,
@@ -2193,8 +2307,27 @@
           "id": "white",
           "name": "White",
           "par": 71,
-          "totalYards": 6109,
-          "yardages": null,
+          "totalYards": 5920,
+          "yardages": [
+            337,
+            366,
+            433,
+            163,
+            461,
+            311,
+            356,
+            150,
+            354,
+            376,
+            152,
+            373,
+            394,
+            151,
+            492,
+            163,
+            400,
+            488
+          ],
           "ratings": {
             "men": {
               "rating": 70.7,
@@ -2206,8 +2339,27 @@
           "id": "gold",
           "name": "Gold",
           "par": 71,
-          "totalYards": 5657,
-          "yardages": null,
+          "totalYards": 5399,
+          "yardages": [
+            314,
+            346,
+            391,
+            119,
+            438,
+            283,
+            330,
+            129,
+            335,
+            344,
+            121,
+            334,
+            339,
+            126,
+            474,
+            143,
+            373,
+            460
+          ],
           "ratings": {
             "women": {
               "rating": 73.9,
@@ -2223,8 +2375,27 @@
           "id": "red",
           "name": "Red",
           "par": 71,
-          "totalYards": 5111,
-          "yardages": null,
+          "totalYards": 4775,
+          "yardages": [
+            296,
+            279,
+            354,
+            104,
+            405,
+            236,
+            287,
+            96,
+            302,
+            298,
+            87,
+            299,
+            296,
+            101,
+            414,
+            119,
+            354,
+            448
+          ],
           "ratings": {
             "men": {
               "rating": 70.9,
@@ -2249,10 +2420,10 @@
           }
         ],
         "notes": [
-          "Blue: hole yardages sum to 6382 vs. stated 6512; hole breakdown omitted.",
-          "White: hole yardages sum to 5920 vs. stated 6109; hole breakdown omitted.",
-          "Gold: hole yardages sum to 5399 vs. stated 5657; hole breakdown omitted.",
-          "Red: hole yardages sum to 4775 vs. stated 5111; hole breakdown omitted.",
+          "Blue: listed as 6512 yards; total taken from the hole yardages (6382).",
+          "White: listed as 6109 yards; total taken from the hole yardages (5920).",
+          "Gold: listed as 5657 yards; total taken from the hole yardages (5399).",
+          "Red: listed as 5111 yards; total taken from the hole yardages (4775).",
           "Site describes itself as a private, membership club."
         ]
       }
@@ -2991,7 +3162,7 @@
       "website": "http://www.richterpark.com/",
       "architect": "Edward Ryder",
       "yearOpened": 1970,
-      "description": "Public 18-hole course in Danbury, par 71, playing up to 6,744 yards, designed by Edward Ryder, dating to 1970.",
+      "description": "Public 18-hole course in Danbury, par 71, playing up to 6,547 yards, designed by Edward Ryder, dating to 1970.",
       "holes": [
         {
           "number": 1,
@@ -3089,8 +3260,27 @@
           "id": "blue",
           "name": "Blue",
           "par": 72,
-          "totalYards": 6744,
-          "yardages": null,
+          "totalYards": 6547,
+          "yardages": [
+            398,
+            518,
+            183,
+            430,
+            174,
+            413,
+            526,
+            359,
+            344,
+            185,
+            387,
+            527,
+            161,
+            417,
+            342,
+            580,
+            165,
+            438
+          ],
           "ratings": {
             "men": {
               "rating": 73.6,
@@ -3102,8 +3292,27 @@
           "id": "white",
           "name": "White",
           "par": 72,
-          "totalYards": 6304,
-          "yardages": null,
+          "totalYards": 6119,
+          "yardages": [
+            372,
+            495,
+            150,
+            386,
+            170,
+            387,
+            508,
+            337,
+            308,
+            160,
+            367,
+            479,
+            142,
+            395,
+            319,
+            570,
+            152,
+            422
+          ],
           "ratings": {
             "men": {
               "rating": 71.6,
@@ -3115,8 +3324,27 @@
           "id": "gold",
           "name": "Gold",
           "par": 72,
-          "totalYards": 5531,
-          "yardages": null,
+          "totalYards": 5335,
+          "yardages": [
+            350,
+            447,
+            137,
+            301,
+            100,
+            333,
+            367,
+            300,
+            300,
+            142,
+            340,
+            442,
+            120,
+            377,
+            263,
+            484,
+            130,
+            402
+          ],
           "ratings": {
             "men": {
               "rating": 72.9,
@@ -3128,8 +3356,27 @@
           "id": "red",
           "name": "Red",
           "par": 72,
-          "totalYards": 5114,
-          "yardages": null,
+          "totalYards": 4922,
+          "yardages": [
+            319,
+            390,
+            132,
+            301,
+            100,
+            333,
+            367,
+            244,
+            246,
+            120,
+            290,
+            430,
+            120,
+            292,
+            263,
+            462,
+            111,
+            402
+          ],
           "ratings": {
             "men": {
               "rating": 70.7,
@@ -3149,10 +3396,10 @@
           }
         ],
         "notes": [
-          "Blue: hole yardages sum to 6547 vs. stated 6744; hole breakdown omitted.",
-          "White: hole yardages sum to 6119 vs. stated 6304; hole breakdown omitted.",
-          "Gold: hole yardages sum to 5335 vs. stated 5531; hole breakdown omitted.",
-          "Red: hole yardages sum to 4922 vs. stated 5114; hole breakdown omitted."
+          "Blue: listed as 6744 yards; total taken from the hole yardages (6547).",
+          "White: listed as 6304 yards; total taken from the hole yardages (6119).",
+          "Gold: listed as 5531 yards; total taken from the hole yardages (5335).",
+          "Red: listed as 5114 yards; total taken from the hole yardages (4922)."
         ]
       }
     },
@@ -3446,7 +3693,7 @@
       },
       "website": "http://www.hsrgolf.com/",
       "yearOpened": 1972,
-      "description": "Municipal 18-hole course in Fairfield, par 72, playing up to 6,704 yards, dating to 1972.",
+      "description": "Municipal 18-hole course in Fairfield, par 72, playing up to 6,734 yards, dating to 1972.",
       "holes": [
         {
           "number": 1,
@@ -3544,7 +3791,7 @@
           "id": "black",
           "name": "Black",
           "par": 72,
-          "totalYards": 6704,
+          "totalYards": 6734,
           "yardages": [
             402,
             320,
@@ -3637,7 +3884,7 @@
           }
         ],
         "notes": [
-          "Black: hole yardages sum to 6734 vs. stated 6704."
+          "Black: listed as 6704 yards; total taken from the hole yardages (6734)."
         ]
       }
     },

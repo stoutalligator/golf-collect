@@ -33,7 +33,7 @@ Greens Keeper only ships **researched** course facts. Every number traces to a s
 | **Curated** | Hand-researched courses (this procedure, steps 1–11) | `scripts/courses/<st>-courses.json` → `build-ct-seed.mjs` → `src/data/seed/courses.<st>.json` (also the offline demo) | `cross-checked` or `official` |
 | **Bulk** | Every course in a state that passes the automated checks | `node scripts/courses/build-seed.mjs --region new-england` (or `--state MA`) → `data/courses/<st>.json` + `<st>.excluded.json` | `single-source` |
 
-**Bulk import rules** (`scripts/courses/lib.mjs`): an 18-hole course is included only if the API detail has 18 holes with par 3–6 each, a stroke index that is exactly 1–18, a total par of 54–76, a town, a known access type, and at least one tee with yardage. Anything else goes to `<st>.excluded.json` with the reason — never patched into shape. Hole yardages are dropped when they're >1.5% off the tee total. Access comes from the OpenGolfAPI listing and is noted as unconfirmed. Curated courses for the state are carried into the bulk file unchanged. The fetcher caches every response and paces requests (one at a time, backs off on HTTP 429); be polite and don't raise the concurrency.
+**Bulk import rules** (`scripts/courses/lib.mjs`): an 18-hole course is included only if the API detail has 18 holes with par 3–6 each, a stroke index that is exactly 1–18, a total par of 54–76, a town, a known access type, and at least one tee with yardage. Anything else goes to `<st>.excluded.json` with the reason — never patched into shape. When a tee has a yardage for every hole, those are used and the tee total is their sum (a different listed total is only noted). Access comes from the OpenGolfAPI listing and is noted as unconfirmed. Curated courses for the state are carried into the bulk file unchanged. The fetcher caches every response and paces requests (one at a time, backs off on HTTP 429); be polite and don't raise the concurrency.
 
 **Getting it into the app (no app build):** `npm run db:import-courses` upserts every `data/courses/<st>.json` into Supabase. The app downloads a lightweight course index at launch and loads full scorecards on demand, so new courses show up on the next launch.
 
@@ -49,7 +49,7 @@ Greens Keeper only ships **researched** course facts. Every number traces to a s
 
 3. **Add the entry** to `courses` in the config: `id`, `name` (our display name), `county`, `ogapi`. Add `access` only if you've confirmed it (step 7).
 
-4. **Build and read the checks:** `node scripts/courses/build-ct-seed.mjs` (add `--refresh` to re-fetch). The script fails on: not 18 holes, stroke index not exactly 1-18, par outside 3-6. It drops a tee's hole yardages when they're more than 1.5% off the stated total and notes it. Read every note it prints for the course.
+4. **Build and read the checks:** `node scripts/courses/build-ct-seed.mjs` (add `--refresh` to re-fetch). The script fails on: not 18 holes, stroke index not exactly 1-18, par outside 3-6. When a tee has a yardage for every hole it uses them and derives the total (a different listed total is noted). Read every note it prints for the course.
 
 5. **Cross-check against a second, independent source.** In order of preference: the course's **official scorecard** (site or PDF/image), then a **GolfPass** scorecard page, then another reputable scorecard listing. Compare:
    - par for every hole and stroke index for every hole,

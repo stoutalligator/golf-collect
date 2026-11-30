@@ -15,7 +15,6 @@ const UA = {
   'User-Agent': 'course-research-client',
   ...(process.env.OPENGOLFAPI_KEY ? { Authorization: `Bearer ${process.env.OPENGOLFAPI_KEY}` } : {}),
 };
-export const YARDAGE_TOLERANCE = 0.015; // hole sum vs. stated tee total
 export const ATTRIBUTION = '© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution';
 export const OGAPI_LICENSE = 'ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI';
 
@@ -181,14 +180,11 @@ export function teesFrom(d, notes, holeCount = 18) {
     if (holeCount === 18 || !tee.ratedHoles) delete tee.ratedHoles;
     const ys = holes.map((h) => h.yardages?.[tee.id] ?? h.yardages?.[tee.name.toLowerCase()]);
     if (holeCount === 9 && !tee.totalYards && ys.every((y) => typeof y === 'number' && y > 0)) tee.totalYards = sum(ys);
-    if (ys.length === holeCount && ys.every((y) => typeof y === 'number' && y > 0) && tee.totalYards) {
-      const diff = Math.abs(sum(ys) - tee.totalYards) / tee.totalYards;
-      if (diff <= YARDAGE_TOLERANCE) {
-        tee.yardages = ys;
-        if (sum(ys) !== tee.totalYards) notes.push(`${tee.name}: hole yardages sum to ${sum(ys)} vs. stated ${tee.totalYards}.`);
-      } else {
-        notes.push(`${tee.name}: hole yardages sum to ${sum(ys)} vs. stated ${tee.totalYards}; hole breakdown omitted.`);
-      }
+    // Per-hole yardages win: when a tee has one for every hole, use them and derive the total from them.
+    if (ys.length === holeCount && ys.every((y) => typeof y === 'number' && y > 0)) {
+      tee.yardages = ys;
+      if (tee.totalYards && sum(ys) !== tee.totalYards) notes.push(`${tee.name}: listed as ${tee.totalYards} yards; total taken from the hole yardages (${sum(ys)}).`);
+      tee.totalYards = sum(ys);
     }
     if (!tee.totalYards && tee.yardages) tee.totalYards = sum(tee.yardages);
   }
