@@ -4681,6 +4681,385 @@
           "Describes itself as a privately owned club with membership."
         ]
       }
+    },
+    {
+      "id": "twin-hills-country-club",
+      "name": "Twin Hills Country Club",
+      "city": "Coventry",
+      "state": "CT",
+      "county": "Tolland",
+      "region": "new-england",
+      "access": "public",
+      "location": {
+        "lat": 41.802839,
+        "lng": -72.3944625
+      },
+      "website": "http://www.twinhillscountryclub.com/",
+      "yearOpened": 1971,
+      "description": "Public 18-hole course in Coventry, par 70, playing up to 6,237 yards, dating to 1971.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 10,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 4
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 15,
+          "par": 5,
+          "handicap": 10
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 18
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 70,
+          "totalYards": 6237,
+          "yardages": [
+            390,
+            311,
+            585,
+            158,
+            529,
+            360,
+            456,
+            185,
+            367,
+            175,
+            372,
+            321,
+            226,
+            387,
+            540,
+            165,
+            410,
+            300
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.1,
+              "slope": 121
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 70,
+          "totalYards": 6004,
+          "yardages": [
+            380,
+            311,
+            556,
+            150,
+            515,
+            355,
+            446,
+            169,
+            367,
+            120,
+            362,
+            321,
+            210,
+            379,
+            515,
+            158,
+            390,
+            300
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69,
+              "slope": 119
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 70,
+          "totalYards": 5176,
+          "yardages": [
+            366,
+            252,
+            452,
+            138,
+            402,
+            268,
+            395,
+            135,
+            347,
+            116,
+            340,
+            301,
+            186,
+            305,
+            401,
+            144,
+            359,
+            269
+          ],
+          "ratings": {
+            "men": {
+              "rating": 64.6,
+              "slope": 111
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 70,
+          "totalYards": 4964,
+          "yardages": [
+            364,
+            247,
+            447,
+            133,
+            397,
+            264,
+            391,
+            127,
+            278,
+            112,
+            322,
+            295,
+            179,
+            301,
+            396,
+            131,
+            331,
+            249
+          ],
+          "ratings": {
+            "women": {
+              "rating": 68.4,
+              "slope": 117
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "official",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/b661d793-018f-49fc-8afd-bcb05bf3bae0",
+            "checked": "2026-11-25",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          },
+          {
+            "name": "Twin Hills Country Club official scorecard (twinhillscountryclub.com, scorecard scans)",
+            "url": "https://www.twinhillscountryclub.com/scorecard/",
+            "checked": "2026-11-25"
+          }
+        ],
+        "notes": [
+          "OpenGolfAPI's card for this course is the scorecard of a different Twin Hills (the private club in Longmeadow, MA: par 71, Gold/Blue/White/Red), so the whole card comes from Coventry's own scorecard: par 70, Blue/White/Gold/Red. Confirmed by the OpenStreetMap hole lines, which match these yardages hole by hole. GolfPass lists a different men's stroke index order; the official card's is used. Gold's rating is printed in the ladies' section without a gender; 64.6/111 at 5,176 yards is recorded as men's, Red's as women's. Year from the card (\"Established 1971\").",
+          "Public: the card advertises tee times 7 days a week (OpenGolfAPI lists it as private)."
+        ]
+      }
+    },
+    {
+      "id": "grassmere-country-club",
+      "name": "Grassmere Country Club",
+      "city": "Enfield",
+      "state": "CT",
+      "county": "Hartford",
+      "region": "new-england",
+      "access": "public",
+      "location": {
+        "lat": 41.9577844,
+        "lng": -72.5317152
+      },
+      "website": "http://www.grassmerecountryclub.com/",
+      "yearOpened": 1965,
+      "description": "Public 9-hole course in Enfield, par 35, playing up to 2,870 yards (play it twice for 18), dating to 1965.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 6
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 7
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 35,
+          "totalYards": 2870,
+          "yardages": [
+            350,
+            378,
+            393,
+            383,
+            146,
+            446,
+            295,
+            321,
+            158
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 35,
+          "totalYards": 2333,
+          "yardages": [
+            287,
+            300,
+            323,
+            364,
+            109,
+            327,
+            225,
+            294,
+            104
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "cross-checked",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/2d28bc8c-7299-4885-a333-e176e24f642a",
+            "checked": "2026-11-25",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          },
+          {
+            "name": "GolfPass scorecard",
+            "url": "https://www.golfpass.com/travel-advisor/courses/4343-grassmere-country-club/scorecard-and-layout",
+            "checked": "2026-11-25"
+          }
+        ],
+        "notes": [
+          "9-hole course. OpenGolfAPI's tee totals (White 3,070, Red 2,673) don't match its own hole yardages (2,870, 2,333), which GolfPass's card matches exactly, so the hole yardages are used and the totals follow them. No ratings recorded: OpenGolfAPI gives slopes without course ratings, and GolfPass's ratings (White 34.1/118, Red 32.4/102) don't say whether they're 9- or 18-hole and conflict with OpenGolfAPI's slopes. GolfPass also lists Blue (3,031), Gold (2,727) and Silver (1,791) tees, not added from a single source. Club website has no scorecard.",
+          "Cross-checked: par, stroke index, White and Red hole yardages."
+        ]
+      }
     }
   ]
 }

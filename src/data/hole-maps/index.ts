@@ -17,6 +17,7 @@ import heritageCountryClub from './heritage-country-club.json';
 import keneyPark from './keney-park.json';
 import ledgesGolfClub from './ledges-golf-club.json';
 import rollingMeadowsCountryClub from './rolling-meadows-country-club.json';
+import twinHillsCountryClub from './twin-hills-country-club.json';
 import westoverGolfClub from './westover-golf-club.json';
 import wintonburyHills from './wintonbury-hills.json';
 
@@ -33,6 +34,7 @@ const MAPS: Record<string, CourseHoleMap> = {
   'keney-park': keneyPark as unknown as CourseHoleMap,
   'ledges-golf-club': ledgesGolfClub as unknown as CourseHoleMap,
   'rolling-meadows-country-club': rollingMeadowsCountryClub as unknown as CourseHoleMap,
+  'twin-hills-country-club': twinHillsCountryClub as unknown as CourseHoleMap,
   'westover-golf-club': westoverGolfClub as unknown as CourseHoleMap,
   'wintonbury-hills': wintonburyHills as unknown as CourseHoleMap,
 };

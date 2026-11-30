@@ -15,6 +15,53 @@
       "county": "Hampden",
       "ogapi": "Quaboag Country Club",
       "override": "quaboag"
+    },
+    {
+      "id": "st-anne-country-club",
+      "name": "St Anne Country Club",
+      "county": "Hampden",
+      "ogapi": "St Anne Country Club",
+      "override": "st-anne"
+    },
+    {
+      "id": "chicopee-country-club",
+      "name": "Chicopee Country Club",
+      "county": "Hampden",
+      "ogapi": "Chicopee Country Club",
+      "access": "municipal",
+      "accessSource": {
+        "name": "Chicopee Country Club official site",
+        "url": "https://www.chicopeecountryclub.com/",
+        "note": "Site describes a municipally owned 18-hole course"
+      },
+      "override": "chicopee"
+    },
+    {
+      "id": "westover-golf-club",
+      "name": "Westover Golf Club",
+      "county": "Hampshire",
+      "ogapi": "Westover Golf Club",
+      "access": "municipal",
+      "accessSource": {
+        "name": "Westover Golf Course official site",
+        "url": "http://www.westovergolfcourse.com/",
+        "note": "Site is titled \"Westover Municipal Golf Course\""
+      },
+      "override": "westover"
+    },
+    {
+      "id": "heritage-country-club",
+      "name": "Heritage Country Club",
+      "county": "Worcester",
+      "ogapi": "Heritage Country Club",
+      "override": "heritage"
+    },
+    {
+      "id": "the-ranch-golf-club",
+      "name": "The Ranch Golf Club",
+      "county": "Hampden",
+      "ogapi": "The Ranch Golf Club",
+      "override": "the-ranch"
     }
   ],
   "overrides": {
@@ -245,6 +292,979 @@
           "name": "Red",
           "yardages": null,
           "totalYards": 2660
+        }
+      ]
+    },
+    "st-anne": {
+      "source": {
+        "name": "St. Anne Country Club official scorecard (stannecc.com, scorecard scan)",
+        "url": "https://www.stannecc.com/wp-content/uploads/sites/5887/2021/06/Scorecard-scan.jpg"
+      },
+      "status": "official",
+      "note": "OpenGolfAPI had only tee totals (Blue 6,608, White 6,412, Red 5,565) that match no published hole breakdown; the card (par, stroke index, hole yardages for Blue/White/Gold/Red, ratings) comes from the club's scorecard. GolfPass's hole grid agrees except Blue #17 (370 there; the card's 343 matches its printed In of 3,049). Gold rating listed without gender, recorded as men's; Red as women's. Ladies' par matches the men's. Access type from the OpenGolfAPI listing; not yet confirmed.",
+      "website": "https://www.stannecc.com/",
+      "par": [
+        4,
+        4,
+        3,
+        4,
+        5,
+        4,
+        4,
+        5,
+        3,
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        5,
+        4,
+        5
+      ],
+      "handicap": [
+        5,
+        9,
+        17,
+        11,
+        1,
+        7,
+        3,
+        13,
+        15,
+        12,
+        18,
+        10,
+        14,
+        16,
+        8,
+        4,
+        6,
+        2
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "yardages": [
+            414,
+            367,
+            152,
+            374,
+            545,
+            398,
+            415,
+            443,
+            192,
+            323,
+            154,
+            333,
+            334,
+            296,
+            198,
+            499,
+            343,
+            569
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.9,
+              "slope": 124
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "yardages": [
+            384,
+            321,
+            138,
+            352,
+            529,
+            384,
+            405,
+            413,
+            178,
+            311,
+            131,
+            323,
+            326,
+            278,
+            184,
+            477,
+            350,
+            527
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.8,
+              "slope": 120
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "yardages": [
+            325,
+            290,
+            116,
+            326,
+            421,
+            289,
+            296,
+            392,
+            159,
+            310,
+            115,
+            309,
+            246,
+            221,
+            111,
+            414,
+            277,
+            468
+          ],
+          "ratings": {
+            "men": {
+              "rating": 65.6,
+              "slope": 112
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "yardages": [
+            319,
+            282,
+            106,
+            321,
+            412,
+            245,
+            292,
+            386,
+            154,
+            308,
+            110,
+            304,
+            236,
+            214,
+            103,
+            409,
+            270,
+            462
+          ],
+          "ratings": {
+            "women": {
+              "rating": 70,
+              "slope": 118
+            }
+          }
+        }
+      ]
+    },
+    "chicopee": {
+      "source": {
+        "name": "Chicopee Country Club official scorecard (chicopeecountryclub.com, scorecard PDF)",
+        "url": "https://www.chicopeecountryclub.com/wp-content/uploads/sites/6463/2017/05/CCC-Score-Cards_LR.pdf"
+      },
+      "extraSources": [
+        {
+          "name": "GolfPass scorecard",
+          "url": "https://www.golfpass.com/travel-advisor/courses/7076-chicopee-country-club/scorecard-and-layout"
+        }
+      ],
+      "status": "official",
+      "note": "OpenGolfAPI had hole yardages for Red only and tee totals (Blue 6,742, White 6,109) that match no card; the card (stroke index, Blue/White/Yellow/Red hole yardages, ratings) comes from the club's scorecard. Blue #13 is printed 340 but the card's In total (3,151) and GolfPass both give 348, so 348 is used. Red's front nine is printed 2,659 / 5,159 but its holes sum to 2,661 / 5,161; the hole yardages are used. Ratings are printed without gender: Blue, White and Yellow recorded as men's, Red (69.8 at 5,161 yards) as women's.",
+      "par": [
+        4,
+        5,
+        3,
+        4,
+        4,
+        4,
+        5,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        5,
+        3,
+        5,
+        4
+      ],
+      "handicap": [
+        7,
+        5,
+        17,
+        11,
+        3,
+        9,
+        1,
+        13,
+        15,
+        10,
+        18,
+        16,
+        14,
+        6,
+        4,
+        12,
+        2,
+        8
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "yardages": [
+            400,
+            485,
+            183,
+            366,
+            408,
+            365,
+            568,
+            206,
+            290,
+            383,
+            187,
+            183,
+            348,
+            403,
+            476,
+            206,
+            570,
+            395
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.1,
+              "slope": 125
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "yardages": [
+            387,
+            459,
+            168,
+            334,
+            384,
+            345,
+            533,
+            183,
+            282,
+            362,
+            156,
+            158,
+            329,
+            376,
+            456,
+            169,
+            535,
+            370
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.1,
+              "slope": 123
+            }
+          }
+        },
+        {
+          "id": "yellow",
+          "name": "Yellow",
+          "yardages": [
+            356,
+            423,
+            156,
+            323,
+            309,
+            321,
+            503,
+            170,
+            264,
+            334,
+            151,
+            156,
+            318,
+            289,
+            439,
+            160,
+            498,
+            338
+          ],
+          "ratings": {
+            "men": {
+              "rating": 66.5,
+              "slope": 115
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "yardages": [
+            347,
+            409,
+            141,
+            307,
+            301,
+            313,
+            433,
+            153,
+            257,
+            315,
+            132,
+            145,
+            304,
+            284,
+            394,
+            152,
+            448,
+            326
+          ],
+          "ratings": {
+            "women": {
+              "rating": 69.8,
+              "slope": 116
+            }
+          }
+        }
+      ]
+    },
+    "westover": {
+      "source": {
+        "name": "Westover Golf Course official 2025 scorecard (westovergolfcourse.com, scorecard images)",
+        "url": "https://www.westovergolfcourse.com/ryan-linton/"
+      },
+      "status": "official",
+      "note": "OpenGolfAPI's Blue and White hole yardages match the club's older (2014) card; the 2025 card has new yardages for every tee and a new stroke index, so the card comes from it (Blue/White/Gold/Red). The 2025 card prints no ratings and none for these yardages were found: Blue, White and Red keep the ratings published for the earlier yardages (Blue 73.7/131 at 7,025, White 71.7/129 at 6,610, Red women's 72.0/113 at 5,600), which are likely high for the current card; Gold has none. The card gives Gold and Red their own stroke index (not stored; the Blue/White index is used).",
+      "par": [
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        5,
+        3,
+        5,
+        3,
+        4,
+        5,
+        3,
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "handicap": [
+        9,
+        3,
+        11,
+        7,
+        5,
+        1,
+        17,
+        13,
+        15,
+        14,
+        2,
+        16,
+        18,
+        4,
+        6,
+        8,
+        12,
+        10
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "yardages": [
+            383,
+            413,
+            345,
+            212,
+            402,
+            425,
+            504,
+            171,
+            533,
+            175,
+            440,
+            490,
+            163,
+            364,
+            414,
+            381,
+            333,
+            537
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.7,
+              "slope": 131
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "yardages": [
+            356,
+            395,
+            330,
+            199,
+            387,
+            406,
+            486,
+            163,
+            520,
+            165,
+            403,
+            473,
+            146,
+            356,
+            370,
+            371,
+            320,
+            521
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.7,
+              "slope": 129
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "yardages": [
+            325,
+            338,
+            274,
+            173,
+            337,
+            372,
+            419,
+            123,
+            468,
+            143,
+            363,
+            425,
+            129,
+            335,
+            326,
+            365,
+            251,
+            448
+          ]
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "yardages": [
+            322,
+            328,
+            262,
+            165,
+            327,
+            371,
+            406,
+            102,
+            460,
+            128,
+            361,
+            409,
+            120,
+            318,
+            316,
+            346,
+            248,
+            440
+          ],
+          "ratings": {
+            "women": {
+              "rating": 72,
+              "slope": 113
+            }
+          }
+        }
+      ]
+    },
+    "heritage": {
+      "source": {
+        "name": "Heritage Country Club official scorecard (heritagecountryclub.com, scorecard image)",
+        "url": "https://heritagecountryclub.com/wp-content/uploads/2026/03/516146333_25134574796133249_8073964504679516172_n.jpg"
+      },
+      "extraSources": [
+        {
+          "name": "GolfPass scorecard",
+          "url": "https://www.golfpass.com/travel-advisor/courses/7073-heritage-country-club/scorecard-and-layout"
+        }
+      ],
+      "status": "official",
+      "note": "OpenGolfAPI had Gold and Blue hole yardages but only totals for Black and Ladies, and listed the Ladies rating as men's; the card (Black, Gold and Blue hole yardages, all ratings) comes from the club's scorecard. GolfPass's grid differs on several Black holes (it totals 6,903 vs the card's 6,796) and Blue #7. The card gives no rating for Black. Ladies' par is 72 (hole 9 is a par 5 from the Ladies' tees); hole pars here are the men's. The Ladies back nine is printed 2,765 (total 5,415) but its holes as read sum to 2,745, so only the Ladies total is kept.",
+      "website": "https://heritagecountryclub.com/",
+      "par": [
+        4,
+        4,
+        3,
+        4,
+        4,
+        5,
+        3,
+        4,
+        4,
+        4,
+        4,
+        5,
+        3,
+        4,
+        4,
+        3,
+        5,
+        4
+      ],
+      "handicap": [
+        8,
+        4,
+        18,
+        10,
+        12,
+        6,
+        16,
+        14,
+        2,
+        5,
+        11,
+        1,
+        17,
+        13,
+        7,
+        15,
+        3,
+        9
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "yardages": [
+            376,
+            385,
+            200,
+            452,
+            368,
+            603,
+            171,
+            330,
+            481,
+            413,
+            397,
+            590,
+            161,
+            305,
+            395,
+            188,
+            595,
+            386
+          ]
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "yardages": [
+            365,
+            372,
+            176,
+            360,
+            352,
+            525,
+            166,
+            319,
+            443,
+            393,
+            364,
+            580,
+            155,
+            297,
+            381,
+            175,
+            564,
+            360
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.3,
+              "slope": 118
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "yardages": [
+            345,
+            360,
+            155,
+            325,
+            320,
+            510,
+            165,
+            320,
+            420,
+            380,
+            350,
+            565,
+            140,
+            280,
+            355,
+            150,
+            525,
+            335
+          ],
+          "ratings": {
+            "men": {
+              "rating": 67.3,
+              "slope": 111
+            }
+          }
+        },
+        {
+          "id": "ladies",
+          "name": "Ladies",
+          "yardages": null,
+          "ratings": {
+            "women": {
+              "rating": 70.3,
+              "slope": 114
+            }
+          },
+          "totalYards": 5415
+        }
+      ]
+    },
+    "the-ranch": {
+      "source": {
+        "name": "The Ranch Golf Club official 2026 scorecard (theranchgolfclub.com, scorecard images)",
+        "url": "https://www.theranchgolfclub.com/golf-course/course-information"
+      },
+      "extraSources": [
+        {
+          "name": "GolfPass scorecard",
+          "url": "https://www.golfpass.com/courses/20381-the-ranch-golf-club/scorecard-and-layout"
+        }
+      ],
+      "status": "official",
+      "note": "OpenGolfAPI listed four tees (Black 7,174, Blue 6,588, White 6,103, Gold 4,983) whose hole rows were mislabelled (its \"gold\" row is the Championship tee, \"black\" is Maple). The 2026 card names eight tees (Championship to Maple) with men's ratings for all and women's for Oak, Broadleaf and Maple; the whole card comes from it, and GolfPass's grid matches it. Rounds logged on the old White tee were moved to Hardwood (6,107 yds, the closest match). Women's stroke index not stored. Access type from the OpenGolfAPI listing; not yet confirmed.",
+      "architect": "Damian Pascuzzo",
+      "par": [
+        5,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        3,
+        5,
+        4,
+        4,
+        3,
+        5,
+        4,
+        4,
+        5,
+        3,
+        4
+      ],
+      "handicap": [
+        15,
+        11,
+        3,
+        1,
+        17,
+        9,
+        13,
+        7,
+        5,
+        12,
+        6,
+        16,
+        2,
+        4,
+        14,
+        8,
+        18,
+        10
+      ],
+      "tees": [
+        {
+          "id": "championship",
+          "name": "Championship",
+          "yardages": [
+            514,
+            397,
+            424,
+            428,
+            193,
+            380,
+            401,
+            204,
+            537,
+            443,
+            389,
+            189,
+            610,
+            445,
+            350,
+            611,
+            182,
+            432
+          ],
+          "ratings": {
+            "men": {
+              "rating": 74.8,
+              "slope": 142
+            }
+          }
+        },
+        {
+          "id": "pine",
+          "name": "Pine",
+          "yardages": [
+            494,
+            382,
+            375,
+            390,
+            181,
+            369,
+            391,
+            184,
+            522,
+            420,
+            366,
+            176,
+            567,
+            425,
+            338,
+            602,
+            163,
+            402
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.8,
+              "slope": 134
+            }
+          }
+        },
+        {
+          "id": "evergreen",
+          "name": "Evergreen",
+          "yardages": [
+            494,
+            357,
+            365,
+            365,
+            142,
+            369,
+            391,
+            184,
+            522,
+            406,
+            366,
+            154,
+            567,
+            401,
+            338,
+            567,
+            163,
+            402
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.6,
+              "slope": 132
+            }
+          }
+        },
+        {
+          "id": "spruce",
+          "name": "Spruce",
+          "yardages": [
+            480,
+            357,
+            365,
+            365,
+            142,
+            322,
+            366,
+            166,
+            488,
+            406,
+            356,
+            154,
+            553,
+            401,
+            325,
+            567,
+            153,
+            378
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.5,
+              "slope": 130
+            }
+          }
+        },
+        {
+          "id": "hardwood",
+          "name": "Hardwood",
+          "yardages": [
+            480,
+            357,
+            334,
+            353,
+            142,
+            302,
+            366,
+            154,
+            488,
+            393,
+            356,
+            140,
+            478,
+            389,
+            325,
+            531,
+            153,
+            366
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.1,
+              "slope": 124
+            }
+          }
+        },
+        {
+          "id": "oak",
+          "name": "Oak",
+          "yardages": [
+            432,
+            341,
+            334,
+            353,
+            113,
+            302,
+            341,
+            154,
+            460,
+            393,
+            349,
+            140,
+            478,
+            389,
+            270,
+            531,
+            123,
+            366
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68,
+              "slope": 120
+            },
+            "women": {
+              "rating": 73.8,
+              "slope": 131
+            }
+          }
+        },
+        {
+          "id": "broadleaf",
+          "name": "Broadleaf",
+          "yardages": [
+            432,
+            273,
+            334,
+            262,
+            113,
+            302,
+            279,
+            154,
+            390,
+            393,
+            349,
+            140,
+            466,
+            389,
+            270,
+            497,
+            94,
+            310
+          ],
+          "ratings": {
+            "men": {
+              "rating": 65.8,
+              "slope": 117
+            },
+            "women": {
+              "rating": 71.5,
+              "slope": 125
+            }
+          }
+        },
+        {
+          "id": "maple",
+          "name": "Maple",
+          "yardages": [
+            404,
+            273,
+            231,
+            262,
+            90,
+            228,
+            279,
+            92,
+            390,
+            325,
+            297,
+            102,
+            466,
+            305,
+            251,
+            497,
+            94,
+            310
+          ],
+          "ratings": {
+            "men": {
+              "rating": 63.2,
+              "slope": 114
+            },
+            "women": {
+              "rating": 67.9,
+              "slope": 118
+            }
+          }
         }
       ]
     }

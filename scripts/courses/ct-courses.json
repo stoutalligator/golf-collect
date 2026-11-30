@@ -163,6 +163,31 @@
         "url": "https://www.golfpass.com/courses/4322-chippanee-golf-club/scorecard-and-layout",
         "matched": "par, men's stroke index, Blue and White hole yardages, Blue/White/Red ratings and slopes"
       }
+    },
+    {
+      "id": "twin-hills-country-club",
+      "name": "Twin Hills Country Club",
+      "county": "Tolland",
+      "ogapi": "Twin Hills Country Club",
+      "access": "public",
+      "accessSource": {
+        "name": "Twin Hills Country Club official scorecard",
+        "url": "https://www.twinhillscountryclub.com/scorecard/",
+        "note": "Public: the card advertises tee times 7 days a week (OpenGolfAPI lists it as private)"
+      },
+      "override": "twin-hills"
+    },
+    {
+      "id": "grassmere-country-club",
+      "name": "Grassmere Country Club",
+      "county": "Hartford",
+      "ogapi": "Grassmere Country Club",
+      "crossCheck": {
+        "name": "GolfPass scorecard",
+        "url": "https://www.golfpass.com/travel-advisor/courses/4343-grassmere-country-club/scorecard-and-layout",
+        "matched": "par, stroke index, White and Red hole yardages"
+      },
+      "override": "grassmere"
     }
   ],
   "overrides": {
@@ -219,7 +244,7 @@
           "name": "Blue",
           "ratings": {
             "men": {
-              "rating": 66.0,
+              "rating": 66,
               "slope": 106
             }
           },
@@ -249,7 +274,7 @@
           "name": "White",
           "ratings": {
             "men": {
-              "rating": 65.0,
+              "rating": 65,
               "slope": 103
             }
           },
@@ -279,7 +304,7 @@
           "name": "Red",
           "ratings": {
             "men": {
-              "rating": 65.0,
+              "rating": 65,
               "slope": 103
             }
           },
@@ -777,6 +802,239 @@
             350,
             276,
             345
+          ]
+        }
+      ]
+    },
+    "twin-hills": {
+      "source": {
+        "name": "Twin Hills Country Club official scorecard (twinhillscountryclub.com, scorecard scans)",
+        "url": "https://www.twinhillscountryclub.com/scorecard/"
+      },
+      "status": "official",
+      "note": "OpenGolfAPI's card for this course is the scorecard of a different Twin Hills (the private club in Longmeadow, MA: par 71, Gold/Blue/White/Red), so the whole card comes from Coventry's own scorecard: par 70, Blue/White/Gold/Red. Confirmed by the OpenStreetMap hole lines, which match these yardages hole by hole. GolfPass lists a different men's stroke index order; the official card's is used. Gold's rating is printed in the ladies' section without a gender; 64.6/111 at 5,176 yards is recorded as men's, Red's as women's. Year from the card (\"Established 1971\").",
+      "yearOpened": 1971,
+      "par": [
+        4,
+        4,
+        5,
+        3,
+        5,
+        4,
+        4,
+        3,
+        4,
+        3,
+        4,
+        4,
+        3,
+        4,
+        5,
+        3,
+        4,
+        4
+      ],
+      "handicap": [
+        9,
+        17,
+        3,
+        15,
+        5,
+        7,
+        1,
+        13,
+        11,
+        14,
+        12,
+        8,
+        4,
+        2,
+        10,
+        16,
+        6,
+        18
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "yardages": [
+            390,
+            311,
+            585,
+            158,
+            529,
+            360,
+            456,
+            185,
+            367,
+            175,
+            372,
+            321,
+            226,
+            387,
+            540,
+            165,
+            410,
+            300
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.1,
+              "slope": 121
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "yardages": [
+            380,
+            311,
+            556,
+            150,
+            515,
+            355,
+            446,
+            169,
+            367,
+            120,
+            362,
+            321,
+            210,
+            379,
+            515,
+            158,
+            390,
+            300
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69,
+              "slope": 119
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "yardages": [
+            366,
+            252,
+            452,
+            138,
+            402,
+            268,
+            395,
+            135,
+            347,
+            116,
+            340,
+            301,
+            186,
+            305,
+            401,
+            144,
+            359,
+            269
+          ],
+          "ratings": {
+            "men": {
+              "rating": 64.6,
+              "slope": 111
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "yardages": [
+            364,
+            247,
+            447,
+            133,
+            397,
+            264,
+            391,
+            127,
+            278,
+            112,
+            322,
+            295,
+            179,
+            301,
+            396,
+            131,
+            331,
+            249
+          ],
+          "ratings": {
+            "women": {
+              "rating": 68.4,
+              "slope": 117
+            }
+          }
+        }
+      ]
+    },
+    "grassmere": {
+      "source": {
+        "name": "OpenGolfAPI hole yardages",
+        "url": "https://api.opengolfapi.org/api/v1/courses/2d28bc8c-7299-4885-a333-e176e24f642a"
+      },
+      "status": "single-source",
+      "note": "9-hole course. OpenGolfAPI's tee totals (White 3,070, Red 2,673) don't match its own hole yardages (2,870, 2,333), which GolfPass's card matches exactly, so the hole yardages are used and the totals follow them. No ratings recorded: OpenGolfAPI gives slopes without course ratings, and GolfPass's ratings (White 34.1/118, Red 32.4/102) don't say whether they're 9- or 18-hole and conflict with OpenGolfAPI's slopes. GolfPass also lists Blue (3,031), Gold (2,727) and Silver (1,791) tees, not added from a single source. Club website has no scorecard.",
+      "par": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        5,
+        4,
+        4,
+        3
+      ],
+      "handicap": [
+        4,
+        3,
+        2,
+        1,
+        6,
+        9,
+        5,
+        8,
+        7
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "yardages": [
+            350,
+            378,
+            393,
+            383,
+            146,
+            446,
+            295,
+            321,
+            158
+          ]
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "yardages": [
+            287,
+            300,
+            323,
+            364,
+            109,
+            327,
+            225,
+            294,
+            104
           ]
         }
       ]

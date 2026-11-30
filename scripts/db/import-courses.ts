@@ -74,6 +74,32 @@ await inChunks('course_tees', courses.flatMap((c) => c.tees.map((t, i) => ({
   rated_holes: t.ratedHoles ?? 18,
 }))), 1000, (chunk) => db.from('course_tees').upsert(chunk));
 
+// Tees dropped from a course's data (renamed or corrected cards) would otherwise linger beside the new ones. Remove
+// them unless a round or scheduled event round still uses one; those are listed so their rounds can be moved first.
+{
+  const courseIds = courses.map((c) => c.id);
+  const wanted = new Set(courses.flatMap((c) => c.tees.map((t) => `${c.id}|${t.id}`)));
+  const stale: { course_id: string; id: string }[] = [];
+  for (let i = 0; i < courseIds.length; i += 100) {
+    const { data, error } = await db.from('course_tees').select('course_id, id').in('course_id', courseIds.slice(i, i + 100));
+    if (error) throw new Error(`course_tees (read): ${error.message}`);
+    stale.push(...(data ?? []).filter((t) => !wanted.has(`${t.course_id}|${t.id}`)));
+  }
+  const inUse = new Set<string>();
+  for (const t of stale) {
+    const [r, e] = await Promise.all([
+      db.from('rounds').select('id', { count: 'exact', head: true }).eq('course_id', t.course_id).eq('tee_id', t.id),
+      db.from('event_rounds').select('id', { count: 'exact', head: true }).eq('course_id', t.course_id).eq('tee_id', t.id),
+    ]);
+    if ((r.count ?? 0) + (e.count ?? 0) > 0) inUse.add(`${t.course_id}|${t.id}`);
+  }
+  for (const t of stale.filter((x) => !inUse.has(`${x.course_id}|${x.id}`))) {
+    await run(`course_tees (remove ${t.course_id}/${t.id})`, db.from('course_tees').delete().eq('course_id', t.course_id).eq('id', t.id));
+  }
+  if (stale.length) console.log(`Removed ${stale.length - inUse.size} tee(s) no longer in the data.`);
+  if (inUse.size) console.log(`Kept ${inUse.size} old tee(s) that rounds still use: ${[...inUse].join(', ')}`);
+}
+
 // Sources have no natural key: replace each imported course's set.
 const ids = courses.map((c) => c.id);
 await inChunks('course_sources (clear)', ids, 200, (chunk) => db.from('course_sources').delete().in('course_id', chunk));
