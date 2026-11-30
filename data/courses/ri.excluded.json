@@ -45,13 +45,6 @@
       "reason": "no tee data"
     },
     {
-      "ogapiId": "d17e1ba8-e43a-4956-90f2-e815dcb3986a",
-      "name": "Coventry Pines Public Golf Course",
-      "city": "Coventry",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
       "ogapiId": "714c77f3-6951-4312-a80e-cb504b71003c",
       "name": "Harbor Lights Golf Country Club",
       "city": "Warwick",
@@ -59,30 +52,9 @@
       "reason": "no tee data"
     },
     {
-      "ogapiId": "d8b4d5d9-c12d-4128-b15b-5633b22de3de",
-      "name": "Kings Crossing Golf Club",
-      "city": "North Kingstown",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
       "ogapiId": "4b272a04-fd84-4f66-9cb8-27d4098ada10",
       "name": "Louisquisset Golf Club",
       "city": "North Providence",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "bfbce11b-a1c5-47c6-a1e6-8c273d1e4669",
-      "name": "Rolling Green Golf Course",
-      "city": "North Kingstown",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "fa458618-ce81-4c37-a61a-b5710d9175ba",
-      "name": "Rolling Greens Golf Course",
-      "city": "North Kingstown",
       "holes": 9,
       "reason": "no tee data"
     },

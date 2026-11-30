@@ -143,13 +143,6 @@
       "reason": "implausible total par 82"
     },
     {
-      "ogapiId": "cba0293c-6332-492a-89a0-ef36a07a3ad2",
-      "name": "Club De Golf North Hatley",
-      "city": "North Hatley",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
       "ogapiId": "af36f436-588f-44c0-9923-38b2dfb9cc84",
       "name": "Exeter Country Club",
       "city": "Exeter",
@@ -175,6 +168,13 @@
       "name": "Club De Golf Milby",
       "city": "Lennoxville",
       "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "cba0293c-6332-492a-89a0-ef36a07a3ad2",
+      "name": "Club De Golf North Hatley",
+      "city": "North Hatley",
+      "holes": 9,
       "reason": "outside the US (Canadian address)"
     },
     {

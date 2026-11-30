@@ -511,6 +511,125 @@
       }
     },
     {
+      "id": "bakersfield-country-club",
+      "name": "Bakersfield Country Club",
+      "city": "Bakersfield",
+      "state": "VT",
+      "region": "new-england",
+      "access": "public",
+      "location": {
+        "lat": 44.8156570544,
+        "lng": -72.7829397869
+      },
+      "website": "https://www.bakersfieldcountryclub.com/mobile/home.aspx",
+      "yearOpened": 1987,
+      "description": "Public 9-hole course in Bakersfield, par 36, playing up to 2,912 yards (play it twice for 18), dating to 1987.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 15
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 13
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 9
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 36,
+          "totalYards": 2912,
+          "yardages": [
+            273,
+            357,
+            424,
+            128,
+            445,
+            165,
+            350,
+            410,
+            360
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 36,
+          "totalYards": 2394,
+          "yardages": [
+            236,
+            287,
+            372,
+            109,
+            400,
+            135,
+            235,
+            320,
+            300
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/91ba101e-5099-42fd-9b3f-5e581511c2ed",
+            "checked": "2026-11-30",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "White: listed as par 35; scored against the card (par 36).",
+          "White: listed as 2970 yards; total taken from the hole yardages (2912).",
+          "Red: listed as par 35; scored against the card (par 36).",
+          "Red: listed as 2610 yards; total taken from the hole yardages (2394).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "barton-golf-club",
       "name": "Barton Golf Club",
       "city": "Barton",
@@ -1033,6 +1152,24 @@
             424
           ],
           "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 35,
+          "totalYards": 2543,
+          "yardages": [
+            372,
+            474,
+            172,
+            104,
+            290,
+            355,
+            311,
+            138,
+            327
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -1048,7 +1185,7 @@
         "notes": [
           "Source lists 10 hole entries; only the first 9 have data and were used.",
           "Gold: tee par 36 doesn't match the card (par 35); tee left out.",
-          "Red: tee par 36 doesn't match the card (par 35); tee left out.",
+          "Red: listed as par 36; scored against the card (par 35).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -3136,6 +3273,24 @@
             209
           ],
           "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 35,
+          "totalYards": 2451,
+          "yardages": [
+            317,
+            222,
+            160,
+            425,
+            367,
+            260,
+            243,
+            297,
+            160
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -3149,7 +3304,7 @@
           }
         ],
         "notes": [
-          "Red: tee par 36 doesn't match the card (par 35); tee left out.",
+          "Red: listed as par 36; scored against the card (par 35).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -5954,6 +6109,24 @@
             340
           ],
           "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 34,
+          "totalYards": 2451,
+          "yardages": [
+            324,
+            143,
+            324,
+            301,
+            382,
+            167,
+            135,
+            395,
+            280
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -5968,7 +6141,7 @@
         ],
         "notes": [
           "White: listed as 2643 yards; total taken from the hole yardages (2649).",
-          "Red: tee par 36 doesn't match the card (par 34); tee left out.",
+          "Red: listed as par 36; scored against the card (par 34).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -8951,6 +9124,24 @@
             367
           ],
           "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 35,
+          "totalYards": 2508,
+          "yardages": [
+            321,
+            235,
+            276,
+            119,
+            331,
+            448,
+            334,
+            120,
+            324
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -8964,7 +9155,8 @@
           }
         ],
         "notes": [
-          "Red: tee par 34 doesn't match the card (par 35); tee left out.",
+          "Red: listed as par 34; scored against the card (par 35).",
+          "Red: listed as 2493 yards; total taken from the hole yardages (2508).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -11061,7 +11253,26 @@
           "name": "Black",
           "par": 72,
           "totalYards": 6411,
-          "yardages": null,
+          "yardages": [
+            499,
+            228,
+            415,
+            381,
+            338,
+            194,
+            333,
+            606,
+            339,
+            351,
+            506,
+            359,
+            252,
+            394,
+            271,
+            171,
+            279,
+            495
+          ],
           "ratings": {
             "men": {
               "rating": 72.1,
@@ -11081,6 +11292,7 @@
           }
         ],
         "notes": [
+          "Black: hole yardages from the course website (they add up to its 6411 yards).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -13406,7 +13618,26 @@
           "name": "WHITE",
           "par": 70,
           "totalYards": 5448,
-          "yardages": null,
+          "yardages": [
+            389,
+            305,
+            111,
+            309,
+            477,
+            289,
+            203,
+            294,
+            347,
+            389,
+            305,
+            111,
+            309,
+            477,
+            289,
+            203,
+            294,
+            347
+          ],
           "ratings": {
             "men": {
               "rating": 72,
@@ -13426,6 +13657,7 @@
           }
         ],
         "notes": [
+          "WHITE: hole yardages from the course website (they add up to its 5448 yards).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }

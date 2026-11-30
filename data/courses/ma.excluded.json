@@ -276,13 +276,6 @@
       "reason": "no tee data"
     },
     {
-      "ogapiId": "69305207-690c-4c5e-8e45-efdb9f1c2bc8",
-      "name": "Cedar Hill Golf Club",
-      "city": "Stoughton",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
       "ogapiId": "ea1eb249-dda2-470c-9e3e-26795c235c23",
       "name": "Edgartown Golf Club",
       "city": "Edgartown",
@@ -293,20 +286,6 @@
       "ogapiId": "ead11901-b818-4b5d-9df9-843d59e8d49f",
       "name": "Falcon Golf Course",
       "city": "Buzzards Bay",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "21d31099-cc55-4918-8ec9-ee23b35c5d15",
-      "name": "Granite Links Golf Club At Quarry Hills Milton Nine",
-      "city": "Quincy",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "15ed1013-3bb5-4361-b906-e8df8e0e9e1b",
-      "name": "Granite Links Golf Club At Quarry Hills Quincy Nine",
-      "city": "Quincy",
       "holes": 9,
       "reason": "no tee data"
     },
@@ -367,20 +346,6 @@
       "reason": "no tee data"
     },
     {
-      "ogapiId": "dae49e8e-340e-4c04-a370-f8cc4462098b",
-      "name": "Round Hill Community Golf Club",
-      "city": "Dartmouth",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "0519320b-6749-4ec6-8218-6429fe963e2f",
-      "name": "Siasconset Golf Course",
-      "city": "Nantucket",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
       "ogapiId": "246ae853-b523-4a5b-8c36-7a4ff38f68bc",
       "name": "Stoneham Oaks Golf Course",
       "city": "Stoneham",
@@ -416,13 +381,6 @@
       "reason": "no tee data"
     },
     {
-      "ogapiId": "d262b8b0-bebe-4992-b6fb-5bab64f746a0",
-      "name": "Worthington Golf Club",
-      "city": "Worthington",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
       "ogapiId": "9eafe6c3-1725-4d2e-ae01-1fee1c91aaf7",
       "name": "Pine Grove Golf Course",
       "city": "Sudbury",
@@ -448,6 +406,13 @@
       "name": "Renaissance Golf Club",
       "city": "Haverhill",
       "holes": 18,
+      "reason": "unknown access type \"Private/Community\""
+    },
+    {
+      "ogapiId": "dae49e8e-340e-4c04-a370-f8cc4462098b",
+      "name": "Round Hill Community Golf Club",
+      "city": "Dartmouth",
+      "holes": 9,
       "reason": "unknown access type \"Private/Community\""
     },
     {

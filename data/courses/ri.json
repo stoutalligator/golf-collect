@@ -1097,6 +1097,105 @@
       }
     },
     {
+      "id": "coventry-pines-public-golf-course",
+      "name": "Coventry Pines Public Golf Course",
+      "city": "Coventry",
+      "state": "RI",
+      "region": "new-england",
+      "access": "public",
+      "location": {
+        "lat": 41.6716982971,
+        "lng": -71.6340029067
+      },
+      "website": "http://coventrypines.com",
+      "yearOpened": 1959,
+      "description": "Public 9-hole course in Coventry, par 36, playing up to 2,864 yards (play it twice for 18), dating to 1959.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 13
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 36,
+          "totalYards": 2864,
+          "yardages": [
+            320,
+            287,
+            160,
+            415,
+            370,
+            490,
+            330,
+            185,
+            307
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/d17e1ba8-e43a-4956-90f2-e815dcb3986a",
+            "checked": "2026-11-30",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "White: listed as par 34; scored against the card (par 36).",
+          "White: listed as 3170 yards; total taken from the hole yardages (2864).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "cranston-country-club",
       "name": "Cranston Country Club",
       "city": "Cranston",
@@ -2613,6 +2712,24 @@
           "totalYards": 2802,
           "yardages": null,
           "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 35,
+          "totalYards": 2545,
+          "yardages": [
+            338,
+            390,
+            234,
+            282,
+            283,
+            120,
+            317,
+            113,
+            468
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -2626,7 +2743,8 @@
           }
         ],
         "notes": [
-          "Red: tee par 36 doesn't match the card (par 35); tee left out.",
+          "Red: listed as par 36; scored against the card (par 35).",
+          "Red: listed as 2564 yards; total taken from the hole yardages (2545).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -3087,6 +3205,24 @@
             328
           ],
           "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 36,
+          "totalYards": 2421,
+          "yardages": [
+            238,
+            426,
+            240,
+            317,
+            100,
+            351,
+            130,
+            327,
+            292
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -3103,7 +3239,128 @@
           "Source lists 10 hole entries; only the first 9 have data and were used.",
           "Blue: listed as 3058 yards; total taken from the hole yardages (3040).",
           "White: listed as 2761 yards; total taken from the hole yardages (2865).",
-          "Red: tee par 38 doesn't match the card (par 36); tee left out.",
+          "Red: listed as par 38; scored against the card (par 36).",
+          "Red: listed as 2431 yards; total taken from the hole yardages (2421).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "kings-crossing-golf-club",
+      "name": "Kings Crossing Golf Club",
+      "city": "North Kingstown",
+      "state": "RI",
+      "region": "new-england",
+      "access": "semi-private",
+      "location": {
+        "lat": 41.5990059783,
+        "lng": -71.4863698075
+      },
+      "website": "http://kingscrossinggolfclub.com",
+      "architect": "Geoffrey Cornish",
+      "yearOpened": 1964,
+      "description": "Semi-private 9-hole course in North Kingstown, par 35, playing up to 2,842 yards (play it twice for 18), designed by Geoffrey Cornish, dating to 1964.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 4
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 6
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 2
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 35,
+          "totalYards": 2842,
+          "yardages": [
+            372,
+            437,
+            173,
+            430,
+            150,
+            329,
+            300,
+            215,
+            436
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 35,
+          "totalYards": 2268,
+          "yardages": [
+            272,
+            339,
+            120,
+            349,
+            127,
+            225,
+            281,
+            183,
+            372
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/d8b4d5d9-c12d-4128-b15b-5633b22de3de",
+            "checked": "2026-11-30",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "White: listed as par 36; scored against the card (par 35).",
+          "White: listed as 2872 yards; total taken from the hole yardages (2842).",
+          "Red: listed as par 36; scored against the card (par 35).",
+          "Red: listed as 2417 yards; total taken from the hole yardages (2268).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -7449,6 +7706,244 @@
         ],
         "notes": [
           "White: listed as 6262 yards; total taken from the hole yardages (6203).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "rolling-green-golf-course",
+      "name": "Rolling Green Golf Course",
+      "city": "North Kingstown",
+      "state": "RI",
+      "region": "new-england",
+      "access": "public",
+      "location": {
+        "lat": 41.577641,
+        "lng": -71.513308
+      },
+      "website": "http://rollinggreensri.com/",
+      "yearOpened": 1962,
+      "description": "Public 9-hole course in North Kingstown, par 28, playing up to 1,511 yards (play it twice for 18), dating to 1962.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 2
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 4
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 6
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 8
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 9
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 28,
+          "totalYards": 1511,
+          "yardages": [
+            188,
+            185,
+            117,
+            141,
+            280,
+            116,
+            171,
+            169,
+            144
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 28,
+          "totalYards": 1339,
+          "yardages": [
+            161,
+            169,
+            104,
+            137,
+            248,
+            103,
+            149,
+            156,
+            112
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/bfbce11b-a1c5-47c6-a1e6-8c273d1e4669",
+            "checked": "2026-11-30",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "White: listed as par 27; scored against the card (par 28).",
+          "White: listed as 1500 yards; total taken from the hole yardages (1511).",
+          "Red: listed as par 27; scored against the card (par 28).",
+          "Red: listed as 1375 yards; total taken from the hole yardages (1339).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "rolling-greens-golf-course",
+      "name": "Rolling Greens Golf Course",
+      "city": "North Kingstown",
+      "state": "RI",
+      "region": "new-england",
+      "access": "public",
+      "location": {
+        "lat": 41.5776562079,
+        "lng": -71.5132860701
+      },
+      "website": "http://rollinggreensri.com",
+      "yearOpened": 1962,
+      "description": "Public 9-hole course in North Kingstown, par 36, playing up to 3,110 yards (play it twice for 18), dating to 1962.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 1
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 36,
+          "totalYards": 3110,
+          "yardages": [
+            339,
+            353,
+            383,
+            147,
+            550,
+            325,
+            315,
+            190,
+            508
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 36,
+          "totalYards": 2658,
+          "yardages": [
+            310,
+            296,
+            323,
+            130,
+            514,
+            228,
+            284,
+            166,
+            407
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/fa458618-ce81-4c37-a61a-b5710d9175ba",
+            "checked": "2026-11-30",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "White: listed as par 35; scored against the card (par 36).",
+          "White: listed as 3072 yards; total taken from the hole yardages (3110).",
+          "Red: listed as par 37; scored against the card (par 36).",
+          "Red: listed as 3072 yards; total taken from the hole yardages (2658).",
+          "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }

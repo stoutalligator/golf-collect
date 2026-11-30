@@ -59,13 +59,6 @@
       "reason": "implausible total par 87"
     },
     {
-      "ogapiId": "91ba101e-5099-42fd-9b3f-5e581511c2ed",
-      "name": "Bakersfield Country Club",
-      "city": "Bakersfield",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
       "ogapiId": "4f0d444d-df2c-470c-b9be-03d1daab2c9b",
       "name": "Hermitage Club",
       "city": "Magog",

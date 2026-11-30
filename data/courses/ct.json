@@ -2132,6 +2132,165 @@
       }
     },
     {
+      "id": "blue-fox-run-golf-club-blue-nine",
+      "name": "Blue Fox Run Golf Club Blue Nine",
+      "city": "Avon",
+      "state": "CT",
+      "region": "new-england",
+      "access": "public",
+      "location": {
+        "lat": 41.8085784,
+        "lng": -72.8202652
+      },
+      "website": "http://www.bluefoxent.com/",
+      "yearOpened": 2008,
+      "description": "Public 9-hole course in Avon, par 34, playing up to 2,723 yards (play it twice for 18), dating to 2008.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 6
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 4
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 2
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 34,
+          "totalYards": 2723,
+          "yardages": [
+            381,
+            309,
+            188,
+            315,
+            113,
+            364,
+            201,
+            528,
+            324
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 34,
+          "totalYards": 2650,
+          "yardages": [
+            371,
+            300,
+            179,
+            305,
+            105,
+            364,
+            201,
+            501,
+            324
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 34,
+          "totalYards": 2423,
+          "yardages": [
+            345,
+            285,
+            140,
+            293,
+            100,
+            335,
+            165,
+            480,
+            280
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 34,
+          "totalYards": 2110,
+          "yardages": [
+            310,
+            240,
+            127,
+            281,
+            85,
+            272,
+            135,
+            440,
+            220
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/14eb6ddf-acc8-488b-a6ad-cf08f60ceeda",
+            "checked": "2026-11-30",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Black: listed as par 36; scored against the card (par 34).",
+          "Black: listed as 3543 yards; total taken from the hole yardages (2723).",
+          "Blue: listed as par 36; scored against the card (par 34).",
+          "Blue: listed as 3240 yards; total taken from the hole yardages (2650).",
+          "White: listed as par 36; scored against the card (par 34).",
+          "White: listed as 3205 yards; total taken from the hole yardages (2423).",
+          "Red: listed as par 35; scored against the card (par 34).",
+          "Red: listed as 2525 yards; total taken from the hole yardages (2110).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "blue-fox-run-golf-club-red-nine",
       "name": "Blue Fox Run Golf Club Red Nine",
       "city": "Avon",
@@ -3908,6 +4067,24 @@
             204
           ],
           "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 30,
+          "totalYards": 1749,
+          "yardages": [
+            205,
+            136,
+            109,
+            249,
+            322,
+            91,
+            275,
+            158,
+            204
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -3922,7 +4099,7 @@
         ],
         "notes": [
           "White: listed as 1775 yards; total taken from the hole yardages (1796).",
-          "Red: tee par 32 doesn't match the card (par 30); tee left out.",
+          "Red: listed as par 32; scored against the card (par 30).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -4007,6 +4184,24 @@
             204
           ],
           "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 30,
+          "totalYards": 1749,
+          "yardages": [
+            205,
+            136,
+            109,
+            249,
+            322,
+            91,
+            275,
+            158,
+            204
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -4021,7 +4216,7 @@
         ],
         "notes": [
           "White: listed as 1775 yards; total taken from the hole yardages (1796).",
-          "Red: tee par 32 doesn't match the card (par 30); tee left out.",
+          "Red: listed as par 32; scored against the card (par 30).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -10491,6 +10686,106 @@
       }
     },
     {
+      "id": "farmingbury-hills-golf-club",
+      "name": "Farmingbury Hills Golf Club",
+      "city": "Wolcott",
+      "state": "CT",
+      "region": "new-england",
+      "access": "municipal",
+      "location": {
+        "lat": 41.5685829,
+        "lng": -72.9464757
+      },
+      "website": "https://farmingburygolf.com/",
+      "yearOpened": 1920,
+      "description": "Municipal 9-hole course in Wolcott, par 34, playing up to 2,596 yards (play it twice for 18), dating to 1920.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 1
+        }
+      ],
+      "tees": [
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 34,
+          "totalYards": 2596,
+          "yardages": [
+            343,
+            404,
+            270,
+            377,
+            214,
+            108,
+            285,
+            176,
+            419
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/9ad7d346-76b5-44c2-94f9-73b81e3ec861",
+            "checked": "2026-11-30",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "White: tee par 35 doesn't match the card (par 34); tee left out.",
+          "Red: listed as par 36; scored against the card (par 34).",
+          "Red: listed as 2593 yards; total taken from the hole yardages (2596).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "farmington-woods-golf-course",
       "name": "Farmington Woods Golf Course",
       "city": "Avon",
@@ -10738,6 +11033,106 @@
           }
         ],
         "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "fenwick-golf-club",
+      "name": "Fenwick Golf Club",
+      "city": "Old Saybrook",
+      "state": "CT",
+      "region": "new-england",
+      "access": "municipal",
+      "location": {
+        "lat": 41.2710812,
+        "lng": -72.362254
+      },
+      "website": "http://www.fenwickgolfcourse.com/",
+      "yearOpened": 1896,
+      "description": "Municipal 9-hole course in Old Saybrook, par 34, playing up to 2,598 yards (play it twice for 18), dating to 1896.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 6
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 34,
+          "totalYards": 2598,
+          "yardages": [
+            348,
+            147,
+            140,
+            359,
+            340,
+            140,
+            323,
+            315,
+            486
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/3af11fcf-fa4a-48ac-ba1b-e7afea8838df",
+            "checked": "2026-11-30",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "White: listed as par 35; scored against the card (par 34).",
+          "White: listed as 2607 yards; total taken from the hole yardages (2598).",
+          "Red: tee par 35 doesn't match the card (par 34); tee left out.",
+          "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -11120,6 +11515,24 @@
             128
           ],
           "ratings": {}
+        },
+        {
+          "id": "forward",
+          "name": "Forward",
+          "par": 28,
+          "totalYards": 1203,
+          "yardages": [
+            143,
+            160,
+            174,
+            115,
+            107,
+            86,
+            181,
+            113,
+            124
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -11134,7 +11547,7 @@
         ],
         "notes": [
           "Source lists 10 hole entries; only the first 9 have data and were used.",
-          "Forward: tee par 27 doesn't match the card (par 28); tee left out.",
+          "Forward: listed as par 27; scored against the card (par 28).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -12074,6 +12487,42 @@
             313
           ],
           "ratings": {}
+        },
+        {
+          "id": "combo",
+          "name": "Combo",
+          "par": 35,
+          "totalYards": 2764,
+          "yardages": [
+            408,
+            140,
+            303,
+            150,
+            360,
+            330,
+            455,
+            305,
+            313
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "copper",
+          "name": "Copper",
+          "par": 35,
+          "totalYards": 2628,
+          "yardages": [
+            408,
+            140,
+            303,
+            126,
+            325,
+            330,
+            455,
+            255,
+            286
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -12087,8 +12536,8 @@
           }
         ],
         "notes": [
-          "Combo: tee par 36 doesn't match the card (par 35); tee left out.",
-          "Copper: tee par 36 doesn't match the card (par 35); tee left out.",
+          "Combo: listed as par 36; scored against the card (par 35).",
+          "Copper: listed as par 36; scored against the card (par 35).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -14042,6 +14491,24 @@
             170
           ],
           "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 36,
+          "totalYards": 2415,
+          "yardages": [
+            265,
+            110,
+            470,
+            215,
+            350,
+            420,
+            270,
+            200,
+            115
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -14055,7 +14522,8 @@
           }
         ],
         "notes": [
-          "Red: tee par 35 doesn't match the card (par 36); tee left out.",
+          "Red: listed as par 35; scored against the card (par 36).",
+          "Red: listed as 2435 yards; total taken from the hole yardages (2415).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -15347,6 +15815,24 @@
             257
           ],
           "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 33,
+          "totalYards": 2347,
+          "yardages": [
+            301,
+            157,
+            342,
+            219,
+            265,
+            239,
+            232,
+            335,
+            257
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -15360,7 +15846,7 @@
           }
         ],
         "notes": [
-          "Red: tee par 35 doesn't match the card (par 33); tee left out.",
+          "Red: listed as par 35; scored against the card (par 33).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -17744,6 +18230,24 @@
             374
           ],
           "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 35,
+          "totalYards": 2671,
+          "yardages": [
+            365,
+            340,
+            357,
+            135,
+            391,
+            129,
+            383,
+            211,
+            360
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -17757,7 +18261,7 @@
           }
         ],
         "notes": [
-          "Red: tee par 36 doesn't match the card (par 35); tee left out.",
+          "Red: listed as par 36; scored against the card (par 35).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -18981,6 +19485,145 @@
       }
     },
     {
+      "id": "minnechaug-golf-course",
+      "name": "Minnechaug Golf Course",
+      "city": "Glastonbury",
+      "state": "CT",
+      "region": "new-england",
+      "access": "public",
+      "location": {
+        "lat": 41.7296562,
+        "lng": -72.5230941
+      },
+      "website": "http://www.minnechauggolf.com/",
+      "yearOpened": 1959,
+      "description": "Public 9-hole course in Glastonbury, par 34, playing up to 2,445 yards (play it twice for 18), dating to 1959.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 13
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 5
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 34,
+          "totalYards": 2445,
+          "yardages": [
+            329,
+            139,
+            456,
+            345,
+            452,
+            169,
+            280,
+            118,
+            157
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 34,
+          "totalYards": 2300,
+          "yardages": [
+            316,
+            128,
+            442,
+            330,
+            431,
+            154,
+            256,
+            108,
+            135
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 34,
+          "totalYards": 2068,
+          "yardages": [
+            298,
+            122,
+            401,
+            310,
+            395,
+            133,
+            214,
+            80,
+            115
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/fd72d8fa-c53a-4794-9e48-df2878095261",
+            "checked": "2026-11-30",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: listed as par 35; scored against the card (par 34).",
+          "Blue: listed as 2668 yards; total taken from the hole yardages (2445).",
+          "White: listed as par 35; scored against the card (par 34).",
+          "White: listed as 2527 yards; total taken from the hole yardages (2300).",
+          "Red: listed as par 35; scored against the card (par 34).",
+          "Red: listed as 2208 yards; total taken from the hole yardages (2068).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "mohegan-sun-golf-club",
       "name": "Mohegan Sun Golf Club",
       "city": "Baltic",
@@ -19554,6 +20197,106 @@
       }
     },
     {
+      "id": "newtown-country-club",
+      "name": "Newtown Country Club",
+      "city": "Newtown",
+      "state": "CT",
+      "region": "new-england",
+      "access": "private",
+      "location": {
+        "lat": 41.4007835,
+        "lng": -73.2977294
+      },
+      "website": "https://newtowncountryclub.com/",
+      "yearOpened": 1915,
+      "description": "Private 9-hole course in Newtown, par 33, playing up to 2,382 yards (play it twice for 18), dating to 1915.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 11
+        }
+      ],
+      "tees": [
+        {
+          "id": "forward",
+          "name": "Forward",
+          "par": 33,
+          "totalYards": 2382,
+          "yardages": [
+            177,
+            433,
+            295,
+            216,
+            315,
+            136,
+            336,
+            139,
+            335
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/e16a9f77-1cf7-4116-b88b-eeafa7a0f15a",
+            "checked": "2026-11-30",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Middle: tee par 34 doesn't match the card (par 33); tee left out.",
+          "Forward: listed as par 34; scored against the card (par 33).",
+          "Forward: listed as 2350 yards; total taken from the hole yardages (2382).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "norfolk-country-club",
       "name": "Norfolk Country Club",
       "city": "Norfolk",
@@ -19754,6 +20497,42 @@
             420
           ],
           "ratings": {}
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 35,
+          "totalYards": 2917,
+          "yardages": [
+            337,
+            390,
+            325,
+            458,
+            420,
+            310,
+            140,
+            137,
+            400
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 35,
+          "totalYards": 2724,
+          "yardages": [
+            334,
+            275,
+            320,
+            448,
+            414,
+            305,
+            130,
+            136,
+            362
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -19767,8 +20546,8 @@
           }
         ],
         "notes": [
-          "Gold: tee par 37 doesn't match the card (par 35); tee left out.",
-          "Red: tee par 37 doesn't match the card (par 35); tee left out.",
+          "Gold: listed as par 37; scored against the card (par 35).",
+          "Red: listed as par 37; scored against the card (par 35).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -21763,6 +22542,24 @@
             302
           ],
           "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 35,
+          "totalYards": 2269,
+          "yardages": [
+            232,
+            275,
+            219,
+            409,
+            110,
+            260,
+            369,
+            138,
+            257
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -21777,7 +22574,8 @@
         ],
         "notes": [
           "White: listed as 2772 yards; total taken from the hole yardages (2783).",
-          "Red: tee par 36 doesn't match the card (par 35); tee left out.",
+          "Red: listed as par 36; scored against the card (par 35).",
+          "Red: listed as 2234 yards; total taken from the hole yardages (2269).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -22503,6 +23301,106 @@
           }
         ],
         "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "quarry-view-golf-course",
+      "name": "Quarry View Golf Course",
+      "city": "Canaan",
+      "state": "CT",
+      "region": "new-england",
+      "access": "public",
+      "location": {
+        "lat": 42.0213508,
+        "lng": -73.2876129
+      },
+      "website": "http://www.quarryviewgolf.com/",
+      "yearOpened": 2002,
+      "description": "Public 9-hole course in Canaan, par 30, playing up to 1,580 yards (play it twice for 18), dating to 2002.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 4
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 6
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 2
+        }
+      ],
+      "tees": [
+        {
+          "id": "men",
+          "name": "Men",
+          "par": 30,
+          "totalYards": 1580,
+          "yardages": [
+            146,
+            163,
+            155,
+            130,
+            119,
+            129,
+            363,
+            168,
+            207
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/2f331494-7d17-4337-9180-a35ffb88df49",
+            "checked": "2026-11-30",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Men: listed as par 31; scored against the card (par 30).",
+          "Men: listed as 1576 yards; total taken from the hole yardages (1580).",
+          "Women: tee par 33 doesn't match the card (par 30); tee left out.",
+          "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -23379,6 +24277,24 @@
             267
           ],
           "ratings": {}
+        },
+        {
+          "id": "forward",
+          "name": "Forward",
+          "par": 35,
+          "totalYards": 2767,
+          "yardages": [
+            381,
+            364,
+            439,
+            216,
+            162,
+            281,
+            477,
+            190,
+            257
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -23392,7 +24308,7 @@
           }
         ],
         "notes": [
-          "Forward: tee par 36 doesn't match the card (par 35); tee left out.",
+          "Forward: listed as par 36; scored against the card (par 35).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -23862,7 +24778,26 @@
           "name": "Red 2",
           "par": 72,
           "totalYards": 4519,
-          "yardages": null,
+          "yardages": [
+            272,
+            353,
+            239,
+            135,
+            277,
+            296,
+            245,
+            147,
+            315,
+            120,
+            283,
+            388,
+            147,
+            312,
+            291,
+            171,
+            256,
+            272
+          ],
           "ratings": {
             "women": {
               "rating": 66.6,
@@ -24507,7 +25442,26 @@
           "name": "Mens Champion",
           "par": 71,
           "totalYards": 6758,
-          "yardages": null,
+          "yardages": [
+            360,
+            437,
+            370,
+            349,
+            338,
+            595,
+            443,
+            202,
+            309,
+            177,
+            365,
+            451,
+            188,
+            400,
+            533,
+            461,
+            225,
+            555
+          ],
           "ratings": {
             "men": {
               "rating": 73.3,
@@ -28297,6 +29251,24 @@
             195
           ],
           "ratings": {}
+        },
+        {
+          "id": "forward",
+          "name": "Forward",
+          "par": 31,
+          "totalYards": 1942,
+          "yardages": [
+            155,
+            208,
+            285,
+            291,
+            250,
+            304,
+            119,
+            141,
+            189
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -28311,7 +29283,7 @@
         ],
         "notes": [
           "Source lists 29 hole entries; only the first 9 have data and were used.",
-          "Forward: tee par 32 doesn't match the card (par 31); tee left out.",
+          "Forward: listed as par 32; scored against the card (par 31).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -29123,6 +30095,24 @@
             336
           ],
           "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 35,
+          "totalYards": 2216,
+          "yardages": [
+            116,
+            390,
+            128,
+            255,
+            315,
+            301,
+            187,
+            206,
+            318
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -29136,7 +30126,7 @@
           }
         ],
         "notes": [
-          "Red: tee par 37 doesn't match the card (par 35); tee left out.",
+          "Red: listed as par 37; scored against the card (par 35).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -38205,6 +39195,105 @@
           }
         ],
         "notes": [
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "woodstock-golf-course",
+      "name": "Woodstock Golf Course",
+      "city": "Woodstock",
+      "state": "CT",
+      "region": "new-england",
+      "access": "public",
+      "location": {
+        "lat": 41.9525851,
+        "lng": -71.9583864
+      },
+      "website": "https://www.roselandpark.org/",
+      "yearOpened": 1896,
+      "description": "Public 9-hole course in Woodstock, par 34, playing up to 2,431 yards (play it twice for 18), dating to 1896.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 17
+        }
+      ],
+      "tees": [
+        {
+          "id": "back",
+          "name": "Back",
+          "par": 34,
+          "totalYards": 2431,
+          "yardages": [
+            170,
+            265,
+            305,
+            304,
+            289,
+            275,
+            211,
+            385,
+            227
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/63a88b3d-c7a7-4ecb-8a45-c10154381771",
+            "checked": "2026-11-30",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Back: listed as par 35; scored against the card (par 34).",
+          "Back: listed as 2397 yards; total taken from the hole yardages (2431).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]

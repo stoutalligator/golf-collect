@@ -170,23 +170,53 @@ export function teesFrom(d, notes, holeCount = 18) {
   }
   const holes = (d.holes_data ?? []).slice(0, holeCount);
   const coursePar = cardPar;
+  // Per-hole yardage rows, keyed loosely ("ladies'" and "Ladies" are the same tee); only rows covering every hole.
+  const rowKey = (k) => slug(k.replace(/_/g, ' '));
+  const rows = new Map();
+  for (const k of new Set(holes.flatMap((h) => Object.keys(h.yardages ?? {})))) {
+    const ys = holes.map((h) => h.yardages?.[k]);
+    if (ys.length === holeCount && ys.every((y) => typeof y === 'number' && y > 0) && !rows.has(rowKey(k))) rows.set(rowKey(k), { key: k, ys });
+  }
+  const usedRows = new Set();
   for (const tee of teeMap.values()) {
     if (!tee.par) tee.par = holeCount === 9 ? coursePar : d.par ?? coursePar;
     if (holeCount === 9 && tee.par !== coursePar) {
-      notes.push(`${tee.name}: tee par ${tee.par} doesn't match the card (par ${coursePar}); tee left out.`);
-      tee.totalYards = 0; // dropped below
-      continue;
+      // Usually a women's par. Keep the tee when it has its own hole yardages (scored against the card's par).
+      if (rows.has(tee.id) || rows.has(rowKey(tee.name))) {
+        notes.push(`${tee.name}: listed as par ${tee.par}; scored against the card (par ${coursePar}).`);
+        tee.par = coursePar;
+      } else {
+        notes.push(`${tee.name}: tee par ${tee.par} doesn't match the card (par ${coursePar}); tee left out.`);
+        tee.totalYards = 0; // dropped below
+        continue;
+      }
     }
     if (holeCount === 18 || !tee.ratedHoles) delete tee.ratedHoles;
-    const ys = holes.map((h) => h.yardages?.[tee.id] ?? h.yardages?.[tee.name.toLowerCase()]);
-    if (holeCount === 9 && !tee.totalYards && ys.every((y) => typeof y === 'number' && y > 0)) tee.totalYards = sum(ys);
     // Per-hole yardages win: when a tee has one for every hole, use them and derive the total from them.
-    if (ys.length === holeCount && ys.every((y) => typeof y === 'number' && y > 0)) {
-      tee.yardages = ys;
-      if (tee.totalYards && sum(ys) !== tee.totalYards) notes.push(`${tee.name}: listed as ${tee.totalYards} yards; total taken from the hole yardages (${sum(ys)}).`);
-      tee.totalYards = sum(ys);
+    const row = rows.get(tee.id) ?? rows.get(rowKey(tee.name));
+    if (row) {
+      usedRows.add(rowKey(row.key));
+      tee.yardages = row.ys;
+      if (tee.totalYards && sum(row.ys) !== tee.totalYards) notes.push(`${tee.name}: listed as ${tee.totalYards} yards; total taken from the hole yardages (${sum(row.ys)}).`);
+      tee.totalYards = sum(row.ys);
     }
-    if (!tee.totalYards && tee.yardages) tee.totalYards = sum(tee.yardages);
+  }
+  for (const [k, row] of rows) {
+    if (usedRows.has(k) || /\b(18|9)-hole\b/.test(k)) continue;
+    if (k === 'web') {
+      // The course website's row names no tee: use it only for a tee whose listed total it matches exactly.
+      const tee = [...teeMap.values()].find((t) => !t.yardages && t.totalYards && t.totalYards === sum(row.ys));
+      if (tee) {
+        tee.yardages = row.ys;
+        notes.push(`${tee.name}: hole yardages from the course website (they add up to its ${tee.totalYards} yards).`);
+      }
+      continue;
+    }
+    // A tee that has hole yardages but no tee listing: add it (no rating), total from its holes.
+    if (teeMap.has(k)) continue;
+    const name = titleCase(row.key.replace(/_/g, ' ').trim());
+    teeMap.set(k, { id: k, name, par: holeCount === 9 ? coursePar : d.par ?? coursePar, totalYards: sum(row.ys), yardages: row.ys, ratings: {} });
+    notes.push(`${name}: tee from its hole yardages only (not in the tee list; no rating).`);
   }
   return [...teeMap.values()].filter((t) => t.totalYards > 0).sort((a, b) => b.totalYards - a.totalYards);
 }

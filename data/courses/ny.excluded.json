@@ -1788,13 +1788,6 @@
       "reason": "implausible total par 88"
     },
     {
-      "ogapiId": "b9161178-317f-41e8-9826-0a6b84e6342e",
-      "name": "Apple Creek Country Club",
-      "city": "De Ruyter",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
       "ogapiId": "37504a94-022e-4674-bf70-0dd8222eafbd",
       "name": "Arrowhead Creek Golf Course",
       "city": "Wayne",
@@ -1823,44 +1816,9 @@
       "reason": "no tee data"
     },
     {
-      "ogapiId": "99c42f18-94b6-488b-80c4-1920ee65c670",
-      "name": "Bay Breeze Golf Links",
-      "city": "Chaumont",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
       "ogapiId": "cc6cceed-3868-4e54-95ea-eacf05d75b14",
       "name": "Bay Park Golf Course",
       "city": "East Rockaway",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "2ea59fa0-74e1-49b4-a27d-e2648e1512a2",
-      "name": "Blue Ridge Golf Club",
-      "city": "Medford",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "39dfed42-e375-466d-ae5d-ad35e6bc7b96",
-      "name": "Broadacres Golf Club",
-      "city": "Orangeburg",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "e0ff69a7-01ca-43ff-baa9-3b8c162fe296",
-      "name": "Chenango Commons Golf Course",
-      "city": "Binghamton",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "f0a98c96-43db-4066-9ceb-5e0e85384d59",
-      "name": "Cold Springs Golf Course",
-      "city": "Mannsville",
       "holes": 9,
       "reason": "no tee data"
     },
@@ -1879,41 +1837,6 @@
       "reason": "no tee data"
     },
     {
-      "ogapiId": "e7a4240b-8791-4494-b739-2ceceb7b0a2d",
-      "name": "Executive At Shadow Lake Golf Racquet Club",
-      "city": "Penfield",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "880f0b6c-1c0c-4533-9600-4eeb7bbe7176",
-      "name": "Germany Hill Golf Course",
-      "city": "Owego",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "e3218fb2-8610-447c-bf4f-66e3a626e97b",
-      "name": "Hamilton College Golf Course",
-      "city": "Clinton",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "be3db8d0-45de-4306-817e-2bdfde005d55",
-      "name": "Heritage Golf Club Green Course",
-      "city": "Lancaster",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "6be6846c-82db-49d3-bf04-5486fada7708",
-      "name": "Heritage Golf Club Orange Course",
-      "city": "Lancaster",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
       "ogapiId": "270b5ca9-e08f-446e-aca6-ba0f71c345ff",
       "name": "Highlands Country Club",
       "city": "Garrison",
@@ -1921,30 +1844,9 @@
       "reason": "no tee data"
     },
     {
-      "ogapiId": "40aac612-aff9-41a2-a3ae-ba2d9c253a44",
-      "name": "Hillcrest Golf Country Club",
-      "city": "Duanesburg",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
       "ogapiId": "f701a233-10f0-4037-b00a-d3490b0ee07e",
       "name": "Hopson Hills Golf Course",
       "city": "Dolgeville",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "51613360-ce44-4476-af29-4af67afb5f23",
-      "name": "Inness Golf Course",
-      "city": "Accord",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "e4500367-c496-4610-9b99-0cc64c459210",
-      "name": "Kingsboro Golf Club",
-      "city": "Gloversville",
       "holes": 9,
       "reason": "no tee data"
     },
@@ -2033,13 +1935,6 @@
       "reason": "no tee data"
     },
     {
-      "ogapiId": "55bc362f-404d-47b1-aec8-947063764a56",
-      "name": "Sullivan County Golf Country Club",
-      "city": "Liberty",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
       "ogapiId": "94752d71-d7eb-4db9-89e2-c3d9ac0d01cd",
       "name": "Tecumseh Golf Club",
       "city": "Syracuse",
@@ -2054,13 +1949,6 @@
       "reason": "no tee data"
     },
     {
-      "ogapiId": "a1d943d3-9ada-41ec-b3a2-f2d475cfa5f8",
-      "name": "The Executive At Victor Hills Golf Club",
-      "city": "Victor",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
       "ogapiId": "2c0999b1-d8a3-43e4-bdd6-51eec2ad9ba7",
       "name": "The First Tee Syracuse Golf Complex At Butternut Creek",
       "city": "Jamesville",
@@ -2068,30 +1956,9 @@
       "reason": "no tee data"
     },
     {
-      "ogapiId": "d3a594f8-2c39-4057-bfd6-203a96c2ea1b",
-      "name": "Turtle Creek Golf Course At Garden Cathay",
-      "city": "Wallkill",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
       "ogapiId": "14d32690-d866-4050-962f-3546891ab0dd",
       "name": "Vails Grove Golf Course",
       "city": "Brewster",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "11db31f6-8102-4c84-a966-0d83a0fdf9e9",
-      "name": "Warwick Valley Country Club",
-      "city": "Warwick",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "11f5c9fb-e7a6-4bb5-a89e-99577d129a4d",
-      "name": "Waterways Golf Resort East Course",
-      "city": "NY 14709",
       "holes": 9,
       "reason": "no tee data"
     },
@@ -2147,6 +2014,20 @@
     {
       "ogapiId": "20a570c0-cc36-42ba-9e5a-e19045e3b5e9",
       "name": "Heritage Golf Club Blue Course",
+      "city": "Lancaster",
+      "holes": 9,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "be3db8d0-45de-4306-817e-2bdfde005d55",
+      "name": "Heritage Golf Club Green Course",
+      "city": "Lancaster",
+      "holes": 9,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "6be6846c-82db-49d3-bf04-5486fada7708",
+      "name": "Heritage Golf Club Orange Course",
       "city": "Lancaster",
       "holes": 9,
       "reason": "outside the US (Canadian address)"

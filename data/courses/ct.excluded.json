@@ -122,13 +122,6 @@
       "reason": "missing town"
     },
     {
-      "ogapiId": "14eb6ddf-acc8-488b-a6ad-cf08f60ceeda",
-      "name": "Blue Fox Run Golf Club Blue Nine",
-      "city": "Avon",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
       "ogapiId": "4790f931-1f37-4146-8fc1-9615af21796e",
       "name": "Canaan Country Club",
       "city": "Canaan",
@@ -143,20 +136,6 @@
       "reason": "no tee data"
     },
     {
-      "ogapiId": "9ad7d346-76b5-44c2-94f9-73b81e3ec861",
-      "name": "Farmingbury Hills Golf Club",
-      "city": "Wolcott",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "3af11fcf-fa4a-48ac-ba1b-e7afea8838df",
-      "name": "Fenwick Golf Club",
-      "city": "Old Saybrook",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
       "ogapiId": "f6feb5ee-a7ec-49ed-8164-01636e023275",
       "name": "Milbrook Club",
       "city": "Greenwich",
@@ -164,30 +143,9 @@
       "reason": "no tee data"
     },
     {
-      "ogapiId": "fd72d8fa-c53a-4794-9e48-df2878095261",
-      "name": "Minnechaug Golf Course",
-      "city": "Glastonbury",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "e16a9f77-1cf7-4116-b88b-eeafa7a0f15a",
-      "name": "Newtown Country Club",
-      "city": "Newtown",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
       "ogapiId": "b9986af2-f46f-4408-8f74-099c7cfec21f",
       "name": "Pine Orchard Yacht Country Club",
       "city": "Branford",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "2f331494-7d17-4337-9180-a35ffb88df49",
-      "name": "Quarry View Golf Course",
-      "city": "Canaan",
       "holes": 9,
       "reason": "no tee data"
     },
@@ -216,13 +174,6 @@
       "ogapiId": "9ebf1ec3-dd03-4b6a-a1ce-b7f948f02524",
       "name": "Washington Golf Club",
       "city": "CT 06793",
-      "holes": 9,
-      "reason": "no tee data"
-    },
-    {
-      "ogapiId": "63a88b3d-c7a7-4ecb-8a45-c10154381771",
-      "name": "Woodstock Golf Course",
-      "city": "Woodstock",
       "holes": 9,
       "reason": "no tee data"
     },
