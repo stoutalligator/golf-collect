@@ -13,7 +13,7 @@ export const LEGAL = {
   /** Contact for privacy questions and data requests. */
   contact: '',
   /** State whose law governs the terms. */
-  governingLaw: '',
+  governingLaw: 'the State of Connecticut',
 };
 
 export interface LegalSection {

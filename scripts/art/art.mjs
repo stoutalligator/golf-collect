@@ -170,8 +170,9 @@ function createOverrideFiles(courses) {
         .replace('SHORT_NAME: {{SHORT_NAME}}', `SHORT_NAME: ${shortName(c.name)}`);
     const before = text;
     const add = (path, sec) => { if (!text.includes(path)) text = text.trimEnd() + '\n' + sec; };
-    if (o.hero) {
-      // A hero may be saved as PNG, JPEG or WebP (smaller files for photo-like paintings); default PNG.
+    // A course hero may be any image type, and once uploaded (`npm run art:upload`) it isn't in assets/art at all:
+    // an existing hero section of any extension counts, so it's never appended twice.
+    if (o.hero && !new RegExp(`assets/art/courses/${c.id}/hero\.(png|jpe?g|webp)`).test(text)) {
       const ext = ['jpg', 'jpeg', 'webp'].find((e) => existsSync(join(root, `assets/art/courses/${c.id}/hero.${e}`))) ?? 'png';
       const p = `assets/art/courses/${c.id}/hero.${ext}`;
       add(p, heroSection(c, p));
