@@ -265,6 +265,11 @@
             "checked": "2026-11-27"
           },
           {
+            "name": "OpenGolfAPI (listed as Ticonderoga Country Club, an older card; used only for the OpenStreetMap hole map)",
+            "url": "https://api.opengolfapi.org/api/v1/courses/f8ce3153-f61b-488d-a41a-2032d2f713f0",
+            "checked": "2026-11-27"
+          },
+          {
             "name": "Ticonderoga Golf Course official site",
             "url": "https://ticonderogagolfcourse.com/",
             "checked": "2026-11-27"

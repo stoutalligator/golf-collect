@@ -62,7 +62,11 @@ async function buildState(state) {
   // Curated courses for this state (if any), already researched and built.
   const configFile = join(root, 'scripts', 'courses', `${state.toLowerCase()}-courses.json`);
   const seedFile = join(root, 'src', 'data', 'seed', `courses.${state.toLowerCase()}.json`);
-  const curatedNames = existsSync(configFile) ? new Set(JSON.parse(readFileSync(configFile, 'utf8')).courses.map((c) => c.ogapi)) : new Set();
+  // OpenGolfAPI listings a curated course already covers: its `ogapi` name, plus `sameAs` names (e.g. a card-only
+  // course whose listing is under an older name), so the bulk build doesn't add them as a second course.
+  const curatedNames = existsSync(configFile)
+    ? new Set(JSON.parse(readFileSync(configFile, 'utf8')).courses.flatMap((c) => [c.ogapi, ...(c.sameAs ?? [])]).filter(Boolean))
+    : new Set();
   const curated = existsSync(seedFile) ? JSON.parse(readFileSync(seedFile, 'utf8')).courses : [];
 
   const taken = takenElsewhere(state);

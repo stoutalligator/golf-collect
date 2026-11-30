@@ -8949,17 +8949,10 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-11-30"
  },
- "ticonderoga-country-club": {
-  "name": "Ticonderoga Country Club",
-  "state": "ny",
-  "map": true,
-  "checked": "2026-11-30"
- },
  "ticonderoga-golf-course": {
   "name": "Ticonderoga Golf Course",
   "state": "ny",
-  "reason": "no OpenGolfAPI record (card-only course)",
-  "detail": "no OpenGolfAPI record (card-only course)",
+  "map": true,
   "checked": "2026-11-30"
  },
  "timber-banks-golf-club-marina": {
