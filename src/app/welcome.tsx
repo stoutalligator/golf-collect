@@ -8,7 +8,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Emblem } from '@/art/components';
+import { Mark } from '@/art/components';
 import { Icon } from '@/components/icons';
 import { Tap } from '@/components/motion';
 import { Button, SearchField } from '@/components/ui';
@@ -59,7 +59,7 @@ export default function Welcome() {
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.cream }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xl, paddingBottom: insets.bottom + space.xl }]} keyboardShouldPersistTaps="handled">
         <View style={styles.hero}>
-          <Emblem size={64} onDark={false} />
+          <Mark size={64} />
           <Text style={styles.title}>Welcome to {appName}</Text>
           <Text style={styles.sub}>Track your rounds, play with friends, and collect every course you play. Four quick things to get set up:</Text>
         </View>

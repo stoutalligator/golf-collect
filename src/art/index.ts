@@ -31,6 +31,9 @@ export const artKeys = {
   splashScene: 'brand/splash-scene',
   emblem: 'brand/emblem',
   emblemOnDark: 'brand/emblem-on-dark',
+  appIcon: 'brand/app-icon',
+  markLight: 'brand/mark',
+  markDark: 'brand/mark-dark',
   scorecardTree: 'scorecard/tree-emblem',
   // Shared, per region
   regionHero: (region: string) => `regions/${region}/hero`,

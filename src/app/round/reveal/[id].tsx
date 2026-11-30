@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Badge, Collectible, Emblem } from '@/art/components';
+import { Badge, Collectible, Mark } from '@/art/components';
 import { Animated, CountUp, popIn, Tap } from '@/components/motion';
 import { Avatar } from '@/components/social';
 import { TIERS } from '@/data/config/game';
@@ -86,7 +86,7 @@ export default function Reveal() {
   return (
     <Shell insets={insets}>
       <View style={styles.top}>
-        <Emblem size={30} onDark />
+        <Mark size={30} onDark />
         {rewards && step.kind !== 'score' && step.kind !== 'done' ? <Text style={styles.counter}>{rewardNo} of {rewards}</Text> : null}
       </View>
 

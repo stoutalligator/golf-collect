@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { homeHeroKeys } from '@/art';
-import { Emblem, SceneImage } from '@/art/components';
+import { Mark, SceneImage } from '@/art/components';
 import { Icon } from '@/components/icons';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import { DiscardRoundSheet } from '@/components/round-actions';
@@ -84,7 +84,7 @@ export default function Home() {
     <View style={styles.root}>
       <ScrollView refreshControl={pull} contentContainerStyle={{ paddingTop: insets.top + space.xs, paddingBottom: space.xxl * 3 }}>
         <View style={styles.header}>
-          <Emblem size={40} onDark={false} />
+          <Mark size={40} />
           <Text style={styles.wordmark}>Greens Keeper</Text>
           <View style={{ flex: 1 }} />
           <IconButton name="calendar" label="Leagues and events" onPress={() => router.push('/events')} />

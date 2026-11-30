@@ -2,7 +2,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { Animated, Platform, StyleSheet, Text, View } from 'react-native';
 
-import { Emblem, SceneImage } from '@/art/components';
+import { Mark, SceneImage } from '@/art/components';
 import { artKeys, getArt, homeHeroKeys } from '@/art';
 import artSettings from '@/art/settings.json';
 import { colors, fonts, themed } from '@/theme';
@@ -36,7 +36,7 @@ export function LaunchOverlay() {
       <SceneImage artKeys={scene} seed="splash" style={StyleSheet.absoluteFill} />
       {wash ? <View style={styles.sky} /> : null}
       {drawBranding ? <View style={styles.brand}>
-        <Emblem size={84} onDark={false} />
+        <Mark size={84} onDark={false} />
         <Text style={styles.word}>GREENS{'\n'}KEEPER</Text>
         <Text style={styles.tag}>PLAY  ·  TRACK  ·  COLLECT</Text>
       </View> : null}

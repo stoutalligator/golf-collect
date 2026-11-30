@@ -3,7 +3,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { homeHeroKeys } from '@/art';
-import { Emblem, SceneImage } from '@/art/components';
+import { Mark, SceneImage } from '@/art/components';
 import { Tap } from '@/components/motion';
 import { Button, Chips } from '@/components/ui';
 import { useAuth } from '@/state/auth';
@@ -89,7 +89,7 @@ export default function SignIn() {
     <KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.xl }]} keyboardShouldPersistTaps="handled">
         <View style={styles.brand}>
-          <Emblem size={56} onDark={false} />
+          <Mark size={56} />
           <Text style={styles.wordmark}>Greens Keeper</Text>
           <Text style={styles.tagline}>PLAY · TRACK · COLLECT</Text>
         </View>

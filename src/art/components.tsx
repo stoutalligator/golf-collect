@@ -3,6 +3,7 @@ import { Image, View, type ImageSourcePropType, type ViewStyle } from 'react-nat
 import Svg, { Circle, ClipPath, Defs, G, Image as SvgImage, LinearGradient, Path, Stop, Text as SvgText, TextPath } from 'react-native-svg';
 
 import type { CollectibleItem, Tier } from '@/domain/types';
+import { useAppearance } from '@/state/appearance';
 import { fonts } from '@/theme';
 
 import badgeLayouts from './badges.json';
@@ -258,6 +259,18 @@ export function Emblem({ size = 40, onDark = true }: { size?: number; onDark?: b
   const src = firstArt(onDark ? [artKeys.emblemOnDark, artKeys.emblem] : [artKeys.emblem, artKeys.emblemOnDark])?.src;
   if (src) return <Image source={src} style={{ width: size, height: size }} resizeMode="contain" />;
   return <EmblemMark size={size} flagColor={onDark ? '#F2E6CF' : '#1F3D2F'} />;
+}
+
+/**
+ * The app mark (engraved tree and flag), drawing only on a transparent background: forest green on light pages, cream
+ * on dark. Follows the app's scheme; pass `onDark` for surfaces that are always dark (true) or always light (false).
+ */
+export function Mark({ size = 40, onDark }: { size?: number; onDark?: boolean }) {
+  const { scheme } = useAppearance();
+  const dark = onDark ?? scheme === 'dark';
+  const src = getArt(dark ? artKeys.markDark : artKeys.markLight);
+  if (!src) return <EmblemMark size={size} flagColor={dark ? '#F2E6CF' : '#1F3D2F'} />;
+  return <Image source={src} style={{ width: size, height: size * 0.64 }} resizeMode="contain" />;
 }
 
 export function Tree({ size = 44 }: { size?: number }) {
