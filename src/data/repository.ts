@@ -70,6 +70,16 @@ export interface SyncNotice {
   text: string;
 }
 
+/** What a player says is off about a course (course page → Report a problem). */
+export type CourseReportKind = 'par' | 'yardage' | 'tees' | 'rating' | 'stroke_index' | 'location' | 'details' | 'other';
+export interface CourseReport {
+  courseId: string;
+  kind: CourseReportKind;
+  teeId?: string;
+  hole?: number;
+  message: string;
+}
+
 export type NewEventRound = Omit<EventRound, 'id' | 'eventId' | 'seq'>;
 export type EventRoundChanges = Partial<Pick<EventRound, 'name' | 'scheduledOn' | 'teeTime' | 'courseId' | 'teeId' | 'holes'>>;
 
@@ -108,6 +118,8 @@ export interface Repository {
   /** End your preview Premium (to try the checkout again). */
   endPremium(): Promise<void>;
   setWishlist(courseIds: string[]): Promise<void>;
+  /** Flag something off about a course's data for review (npm run db:reports). Throws a readable message. */
+  reportCourse(report: CourseReport): Promise<void>;
   /** Toggle my reaction on a round (same emoji again removes it). */
   react(roundId: string, emoji: ReactionEmoji): Promise<void>;
   addComment(roundId: string, text: string): Promise<void>;
@@ -237,6 +249,11 @@ export class LocalRepository implements Repository {
   async setWishlist(courseIds: string[]) {
     const s = await this.read();
     await this.write({ ...s, wishlist: courseIds });
+  }
+
+  /** Offline demo: there's nowhere to send it; accepted so the flow can be tried. */
+  async reportCourse(report: CourseReport) {
+    if (!report.message.trim()) throw new Error('Add a short note about what’s off.');
   }
 
   async react(roundId: string, emoji: ReactionEmoji) {

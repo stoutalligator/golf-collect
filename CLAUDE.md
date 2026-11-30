@@ -59,6 +59,7 @@ npm run screens           # phone-size screenshots → docs/screenshots (web pre
 npm run db:import-courses # push researched courses + sim courses to Supabase (service-role key)
 npm run db:seed-test      # recreate the @greenskeeper.test test accounts with generated rounds (your test account gets Premium)
 npm run db:premium -- <email> on|off   # give or take away Premium by hand (testers, promos) until payments exist
+npm run db:reports        # course data reports players sent ("Something off? Report it"); -- resolve <id> fixed|confirmed|wont_fix|duplicate "note"
 ```
 
 Requires Node >= 22.13 (Expo SDK 58).

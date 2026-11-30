@@ -2,7 +2,7 @@ import { AppState } from 'react-native';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import { ACHIEVEMENTS, collectiblesForCourse, TIERS } from '@/data/config/game';
-import { LocalRepository, type AppSnapshot, type PremiumStatus, type EventRoundChanges, type SyncStatus, type NewEvent, type NewEventRound, type ProfileChanges, type Repository } from '@/data/repository';
+import { LocalRepository, type AppSnapshot, type CourseReport, type PremiumStatus, type EventRoundChanges, type SyncStatus, type NewEvent, type NewEventRound, type ProfileChanges, type Repository } from '@/data/repository';
 import type { EventFormat } from '@/domain/competition';
 import { SupabaseRepository } from '@/data/supabase-repository';
 import { supabase } from '@/lib/supabase';
@@ -139,6 +139,8 @@ export interface AppData extends AppSnapshot {
   /** Set your profile photo from a small JPEG (base64), or remove it with null. */
   setAvatar(jpegBase64: string | null): Promise<void>;
   toggleWishlist(courseId: string): Promise<void>;
+  /** Flag something off about a course's data (reviewed with npm run db:reports). */
+  reportCourse(report: CourseReport): Promise<void>;
   react(roundId: string, emoji: ReactionEmoji): Promise<void>;
   addComment(roundId: string, text: string): Promise<void>;
   /** Offline demo only. */
@@ -499,6 +501,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       await repo!.setWishlist(next);
       await reload();
     },
+    reportCourse: (report) => repo!.reportCourse(report),
     react: async (roundId, emoji) => { await repo!.react(roundId, emoji); await reload(); },
     addComment: async (roundId, text) => { await repo!.addComment(roundId, text); await reload(); },
     resetToSample: repo?.resetToSample ? async () => { await repo.resetToSample!(); await reload(); } : undefined,

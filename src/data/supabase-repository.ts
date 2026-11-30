@@ -18,7 +18,7 @@ import { todayISO } from '@/lib/format';
 import { prefetchCourseArt, setCourseArt, type CourseArtRow } from '@/art/remote';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import type { AppSnapshot, EventRoundChanges, NewEvent, NewEventRound, PremiumStatus, ProfileChanges, Repository, SyncNotice, SyncStatus } from './repository';
+import type { AppSnapshot, CourseReport, EventRoundChanges, NewEvent, NewEventRound, PremiumStatus, ProfileChanges, Repository, SyncNotice, SyncStatus } from './repository';
 import type { SideMatch } from '@/domain/sideMatch';
 
 // ── Row shapes (only the columns we read) ───────────────────────────────────
@@ -788,6 +788,16 @@ export class SupabaseRepository implements Repository {
     if (add.length) await this.must(this.db.from('wishlist').insert(add.map((course_id) => ({ user_id: this.userId, course_id }))), 'wishlist add');
     if (drop.length) await this.must(this.db.from('wishlist').delete().eq('user_id', this.userId).in('course_id', drop), 'wishlist remove');
     this.patch({ wishlist: courseIds });
+  }
+
+  async reportCourse(report: CourseReport) {
+    const message = report.message.trim();
+    if (!message) throw new Error('Add a short note about what’s off.');
+    const { error } = await this.db.from('course_reports').insert({
+      course_id: report.courseId, reporter_id: this.userId, kind: report.kind,
+      tee_id: report.teeId ?? null, hole: report.hole ?? null, message: message.slice(0, 1000),
+    });
+    if (error) throw new Error(/reports today/.test(error.message) ? error.message : 'Couldn’t send that. Check your connection and try again.');
   }
 
   async react(roundId: string, emoji: ReactionEmoji) {

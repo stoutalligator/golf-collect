@@ -123,6 +123,7 @@ function AppStack() {
         <Stack.Screen name="event/[id]/index" />
         <Stack.Screen name="event/[id]/round/[roundId]" />
         <Stack.Screen name="data-sources" />
+        <Stack.Screen name="report-course" options={{ presentation: 'modal' }} />
         <Stack.Screen name="settings" />
         <Stack.Screen name="looks" />
         <Stack.Screen name="map/[courseId]" />

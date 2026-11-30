@@ -20,7 +20,7 @@ import { holeMapFor } from '@/data/hole-maps';
 import { COURSE_DATA_CREDIT } from '@/lib/credits';
 import { shortCourseName } from '@/lib/names';
 import { useAppData, useCourse } from '@/state/app-data';
-import { colors, fonts, shadow, space, themed, type } from '@/theme';
+import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 
 /** Painting fades into the cream page so the title sits on a clean surface. */
 function HeroFade() {
@@ -189,6 +189,10 @@ export default function CourseDetail() {
             </Text>
             <Text style={[styles.source, styles.sourceLink]}>{COURSE_DATA_CREDIT}</Text>
           </Tap>
+          <Tap onPress={() => router.push(`/report-course?courseId=${course.id}`)} haptic="tap" scaleTo={0.97} accessibilityRole="button" accessibilityLabel="Report a problem with this course's data" style={styles.reportTap}>
+            <Icon name="flag" size={14} color={colors.fairway} />
+            <Text style={styles.reportText}>Something off? Report it</Text>
+          </Tap>
         </View>
       </ScrollView>
     </View>
@@ -226,6 +230,8 @@ const styles = themed(() => StyleSheet.create({
   source: { ...type.caption, fontSize: 11, color: colors.inkMuted, textAlign: 'center' },
   sourceTap: { gap: 2, paddingVertical: space.xs },
   sourceLink: { textDecorationLine: 'underline' },
+  reportTap: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, alignSelf: 'center', paddingHorizontal: space.md, minHeight: 36, borderRadius: radius.pill, backgroundColor: colors.paper, marginTop: -space.md },
+  reportText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.fairway },
   boardRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: 12, paddingHorizontal: space.lg },
   boardPos: { width: 16, fontFamily: fonts.displayBold, fontSize: 15, color: colors.gold, textAlign: 'center' },
   boardName: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.ink },
