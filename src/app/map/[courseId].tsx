@@ -14,7 +14,7 @@ import { Icon } from '@/components/icons';
 import { Tap } from '@/components/motion';
 import { Empty, IconButton } from '@/components/ui';
 import { holeMapFor } from '@/data/hole-maps';
-import { teeSpot, yardsBetween, type LngLat } from '@/domain/holeMap';
+import { lineYards, teeSpot, yardsBetween, type LngLat } from '@/domain/holeMap';
 import { useLivePosition } from '@/lib/location';
 import { shortCourseName } from '@/lib/names';
 import { useCourse } from '@/state/app-data';
@@ -38,9 +38,11 @@ export default function HoleMapScreen() {
   const count = map.holes.length;
   const hole = map.holes[(n - 1) % count];
   const info = course?.holes.find((h) => h.number === hole.number);
-  // Your tees: the round's (`?tee=`), else the first on the card.
-  const tee = course?.tees.find((t) => t.id === teeParam) ?? course?.tees[0];
+  // Your tees: the round's (`?tee=`), else the first on the card with hole yardages, else the first.
+  const tee = course?.tees.find((t) => t.id === teeParam) ?? course?.tees.find((t) => t.yardages?.length) ?? course?.tees[0];
   const yards = tee?.yardages?.[hole.number - 1];
+  // No yardage on the card: the hole's length measured along its line on the map.
+  const measured = yards ? null : Math.round(lineYards(hole));
   const spot = teeSpot(hole, yards);
   const { from, isYou } = shotOrigin(hole, here, spot);
   const toPin = isYou ? Math.round(yardsBetween(from, hole.greenCenter)) : null;
@@ -84,12 +86,14 @@ export default function HoleMapScreen() {
           ) : toPin !== null ? (
             <>
               <Text style={styles.big}>{toPin}<Text style={styles.unit}> yds</Text></Text>
-              <Text style={styles.sub}>to the centre of the green · tap the map to plan a shot</Text>
+              <Text style={styles.sub} numberOfLines={1}>to the centre of the green · tap to plan a shot</Text>
             </>
           ) : (
             <>
-              <Text style={styles.big}>{yards ?? '—'}<Text style={styles.unit}>{yards ? ' yds' : ''}</Text></Text>
-              <Text style={styles.sub}>{previewing || here ? 'Tap the map to plan a shot from your tees' : 'Turn on location to see your distance'}</Text>
+              <Text style={styles.big}>{yards ?? measured}<Text style={styles.unit}> yds</Text></Text>
+              <Text style={styles.sub} numberOfLines={1}>
+                {measured ? 'Measured on the map · tap to plan a shot' : previewing || here ? 'Tap the map to plan a shot' : 'Turn on location to see your distance'}
+              </Text>
             </>
           )}
         </View>

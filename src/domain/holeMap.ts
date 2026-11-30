@@ -47,6 +47,9 @@ export interface HoleView {
   height: number;
 }
 
+/** The hole's length along its playing line, tee → green (for cards without hole yardages). */
+export const lineYards = (hole: HoleMapShapes): number => hole.line.slice(1).reduce((a, p, i) => a + yardsBetween(hole.line[i], p), 0);
+
 /** A tee box's centre (mean of its outline). */
 const centreOf = (ring: LngLat[]): LngLat => [ring.reduce((a, p) => a + p[0], 0) / ring.length, ring.reduce((a, p) => a + p[1], 0) / ring.length];
 

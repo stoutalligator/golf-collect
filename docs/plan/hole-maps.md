@@ -1,6 +1,8 @@
 # Hole maps
 
-**Status:** mock (2026-11-30), one course (Keney Park). Free feature. Decide whether to roll out or scrap.
+**Status:** mock (2026-11-30), bundled for 14 played courses (1.8 MB of JSON). Free feature. Decide whether to roll out or scrap.
+
+Built with `node scripts/courses/build-hole-maps.mjs <course-id…>`, which also regenerates `src/data/hole-maps/index.ts`. A course is skipped when any hole has no line, or when a line's length is outside 0.65–1.5× the card's longest yardage for that hole (OSM hole numbers that don't match the card; Twin Hills fails this). Before mapping many more courses, move the files to Supabase Storage and download per course, like course heroes, instead of bundling them.
 
 ## What it is
 

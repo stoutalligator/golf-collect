@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { clampToView, holeView, pointBackFromGreen, teeSpot, yardsBetween, yardsFromLine, type HoleMapShapes } from './holeMap';
+import { clampToView, holeView, lineYards, pointBackFromGreen, teeSpot, yardsBetween, yardsFromLine, type HoleMapShapes } from './holeMap';
 
 // A hole running due east, 330 yards long, near 41.8° N.
 const tee: [number, number] = [-72.68, 41.8];
@@ -10,6 +10,7 @@ const hole: HoleMapShapes = { number: 1, line: [tee, green], green: null, greenC
 describe('hole maps', () => {
   it('measures yards between points', () => {
     expect(yardsBetween(tee, green)).toBeCloseTo(330, 0);
+    expect(lineYards(hole)).toBeCloseTo(330, 0);
   });
 
   it('puts the tee centred near the bottom and the green centred near the top', () => {
