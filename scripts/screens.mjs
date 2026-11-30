@@ -85,6 +85,7 @@ const SCREENS = [
   ['People', 'friends', '/friends'],
   ['People', 'settings', '/settings'],
   ['People', 'premium', '/premium', 700],
+  ['People', 'premium-checkout', '/premium/checkout'],
   ['People', 'friend-profile', ids.friend ? `/player/${ids.friend}` : null, 700],
   ['Events', 'events', '/events', 800],
   ['Events', 'league', ids.league ? `/event/${ids.league}` : null, 700],

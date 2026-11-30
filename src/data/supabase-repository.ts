@@ -18,7 +18,7 @@ import { todayISO } from '@/lib/format';
 import { prefetchCourseArt, setCourseArt, type CourseArtRow } from '@/art/remote';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import type { AppSnapshot, EventRoundChanges, NewEvent, NewEventRound, ProfileChanges, Repository, SyncNotice, SyncStatus } from './repository';
+import type { AppSnapshot, EventRoundChanges, NewEvent, NewEventRound, PremiumStatus, ProfileChanges, Repository, SyncNotice, SyncStatus } from './repository';
 import type { SideMatch } from '@/domain/sideMatch';
 
 // ── Row shapes (only the columns we read) ───────────────────────────────────
@@ -285,7 +285,7 @@ export class SupabaseRepository implements Repository {
     if (this.snap && !force) return this.snap;
     await this.readOutbox();
     const me = this.userId;
-    const [ref, friendships, roundRows, wish, reactions, comments, eventRows, memberRows, eventRoundRows, matchRows] = await Promise.all([
+    const [ref, friendships, roundRows, wish, reactions, comments, eventRows, memberRows, eventRoundRows, matchRows, entitlement] = await Promise.all([
       this.referenceData(),
       this.must(this.db.from('friendships').select('requester_id, addressee_id, status'), 'friendships'),
       this.must(
@@ -302,6 +302,8 @@ export class SupabaseRepository implements Repository {
       this.must(this.db.from('event_members').select('event_id, profile_id, role, status'), 'event members'),
       this.must(this.db.from('event_rounds').select('id, event_id, seq, name, course_id, tee_id, scheduled_on, tee_time, holes').order('scheduled_on'), 'event rounds'),
       this.must(this.db.from('event_matches').select('id, event_round_id, player_a, player_b'), 'event matches'),
+      // Your Premium: the entitlement (with its end date) is the truth; profiles.is_premium is the public mark.
+      this.db.from('entitlements').select('premium, source, expires_at').eq('profile_id', me).maybeSingle(),
     ]);
     const events = (eventRows as EventRow[]).map(toEvent);
     const eventMembers = (memberRows as MemberRow[]).map((m) => ({ eventId: m.event_id, playerId: m.profile_id, role: m.role, status: m.status }));
@@ -325,6 +327,11 @@ export class SupabaseRepository implements Repository {
     const byId = new Map(profiles.map((p) => [p.id, toPlayer(p, me)]));
     const mine = byId.get(me);
     if (!mine) throw new Error('Your profile is missing. Try signing out and in again.');
+    const ent = entitlement.data as { premium: boolean; source: PremiumStatus['source']; expires_at: string | null } | null;
+    const premium: PremiumStatus = ent
+      ? { active: ent.premium && (!ent.expires_at || new Date(ent.expires_at) > new Date()), until: ent.expires_at ?? undefined, source: ent.source }
+      : { active: !!mine.premium };
+    mine.premium = premium.active || undefined;
 
     const social: SocialState = { reactions: {}, comments: {} };
     for (const r of reactions as { round_id: string; user_id: string; emoji: ReactionEmoji }[]) {
@@ -357,6 +364,7 @@ export class SupabaseRepository implements Repository {
       eventRounds,
       eventMatches,
       sideMatches: await this.loadSideMatches(),
+      premiumStatus: premium,
     };
     this.reapplyOutbox();
     if (this.outbox.length) void this.flushOutbox();
@@ -576,6 +584,17 @@ export class SupabaseRepository implements Repository {
       }
     }
     if (this.snap) this.patch({ sideMatches: [...this.snap.sideMatches.filter((x) => x.groupKey !== sm.groupKey), { ...sm, createdBy: sm.createdBy ?? this.userId }] });
+  }
+
+  async claimPremium(plan: 'monthly' | 'yearly') {
+    const until = (await this.must(this.db.rpc('claim_premium', { plan }), 'start Premium')) as string | null;
+    await this.load(true);
+    return until;
+  }
+
+  async endPremium() {
+    await this.must(this.db.rpc('end_premium'), 'end Premium');
+    await this.load(true);
   }
 
   async removeSideMatch(groupKey: string) {

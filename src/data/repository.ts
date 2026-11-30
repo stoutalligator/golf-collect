@@ -33,6 +33,15 @@ export interface AppSnapshot {
   eventMatches: EventMatch[];
   /** 2v2 best-ball side matches on groups you can see (one per group). */
   sideMatches: SideMatch[];
+  /** Your Premium (from your entitlement; `me.premium` matches `active`). `until` = when it ends (none = open-ended). */
+  premiumStatus?: PremiumStatus;
+}
+
+export interface PremiumStatus {
+  active: boolean;
+  until?: string;
+  /** 'preview' = the free checkout while payments aren't wired in; 'tester' / 'promo' = granted by hand. */
+  source?: 'app_store' | 'promo' | 'tester' | 'preview';
 }
 
 /** Input for creating an event (the organizer is added automatically). */
@@ -94,6 +103,10 @@ export interface Repository {
   setSideMatch(sm: SideMatch): Promise<void>;
   /** Remove a group's side match. */
   removeSideMatch(groupKey: string): Promise<void>;
+  /** Premium checkout (preview, no payment): grant Premium for a month or a year. Returns when it ends. */
+  claimPremium(plan: 'monthly' | 'yearly'): Promise<string | null>;
+  /** End your preview Premium (to try the checkout again). */
+  endPremium(): Promise<void>;
   setWishlist(courseIds: string[]): Promise<void>;
   /** Toggle my reaction on a round (same emoji again removes it). */
   react(roundId: string, emoji: ReactionEmoji): Promise<void>;
@@ -270,6 +283,10 @@ export class LocalRepository implements Repository {
     const s = await this.read();
     await this.write({ ...s, sideMatches: (s.sideMatches ?? []).filter((x) => x.groupKey !== groupKey) });
   }
+
+  // The offline demo always has Premium.
+  async claimPremium() { return null; }
+  async endPremium() { this.needsAccount(); }
 
   // The offline demo already saves on the phone: queueing is just saving.
   async queueRound(round: Round) { await this.saveRound(round); return this.load(); }

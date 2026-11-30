@@ -2,7 +2,7 @@ import { AppState } from 'react-native';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import { ACHIEVEMENTS, collectiblesForCourse, TIERS } from '@/data/config/game';
-import { LocalRepository, type AppSnapshot, type EventRoundChanges, type SyncStatus, type NewEvent, type NewEventRound, type ProfileChanges, type Repository } from '@/data/repository';
+import { LocalRepository, type AppSnapshot, type PremiumStatus, type EventRoundChanges, type SyncStatus, type NewEvent, type NewEventRound, type ProfileChanges, type Repository } from '@/data/repository';
 import type { EventFormat } from '@/domain/competition';
 import { SupabaseRepository } from '@/data/supabase-repository';
 import { supabase } from '@/lib/supabase';
@@ -82,6 +82,11 @@ export interface AppData extends AppSnapshot {
    * Framed Scorecard and Premium badges; never joining or playing. The offline demo has everything.
    */
   premium: boolean;
+  /** Your Premium details: when it ends and where it came from (the preview checkout, a tester grant, …). */
+  premiumStatus: PremiumStatus;
+  /** Preview checkout (no payment yet): Premium for a month or a year; and ending it again. */
+  claimPremium(plan: 'monthly' | 'yearly'): Promise<string | null>;
+  endPremium(): Promise<void>;
   /** Summary of every round (yours and friends'), for the round's owner. */
   summaries: Map<string, RoundSummary>;
   /** Your rounds, newest first. */
@@ -471,6 +476,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     error,
     offline: auth.offline,
     premium: !!snap.me.premium,
+    premiumStatus: snap.premiumStatus ?? { active: !!snap.me.premium },
+    claimPremium: async (plan) => { const until = await repo!.claimPremium(plan); await reload(); return until; },
+    endPremium: async () => { await repo!.endPremium(); await reload(); },
     saveRound: async (r) => { await repo!.saveRound(r); await reload(); },
     saveRounds: async (rs, opts) => { await Promise.all(rs.map((r) => repo!.saveRound(r, opts))); await reload(); },
     saveHoleScores: async (r, holes) => { await repo!.saveHoleScores(r, holes); await reload(); },

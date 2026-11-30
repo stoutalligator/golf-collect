@@ -1,7 +1,10 @@
 # Premium: free and paid tiers
 
-**Status:** Phase 1 built 2026-11-30 (gates, Framed Scorecard, Premium badges, Premium mark; no payments yet). Phase 2
-(payments) and Phase 3 (new Premium features) are not started.
+**Status:** Phase 1 built 2026-11-30 (gates, Framed Scorecard, Premium badges, Premium mark), plus a **preview
+checkout**: any Premium feature opens Premium Features (what's included, both prices, Buy now); Buy now picks Monthly
+or Yearly and Start Premium grants it for that long with no payment and no card (`claim_premium`, source `preview`;
+Cancel Premium = `end_premium`; migration 002500). Phase 2 swaps the checkout for App Store payments; Phase 3 (new
+Premium features) is not started.
 
 ## The model
 
