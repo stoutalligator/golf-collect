@@ -108,6 +108,13 @@
       "reason": "outside the US (Canadian address)"
     },
     {
+      "ogapiId": "5758054e-d964-4758-9ea0-654c5c3f7f09",
+      "name": "Owls Head Golf Club",
+      "city": "Mansonville",
+      "holes": 18,
+      "reason": "outside the US (north of the border at the 45th parallel)"
+    },
+    {
       "ogapiId": "288c4e67-f986-4792-a016-853ad937c43c",
       "name": "The Mountain Course At Spruce Peak",
       "city": "Stowe",
