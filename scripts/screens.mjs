@@ -61,6 +61,8 @@ const SCREENS = [
   ['Courses', 'courses', '/courses'],
   ['Courses', 'course-detail', '/course/keney-park', 700],
   ['Courses', 'course-9-holes', '/course/quaboag-country-club'],
+  ['Courses', 'hole-map', '/map/keney-park?hole=2&tee=blue&preview=1'],
+  ['Courses', 'report-course', '/report-course?courseId=keney-park'],
   ['Log & play', 'log-round', '/round/new?courseId=keney-park', 600],
   ['Log & play', 'log-round-sim', '/round/new?courseId=wintonbury-hills&sim=1'],
   ['Log & play', 'play', ids.active ? `/round/play/${ids.active}` : null, 500],
