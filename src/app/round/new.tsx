@@ -8,6 +8,7 @@ import { Icon } from '@/components/icons';
 import { Avatar } from '@/components/social';
 import { Button, Chips, IconButton, Loading, SearchField } from '@/components/ui';
 import { formatMiles, nearest } from '@/domain/geo';
+import { roundFitsEvent } from '@/domain/competition';
 import { roundGroupKey, roundOwner, type Round, type RoundKind } from '@/domain/types';
 import { addDaysISO, formatDay, todayISO } from '@/lib/format';
 import { uuid } from '@/lib/ids';
@@ -73,6 +74,8 @@ export default function NewRound() {
     // Logging a scheduled round that's already gone by: default to the day it was scheduled.
     if (params.when === 'earlier' && fromEvent.scheduledOn < todayISO() && fromEvent.scheduledOn >= addDaysISO(todayISO(), -(PAST_DAYS - 1))) setPlayedOn(fromEvent.scheduledOn);
     const ev = data.events.find((e) => e.id === fromEvent.eventId);
+    // A simulator event's rounds are sim rounds; everything else is played on the course.
+    setKind(ev?.format.venue === 'sim' ? 'sim' : 'course');
     if (ev?.format.team === 'scramble') setFormat('scramble');
     // A round with friends (or a scramble): the others who are in come along as your playing partners.
     if (ev && (ev.kind === 'outing' || ev.format.team === 'scramble')) {
@@ -83,7 +86,8 @@ export default function NewRound() {
   const [appliedJoin, setAppliedJoin] = useState<string | undefined>();
   if (joinRound && appliedJoin !== joinRound.id) {
     setAppliedJoin(joinRound.id);
-    setKind('course');
+    // Same kind as theirs: joining a sim round is a sim round (never a course visit or collectible).
+    setKind(joinRound.kind);
     setCourseId(joinRound.courseId);
     setTeeId(joinRound.teeId);
     const first = joinRound.holeNumbers[0] ?? 1;
@@ -123,20 +127,28 @@ export default function NewRound() {
   const course = sim ? undefined : loaded;
   const layout = course ?? sim;
   const scramble = kind === 'course' && format === 'scramble' && !joinRound;
-  // Scrambles only count toward scheduled scramble rounds; individual rounds never toward those.
-  const nearbyEvents = kind === 'course'
-    ? linkableEventRounds(data, courseId, date).filter((l) => (l.event.format.team === 'scramble') === scramble)
-    : [];
+  // Scrambles only count toward scheduled scramble rounds; individual rounds never toward those. Sim rounds only count
+  // toward simulator events, on-course rounds only toward the rest.
+  const nearbyEvents = linkableEventRounds(data, courseId, date)
+    .filter((l) => roundFitsEvent(kind, l.event.format) && (l.event.format.team === 'scramble') === scramble);
   // Started from a scheduled round: it always counts toward that round, whatever day you actually play it.
-  const fromEventLink = fromEvent && fromEvent.courseId === courseId && kind === 'course' ? data.events.find((e) => e.id === fromEvent.eventId) : undefined;
+  const fromEventEvent = fromEvent ? data.events.find((e) => e.id === fromEvent.eventId) : undefined;
+  const fromEventLink = fromEvent && fromEvent.courseId === courseId && fromEventEvent && roundFitsEvent(kind, fromEventEvent.format) ? fromEventEvent : undefined;
   const linkable = fromEventLink && !nearbyEvents.some((l) => l.round.id === fromEvent!.id)
     ? [{ round: fromEvent!, event: fromEventLink }, ...nearbyEvents]
     : nearbyEvents;
   // Counting toward a scheduled round: if others already logged it that day, join their group (one round, not a
   // separate one each); if you already have a card for it (a scorekeeper started it for you), open that instead.
-  const linkTarget = kind === 'course' && eventRoundId && linkable.some((l) => l.round.id === eventRoundId) ? eventRoundId : undefined;
+  const linkTarget = eventRoundId && linkable.some((l) => l.round.id === eventRoundId) ? eventRoundId : undefined;
   const liveGroup = linkTarget && !scramble && !joinRound ? liveEventGroup(data, linkTarget, date) : undefined;
   const mineForEvent = linkTarget && !scramble && !joinRound ? myEventRound(data, linkTarget) : undefined;
+  // "I played too": if any round in that group counts toward an event round you're in, yours does as well.
+  const joinLink = joinRound
+    ? [joinRound, ...data.roundGroup(joinRound)].map((r) => r.eventRoundId).find((id): id is string => {
+      const eventId = id ? data.eventRounds.find((er) => er.id === id)?.eventId : undefined;
+      return !!eventId && data.eventMembers.some((m) => m.eventId === eventId && m.playerId === data.me.id && m.status === 'joined');
+    })
+    : undefined;
   const existing = mineForEvent && roundOwner(mineForEvent) === data.me.id && mineForEvent.format !== 'scramble' ? mineForEvent : undefined;
   const liveOwner = liveGroup && !existing ? data.playerById(roundOwner(liveGroup)) : undefined;
   const selectedTee = course ? (teeId ?? course.tees[Math.min(1, course.tees.length - 1)]?.id) : undefined;
@@ -178,7 +190,8 @@ export default function NewRound() {
     const group = !joinRound && !scramble && scoring === 'group' && withIds.length > 0;
     // Any round with friends forms a group, so friends on their own phones can join and everyone sees live scores.
     const groupId = joinRound ? roundGroupKey(joinRound) : liveGroup && !scramble ? roundGroupKey(liveGroup) : withIds.length > 0 && !scramble ? uuid() : undefined;
-    const linkTo = linkTarget;
+    // Joining a group that counts toward an event round counts toward it too, when you're in that event.
+    const linkTo = joinRound ? joinLink : linkTarget;
     // Joining a group: friends who already have a card in it keep theirs (no second card kept for them here).
     const inGroup = new Set(liveGroup ? data.roundGroup(liveGroup).map(roundOwner) : []);
     const scoredFor = withIds.filter((id) => !inGroup.has(id));
@@ -456,7 +469,7 @@ export default function NewRound() {
               </>
             ) : null}
 
-            {linkable.length ? (
+            {linkable.length && !joinRound ? (
               <>
                 <Text style={styles.label}>Counts toward</Text>
                 <View style={styles.friends}>

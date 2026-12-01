@@ -30,6 +30,8 @@ export default function NewEvent() {
   const [name, setName] = useState('');
   const [scoring, setScoring] = useState<Scoring>('stroke');
   const [basis, setBasis] = useState<Basis>('net');
+  // On the course, or a simulator event (only sim rounds count toward it).
+  const [venue, setVenue] = useState<'course' | 'sim'>('course');
   const [leaderboard, setLeaderboard] = useState<'total' | 'points'>('total');
   const [points, setPoints] = useState<number[]>([...DEFAULT_SEASON_POINTS]);
   const [editPoints, setEditPoints] = useState(false);
@@ -65,6 +67,7 @@ export default function NewEvent() {
     ...(kind === 'tournament' && scoring !== 'match' ? { leaderboard } : {}),
     ...(pointsBased ? { seasonPoints: normalizePoints(points) } : {}),
     ...(kind === 'league' && seasonEnds ? { seasonEndsOn: seasonEnds } : {}),
+    ...(kind !== 'outing' && venue === 'sim' ? { venue: 'sim' as const } : {}),
   };
   const finalName = name.trim() || DEFAULT_NAME[kind];
 
@@ -112,6 +115,14 @@ export default function NewEvent() {
 
         {kind !== 'outing' ? (
           <>
+            <Label>Played</Label>
+            <Chips value={venue} onChange={setVenue} options={[{ value: 'course', label: 'On the course' }, { value: 'sim', label: 'Simulator' }]} />
+            <Text style={styles.help}>
+              {venue === 'sim'
+                ? 'Only simulator rounds count toward it. They still never count toward handicap, course visits or collectibles.'
+                : 'Only rounds played on the course count toward it.'}
+            </Text>
+
             <Label>Format</Label>
             <Chips value={scoring} onChange={setScoring} options={[{ value: 'stroke', label: 'Stroke' }, { value: 'stableford', label: 'Stableford' }, { value: 'match', label: 'Match play' }]} />
             <Chips value={basis} onChange={setBasis} options={[{ value: 'net', label: 'Net (handicaps)' }, { value: 'gross', label: 'Gross' }]} />

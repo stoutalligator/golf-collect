@@ -42,7 +42,16 @@ export interface EventFormat {
   note?: string;
   /** Scheduled round: played as a team scramble (rounds logged for it are scrambles; they don't count for stats). */
   team?: 'scramble';
+  /**
+   * Where its rounds are played: 'sim' = a simulator event, which only simulator rounds count toward (and on-course
+   * rounds don't). Unset = on the course, which only on-course rounds count toward. Sim rounds still never count
+   * toward handicap, course visits, collectibles or real-course badges.
+   */
+  venue?: 'sim';
 }
+
+/** Whether a round of this kind can count toward this event (simulator events take sim rounds, the rest on-course). */
+export const roundFitsEvent = (kind: 'course' | 'sim', f: Pick<EventFormat, 'venue'>): boolean => (f.venue === 'sim') === (kind === 'sim');
 
 export const DEFAULT_SEASON_POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
 /** Most finishing places a points table can list. */
@@ -391,7 +400,8 @@ export function roundRobin(playerIds: string[]): [string, string][][] {
 
 export const FORMAT_LABEL = (f: EventFormat) => {
   const basis = f.basis === 'net' ? 'Net' : 'Gross';
-  return f.scoring === 'stroke' ? `${basis} stroke play` : f.scoring === 'stableford' ? `${basis} Stableford` : `${basis} match play`;
+  const label = f.scoring === 'stroke' ? `${basis} stroke play` : f.scoring === 'stableford' ? `${basis} Stableford` : `${basis} match play`;
+  return f.venue === 'sim' ? `${label} · Simulator` : label;
 };
 
 export const KIND_LABEL: Record<EventKind, string> = { league: 'League', tournament: 'Tournament', outing: 'Scheduled round' };
