@@ -97,7 +97,8 @@ export default function CourseDetail() {
     <View style={styles.root}>
       {/* Light icons over the hero, only while this screen is in front (screens opened on top keep their own). */}
       {focused ? <StatusBar style="light" /> : null}
-      <ScrollView refreshControl={pull} contentContainerStyle={{ paddingBottom: space.xxl * 3 }}>
+      <ScrollView {...pull.scroll} contentContainerStyle={{ paddingBottom: space.xxl * 3 }}>
+        {pull.loader}
         <View style={styles.hero}>
           <CourseScene course={course} style={StyleSheet.absoluteFill} />
           <HeroFade />
