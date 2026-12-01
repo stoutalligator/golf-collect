@@ -1,5 +1,5 @@
 {
- "_readme": "Layout of the course trading cards (docs/plan/trading-cards.md) on their 1024x1536 canvas, per set (year). Each frame PNG (assets/art/cards/<year>/frames/) has a transparent window: the app draws the course art under it (cover-fit to `window`), then the frame, then the course name (`name`), the town/state/date line (`caption`) and the set year (`year`, a circle: the frame's blank medallion) as text. `window` is measured by scripts/art/key-magenta.py; the text boxes are placed by eye from the art and checked with sample courses. The Reserve has no medallion, so its year goes in the caption. `pack` is the sealed pack (label plate: course name and year; plate: rarity/set line), boxes estimated.",
+ "_readme": "Layout of the course trading cards (docs/plan/trading-cards.md) on their 1024x1536 canvas, per set (year). Each frame PNG (assets/art/cards/<year>/frames/) has a transparent window: the app draws the course art under it (cover-fit to `window`), then the frame, then the course name (`name`), the town/state/date line (`caption`) and the set year (`year`, a circle: the frame's blank medallion) as text. `window` is measured by scripts/art/key-magenta.py; the text boxes are placed by eye from the art and checked with sample courses. The Reserve has no medallion, so its year goes in the caption. `pack` is the sealed pack (label plate: course name and year; plate: rarity/set line), boxes estimated. Each frame's `outline` is the card's own rounded shape inside the canvas (its transparency box, with an approximate corner radius): overlays are clipped to it.",
  "canvas": {
   "w": 1024,
   "h": 1536
@@ -34,6 +34,13 @@
       "cy": 1388,
       "r": 62,
       "color": "#1F3D2F"
+     },
+     "outline": {
+      "x": 18,
+      "y": 20,
+      "w": 986,
+      "h": 1482,
+      "r": 80
      }
     },
     "postcard": {
@@ -64,6 +71,13 @@
       "cy": 1352,
       "r": 58,
       "color": "#2A3B48"
+     },
+     "outline": {
+      "x": 18,
+      "y": 20,
+      "w": 988,
+      "h": 1494,
+      "r": 80
      }
     },
     "scorecard": {
@@ -93,6 +107,13 @@
       "cy": 1366,
       "r": 66,
       "color": "#22281F"
+     },
+     "outline": {
+      "x": 12,
+      "y": 18,
+      "w": 998,
+      "h": 1488,
+      "r": 80
      }
     },
     "gold-foil": {
@@ -121,6 +142,13 @@
       "cy": 1383,
       "r": 62,
       "color": "#1F3D2F"
+     },
+     "outline": {
+      "x": 8,
+      "y": 7,
+      "w": 1008,
+      "h": 1507,
+      "r": 80
      }
     },
     "holo": {
@@ -149,6 +177,13 @@
       "cy": 1385,
       "r": 62,
       "color": "#1F3D2F"
+     },
+     "outline": {
+      "x": 18,
+      "y": 20,
+      "w": 986,
+      "h": 1482,
+      "r": 80
      }
     },
     "golden-hour": {
@@ -177,6 +212,13 @@
       "cy": 1386,
       "r": 62,
       "color": "#1F3D2F"
+     },
+     "outline": {
+      "x": 14,
+      "y": 17,
+      "w": 994,
+      "h": 1487,
+      "r": 80
      }
     },
     "night-round": {
@@ -205,6 +247,13 @@
       "cy": 1375,
       "r": 62,
       "color": "#1B2A3A"
+     },
+     "outline": {
+      "x": 13,
+      "y": 13,
+      "w": 997,
+      "h": 1503,
+      "r": 80
      }
     },
     "reserve": {
@@ -228,22 +277,48 @@
       "h": 52,
       "color": "#1F3D2F"
      },
-     "year": null
+     "year": null,
+     "outline": {
+      "x": 2,
+      "y": 10,
+      "w": 1020,
+      "h": 1514,
+      "r": 80
+     }
     }
    },
    "pack": {
-    "_estimated": true,
+    "_note": "The sealed pack (1024x1536). The top crimp (above tearY) tears off to open it; the label plate shows the set year, course name and town, the gold plate the set name. Boxes measured by eye from the art.",
+    "tearY": 135,
     "label": {
-     "x": 200,
-     "y": 610,
-     "w": 624,
-     "h": 340
+     "x": 215,
+     "y": 628,
+     "w": 594,
+     "h": 312,
+     "color": "#1F3D2F",
+     "subColor": "#4B5B4A"
     },
     "plate": {
-     "x": 290,
-     "y": 1170,
-     "w": 444,
-     "h": 70
+     "x": 300,
+     "y": 1178,
+     "w": 424,
+     "h": 62,
+     "color": "#1F3D2F"
+    },
+    "body": {
+     "x": 58,
+     "w": 908
+    }
+   },
+   "overlays": {
+    "_note": "Laid over the whole card (clipped to its outline) with plain transparency; `opacity` is the starting strength. The app slides them as a finger drags across the card (scale the overlay ~1.3x so there is room to move).",
+    "holo": {
+     "file": "holo.webp",
+     "opacity": 0.6
+    },
+    "golden-hour": {
+     "file": "golden-hour.webp",
+     "opacity": 0.6
     }
    }
   }

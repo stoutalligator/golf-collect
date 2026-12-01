@@ -35,7 +35,7 @@ Cards are revealed by opening a **pack**: every qualifying round earns a sealed 
 
 ✅ Made 2026-12-01.
 
-- **Save as:** `assets/art/cards/2027/frames/base.png`
+- **Save as:** `assets/art/cards/2027/frames/base.webp`
 
 ```prompt
 {{PAINTED_OBJECT}}
@@ -49,7 +49,7 @@ The background is a perfectly flat, solid pure magenta (#FF00FF) with no shadow,
 
 ✅ Made 2026-12-01.
 
-- **Save as:** `assets/art/cards/2027/frames/postcard.png`
+- **Save as:** `assets/art/cards/2027/frames/postcard.webp`
 
 ```prompt
 {{PAINTED_OBJECT}}
@@ -63,7 +63,7 @@ The background is a perfectly flat, solid pure magenta (#FF00FF) with no shadow,
 
 ✅ Made 2026-12-01.
 
-- **Save as:** `assets/art/cards/2027/frames/scorecard.png`
+- **Save as:** `assets/art/cards/2027/frames/scorecard.webp`
 
 ```prompt
 {{ENGRAVED}}
@@ -77,7 +77,7 @@ The background is a perfectly flat, solid pure magenta (#FF00FF) with no shadow,
 
 ✅ Made 2026-12-01 (a painted night-sky and lake border around the same layout as the Base card, not the borderless full-art layout this prompt describes).
 
-- **Save as:** `assets/art/cards/2027/frames/night-round.png`
+- **Save as:** `assets/art/cards/2027/frames/night-round.webp`
 
 ```prompt
 {{PAINTED_OBJECT}}
@@ -90,7 +90,7 @@ The background is a perfectly flat, solid pure magenta (#FF00FF) with no shadow,
 
 ✅ Made 2026-12-01 (a red wax seal with the tree-and-flag, laurel and crossed clubs on a green and cream card with an arched window, not the all-gold frame this prompt describes).
 
-- **Save as:** `assets/art/cards/2027/frames/reserve.png`
+- **Save as:** `assets/art/cards/2027/frames/reserve.webp`
 
 ```prompt
 {{PAINTED_OBJECT}}
@@ -106,7 +106,7 @@ The background is a perfectly flat, solid pure magenta (#FF00FF) with no shadow,
 
 ✅ Made 2026-12-01. Make it from the Base frame so the layout is identical.
 
-- **Save as:** `assets/art/cards/2027/frames/gold-foil.png`
+- **Save as:** `assets/art/cards/2027/frames/gold-foil.webp`
 
 ```prompt
 Same trading card frame as the reference image (the Base frame), identical layout, window, nameplate and flat magenta (#FF00FF) window and background, but the outer border is a heavy embossed antique gold foil edge, hammered and shimmering with warm highlights, replacing the thin gold hairline; the cream card stock and green nameplate stay the same. No text.
@@ -117,7 +117,7 @@ Same trading card frame as the reference image (the Base frame), identical layou
 
 ✅ Made 2026-12-01.
 
-- **Save as:** `assets/art/cards/2027/frames/holo.png`
+- **Save as:** `assets/art/cards/2027/frames/holo.webp`
 
 ```prompt
 Same trading card frame as the reference image (the Base frame), identical layout, window, nameplate and flat magenta (#FF00FF) window and background, but with an iridescent holographic foil finish over the whole card: soft diagonal rainbow bands of pastel pink, yellow, aqua and violet sweeping across the cream stock and border, and the green nameplate catching the rainbow sheen. Elegant, not neon. No text.
@@ -128,11 +128,92 @@ Same trading card frame as the reference image (the Base frame), identical layou
 
 ✅ Made 2026-12-01.
 
-- **Save as:** `assets/art/cards/2027/frames/golden-hour.png`
+- **Save as:** `assets/art/cards/2027/frames/golden-hour.webp`
 
 ```prompt
 Same trading card frame as the reference image (the Base frame), identical layout, window, nameplate and flat magenta (#FF00FF) window and background, but lit by golden-hour sunset light: the cream card stock glows warm amber and peach with soft sunbeam gradients and gentle warm highlights, and the gold trim glints. No text.
 {{NEGATIVE}}
+```
+
+---
+
+## Optional: overlays over the card
+
+Light and texture effects laid over the **whole card** (frame and course art), so each variant looks different inside the picture too, and can move: the app slides an overlay as you drag a finger across the card. The frames already carry each variant's finish; these add the effect on top.
+
+- **1024×1536 PNG with real transparency (RGBA),** the same size as a card. The app lays it over the card with plain transparency and clips it to the card's rounded outline. The effect is the picture; everything else is transparent.
+- **It has to be real transparency, not a painted checkerboard.** An image tool's preview shows transparency as a gray-and-white checkerboard, and saving or screenshotting that preview bakes the checkerboard into the pixels (an RGB file with no transparency). If you're unsure, send it to Claude: it checks the file.
+- If a tool can't export transparency, generate the effect on pure black (light effects) and ask Claude to convert it.
+- Keep them **subtle**: the course art has to stay readable. The app sets how strong each one is (about 60% to start).
+- Save under `assets/art/cards/2027/overlays/`. ✅ **Holo** and **Golden Hour** are made (2026-12-01); the others are optional.
+
+The prompts below were written for black or white backgrounds; ask for a **transparent background** instead if your tool supports it.
+
+### Overlay: Holo sheen (light)
+
+✅ Made 2026-12-01.
+
+- **Save as:** `assets/art/cards/2027/overlays/holo.webp`
+
+```prompt
+A square holographic sheen light overlay on a pure black (#000000) background: soft iridescent muted pastel color bands (pale pink, lavender, aqua, mint and champagne gold) sweeping in long diagonal streaks across the image, with a fine microscopic diamond pattern and a few tiny sparkle glints, like holographic trading-card foil seen as pure light. Smooth and very soft, mostly dark. Everything that isn't light is pure solid black (#000000). No objects, no scenery, no frame, no border.
+No text, no logos, no watermark, no signature.
+```
+
+### Overlay: Golden Hour light (light)
+
+✅ Made 2026-12-01.
+
+- **Save as:** `assets/art/cards/2027/overlays/golden-hour.webp`
+
+```prompt
+A square sunset light overlay on a pure black (#000000) background: warm golden-amber sunlight entering from the upper-right corner as a soft glow with long, gently fanning diagonal light rays and a faint lens bloom, a few floating dust motes catching the light. Everything that isn't light is pure solid black (#000000). No sun disc detail, no objects, no scenery, no horizon, no frame.
+No text, no logos, no watermark, no signature.
+```
+
+### Overlay: Night stars (light, on black)
+
+- **Save as:** `assets/art/cards/2027/overlays/night-round.webp`
+
+```prompt
+A square night-sky light overlay on a pure black (#000000) background: a scatter of fine stars of varied brightness and size, a few soft glints, a faint crescent-moon glow in the upper left, and a very subtle cool blue haze near the top fading to black. Everything that isn't light is pure solid black (#000000). No trees, no hills, no horizon, no clouds, no objects, no frame.
+No text, no logos, no watermark, no signature.
+```
+
+### Overlay: Gold Foil glints (light, on black)
+
+- **Save as:** `assets/art/cards/2027/overlays/gold-foil.webp`
+
+```prompt
+A square gold sparkle overlay on a pure black (#000000) background: scattered warm gold four-point star glints of varied size and a fine dust of tiny gold specks, denser toward the upper-left and lower-right corners and sparse in the middle. Warm gold light only. Everything that isn't light is pure solid black (#000000). No objects, no scenery, no frame.
+No text, no logos, no watermark, no signature.
+```
+
+### Overlay: The Reserve gold dust (light, on black)
+
+- **Save as:** `assets/art/cards/2027/overlays/reserve.webp`
+
+```prompt
+A square floating gold dust overlay on a pure black (#000000) background: slow-drifting warm gold motes and a few soft round bokeh lights of different sizes, with a faint diagonal sweep of soft golden light across the image. Rich and elegant, not busy. Everything that isn't light is pure solid black (#000000). No objects, no scenery, no frame.
+No text, no logos, no watermark, no signature.
+```
+
+### Overlay: Postcard worn print (marks, on white)
+
+- **Save as:** `assets/art/cards/2027/overlays/postcard.webp`
+
+```prompt
+A square vintage printed-postcard wear overlay on a pure white (#FFFFFF) background: very faint warm brown ink marks only, a fine halftone dot grain, a couple of soft paper creases or fold lines, tiny scuffs and light edge wear. Mostly empty pure white with only faint marks. No objects, no scenery, no frame.
+No text, no logos, no watermark, no signature.
+```
+
+### Overlay: Scorecard pencil (marks, on white)
+
+- **Save as:** `assets/art/cards/2027/overlays/scorecard.webp`
+
+```prompt
+A square graphite pencil sketch overlay on a pure white (#FFFFFF) background: loose dark-gray pencil cross-hatching in the corners and along the edges, as if the picture were sketched, plus faint paper fiber specks. Mostly empty pure white with only the hatching and specks. No objects, no scenery, no frame.
+No text, no logos, no watermark, no signature.
 ```
 
 ---
@@ -143,7 +224,7 @@ Same trading card frame as the reference image (the Base frame), identical layou
 
 The sealed pack the card is pulled from. The app tears the top crimp off to open it, so the crimped top and bottom edges must be clean zigzags, and the **label plate must be blank** (the app writes "2027" and the course name on it). Make a new pack for each year's set.
 
-- **Save as:** `assets/art/cards/2027/pack.png`
+- **Save as:** `assets/art/cards/2027/pack.webp`
 
 ```prompt
 {{PAINTED_OBJECT}}

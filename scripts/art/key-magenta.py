@@ -1,12 +1,14 @@
 """Turn a frame painted on flat magenta into a transparent PNG and measure its window.
 
-    python scripts/art/key-magenta.py <painted.png> <out.png>
+    python scripts/art/key-magenta.py <painted.png> <out.png|out.webp>
 
 Image tools can't export transparency, so frames are generated on solid magenta (#FF00FF), with the art window
 painted magenta too (assets/_prompts/README.md). This keys the magenta out:
   * magenta touching the image edge is the background -> transparent
   * magenta enclosed by the frame is the window       -> transparent (the app draws the course art under it)
 Edges are feathered and de-fringed (the pink halo an image tool leaves around the artwork is removed).
+
+An .webp output (what the app ships: about 7x smaller than PNG, lossless transparency) is written at quality 92.
 
 Prints one JSON line: the size, the window's bounding box (x, y, w, h), its area, and the count of windows found.
 Used for the course trading cards (docs/plan/trading-cards.md); the numbers go in src/art/cards.json.
@@ -48,8 +50,18 @@ def key(src: str, dst: str) -> dict:
     out[..., 0] = np.clip(r - spill * 0.9, 0, 255)
     out[..., 2] = np.clip(b - spill * 0.9, 0, 255)
 
+    # Art that runs right to the image edge has no magenta beyond it to key out, so a pink fringe can sit on the outermost
+    # pixels: drop pinkish pixels within 4 px of the border.
+    border = np.zeros(alpha.shape, bool)
+    border[:4, :] = border[-4:, :] = border[:, :4] = border[:, -4:] = True
+    alpha[border & ((np.minimum(r, b) - g) > 25)] = 0
+
     rgba = np.dstack([out.astype(np.uint8), (alpha * 255).astype(np.uint8)])
-    Image.fromarray(rgba, "RGBA").save(dst, optimize=True)
+    out_im = Image.fromarray(rgba, "RGBA")
+    if dst.lower().endswith(".webp"):
+        out_im.save(dst, "WEBP", quality=92, method=6, alpha_quality=100)
+    else:
+        out_im.save(dst, optimize=True)
 
     ys, xs = np.nonzero(window)
     info = {"size": [im.width, im.height], "windows": len(window_ids), "windowArea": int(window.sum())}
