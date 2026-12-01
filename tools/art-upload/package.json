@@ -1,0 +1,18 @@
+{
+  "name": "greens-keeper-art-upload",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Passcode-protected web page for uploading course hero paintings to Supabase Storage. Deployed as its own Vercel project (root directory: tools/art-upload).",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "busboy": "^1.6.0",
+    "sharp": "^0.34.2"
+  }
+}
