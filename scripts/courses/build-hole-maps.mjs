@@ -1,9 +1,10 @@
-// Hole maps (docs/plan/hole-maps.md): per-hole shapes from OpenStreetMap via OpenGolfAPI's /features endpoint.
+// Hole maps (docs/plan/hole-maps.md): per-hole shapes read straight from OpenStreetMap (Overpass API, lib-osm.mjs),
+// no go-between, so an edit in OpenStreetMap is in the next build.
 //
 //   node --env-file=.env scripts/courses/build-hole-maps.mjs keney-park [more-course-ids…]   # build these
 //   node --env-file=.env scripts/courses/build-hole-maps.mjs --state CT                     # every CT course
 //   … --upload        also publish: Storage (hole-maps bucket), the hole_maps table and src/data/hole-maps/maps.json
-//   … --refresh       re-fetch from the API instead of the cache (scripts/courses/.cache/features/)
+//   … --refresh       re-fetch from OpenStreetMap instead of the cache (scripts/courses/.cache/osm/)
 //
 // For each course: the hole lines (tee → green, OSM golf=hole) and, per hole, the green, tees, fairways, bunkers and
 // water along that line. A course gets a map only when every hole has a line (no partial maps) and every line's
@@ -15,22 +16,16 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { CANDIDATE_METRES, courseFeatures, linesByHole, metres, stateHoleLines } from './lib-osm.mjs';
+
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const outDir = join(root, 'scripts', 'courses', '.hole-maps');
-const cacheDir = join(root, 'scripts', 'courses', '.cache', 'features');
+const cacheDir = join(root, 'scripts', 'courses', '.cache', 'osm');
 const shippedFile = join(root, 'src', 'data', 'hole-maps', 'maps.json');
 // Every course's latest result (committed), and the page listing courses without a map and why.
 const statusFile = join(root, 'scripts', 'courses', 'hole-map-status.json');
 const coverageDoc = join(root, 'docs', 'hole-map-coverage.md');
-const API = 'https://api.opengolfapi.org/api/v1/features';
-const TYPES = ['hole_line', 'green', 'tee', 'fairway', 'bunker', 'water_hazard'];
-// OpenGolfAPI developer key from .env (OPENGOLFAPI_KEY), sent as a Bearer token: 10,000 requests a day instead of the
-// anonymous 500. Never commit the key.
 try { process.loadEnvFile(join(root, '.env')); } catch { /* no .env */ }
-const HEADERS = {
-  'User-Agent': 'course-research-client',
-  ...(process.env.OPENGOLFAPI_KEY ? { Authorization: `Bearer ${process.env.OPENGOLFAPI_KEY}` } : {}),
-};
 
 const args = process.argv.slice(2);
 const upload = args.includes('--upload');
@@ -38,7 +33,7 @@ const refresh = args.includes('--refresh');
 const states = args.flatMap((a, i) => (a === '--state' ? [args[i + 1].toLowerCase()] : []));
 const ids = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--state');
 
-// Our course id → OpenGolfAPI id, hole count, tees and state, from each course's OpenGolfAPI source.
+// Our course id → name, location, hole count, tees and state.
 const courses = new Map();
 // State files (curated + bulk), plus curated seeds for states with no state file yet (e.g. NC: Pinehurst No. 2).
 const stateFiles = readdirSync(join(root, 'data', 'courses')).filter((x) => /^[a-z]{2}\.json$/.test(x)).map((f) => join(root, 'data', 'courses', f));
@@ -48,8 +43,7 @@ const seedFiles = readdirSync(join(root, 'src', 'data', 'seed'))
 for (const file of [...stateFiles, ...seedFiles]) {
   const f = file.replace(/^.*[\\/](courses\.)?/, '');
   for (const c of JSON.parse(readFileSync(file, 'utf8')).courses) {
-    const og = (c.verification?.sources ?? []).map((s) => s.url?.match(/api\.opengolfapi\.org\/api\/v1\/courses\/([0-9a-f-]{36})/)?.[1]).find(Boolean);
-    courses.set(c.id, { og, name: c.name, holes: c.holes.length, tees: c.tees, state: f.slice(0, 2) });
+    courses.set(c.id, { name: c.name, location: c.location, holes: c.holes.length, tees: c.tees, state: f.slice(0, 2) });
   }
 }
 const todo = [...new Set([...ids, ...[...courses].filter(([, c]) => states.includes(c.state)).map(([id]) => id)])];
@@ -74,39 +68,24 @@ const toLine = (line, p, k) => Math.min(...line.slice(1).map((b, i) => segDist(p
 const rings = (g) => (g.type === 'Polygon' ? [g.coordinates[0]] : g.type === 'MultiPolygon' ? g.coordinates.map((p) => p[0]) : []);
 const round = (ring) => ring.map(([x, y]) => [Math.round(x * 1e6) / 1e6, Math.round(y * 1e6) / 1e6]);
 const centroid = (ring) => [ring.reduce((a, p) => a + p[0], 0) / ring.length, ring.reduce((a, p) => a + p[1], 0) / ring.length];
-const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
-
-/** One feature type for a course: from the cache, else the API (one request at a time, backing off on 429/5xx). */
-async function fetchType(og, type) {
-  const file = join(cacheDir, `${og}.${type}.json`);
-  if (!refresh && existsSync(file)) return JSON.parse(readFileSync(file, 'utf8'));
-  for (let attempt = 0; ; attempt++) {
-    let r;
-    try {
-      r = await fetch(`${API}?course=${og}&type=${type}`, { headers: HEADERS, signal: AbortSignal.timeout(45000) });
-    } catch (e) {
-      // Timeouts and dropped connections: wait and try again.
-      if (attempt < 6) { await sleep(Math.min(60000, 3000 * 2 ** attempt)); continue; }
-      throw new Error(`${type}: ${e.message}`);
-    }
-    if ((r.status === 429 || r.status >= 500) && attempt < 6) { await sleep(Math.min(60000, 3000 * 2 ** attempt)); continue; }
-    if (!r.ok) throw new Error(`${type}: HTTP ${r.status}`);
-    const features = ((await r.json()).features ?? []).filter((f) => f.feature_type === type);
-    mkdirSync(cacheDir, { recursive: true });
-    writeFileSync(file, JSON.stringify(features));
-    await sleep(600);
-    return features;
-  }
-}
+/** Every golf=hole line in a state, fetched once per run (and cached on disk). */
+const stateLines = new Map();
+const linesIn = (state) => stateLines.get(state) ?? stateLines.set(state, stateHoleLines(state, cacheDir, refresh)).get(state);
 
 async function build(courseId) {
   const c = courses.get(courseId);
   if (!c) return { skipped: 'not in our course data' };
-  if (!c.og) return { skipped: 'no OpenGolfAPI record (card-only course)' };
-  // Hole lines first: most courses have none, and then the other five requests aren't needed.
-  const lineFeatures = await fetchType(c.og, 'hole_line');
-  const lines = new Map();
-  for (const f of lineFeatures) if (f.hole_number && f.geometry?.type === 'LineString') lines.set(f.hole_number, f.geometry.coordinates);
+  if (!c.location) return { skipped: 'no location in our course data' };
+  // Most courses have no hole lines in OpenStreetMap: a line near the course is the only reason to look further.
+  const here = { lat: c.location.lat, lon: c.location.lng };
+  const candidates = (await linesIn(c.state)).filter((l) => metres(l, here) <= CANDIDATE_METRES);
+  if (!candidates.length) return { skipped: 'no hole lines in OpenStreetMap' };
+  const found = await courseFeatures({ id: courseId, location: c.location }, candidates, cacheDir, refresh);
+  if (!found) return { skipped: 'no hole lines in OpenStreetMap' };
+  const { lines: lineFeatures, duplicated } = linesByHole(found.features);
+  const lines = new Map([...lineFeatures].map(([n, f]) => [n, f.geometry.coordinates]));
+  // A site with several courses or nines can have two lines for the same hole number: we can't tell which is ours.
+  if (duplicated.length) return { skipped: `holes with more than one line: ${duplicated.join(', ')}` };
   const missing = Array.from({ length: c.holes }, (_, i) => i + 1).filter((n) => !lines.has(n));
   if (missing.length === c.holes) return { skipped: 'no hole lines in OpenStreetMap' };
 
@@ -132,9 +111,7 @@ async function build(courseId) {
   if (missing.length) return { skipped: `holes without a line: ${missing.join(', ')}`, hint };
   if (off.length) return { skipped: `hole lines don't match the scorecard (${off.join('; ')})`, hint };
 
-  const byType = { hole_line: lineFeatures };
-  for (const t of TYPES.slice(1)) byType[t] = await fetchType(c.og, t);
-  const polys = (t) => byType[t].flatMap((f) => rings(f.geometry));
+  const polys = (t) => found.features.filter((f) => f.type === t).flatMap((f) => rings(f.geometry));
   const greens = polys('green'), tees = polys('tee'), fairways = polys('fairway'), bunkers = polys('bunker'), water = polys('water_hazard');
   const holes = [];
   for (let n = 1; n <= c.holes; n++) {
@@ -158,9 +135,9 @@ async function build(courseId) {
   return {
     holes,
     file: {
-      _attribution: '© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI',
+      _attribution: '© OpenStreetMap contributors (ODbL 1.0)',
       courseId,
-      source: `${API}?course=${c.og}`,
+      source: 'https://www.openstreetmap.org (Overpass API)',
       holes,
     },
   };
@@ -213,6 +190,7 @@ const REASONS = [
   ['no hole lines in OpenStreetMap', 'No hole lines in OpenStreetMap', 'Nobody has mapped the holes (tee → green lines) yet. Fix: map them in OpenStreetMap.'],
   ['some holes missing', 'Some holes missing', 'Some holes have no line in OpenStreetMap, and we only show complete maps. Fix: add the missing holes in OpenStreetMap.'],
   ['lines disagree with the card', 'Hole lines disagree with the scorecard', "At least one hole line is under 0.65× or over 1.5× the card's yardage for that hole, so the map could show the wrong hole. Either OpenStreetMap numbers the holes differently or our card is wrong: check against the course (line length vs card yardage below)."],
+  ['more than one line per hole', 'More than one line for a hole', 'OpenStreetMap has two or more lines for the same hole number around this course (a site with several courses or nines), so we cannot tell which are ours. Fix: tell the courses apart in OpenStreetMap, e.g. a separate golf course outline for each, or distinct hole numbers.'],
 ];
 function record(id, result) {
   const c = courses.get(id);
@@ -228,14 +206,14 @@ function writeCoverage() {
     '',
     "Generated by `scripts/courses/build-hole-maps.mjs --upload` (don't edit by hand; re-run the build). Which courses have a hole map, and why the rest don't. How maps work: [plan/hole-maps.md](plan/hole-maps.md).",
     '',
-    '| State | Checked | With a map | No hole lines | Some holes missing | Disagree with card | Other |',
-    '|---|---|---|---|---|---|---|',
+    '| State | Checked | With a map | No hole lines | Some holes missing | Disagree with card | Two lines per hole | Other |',
+    '|---|---|---|---|---|---|---|---|',
   ];
   const states = Object.keys(byState).sort();
   for (const st of states) {
     const list = byState[st];
     const n = (k) => list.filter((x) => x.reason === k).length;
-    out.push(`| ${STATE_NAMES[st] ?? st.toUpperCase()} | ${list.length} | ${list.filter((x) => x.map).length} | ${n(REASONS[0][0])} | ${n(REASONS[1][0])} | ${n(REASONS[2][0])} | ${list.filter((x) => !x.map && !known(x)).length} |`);
+    out.push(`| ${STATE_NAMES[st] ?? st.toUpperCase()} | ${list.length} | ${list.filter((x) => x.map).length} | ${n(REASONS[0][0])} | ${n(REASONS[1][0])} | ${n(REASONS[2][0])} | ${n(REASONS[3][0])} | ${list.filter((x) => !x.map && !known(x)).length} |`);
   }
   for (const st of states) {
     const list = byState[st].sort((a, b) => a.name.localeCompare(b.name));
@@ -264,7 +242,7 @@ for (const [i, id] of todo.entries()) {
   try {
     const r = await build(id);
     if (r.skipped) {
-      const kind = r.skipped.startsWith('holes without') ? 'some holes missing' : r.skipped.startsWith("hole lines don't") ? 'lines disagree with the card' : r.skipped;
+      const kind = r.skipped.startsWith('holes without') ? 'some holes missing' : r.skipped.startsWith("hole lines don't") ? 'lines disagree with the card' : r.skipped.startsWith('holes with more than one line') ? 'more than one line per hole' : r.skipped;
       tally.skipped[kind] = (tally.skipped[kind] ?? 0) + 1;
       record(id, { reason: kind, detail: r.skipped, ...(r.hint ? { hint: r.hint } : {}) });
       if (upload && (await unpublish(id))) { tally.unpublished++; console.log(`– ${id}: unpublished (${r.skipped})`); }
