@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  afterSeasonEnd, normalizePoints, pointsTable, seasonOver, usesPoints,
+  afterSeasonEnd, FORMAT_LABEL, normalizePoints, pointsTable, roundFitsEvent, seasonOver, usesPoints,
   courseHandicap, defaultFormat, makeJoinCode, matchResult, playerRoundResult, positionLabel, rank, roundLeaderboard,
   roundRobin, seasonPointsFor, seasonStandings, stablefordPoints, strokesPerHole, tournamentLeaderboard, type EventFormat,
   type ScoredHole, type Standing, DEFAULT_SEASON_POINTS,
@@ -17,6 +17,22 @@ function card(over: number[], ch = 0): ScoredHole[] {
 const result = (playerId: string, over: number[], ch = 0, planned = 18) =>
   playerRoundResult({ playerId, roundId: `r-${playerId}`, holes: card(over, ch), holesPlanned: planned, courseHandicap: ch });
 const all = (n: number) => Array(18).fill(n);
+
+describe('simulator events', () => {
+  it('sim rounds count only toward simulator events, on-course rounds only toward the rest', () => {
+    const course = defaultFormat('league');
+    const sim: EventFormat = { ...course, venue: 'sim' };
+    expect(roundFitsEvent('course', course)).toBe(true);
+    expect(roundFitsEvent('sim', course)).toBe(false);
+    expect(roundFitsEvent('sim', sim)).toBe(true);
+    expect(roundFitsEvent('course', sim)).toBe(false);
+  });
+
+  it('labels a simulator event', () => {
+    expect(FORMAT_LABEL({ ...defaultFormat('league', 'stroke', 'gross'), venue: 'sim' })).toBe('Gross stroke play · Simulator');
+    expect(FORMAT_LABEL(defaultFormat('league', 'stroke', 'gross'))).toBe('Gross stroke play');
+  });
+});
 
 describe('handicap', () => {
   it('course handicap follows WHS: index × slope/113 + (rating − par), × allowance', () => {
