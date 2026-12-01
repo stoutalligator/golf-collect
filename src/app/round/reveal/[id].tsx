@@ -5,6 +5,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Badge, Collectible, Mark } from '@/art/components';
 import { Animated, CountUp, popIn, Tap } from '@/components/motion';
+import { PackReveal } from '@/components/pack-reveal';
+import { CARD_SETS } from '@/data/config/cards';
+import { cardSetFor, type CourseCard } from '@/domain/cards';
 import { Avatar } from '@/components/social';
 import { TIERS } from '@/data/config/game';
 import { tierRank } from '@/domain/collection';
@@ -30,6 +33,7 @@ type Step =
   | { kind: 'score' }
   | { kind: 'tier'; tier: (typeof TIERS)[number] }
   | { kind: 'item'; id: string; itemKind: string; name: string; howToEarn: string }
+  | { kind: 'pack'; card: CourseCard }
   | { kind: 'badge'; id: string; name: string; description: string; sim: boolean; tier?: Tier; line?: string }
   | { kind: 'done' };
 
@@ -46,23 +50,54 @@ export default function Reveal() {
   const course = round?.kind === 'course' ? data.courseById(round.courseId) : undefined;
 
   // Freeze the rewards when the screen opens so a background refresh can't reshuffle the sequence.
-  const [steps] = useState<Step[]>(() => {
-    if (!round) return [{ kind: 'done' }];
+  const [earnedSteps] = useState<Step[]>(() => {
+    if (!round) return [];
     const earned = data.earnedInRound(round);
     const tier = earned.tier ? TIERS.find((t) => t.tier === earned.tier!.tier) : undefined;
     return [
-      { kind: 'score' },
       ...(tier ? [{ kind: 'tier' as const, tier }] : []),
       ...earned.items.map((i) => ({ kind: 'item' as const, id: i.def.id, itemKind: i.def.kind, name: i.def.name, howToEarn: i.def.howToEarn })),
       ...earned.badges.map((b) => ({ kind: 'badge' as const, id: b.def.id, name: b.def.name, description: b.def.description, sim: b.def.track === 'sim', tier: b.tier, line: b.def.tiers ? tierLine(b) : undefined })),
-      // Nothing earned: the score screen carries the wrap-up itself (one screen, not three).
-      ...(tier || earned.items.length || earned.badges.length ? [{ kind: 'done' as const }] : []),
     ];
   });
+
+  // Trading card: a live round at a real course may have earned a pack. Ask the server (it also makes the draw),
+  // retrying briefly while the round uploads. A card earned offline waits at the course for later.
+  const eligible = !!round && round.kind === 'course' && round.format !== 'scramble' && !!cardSetFor(round.date, CARD_SETS)
+    && !data.cards.some((c) => c.courseId === round.courseId && c.setId === cardSetFor(round.date, CARD_SETS)?.id && c.openedAt);
+  const [checked, setChecked] = useState(!eligible);
+  const [card, setCard] = useState<CourseCard | null>(null);
+  useEffect(() => {
+    if (!eligible || !round) return;
+    let live = true;
+    (async () => {
+      for (let i = 0; i < 3 && live; i++) {
+        try {
+          const all = await data.claimCards();
+          const mine = all.find((c) => c.courseId === round.courseId && !c.openedAt && c.roundId === round.id);
+          if (mine) { if (live) setCard(mine); break; }
+          if (all.some((c) => c.roundId === round.id)) break;
+        } catch { /* offline: leave it for later */ }
+        await new Promise((r) => setTimeout(r, 1200));
+      }
+      if (live) setChecked(true);
+    })();
+    return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const hasRound = !!round;
+  const steps = useMemo<Step[]>(() => {
+    if (!hasRound) return [{ kind: 'done' }];
+    const rest = [...(card ? [{ kind: 'pack' as const, card }] : []), ...earnedSteps];
+    // Nothing earned: the score screen carries the wrap-up itself (one screen, not three).
+    return [{ kind: 'score' }, ...rest, ...(rest.length ? [{ kind: 'done' as const }] : [])];
+  }, [hasRound, card, earnedSteps]);
+  const [packOpened, setPackOpened] = useState(false);
   const [at, setAt] = useState(0);
   const step = steps[at];
-  const rewards = steps.filter((s) => s.kind === 'tier' || s.kind === 'item' || s.kind === 'badge').length;
-  const rewardNo = steps.slice(0, at + 1).filter((s) => s.kind === 'tier' || s.kind === 'item' || s.kind === 'badge').length;
+  const rewards = steps.filter((s) => s.kind === 'tier' || s.kind === 'item' || s.kind === 'badge' || s.kind === 'pack').length;
+  const rewardNo = steps.slice(0, at + 1).filter((s) => s.kind === 'tier' || s.kind === 'item' || s.kind === 'badge' || s.kind === 'pack').length;
 
   useEffect(() => {
     if (step.kind === 'tier' || step.kind === 'item' || step.kind === 'badge') {
@@ -103,7 +138,7 @@ export default function Reveal() {
               <Fact label="Pars" value={String(summary.pars)} />
               <Fact label="Putts" value={summary.putts.entered ? String(summary.putts.total) : '—'} />
             </View>
-            {rewards ? null : <WrapUp round={round} rewards={0} compact />}
+            {rewards || !checked ? null : <WrapUp round={round} rewards={0} compact />}
           </>
         ) : step.kind === 'tier' && course ? (
           <Reward kicker={`${step.tier.name} tier`} title={`${step.tier.name} ball marker`} sub={`${step.tier.label} at ${short}`}>
@@ -114,6 +149,9 @@ export default function Reveal() {
           <Reward kicker="New collectible" title={step.name} sub={atCourse(step.howToEarn, short)}>
             <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind={step.itemKind as never} id={step.id} tier={null} label={short} size={190} />
           </Reward>
+        ) : step.kind === 'pack' && course ? (
+          <PackReveal course={course} setId={step.card.setId} variantId={step.card.variant} date={round.date}
+            onRevealed={() => { setPackOpened(true); void data.openCard(step.card.id).catch(() => {}); }} />
         ) : step.kind === 'badge' ? (
           <Reward
             kicker={step.tier ? `${tierName(step.tier)} tier` : 'Badge unlocked'}
@@ -127,7 +165,9 @@ export default function Reveal() {
       </Animated.View>
 
       <Footer>
-        {step.kind === 'done' ? (
+        {step.kind === 'score' && !checked ? (
+          <Primary label="One moment…" onPress={() => {}} />
+        ) : step.kind === 'done' ? (
           <>
             <Primary label="See scorecard" onPress={scorecard} />
             <Secondary label="Done" onPress={() => router.replace('/')} />
@@ -139,6 +179,8 @@ export default function Reveal() {
           </>
         ) : step.kind === 'score' ? (
           <Primary label={`Reveal ${rewards === 1 ? 'your reward' : `${rewards} rewards`}`} onPress={next} />
+        ) : step.kind === 'pack' ? (
+          packOpened ? <Primary label={rewardNo === rewards ? 'Continue' : 'Next'} onPress={next} /> : <Text style={styles.sub}> </Text>
         ) : (
           <>
             <Primary label={rewardNo === rewards ? 'Continue' : 'Next'} onPress={next} />

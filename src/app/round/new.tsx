@@ -197,6 +197,7 @@ export default function NewRound() {
     const scoredFor = withIds.filter((id) => !inGroup.has(id));
     const linkEvent = linkTo ? data.eventRounds.find((r) => r.id === linkTo)?.eventId : undefined;
     const inEvent = (id: string) => !!linkEvent && data.eventMembers.some((m) => m.eventId === linkEvent && m.playerId === id && m.status === 'joined');
+    const tzOffset = -new Date().getTimezoneOffset();
     const everyone = [data.me.id, ...withIds];
     const roundFor = (owner: string): Round => ({
       id: uuid(),
@@ -209,6 +210,7 @@ export default function NewRound() {
       playerIds: [owner, ...everyone.filter((p) => p !== owner)],
       scores: { [owner]: holeNumbers.map(() => null) },
       createdAt: now,
+      tzOffsetMin: tzOffset,
       ...(owner === data.me.id ? {} : { ownerId: owner, scoredBy: data.me.id }),
       ...(groupId ? { groupId } : {}),
       ...(scramble ? { format: 'scramble' as const } : {}),
@@ -228,6 +230,7 @@ export default function NewRound() {
           playerIds: [owner, ...members.filter((p) => p !== owner)],
           scores: { [owner]: holeNumbers.map(() => null) },
           createdAt: new Date(base + t).toISOString(),
+          tzOffsetMin: tzOffset,
           ...(owner === data.me.id ? {} : { ownerId: owner, scoredBy: data.me.id }),
           groupId: gid, format: 'scramble' as const,
           ...(linkTo ? { eventRoundId: linkTo } : {}),

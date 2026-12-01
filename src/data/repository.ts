@@ -7,6 +7,7 @@ import { FRIENDS, generateFriendRounds, generateSampleRounds, ME } from './sampl
 import { generateSocial } from './sample/social';
 import seed from './seed/courses.ct.json';
 import type { SideMatch } from '@/domain/sideMatch';
+import type { CourseCard } from '@/domain/cards';
 
 /** Everything the app reads. `SupabaseRepository` (signed in) and `LocalRepository` (offline demo) both produce it. */
 export interface AppSnapshot {
@@ -35,6 +36,8 @@ export interface AppSnapshot {
   sideMatches: SideMatch[];
   /** Your Premium (from your entitlement; `me.premium` matches `active`). `until` = when it ends (none = open-ended). */
   premiumStatus?: PremiumStatus;
+  /** Your trading cards (saved pulls). */
+  cards?: CourseCard[];
 }
 
 export interface PremiumStatus {
@@ -109,6 +112,10 @@ export interface Repository {
   deleteRound(id: string): Promise<void>;
   /** Refetch just the rounds in one group (live scores while playing), merged into the snapshot. */
   refreshGroup(groupKey: string): Promise<AppSnapshot>;
+  /** Ask the server which trading cards your finished rounds have earned; returns all your cards afterwards (throws when offline). */
+  claimCards(): Promise<CourseCard[]>;
+  /** Mark a card's pack opened (so its reveal plays once, on any phone). */
+  openCard(id: string): Promise<void>;
   /** Add or change a group's side match (while a round in the group is in progress). */
   setSideMatch(sm: SideMatch): Promise<void>;
   /** Remove a group's side match. */
@@ -292,6 +299,11 @@ export class LocalRepository implements Repository {
   }
 
   async refreshGroup() { return this.load(); }
+
+  // Trading cards need an account (the draw is made on the server).
+  async claimCards(): Promise<CourseCard[]> { return []; }
+
+  async openCard() {}
 
   async setSideMatch(sm: SideMatch) {
     const s = await this.read();

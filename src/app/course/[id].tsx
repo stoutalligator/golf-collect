@@ -1,11 +1,13 @@
 import { router, useIsFocused, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import { courseHeroKeys, firstArt, useArtRevision } from '@/art';
+import { courseHeroKeys, firstArt, getArt, useArtRevision } from '@/art';
 import { Collectible, CourseScene } from '@/art/components';
+import { CourseCard } from '@/components/course-card';
+import { cardSet } from '@/data/config/cards';
 import { Icon } from '@/components/icons';
 import { Animated, enterItem, popIn, Tap } from '@/components/motion';
 import { RoundRow } from '@/components/round-card';
@@ -144,6 +146,19 @@ export default function CourseDetail() {
           <View style={{ gap: space.md }}>
             <SectionHeader title="Collectibles" count={`${col?.earnedCount ?? 0}/${col?.items.filter((i) => !i.locked).length ?? 0}`} action={tierName ? `${tierName} marker` : undefined} />
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.collectRow} style={styles.collectScroll}>
+              {data.cards.filter((c) => c.courseId === course.id).map((c) => {
+                const packArt = getArt(`cards/${c.setId}/pack`);
+                const vname = cardSet(c.setId)?.variants.find((v) => v.id === c.variant)?.name;
+                return (
+                  <Tap key={c.id} scaleTo={0.94} onPress={() => router.push(`/pack/${c.id}`)} style={styles.collectible} accessibilityRole="button" accessibilityLabel={c.openedAt ? `${c.setId} trading card, ${vname}` : `${c.setId} trading card pack, tap to open`}>
+                    <View style={{ height: 80, justifyContent: 'center' }}>
+                      {c.openedAt || !packArt ? <CourseCard course={course} variant={c.variant} setId={c.setId} date={c.earnedAt.slice(0, 10)} width={53} interactive={false} /> : <Image source={packArt} resizeMode="contain" style={{ width: 53, height: 80 }} />}
+                    </View>
+                    <Text style={styles.collectibleLabel} numberOfLines={1}>{c.setId} Card</Text>
+                    <Text style={styles.collectibleState}>{c.openedAt ? vname : 'Tap to open'}</Text>
+                  </Tap>
+                );
+              })}
               {(col?.items ?? []).map(({ def, earned, locked }) => (
                 <Tap key={def.id} scaleTo={0.94} onPress={() => router.push(`/collectible/${course.id}/${def.id}`)} style={styles.collectible} accessibilityRole="button" accessibilityLabel={`${def.name}${earned ? ', earned' : locked ? ', Premium' : ', not yet earned'}`}>
                   <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind={def.kind} id={def.id} tier={col?.tier?.tier} label={shortCourseName(course.name)} size={80} dim={!earned} />

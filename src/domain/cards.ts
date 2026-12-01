@@ -51,3 +51,16 @@ export function rarityOdds(variants: CardVariantDef[]): Record<Rarity, number> {
   for (const v of variants) out[v.rarity] += v.odds;
   return out;
 }
+
+/** A saved trading card pull (table `course_cards`): the variant is rolled once by the server and never changes. */
+export interface CourseCard {
+  id: string;
+  courseId: string;
+  setId: string;
+  variant: string;
+  earnedAt: string;
+  /** The round that earned it (cleared if that round is deleted). */
+  roundId?: string;
+  /** Null until the pack has been opened. */
+  openedAt?: string;
+}
