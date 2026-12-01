@@ -40,7 +40,8 @@ export function ProfileView({ pd, headerRight, children }: { pd: PlayerData; hea
 
   return (
     <View style={styles.root}>
-      <ScrollView refreshControl={pull} contentContainerStyle={{ paddingTop: insets.top + space.xs, paddingBottom: space.xxl * 3 }}>
+      <ScrollView {...pull.scroll} contentContainerStyle={{ paddingTop: insets.top + space.xs, paddingBottom: space.xxl * 3 }}>
+        {pull.loader}
         <View style={styles.topRow}>
           <IconButton name="chevron-left" label="Back" onPress={() => router.back()} />
           <Text style={styles.headerTitle}>{isMe ? 'Profile' : 'Friend'}</Text>

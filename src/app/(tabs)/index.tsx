@@ -82,7 +82,8 @@ export default function Home() {
 
   return (
     <View style={styles.root}>
-      <ScrollView refreshControl={pull} contentContainerStyle={{ paddingTop: insets.top + space.xs, paddingBottom: space.xxl * 3 }}>
+      <ScrollView {...pull.scroll} contentContainerStyle={{ paddingTop: insets.top + space.xs, paddingBottom: space.xxl * 3 }}>
+        {pull.loader}
         <View style={styles.header}>
           <Mark size={40} />
           <Text style={styles.wordmark}>Greens Keeper</Text>

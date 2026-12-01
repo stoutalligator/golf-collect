@@ -1,10 +1,11 @@
 import { router } from 'expo-router';
-import { Children, Fragment, isValidElement, useEffect, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Modal, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
+import { Children, Fragment, isValidElement, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { ActivityIndicator, Animated as RNAnimated, Modal, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 import { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon, type IconName } from '@/components/icons';
+import { PullLoader } from '@/components/golf-loader';
 import { Animated, CountUp, SPRING, Tap, useFill } from '@/components/motion';
 import type { HapticKind } from '@/lib/haptics';
 import { useAppData } from '@/state/app-data';
@@ -17,17 +18,28 @@ import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
  * One header system for every non-hero screen.
  */
 /**
- * Pull to refresh for any ScrollView: `<ScrollView refreshControl={usePullToRefresh()} />`. Refetches everything
- * from the server unless you pass your own `onRefresh`.
+ * Pull to refresh for any ScrollView. Refetches everything from the server unless you pass your own `onRefresh`.
+ * Spread `scroll` on the ScrollView and put `loader` as its first child: the native spinner is hidden and the
+ * golf-ball loader (components/golf-loader.tsx) is drawn in its place, rolling with the pull.
+ *
+ *   const pull = usePullToRefresh();
+ *   <ScrollView {...pull.scroll}>{pull.loader}…</ScrollView>
  */
 export function usePullToRefresh(onRefresh?: () => Promise<unknown>) {
   const data = useAppData();
   const [refreshing, setRefreshing] = useState(false);
-  return (
+  const [scrollY] = useState(() => new RNAnimated.Value(0));
+  const onScroll = useMemo(
+    () => RNAnimated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: true }),
+    [scrollY],
+  );
+  const refreshControl = (
     <RefreshControl
       refreshing={refreshing}
-      tintColor={colors.fairway}
-      colors={[colors.fairway]}
+      // The native spinner is replaced by the golf loader on both platforms.
+      tintColor="transparent"
+      colors={['transparent']}
+      progressBackgroundColor="transparent"
       onRefresh={async () => {
         setRefreshing(true);
         try {
@@ -38,6 +50,10 @@ export function usePullToRefresh(onRefresh?: () => Promise<unknown>) {
       }}
     />
   );
+  return {
+    scroll: { refreshControl, onScroll, scrollEventThrottle: 16 },
+    loader: <PullLoader scrollY={scrollY} refreshing={refreshing} />,
+  };
 }
 
 export function SheetScreen({ title, back, right, children, scroll = true, headerExtra, onRefresh, refreshable = true }: {
@@ -49,7 +65,7 @@ export function SheetScreen({ title, back, right, children, scroll = true, heade
   const insets = useSafeAreaInsets();
   const Body = scroll ? ScrollView : View;
   const pull = usePullToRefresh(onRefresh);
-  const refreshControl = scroll && refreshable ? pull : undefined;
+  const live = scroll && refreshable;
   return (
     <View style={styles.root}>
       <View style={[styles.header, { paddingTop: insets.top + space.xs }]}>
@@ -63,8 +79,9 @@ export function SheetScreen({ title, back, right, children, scroll = true, heade
       </View>
       <Body
         {...(scroll
-          ? { contentContainerStyle: styles.content, keyboardShouldPersistTaps: 'handled' as const, refreshControl }
+          ? { contentContainerStyle: styles.content, keyboardShouldPersistTaps: 'handled' as const, ...(live ? pull.scroll : {}) }
           : { style: [styles.content, { flex: 1 }] })}>
+        {live ? pull.loader : null}
         {children}
       </Body>
     </View>

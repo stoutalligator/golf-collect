@@ -34,6 +34,9 @@ const light = {
   success: '#4F7A3A',
   danger: '#9B2C1F',
   hairline: '#EEE8DD',
+  /** Pull-to-refresh loader: a light gray golf ball orbiting the hole, and its darker details (dimples, pin, ring). */
+  loader: '#C9CCC5',
+  loaderDeep: '#9EA39A',
   /** Text and icons on always-dark surfaces (fairwayDeep, scrims over art). The same in both schemes. */
   onDark: '#F6EFE3',
   onDarkMuted: 'rgba(246,239,227,0.72)',
@@ -95,6 +98,8 @@ const dark: typeof light = {
   success: '#8DBB74',
   danger: '#E8826F',
   hairline: '#2A342E',
+  loader: '#5E6862',
+  loaderDeep: '#8A938C',
   onDark: '#F6EFE3',
   onDarkMuted: 'rgba(246,239,227,0.72)',
   onFillMuted: 'rgba(18,25,21,0.66)',
