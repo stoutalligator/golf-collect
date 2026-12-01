@@ -198,7 +198,7 @@ async function unpublish(id) {
 // Course results (scripts/courses/hole-map-status.json) and the coverage page built from them. Recorded on --upload
 // runs only, so the files always describe what's published.
 const status = existsSync(statusFile) ? JSON.parse(readFileSync(statusFile, 'utf8')) : {};
-const STATE_NAMES = { ct: 'Connecticut', ma: 'Massachusetts', me: 'Maine', nh: 'New Hampshire', ny: 'New York', ri: 'Rhode Island', vt: 'Vermont', nc: 'North Carolina' };
+const STATE_NAMES = { ct: 'Connecticut', ma: 'Massachusetts', me: 'Maine', nh: 'New Hampshire', ny: 'New York', ri: 'Rhode Island', vt: 'Vermont', nc: 'North Carolina', nj: 'New Jersey', pa: 'Pennsylvania', de: 'Delaware', md: 'Maryland', dc: 'District of Columbia' };
 const REASONS = [
   ['no hole lines in OpenStreetMap', 'No hole lines in OpenStreetMap', 'Nobody has mapped the holes (tee → green lines) yet. Fix: map them in OpenStreetMap.'],
   ['some holes missing', 'Some holes missing', 'Some holes have no line in OpenStreetMap, and we only show complete maps. Fix: add the missing holes in OpenStreetMap.'],
