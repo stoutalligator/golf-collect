@@ -63,6 +63,7 @@ export default function Settings() {
 
       <Group>
         <ListRow icon="book" label="Course data & credits" sub="OpenStreetMap · OpenGolfAPI · licence" onPress={() => router.push('/data-sources')} />
+        <ListRow icon="layers" label="Trading card preview" sub="The 2027 set (temporary)" onPress={() => router.push('/cards-preview')} />
         <ListRow icon="lock" label="Privacy policy" onPress={() => router.push('/privacy')} />
         <ListRow icon="book" label="Terms of service" onPress={() => router.push('/terms')} />
       </Group>

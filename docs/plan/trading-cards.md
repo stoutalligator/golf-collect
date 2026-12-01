@@ -47,13 +47,13 @@ A **trading card** becomes the "I visited a course" collectible. Each year is a 
 | Night Round | Epic | 3% | Moonlit sky and lake border |
 | The Reserve | Legendary | 1% | Red wax seal with the tree-and-flag, laurel, arched window |
 
-The app tints the hero for some variants only if we choose to; the frames themselves carry the finish. A player with 25 cards has about a 1-in-5 chance of one Reserve. Tune the odds after play-testing, in config, never in code. **Yearly art:** a mix; we aim for new frames and designs each year (the 2027 set is this one), but a year can reuse frames with a new year stamp and refresh some, so a missing frame never blocks a set.
+**Overlays (optional):** effects laid over the whole card, with real transparency, that can move as you drag a finger across it (Holo and Golden Hour made 2026-12-01: `assets/art/cards/2027/overlays/`; more can follow). The frames carry each variant's finish; overlays add motion and an effect on the course art. A player with 25 cards has about a 1-in-5 chance of one Reserve. Tune the odds after play-testing, in config, never in code. **Yearly art:** a mix; we aim for new frames and designs each year (the 2027 set is this one), but a year can reuse frames with a new year stamp and refresh some, so a missing frame never blocks a set.
 
 All frames share one layout (1024×1536), so the app draws every card the same way: the course hero under the frame's window (almost square, so the 3:2 hero is centre-cropped), then the frame, then the name on the nameplate, a town/state/date caption and the set year in the blank medallion (the Reserve has no medallion, so its year goes in the caption). Measurements: [`src/art/cards.json`](../../src/art/cards.json). Raw originals on magenta are kept locally in `assets/_sources/cards-2027/` (not committed); `python scripts/art/key-magenta.py <painted.png> <out.png>` makes the transparent PNG and measures the window.
 
 ## The pack and the reveal
 
-Every qualifying round earns a **sealed pack** (one image per set, `assets/art/cards/<year>/pack.png`; the app writes the year and the course name on its label). Opening it, in the end-of-round reveal, slides out the card and flips it. The pack is the unit you "have": a pack earned offline waits until you're back online ("1 pack to open" on Home), and the saved pull gets an `opened_at` marker so the reveal plays once, on any phone. Because the database already knows what's inside, the wrapper can glow faintly gold when the card is Epic or Legendary (a tease). Each set has its own pack art, which doubles as the binder cover, and event variants can have their own packs later.
+Every qualifying round earns a **sealed pack** (one image per set, `assets/art/cards/<year>/pack.png`; the app writes the year and the course name on its label). Opening it, in the end-of-round reveal, slides out the card and flips it. The pack is the unit you "have": a pack earned offline waits until you're back online ("1 pack to open" on Home), and the saved pull gets an `opened_at` marker so the reveal plays once, on any phone. Each set has its own pack art, which doubles as the binder cover, and event variants can have their own packs later.
 
 **Where it shows:** a step in the reveal after Finish Round (after the score, before the other rewards, to be confirmed); the "Earned this round" grid on the round summary; a year-by-year binder in the Collection tab; the course page. Past-dated rounds get a note when you pick the date ("Past rounds don't earn trading cards"); a repeat at a course says "You already have your 2027 card here".
 
@@ -74,11 +74,11 @@ A card reveal when you finish a round that earns one; a binder per player and a 
 ## Build order
 
 Target: **live before January 1, 2027** (that's the hard start; a round played before it ships earns nothing).
-1. ✅ Art: the 8 frames and the pack ([prompts](../../assets/_prompts/collectibles/cards.md)), keyed and measured. Next: draw the layered card in the app and register the art (`art:sync`).
-2. Config and rules: card sets, ball marker from Bronze, two-of-four per course.
-3. The stored pull, the same-day rule (migration), the pull logic and the reveal.
-4. Binder (by year) and showcase.
-5. Share image, events, "First Visit" ribbon (maybe), year in review.
+1. ✅ Art: the 8 frames, the pack and the Holo and Golden Hour overlays, keyed, measured and shipped as WebP.
+2. ✅ The card display (`src/components/course-card.tsx`), the rules and the 2027 set as config with tests (`src/domain/cards.ts`, `src/data/config/cards.ts`).
+3. ✅ The pack opening (`src/components/pack-reveal.tsx`): tap, the foil tears, the card slides out, a flash and haptic by rarity; every sealed pack looks the same (no hint of what's inside). Try both from Settings, Trading card preview (temporary).
+4. Next: the database pieces (saved pulls and the same-day rule: migration, with your OK), the pull logic when a live round completes, and plugging the pack into the end-of-round reveal.
+5. Then: binder (by year) and showcase; share image, events, "First Visit" ribbon (maybe), year in review.
 
 ## Open questions
 
