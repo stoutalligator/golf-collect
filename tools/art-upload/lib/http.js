@@ -23,7 +23,7 @@ export function requirePasscode(req) {
 export function sendError(res, e) {
   const status = e instanceof HttpError ? e.status : 500;
   if (status === 500) console.error(e);
-  res.status(status).json({ error: e instanceof HttpError ? e.message : 'Upload failed on the server' });
+  res.status(status).json({ error: e instanceof HttpError ? e.message : 'Something went wrong on the server' });
 }
 
 export function allowMethod(req, res, method) {

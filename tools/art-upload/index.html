@@ -156,7 +156,7 @@
     /* Fields */
     .field { position: relative; }
     .field svg.icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-muted); width: 18px; height: 18px; }
-    input[type="text"], input[type="password"], input[type="search"] {
+    input[type="text"], input[type="password"], input[type="search"], input[type="email"], input[type="date"], select.sel {
       width: 100%; height: 48px; border: 1.5px solid transparent; border-radius: var(--radius-md);
       background: var(--paper); color: var(--ink); font: 400 16px Inter, sans-serif; padding: 0 14px; outline: none;
       transition: border-color .15s ease, background-color .15s ease;
@@ -331,6 +331,34 @@
     }
     .callout svg.icon { width: 16px; height: 16px; flex: 0 0 auto; margin-top: 1px; color: var(--gold); }
 
+    /* 18Birdies import */
+    nav.segmented { max-width: 520px; }
+    nav.segmented .short { display: none; }
+    @media (max-width: 480px) {
+      nav.segmented button { padding: 11px 8px; gap: 6px; font-size: 13.5px; }
+      nav.segmented .long { display: none; }
+      nav.segmented .short { display: inline; }
+    }
+    .steps { margin: 4px 0 0; padding-left: 22px; display: grid; gap: 10px; }
+    .steps li::marker { color: var(--gold); font-weight: 700; }
+    .steps a { color: var(--fairway); font-weight: 600; }
+    .formrow { display: grid; gap: 6px; margin-top: 14px; }
+    .formrow > label, .formlabel { font: 600 13px Inter, sans-serif; color: var(--ink); }
+    .daterow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .inline { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+    .bd-summary { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--paper); font-size: 14px; line-height: 1.5; }
+    .club { display: grid; gap: 8px; padding: 14px 0; border-top: 1px solid var(--hairline); }
+    .club:first-of-type { border-top: 0; }
+    .club .name { font: 600 16px/1.3 "Playfair Display", serif; }
+    .club .sub { color: var(--ink-muted); font-size: 13px; }
+    .club select.sel { height: 44px; font-size: 14px; }
+    .club .picks { display: grid; gap: 8px; }
+    .club .picks.two { grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .club .picks.two { grid-template-columns: 3fr 2fr; } }
+    .results { margin-top: 14px; display: grid; gap: 6px; font-size: 14px; }
+    .results .skip { color: var(--ink-muted); font-size: 13px; max-height: 160px; overflow: auto; }
+    .btn.danger { background: transparent; color: var(--danger); box-shadow: none; border: 1.5px solid var(--danger); min-height: 44px; font-size: 14px; }
+
     /* How to map */
     .howto { line-height: 1.55; }
     .howto .lede { color: var(--ink-muted); margin: 14px 0 0; }
@@ -385,7 +413,7 @@
       </button>
     </div>
     <h1>Team tools</h1>
-    <div class="label tagline" style="color: var(--on-dark-muted)">Course heroes · Hole maps</div>
+    <div class="label tagline" style="color: var(--on-dark-muted)">Course heroes · Hole maps · Imports</div>
   </div>
 </header>
 
@@ -413,11 +441,15 @@
   <nav class="segmented" role="tablist" aria-label="Tools">
     <button id="tab-heroes" role="tab" aria-selected="true" aria-controls="panel-heroes" type="button">
       <svg class="icon" viewBox="0 0 24 24"><path d="M4 18 9.5 12l4 4 2.5-2.5L20 18"/><path d="M4 5.5h16v13H4z"/><circle cx="15.5" cy="9" r="1.6"/></svg>
-      Course heroes
+      <span class="long">Course heroes</span><span class="short">Heroes</span>
     </button>
     <button id="tab-maps" role="tab" aria-selected="false" aria-controls="panel-maps" type="button">
       <svg class="icon" viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4.5h10.5l-2.5 3.5 2.5 3.5H6"/></svg>
-      Hole maps
+      <span class="long">Hole maps</span><span class="short">Maps</span>
+    </button>
+    <button id="tab-birdies" role="tab" aria-selected="false" aria-controls="panel-birdies" type="button">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 15V4"/><path d="m8 8 4-4 4 4"/><path d="M6 12v7h12v-7"/></svg>
+      <span class="long">18Birdies import</span><span class="short">Import</span>
     </button>
   </nav>
 
@@ -610,6 +642,93 @@
       </section>
     </div>
   </div>
+  <!-- ── 18Birdies import (testers) ───────────────────────────── -->
+  <div id="panel-birdies" role="tabpanel" aria-labelledby="tab-birdies" hidden>
+    <section class="card rise">
+      <div class="card-head">
+        <div>
+          <span class="label">For testers</span>
+          <h2>Import your 18Birdies rounds</h2>
+        </div>
+      </div>
+      <p class="hint" style="margin: 0">Bring your round history from 18Birdies into your Greens Keeper account, so your stats, collection and handicap start with real rounds. You choose the dates and match each course. Imported rounds are <b>private</b> (they don't show in friends' feeds) and carry <b>strokes per hole</b> only. Rounds that aren't 9 or 18 holes, or have a blank hole, are skipped. Importing the same rounds twice adds nothing new.</p>
+    </section>
+
+    <section class="card rise">
+      <div class="card-head">
+        <div>
+          <span class="label step"><b>1</b>Get your file</span>
+          <h2>Download it from 18Birdies</h2>
+        </div>
+      </div>
+      <ol class="steps">
+        <li>Open <a href="https://18birdies.com/download-account-data/" target="_blank" rel="noopener">18birdies.com/download-account-data</a>.</li>
+        <li>Sign in with your 18Birdies account (the same email and password you use in the app).</li>
+        <li>Click the button on that page to request your data. Your browser saves a file called <code>18Birdies_archive.json</code>, usually into your Downloads folder.</li>
+        <li>Come back here and choose that file below.</li>
+      </ol>
+      <p class="hint">If the download doesn't start, email support@18birdies.com and ask for a copy of your account data.</p>
+    </section>
+
+    <section class="card rise">
+      <div class="card-head">
+        <div>
+          <span class="label step"><b>2</b>Your account</span>
+          <h2>Who and what to import</h2>
+        </div>
+      </div>
+      <div class="formrow">
+        <label for="bd-email">Your Greens Keeper email</label>
+        <div class="inline">
+          <input id="bd-email" type="email" placeholder="the email you sign in to the app with" autocomplete="email" inputmode="email">
+          <button type="button" class="pill" id="bd-check">Check account</button>
+        </div>
+        <div class="status" id="bd-account" role="status" aria-live="polite" style="margin-top: 4px; min-height: 0"></div>
+      </div>
+      <div class="formrow">
+        <span class="formlabel">Import rounds played between <span style="font-weight: 400; color: var(--ink-muted)">(leave blank for all)</span></span>
+        <div class="daterow">
+          <input id="bd-from" type="date" aria-label="From date">
+          <input id="bd-to" type="date" aria-label="To date">
+        </div>
+      </div>
+      <div class="formrow">
+        <label class="drop" id="bd-drop" for="bd-file" style="margin-top: 4px">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 15V4"/><path d="m8 8 4-4 4 4"/><path d="M6 12v7h12v-7"/></svg>
+          <span class="big" id="bd-file-label">Choose your 18Birdies_archive.json</span>
+          <span>Read on your computer. Only the rounds you import are sent.</span>
+          <input id="bd-file" type="file" accept="application/json,.json">
+        </label>
+      </div>
+      <div class="status" id="bd-file-status" role="status" aria-live="polite"></div>
+      <div class="bd-summary" id="bd-summary" hidden></div>
+    </section>
+
+    <section class="card rise" id="bd-match" hidden>
+      <div class="card-head">
+        <div>
+          <span class="label step"><b>3</b>Courses</span>
+          <h2>Match each course</h2>
+        </div>
+      </div>
+      <p class="hint" style="margin: 0">18Birdies only says which club each round was at. Check the course we picked (or choose another), and pick the tee if you remember it: with a tee, those rounds also count toward your handicap. Rounds at a club you leave on <i>Skip</i> aren't imported.</p>
+      <div id="bd-clubs"></div>
+    </section>
+
+    <section class="card rise" id="bd-go" hidden>
+      <div class="card-head">
+        <div>
+          <span class="label step"><b>4</b>Import</span>
+          <h2>Add them to your account</h2>
+        </div>
+      </div>
+      <p class="hint" style="margin: 0 0 14px" id="bd-go-hint"></p>
+      <button class="btn" id="bd-import" type="button">Import rounds</button>
+      <div class="status" id="bd-import-status" role="status" aria-live="polite"></div>
+      <div class="results" id="bd-results" hidden></div>
+      <button class="btn danger" id="bd-undo" type="button" style="margin-top: 16px" hidden>Remove my imported 18Birdies rounds</button>
+    </section>
+  </div>
 </main>
 
 <footer id="footer" hidden>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL)</footer>
@@ -683,7 +802,7 @@
 
   // ── Tabs ────────────────────────────────────────────────────────────────
   function showTab(name) {
-    for (const t of ['heroes', 'maps']) {
+    for (const t of ['heroes', 'maps', 'birdies']) {
       $(`tab-${t}`).setAttribute('aria-selected', String(t === name));
       $(`panel-${t}`).hidden = t !== name;
     }
@@ -691,6 +810,7 @@
   }
   $('tab-heroes').addEventListener('click', () => showTab('heroes'));
   $('tab-maps').addEventListener('click', () => showTab('maps'));
+  $('tab-birdies').addEventListener('click', () => showTab('birdies'));
 
   // ── Course heroes ───────────────────────────────────────────────────────
   function renderCourses() {
@@ -913,6 +1033,231 @@
       renderList();
     });
   }
+
+  // ── 18Birdies import ────────────────────────────────────────────────────
+  // The archive is read here, in the browser (lib/birdies.js, shared with the server). Only the chosen rounds are sent.
+  const bd = { lib: null, archive: null, account: null, clubs: [], teeInfo: {}, home: null };
+  const bdApi = (body) => api('/api/import18', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const bdEmail = () => $('bd-email').value.trim().toLowerCase();
+  const bdLib = async () => (bd.lib ??= await import('/lib/birdies.js'));
+
+  async function bdCheckAccount() {
+    const email = bdEmail();
+    bd.account = null;
+    setStatus($('bd-account'), '');
+    $('bd-account').style.minHeight = '0';
+    bdRefreshGo();
+    if (!email) return;
+    $('bd-check').disabled = true;
+    try {
+      const a = await bdApi({ action: 'account', email });
+      bd.account = { email, name: a.name, imported: a.imported };
+      $('bd-account').style.minHeight = '22px';
+      setStatus($('bd-account'), `Found ${a.name}${a.imported ? ` · ${plural(a.imported, 'round')} already imported from 18Birdies` : ''}`, 'ok');
+    } catch (err) {
+      $('bd-account').style.minHeight = '22px';
+      setStatus($('bd-account'), err.message, 'error');
+    } finally {
+      $('bd-check').disabled = false;
+      bdRefreshGo();
+    }
+  }
+  $('bd-check').addEventListener('click', bdCheckAccount);
+  $('bd-email').addEventListener('change', bdCheckAccount);
+
+  const bdInRange = (r) => {
+    const day = bd.lib.localDate(r.ts);
+    return (!$('bd-from').value || day >= $('bd-from').value) && (!$('bd-to').value || day <= $('bd-to').value);
+  };
+
+  /** Re-work the summary and the club list from the file and the dates. */
+  function bdRender() {
+    if (!bd.archive) return;
+    const { rounds, clubs, total } = bd.archive;
+    const inRange = rounds.filter(bdInRange);
+    const usable = [];
+    const skipped = {};
+    for (const r of inRange) {
+      const c = bd.lib.classifyRound(r.holes);
+      if (c.ok) usable.push(r); else skipped[c.reason] = (skipped[c.reason] ?? 0) + 1;
+    }
+    const skippedTotal = Object.values(skipped).reduce((a, b) => a + b, 0);
+    $('bd-summary').hidden = false;
+    $('bd-summary').innerHTML = `<b>${plural(total, 'round')}</b> in your file · <b>${plural(inRange.length, 'round')}</b> in your dates · <b>${plural(usable.length, 'round')}</b> can be imported`
+      + (skippedTotal ? `<br><span style="color: var(--ink-muted)">Skipped: ${Object.entries(skipped).map(([why, n]) => `${n} (${esc(why)})`).join('; ')}</span>` : '');
+
+    // One row per club, keeping what the tester already chose for a club when the dates change.
+    const before = new Map(bd.clubs.map((c) => [c.id, c]));
+    const byClub = new Map();
+    for (const r of usable) (byClub.get(r.clubId) ?? byClub.set(r.clubId, []).get(r.clubId)).push(r);
+    bd.clubs = [...byClub].map(([id, list]) => {
+      const name = clubs.get(id) ?? 'Unknown club';
+      const prev = before.get(id);
+      const sug = bd.lib.suggestCourses(name, courses, 5, bd.home);
+      const pick = bd.lib.confidentPick(sug, bd.home);
+      return {
+        id, name, rounds: list,
+        suggestions: sug.map((m) => m.course),
+        courseId: prev ? prev.courseId : (pick ? pick.id : ''),
+        teeId: prev ? prev.teeId : '',
+        sure: !!pick,
+        extra: prev?.extra ?? [],
+      };
+    }).sort((a, b) => b.rounds.length - a.rounds.length);
+    bdRenderClubs();
+    $('bd-match').hidden = !bd.clubs.length;
+    bdRefreshGo();
+  }
+
+  const bdCourseLabel = (c) => `${c.name} — ${[c.city, c.state].filter(Boolean).join(', ')}`;
+  const bdSpan = (list) => {
+    const days = list.map((r) => bd.lib.localDate(r.ts)).sort();
+    return days[0] === days.at(-1) ? days[0] : `${days[0]} to ${days.at(-1)}`;
+  };
+
+  function bdRenderClubs() {
+    $('bd-clubs').innerHTML = bd.clubs.map((c, i) => {
+      const pool = [...c.suggestions, ...c.extra.filter((x) => !c.suggestions.some((y) => y.id === x.id))];
+      const chosen = courses.find((x) => x.id === c.courseId);
+      if (chosen && !pool.some((x) => x.id === chosen.id)) pool.push(chosen);
+      const tees = (bd.teeInfo[c.courseId]?.tees) ?? [];
+      return `<div class="club" data-i="${i}">
+        <div><div class="name">${esc(c.name)}</div>
+        <div class="sub">${plural(c.rounds.length, 'round')} · ${esc(bdSpan(c.rounds))}${c.sure && c.courseId === c.suggestions[0]?.id ? ' · matched by name, please check' : (!c.courseId && c.suggestions.length ? ' · more than one possible match: please choose' : '')}</div></div>
+        <div class="picks ${c.courseId ? 'two' : ''}">
+          <select class="sel" data-role="course" aria-label="Course for ${esc(c.name)}">
+            <option value="">Skip these rounds</option>
+            ${pool.map((x) => `<option value="${esc(x.id)}" ${x.id === c.courseId ? 'selected' : ''}>${esc(bdCourseLabel(x))}</option>`).join('')}
+          </select>
+          ${c.courseId ? `<select class="sel" data-role="tee" aria-label="Tee for ${esc(c.name)}">
+            <option value="">Tee: not sure</option>
+            ${tees.map((t) => `<option value="${esc(t.id)}" ${t.id === c.teeId ? 'selected' : ''}>${esc(t.name)} · ${t.yards.toLocaleString()} yds</option>`).join('')}
+          </select>` : ''}
+        </div>
+        <div class="field"><svg class="icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-4.2-4.2"/></svg>
+          <input type="search" data-role="search" placeholder="Not the right course? Search all courses" autocomplete="off" aria-label="Search courses for ${esc(c.name)}"></div>
+      </div>`;
+    }).join('');
+  }
+
+  $('bd-clubs').addEventListener('change', async (e) => {
+    const row = e.target.closest('.club');
+    if (!row) return;
+    const club = bd.clubs[Number(row.dataset.i)];
+    if (e.target.dataset.role === 'course') {
+      club.courseId = e.target.value;
+      club.teeId = '';
+      if (club.courseId && !bd.teeInfo[club.courseId]) {
+        try { bd.teeInfo = { ...bd.teeInfo, ...(await bdApi({ action: 'courses', courseIds: [club.courseId] })).courses }; } catch { /* no tees listed: the tester can still import */ }
+      }
+      bdRenderClubs();
+      bdRefreshGo();
+    } else if (e.target.dataset.role === 'tee') {
+      club.teeId = e.target.value;
+    }
+  });
+
+  $('bd-clubs').addEventListener('input', (e) => {
+    if (e.target.dataset.role !== 'search') return;
+    const row = e.target.closest('.club');
+    const club = bd.clubs[Number(row.dataset.i)];
+    const q = e.target.value.trim().toLowerCase();
+    if (q.length < 2) return;
+    // Add the matches to this club's list and re-draw, keeping the search box as it is.
+    club.extra = courses.filter((c) => c.name.toLowerCase().includes(q) || (c.city ?? '').toLowerCase().includes(q)).slice(0, 25);
+    const sel = row.querySelector('[data-role="course"]');
+    const pool = [...club.suggestions, ...club.extra.filter((x) => !club.suggestions.some((y) => y.id === x.id))];
+    const keep = courses.find((x) => x.id === club.courseId);
+    if (keep && !pool.some((x) => x.id === keep.id)) pool.push(keep);
+    sel.innerHTML = `<option value="">Skip these rounds</option>${pool.map((x) => `<option value="${esc(x.id)}" ${x.id === club.courseId ? 'selected' : ''}>${esc(bdCourseLabel(x))}</option>`).join('')}`;
+  });
+
+  function bdPlan() {
+    const picked = bd.clubs.filter((c) => c.courseId);
+    return { picked, rounds: picked.reduce((n, c) => n + c.rounds.length, 0) };
+  }
+
+  function bdRefreshGo() {
+    const { picked, rounds } = bdPlan();
+    $('bd-go').hidden = !bd.clubs.length;
+    $('bd-import').disabled = !bd.account || !rounds;
+    $('bd-undo').hidden = !bd.account || !bd.account.imported;
+    $('bd-undo').textContent = bd.account?.imported ? `Remove my ${plural(bd.account.imported, 'imported 18Birdies round')}` : '';
+    $('bd-go-hint').textContent = !bd.account ? 'Check your Greens Keeper account in step 2 first.'
+      : !rounds ? 'Choose a course for at least one club in step 3.'
+      : `${plural(rounds, 'round')} at ${plural(picked.length, 'course')} will be added to ${bd.account.name}'s account.`;
+  }
+
+  async function bdReadFile(file) {
+    $('bd-file-status').className = 'status';
+    $('bd-file-status').textContent = '';
+    bd.archive = null;
+    bd.clubs = [];
+    $('bd-summary').hidden = true;
+    $('bd-match').hidden = true;
+    bdRefreshGo();
+    if (!file) return;
+    try {
+      await bdLib();
+      bd.archive = bd.lib.readArchive(JSON.parse(await file.text()));
+      // Where this tester plays (from every club in the file), so look-alike names resolve to the right place.
+      const weights = new Map();
+      for (const r of bd.archive.rounds) weights.set(r.clubId, (weights.get(r.clubId) ?? 0) + 1);
+      bd.home = bd.lib.homeStatesFrom([...weights].map(([id, weight]) => ({ suggestions: bd.lib.suggestCourses(bd.archive.clubs.get(id) ?? '', courses), weight })));
+      bd.teeInfo = bd.teeInfo ?? {};
+      $('bd-file-label').textContent = file.name;
+      bdRender();
+    } catch (err) {
+      $('bd-file-label').textContent = 'Choose your 18Birdies_archive.json';
+      setStatus($('bd-file-status'), err instanceof SyntaxError ? "That file isn't readable JSON. Use the file exactly as 18Birdies gave it to you." : err.message, 'error');
+    }
+  }
+  $('bd-file').addEventListener('change', (e) => bdReadFile(e.target.files[0]));
+  for (const id of ['bd-from', 'bd-to']) $(id).addEventListener('change', bdRender);
+
+  $('bd-import').addEventListener('click', async () => {
+    const { picked, rounds } = bdPlan();
+    if (!bd.account || !rounds) return;
+    const payload = picked.flatMap((c) => c.rounds.map((r) => ({ ref: r.ref, ts: r.ts, date: bd.lib.localDate(r.ts), holes: r.holes, courseId: c.courseId, teeId: c.teeId || undefined })));
+    $('bd-import').disabled = true;
+    $('bd-results').hidden = true;
+    const total = { imported: 0, duplicates: 0, skipped: [] };
+    try {
+      for (let i = 0; i < payload.length; i += 300) {
+        setStatus($('bd-import-status'), `Importing… ${Math.min(i + 300, payload.length)} of ${payload.length}`);
+        const out = await bdApi({ action: 'import', email: bd.account.email, rounds: payload.slice(i, i + 300) });
+        total.imported += out.imported;
+        total.duplicates += out.duplicates;
+        total.skipped.push(...out.skipped);
+      }
+      setStatus($('bd-import-status'), `Done: ${plural(total.imported, 'round')} imported.`, 'ok');
+      bd.account.imported += total.imported;
+    } catch (err) {
+      setStatus($('bd-import-status'), `${err.message}${total.imported ? ` (${plural(total.imported, 'round')} were imported before this)` : ''}`, 'error');
+    }
+    $('bd-results').hidden = false;
+    $('bd-results').innerHTML = `<div><b>${plural(total.imported, 'round')}</b> added</div>`
+      + (total.duplicates ? `<div>${plural(total.duplicates, 'round')} already imported, left as they were</div>` : '')
+      + (total.skipped.length ? `<div class="skip">${plural(total.skipped.length, 'round')} not imported:<br>${total.skipped.slice(0, 40).map((s) => esc(s.reason)).join('<br>')}</div>` : '');
+    bdRefreshGo();
+  });
+
+  $('bd-undo').addEventListener('click', async () => {
+    if (!bd.account) return;
+    if (!confirm(`Remove all ${plural(bd.account.imported, 'imported 18Birdies round')} from ${bd.account.name}'s Greens Keeper account? Rounds logged in the app are not touched.`)) return;
+    $('bd-undo').disabled = true;
+    try {
+      const out = await bdApi({ action: 'undo', email: bd.account.email });
+      bd.account.imported = 0;
+      setStatus($('bd-import-status'), `Removed ${plural(out.removed, 'round')}.`, 'ok');
+      $('bd-results').hidden = true;
+    } catch (err) {
+      setStatus($('bd-import-status'), err.message, 'error');
+    } finally {
+      $('bd-undo').disabled = false;
+      bdRefreshGo();
+    }
+  });
 
   // ── Access ──────────────────────────────────────────────────────────────
   async function unlock() {
