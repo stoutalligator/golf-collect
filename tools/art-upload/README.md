@@ -1,13 +1,20 @@
-# Course hero uploader
+# Greens Keeper tools (course heroes and hole maps)
 
-A passcode-protected page for adding course paintings. It does what `npm run art:upload` does, without needing the repo or the service-role key on the uploader's machine. Deployed as its own Vercel project.
+A passcode-protected page for the team, deployed as its own Vercel project. Two tabs:
 
-- Page: `index.html` (served at the project root)
-- `GET /api/courses`: courses and whether each has a hero (needs the passcode header)
-- `POST /api/upload`: multipart form with `courseId`, optional `credit`, and `image` (needs the passcode header)
-- Shared logic: `lib/hero.js` (same steps as `scripts/art/upload-hero.mjs`)
+- **Course heroes:** add course paintings. It does what `npm run art:upload` does, without needing the repo or the service-role key on the uploader's machine. Phones pick up a new hero on their next launch (the app reads the `course_art` table), so no build or update is needed.
+- **Hole maps:** coverage by state, and every course with whether it has a hole map, why not, how many players have played it, and an **Edit in OpenStreetMap** link. How to map a course: [docs/mapping-courses.md](../../docs/mapping-courses.md).
 
-Phones pick up a new hero on their next launch. The app reads the `course_art` table, so no build or update is needed.
+| Path | What |
+|---|---|
+| `index.html` | The page (served at the project root) |
+| `GET /api/courses` | Courses and whether each has a hero |
+| `POST /api/upload` | Multipart form with `courseId`, optional `credit`, and `image` |
+| `GET /api/maps` | Hole map coverage: `_status.json` from the `hole-maps` bucket (published by `scripts/courses/build-hole-maps.mjs --upload`), course locations, and play counts (test accounts left out) |
+
+Every API route needs the passcode in the `x-passcode` header. Shared logic is in `lib/` (`hero.js` follows `scripts/art/upload-hero.mjs`).
+
+The map coverage updates whenever the map build runs with `--upload`; nothing to deploy.
 
 ## One-time setup (Vercel)
 

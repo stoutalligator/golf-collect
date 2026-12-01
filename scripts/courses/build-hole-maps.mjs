@@ -276,5 +276,10 @@ for (const [i, id] of todo.entries()) {
     if (upload) writeCoverage();
   }
 }
-if (upload) writeCoverage();
+if (upload) {
+  writeCoverage();
+  // The same status, published for the team's coverage page (tools/art-upload, "Hole maps" tab). Public facts only:
+  // course names, whether they have a map, and why not.
+  await must(db.storage.from('hole-maps').upload('_status.json', JSON.stringify(status), { contentType: 'application/json', upsert: true, cacheControl: '300' }), 'upload _status.json');
+}
 console.log(`\nMaps: ${tally.built} built of ${todo.length}${upload ? ` (published; ${Object.keys(shipped).length} courses have maps)` : ''}. Skipped: ${Object.entries(tally.skipped).map(([k, n]) => `${n} ${k}`).join(' · ') || 'none'}.${tally.unpublished ? ` Unpublished: ${tally.unpublished}.` : ''}${tally.failed ? ` Failed: ${tally.failed}.` : ''}`);
