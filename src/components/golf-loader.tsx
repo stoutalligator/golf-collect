@@ -1,6 +1,6 @@
 /**
  * Pull-to-refresh loader: a light gray golf ball circling the hole. It rolls with the pull (driven by the scroll
- * position, on the native driver) and keeps circling while the refresh runs. It sits inside the scroll view, just
+ * position, from a plain ScrollView's onScroll) and keeps circling while the refresh runs (on the native driver). It sits inside the scroll view, just
  * above the content, so it moves down with the pull, the way the native spinner would.
  */
 import { useEffect, useState } from 'react';
@@ -60,7 +60,7 @@ function Ball() {
 }
 
 export function PullLoader({ scrollY, refreshing }: {
-  /** The list's content offset (negative while pulled down), from the scroll view's native-driven onScroll. */
+  /** The list's content offset (negative while pulled down), set by the scroll view's onScroll. */
   scrollY: Animated.Value;
   refreshing: boolean;
 }) {

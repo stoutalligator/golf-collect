@@ -29,8 +29,12 @@ export function usePullToRefresh(onRefresh?: () => Promise<unknown>) {
   const data = useAppData();
   const [refreshing, setRefreshing] = useState(false);
   const [scrollY] = useState(() => new RNAnimated.Value(0));
+  // Not the native driver: with it, Animated.event returns an object that only an Animated.ScrollView can use, and a
+  // plain ScrollView (what every screen here uses) throws "onScroll is not a function" on the first scroll. This
+  // way it's an ordinary handler that updates scrollY, and the tiny loader follows it. (The web preview can't show
+  // the difference, because it never uses the native driver: check scrolling on a phone.)
   const onScroll = useMemo(
-    () => RNAnimated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: true }),
+    () => RNAnimated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: false }),
     [scrollY],
   );
   const refreshControl = (
