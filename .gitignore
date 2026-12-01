@@ -52,3 +52,6 @@ assets/_refs/
 
 # Hole maps build output (published to Storage; see docs/plan/hole-maps.md)
 scripts/courses/.hole-maps/
+
+# Raw card art on flat magenta (before keying); the keyed PNGs in assets/art/cards are what we ship
+assets/_sources/

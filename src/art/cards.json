@@ -1,0 +1,251 @@
+{
+ "_readme": "Layout of the course trading cards (docs/plan/trading-cards.md) on their 1024x1536 canvas, per set (year). Each frame PNG (assets/art/cards/<year>/frames/) has a transparent window: the app draws the course art under it (cover-fit to `window`), then the frame, then the course name (`name`), the town/state/date line (`caption`) and the set year (`year`, a circle: the frame's blank medallion) as text. `window` is measured by scripts/art/key-magenta.py; the text boxes are placed by eye from the art and checked with sample courses. The Reserve has no medallion, so its year goes in the caption. `pack` is the sealed pack (label plate: course name and year; plate: rarity/set line), boxes estimated.",
+ "canvas": {
+  "w": 1024,
+  "h": 1536
+ },
+ "sets": {
+  "2027": {
+   "name": "2027 Base Set",
+   "frames": {
+    "base": {
+     "window": {
+      "x": 78,
+      "y": 112,
+      "w": 867,
+      "h": 875
+     },
+     "name": {
+      "x": 178,
+      "y": 1048,
+      "w": 668,
+      "h": 112,
+      "color": "#F2E6CF"
+     },
+     "caption": {
+      "x": 80,
+      "y": 1226,
+      "w": 864,
+      "h": 76,
+      "color": "#1F3D2F"
+     },
+     "year": {
+      "cx": 152,
+      "cy": 1388,
+      "r": 62,
+      "color": "#1F3D2F"
+     }
+    },
+    "postcard": {
+     "window": {
+      "x": 92,
+      "y": 132,
+      "w": 838,
+      "h": 852
+     },
+     "name": {
+      "x": 84,
+      "y": 1020,
+      "w": 668,
+      "h": 56,
+      "color": "#2A3B48",
+      "italic": true,
+      "max": 60
+     },
+     "caption": {
+      "x": 84,
+      "y": 1112,
+      "w": 668,
+      "h": 112,
+      "color": "#2A3B48"
+     },
+     "year": {
+      "cx": 130,
+      "cy": 1352,
+      "r": 58,
+      "color": "#2A3B48"
+     }
+    },
+    "scorecard": {
+     "window": {
+      "x": 72,
+      "y": 140,
+      "w": 880,
+      "h": 762
+     },
+     "name": {
+      "x": 80,
+      "y": 1113,
+      "w": 866,
+      "h": 50,
+      "color": "#22281F",
+      "max": 54
+     },
+     "caption": {
+      "x": 225,
+      "y": 1338,
+      "w": 715,
+      "h": 84,
+      "color": "#22281F"
+     },
+     "year": {
+      "cx": 122,
+      "cy": 1366,
+      "r": 66,
+      "color": "#22281F"
+     }
+    },
+    "gold-foil": {
+     "window": {
+      "x": 79,
+      "y": 112,
+      "w": 865,
+      "h": 875
+     },
+     "name": {
+      "x": 178,
+      "y": 1048,
+      "w": 668,
+      "h": 112,
+      "color": "#F2E6CF"
+     },
+     "caption": {
+      "x": 80,
+      "y": 1220,
+      "w": 864,
+      "h": 72,
+      "color": "#1F3D2F"
+     },
+     "year": {
+      "cx": 157,
+      "cy": 1383,
+      "r": 62,
+      "color": "#1F3D2F"
+     }
+    },
+    "holo": {
+     "window": {
+      "x": 79,
+      "y": 113,
+      "w": 865,
+      "h": 873
+     },
+     "name": {
+      "x": 178,
+      "y": 1048,
+      "w": 668,
+      "h": 112,
+      "color": "#F2E6CF"
+     },
+     "caption": {
+      "x": 80,
+      "y": 1226,
+      "w": 864,
+      "h": 70,
+      "color": "#1F3D2F"
+     },
+     "year": {
+      "cx": 150,
+      "cy": 1385,
+      "r": 62,
+      "color": "#1F3D2F"
+     }
+    },
+    "golden-hour": {
+     "window": {
+      "x": 78,
+      "y": 112,
+      "w": 867,
+      "h": 876
+     },
+     "name": {
+      "x": 178,
+      "y": 1048,
+      "w": 668,
+      "h": 112,
+      "color": "#F2E6CF"
+     },
+     "caption": {
+      "x": 80,
+      "y": 1226,
+      "w": 864,
+      "h": 70,
+      "color": "#1F3D2F"
+     },
+     "year": {
+      "cx": 152,
+      "cy": 1386,
+      "r": 62,
+      "color": "#1F3D2F"
+     }
+    },
+    "night-round": {
+     "window": {
+      "x": 79,
+      "y": 131,
+      "w": 866,
+      "h": 855
+     },
+     "name": {
+      "x": 236,
+      "y": 1046,
+      "w": 552,
+      "h": 110,
+      "color": "#F2E6CF"
+     },
+     "caption": {
+      "x": 90,
+      "y": 1214,
+      "w": 844,
+      "h": 72,
+      "color": "#E8D9A8"
+     },
+     "year": {
+      "cx": 145,
+      "cy": 1375,
+      "r": 62,
+      "color": "#1B2A3A"
+     }
+    },
+    "reserve": {
+     "window": {
+      "x": 71,
+      "y": 189,
+      "w": 881,
+      "h": 854
+     },
+     "name": {
+      "x": 172,
+      "y": 1108,
+      "w": 680,
+      "h": 104,
+      "color": "#1F3D2F"
+     },
+     "caption": {
+      "x": 140,
+      "y": 1292,
+      "w": 744,
+      "h": 52,
+      "color": "#1F3D2F"
+     },
+     "year": null
+    }
+   },
+   "pack": {
+    "_estimated": true,
+    "label": {
+     "x": 200,
+     "y": 610,
+     "w": 624,
+     "h": 340
+    },
+    "plate": {
+     "x": 290,
+     "y": 1170,
+     "w": 444,
+     "h": 70
+    }
+   }
+  }
+ }
+}

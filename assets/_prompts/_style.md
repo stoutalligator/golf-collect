@@ -69,3 +69,11 @@ Centered, front-facing, straight-on, filling about 88% of the square. The backgr
 ```block NEGATIVE
 Avoid: any text other than what is specified, app names, real golf course logos or trademarks, photorealism, 3D render look, neon or saturated greens, pure white background, people, watermark, signature.
 ```
+
+## Trading card layout (card frames)
+
+Added 2026-12-01 for the course trading cards ([collectibles/cards.md](collectibles/cards.md)). The same layout on every card frame, so the app can draw the course art, name and caption in the same places on every variant.
+
+```block CARD_LAYOUT
+A portrait trading card in a 2:3 ratio (1024 by 1536 pixels), seen straight on, filling the canvas edge to edge. The card's own rounded corners are part of the artwork; outside the corners the background is flat pure magenta (#FF00FF). Layout, identical on every card in this set: a large landscape art window fills the upper part of the card, about 86% of the card's width and 56% of its height, centered horizontally and starting about 6% down from the top, with softly rounded corners. The window is a perfectly flat, solid pure magenta (#FF00FF) empty hole with nothing in it. Directly below the window sits a blank nameplate banner about 11% of the card's height, plain with no lettering. Below that, a thin blank caption band. At the very bottom, a blank strip about 9% of the card's height with a small empty round medallion at its left end (blank, no emblem, no number). No text, numbers, logos, shields, crests or scenery anywhere on the card.
+```
