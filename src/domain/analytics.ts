@@ -72,6 +72,21 @@ export function handicapIndex(differentials: number[]): number | null {
   return Math.round(Math.min(54, index) * 10) / 10;
 }
 
+/**
+ * What went into your index after the round at position `i` of the differentials (oldest first): the window of up to
+ * 20 rounds ending there, how many of the lowest differentials count, and whether this round's differential is one of them.
+ */
+export function handicapWindow(differentials: number[], i: number): { start: number; size: number; use: number; counts: boolean } | null {
+  const start = Math.max(0, i - 19);
+  const window = differentials.slice(start, i + 1);
+  const row = WHS_TABLE[window.length];
+  if (!row || i < 0 || i >= differentials.length) return null;
+  const [use] = row;
+  // The lowest `use` values count; the earlier round wins a tie, as the sort keeps the order of equal values.
+  const order = window.map((v, k) => ({ v, k })).sort((a, b) => a.v - b.v || a.k - b.k).slice(0, use);
+  return { start, size: window.length, use, counts: order.some((o) => o.k === window.length - 1) };
+}
+
 export interface HandicapPoint {
   roundId: string;
   date: string;

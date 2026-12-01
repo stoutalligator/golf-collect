@@ -8,7 +8,7 @@ import { Animated, enterItem, Tap } from '@/components/motion';
 import { RoundRow } from '@/components/round-card';
 import { PremiumMark, PremiumTag, usePremiumGate } from '@/components/premium';
 import { Chips, Empty, Group, SheetScreen, StatStrip } from '@/components/ui';
-import { analytics, handicapHistory, handicapProjection, isFreeStatsRange, pastYears, rangeLabel, rangeWindow, roundsInWindow, trendDelta, type Analytics, type StatsRange } from '@/domain/analytics';
+import { analytics, handicapHistory, handicapProjection, handicapWindow, isFreeStatsRange, pastYears, rangeLabel, rangeWindow, roundsInWindow, trendDelta, type Analytics, type StatsRange } from '@/domain/analytics';
 import { formatToPar, type RoundSummary } from '@/domain/stats';
 import { formatDate, oneDecimal, pct, todayISO } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
@@ -86,8 +86,22 @@ function Overview({ track, range, setRange }: { track: 'course' | 'sim'; range: 
   const diffs = [...data.meData.differentials.entries()].filter(([id]) => scoped.some((s) => s.roundId === id)).map(([, d]) => d);
   const scoreDelta = trendDelta(a.trend.map((t) => t.strokes));
   // Handicap history is free (all your rated rounds); where it's heading is Premium.
-  const hcHistory = handicapHistory([...data.meData.differentials.entries()].map(([roundId, value]) => ({ roundId, value, date: data.roundById(roundId)?.date ?? '' })));
+  const hcDiffs = [...data.meData.differentials.entries()].map(([roundId, value]) => ({ roundId, value, date: data.roundById(roundId)?.date ?? '' }));
+  const hcHistory = handicapHistory(hcDiffs);
   const hcProjection = handicapProjection(hcHistory.map((h) => h.index));
+  // For press-and-drag on the Handicap chart: each point's round, its differential, and what fed the index there.
+  const hcFirst = hcDiffs.findIndex((d) => d.roundId === hcHistory[0]?.roundId);   // the first round that gives an index
+  const hcPoints = hcHistory.map((h, k) => {
+    const i = hcFirst + k;
+    const w = handicapWindow(hcDiffs.map((d) => d.value), i);
+    return {
+      index: h.index,
+      label: formatDate(h.date),
+      detail: nameOf(h.roundId),
+      differential: hcDiffs[i].value,
+      window: w ? { from: Math.max(0, w.start - hcFirst), size: w.size, use: w.use, counts: w.counts } : undefined,
+    };
+  });
 
   return (
     <>
@@ -140,8 +154,8 @@ function Overview({ track, range, setRange }: { track: 'course' | 'sim'; range: 
       />
 
       {track === 'course' && hcHistory.length >= 2 ? (
-        <ChartCard title="Handicap" subtitle={`Index after each rated round · now ${hcHistory[hcHistory.length - 1].index.toFixed(1)}`}>
-          <HandicapChart history={hcHistory.map((h) => h.index)} projection={premium ? hcProjection : null} />
+        <ChartCard title="Handicap" subtitle={`Index after each rated round · press and drag to inspect · now ${hcHistory[hcHistory.length - 1].index.toFixed(1)}`}>
+          <HandicapChart points={hcPoints} projection={premium ? hcProjection : null} />
           {premium ? (
             <Text style={styles.foot}>
               {hcProjection

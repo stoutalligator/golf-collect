@@ -26,17 +26,37 @@ const niceStep = (span: number, ticks: number) => {
 
 // ── Handicap chart ─────────────────────────────────────────────────────────
 
+export interface HandicapChartPoint {
+  /** Your index after this round. */
+  index: number;
+  /** Short x label for the tooltip (e.g. "Nov 22"). */
+  label: string;
+  /** Extra tooltip line (e.g. course name). */
+  detail?: string;
+  /** This round's score differential. */
+  differential?: number;
+  /**
+   * What fed the index at this point (domain `handicapWindow`): where the window of rounds starts on this chart
+   * (`from`, a point number), how many rounds are in it, how many of the lowest count, and whether this round does.
+   */
+  window?: { from: number; size: number; use: number; counts: boolean };
+}
+
 /**
  * Handicap index over time (one point per rated round), and optionally where it's heading: a dashed line to the
  * projected index with a soft band for the likely range (Premium). Lower is better.
+ * The rounds your index uses (the last 20) are shaded. Press and drag to inspect any round: the index after it, its
+ * differential, and whether it counts toward the index at that point.
  */
-export function HandicapChart({ history, projection, height = 150 }: {
-  history: number[];
+export function HandicapChart({ points, projection, height = 150 }: {
+  points: HandicapChartPoint[];
   projection?: { rounds: number; index: number; low: number; high: number } | null;
   height?: number;
 }) {
   const [width, onLayout] = useWidth();
-  if (history.length < 2) return <Text style={styles.emptyChart}>Your index appears after a few rated rounds.</Text>;
+  const [active, setActive] = useState<number | null>(null);
+  if (points.length < 2) return <Text style={styles.emptyChart}>Your index appears after a few rated rounds.</Text>;
+  const history = points.map((p) => p.index);
   const padL = 30;
   const padR = 40;
   const padT = 10;
@@ -57,27 +77,85 @@ export function HandicapChart({ history, projection, height = 150 }: {
   const last = history.length - 1;
   const line = history.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
   const end = projection ? x(span) : 0;
+
+  // The rounds feeding the index being looked at: the one you press, or today's.
+  const focus = active ?? last;
+  const win = points[focus].window;
+  const winFrom = win ? Math.max(0, Math.min(focus, win.from)) : null;
+
+  const pick = (e: GestureResponderEvent) => {
+    const lx = e.nativeEvent.locationX;
+    const i = Math.max(0, Math.min(last, Math.round(((lx - padL) / innerW) * span)));
+    if (i !== active) {
+      haptics.select();
+      setActive(i);
+    }
+  };
+
+  const shown = active;
+  const tipW = 196;
+  const tipLeft = shown === null ? 0 : Math.max(0, Math.min(width - tipW, x(shown) - tipW / 2));
+  const sel = shown === null ? null : points[shown];
+  const tipWindow = sel?.window;
+  const latestWindow = points[last].window;
+
   return (
-    <View onLayout={onLayout} style={{ height }} accessibilityRole="image" accessibilityLabel={`Handicap index ${history[last].toFixed(1)}${projection ? `, heading to about ${projection.index.toFixed(1)} in ${projection.rounds} rounds` : ''}`}>
-      {width > 0 ? (
-        <>
-          <Svg width={width} height={height}>
-            {ticks.map((t) => <Line key={t} x1={padL} x2={width - padR} y1={y(t)} y2={y(t)} stroke={chart.grid} strokeWidth={1} />)}
-            {projection ? (
-              <>
-                <Path d={`M${x(last)} ${y(history[last])} L${end} ${y(projection.high)} L${end} ${y(projection.low)} Z`} fill={chart.muted} opacity={0.22} />
-                <Line x1={x(last)} y1={y(history[last])} x2={end} y2={y(projection.index)} stroke={chart.line} strokeWidth={2} strokeDasharray="5 5" strokeLinecap="round" />
-                <Circle cx={end} cy={y(projection.index)} r={4} fill={colors.creamLight} stroke={chart.line} strokeWidth={2} />
-              </>
+    <View style={{ gap: space.sm }}>
+      <View onLayout={onLayout} style={{ height }} accessibilityRole="image" accessibilityLabel={`Handicap index ${history[last].toFixed(1)}${projection ? `, heading to about ${projection.index.toFixed(1)} in ${projection.rounds} rounds` : ''}. ${points.length} rated rounds; press and drag to inspect.`}>
+        {width > 0 ? (
+          <>
+            <Svg width={width} height={height}>
+              {ticks.map((t) => <Line key={t} x1={padL} x2={width - padR} y1={y(t)} y2={y(t)} stroke={chart.grid} strokeWidth={1} />)}
+              {winFrom !== null ? <Rect x={x(winFrom)} y={padT} width={Math.max(2, x(focus) - x(winFrom))} height={innerH} rx={4} fill={chart.muted} opacity={0.16} /> : null}
+              {projection ? (
+                <>
+                  <Path d={`M${x(last)} ${y(history[last])} L${end} ${y(projection.high)} L${end} ${y(projection.low)} Z`} fill={chart.muted} opacity={0.22} />
+                  <Line x1={x(last)} y1={y(history[last])} x2={end} y2={y(projection.index)} stroke={chart.line} strokeWidth={2} strokeDasharray="5 5" strokeLinecap="round" />
+                  <Circle cx={end} cy={y(projection.index)} r={4} fill={colors.creamLight} stroke={chart.line} strokeWidth={2} />
+                </>
+              ) : null}
+              {shown !== null ? <Line x1={x(shown)} x2={x(shown)} y1={padT} y2={padT + innerH} stroke={colors.inkMuted} strokeWidth={1} /> : null}
+              <Path d={line} stroke={chart.line} strokeWidth={2} fill="none" strokeLinejoin="round" strokeLinecap="round" />
+              <Circle cx={x(last)} cy={y(history[last])} r={4.5} fill={chart.line} stroke={colors.creamLight} strokeWidth={2} />
+              {shown !== null && shown !== last ? <Circle cx={x(shown)} cy={y(history[shown])} r={5} fill={chart.line} stroke={colors.creamLight} strokeWidth={2} /> : null}
+            </Svg>
+            {ticks.map((t) => <Text key={t} style={[styles.tick, { top: y(t) - 7, left: 0, width: padL - 6 }]}>{t.toFixed(t % 1 ? 1 : 0)}</Text>)}
+            <Text style={[styles.endLabel, { top: y(projection ? projection.index : history[last]) - 8, left: width - padR + 6 }]}>
+              {(projection ? projection.index : history[last]).toFixed(1)}
+            </Text>
+            {sel ? (
+              <View pointerEvents="none" style={[styles.tooltip, { left: tipLeft, top: 0, width: tipW }]}>
+                <Text style={styles.tipValue}>Index {sel.index.toFixed(1)}{sel.differential !== undefined ? <Text style={styles.tipAvg}>  ·  differential {sel.differential.toFixed(1)}</Text> : null}</Text>
+                <Text style={styles.tipLabel} numberOfLines={1}>{sel.label}{sel.detail ? ` · ${sel.detail}` : ''}</Text>
+                {tipWindow ? (
+                  <Text style={styles.tipLabel} numberOfLines={1}>
+                    Lowest {tipWindow.use} of {tipWindow.size} · {tipWindow.counts ? 'counts' : 'not counted'}
+                  </Text>
+                ) : null}
+              </View>
             ) : null}
-            <Path d={line} stroke={chart.line} strokeWidth={2} fill="none" strokeLinejoin="round" strokeLinecap="round" />
-            <Circle cx={x(last)} cy={y(history[last])} r={4.5} fill={chart.line} stroke={colors.creamLight} strokeWidth={2} />
-          </Svg>
-          {ticks.map((t) => <Text key={t} style={[styles.tick, { top: y(t) - 7, left: 0, width: padL - 6 }]}>{t.toFixed(t % 1 ? 1 : 0)}</Text>)}
-          <Text style={[styles.endLabel, { top: y(projection ? projection.index : history[last]) - 8, left: width - padR + 6 }]}>
-            {(projection ? projection.index : history[last]).toFixed(1)}
-          </Text>
-        </>
+            <View
+              style={StyleSheet.absoluteFill}
+              onStartShouldSetResponder={() => true}
+              onMoveShouldSetResponder={() => true}
+              onResponderTerminationRequest={() => false}
+              onResponderGrant={pick}
+              onResponderMove={pick}
+              onResponderRelease={() => setActive(null)}
+              onResponderTerminate={() => setActive(null)}
+            />
+          </>
+        ) : null}
+      </View>
+      {latestWindow ? (
+        <View style={styles.legend}>
+          <View style={[styles.legendItem, { flex: 1 }]}>
+            <View style={[styles.legendSwatch, { backgroundColor: chart.muted }]} />
+            <Text style={[styles.legendText, { flex: 1 }]}>
+              {latestWindow.size >= 20 ? 'Last 20 rated rounds' : `Your ${latestWindow.size} rated rounds`} · the lowest {latestWindow.use} count toward your index
+            </Text>
+          </View>
+        </View>
       ) : null}
     </View>
   );
@@ -662,6 +740,7 @@ const styles = themed(() => StyleSheet.create({
   swatch: { width: 10, height: 10, borderRadius: 3 },
   legendDot: { width: 8, height: 8, borderRadius: 4 },
   legendLine: { width: 14, height: 2, borderRadius: 1 },
+  legendSwatch: { width: 14, height: 10, borderRadius: 3, opacity: 0.4 },
   legendText: { ...type.caption, color: colors.inkMuted },
   legendValue: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.ink, fontVariant: ['tabular-nums'] },
   ringValue: { fontFamily: fonts.bodySemibold, fontSize: 18, color: colors.ink },

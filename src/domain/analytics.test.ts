@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import seed from '@/data/seed/courses.ct.json';
 
-import { allowedStatsRange, analytics, DEFAULT_STATS_RANGE, handicapHistory, handicapIndex, handicapProjection, isStatsRange, pastYears, rangeAverage, rangeLabel, recentRounds, roundsInWindow, scoreDifferential, trendDelta } from './analytics';
+import { allowedStatsRange, analytics, DEFAULT_STATS_RANGE, handicapHistory, handicapIndex, handicapProjection, handicapWindow, isStatsRange, pastYears, rangeAverage, rangeLabel, recentRounds, roundsInWindow, scoreDifferential, trendDelta } from './analytics';
 import { summarizeRound } from './stats';
 import type { Course, HoleScore, Round } from './types';
 
@@ -33,6 +33,34 @@ describe('handicap', () => {
   it('uses only the most recent 20 (lowest 8)', () => {
     const diffs = [0, 0, 0, ...Array.from({ length: 20 }, (_, i) => 10 + i)];
     expect(handicapIndex(diffs)).toBe(13.5); // 10..17 → 13.5; the three old zeros drop off
+  });
+});
+
+describe('handicap window', () => {
+  it('needs 3 rounds and grows to a window of 20 with the lowest 8 counting', () => {
+    expect(handicapWindow([10, 12], 1)).toBeNull();
+    expect(handicapWindow([10, 12, 14], 2)).toEqual({ start: 0, size: 3, use: 1, counts: false }); // lowest 1 is the 10
+    const diffs = Array.from({ length: 25 }, (_, i) => 30 - i);   // getting better every round
+    expect(handicapWindow(diffs, 24)).toEqual({ start: 5, size: 20, use: 8, counts: true });  // the newest is the lowest
+    expect(handicapWindow(diffs, 19)).toEqual({ start: 0, size: 20, use: 8, counts: true });
+  });
+
+  it('says whether this round counts toward the index at that point', () => {
+    const diffs = [10, 12, 14, 9, 11, 13];            // lowest 2 of 6 count: 9 and 10
+    expect(handicapWindow(diffs, 3)?.counts).toBe(true);   // the 9
+    expect(handicapWindow(diffs, 5)?.counts).toBe(false);  // the 13
+    expect(handicapWindow(diffs, 0)).toBeNull();
+  });
+
+  it('a round counts exactly when it is among the lowest in its window', () => {
+    const diffs = [14, 9, 18, 11, 7, 16, 12, 10, 13, 8, 15, 6, 17, 19, 5, 20, 9.4, 11.4, 12.4, 8.4, 7.4, 10.4, 4.4, 21];
+    for (let i = 2; i < diffs.length; i++) {
+      const w = handicapWindow(diffs, i)!;
+      const inWindow = diffs.slice(w.start, i + 1);
+      const threshold = [...inWindow].sort((a, b) => a - b)[w.use - 1];   // the highest differential that still counts
+      expect(w.size).toBe(inWindow.length);
+      expect(w.counts, `round ${i}`).toBe(diffs[i] <= threshold);          // no ties in this data
+    }
   });
 });
 
