@@ -55,6 +55,7 @@ export async function mapCoverage(db) {
       map: !!s.map,
       reason: s.map ? null : s.reason ?? 'not mapped',
       detail: s.map ? null : s.detail ?? null,
+      hint: s.map ? null : s.hint ?? null,
       checked: s.checked ?? null,
       players: p?.players.size ?? 0,
       rounds: p?.rounds ?? 0,

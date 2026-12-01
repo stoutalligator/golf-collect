@@ -152,9 +152,15 @@ async function buildState(state) {
     return { course };
   });
 
-  const courses = [...curated, ...results.flatMap((r) => (r.course ? [r.course] : []))].sort((a, b) => a.name.localeCompare(b.name));
+  // A course whose data hasn't changed keeps its previous entry, so its "checked" date says when it last changed rather
+  // than when the state was last rebuilt (rebuilding for one course doesn't re-date the other few hundred).
+  const outFile = join(outDir, `${state.toLowerCase()}.json`);
+  const previous = new Map(existsSync(outFile) ? JSON.parse(readFileSync(outFile, 'utf8')).courses.map((c) => [c.id, c]) : []);
+  const undated = (c) => JSON.stringify(c, (k, v) => (k === 'checked' ? undefined : v));
+  const keep = (c) => (previous.has(c.id) && undated(previous.get(c.id)) === undated(c) ? previous.get(c.id) : c);
+  const courses = [...curated, ...results.flatMap((r) => (r.course ? [keep(r.course)] : []))].sort((a, b) => a.name.localeCompare(b.name));
   const excluded = results.flatMap((r) => (r.excluded ? [r.excluded] : [])).sort((a, b) => a.reason.localeCompare(b.reason) || a.name.localeCompare(b.name));
-  writeFileSync(join(outDir, `${state.toLowerCase()}.json`), JSON.stringify({ _attribution: ATTRIBUTION, generated: today, state, courses }, null, 2) + '\n');
+  writeFileSync(outFile, JSON.stringify({ _attribution: ATTRIBUTION, generated: today, state, courses }, null, 2) + '\n');
   writeFileSync(join(outDir, `${state.toLowerCase()}.excluded.json`), JSON.stringify({ generated: today, state, excluded }, null, 2) + '\n');
 
   const reasons = new Map();

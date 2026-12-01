@@ -325,8 +325,37 @@
     details.howto summary h2 { margin: 4px 0 0; font: 600 20px/1.2 "Playfair Display", serif; color: var(--fairway); }
     details.howto summary svg.icon { transition: transform .2s ease; color: var(--ink-muted); }
     details.howto[open] summary svg.icon { transform: rotate(90deg); }
-    details.howto ol { margin: 16px 0 0; padding-left: 20px; display: grid; gap: 10px; }
-    details.howto li::marker { color: var(--gold); font-weight: 700; }
+    .callout {
+      display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; padding: 9px 12px; border-radius: 12px;
+      background: var(--paper); color: var(--ink); font-size: 13px; line-height: 1.45;
+    }
+    .callout svg.icon { width: 16px; height: 16px; flex: 0 0 auto; margin-top: 1px; color: var(--gold); }
+
+    /* How to map */
+    .howto { line-height: 1.55; }
+    .howto .lede { color: var(--ink-muted); margin: 14px 0 0; }
+    .howto h3 {
+      display: flex; align-items: center; gap: 10px; margin: 24px 0 8px;
+      font: 600 17px/1.3 "Playfair Display", serif; color: var(--fairway);
+    }
+    .howto h3 b {
+      width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center; flex: 0 0 auto;
+      background: var(--gold-soft); color: var(--ink); font: 700 12px/1 Inter, sans-serif;
+    }
+    .howto p { margin: 0 0 8px; }
+    .howto a { color: var(--fairway); font-weight: 600; }
+    .howto ul { margin: 0 0 8px; padding-left: 20px; display: grid; gap: 6px; }
+    .howto li::marker { color: var(--gold); }
+    .tags { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0; margin: 8px 0; border-radius: 12px; background: var(--paper); padding: 4px 0; }
+    .tags > * { padding: 8px 14px; border-top: 1px solid var(--hairline); }
+    .tags > :nth-child(-n+2) { border-top: 0; }
+    .tags > span { color: var(--ink-muted); font-size: 14px; }
+    .tags code, .fixes code { background: var(--raised); }
+    .warn { display: flex; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--gold-soft); margin: 8px 0; font-size: 14px; }
+    .warn svg.icon { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; }
+    .fixes { display: grid; gap: 10px; margin: 8px 0 0; }
+    .fixes > div { padding: 12px 14px; border-radius: 12px; background: var(--paper); font-size: 14px; }
+    .fixes .badge { margin-bottom: 6px; }
     code { font: 500 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--paper); padding: 2px 6px; border-radius: 6px; }
 
     .loading { display: flex; align-items: center; gap: 10px; color: var(--ink-muted); padding: 20px 4px; }
@@ -394,6 +423,20 @@
 
   <!-- ── Course heroes ─────────────────────────────────────────── -->
   <form id="panel-heroes" role="tabpanel" aria-labelledby="tab-heroes">
+    <section class="card rise">
+      <div class="card-head">
+        <div>
+          <span class="label">Before you start</span>
+          <h2>Make the painting</h2>
+        </div>
+        <a class="pill" href="assets/course-hero-from-photo.md" download="course-hero-from-photo.md">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m8 11 4 4 4-4"/><path d="M6 19h12"/></svg>
+          Download guide
+        </a>
+      </div>
+      <p class="hint" style="margin-top: 0">Give the guide to ChatGPT (or any image tool) with a photo of a hole on the course. It turns the photo into a painting in our style at 1290 × 860, ready to upload below.</p>
+    </section>
+
     <section class="card rise">
       <div class="card-head">
         <div>
@@ -507,7 +550,7 @@
       </section>
 
       <section class="card rise">
-        <details class="howto">
+        <details class="howto" open>
           <summary>
             <div>
               <span class="label">Help us help you</span>
@@ -515,13 +558,54 @@
             </div>
             <svg class="icon" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg>
           </summary>
-          <ol>
-            <li><b>Edit in OpenStreetMap</b> opens the course in the iD editor (sign in or make a free account). Trace from the satellite imagery inside the editor, or your own GPS on the course. Never copy from Google Maps, the course website, yardage books or scorecards.</li>
-            <li>Draw each hole as a line from the tee to the middle of the green, following the dogleg. Tag it <code>golf=hole</code>, <code>ref=</code> the hole number and <code>par=</code>. This is what most courses are missing.</li>
-            <li>Then the shapes: <code>golf=green</code>, <code>golf=tee</code>, <code>golf=fairway</code>, <code>golf=bunker</code>, and water as <code>natural=water</code> with <code>golf=water_hazard</code>.</li>
-            <li>Number holes exactly as on the scorecard. A hole whose line is far shorter or longer than its card yardage is rejected.</li>
-            <li>Save with a short comment. The map shows up here and in the app after the next map build.</li>
-          </ol>
+          <p class="lede">Hole maps come from OpenStreetMap, the free map anyone can edit. A course gets a map in the app once every hole has a line there, numbered the way the scorecard numbers it. A full course takes 30–60 minutes; fixing a few holes takes minutes.</p>
+
+          <h3><b>1</b>Before you start</h3>
+          <ul>
+            <li>Make a free account at <a href="https://www.openstreetmap.org/user/new" target="_blank" rel="noopener">openstreetmap.org</a>.</li>
+            <li>Have the course's <b>official scorecard</b> open (its website, or a photo of the card). You need it for hole numbers and pars.</li>
+          </ul>
+          <div class="warn">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19L12 4Z"/><path d="M12 10v4"/><path d="M12 17.2v.1"/></svg>
+            <span>Trace only from the satellite imagery inside the editor, or your own GPS on the course. Never copy shapes from Google Maps, the course website, yardage books or other apps: they're copyrighted, and OpenStreetMap deletes copied edits. Use the scorecard for numbers only.</span>
+          </div>
+
+          <h3><b>2</b>Open the course</h3>
+          <p>Find it in the list above and tap <b>Edit in OSM</b>. It opens the iD editor in your browser, zoomed to the course. Hover over existing lines first: some holes may already be there.</p>
+
+          <h3><b>3</b>Draw a line for every hole</h3>
+          <p>This is what most courses are missing. For each hole, draw a <b>line</b> from the back tee to the middle of the green, with a bend at the dogleg. Then add these tags (in iD: "Text view" in the tag editor):</p>
+          <div class="tags">
+            <code>golf=hole</code><span>It's a golf hole</span>
+            <code>ref=7</code><span>The hole number, exactly as on the scorecard</span>
+            <code>par=4</code><span>The hole's par</span>
+            <code>handicap=3</code><span>Stroke index (optional)</span>
+          </div>
+          <p>Draw all of them: a course with any hole missing doesn't get a map.</p>
+
+          <h3><b>4</b>Check the numbering</h3>
+          <p>Each line should be about as long as the hole's yardage on the card. We reject a line under 0.65× or over 1.5× its card yardage, because that usually means the holes are numbered wrong. The most common mistake: <b>the nines swapped</b>, so the line tagged 1 is really hole 10. If the first tee is next to the clubhouse, that's usually hole 1, but go by the scorecard.</p>
+
+          <h3><b>5</b>Add the shapes (worth it)</h3>
+          <p>Draw these as closed areas. Greens matter most: they give front, middle and back distances.</p>
+          <div class="tags">
+            <code>golf=green</code><span>Green</span>
+            <code>golf=tee</code><span>Tee box</span>
+            <code>golf=fairway</code><span>Fairway</span>
+            <code>golf=bunker</code><span>Sand bunker</span>
+            <code>natural=water</code><span>Water, plus <code>golf=water_hazard</code> or <code>golf=lateral_water_hazard</code></span>
+          </div>
+
+          <h3><b>6</b>Save</h3>
+          <p>Tap <b>Save</b> with a short comment, like "Map holes 1–18 at Example Golf Club from Esri imagery". The course shows here as mapped, and in the app, after our next map build. New edits can take a few days to reach us.</p>
+
+          <h3>What the status on a course means</h3>
+          <div class="fixes">
+            <div><span class="badge todo">No holes mapped</span><br>No hole lines yet. Draw them all (step 3).</div>
+            <div><span class="badge todo">Holes missing</span><br>Some holes have no line, or a line has no <code>ref</code>. Add the holes listed.</div>
+            <div><span class="badge todo">Lines disagree with card</span><br>A line is far longer or shorter than the card says. Check the numbering against the scorecard (step 4). If OpenStreetMap is right and our card is wrong, report it in the app ("Something off? Report it").</div>
+            <div><span class="badge todo">Nines swapped</span><br>Every line fits the card's hole nine numbers away. If the official card agrees with ours, change each <code>ref</code> in OpenStreetMap (1↔10, 2↔11 … 9↔18). If the official card agrees with OpenStreetMap, our card is wrong: report it.</div>
+          </div>
         </details>
       </section>
     </div>
@@ -561,6 +645,7 @@
     check: '<path d="m5.5 12.5 4 4 9-9"/>',
     flag: '<path d="M6 21V4"/><path d="M6 4.5h10.5l-2.5 3.5 2.5 3.5H6"/>',
     chevron: '<path d="m9.5 6 6 6-6 6"/>',
+    swap: '<path d="M4 8h14"/><path d="m15 5 3 3-3 3"/><path d="M20 16H6"/><path d="m9 13-3 3 3 3"/>',
     users: '<circle cx="9" cy="8" r="3.5"/><path d="M3 19.5c.8-3 3.2-4.5 6-4.5s5.2 1.5 6 4.5"/><path d="M15.5 14.8c2.4.2 4.3 1.6 5 4.2"/><path d="M15 4.8a3.3 3.3 0 0 1 0 6.4"/>',
     chart: '<path d="M5 20V13"/><path d="M10 20V8"/><path d="M15 20v-9"/><path d="M20 20V5"/>',
     pin: '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>',
@@ -807,6 +892,7 @@
           <div class="name">${esc(c.name)}</div>
           <div class="town">${esc(town(c))}</div>
           <div class="why">${status}${played}${detail ? `<span class="detail">${esc(detail)}</span>` : ''}</div>
+          ${c.hint ? `<div class="callout">${icon('swap')}<span>${esc(c.hint)}</span></div>` : ''}
         </div>
         ${link ? `<a class="pill ${c.map ? 'quiet' : ''}" href="${link}" target="_blank" rel="noopener">${c.map ? 'View in OSM' : 'Edit in OSM'}${icon('chevron')}</a>` : ''}
       </div>`;

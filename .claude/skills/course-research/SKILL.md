@@ -16,6 +16,15 @@ Greens Keeper only ships **researched** course facts. Every number traces to a s
 - **Licensing:** OpenGolfAPI data is © OpenStreetMap contributors, ODbL 1.0. Keep the attribution and source entries intact; ODbL share-alike applies if we publish a derived database (open question in `docs/product-vision.md`).
 - **Don't hand-edit** `src/data/seed/courses.ct.json`. Change the research config and rebuild.
 
+## The process
+
+**[docs/course-data.md](../../../docs/course-data.md) sets the rules; follow it.** In short:
+
+- **Trust order for the card:** the course's own website/scorecard → GolfPass → OpenGolfAPI/OpenStreetMap. OpenStreetMap is the only source for hole maps, but last for card data.
+- **One better source is the standard.** Check the course's website. If it has a card, use it (`official`); if not, GolfPass (`cross-checked`). Don't require every source to agree.
+- **Improve as we go.** Look at a course when a player reports it, something looks wrong, or we're featuring it. No sweeps re-validating data nobody questioned.
+- **Override only what you checked**, and record the source, date and what differed.
+
 ## Where things live
 
 | File | Role |
@@ -51,7 +60,7 @@ Greens Keeper only ships **researched** course facts. Every number traces to a s
 
 4. **Build and read the checks:** `node scripts/courses/build-ct-seed.mjs` (add `--refresh` to re-fetch). The script fails on: not 18 holes, stroke index not exactly 1-18, par outside 3-6. When a tee has a yardage for every hole it uses them and derives the total (a different listed total is noted). Read every note it prints for the course.
 
-5. **Cross-check against a second, independent source.** In order of preference: the course's **official scorecard** (site or PDF/image), then a **GolfPass** scorecard page, then another reputable scorecard listing. Compare:
+5. **Check the course's website**, and if it has no card, a **GolfPass** scorecard page. One of them is enough (see "Which source wins"). Compare what it shows:
    - par for every hole and stroke index for every hole,
    - hole yardages for at least two tees,
    - rating and slope for each tee and gender.
@@ -73,7 +82,9 @@ Greens Keeper only ships **researched** course facts. Every number traces to a s
      }
    }
    ```
-   If sources conflict and there's no official card, keep OpenGolfAPI's values, leave the course `single-source`, and write the disagreement in a note. Watch for **renovated or rerouted layouts**: an older card can disagree for good reason, so prefer the newest dated source and say which layout you used.
+   An override may give only the part it corrects (e.g. just `handicap`, or `par` + `handicap`); what it leaves out (tees, yardages) stays as OpenGolfAPI lists it. Give a re-verified entry its own `"checked": "YYYY-MM-DD"`. After rebuilding the curated seed, rebuild the state file (`build-seed.mjs --state XX`; unchanged courses keep their dates), then `npm run db:import-courses -- --state XX`.
+
+   If there's no official card, use GolfPass's values over OpenGolfAPI's, and write the disagreement in a note. Watch for **renovated or rerouted layouts**: an older card can disagree for good reason, so prefer the newest dated source and say which layout you used.
 
 7. **Access type** (`public`, `municipal`, `semi-private`, `private`). OpenGolfAPI's `type` is often wrong. Confirm it on the official site (membership-only language means private, town or city ownership means municipal) and record it:
    ```json
@@ -92,8 +103,8 @@ Greens Keeper only ships **researched** course facts. Every number traces to a s
 ## Verification levels
 
 - **official**: matches the course's own published scorecard (override applied or verified against it).
-- **cross-checked**: two independent sources agree on the matched fields.
-- **single-source**: OpenGolfAPI only, and all automated checks pass. Fine for the mock; needs a cross-check before public release.
+- **cross-checked**: checked against GolfPass (the course publishes no card).
+- **single-source**: OpenGolfAPI only, and all automated checks pass. The normal state for bulk courses until there's a reason to look (see the process).
 
 ## Report back
 

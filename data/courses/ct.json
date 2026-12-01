@@ -1,6 +1,6 @@
 {
   "_attribution": "© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution",
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "state": "CT",
   "courses": [
     {
@@ -11558,6 +11558,7 @@
       "name": "Gillette Ridge",
       "city": "Bloomfield",
       "state": "CT",
+      "county": "Hartford",
       "region": "new-england",
       "access": "public",
       "location": {
@@ -11572,7 +11573,7 @@
         {
           "number": 1,
           "par": 4,
-          "handicap": 16
+          "handicap": 18
         },
         {
           "number": 2,
@@ -11582,22 +11583,22 @@
         {
           "number": 3,
           "par": 4,
-          "handicap": 8
+          "handicap": 6
         },
         {
           "number": 4,
           "par": 3,
-          "handicap": 6
+          "handicap": 12
         },
         {
           "number": 5,
           "par": 4,
-          "handicap": 12
+          "handicap": 10
         },
         {
           "number": 6,
           "par": 4,
-          "handicap": 18
+          "handicap": 8
         },
         {
           "number": 7,
@@ -11607,22 +11608,22 @@
         {
           "number": 8,
           "par": 3,
-          "handicap": 14
+          "handicap": 16
         },
         {
           "number": 9,
           "par": 4,
-          "handicap": 10
+          "handicap": 14
         },
         {
           "number": 10,
           "par": 4,
-          "handicap": 7
+          "handicap": 11
         },
         {
           "number": 11,
           "par": 3,
-          "handicap": 5
+          "handicap": 7
         },
         {
           "number": 12,
@@ -11647,7 +11648,7 @@
         {
           "number": 16,
           "par": 4,
-          "handicap": 11
+          "handicap": 5
         },
         {
           "number": 17,
@@ -11791,17 +11792,28 @@
         }
       ],
       "verification": {
-        "status": "single-source",
+        "status": "official",
         "sources": [
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/83d0188c-75b1-4bf9-81d2-b584e64125e0",
-            "checked": "2026-11-30",
+            "checked": "2026-12-01",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          },
+          {
+            "name": "Gillette Ridge official course layout (gilletteridgegolf.com/layout, par and handicap per hole)",
+            "url": "https://www.gilletteridgegolf.com/layout/",
+            "checked": "2026-12-01"
+          },
+          {
+            "name": "GolfPass scorecard",
+            "url": "https://www.golfpass.com/courses/22681-gillette-ridge/scorecard-and-layout",
+            "checked": "2026-12-01"
           }
         ],
         "notes": [
-          "Access type from the OpenGolfAPI listing; not yet confirmed."
+          "OpenGolfAPI stroke index (16 4 8 6 12 18 2 14 10 / 7 5 9 17 15 13 11 3 1) disagreed with the club, which lists 18 4 6 12 10 8 2 16 14 / 11 7 9 17 15 13 5 3 1; GolfPass agrees with the club, so the club's index is used. Par and hole order match all sources. Tees and yardages are from OpenGolfAPI and match GolfPass hole by hole; the official site's scorecard is an image and has no yardage text. OpenStreetMap hole lines number the nines the other way round (checked 2026-12-01).",
+          "Cross-checked: par, stroke index (same as the official layout page), Black, Blue, White & Green hole yardages."
         ]
       }
     },

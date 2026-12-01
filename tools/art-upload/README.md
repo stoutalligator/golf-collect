@@ -12,6 +12,8 @@ A passcode-protected page for the team, deployed as its own Vercel project. Two 
 | `POST /api/upload` | Multipart form with `courseId`, optional `credit`, and `image` |
 | `GET /api/maps` | Hole map coverage: `_status.json` from the `hole-maps` bucket (published by `scripts/courses/build-hole-maps.mjs --upload`), course locations, and play counts (test accounts left out) |
 
+The Course heroes tab links to `assets/course-hero-from-photo.md` for download: a copy of [docs/brand/course-hero-from-photo.md](../../docs/brand/course-hero-from-photo.md) (the instructions you give an image model with a photo). After editing the original, copy it here again (`cp docs/brand/course-hero-from-photo.md tools/art-upload/assets/`).
+
 Every API route needs the passcode in the `x-passcode` header. Shared logic is in `lib/` (`hero.js` follows `scripts/art/upload-hero.mjs`).
 
 The map coverage updates whenever the map build runs with `--upload`; nothing to deploy.

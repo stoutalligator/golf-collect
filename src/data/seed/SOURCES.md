@@ -14,8 +14,10 @@
 ## Verification levels
 
 - **official**: matches the course's own published scorecard.
-- **cross-checked**: two independent sources agree.
-- **single-source**: OpenGolfAPI only, and all automated checks pass. Good enough for the mock; verify before any public release.
+- **cross-checked**: checked against GolfPass (the course publishes no card).
+- **single-source**: OpenGolfAPI only, and all automated checks pass.
+
+How we gather and fix course data: [docs/course-data.md](../../../docs/course-data.md).
 
 ## Licensing note
 
@@ -55,6 +57,7 @@ ODbL requires **attribution** ("© OpenStreetMap contributors (ODbL 1.0) via Ope
 | Heritage Country Club (MA) | Charlton | Worcester | semi-private (unconfirmed) | 71 | **official** | 4 (3) | Black, Gold and Blue hole yardages and all ratings from the official scorecard image. Ladies back nine printed 2,765 but holes as read sum to 2,745, so Ladies keeps its 5,415 total only. Ladies' par is 72 (9 is a par 5); men's pars stored. Black has no rating. |
 | The Ranch Golf Club (MA) | Southwick | Hampden | public (unconfirmed) | 72 | **official** | 8 (8) | OpenGolfAPI's four tees had mislabelled hole rows; whole card from the 2026 official scorecard (Championship to Maple, men's ratings for all, women's for Oak/Broadleaf/Maple). GolfPass grid matches. Rounds on the old White tee moved to Hardwood (2026-11-30). |
 | Grassmere Country Club | Enfield | Hartford | public | 35 (9 holes) | **cross-checked** | 2 (2) | OpenGolfAPI's hole yardages match GolfPass exactly; its tee totals (3,070 / 2,673) don't, so totals follow the holes (2,870 / 2,333). No ratings (OpenGolfAPI slopes only; GolfPass ratings conflict and don't say 9 or 18 holes). GolfPass's Blue/Gold/Silver tees not added from one source. |
+| Gillette Ridge | Bloomfield | Hartford | public (unconfirmed) | 72 | **official** | 4 (4) | Stroke index from the club's layout page (2026-12-01); OpenGolfAPI's differed on 16 holes, and GolfPass agrees with the club. Par and hole order match every source. Tees, hole yardages and ratings from OpenGolfAPI, which match GolfPass hole by hole. OpenStreetMap hole lines have the nines swapped (their 1 is the card's 10). |
 | Fox Run Golf Club (VT) | Ludlow | Windsor | public | 70 | **cross-checked** | 4 (2) | Black and White hole yardages from OpenGolfAPI match the club's course page (its hole 13 repeats hole 11; OpenGolfAPI's used); they sum to 6,540 / 5,838 vs the listed 6,400 / 5,726. Green and Gold totals only. Ratings from OpenGolfAPI. Built from `scripts/courses/vt-courses.json` with `--state VT`. |
 
 ### Extra sources
@@ -78,3 +81,4 @@ ODbL requires **attribution** ("© OpenStreetMap contributors (ODbL 1.0) via Ope
 - **The Ranch Golf Club (MA)**: [official 2026 scorecard (images)](https://www.theranchgolfclub.com/golf-course/course-information) · [GolfPass scorecard](https://www.golfpass.com/courses/20381-the-ranch-golf-club/scorecard-and-layout)
 - **Grassmere Country Club**: [GolfPass scorecard](https://www.golfpass.com/travel-advisor/courses/4343-grassmere-country-club/scorecard-and-layout)
 - **Fox Run Golf Club (VT)**: [Fox Run course page](https://www.foxrungolfclubvt.com/the-course)
+- **Gillette Ridge**: [official course layout (par and handicap per hole)](https://www.gilletteridgegolf.com/layout/) · [GolfPass scorecard](https://www.golfpass.com/courses/22681-gillette-ridge/scorecard-and-layout)

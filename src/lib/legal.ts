@@ -9,7 +9,7 @@ export const appName = (): string => Constants.expoConfig?.name ?? 'This app';
 
 /** Who runs the app and how to reach them. Shown at the end of both documents. */
 export const LEGAL = {
-  updated: 'November 30, 2026',
+  updated: 'December 1, 2026',
   /** Contact for privacy questions and data requests. */
   contact: '',
   /** State whose law governs the terms. */
@@ -33,7 +33,7 @@ export function privacyPolicy(name = appName()): LegalSection[] {
       heading: 'What we collect',
       paragraphs: [
         'Account: your email address and a password (stored only as a secure hash by our sign-in provider).',
-        'Profile: your name, username, home course and, if you add one, a profile photo.',
+        'Profile: your name, username and home course.',
         'Golf: the rounds you log or that others log with you (course, tees, date, hole scores and any stats you enter, such as putts, fairways and greens), side matches, the leagues and events you join or run, your saved courses, friends and friend requests, and the comments and reactions you post.',
         'Notifications: if you turn notifications on, a push token for your phone so we can send friend requests, invites, comments and tee-time reminders.',
       ],
@@ -42,15 +42,14 @@ export function privacyPolicy(name = appName()): LegalSection[] {
       heading: 'What we don’t collect',
       paragraphs: [
         'Location: if you allow it, the app uses your phone’s location only on the phone, to sort courses near you. It isn’t sent to us or stored.',
-        'Photos: the app only sees the one photo you choose for your profile.',
+        'Photos: the app doesn’t access your photos or camera.',
         'We don’t collect contacts, advertising identifiers, or browsing activity, and we don’t track you across other apps or websites.',
       ],
     },
     {
       heading: 'Who can see it',
       paragraphs: [
-        'Your friends and the people you play with (tagged on a round, in the same group, league or event) can see your name, username, profile photo, the rounds you share with them, and your comments and reactions. Anyone signed in can find you by username to send a friend request.',
-        'Profile photos are stored so the app can show them in feeds and on scorecards; anyone with a photo’s web address can view it.',
+        'Your friends and the people you play with (tagged on a round, in the same group, league or event) can see your name, username, the rounds you share with them, and your comments and reactions. Anyone signed in can find you by username to send a friend request.',
         'Scrambles and rounds you’re tagged on appear for everyone on that card.',
       ],
     },

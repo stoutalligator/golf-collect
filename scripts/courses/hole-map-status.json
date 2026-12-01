@@ -706,7 +706,8 @@
   "state": "ny",
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#3 546 vs 174; #4 166 vs 472; #6 340 vs 203; #8 143 vs 437; #12 174 vs 547; #13 469 vs 159; #15 213 vs 345; #17 439 vs 133)",
-  "checked": "2026-11-30"
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-01"
  },
  "beaver-meadow-golf-club": {
   "name": "Beaver Meadow Golf Club",
@@ -1174,7 +1175,8 @@
   "state": "ny",
   "reason": "some holes missing",
   "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
-  "checked": "2026-11-30"
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-01"
  },
  "blue-hill-country-club": {
   "name": "Blue Hill Country Club",
@@ -3122,7 +3124,8 @@
   "state": "ct",
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#3 174 vs 435; #4 328 vs 542; #5 367 vs 191; #7 224 vs 437; #8 327 vs 217; #12 422 vs 183; #14 157 vs 374; #16 388 vs 228; #17 206 vs 330)",
-  "checked": "2026-11-30"
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-01"
  },
  "crestmont-country-club": {
   "name": "Crestmont Country Club",
@@ -3195,7 +3198,8 @@
   "state": "ma",
   "reason": "some holes missing",
   "detail": "holes without a line: 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18",
-  "checked": "2026-11-30"
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-01"
  },
  "crosswinds-golf-club-zaharias-jones": {
   "name": "Crosswinds Golf Club Zaharias Jones",
@@ -4197,7 +4201,8 @@
   "state": "ma",
   "reason": "some holes missing",
   "detail": "holes without a line: 1, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
-  "checked": "2026-11-30"
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-01"
  },
  "far-corner-golf-hawk-fox-course": {
   "name": "Far Corner Golf Hawk Fox Course",
@@ -4250,6 +4255,7 @@
   "state": "nj",
   "reason": "some holes missing",
   "detail": "holes without a line: 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17",
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
   "checked": "2026-12-01"
  },
  "farmstead-golf-country-club-valleyview-lakeview-course": {
@@ -4778,7 +4784,8 @@
   "state": "ct",
   "reason": "some holes missing",
   "detail": "holes without a line: 6, 11, 12, 13, 17",
-  "checked": "2026-11-30"
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-01"
  },
  "glastonbury-hills-country-club": {
   "name": "Glastonbury Hills Country Club",
@@ -6179,6 +6186,7 @@
   "state": "pa",
   "reason": "some holes missing",
   "detail": "holes without a line: 1, 2, 3, 7, 8, 9, 10, 11, 12, 13, 16, 17, 18",
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
   "checked": "2026-12-01"
  },
  "huntingdon-valley-country-club-flynn-centennial-course": {
@@ -6458,7 +6466,8 @@
   "state": "ny",
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#2 114 vs 441; #4 378 vs 146; #7 308 vs 539; #9 505 vs 300; #11 437 vs 116; #13 141 vs 380; #16 514 vs 316; #18 291 vs 506)",
-  "checked": "2026-11-30"
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-01"
  },
  "irwin-country-club": {
   "name": "Irwin Country Club",
@@ -7122,7 +7131,8 @@
   "state": "ny",
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#7 155 vs 397; #16 404 vs 166)",
-  "checked": "2026-11-30"
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-01"
  },
  "latrobe-country-club": {
   "name": "Latrobe Country Club",
@@ -9568,7 +9578,8 @@
   "state": "ny",
   "reason": "some holes missing",
   "detail": "holes without a line: 1",
-  "checked": "2026-11-30"
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-01"
  },
  "paramus-golf-course": {
   "name": "Paramus Golf Course",
@@ -10468,7 +10479,8 @@
   "state": "ny",
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#3 179 vs 395; #5 395 vs 165; #6 209 vs 325; #7 535 vs 150; #12 357 vs 185; #14 174 vs 400; #15 325 vs 195; #16 154 vs 525)",
-  "checked": "2026-11-30"
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-01"
  },
  "putting-course": {
   "name": "Putting Course",
@@ -11269,7 +11281,8 @@
   "state": "ny",
   "reason": "some holes missing",
   "detail": "holes without a line: 3, 4, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18",
-  "checked": "2026-11-30"
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-01"
  },
  "rothland-golf-course-red-white-course": {
   "name": "Rothland Golf Course (Red White Course)",
@@ -11802,7 +11815,8 @@
   "state": "ny",
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#2 157 vs 630; #3 481 vs 208; #4 195 vs 440; #7 215 vs 342; #9 578 vs 152; #11 602 vs 162; #12 201 vs 500; #13 435 vs 192; #14 355 vs 584; #16 339 vs 216; #18 151 vs 572)",
-  "checked": "2026-11-30"
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-01"
  },
  "settlers-crossing-golf-course": {
   "name": "Settlers Crossing Golf Course",
@@ -12290,7 +12304,8 @@
   "state": "ny",
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#3 366 vs 190; #4 130 vs 368; #5 328 vs 598; #12 201 vs 388; #13 344 vs 141; #14 544 vs 337; #15 306 vs 498)",
-  "checked": "2026-11-30"
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-01"
  },
  "somerset-hills-country-club": {
   "name": "Somerset Hills Country Club",
@@ -12937,7 +12952,8 @@
   "state": "vt",
   "reason": "some holes missing",
   "detail": "holes without a line: 5, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18",
-  "checked": "2026-11-30"
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-01"
  },
  "strawberry-ridge-golf-course": {
   "name": "Strawberry Ridge Golf Course",
@@ -13736,7 +13752,8 @@
   "state": "ny",
   "reason": "some holes missing",
   "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 18",
-  "checked": "2026-11-30"
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-01"
  },
  "timber-point-country-club-red-blue-course": {
   "name": "Timber Point Country Club (Red Blue Course)",
@@ -14243,6 +14260,7 @@
   "state": "nj",
   "reason": "some holes missing",
   "detail": "holes without a line: 1, 2, 5, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18",
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
   "checked": "2026-12-01"
  },
  "union-vale-the-links-course": {
@@ -14262,6 +14280,7 @@
   "state": "nj",
   "reason": "some holes missing",
   "detail": "holes without a line: 5, 6, 10, 11, 12, 13, 14, 15, 16, 17",
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
   "checked": "2026-12-01"
  },
  "upper-montclair-country-club-the-south-east-course": {
@@ -15580,6 +15599,7 @@
   "state": "pa",
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#2 191 vs 461; #5 358 vs 190; #6 182 vs 347; #8 377 vs 218; #11 461 vs 194; #14 188 vs 362; #15 342 vs 188; #17 219 vs 378)",
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
   "checked": "2026-12-01"
  },
  "wyndhurst-manor-club-the-golf-club-course": {

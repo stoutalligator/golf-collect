@@ -91,7 +91,7 @@ Some holes have no line in OpenStreetMap, and we only show complete maps. Fix: a
 - D Fairchild Wheeler Golf Course (Black Course): 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
 - Fairview Country Club: 1, 7, 11, 14
 - Farmingbury Hills Golf Club: 1, 2, 3, 4, 6
-- Gillette Ridge: 6, 11, 12, 13, 17
+- Gillette Ridge: 6, 11, 12, 13, 17. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
 - Green Woods Country Club: 1, 2, 3, 4, 6, 7, 8, 9
 - Griffith E Harris Golf Course: 2, 3, 4, 5, 6, 7, 8
 - Highland Golf Club: 1, 4, 5, 7
@@ -127,7 +127,7 @@ At least one hole line is under 0.65× or over 1.5× the card's yardage for that
 
 - Airways Golf Course: #13 91 vs 160
 - Alling Memorial Golf Course: #4 198 vs 495
-- Crestbrook Park Golf Course: #3 174 vs 435; #4 328 vs 542; #5 367 vs 191; #7 224 vs 437; #8 327 vs 217; #12 422 vs 183; #14 157 vs 374; #16 388 vs 228; #17 206 vs 330
+- Crestbrook Park Golf Course: #3 174 vs 435; #4 328 vs 542; #5 367 vs 191; #7 224 vs 437; #8 327 vs 217; #12 422 vs 183; #14 157 vs 374; #16 388 vs 228; #17 206 vs 330. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
 - E Gaynor Brennan Golf Course: #1 354 vs 152; #2 376 vs 213; #4 446 vs 278; #8 341 vs 159; #9 105 vs 45; #11 318 vs 206; #14 388 vs 160; #15 171 vs 112; #17 427 vs 130; #18 313 vs 176
 - Gainfield Farms Golf Course: #8 321 vs 127
 - Pomperaug Golf Club: #5 387 vs 171; #7 156 vs 388
@@ -250,11 +250,11 @@ Some holes have no line in OpenStreetMap, and we only show complete maps. Fix: a
 - Country Club Of New Bedford: 7, 8, 9, 10, 11, 12
 - Crestview Country Club: 10, 11, 18
 - Crosswinds Golf Club: 10, 11, 12, 13, 15, 17, 18
-- Crosswinds Golf Club Ouimet Zaharias: 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18
+- Crosswinds Golf Club Ouimet Zaharias: 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
 - Dedham Country Polo Club: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
 - Duxbury Yacht Club: 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 17
 - Eastward Ho Club: 11, 15
-- Far Corner Golf Fox Heron Course: 1, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
+- Far Corner Golf Fox Heron Course: 1, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
 - Far Corner Golf Heron Hawk Course: 10, 11, 12, 13, 14, 15, 16, 17, 18
 - Furnace Brook Golf Club: 1, 4, 5, 7, 8, 9
 - Green Harbor Golf Club: 1, 8, 9, 10, 11, 12, 13, 16, 17, 18
@@ -638,7 +638,7 @@ Some holes have no line in OpenStreetMap, and we only show complete maps. Fix: a
 - East Orange Golf Course: 5, 6, 7, 8
 - Echo Lake Country Club: 1, 2, 3, 4, 5
 - Essex County Country Club: 2
-- Farmstead Golf Country Club Lakeview Clubview Course: 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17
+- Farmstead Golf Country Club Lakeview Clubview Course: 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
 - Farmstead Golf Country Club Valleyview Lakeview Course: 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 15, 16, 17, 18
 - Fiddlers Elbow Country Club (Meadow Course): 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17
 - Fiddlers Elbow Country Club (River Course): 1, 3, 4, 6, 7, 8, 10, 12, 18
@@ -682,8 +682,8 @@ Some holes have no line in OpenStreetMap, and we only show complete maps. Fix: a
 - Trump National Golf Club Colts Neck Championship Course: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 18
 - Trump National Golf Club, Colts Neck: 5, 6, 7, 11, 13, 14, 15, 16, 17
 - Twisted Dune Golf Club: 3, 4, 5, 13, 14
-- Union League National Golf Club Sherman Meade: 1, 2, 5, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18
-- Upper Montclair Country Club (The East West Course): 5, 6, 10, 11, 12, 13, 14, 15, 16, 17
+- Union League National Golf Club Sherman Meade: 1, 2, 5, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
+- Upper Montclair Country Club (The East West Course): 5, 6, 10, 11, 12, 13, 14, 15, 16, 17. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
 - Upper Montclair Country Club (The South East Course): 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18
 - Upper Montclair Country Club (The West South Course): 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 16, 17, 18
 - Westwood Golf Club: 10, 11, 12, 13, 14, 15, 16, 17, 18
@@ -1008,7 +1008,7 @@ Some holes have no line in OpenStreetMap, and we only show complete maps. Fix: a
 - Bethpage State Park Golf Course (Yellow Course): 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17
 - Bethpage State Park Golf Courses: 1, 7, 8, 9, 10, 11, 12, 13, 16, 18
 - Binghamton Country Club: 8, 9, 10, 11
-- Blue Heron Hills (The Golf Club Course): 10, 11, 12, 13, 14, 15, 16, 17, 18
+- Blue Heron Hills (The Golf Club Course): 10, 11, 12, 13, 14, 15, 16, 17, 18. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
 - Bob O Link Golf Club: 3, 4, 5, 6, 14, 15, 16, 17
 - Bridge Golf Course: 15, 16, 17
 - Brierwood Country Club: 12, 13, 14, 15, 16, 17, 18
@@ -1093,7 +1093,7 @@ Some holes have no line in OpenStreetMap, and we only show complete maps. Fix: a
 - Old Westbury Golf Country Club (Blue Grass Over Look Course): 1, 2, 3, 5, 6, 7, 8, 9, 13, 18
 - Old Westbury Golf Country Club (Woods Blue Grass Course): 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17
 - Oyster Bay Town Golf Course Clubhouse: 1
-- Paramount Country Club: 1
+- Paramount Country Club: 1. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
 - Partridge Run Golf Country Club: 11, 12, 13, 14, 15, 16, 17, 18
 - Peekn Peak Golf Course (Upper Course): 1, 2, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
 - Pelham Country Club: 4, 5, 11, 14, 15, 18
@@ -1106,7 +1106,7 @@ Some holes have no line in OpenStreetMap, and we only show complete maps. Fix: a
 - Rogues Roost Golf Country Club (East Course): 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
 - Rose Creek Golf Course: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
 - Rothland Golf Course (Gold White Course): 1, 2, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
-- Rothland Golf Course (Red Gold Course): 3, 4, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18
+- Rothland Golf Course (Red Gold Course): 3, 4, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
 - Salmon Creek Country Club: 4, 13
 - Saranac Inn Golf Country Club: 9
 - Saxon Woods Golf Course: 2, 4, 7, 12, 15, 16
@@ -1133,7 +1133,7 @@ Some holes have no line in OpenStreetMap, and we only show complete maps. Fix: a
 - The Vineyards Golf Club: 4, 5, 6, 7, 10, 13, 14, 15
 - Thousand Islands Country Club The Old Course: 1, 2, 3, 4, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
 - Timber Banks Golf Club Marina: 1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
-- Timber Point Country Club (Blue White Course): 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 18
+- Timber Point Country Club (Blue White Course): 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 18. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
 - Timber Point Country Club (Red Blue Course): 1, 2, 3, 4, 5, 10, 11, 12, 13, 14, 15, 16, 17, 18
 - Towers Country Club: 1, 3, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
 - Town Of Colonie Golf Course (Green Red Course): 1, 2, 3, 4, 6, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18
@@ -1160,7 +1160,7 @@ Some holes have no line in OpenStreetMap, and we only show complete maps. Fix: a
 
 At least one hole line is under 0.65× or over 1.5× the card's yardage for that hole, so the map could show the wrong hole. Either OpenStreetMap numbers the holes differently or our card is wrong: check against the course (line length vs card yardage below).
 
-- Beaver Island State Park Golf Course: #3 546 vs 174; #4 166 vs 472; #6 340 vs 203; #8 143 vs 437; #12 174 vs 547; #13 469 vs 159; #15 213 vs 345; #17 439 vs 133
+- Beaver Island State Park Golf Course: #3 546 vs 174; #4 166 vs 472; #6 340 vs 203; #8 143 vs 437; #12 174 vs 547; #13 469 vs 159; #15 213 vs 345; #17 439 vs 133. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
 - Brentwood Country Club: #5 92 vs 149
 - Brookfield Country Club: #11 352 vs 226; #12 155 vs 516; #15 227 vs 430; #17 341 vs 175
 - Cedars Golf Course: #2 353 vs 220; #3 164 vs 100; #10 288 vs 192
@@ -1169,19 +1169,19 @@ At least one hole line is under 0.65× or over 1.5× the card's yardage for that
 - Delaware Park Course: #1 286 vs 489; #3 490 vs 164; #6 128 vs 408; #7 284 vs 481; #8 365 vs 110; #11 488 vs 285; #13 168 vs 486; #16 363 vs 127; #17 498 vs 280; #18 104 vs 359
 - Edgewood Club Of Tivoli: #2 196 vs 330; #4 418 vs 192; #5 217 vs 390; #6 250 vs 422; #9 328 vs 200
 - Galway Golf Course: #6 116 vs 203; #9 227 vs 110
-- Ironwood Golf Course: #2 114 vs 441; #4 378 vs 146; #7 308 vs 539; #9 505 vs 300; #11 437 vs 116; #13 141 vs 380; #16 514 vs 316; #18 291 vs 506
-- Latourette Golf Course: #7 155 vs 397; #16 404 vs 166
+- Ironwood Golf Course: #2 114 vs 441; #4 378 vs 146; #7 308 vs 539; #9 505 vs 300; #11 437 vs 116; #13 141 vs 380; #16 514 vs 316; #18 291 vs 506. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
+- Latourette Golf Course: #7 155 vs 397; #16 404 vs 166. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
 - Oneonta Country Club: #18 99 vs 320
 - Otterkill Golf Country Club: #17 101 vs 189
 - Ouleout Creek Golf Course: #10 56 vs 280; #15 111 vs 507
 - Perinton Golf Country Club: #4 156 vs 335; #9 287 vs 545
-- Putnam County Golf Course: #3 179 vs 395; #5 395 vs 165; #6 209 vs 325; #7 535 vs 150; #12 357 vs 185; #14 174 vs 400; #15 325 vs 195; #16 154 vs 525
+- Putnam County Golf Course: #3 179 vs 395; #5 395 vs 165; #6 209 vs 325; #7 535 vs 150; #12 357 vs 185; #14 174 vs 400; #15 325 vs 195; #16 154 vs 525. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
 - Rainbow Golf Club: #9 313 vs 207; #10 145 vs 350; #11 295 vs 550; #12 296 vs 178; #13 135 vs 384; #14 270 vs 440; #18 217 vs 341
 - Ravenwood Golf Course: #1 276 vs 458; #4 112 vs 214; #5 200 vs 447; #8 68 vs 162; #9 256 vs 570
 - Reservoir Creek Golf Course: #6 126 vs 203
 - River Bend Golf Club (The Lynx Course): #14 82 vs 135
-- Seneca Hickory Stick Golf Course: #2 157 vs 630; #3 481 vs 208; #4 195 vs 440; #7 215 vs 342; #9 578 vs 152; #11 602 vs 162; #12 201 vs 500; #13 435 vs 192; #14 355 vs 584; #16 339 vs 216; #18 151 vs 572
-- Somers National Golf Club: #3 366 vs 190; #4 130 vs 368; #5 328 vs 598; #12 201 vs 388; #13 344 vs 141; #14 544 vs 337; #15 306 vs 498
+- Seneca Hickory Stick Golf Course: #2 157 vs 630; #3 481 vs 208; #4 195 vs 440; #7 215 vs 342; #9 578 vs 152; #11 602 vs 162; #12 201 vs 500; #13 435 vs 192; #14 355 vs 584; #16 339 vs 216; #18 151 vs 572. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
+- Somers National Golf Club: #3 366 vs 190; #4 130 vs 368; #5 328 vs 598; #12 201 vs 388; #13 344 vs 141; #14 544 vs 337; #15 306 vs 498. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
 - Sullivan County Golf Country Club: #3 468 vs 160; #4 150 vs 505; #8 505 vs 150
 - The Swan Golf Country Club: #12 340 vs 182; #15 164 vs 515; #16 383 vs 185; #17 127 vs 413
 - Twin Hickory Golf Club: #11 245 vs 431
@@ -1515,7 +1515,7 @@ Some holes have no line in OpenStreetMap, and we only show complete maps. Fix: a
 - Highlands Golf Club Hidden Valley Course: 5, 6
 - Highlands Of Donegal Golf Course: 9
 - Honey Run Golf Club: 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
-- Huntingdon Valley Country Club (Centennial Toomey Course): 1, 2, 3, 7, 8, 9, 10, 11, 12, 13, 16, 17, 18
+- Huntingdon Valley Country Club (Centennial Toomey Course): 1, 2, 3, 7, 8, 9, 10, 11, 12, 13, 16, 17, 18. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
 - Huntingdon Valley Country Club (Flynn Centennial Course): 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18
 - Huntingdon Valley Country Club (Toomey Flynn Course): 4, 5, 6, 14, 15
 - Indian Run Golf Club: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
@@ -1628,7 +1628,7 @@ At least one hole line is under 0.65× or over 1.5× the card's yardage for that
 - Sweet Water Golf Course: #7 108 vs 445; #8 128 vs 265
 - Twin Lakes (The Club Course): #2 104 vs 174
 - Wilkes Barre Golf Club: #12 125 vs 225; #15 254 vs 391
-- Wyncote Golf Club: #2 191 vs 461; #5 358 vs 190; #6 182 vs 347; #8 377 vs 218; #11 461 vs 194; #14 188 vs 362; #15 342 vs 188; #17 219 vs 378
+- Wyncote Golf Club: #2 191 vs 461; #5 358 vs 190; #6 182 vs 347; #8 377 vs 218; #11 461 vs 194; #14 188 vs 362; #15 342 vs 188; #17 219 vs 378. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
 
 ### With a map (142)
 
@@ -1722,7 +1722,7 @@ Some holes have no line in OpenStreetMap, and we only show complete maps. Fix: a
 - Mountain View Country Club: 2, 9
 - Stratton Mountain Country Club (Forest Lake Course): 1, 2, 3, 4, 6, 7, 8, 9
 - Stratton Mountain Country Club (Lake Mountain Course): 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
-- Stratton Mountain Country Club (Mountain Forest Course): 5, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18
+- Stratton Mountain Country Club (Mountain Forest Course): 5, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18. Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).
 - Woodstock Country Club: 4
 
 ### Hole lines disagree with the scorecard (4)

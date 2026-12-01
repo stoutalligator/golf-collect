@@ -5307,6 +5307,270 @@
           "Cross-checked: par, stroke index, White and Red hole yardages."
         ]
       }
+    },
+    {
+      "id": "gillette-ridge",
+      "name": "Gillette Ridge",
+      "city": "Bloomfield",
+      "state": "CT",
+      "county": "Hartford",
+      "region": "new-england",
+      "access": "public",
+      "location": {
+        "lat": 41.8117579,
+        "lng": -72.7438363
+      },
+      "website": "http://gilletteridgegolf.com/",
+      "architect": "Arnold Palmer",
+      "yearOpened": 2004,
+      "description": "Public 18-hole course in Bloomfield, par 72, playing up to 7,191 yards, designed by Arnold Palmer, dating to 2004.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 4
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 12,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 17,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 1
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 72,
+          "totalYards": 7191,
+          "yardages": [
+            426,
+            505,
+            431,
+            182,
+            364,
+            387,
+            612,
+            187,
+            447,
+            430,
+            214,
+            609,
+            294,
+            430,
+            187,
+            431,
+            577,
+            478
+          ],
+          "ratings": {
+            "men": {
+              "rating": 74.5,
+              "slope": 140
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6569,
+          "yardages": [
+            379,
+            500,
+            380,
+            168,
+            325,
+            359,
+            556,
+            159,
+            424,
+            407,
+            186,
+            567,
+            273,
+            397,
+            173,
+            409,
+            502,
+            405
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.1,
+              "slope": 135
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 5695,
+          "yardages": [
+            311,
+            480,
+            299,
+            148,
+            283,
+            316,
+            481,
+            146,
+            389,
+            306,
+            136,
+            474,
+            242,
+            326,
+            147,
+            383,
+            480,
+            348
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.3,
+              "slope": 128
+            }
+          }
+        },
+        {
+          "id": "green",
+          "name": "Green",
+          "par": 72,
+          "totalYards": 4847,
+          "yardages": [
+            298,
+            404,
+            241,
+            117,
+            254,
+            253,
+            426,
+            123,
+            338,
+            234,
+            119,
+            394,
+            215,
+            225,
+            124,
+            345,
+            436,
+            301
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.7,
+              "slope": 138
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "official",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/83d0188c-75b1-4bf9-81d2-b584e64125e0",
+            "checked": "2026-12-01",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          },
+          {
+            "name": "Gillette Ridge official course layout (gilletteridgegolf.com/layout, par and handicap per hole)",
+            "url": "https://www.gilletteridgegolf.com/layout/",
+            "checked": "2026-12-01"
+          },
+          {
+            "name": "GolfPass scorecard",
+            "url": "https://www.golfpass.com/courses/22681-gillette-ridge/scorecard-and-layout",
+            "checked": "2026-12-01"
+          }
+        ],
+        "notes": [
+          "OpenGolfAPI stroke index (16 4 8 6 12 18 2 14 10 / 7 5 9 17 15 13 11 3 1) disagreed with the club, which lists 18 4 6 12 10 8 2 16 14 / 11 7 9 17 15 13 5 3 1; GolfPass agrees with the club, so the club's index is used. Par and hole order match all sources. Tees and yardages are from OpenGolfAPI and match GolfPass hole by hole; the official site's scorecard is an image and has no yardage text. OpenStreetMap hole lines number the nines the other way round (checked 2026-12-01).",
+          "Cross-checked: par, stroke index (same as the official layout page), Black, Blue, White & Green hole yardages."
+        ]
+      }
     }
   ]
 }

@@ -97,7 +97,7 @@ for (const entry of config.courses) {
     if (!hit) throw new Error(`Not in OpenGolfAPI ${STATE} index: ${entry.ogapi}`);
     d = await getJson(`${API}/api/v1/courses/${hit.id}`, `${hit.id}.json`);
     sources.push({
-      name: 'OpenGolfAPI', url: `${API}/api/v1/courses/${hit.id}`, checked: config.checked,
+      name: 'OpenGolfAPI', url: `${API}/api/v1/courses/${hit.id}`, checked: entry.checked ?? config.checked,
       license: 'ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI',
     });
   } else if (!entry.override || !config.overrides[entry.override]?.location || !entry.access) {
@@ -105,6 +105,8 @@ for (const entry of config.courses) {
   }
   const notes = [];
   let status = 'single-source';
+  // A course re-verified after the rest of the state carries its own date.
+  const checked = entry.checked ?? config.checked;
 
   let par = d.holes_data.map((h) => h.par);
   let handicap = d.holes_data.map((h) => h.handicap_index);
@@ -130,22 +132,23 @@ for (const entry of config.courses) {
 
   const ov = entry.override && config.overrides[entry.override];
   if (ov) {
-    par = ov.par;
-    handicap = ov.handicap;
+    // An override may correct only part of the card (e.g. the official stroke index): what it leaves out stays as listed.
+    par = ov.par ?? par;
+    handicap = ov.handicap ?? handicap;
     // A tee may give only its total (yardages: null) when no hole-by-hole breakdown is published.
-    tees = ov.tees.map((t) => ({ id: t.id, name: t.name, par: sum(ov.par), totalYards: t.yardages ? sum(t.yardages) : t.totalYards, yardages: t.yardages ?? null, ratings: t.ratings ?? {} }));
-    sources.push({ ...ov.source, checked: config.checked });
-    for (const s of ov.extraSources ?? []) sources.push({ ...s, checked: config.checked });
+    if (ov.tees) tees = ov.tees.map((t) => ({ id: t.id, name: t.name, par: sum(par), totalYards: t.yardages ? sum(t.yardages) : t.totalYards, yardages: t.yardages ?? null, ratings: t.ratings ?? {} }));
+    sources.push({ ...ov.source, checked });
+    for (const s of ov.extraSources ?? []) sources.push({ ...s, checked });
     notes.splice(0, notes.length, ov.note);
     status = ov.status;
   }
   if (entry.crossCheck) {
-    sources.push({ name: entry.crossCheck.name, url: entry.crossCheck.url, checked: config.checked });
+    sources.push({ name: entry.crossCheck.name, url: entry.crossCheck.url, checked });
     notes.push(`Cross-checked: ${entry.crossCheck.matched}.`);
     if (status === 'single-source') status = 'cross-checked';
   }
   if (entry.accessSource) {
-    sources.push({ name: entry.accessSource.name, url: entry.accessSource.url, checked: config.checked });
+    sources.push({ name: entry.accessSource.name, url: entry.accessSource.url, checked });
     notes.push(entry.accessSource.note + '.');
   }
 

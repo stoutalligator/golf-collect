@@ -70,6 +70,7 @@ node --env-file=.env scripts/courses/build-hole-maps.mjs <course-id> --upload --
 |---|---|---|
 | No holes mapped in OpenStreetMap yet | No `golf=hole` lines | Draw the hole lines (step 1) |
 | Some holes missing | Some holes have no line, or a line has no `ref` | Add the missing lines, or their `ref` |
+| Nines swapped (a note under the status) | Every line fits the card's hole nine numbers away: OpenStreetMap's 1 is our 10 | Check the official card. If it agrees with ours, change each `ref` in OpenStreetMap (1↔10 … 9↔18). If it agrees with OpenStreetMap, our card is wrong: report it |
 | Hole lines disagree with the scorecard | A line's length is far off its card yardage | Check the numbering against the scorecard; a hole drawn from the wrong tee or numbered as the other nine is the usual cause. If OpenStreetMap is right and our scorecard is wrong, tell us (in the app: "Something off? Report it") |
 
 Map data © OpenStreetMap contributors, ODbL 1.0.

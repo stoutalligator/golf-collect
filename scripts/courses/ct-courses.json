@@ -188,6 +188,19 @@
         "matched": "par, stroke index, White and Red hole yardages"
       },
       "override": "grassmere"
+    },
+    {
+      "id": "gillette-ridge",
+      "name": "Gillette Ridge",
+      "county": "Hartford",
+      "ogapi": "Gillette Ridge",
+      "checked": "2026-12-01",
+      "override": "gillette-ridge",
+      "crossCheck": {
+        "name": "GolfPass scorecard",
+        "url": "https://www.golfpass.com/courses/22681-gillette-ridge/scorecard-and-layout",
+        "matched": "par, stroke index (same as the official layout page), Black, Blue, White & Green hole yardages"
+      }
     }
   ],
   "overrides": {
@@ -1037,6 +1050,34 @@
             104
           ]
         }
+      ]
+    },
+    "gillette-ridge": {
+      "source": {
+        "name": "Gillette Ridge official course layout (gilletteridgegolf.com/layout, par and handicap per hole)",
+        "url": "https://www.gilletteridgegolf.com/layout/"
+      },
+      "status": "official",
+      "note": "OpenGolfAPI stroke index (16 4 8 6 12 18 2 14 10 / 7 5 9 17 15 13 11 3 1) disagreed with the club, which lists 18 4 6 12 10 8 2 16 14 / 11 7 9 17 15 13 5 3 1; GolfPass agrees with the club, so the club's index is used. Par and hole order match all sources. Tees and yardages are from OpenGolfAPI and match GolfPass hole by hole; the official site's scorecard is an image and has no yardage text. OpenStreetMap hole lines number the nines the other way round (checked 2026-12-01).",
+      "handicap": [
+        18,
+        4,
+        6,
+        12,
+        10,
+        8,
+        2,
+        16,
+        14,
+        11,
+        7,
+        9,
+        17,
+        15,
+        13,
+        5,
+        3,
+        1
       ]
     }
   }

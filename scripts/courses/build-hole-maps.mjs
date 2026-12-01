@@ -109,18 +109,28 @@ async function build(courseId) {
   for (const f of lineFeatures) if (f.hole_number && f.geometry?.type === 'LineString') lines.set(f.hole_number, f.geometry.coordinates);
   const missing = Array.from({ length: c.holes }, (_, i) => i + 1).filter((n) => !lines.has(n));
   if (missing.length === c.holes) return { skipped: 'no hole lines in OpenStreetMap' };
-  if (missing.length) return { skipped: `holes without a line: ${missing.join(', ')}` };
 
   // Each hole line against the scorecard: within 0.65–1.5× the longest yardage on the card for that hole (wide, since a
   // card may only list forward tees and lines run tee → green centre).
-  const off = [];
-  for (const [n, line] of lines) {
+  const length = new Map([...lines].map(([n, line]) => {
     const k = Math.cos((line[0][1] * Math.PI) / 180) * YARDS_PER_DEG_LNG_EQUATOR;
-    const len = line.slice(1).reduce((a, p, i) => a + yards(line[i], p, k), 0);
-    const card = Math.max(0, ...c.tees.map((t) => t.yardages?.[n - 1] ?? 0));
-    if (card && (len < card * 0.65 || len > card * 1.5)) off.push(`#${n} ${Math.round(len)} vs ${card}`);
-  }
-  if (off.length) return { skipped: `hole lines don't match the scorecard (${off.join('; ')})` };
+    return [n, line.slice(1).reduce((a, p, i) => a + yards(line[i], p, k), 0)];
+  }));
+  const cardYards = (n) => Math.max(0, ...c.tees.map((t) => t.yardages?.[n - 1] ?? 0));
+  const fits = (len, card) => !card || (len >= card * 0.65 && len <= card * 1.5);
+  const off = [...length].filter(([n, len]) => !fits(len, cardYards(n))).map(([n, len]) => `#${n} ${Math.round(len)} vs ${cardYards(n)}`);
+  // A common mapping mistake: the nines numbered the other way round (OpenStreetMap's 1 is the card's 10). Say so when
+  // every line fits the card nine holes away but not as numbered, so whoever fixes it renumbers instead of redrawing.
+  const other = (n) => (n <= 9 ? n + 9 : n - 9);
+  const swapped = c.holes === 18 && off.length > 0 && length.size >= 4 && [...length].every(([n, len]) => fits(len, cardYards(other(n))));
+  // Which side is wrong needs a check: usually OpenStreetMap, but on a course built from two named nines our card may
+  // list them in the other order.
+  const hint = swapped
+    ? "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it)."
+    : undefined;
+
+  if (missing.length) return { skipped: `holes without a line: ${missing.join(', ')}`, hint };
+  if (off.length) return { skipped: `hole lines don't match the scorecard (${off.join('; ')})`, hint };
 
   const byType = { hole_line: lineFeatures };
   for (const t of TYPES.slice(1)) byType[t] = await fetchType(c.og, t);
@@ -235,7 +245,7 @@ function writeCoverage() {
       if (!group.length) continue;
       out.push('', `### ${title} (${group.length})`, '', why, '');
       // The detail after "(" or ":" in the build's message: missing hole numbers, or line vs card yardages.
-      for (const x of group) out.push(k === REASONS[0][0] ? `- ${x.name}` : `- ${x.name}: ${x.detail.replace(/^[^(:]*[(:]\s*/, '').replace(/\)$/, '')}`);
+      for (const x of group) out.push(k === REASONS[0][0] ? `- ${x.name}` : `- ${x.name}: ${x.detail.replace(/^[^(:]*[(:]\s*/, '').replace(/\)$/, '')}${x.hint ? `. ${x.hint}` : ''}`);
     }
     const other = list.filter((x) => !x.map && !known(x));
     if (other.length) {
@@ -256,9 +266,10 @@ for (const [i, id] of todo.entries()) {
     if (r.skipped) {
       const kind = r.skipped.startsWith('holes without') ? 'some holes missing' : r.skipped.startsWith("hole lines don't") ? 'lines disagree with the card' : r.skipped;
       tally.skipped[kind] = (tally.skipped[kind] ?? 0) + 1;
-      record(id, { reason: kind, detail: r.skipped });
+      record(id, { reason: kind, detail: r.skipped, ...(r.hint ? { hint: r.hint } : {}) });
       if (upload && (await unpublish(id))) { tally.unpublished++; console.log(`– ${id}: unpublished (${r.skipped})`); }
       else if (ids.includes(id) || kind === 'lines disagree with the card') console.log(`– ${id}: skipped (${r.skipped})`);
+      if (r.hint) console.log(`  ${id}: ${r.hint}`);
       continue;
     }
     const json = JSON.stringify(r.file);
