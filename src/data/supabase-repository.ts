@@ -25,7 +25,7 @@ import type { SideMatch } from '@/domain/sideMatch';
 // ── Row shapes (only the columns we read) ───────────────────────────────────
 
 type ProfileRow = {
-  id: string; username: string | null; display_name: string; tagline: string | null;
+  id: string; username: string | null; display_name: string; tagline: string | null; avatar_url: string | null;
   home_state: string | null; home_course_id: string | null; created_at: string; is_premium?: boolean;
   home_hero?: string | null;
 };
@@ -52,6 +52,7 @@ function toPlayer(p: ProfileRow, me: string): Player {
     homeState: p.home_state ?? undefined,
     homeCourseId: p.home_course_id ?? undefined,
     tagline: p.tagline ?? undefined,
+    avatarUrl: p.avatar_url ?? undefined,
     premium: p.is_premium || undefined,
     homeHero: p.home_hero ?? undefined,
     memberSince: p.created_at.slice(0, 10),
@@ -753,6 +754,29 @@ export class SupabaseRepository implements Repository {
       if (/username_check/.test(error.message)) throw new Error('Usernames are 3–20 lowercase letters, numbers or underscores.');
       throw new Error(error.message);
     }
+    await this.load(true);
+  }
+
+  /** Upload a profile photo (a small JPEG, base64) or remove it (null). Older photos in your folder are deleted. */
+  async setAvatar(jpegBase64: string | null) {
+    const bucket = this.db.storage.from('avatars');
+    let url: string | null = null;
+    if (jpegBase64) {
+      const bin = atob(jpegBase64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const path = `${this.userId}/${Date.now()}.jpg`; // new name each time, so cached copies of the old photo don't linger
+      const { error } = await bucket.upload(path, bytes, { contentType: 'image/jpeg', upsert: true });
+      if (error) throw new Error(`Couldn't upload the photo: ${error.message}`);
+      url = bucket.getPublicUrl(path).data.publicUrl;
+    }
+    const { error } = await this.db.from('profiles').update({ avatar_url: url }).eq('id', this.userId);
+    if (error) throw new Error(`Couldn't save the photo: ${error.message}`);
+    // Tidy up: remove every other file in your folder (best effort).
+    const { data: files } = await bucket.list(this.userId);
+    const keep = url?.split('/').pop();
+    const old = (files ?? []).filter((f) => f.name !== keep).map((f) => `${this.userId}/${f.name}`);
+    if (old.length) await bucket.remove(old);
     await this.load(true);
   }
 

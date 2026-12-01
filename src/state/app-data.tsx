@@ -136,6 +136,8 @@ export interface AppData extends AppSnapshot {
   dismissSyncNotice(id: string): void;
   deleteRound(id: string): Promise<void>;
   updateProfile(changes: ProfileChanges): Promise<void>;
+  /** Set your profile photo from a small JPEG (base64), or remove it with null. */
+  setAvatar(jpegBase64: string | null): Promise<void>;
   toggleWishlist(courseId: string): Promise<void>;
   /** Flag something off about a course's data (reviewed with npm run db:reports). */
   reportCourse(report: CourseReport): Promise<void>;
@@ -492,6 +494,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     retrySync: () => { void repo?.flushOutbox(); },
     dismissSyncNotice: (id) => repo?.dismissSyncNotice(id),
     updateProfile: async (changes) => { await repo!.updateProfile(changes); await reload(); },
+    setAvatar: async (jpegBase64) => { await repo!.setAvatar(jpegBase64); await reload(); },
     deleteRound: async (id) => { await repo!.deleteRound(id); await reload(); },
     toggleWishlist: async (id) => {
       const next = snap.wishlist.includes(id) ? snap.wishlist.filter((x) => x !== id) : [...snap.wishlist, id];
