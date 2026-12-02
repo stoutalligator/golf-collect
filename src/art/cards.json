@@ -21,7 +21,7 @@
             "w": 610,
             "h": 72,
             "color": "#1F3D2F",
-            "angle": -7
+            "angle": -7.3
           },
           "caption": {
             "x": 150,
@@ -29,7 +29,7 @@
             "w": 440,
             "h": 38,
             "color": "#1F3D2F",
-            "angle": -7
+            "angle": -7.3
           },
           "year": null,
           "outline": {
@@ -55,7 +55,7 @@
             "color": "#2A3B48",
             "italic": true,
             "max": 60,
-            "angle": -6.5
+            "angle": -7.3
           },
           "caption": {
             "x": 98,
@@ -63,7 +63,7 @@
             "w": 400,
             "h": 36,
             "color": "#2A3B48",
-            "angle": -6.5
+            "angle": -7.3
           },
           "year": null,
           "outline": {
@@ -117,7 +117,7 @@
             "w": 570,
             "h": 70,
             "color": "#1F3D2F",
-            "angle": -7.5
+            "angle": -7.3
           },
           "caption": {
             "x": 140,
@@ -125,7 +125,7 @@
             "w": 440,
             "h": 36,
             "color": "#1F3D2F",
-            "angle": -7.5
+            "angle": -7.3
           },
           "year": null,
           "outline": {
@@ -149,7 +149,7 @@
             "w": 610,
             "h": 70,
             "color": "#1F3D2F",
-            "angle": -5
+            "angle": -7.3
           },
           "caption": {
             "x": 180,
@@ -157,7 +157,7 @@
             "w": 380,
             "h": 34,
             "color": "#1F3D2F",
-            "angle": -5
+            "angle": -7.3
           },
           "year": null,
           "outline": {
@@ -181,7 +181,7 @@
             "w": 610,
             "h": 70,
             "color": "#1F3D2F",
-            "angle": -5
+            "angle": -7.3
           },
           "caption": {
             "x": 160,
@@ -189,7 +189,7 @@
             "w": 440,
             "h": 36,
             "color": "#1F3D2F",
-            "angle": -5
+            "angle": -7.3
           },
           "year": null,
           "outline": {
@@ -213,7 +213,7 @@
             "w": 610,
             "h": 70,
             "color": "#F2E6CF",
-            "angle": -5
+            "angle": -7.3
           },
           "caption": {
             "x": 160,
@@ -221,7 +221,7 @@
             "w": 440,
             "h": 36,
             "color": "#E8D9A8",
-            "angle": -5
+            "angle": -7.3
           },
           "year": null,
           "outline": {
