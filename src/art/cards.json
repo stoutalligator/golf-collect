@@ -1,326 +1,300 @@
 {
- "_readme": "Layout of the course trading cards (docs/plan/trading-cards.md) on their 1024x1536 canvas, per set (year). Each frame PNG (assets/art/cards/<year>/frames/) has a transparent window: the app draws the course art under it (cover-fit to `window`), then the frame, then the course name (`name`), the town/state/date line (`caption`) and the set year (`year`, a circle: the frame's blank medallion) as text. `window` is measured by scripts/art/key-magenta.py; the text boxes are placed by eye from the art and checked with sample courses. The Reserve has no medallion, so its year goes in the caption. `pack` is the sealed pack (label plate: course name and year; plate: rarity/set line), boxes estimated. Each frame's `outline` is the card's own rounded shape inside the canvas (its transparency box, with an approximate corner radius): overlays are clipped to it.",
- "canvas": {
-  "w": 1024,
-  "h": 1536
- },
- "sets": {
-  "2027": {
-   "name": "2027 Base Set",
-   "frames": {
-    "base": {
-     "window": {
-      "x": 78,
-      "y": 112,
-      "w": 867,
-      "h": 875
-     },
-     "name": {
-      "x": 178,
-      "y": 1048,
-      "w": 668,
-      "h": 112,
-      "color": "#F2E6CF"
-     },
-     "caption": {
-      "x": 80,
-      "y": 1226,
-      "w": 864,
-      "h": 76,
-      "color": "#1F3D2F"
-     },
-     "year": {
-      "cx": 152,
-      "cy": 1388,
-      "r": 62,
-      "color": "#1F3D2F"
-     },
-     "outline": {
-      "x": 18,
-      "y": 20,
-      "w": 986,
-      "h": 1482,
-      "r": 80
-     }
-    },
-    "postcard": {
-     "window": {
-      "x": 92,
-      "y": 132,
-      "w": 838,
-      "h": 852
-     },
-     "name": {
-      "x": 84,
-      "y": 1020,
-      "w": 668,
-      "h": 56,
-      "color": "#2A3B48",
-      "italic": true,
-      "max": 60
-     },
-     "caption": {
-      "x": 84,
-      "y": 1112,
-      "w": 668,
-      "h": 112,
-      "color": "#2A3B48"
-     },
-     "year": {
-      "cx": 130,
-      "cy": 1352,
-      "r": 58,
-      "color": "#2A3B48"
-     },
-     "outline": {
-      "x": 18,
-      "y": 20,
-      "w": 988,
-      "h": 1494,
-      "r": 80
-     }
-    },
-    "scorecard": {
-     "window": {
-      "x": 72,
-      "y": 140,
-      "w": 880,
-      "h": 762
-     },
-     "name": {
-      "x": 80,
-      "y": 1113,
-      "w": 866,
-      "h": 50,
-      "color": "#22281F",
-      "max": 54
-     },
-     "caption": {
-      "x": 225,
-      "y": 1338,
-      "w": 715,
-      "h": 84,
-      "color": "#22281F"
-     },
-     "year": {
-      "cx": 122,
-      "cy": 1366,
-      "r": 66,
-      "color": "#22281F"
-     },
-     "outline": {
-      "x": 12,
-      "y": 18,
-      "w": 998,
-      "h": 1488,
-      "r": 80
-     }
-    },
-    "gold-foil": {
-     "window": {
-      "x": 79,
-      "y": 112,
-      "w": 865,
-      "h": 875
-     },
-     "name": {
-      "x": 178,
-      "y": 1048,
-      "w": 668,
-      "h": 112,
-      "color": "#F2E6CF"
-     },
-     "caption": {
-      "x": 80,
-      "y": 1220,
-      "w": 864,
-      "h": 72,
-      "color": "#1F3D2F"
-     },
-     "year": {
-      "cx": 157,
-      "cy": 1383,
-      "r": 62,
-      "color": "#1F3D2F"
-     },
-     "outline": {
-      "x": 8,
-      "y": 7,
-      "w": 1008,
-      "h": 1507,
-      "r": 80
-     }
-    },
-    "holo": {
-     "window": {
-      "x": 79,
-      "y": 113,
-      "w": 865,
-      "h": 873
-     },
-     "name": {
-      "x": 178,
-      "y": 1048,
-      "w": 668,
-      "h": 112,
-      "color": "#F2E6CF"
-     },
-     "caption": {
-      "x": 80,
-      "y": 1226,
-      "w": 864,
-      "h": 70,
-      "color": "#1F3D2F"
-     },
-     "year": {
-      "cx": 150,
-      "cy": 1385,
-      "r": 62,
-      "color": "#1F3D2F"
-     },
-     "outline": {
-      "x": 18,
-      "y": 20,
-      "w": 986,
-      "h": 1482,
-      "r": 80
-     }
-    },
-    "golden-hour": {
-     "window": {
-      "x": 78,
-      "y": 112,
-      "w": 867,
-      "h": 876
-     },
-     "name": {
-      "x": 178,
-      "y": 1048,
-      "w": 668,
-      "h": 112,
-      "color": "#F2E6CF"
-     },
-     "caption": {
-      "x": 80,
-      "y": 1226,
-      "w": 864,
-      "h": 70,
-      "color": "#1F3D2F"
-     },
-     "year": {
-      "cx": 152,
-      "cy": 1386,
-      "r": 62,
-      "color": "#1F3D2F"
-     },
-     "outline": {
-      "x": 14,
-      "y": 17,
-      "w": 994,
-      "h": 1487,
-      "r": 80
-     }
-    },
-    "night-round": {
-     "window": {
-      "x": 79,
-      "y": 131,
-      "w": 866,
-      "h": 855
-     },
-     "name": {
-      "x": 236,
-      "y": 1046,
-      "w": 552,
-      "h": 110,
-      "color": "#F2E6CF"
-     },
-     "caption": {
-      "x": 90,
-      "y": 1214,
-      "w": 844,
-      "h": 72,
-      "color": "#E8D9A8"
-     },
-     "year": {
-      "cx": 145,
-      "cy": 1375,
-      "r": 62,
-      "color": "#1B2A3A"
-     },
-     "outline": {
-      "x": 13,
-      "y": 13,
-      "w": 997,
-      "h": 1503,
-      "r": 80
-     }
-    },
-    "reserve": {
-     "window": {
-      "x": 71,
-      "y": 189,
-      "w": 881,
-      "h": 854
-     },
-     "name": {
-      "x": 172,
-      "y": 1108,
-      "w": 680,
-      "h": 104,
-      "color": "#1F3D2F"
-     },
-     "caption": {
-      "x": 140,
-      "y": 1292,
-      "w": 744,
-      "h": 52,
-      "color": "#1F3D2F"
-     },
-     "year": null,
-     "outline": {
-      "x": 2,
-      "y": 10,
-      "w": 1020,
-      "h": 1514,
-      "r": 80
-     }
+  "_readme": "Layout of the course trading cards (docs/plan/trading-cards.md) on their 1024x1536 canvas, per set (year). Each frame PNG (assets/art/cards/<year>/frames/) has a transparent window: the app draws the course art under it (cover-fit to `window`), then the frame, then the course name (`name`), the town/state/date line (`caption`) and the set year (`year`, a circle: the frame's blank medallion) as text. `window` is measured by scripts/art/key-magenta.py; the text boxes are placed by eye from the art and checked with sample courses. The Reserve has no medallion, so its year goes in the caption. `pack` is the sealed pack (label plate: course name and year; plate: rarity/set line), boxes estimated. Each frame's `outline` is the card's own rounded shape inside the canvas (its transparency box, with an approximate corner radius): overlays are clipped to it.",
+  "canvas": {
+    "w": 1024,
+    "h": 1536
+  },
+  "sets": {
+    "2027": {
+      "name": "2027 Base Set",
+      "frames": {
+        "base": {
+          "window": {
+            "x": 78,
+            "y": 112,
+            "w": 867,
+            "h": 875
+          },
+          "name": {
+            "x": 178,
+            "y": 1048,
+            "w": 668,
+            "h": 112,
+            "color": "#F2E6CF"
+          },
+          "caption": {
+            "x": 80,
+            "y": 1226,
+            "w": 864,
+            "h": 76,
+            "color": "#1F3D2F"
+          },
+          "year": {
+            "cx": 152,
+            "cy": 1388,
+            "r": 62,
+            "color": "#1F3D2F"
+          },
+          "outline": {
+            "x": 18,
+            "y": 20,
+            "w": 986,
+            "h": 1482,
+            "r": 80
+          }
+        },
+        "postcard": {
+          "window": {
+            "x": 92,
+            "y": 132,
+            "w": 838,
+            "h": 852
+          },
+          "name": {
+            "x": 84,
+            "y": 1020,
+            "w": 668,
+            "h": 56,
+            "color": "#2A3B48",
+            "italic": true,
+            "max": 60
+          },
+          "caption": {
+            "x": 84,
+            "y": 1112,
+            "w": 668,
+            "h": 112,
+            "color": "#2A3B48"
+          },
+          "year": {
+            "cx": 130,
+            "cy": 1352,
+            "r": 58,
+            "color": "#2A3B48"
+          },
+          "outline": {
+            "x": 18,
+            "y": 20,
+            "w": 988,
+            "h": 1494,
+            "r": 80
+          }
+        },
+        "scorecard": {
+          "window": {
+            "x": 67,
+            "y": 221,
+            "w": 889,
+            "h": 1005
+          },
+          "name": {
+            "x": 240,
+            "y": 112,
+            "w": 640,
+            "h": 84,
+            "color": "#1F3D2F"
+          },
+          "caption": {
+            "x": 250,
+            "y": 1250,
+            "w": 470,
+            "h": 40,
+            "color": "#1F3D2F"
+          },
+          "year": null,
+          "outline": {
+            "x": 14,
+            "y": 18,
+            "w": 994,
+            "h": 1497,
+            "r": 80
+          }
+        },
+        "silver-foil": {
+          "window": {
+            "x": 77,
+            "y": 92,
+            "w": 868,
+            "h": 1036
+          },
+          "name": {
+            "x": 140,
+            "y": 1168,
+            "w": 540,
+            "h": 62,
+            "color": "#1F3D2F"
+          },
+          "caption": {
+            "x": 140,
+            "y": 1232,
+            "w": 410,
+            "h": 34,
+            "color": "#1F3D2F"
+          },
+          "year": null,
+          "outline": {
+            "x": 16,
+            "y": 19,
+            "w": 992,
+            "h": 1437,
+            "r": 80
+          }
+        },
+        "holo": {
+          "window": {
+            "x": 70,
+            "y": 89,
+            "w": 883,
+            "h": 1082
+          },
+          "name": {
+            "x": 150,
+            "y": 1205,
+            "w": 600,
+            "h": 62,
+            "color": "#1F3D2F"
+          },
+          "caption": {
+            "x": 190,
+            "y": 1262,
+            "w": 340,
+            "h": 32,
+            "color": "#1F3D2F"
+          },
+          "year": null,
+          "outline": {
+            "x": 0,
+            "y": 13,
+            "w": 1015,
+            "h": 1508,
+            "r": 80
+          }
+        },
+        "golden-hour": {
+          "window": {
+            "x": 70,
+            "y": 89,
+            "w": 882,
+            "h": 1078
+          },
+          "name": {
+            "x": 150,
+            "y": 1200,
+            "w": 600,
+            "h": 62,
+            "color": "#1F3D2F"
+          },
+          "caption": {
+            "x": 150,
+            "y": 1266,
+            "w": 480,
+            "h": 38,
+            "color": "#1F3D2F"
+          },
+          "year": null,
+          "outline": {
+            "x": 4,
+            "y": 10,
+            "w": 1014,
+            "h": 1509,
+            "r": 80
+          }
+        },
+        "night-round": {
+          "window": {
+            "x": 72,
+            "y": 107,
+            "w": 880,
+            "h": 1060
+          },
+          "name": {
+            "x": 150,
+            "y": 1205,
+            "w": 600,
+            "h": 62,
+            "color": "#F2E6CF"
+          },
+          "caption": {
+            "x": 150,
+            "y": 1268,
+            "w": 480,
+            "h": 38,
+            "color": "#E8D9A8"
+          },
+          "year": null,
+          "outline": {
+            "x": 12,
+            "y": 13,
+            "w": 1000,
+            "h": 1492,
+            "r": 80
+          }
+        },
+        "chase": {
+          "window": {
+            "x": 93,
+            "y": 142,
+            "w": 844,
+            "h": 1116
+          },
+          "name": {
+            "x": 140,
+            "y": 1288,
+            "w": 740,
+            "h": 52,
+            "color": "#1F3D2F"
+          },
+          "caption": {
+            "x": 160,
+            "y": 1340,
+            "w": 700,
+            "h": 34,
+            "color": "#1F3D2F"
+          },
+          "year": null,
+          "outline": {
+            "x": 18,
+            "y": 26,
+            "w": 989,
+            "h": 1472,
+            "r": 80
+          }
+        }
+      },
+      "pack": {
+        "_note": "The sealed pack (1024x1536). The top crimp (above tearY) tears off to open it; the label plate shows the set year, course name and town, the gold plate the set name. Boxes measured by eye from the art.",
+        "tearY": 135,
+        "label": {
+          "x": 215,
+          "y": 628,
+          "w": 594,
+          "h": 312,
+          "color": "#1F3D2F",
+          "subColor": "#4B5B4A"
+        },
+        "plate": {
+          "x": 300,
+          "y": 1178,
+          "w": 424,
+          "h": 62,
+          "color": "#1F3D2F"
+        },
+        "body": {
+          "x": 58,
+          "w": 908
+        }
+      },
+      "overlays": {
+        "_note": "Laid over the whole card (clipped to its outline) with plain transparency; `opacity` is the starting strength. The app slides them as a finger drags across the card (scale the overlay ~1.3x so there is room to move).",
+        "holo": {
+          "file": "holo.webp",
+          "opacity": 0.6
+        },
+        "golden-hour": {
+          "file": "golden-hour.webp",
+          "opacity": 0.6
+        }
+      }
     }
-   },
-   "pack": {
-    "_note": "The sealed pack (1024x1536). The top crimp (above tearY) tears off to open it; the label plate shows the set year, course name and town, the gold plate the set name. Boxes measured by eye from the art.",
-    "tearY": 135,
-    "label": {
-     "x": 215,
-     "y": 628,
-     "w": 594,
-     "h": 312,
-     "color": "#1F3D2F",
-     "subColor": "#4B5B4A"
-    },
-    "plate": {
-     "x": 300,
-     "y": 1178,
-     "w": 424,
-     "h": 62,
-     "color": "#1F3D2F"
-    },
-    "body": {
-     "x": 58,
-     "w": 908
-    }
-   },
-   "overlays": {
-    "_note": "Laid over the whole card (clipped to its outline) with plain transparency; `opacity` is the starting strength. The app slides them as a finger drags across the card (scale the overlay ~1.3x so there is room to move).",
-    "holo": {
-     "file": "holo.webp",
-     "opacity": 0.6
-    },
-    "golden-hour": {
-     "file": "golden-hour.webp",
-     "opacity": 0.6
-    }
-   }
   }
- }
 }

@@ -17,5 +17,13 @@ for (const set of CARD_SETS) {
   must(await db.from('card_sets').upsert({ id: set.id, name: set.name, starts_on: set.start, ends_on: set.end }), `set ${set.id}`);
   const rows = set.variants.map((v, i) => ({ set_id: set.id, id: v.id, name: v.name, rarity: v.rarity, odds: v.odds, sort_order: i }));
   must(await db.from('card_variants').upsert(rows), `variants ${set.id}`);
+  // Variants dropped from the config go too, unless a saved card already uses them (those stay, and are reported).
+  const { data: have } = await db.from('card_variants').select('id').eq('set_id', set.id);
+  for (const { id } of (have ?? []) as { id: string }[]) {
+    if (set.variants.some((v) => v.id === id)) continue;
+    const { count } = await db.from('course_cards').select('id', { count: 'exact', head: true }).eq('set_id', set.id).eq('variant', id);
+    if (count) console.warn(`${set.id}/${id}: no longer in the config but ${count} saved card(s) use it, so it stays`);
+    else must(await db.from('card_variants').delete().eq('set_id', set.id).eq('id', id), `remove ${id}`);
+  }
   console.log(`${set.id}: ${set.name}, ${rows.length} variants, ${set.start} to ${set.end}`);
 }

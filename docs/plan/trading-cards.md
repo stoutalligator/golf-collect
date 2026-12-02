@@ -42,14 +42,14 @@ A **trading card** becomes the "I visited a course" collectible. Each year is a 
 | Postcard | Uncommon | 17% | Vintage air-mail border, stamp and postmark |
 | Scorecard | Uncommon | 13% | Aged paper, ruled-grid border, crossed clubs |
 | Golden Hour | Rare | 9% | The Base card in warm sunset light |
-| Gold Foil | Rare | 7% | Heavy embossed gold foil border |
+| Silver Foil | Rare | 7% | Heavy embossed gold foil border |
 | Holo | Epic | 5% | Iridescent holographic rainbow foil |
 | Night Round | Epic | 3% | Moonlit sky and lake border |
-| The Reserve | Legendary | 1% | Red wax seal with the tree-and-flag, laurel, arched window |
+| The Chase | Legendary | 1% | Red wax seal with the tree-and-flag, laurel, arched window |
 
-**Overlays (optional):** effects laid over the whole card, with real transparency, that can move as you drag a finger across it (Holo and Golden Hour made 2026-12-01: `assets/art/cards/2027/overlays/`; more can follow). The frames carry each variant's finish; overlays add motion and an effect on the course art. A player with 25 cards has about a 1-in-5 chance of one Reserve. Tune the odds after play-testing, in config, never in code. **Yearly art:** a mix; we aim for new frames and designs each year (the 2027 set is this one), but a year can reuse frames with a new year stamp and refresh some, so a missing frame never blocks a set.
+**Overlays (optional):** effects laid over the whole card, with real transparency, that can move as you drag a finger across it (Holo and Golden Hour made 2026-12-01: `assets/art/cards/2027/overlays/`; more can follow). The frames carry each variant's finish; overlays add motion and an effect on the course art. A player with 25 cards has about a 1-in-5 chance of one Chase. Tune the odds after play-testing, in config, never in code. **Yearly art:** a mix; we aim for new frames and designs each year (the 2027 set is this one), but a year can reuse frames with a new year stamp and refresh some, so a missing frame never blocks a set.
 
-All frames share one layout (1024×1536), so the app draws every card the same way: the course hero under the frame's window (almost square, so the 3:2 hero is centre-cropped), then the frame, then the name on the nameplate, a town/state/date caption and the set year in the blank medallion (the Reserve has no medallion, so its year goes in the caption). Measurements: [`src/art/cards.json`](../../src/art/cards.json). Raw originals on magenta are kept locally in `assets/_sources/cards-2027/` (not committed); `python scripts/art/key-magenta.py <painted.png> <out.png>` makes the transparent PNG and measures the window.
+All frames share one layout (1024×1536), so the app draws every card the same way: the course hero under the frame's window (almost square, so the 3:2 hero is centre-cropped), then the frame, then the name on the nameplate, a town/state/date caption and the set year in the blank medallion (the Chase has no medallion, so its year goes in the caption). Measurements: [`src/art/cards.json`](../../src/art/cards.json). Raw originals on magenta are kept locally in `assets/_sources/cards-2027/` (not committed); `python scripts/art/key-magenta.py <painted.png> <out.png>` makes the transparent PNG and measures the window.
 
 ## The pack and the reveal
 

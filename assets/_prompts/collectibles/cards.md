@@ -16,10 +16,10 @@ Cards are revealed by opening a **pack**: every qualifying round earns a sealed 
 | Postcard | Uncommon | `postcard` |
 | Scorecard | Uncommon | `scorecard` |
 | Golden Hour | Rare | `golden-hour` |
-| Gold Foil | Rare | `gold-foil` |
+| Silver Foil | Rare | `silver-foil` |
 | Holo | Epic | `holo` |
 | Night Round | Epic | `night-round` |
-| The Reserve | Legendary | `reserve` |
+| The Chase | Legendary | `chase` |
 
 **All 8 frames and the pack are made** (2026-12-01). Each variant is one finished frame, with its finish painted in (the foil and light effects are baked into the art, so there are no separate overlays). Odds are in [the plan](../../../docs/plan/trading-cards.md). Each year's set gets its own folder, `assets/art/cards/<year>/`.
 
@@ -86,11 +86,11 @@ The background is a perfectly flat, solid pure magenta (#FF00FF) with no shadow,
 {{NEGATIVE}}
 ```
 
-## Frame: The Reserve (Legendary)
+## Frame: The Chase (Legendary)
 
 ✅ Made 2026-12-01 (a red wax seal with the tree-and-flag, laurel and crossed clubs on a green and cream card with an arched window, not the all-gold frame this prompt describes).
 
-- **Save as:** `assets/art/cards/2027/frames/reserve.webp`
+- **Save as:** `assets/art/cards/2027/frames/chase.webp`
 
 ```prompt
 {{PAINTED_OBJECT}}
@@ -102,11 +102,11 @@ The background is a perfectly flat, solid pure magenta (#FF00FF) with no shadow,
 
 ---
 
-## Frame: Gold Foil (Rare)
+## Frame: Silver Foil (Rare)
 
 ✅ Made 2026-12-01. Make it from the Base frame so the layout is identical.
 
-- **Save as:** `assets/art/cards/2027/frames/gold-foil.webp`
+- **Save as:** `assets/art/cards/2027/frames/silver-foil.webp`
 
 ```prompt
 Same trading card frame as the reference image (the Base frame), identical layout, window, nameplate and flat magenta (#FF00FF) window and background, but the outer border is a heavy embossed antique gold foil edge, hammered and shimmering with warm highlights, replacing the thin gold hairline; the cream card stock and green nameplate stay the same. No text.
@@ -180,18 +180,18 @@ A square night-sky light overlay on a pure black (#000000) background: a scatter
 No text, no logos, no watermark, no signature.
 ```
 
-### Overlay: Gold Foil glints (light, on black)
+### Overlay: Silver Foil glints (light, on black)
 
-- **Save as:** `assets/art/cards/2027/overlays/gold-foil.webp`
+- **Save as:** `assets/art/cards/2027/overlays/silver-foil.webp`
 
 ```prompt
 A square gold sparkle overlay on a pure black (#000000) background: scattered warm gold four-point star glints of varied size and a fine dust of tiny gold specks, denser toward the upper-left and lower-right corners and sparse in the middle. Warm gold light only. Everything that isn't light is pure solid black (#000000). No objects, no scenery, no frame.
 No text, no logos, no watermark, no signature.
 ```
 
-### Overlay: The Reserve gold dust (light, on black)
+### Overlay: The Chase gold dust (light, on black)
 
-- **Save as:** `assets/art/cards/2027/overlays/reserve.webp`
+- **Save as:** `assets/art/cards/2027/overlays/chase.webp`
 
 ```prompt
 A square floating gold dust overlay on a pure black (#000000) background: slow-drifting warm gold motes and a few soft round bokeh lights of different sizes, with a faint diagonal sweep of soft golden light across the image. Rich and elegant, not busy. Everything that isn't light is pure solid black (#000000). No objects, no scenery, no frame.

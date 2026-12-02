@@ -16,10 +16,10 @@ export const CARD_SETS: CardSetDef[] = [
       { id: 'postcard', name: 'Postcard', rarity: 'uncommon', odds: 17 },
       { id: 'scorecard', name: 'Scorecard', rarity: 'uncommon', odds: 13 },
       { id: 'golden-hour', name: 'Golden Hour', rarity: 'rare', odds: 9 },
-      { id: 'gold-foil', name: 'Gold Foil', rarity: 'rare', odds: 7 },
+      { id: 'silver-foil', name: 'Silver Foil', rarity: 'rare', odds: 7 },
       { id: 'holo', name: 'Holo', rarity: 'epic', odds: 5 },
       { id: 'night-round', name: 'Night Round', rarity: 'epic', odds: 3 },
-      { id: 'reserve', name: 'The Reserve', rarity: 'legendary', odds: 1 },
+      { id: 'chase', name: 'The Chase', rarity: 'legendary', odds: 1 },
     ],
   },
 ];
