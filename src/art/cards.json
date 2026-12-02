@@ -290,11 +290,15 @@
         "_note": "Laid over the whole card (clipped to its outline) with plain transparency; `opacity` is the starting strength. The app slides them as a finger drags across the card (scale the overlay ~1.3x so there is room to move).",
         "holo": {
           "file": "holo.webp",
-          "opacity": 0.6
+          "opacity": 0.9
         },
         "golden-hour": {
           "file": "golden-hour.webp",
-          "opacity": 0.6
+          "opacity": 0.85
+        },
+        "night-round": {
+          "file": "night-round.webp",
+          "opacity": 0.85
         }
       }
     }

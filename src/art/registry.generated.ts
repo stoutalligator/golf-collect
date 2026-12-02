@@ -72,6 +72,7 @@ export const ART_REGISTRY = {
   'cards/2027/frames/silver-foil': require('../../assets/art/cards/2027/frames/silver-foil.webp'),
   'cards/2027/overlays/golden-hour': require('../../assets/art/cards/2027/overlays/golden-hour.webp'),
   'cards/2027/overlays/holo': require('../../assets/art/cards/2027/overlays/holo.webp'),
+  'cards/2027/overlays/night-round': require('../../assets/art/cards/2027/overlays/night-round.webp'),
   'cards/2027/pack': require('../../assets/art/cards/2027/pack.webp'),
   'collectibles/frames/bag-tag': require('../../assets/art/collectibles/frames/bag-tag.png'),
   'collectibles/frames/ball-marker-bronze': require('../../assets/art/collectibles/frames/ball-marker-bronze.png'),
