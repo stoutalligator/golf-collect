@@ -18,8 +18,8 @@ import { colors, fonts } from '@/theme';
 interface Box { x: number; y: number; w: number; h: number }
 interface FrameLayout {
   window: Box;
-  name: Box & { color: string; italic?: boolean; max?: number };
-  caption: Box & { color: string };
+  name: Box & { color: string; italic?: boolean; max?: number; angle?: number };
+  caption: Box & { color: string; angle?: number };
   year: { cx: number; cy: number; r: number; color: string } | null;
   /** The card's own rounded shape inside the canvas: overlays are clipped to it, so no glow spills outside the card. */
   outline: Box & { r: number };
@@ -35,10 +35,10 @@ const OVERLAY_SCALE = 1.3;
 export interface CardCourse { id: string; name: string; city: string; state: string; region: string }
 
 /** One line of text, sized to fit its box (approximate glyph width `em` times the font size). */
-function FitText({ text, box, k, font, color, max, em }: { text: string; box: Box; k: number; font: string; color: string; max: number; em: number }) {
+function FitText({ text, box, k, font, color, max, em, angle }: { text: string; box: Box; k: number; font: string; color: string; max: number; em: number; angle?: number }) {
   const size = Math.max(6, Math.min(max * k, box.h * k * 0.8, (box.w * k) / (Math.max(text.length, 1) * em)));
   return (
-    <View pointerEvents="none" style={{ position: 'absolute', left: box.x * k, top: box.y * k, width: box.w * k, height: box.h * k, alignItems: 'center', justifyContent: 'center' }}>
+    <View pointerEvents="none" style={{ position: 'absolute', left: box.x * k, top: box.y * k, width: box.w * k, height: box.h * k, alignItems: 'center', justifyContent: 'center', ...(angle ? { transform: [{ rotate: `${angle}deg` }] } : {}) }}>
       <Text numberOfLines={1} style={{ fontFamily: font, fontSize: size, color, textAlign: 'center' }}>{text}</Text>
     </View>
   );
@@ -110,8 +110,8 @@ export function CourseCard({ course, variant, setId = '2027', date, width = 300,
       />
       {/* Explicit size, not absoluteFill: on web an absolutely-filled image keeps its natural size and gets cropped. */}
       <Image source={frame} style={{ position: 'absolute', left: 0, top: 0, width, height }} resizeMode="stretch" />
-      <FitText text={shortCourseName(course.name)} box={layout.name} k={k} font={layout.name.italic ? fonts.displayItalic : fonts.displayBold} color={layout.name.color} max={layout.name.max ?? 78} em={0.58} />
-      <FitText text={caption} box={layout.caption} k={k} font={fonts.bodySemibold} color={layout.caption.color} max={40} em={0.56} />
+      <FitText text={shortCourseName(course.name)} box={layout.name} k={k} font={layout.name.italic ? fonts.displayItalic : fonts.displayBold} color={layout.name.color} max={layout.name.max ?? 78} em={0.58} angle={layout.name.angle} />
+      <FitText text={caption} box={layout.caption} k={k} font={fonts.bodySemibold} color={layout.caption.color} max={40} em={0.56} angle={layout.caption.angle} />
       {layout.year ? (
         <FitText
           text={year}

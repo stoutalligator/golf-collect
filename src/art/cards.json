@@ -119,17 +119,19 @@
           },
           "name": {
             "x": 140,
-            "y": 1168,
+            "y": 1174,
             "w": 540,
             "h": 62,
-            "color": "#1F3D2F"
+            "color": "#1F3D2F",
+            "angle": -7.5
           },
           "caption": {
             "x": 140,
-            "y": 1232,
+            "y": 1236,
             "w": 410,
             "h": 34,
-            "color": "#1F3D2F"
+            "color": "#1F3D2F",
+            "angle": -7.5
           },
           "year": null,
           "outline": {
@@ -152,14 +154,16 @@
             "y": 1205,
             "w": 600,
             "h": 62,
-            "color": "#1F3D2F"
+            "color": "#1F3D2F",
+            "angle": -5
           },
           "caption": {
             "x": 190,
-            "y": 1262,
+            "y": 1272,
             "w": 340,
             "h": 32,
-            "color": "#1F3D2F"
+            "color": "#1F3D2F",
+            "angle": -5
           },
           "year": null,
           "outline": {
@@ -182,14 +186,16 @@
             "y": 1200,
             "w": 600,
             "h": 62,
-            "color": "#1F3D2F"
+            "color": "#1F3D2F",
+            "angle": -5
           },
           "caption": {
             "x": 150,
             "y": 1266,
             "w": 480,
             "h": 38,
-            "color": "#1F3D2F"
+            "color": "#1F3D2F",
+            "angle": -5
           },
           "year": null,
           "outline": {
@@ -212,14 +218,16 @@
             "y": 1205,
             "w": 600,
             "h": 62,
-            "color": "#F2E6CF"
+            "color": "#F2E6CF",
+            "angle": -5
           },
           "caption": {
             "x": 150,
             "y": 1268,
             "w": 480,
             "h": 38,
-            "color": "#E8D9A8"
+            "color": "#E8D9A8",
+            "angle": -5
           },
           "year": null,
           "outline": {
