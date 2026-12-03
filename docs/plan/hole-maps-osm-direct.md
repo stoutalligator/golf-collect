@@ -1,6 +1,6 @@
 # Plan: read hole maps straight from OpenStreetMap
 
-**Status:** planned, not live (2026-12-01). Work in progress is on the local branch `osm-direct-hole-maps` (commit `851ae1a`); `main` still builds maps through OpenGolfAPI, as described in [hole-maps.md](hole-maps.md).
+**Status:** in review (2026-12-03). The work is on the branch `osm-direct-hole-maps`, merged with the latest `main` on 2026-12-03. Nothing is published yet: `main` still builds maps through OpenGolfAPI until the CT comparison is reviewed and signed off (see [hole-maps.md](hole-maps.md)).
 
 ## Why
 
@@ -42,5 +42,8 @@ Nothing live changes until the comparison is reviewed.
 ## Where the work stands
 
 - Done on the branch: Overpass client with mirrors, retries and caching; per-state hole-line list; OSM → map-feature conversion; duplicate-line detection (new status "More than one line for a hole" in the build; the tools-site status labels still need it); hole-number and clustering helpers; outline choice by name; 15 tests.
-- Not done: the per-state outline list; fetching the outline shape from the main API and keeping lines inside it; the full comparison against live maps; updating the tools page labels, [mapping-courses.md](../mapping-courses.md) ("our maps read OpenStreetMap through OpenGolfAPI") and the "where the data comes from" text in [hole-maps.md](hole-maps.md) once it's live.
-- First test case: Gillette Ridge (outline is OpenStreetMap relation 4090477, "Gillette Ridge Golf Club"). Then CT, compared against its 83 live maps.
+- Fixed 2026-12-03: the build didn't pass the course name to the outline match, so Gillette Ridge never found its outline and mixed in neighbouring courses' lines. Now the outline (relation 4090477) is found and all 18 lines come from it.
+- Nines swapped: recorded per course in [scripts/courses/map-adjustments.json](../../scripts/courses/map-adjustments.json) and applied by the build before the scorecard check. Gillette Ridge is the first entry (checked against the Blue card: OSM n matches the card's n+9 within about 10%).
+- Checked 2026-12-03: Keney Park's rebuilt map matches its live map exactly (start point of all 18 holes), so the direct read gives the same result where OpenGolfAPI was already right.
+- Not done: the full comparison of all 83 live CT maps (and the state's other maps); updating the tools page labels; the "where the data comes from" text in [hole-maps.md](hole-maps.md) once it's published.
+- First test case: Gillette Ridge (outline is OpenStreetMap relation 4090477, "Gillette Ridge Golf Club"). Next: the full CT comparison against its 83 live maps, then courses without maps.

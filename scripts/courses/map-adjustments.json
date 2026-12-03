@@ -1,0 +1,9 @@
+{
+  "_about": "Manual corrections to OpenStreetMap hole numbers, applied by build-hole-maps.mjs before the scorecard check. Only for a course whose scorecard and map disagree in a way we've confirmed against the course's own card (see docs/course-data.md). Each entry says what we saw and where it was checked. Remove an entry once the refs are fixed in OpenStreetMap.",
+  "gillette-ridge": {
+    "ninesSwapped": true,
+    "found": "OpenStreetMap numbers the nines the other way round: its hole 1 is the card's hole 10, and so on (1↔10 … 9↔18). Blue hole lengths match the card nine holes away within about 10% (OSM 2 = 207 yd vs card 11 = 186; OSM 8 = 570 vs card 17 = 502) and not as numbered (OSM 2 = 207 vs card 2 = 500).",
+    "cardChecked": "The club's layout page (gilletteridgegolf.com/layout) and GolfPass both give the same hole order as our card, so the card is right and the map is renumbered.",
+    "checked": "2026-12-03"
+  }
+}

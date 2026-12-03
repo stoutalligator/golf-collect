@@ -16,9 +16,17 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { CANDIDATE_METRES, courseFeatures, linesByHole, metres, stateHoleLines } from './lib-osm.mjs';
+import { linesByHole } from './lib-osm.mjs';
+import { localCourseFeatures } from './lib-local-osm.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+// OpenStreetMap extracts (Geofabrik) on disk, one per state: no Overpass requests, so no server-capacity limits.
+const extractDir = join(root, 'scripts', 'courses', '.cache', 'osm-extract');
+const EXTRACT_NAMES = { ct: 'connecticut', ma: 'massachusetts', me: 'maine', nh: 'new-hampshire', ny: 'new-york', ri: 'rhode-island', vt: 'vermont', nc: 'north-carolina', nj: 'new-jersey', pa: 'pennsylvania', de: 'delaware', md: 'maryland', dc: 'district-of-columbia' };
+const extractFor = (state) => join(extractDir, `${EXTRACT_NAMES[state]}-latest.osm.pbf`);
+// Confirmed corrections to OpenStreetMap's hole numbers (scripts/courses/map-adjustments.json): a course whose nines
+// are numbered the other way round from its scorecard gets its hole lines renumbered before the check.
+const adjustments = JSON.parse(readFileSync(join(root, 'scripts', 'courses', 'map-adjustments.json'), 'utf8'));
 const outDir = join(root, 'scripts', 'courses', '.hole-maps');
 const cacheDir = join(root, 'scripts', 'courses', '.cache', 'osm');
 const shippedFile = join(root, 'src', 'data', 'hole-maps', 'maps.json');
@@ -68,20 +76,21 @@ const toLine = (line, p, k) => Math.min(...line.slice(1).map((b, i) => segDist(p
 const rings = (g) => (g.type === 'Polygon' ? [g.coordinates[0]] : g.type === 'MultiPolygon' ? g.coordinates.map((p) => p[0]) : []);
 const round = (ring) => ring.map(([x, y]) => [Math.round(x * 1e6) / 1e6, Math.round(y * 1e6) / 1e6]);
 const centroid = (ring) => [ring.reduce((a, p) => a + p[0], 0) / ring.length, ring.reduce((a, p) => a + p[1], 0) / ring.length];
-/** Every golf=hole line in a state, fetched once per run (and cached on disk). */
-const stateLines = new Map();
-const linesIn = (state) => stateLines.get(state) ?? stateLines.set(state, stateHoleLines(state, cacheDir, refresh)).get(state);
 
 async function build(courseId) {
   const c = courses.get(courseId);
   if (!c) return { skipped: 'not in our course data' };
   if (!c.location) return { skipped: 'no location in our course data' };
-  // Most courses have no hole lines in OpenStreetMap: a line near the course is the only reason to look further.
-  const here = { lat: c.location.lat, lon: c.location.lng };
-  const candidates = (await linesIn(c.state)).filter((l) => metres(l, here) <= CANDIDATE_METRES);
-  if (!candidates.length) return { skipped: 'no hole lines in OpenStreetMap' };
-  const found = await courseFeatures({ id: courseId, location: c.location }, candidates, cacheDir, refresh);
-  if (!found) return { skipped: 'no hole lines in OpenStreetMap' };
+  const pbf = extractFor(c.state);
+  if (!EXTRACT_NAMES[c.state] || !existsSync(pbf)) return { skipped: `no OpenStreetMap extract for ${String(c.state).toUpperCase()} (download it to scripts/courses/.cache/osm-extract)` };
+  // The course's own outline is needed: without one we can't tell its holes from a neighbour's, so no map.
+  const found = localCourseFeatures({ id: courseId, name: c.name, location: c.location }, { pbf, cacheDir, refresh });
+  if (!found) return { skipped: 'no course outline in OpenStreetMap' };
+  if (!found.features.some((f) => f.type === 'hole_line')) return { skipped: 'no hole lines in OpenStreetMap' };
+  if (adjustments[courseId]?.ninesSwapped) {
+    const other = (n) => (n <= 9 ? n + 9 : n - 9);
+    found.features = found.features.map((f) => (f.type === 'hole_line' ? { ...f, hole_number: other(f.hole_number) } : f));
+  }
   const { lines: lineFeatures, duplicated } = linesByHole(found.features);
   const lines = new Map([...lineFeatures].map(([n, f]) => [n, f.geometry.coordinates]));
   // A site with several courses or nines can have two lines for the same hole number: we can't tell which is ours.
@@ -188,6 +197,7 @@ const status = existsSync(statusFile) ? JSON.parse(readFileSync(statusFile, 'utf
 const STATE_NAMES = { ct: 'Connecticut', ma: 'Massachusetts', me: 'Maine', nh: 'New Hampshire', ny: 'New York', ri: 'Rhode Island', vt: 'Vermont', nc: 'North Carolina', nj: 'New Jersey', pa: 'Pennsylvania', de: 'Delaware', md: 'Maryland', dc: 'District of Columbia' };
 const REASONS = [
   ['no hole lines in OpenStreetMap', 'No hole lines in OpenStreetMap', 'Nobody has mapped the holes (tee → green lines) yet. Fix: map them in OpenStreetMap.'],
+  ['no course outline', 'No course outline in OpenStreetMap', "The course isn't drawn as a golf course area in OpenStreetMap, so its hole lines can't be told apart from a neighbour's. Fix: draw its outline (leisure=golf_course) in OpenStreetMap."],
   ['some holes missing', 'Some holes missing', 'Some holes have no line in OpenStreetMap, and we only show complete maps. Fix: add the missing holes in OpenStreetMap.'],
   ['lines disagree with the card', 'Hole lines disagree with the scorecard', "At least one hole line is under 0.65× or over 1.5× the card's yardage for that hole, so the map could show the wrong hole. Either OpenStreetMap numbers the holes differently or our card is wrong: check against the course (line length vs card yardage below)."],
   ['more than one line per hole', 'More than one line for a hole', 'OpenStreetMap has two or more lines for the same hole number around this course (a site with several courses or nines), so we cannot tell which are ours. Fix: tell the courses apart in OpenStreetMap, e.g. a separate golf course outline for each, or distinct hole numbers.'],

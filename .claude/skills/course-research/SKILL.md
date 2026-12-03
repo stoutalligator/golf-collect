@@ -20,7 +20,7 @@ Greens Keeper only ships **researched** course facts. Every number traces to a s
 
 **[docs/course-data.md](../../../docs/course-data.md) sets the rules; follow it.** In short:
 
-- **Trust order for the card:** the course's own website/scorecard → GolfPass → OpenGolfAPI/OpenStreetMap. OpenStreetMap is the only source for hole maps, but last for card data.
+- **Trust order for the card:** the course's own website/scorecard (the **Course Scorecard** step: find the course by name, then its site) → GolfPass → OpenGolfAPI. Hole maps come from OpenStreetMap read directly, never from the card, and never the other way round.
 - **One better source is the standard.** Check the course's website. If it has a card, use it (`official`); if not, GolfPass (`cross-checked`). Don't require every source to agree.
 - **Improve as we go.** Look at a course when a player reports it, something looks wrong, or we're featuring it. No sweeps re-validating data nobody questioned.
 - **Override only what you checked**, and record the source, date and what differed.
@@ -60,7 +60,7 @@ Greens Keeper only ships **researched** course facts. Every number traces to a s
 
 4. **Build and read the checks:** `node scripts/courses/build-ct-seed.mjs` (add `--refresh` to re-fetch). The script fails on: not 18 holes, stroke index not exactly 1-18, par outside 3-6. When a tee has a yardage for every hole it uses them and derives the total (a different listed total is noted). Read every note it prints for the course.
 
-5. **Check the course's website**, and if it has no card, a **GolfPass** scorecard page. One of them is enough (see "Which source wins"). Compare what it shows:
+5. **Course Scorecard:** find the course's website and check what it publishes: a scorecard, or course info with the card. If it has no card, use a **GolfPass** scorecard page. One of them is enough (see the trust order in [course-data.md](../../../docs/course-data.md)). Compare what it shows:
    - par for every hole and stroke index for every hole,
    - hole yardages for at least two tees,
    - rating and slope for each tee and gender.

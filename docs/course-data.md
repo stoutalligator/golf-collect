@@ -14,12 +14,13 @@ Greens Keeper is building its own course database. This is the one process for h
 
 | Rank | Source | Used for |
 |---|---|---|
-| 1 | **The course's own website or scorecard** | Anything it publishes: par, stroke index, yardages, ratings, access |
+| 1 | **The course's own website** (scorecard, or course info page) | Anything it publishes: par, stroke index, yardages, ratings, access. This is the **Course Scorecard** step of research: find the course by name, then its website. |
 | 2 | **GolfPass** scorecard page | The card, when the course doesn't publish one |
-| 3 | **OpenGolfAPI** (OpenStreetMap data, ODbL) | Starting point for every course; only source for hole maps |
+| 3 | **OpenGolfAPI** | Starting point for every course's card, and the bulk-import list. Its OpenStreetMap copy is **not** used for maps (it's stale; see below). |
+| — | **OpenStreetMap, read directly** (ODbL) | **Hole maps only** (hole lines, greens, tees, fairways, bunkers, water). Never card data. |
 | — | **Player reports** ("Something off? Report it") | A reason to look again, not a source. We check the report against rank 1 or 2 before changing anything. |
 
-OpenStreetMap is first for **hole maps** (geometry) and last for **the scorecard**. Hole maps never change card data, and the card never changes the map: when they disagree (e.g. nines swapped), we fix whichever is wrong at its source.
+OpenStreetMap is the only source for **hole maps**, read straight from OpenStreetMap (Overpass API), not through OpenGolfAPI. It is never a source for the **scorecard**. Maps never change card data, and the card never changes the map: when they disagree, we decide which side is wrong at its source (see "Nines swapped" below).
 
 ## The two tiers
 
@@ -68,7 +69,18 @@ Course ids never change once rounds use them.
 
 ## Hole maps
 
-Hole maps come only from OpenStreetMap, built with `scripts/courses/build-hole-maps.mjs`. Each map is checked against our card (line lengths), never the other way round. When a course has no map, we fix OpenStreetMap ourselves: see [mapping-courses.md](mapping-courses.md) and the Hole maps tab of the team tools site.
+Hole maps come only from OpenStreetMap, read directly from Overpass (`scripts/courses/lib-osm.mjs`), built with `scripts/courses/build-hole-maps.mjs`. The course's own outline is found by name among the golf outlines around its listed point; a course with no outline falls back to the nearest cluster of hole lines. Each map is checked against our card (line lengths, 0.65–1.5× the card's yardage for each hole), never the other way round. When a course has no map, we fix OpenStreetMap ourselves: see [mapping-courses.md](mapping-courses.md) and the Hole maps tab of the team tools site.
+
+### Nines swapped
+
+Some courses number their nines the other way round in OpenStreetMap: its hole 1 is the card's hole 10, and so on. The build recognises this when every hole line fits the card's hole nine numbers away and not as numbered, and it says so under the course's status. We don't guess which side is right:
+
+1. **Confirm against the course's card.** The course's own site (and GolfPass) must agree with our card's hole order. If they do, the card is right and the map is wrong.
+2. **Record the adjustment in `scripts/courses/map-adjustments.json`**, with what we saw, where we checked it and the date. The build renumbers those courses' hole lines before the scorecard check.
+3. **Publish** with `--upload`, which writes the adjusted map to the database. Nobody edits the map rows by hand.
+4. Fixing the refs in OpenStreetMap is still the better long-term fix. Once it's done, remove the entry from `map-adjustments.json` and rebuild.
+
+If the course's card is the one that's wrong, we fix the card (rank 1 or 2) and don't touch the map.
 
 ## Licensing
 

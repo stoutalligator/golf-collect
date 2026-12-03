@@ -62,7 +62,7 @@ The app picks it up the next time we build maps for that course:
 node --env-file=.env scripts/courses/build-hole-maps.mjs <course-id> --upload --refresh
 ```
 
-`--refresh` fetches fresh data instead of the cache. Our maps read OpenStreetMap through OpenGolfAPI, which may take a while to pick up new edits; if a freshly mapped course still shows "no hole lines", try again later.
+`--refresh` fetches fresh data instead of the cache. Our maps read OpenStreetMap directly (Overpass), so an edit shows up on the next build with `--refresh`; the Overpass servers can be slow at busy times. If a freshly mapped course still shows "no hole lines", check the course's outline is mapped as a golf course (`leisure=golf_course`) and try again.
 
 ## Common problems
 
@@ -70,7 +70,7 @@ node --env-file=.env scripts/courses/build-hole-maps.mjs <course-id> --upload --
 |---|---|---|
 | No holes mapped in OpenStreetMap yet | No `golf=hole` lines | Draw the hole lines (step 1) |
 | Some holes missing | Some holes have no line, or a line has no `ref` | Add the missing lines, or their `ref` |
-| Nines swapped (a note under the status) | Every line fits the card's hole nine numbers away: OpenStreetMap's 1 is our 10 | Check the official card. If it agrees with ours, change each `ref` in OpenStreetMap (1↔10 … 9↔18). If it agrees with OpenStreetMap, our card is wrong: report it |
+| Nines swapped (a note under the status) | Every line fits the card's hole nine numbers away: OpenStreetMap's 1 is our 10 | Check the official card. If it agrees with ours, change each `ref` in OpenStreetMap (1↔10 … 9↔18); until then we record the swap in `scripts/courses/map-adjustments.json` (see [course-data.md](course-data.md#nines-swapped)). If it agrees with OpenStreetMap, our card is wrong: report it |
 | Hole lines disagree with the scorecard | A line's length is far off its card yardage | Check the numbering against the scorecard; a hole drawn from the wrong tee or numbered as the other nine is the usual cause. If OpenStreetMap is right and our scorecard is wrong, tell us (in the app: "Something off? Report it") |
 
 Map data © OpenStreetMap contributors, ODbL 1.0.

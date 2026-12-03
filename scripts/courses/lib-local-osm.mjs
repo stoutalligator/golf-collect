@@ -1,0 +1,88 @@
+// Hole-map features from a local OpenStreetMap extract (Geofabrik, Connecticut etc.), read by extract-osm.py.
+// Same output shape as lib-osm.mjs's courseFeatures(), but with no Overpass requests: the extract is on disk, so
+// the public servers' capacity doesn't matter, and every feature type (including multipolygon relations) is there.
+//
+// Only features inside the course's own outline (leisure=golf_course) are kept. With no outline mapped, there is no
+// map: a neighbouring course's lines are never used.
+//
+// © OpenStreetMap contributors (ODbL 1.0). Extract: Geofabrik.
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { chooseOutline, holeRef } from './lib-osm.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const extractScript = join(here, 'extract-osm.py');
+/** Half-width of the box read around the listed point, in degrees (about 2.2 km north-south). */
+const BOX_DEG = 0.02;
+
+/** Rings (arrays of [lng, lat]) for one extracted feature. */
+function ringsOf(row) {
+  return row.kind === 'area' ? row.rings : [row.coords];
+}
+
+/** Even-odd point-in-polygon over all rings (outer rings and holes together). */
+function inRings(pt, rings) {
+  let inside = false;
+  for (const ring of rings) {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i];
+      const [xj, yj] = ring[j];
+      if (yi > pt[1] !== yj > pt[1] && pt[0] < ((xj - xi) * (pt[1] - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+  }
+  return inside;
+}
+
+const centre = (ring) => ({ lon: ring.reduce((a, p) => a + p[0], 0) / ring.length, lat: ring.reduce((a, p) => a + p[1], 0) / ring.length });
+
+/** The extract rows inside a box around the course, cached per course (the extract is read once per course). */
+function extractBox(course, { pbf, cacheDir, refresh }) {
+  const file = join(cacheDir, `local-${course.id}.json`);
+  if (refresh || !existsSync(file)) {
+    const { lat, lng } = course.location;
+    execFileSync('python', [extractScript, pbf, lat - BOX_DEG, lng - BOX_DEG, lat + BOX_DEG, lng + BOX_DEG, file], {
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+  }
+  return JSON.parse(readFileSync(file, 'utf8'));
+}
+
+/**
+ * Features for one course from the local extract, shaped like courseFeatures():
+ * { via, outline, features: [{ type, osmId, hole_number?, geometry }] }, or null when the course has no outline.
+ */
+export function localCourseFeatures(course, opts) {
+  const rows = extractBox(course, opts);
+  const outlines = rows
+    .filter((r) => r.type === 'outline')
+    .map((r) => {
+      const rings = ringsOf(r);
+      return { type: r.osm[0] === 'r' ? 'relation' : 'way', id: Number(r.osm.slice(1)), name: r.name ?? '', center: centre(rings[0]), rings };
+    });
+  const outline = chooseOutline(outlines, course);
+  if (!outline) return null;
+
+  const inside = (rings) => rings.some((ring) => ring.some((p) => inRings(p, outline.rings)));
+  const features = [];
+  for (const r of rows) {
+    if (r.type === 'outline') continue;
+    const osmId = Number(r.osm.slice(1));
+    if (r.type === 'hole') {
+      if (r.kind !== 'line') continue;
+      const n = holeRef(r.ref);
+      if (n === null || !inside([r.coords])) continue;
+      features.push({ type: 'hole_line', osmId, hole_number: n, geometry: { type: 'LineString', coordinates: r.coords } });
+      continue;
+    }
+    const type = r.type === 'lateral_water_hazard' ? 'water_hazard' : r.type;
+    if (!['green', 'tee', 'fairway', 'bunker', 'water_hazard'].includes(type)) continue;
+    for (const ring of ringsOf(r)) {
+      if (ring.length < 4 || !inside([ring])) continue;
+      features.push({ type, osmId, geometry: { type: 'Polygon', coordinates: [ring] } });
+    }
+  }
+  return { via: 'course outline (local extract)', outline: { type: outline.type, id: outline.id, name: outline.name }, features };
+}
