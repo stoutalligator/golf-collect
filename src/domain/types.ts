@@ -196,6 +196,8 @@ export interface Round {
    *  collectibles or badges. Omitted = an individual round. */
   format?: 'scramble';
   createdAt: ISODateTime;
+  /** The player's UTC offset (minutes) when the round was created, so "the same day" means their own day (trading cards). */
+  tzOffsetMin?: number;
   completedAt?: ISODateTime;
 }
 

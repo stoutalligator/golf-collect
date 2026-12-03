@@ -65,6 +65,7 @@
     "update": "npx -y eas-cli@latest update --channel production --environment production",
     "db:import-courses": "node --env-file=.env scripts/db/import-courses.ts",
     "db:seed-test": "node --env-file=.env --import ./scripts/db/register.mjs scripts/db/seed-test-accounts.ts",
+    "db:sync-cards": "node --env-file=.env --import ./scripts/db/register.mjs scripts/db/sync-card-sets.ts",
     "db:premium": "node --env-file=.env scripts/db/set-premium.mjs",
     "db:reports": "node --env-file=.env scripts/db/course-reports.mjs",
     "lock:fix": "npx -y npm@10.9 install --package-lock-only --no-audit --no-fund"

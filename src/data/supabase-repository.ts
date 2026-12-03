@@ -21,6 +21,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import type { AppSnapshot, CourseReport, EventRoundChanges, NewEvent, NewEventRound, PremiumStatus, ProfileChanges, Repository, SyncNotice, SyncStatus } from './repository';
 import type { SideMatch } from '@/domain/sideMatch';
+import type { CourseCard } from '@/domain/cards';
 
 // ── Row shapes (only the columns we read) ───────────────────────────────────
 
@@ -33,10 +34,16 @@ type HoleScoreRow = {
   hole_number: number; strokes: number; putts: number | null; fairway: FairwayResult | null; green?: GreenResult | null; gir: boolean | null;
   penalties: number | null; chips: number | null; sand_shots: number | null; entered_by?: string | null; };
 type RoundPlayerRow = { id: string; profile_id: string | null; guest_name: string | null; is_owner: boolean; hole_scores: HoleScoreRow[] };
+type CardRow = { id: string; course_id: string; set_id: string; variant: string; earned_at: string; round_id: string | null; opened_at: string | null };
+const toCard = (c: CardRow): CourseCard => ({
+  id: c.id, courseId: c.course_id, setId: c.set_id, variant: c.variant, earnedAt: c.earned_at,
+  roundId: c.round_id ?? undefined, openedAt: c.opened_at ?? undefined,
+});
+
 type RoundRow = {
   id: string; owner_id: string; kind: 'course' | 'sim'; course_id: string | null; sim_course_id: string | null; tee_id: string | null;
   played_on: string; status: 'active' | 'complete'; hole_numbers: number[]; created_at: string; completed_at: string | null;
-  event_round_id: string | null; scored_by: string | null; group_id: string | null; format?: 'individual' | 'scramble';
+  event_round_id: string | null; scored_by: string | null; group_id: string | null; format?: 'individual' | 'scramble'; created_tz_offset_min?: number | null;
   round_players: RoundPlayerRow[];
 };
 
@@ -103,6 +110,7 @@ function toRound(r: RoundRow): Round {
     playerIds: [r.owner_id, ...others],
     scores,
     createdAt: r.created_at,
+    ...(r.created_tz_offset_min != null ? { tzOffsetMin: r.created_tz_offset_min } : {}),
     completedAt: r.completed_at ?? undefined,
     eventRoundId: r.event_round_id ?? undefined,
     scoredBy: r.scored_by ?? undefined,
@@ -296,7 +304,7 @@ export class SupabaseRepository implements Repository {
       this.must(this.db.from('friendships').select('requester_id, addressee_id, status'), 'friendships'),
       this.must(
         this.db.from('rounds')
-          .select('id, owner_id, kind, course_id, sim_course_id, tee_id, played_on, status, hole_numbers, created_at, completed_at, event_round_id, scored_by, group_id, format, round_players(id, profile_id, guest_name, is_owner, hole_scores(hole_number, strokes, putts, fairway, green, gir, penalties, chips, sand_shots, entered_by))')
+          .select('id, owner_id, kind, course_id, sim_course_id, tee_id, played_on, status, hole_numbers, created_at, completed_at, event_round_id, scored_by, group_id, format, created_tz_offset_min, round_players(id, profile_id, guest_name, is_owner, hole_scores(hole_number, strokes, putts, fairway, green, gir, penalties, chips, sand_shots, entered_by))')
           .order('played_on', { ascending: false })
           .limit(500),
         'rounds',
@@ -371,6 +379,7 @@ export class SupabaseRepository implements Repository {
       eventMatches,
       sideMatches: await this.loadSideMatches(),
       premiumStatus: premium,
+      cards: await this.loadCards(),
     };
     this.reapplyOutbox();
     if (this.outbox.length) void this.flushOutbox();
@@ -542,7 +551,7 @@ export class SupabaseRepository implements Repository {
     const snap = this.snap ?? (await this.load());
     const rows = (await this.must(
       this.db.from('rounds')
-        .select('id, owner_id, kind, course_id, sim_course_id, tee_id, played_on, status, hole_numbers, created_at, completed_at, event_round_id, scored_by, group_id, format, round_players(id, profile_id, guest_name, is_owner, hole_scores(hole_number, strokes, putts, fairway, green, gir, penalties, chips, sand_shots, entered_by))')
+        .select('id, owner_id, kind, course_id, sim_course_id, tee_id, played_on, status, hole_numbers, created_at, completed_at, event_round_id, scored_by, group_id, format, created_tz_offset_min, round_players(id, profile_id, guest_name, is_owner, hole_scores(hole_number, strokes, putts, fairway, green, gir, penalties, chips, sand_shots, entered_by))')
         .or(`id.eq.${groupKey},group_id.eq.${groupKey}`),
       'group rounds',
     )) as RoundRow[];
@@ -593,6 +602,36 @@ export class SupabaseRepository implements Repository {
     if (this.snap) this.patch({ sideMatches: [...this.snap.sideMatches.filter((x) => x.groupKey !== sm.groupKey), { ...sm, createdBy: sm.createdBy ?? this.userId }] });
   }
 
+  private async loadCards(): Promise<CourseCard[]> {
+    // Trading cards are best effort: a missing table or no signal never stops the app loading.
+    try {
+      // Award anything earned since last time (a round scored offline, finished on another phone).
+      await this.db.rpc('claim_course_cards');
+      const { data, error } = await this.db.from('course_cards').select('id, course_id, set_id, variant, earned_at, round_id, opened_at').eq('owner_id', this.userId).order('earned_at');
+      if (error || !data) return this.snap?.cards ?? [];
+      return (data as CardRow[]).map(toCard);
+    } catch {
+      return this.snap?.cards ?? [];
+    }
+  }
+
+  async claimCards(): Promise<CourseCard[]> {
+    await this.flushOutbox();
+    const { data, error } = await this.db.rpc('claim_course_cards');
+    if (error) throw new Error(error.message);
+    const fresh = ((data ?? []) as CardRow[]).map(toCard);
+    const have = new Set((this.snap?.cards ?? []).map((c) => c.id));
+    const all = [...(this.snap?.cards ?? []), ...fresh.filter((c) => !have.has(c.id))];
+    if (this.snap) this.patch({ cards: all });
+    return all;
+  }
+
+  async openCard(id: string) {
+    const at = new Date().toISOString();
+    await this.must(this.db.from('course_cards').update({ opened_at: at }).eq('id', id), 'open pack');
+    if (this.snap) this.patch({ cards: (this.snap.cards ?? []).map((c) => (c.id === id ? { ...c, openedAt: at } : c)) });
+  }
+
   async claimPremium(plan: 'monthly' | 'yearly') {
     const until = (await this.must(this.db.rpc('claim_premium', { plan }), 'start Premium')) as string | null;
     await this.load(true);
@@ -633,6 +672,7 @@ export class SupabaseRepository implements Repository {
       status: keeper ? 'active' : round.status,
       hole_numbers: round.holeNumbers,
       created_at: round.createdAt,
+      created_tz_offset_min: round.tzOffsetMin ?? null,
       completed_at: keeper ? null : round.completedAt ?? null,
       event_round_id: round.eventRoundId ?? null,
       format: round.format ?? 'individual',

@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { ACHIEVEMENTS, collectiblesForCourse, TIERS } from '@/data/config/game';
 import { LocalRepository, type AppSnapshot, type CourseReport, type PremiumStatus, type EventRoundChanges, type SyncStatus, type NewEvent, type NewEventRound, type ProfileChanges, type Repository } from '@/data/repository';
 import type { EventFormat } from '@/domain/competition';
+import type { CourseCard } from '@/domain/cards';
 import { SupabaseRepository } from '@/data/supabase-repository';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/state/auth';
@@ -84,6 +85,12 @@ export interface AppData extends AppSnapshot {
   premium: boolean;
   /** Your Premium details: when it ends and where it came from (the preview checkout, a tester grant, …). */
   premiumStatus: PremiumStatus;
+  /** Your trading cards (saved pulls), oldest first. */
+  cards: CourseCard[];
+  /** Ask the server for the cards your finished rounds have earned; returns all your cards afterwards. */
+  claimCards(): Promise<CourseCard[]>;
+  /** Mark a card's pack opened. */
+  openCard(id: string): Promise<void>;
   /** Preview checkout (no payment yet): Premium for a month or a year; and ending it again. */
   claimPremium(plan: 'monthly' | 'yearly'): Promise<string | null>;
   endPremium(): Promise<void>;
@@ -479,6 +486,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     offline: auth.offline,
     premium: !!snap.me.premium,
     premiumStatus: snap.premiumStatus ?? { active: !!snap.me.premium },
+    cards: snap.cards ?? [],
+    claimCards: async () => { const all = await repo!.claimCards(); setSnap((s) => ({ ...s, cards: all })); return all; },
+    openCard: async (id) => { await repo!.openCard(id); setSnap((s) => ({ ...s, cards: (s.cards ?? []).map((c) => (c.id === id ? { ...c, openedAt: c.openedAt ?? new Date().toISOString() } : c)) })); },
     claimPremium: async (plan) => { const until = await repo!.claimPremium(plan); await reload(); return until; },
     endPremium: async () => { await repo!.endPremium(); await reload(); },
     saveRound: async (r) => { await repo!.saveRound(r); await reload(); },

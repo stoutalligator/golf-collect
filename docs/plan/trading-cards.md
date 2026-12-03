@@ -1,0 +1,87 @@
+# Plan: course trading cards
+
+**Status:** designed and decided; the 2027 art is made (8 frames and the pack, keyed and measured: `assets/art/cards/2027/`, layout in `src/art/cards.json`). Nothing built in the app yet. Prompts for the art: [assets/_prompts/collectibles/cards.md](../../assets/_prompts/collectibles/cards.md).
+
+## The idea
+
+A **trading card** becomes the "I visited a course" collectible. Each year is a **set**: the **2027 Base Set** can be earned from **January 1, 2027** (a hard start date), and the 2028 Base Set from January 1, 2028, and so on. You get one roll per course per year, on your first qualifying round there that year. The card shows the course hero, and the **variant** you pull is random with different odds, so some pulls are worth showing off. A card belongs to its year for good: nobody can earn a 2027 card in 2028. Limited event variants can sit on top of a year's set.
+
+## Rules
+
+- **Earned:** by completing a **live** round on a real course (not sim, not scramble; 9 or 18 holes both count).
+- **Live means same day** (decided 2026-12-01, strict). The round has to be created on its play date, in the player's own local day, and completed within 12 hours of being created (so a round that finishes just after midnight still counts). A round logged for a past date earns nothing. Checked on the server, using the player's time zone recorded when the round is created (a small new column on rounds).
+- **Imported rounds never earn** (they carry an import tag).
+- **No retroactive cards.** Nothing before January 1, 2027; no catching up later.
+- **One card per course per set (year).** The roll is made once, on your first qualifying round at that course that year, and saved per player, course and set, so deleting and re-logging a round can't re-roll it. The set is picked by the round's play date (a round on January 1 counts for the new year).
+- **Cosmetic only.** No effect on stats, handicap or tiers. Not tradable between players: the card means "I played here in <year>".
+- **The year is on the card,** drawn by the app in the frame's blank medallion.
+- **Art:** the course hero if it has one, else the region painting. The card upgrades by itself when a hero is uploaded; the variant doesn't change.
+- **Odds are shown in the app.** Payment never changes odds (Apple requires odds disclosure for paid randomness, and we don't want pay-to-roll anyway). Premium is not tied to the cards.
+
+## The rest of a course's collectibles
+
+| Item | How it works now |
+|---|---|
+| **Trading card** | Every course. One roll per year: your first live round there that year (from 2027). Random variant. |
+| **Ball marker** | Every course. No more default: **Bronze (break 100) or better** only. Still tiered: Bronze / Silver / Gold / Diamond. |
+| **Pitch marker, Pin, Bag tag, Patch** | **Two of the four per course**, different from course to course. Rules unchanged (pitch: a birdie; pin: par or better on the hardest hole; bag tag: 3 rounds; patch: birdie a par 5). |
+| **Framed scorecard** | Premium, unchanged. |
+
+**How the two are chosen per course (decided 2026-12-01):** a mix of automatic and manual, aiming for a good spread.
+- A stable automatic pick from the course id, balanced so that each of the four items shows up about equally often across courses (and within each region), instead of a pure coin-flip per course.
+- Manual picks in `collectibles.json` for featured courses, which override the automatic pick.
+- A course only gets an item it can actually earn: no patch where there's no par 5 (par-3 and short courses).
+
+**No grandfathering:** if a player has already earned an item that isn't one of a course's chosen two, they lose it. That's fine while there are no real users. (Earned badges and counts like Keepsake Keeper and Course Collector are calculated from what's earned, so they'll shift too.)
+
+## Variants (2027 Base Set)
+
+| Variant | Rarity | Odds (first guess) | Look |
+|---|---|---|---|
+| Base | Common | 45% | Cream card, forest-green nameplate, gold trim |
+| Postcard | Uncommon | 17% | Vintage air-mail border, stamp and postmark |
+| Scorecard | Uncommon | 13% | Aged paper, ruled-grid border, crossed clubs |
+| Golden Hour | Rare | 9% | The Base card in warm sunset light |
+| Silver Foil | Rare | 7% | Heavy embossed gold foil border |
+| Holo | Epic | 5% | Iridescent holographic rainbow foil |
+| Night Round | Epic | 3% | Moonlit sky and lake border |
+| The Chase | Legendary | 1% | Red wax seal with the tree-and-flag, laurel, arched window |
+
+**Overlays (optional):** effects laid over the whole card, with real transparency, that can move as you drag a finger across it (Holo and Golden Hour made 2026-12-01: `assets/art/cards/2027/overlays/`; more can follow). The frames carry each variant's finish; overlays add motion and an effect on the course art. A player with 25 cards has about a 1-in-5 chance of one Chase. Tune the odds after play-testing, in config, never in code. **Yearly art:** a mix; we aim for new frames and designs each year (the 2027 set is this one), but a year can reuse frames with a new year stamp and refresh some, so a missing frame never blocks a set.
+
+All frames share one layout (1024×1536), so the app draws every card the same way: the course hero under the frame's window (almost square, so the 3:2 hero is centre-cropped), then the frame, then the name on the nameplate, a town/state/date caption and the set year in the blank medallion (the Chase has no medallion, so its year goes in the caption). Measurements: [`src/art/cards.json`](../../src/art/cards.json). Raw originals on magenta are kept locally in `assets/_sources/cards-2027/` (not committed); `python scripts/art/key-magenta.py <painted.png> <out.png>` makes the transparent PNG and measures the window.
+
+## The pack and the reveal
+
+Every qualifying round earns a **sealed pack** (one image per set, `assets/art/cards/<year>/pack.png`; the app writes the year and the course name on its label). Opening it, in the end-of-round reveal, slides out the card and flips it. The pack is the unit you "have": a pack earned offline waits until you're back online ("1 pack to open" on Home), and the saved pull gets an `opened_at` marker so the reveal plays once, on any phone. Each set has its own pack art, which doubles as the binder cover, and event variants can have their own packs later.
+
+**Where it shows:** a step in the reveal after Finish Round (after the score, before the other rewards, to be confirmed); the "Earned this round" grid on the round summary; a year-by-year binder in the Collection tab; the course page. Past-dated rounds get a note when you pick the date ("Past rounds don't earn trading cards"); a repeat at a course says "You already have your 2027 card here".
+
+## How the pull is stored
+
+Every other collectible is calculated from your rounds. A random pull can't be: changing the odds later would change everyone's existing cards. So the variant is **saved when the card is earned**, picked by the database (so a player can't choose or re-roll it), in a new table, `course_cards`: player, course, **set** (e.g. `2027`), variant, the round that earned it, and the date, **unique per player, course and set**. The card stays when the round is deleted. Everything else about the card is derived. Needs a migration (new file; approval before applying live), plus the time-zone column on rounds for the same-day rule.
+
+**Sets are config:** each set has an id, start and end dates, its variants and odds, and its art folder (`assets/art/cards/<year>/…`). Only one base set is open at a time; event variants are extra pools inside a year.
+
+## Events (later)
+
+An event variant is a limited pull for cards earned within a date window (e.g. a Winter Classic): a reason to play a new course during the event. Others: seasonal and holiday editions; a Founders/Tester edition given (not rolled); champion editions for leagues and tournaments; course-specific editions (e.g. Pinehurst); achievement editions (e.g. an Ace card for a hole in one there), kept separate from the random pull.
+
+## Showing them off
+
+A card reveal when you finish a round that earns one; a binder per player and a showcase of favourites on the profile; a share image; maybe "1 of 14 Foils pulled at this course" on the card.
+
+## Build order
+
+Target: **live before January 1, 2027** (that's the hard start; a round played before it ships earns nothing).
+1. ✅ Art: the 8 frames, the pack and the Holo and Golden Hour overlays, keyed, measured and shipped as WebP.
+2. ✅ The card display (`src/components/course-card.tsx`), the rules and the 2027 set as config with tests (`src/domain/cards.ts`, `src/data/config/cards.ts`).
+3. ✅ The pack opening (`src/components/pack-reveal.tsx`): tap, the foil tears, the card slides out, a flash and haptic by rarity; every sealed pack looks the same (no hint of what's inside). Try both from Settings, Trading card preview (temporary).
+4. Next: the database pieces (saved pulls and the same-day rule: migration, with your OK), the pull logic when a live round completes, and plugging the pack into the end-of-round reveal.
+5. Then: binder (by year) and showcase; share image, events, "First Visit" ribbon (maybe), year in review.
+
+## Open questions
+
+- Course Collector ("complete a full course collection") and Keepsake Keeper ("earn 50 collectibles") need updating for the new set sizes.
+- The exact balancing rule for the automatic two-item pick.
+- The odds are a first guess: tune after play-testing.
