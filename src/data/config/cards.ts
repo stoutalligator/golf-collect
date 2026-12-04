@@ -22,9 +22,21 @@ export const CARD_SETS: CardSetDef[] = [
       { id: 'chase', name: 'The Chase', rarity: 'legendary', odds: 1 },
     ],
   },
+  // Event set: the December 2026 Winter Classic. One card per course, on your first qualifying round there that month
+  // (the same rule as a year's set). Only December 2026, so it never overlaps the 2027 set.
+  {
+    id: '2026-winter-classic',
+    name: 'Winter Classic 2026',
+    start: '2026-12-01',
+    end: '2026-12-31',
+    variants: [
+      { id: 'winter-classic', name: 'Winter Classic', rarity: 'common', odds: 74 },
+      { id: 'winter-classic-chase', name: 'Winter Classic Chase', rarity: 'rare', odds: 26 },
+    ],
+  },
 ];
 
-export const cardSet = (id: string) => CARD_SETS.find((s) => s.id === id);
+export const cardSet =(id: string) => CARD_SETS.find((s) => s.id === id);
 
 /** The flash when a card appears from its pack, by rarity (the sealed packs themselves all look the same). */
 export const RARITY_STYLE: Record<Rarity, { flash: string }> = {

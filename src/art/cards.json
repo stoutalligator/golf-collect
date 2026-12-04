@@ -301,6 +301,71 @@
           "opacity": 0.85
         }
       }
+    },
+    "2026-winter-classic": {
+      "name": "Winter Classic 2026",
+      "frames": {
+        "winter-classic": {
+          "window": {
+            "x": 61,
+            "y": 116,
+            "w": 899,
+            "h": 953
+          },
+          "name": {
+            "x": 150,
+            "y": 1290,
+            "w": 720,
+            "h": 58,
+            "color": "#1F3D2F"
+          },
+          "caption": {
+            "x": 215,
+            "y": 1352,
+            "w": 590,
+            "h": 30,
+            "color": "#1F3D2F"
+          },
+          "year": null,
+          "outline": {
+            "x": 17,
+            "y": 22,
+            "w": 990,
+            "h": 1478,
+            "r": 80
+          }
+        },
+        "winter-classic-chase": {
+          "window": {
+            "x": 63,
+            "y": 116,
+            "w": 895,
+            "h": 952
+          },
+          "name": {
+            "x": 150,
+            "y": 1290,
+            "w": 720,
+            "h": 58,
+            "color": "#1F3D2F"
+          },
+          "caption": {
+            "x": 215,
+            "y": 1352,
+            "w": 590,
+            "h": 30,
+            "color": "#1F3D2F"
+          },
+          "year": null,
+          "outline": {
+            "x": 17,
+            "y": 22,
+            "w": 990,
+            "h": 1478,
+            "r": 80
+          }
+        }
+      }
     }
   }
 }
