@@ -69,7 +69,12 @@ def main():
         else:
             continue
         if obj.is_area():
-            text = wkt.create_multipolygon(obj)
+            try:
+                text = wkt.create_multipolygon(obj)
+            except RuntimeError as err:
+                # OpenStreetMap has some invalid areas (e.g. NJ area 3144622264): skip that one, keep the rest.
+                print(f"skipped invalid area {obj.id}: {err}", file=sys.stderr)
+                continue
             coords = rings_from_wkt(text)
             if not coords or not coords[0]:
                 continue
