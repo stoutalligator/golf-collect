@@ -1,0 +1,15 @@
+{
+  "_comment": "Order the nightly job (nightly.mjs) adds states in: courses from OpenGolfAPI → import to Supabase → Geofabrik extract → hole maps (passing ones published). Reorder freely; progress is kept in scripts/courses/.cache/nightly-progress.json. Region art exists for new-england, mid-atlantic and southeast only; other regions get the placeholder until their art is made.",
+  "states": [
+    "MD", "DE", "DC",
+    "VA", "NC", "SC", "GA", "WV", "TN", "KY", "AL", "MS",
+    "FL",
+    "OH", "MI", "IL", "IN", "WI", "MN", "IA", "MO",
+    "TX", "OK", "LA", "AR",
+    "CA", "AZ", "NV", "NM",
+    "CO", "UT", "ID", "MT", "WY",
+    "WA", "OR",
+    "NE", "KS", "SD", "ND",
+    "HI", "AK"
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "generated": "2026-12-04",
+  "state": "MD",
+  "excluded": [
+    {
+      "ogapiId": "082c1d91-1f6a-4e12-b553-822d5a5f395b",
+      "name": "Elks Golf Club",
+      "city": "Salisbury",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "43d35848-5ad3-4911-9e49-fe5fbf27c77c",
+      "name": "Horse Bridge Golf Course",
+      "city": "Salisbury",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "03fb76c0-4d11-487a-ada3-073b913c6531",
+      "name": "Mears Great Oak Landing Marina",
+      "city": "Chestertown",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "fda4eab2-5ae7-4be7-a9ae-0736748c46c9",
+      "name": "Night Hawk Golf Course",
+      "city": "Glen Burnie",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "4305c6e8-7bcb-46b7-b676-ae5bc868acf2",
+      "name": "Olney Golf Park",
+      "city": "Olney",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "a096f3a6-f3be-4157-b575-56104926af55",
+      "name": "Wood Creek Golf Links",
+      "city": "Delmar",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "797be0f5-6ae6-4b66-8f70-0ebe21e8b0c4",
+      "name": "Exton Golf Course",
+      "city": "Edgewood",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "6161b5f2-f252-4d03-9f1d-9495d1e18b64",
+      "name": "Carroll Park Golf Course",
+      "city": "Baltimore",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "ad7e3808-5e85-4f7d-a76d-e066b8214fbe",
+      "name": "Woodmere Golf Club",
+      "city": "Woodmore",
+      "holes": 18,
+      "reason": "hole data has 15 holes"
+    },
+    {
+      "ogapiId": "d138a645-3cfd-4c94-b085-b0550c7de4b7",
+      "name": "Wood Creek Golf Links",
+      "city": "Delmar",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "014f4062-34fe-44e9-8847-45fc01764fe8",
+      "name": "Bethesda Country Club",
+      "city": "Bethesda",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "7bca2a11-a563-44f2-a3ed-8464fef56d76",
+      "name": "Musket Ridge Golf Course",
+      "city": "Myersville",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "f54ddc55-372e-4051-9332-a13acfc84505",
+      "name": "Oakland Golf Course",
+      "city": "Oakland",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "a64638a0-6070-42a6-ab4b-66863da332aa",
+      "name": "Ruggles Golf Course",
+      "city": "Aberdeen Proving Ground",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "28ade461-41c6-428a-abc6-c6d2facca316",
+      "name": "Woodlands Golf Course",
+      "city": "Milford Mill",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "9ce83d4a-ff30-470a-98c1-5dcfaf84ed87",
+      "name": "Diamond Ridge Golf Couse",
+      "city": "Milford Mill",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "ff8343ab-85a9-4411-9d75-d93651fc69a5",
+      "name": "Maryland National Golf Course",
+      "city": "Middletown",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "793f96e4-3ba4-481f-9264-12a9529a8028",
+      "name": "Pine Ridge Golf Course",
+      "city": "Lutherville",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "6f8a0c3a-bc57-4fca-bdc2-697c86042f65",
+      "name": "Whiskey Creek Golf Course",
+      "city": "Ijamsville",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "53274d9c-8dbf-4a5c-82d9-8f8153a253d3",
+      "name": "Burning Tree Country Club",
+      "city": "Bethesda",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "ede2515f-2cbd-4870-a5af-d4bb3785c5d4",
+      "name": "Forest Park Golf Course",
+      "city": "Baltimore",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "21b7e924-beb6-49c8-b0d5-353b74594f06",
+      "name": "Anne Arundell Manor",
+      "city": "Harwood",
+      "holes": 18,
+      "reason": "hole data has 23 holes"
+    },
+    {
+      "ogapiId": "b9a875bc-d083-485a-9bd9-d7fa0bf822bc",
+      "name": "Northwest Branch Golf Course",
+      "city": "Aspen Hill",
+      "holes": 18,
+      "reason": "hole data has 25 holes"
+    },
+    {
+      "ogapiId": "5b6e93b3-d85d-4fc7-bba9-294b17e990e3",
+      "name": "Lakewood Country Club",
+      "city": "Rockville",
+      "holes": 18,
+      "reason": "hole data has 28 holes"
+    },
+    {
+      "ogapiId": "1220107d-285b-4a12-9f2c-4e079817e6aa",
+      "name": "Needwood Golf Course",
+      "city": "Derwood",
+      "holes": 18,
+      "reason": "hole data has 28 holes"
+    },
+    {
+      "ogapiId": "8044a4b4-ebba-4e9c-ae48-afff9ba86e77",
+      "name": "Severna Park Golf Center",
+      "city": "Arnold",
+      "holes": 18,
+      "reason": "hole data has 33 holes"
+    },
+    {
+      "ogapiId": "8ec48c2c-3215-4467-8279-86dbb66ed09d",
+      "name": "TPC Potomac at Avanel Farm",
+      "city": "Potomac",
+      "holes": 18,
+      "reason": "hole data has 35 holes"
+    },
+    {
+      "ogapiId": "0410292b-08ef-499c-8bf1-7f483c80a4cd",
+      "name": "Glen Riddle Golf Club",
+      "city": "Berlin",
+      "holes": 18,
+      "reason": "hole data has 38 holes"
+    },
+    {
+      "ogapiId": "d89a53f3-fe67-4319-8ee5-e3b74db29efb",
+      "name": "Black Horse Golf And Learning Center",
+      "city": "White Hall",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "d5803cec-b469-455c-8c83-b47d42aab48f",
+      "name": "Gibson Island Golf Course",
+      "city": "Gibson Island",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "b158d8b0-e6ce-47bd-a454-6a39c33d049f",
+      "name": "Paint Branch Golf Complex",
+      "city": "Beltsville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "2144bac4-eceb-444b-9e32-3769666109de",
+      "name": "Sherwood Forest",
+      "city": "Sherwood Forest",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "0103c428-8dc6-4a71-aa4a-da00c8de18c7",
+      "name": "Sherwood Forest",
+      "city": "Sherwood Forest",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "2236a087-371f-4947-ab36-06f138d03d14",
+      "name": "Tom Mitchell's Golf Complex",
+      "city": "Reisterstown",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "93c10b86-47d5-48af-a5ad-61be1bbf6a33",
+      "name": "Winter Quarters Municipal Golf Course",
+      "city": "Pocomoke City",
+      "holes": 9,
+      "reason": "implausible total par 44"
+    },
+    {
+      "ogapiId": "388e596a-1308-4b8c-a7ca-f3dfb6dda1b1",
+      "name": "Four Streams Golf Club",
+      "city": "Beallsville",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "8421db81-d81e-4c18-8d89-e6b84b41d46c",
+      "name": "The Courses at Andrews",
+      "city": "Camp Springs",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "3f9fbb30-8622-4c8f-8f38-6d6c8e4120e0",
+      "name": "Deer Run Golf Club",
+      "city": "Berlin",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "4fd5e7c7-2e4b-4ee4-bc64-58a5784dc4a9",
+      "name": "Holly Hills Country Club",
+      "city": "Ijamsville",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "25e97e85-c4b8-40c8-a66d-4ec3be2fcca0",
+      "name": "Ocean Pines Golf Club",
+      "city": "Ocean Pines",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "e8e9bbca-4b4c-4aab-b655-1ae3190e10c0",
+      "name": "Prospect Bay Country Club",
+      "city": "Grasonville",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "720713ad-2ae8-4d19-a239-707b370ccff1",
+      "name": "Cross Creek Golf Club",
+      "city": "Beltsville",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "5cb2c5cc-ab83-4dd4-9d33-bb86811a95de",
+      "name": "Nutters Crossing Golf Course",
+      "city": "Salisbury",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "19af12bb-794b-4f12-8e20-73af756341d3",
+      "name": "Compass Point Golf Course",
+      "city": "Riviera Beach",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "49c912a2-212d-4bb0-8c9c-ff5133772a61",
+      "name": "Hunt Valley Country Club",
+      "city": "Phoenix",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "334f1673-14cb-4cc1-a732-b41e071cb755",
+      "name": "Maplehurst Country Club",
+      "city": "Grahamtown",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "1b6b7d95-25ee-43ad-8202-ce7a07a9eb57",
+      "name": "Fairway Hills Golf Course",
+      "city": "Columbia",
+      "holes": 18,
+      "reason": "implausible total par 87"
+    },
+    {
+      "ogapiId": "c3eca82b-3688-4b0e-91b6-549a629d40af",
+      "name": "Mcdaniel College Golf Club",
+      "city": "Westminster",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "003cff76-9e5b-4645-aad8-8176a76fb35b",
+      "name": "Hog Neck Golf Course",
+      "city": "Easton",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "1a991ec8-424f-4b95-85b5-dbb0a8a1fdca",
+      "name": "South River Golf Course",
+      "city": "Edgewater",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "94539728-263e-4c14-b5a9-8894212ffd5c",
+      "name": "South River Golf Course",
+      "city": "Edgewater",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "8b46a7dd-df85-4dbe-8146-d396b8135e90",
+      "name": "South River Golf Course",
+      "city": "Edgewater",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "183268bc-7499-4d0f-9723-9ca32430dd80",
+      "name": "Andrews East Course",
+      "city": "Camp Springs",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "e44d474c-5641-42c8-a2e4-e4dda9d80bdf",
+      "name": "Andrews South Course",
+      "city": "Camp Springs",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "e5e5f640-0ee7-4a70-a7dd-a40397ce572b",
+      "name": "Cedar Point Golf Club",
+      "city": "Patuxent River",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "5fd036bf-914d-42c5-b948-68283b2a3e1f",
+      "name": "United States Naval Academy Golf Club",
+      "city": "Annapolis",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "f9a4b4e6-0b95-4b1c-9c4f-264c7aba4e8d",
+      "name": "Beach Club Golf Links",
+      "city": "Berlin",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "3c024e18-095d-43b6-93dd-70063af9285c",
+      "name": "River Marsh Golf Club Hyatt Chesapeake Bay",
+      "city": "Cambridge",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Public\""
+    }
+  ]
+}

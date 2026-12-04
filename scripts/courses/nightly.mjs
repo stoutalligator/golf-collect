@@ -1,40 +1,75 @@
-// Nightly course fetch: continues a region's build after the API quota resets, imports what's done into
-// Supabase, and removes its own Windows scheduled task once the region is complete.
-//
-//   node scripts/courses/nightly.mjs [region]          (default: new-england)
-//
-// Registered by scripts/courses/schedule-nightly.ps1 as the "GreensKeeper Course Fetch" task.
-// Output is appended to scripts/courses/.cache/nightly.log.
+// Nightly course job: works down scripts/courses/state-queue.json, one state at a time, after OpenGolfAPI's daily quota
+// resets. For each state:
+//   1. build-seed: fetch its courses (keyed API, OPENGOLFAPI_KEY from .env; stops at the daily quota, exit 3)
+//   2. import every course that passed research into Supabase, map or not
+//   3. download the state's Geofabrik OpenStreetMap extract (size + MD5 checked)
+//   4. build hole maps and publish the ones that pass (build-hole-maps --upload)
+// then marks the state done and moves to the next, until the quota runs out (continue tomorrow) or the queue is empty
+// (the task removes itself). A failed step stops the night and that state is retried from where it stopped.
+//   node scripts/courses/nightly.mjs            (registered by schedule-nightly.ps1 as "GreensKeeper Course Fetch")
+// Progress: scripts/courses/.cache/nightly-progress.json. Log: scripts/courses/.cache/nightly.log.
 import { spawnSync } from 'node:child_process';
-import { appendFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { downloadExtract } from './extracts.mjs';
 import { cacheDir, root } from './lib.mjs';
 
-const region = process.argv[2] ?? 'new-england';
 const TASK = 'GreensKeeper Course Fetch';
 const log = (msg) => appendFileSync(join(cacheDir, 'nightly.log'), `[${new Date().toISOString()}] ${msg}\n`);
+const queue = JSON.parse(readFileSync(join(root, 'scripts', 'courses', 'state-queue.json'), 'utf8')).states.map((s) => s.toUpperCase());
+const progressFile = join(cacheDir, 'nightly-progress.json');
+/** state → { step: 'seeded' | 'imported' | 'extract' | 'done', at } */
+const progress = existsSync(progressFile) ? JSON.parse(readFileSync(progressFile, 'utf8')) : {};
+const mark = (state, step) => { progress[state] = { step, at: new Date().toISOString() }; writeFileSync(progressFile, JSON.stringify(progress, null, 2) + '\n'); };
+const STEPS = ['seeded', 'imported', 'extract', 'done'];
+const reached = (state, step) => STEPS.indexOf(progress[state]?.step) >= STEPS.indexOf(step);
 
 function run(args) {
-  const res = spawnSync(process.execPath, args, { cwd: root, encoding: 'utf8' });
-  log(`$ node ${args.join(' ')} → exit ${res.status}\n${(res.stdout ?? '').trim()}\n${(res.stderr ?? '').trim()}`.trim());
+  const res = spawnSync(process.execPath, args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const out = `${(res.stdout ?? '').trim()}\n${(res.stderr ?? '').trim()}`.trim();
+  // Map builds print a line per course: keep the log to the tail.
+  const tail = out.split('\n').slice(-40).join('\n');
+  log(`$ node ${args.join(' ')} → exit ${res.status}${tail ? `\n${tail}` : ''}`);
   return res.status;
 }
 
-log(`--- nightly run for ${region} ---`);
-const build = run(['scripts/courses/build-seed.mjs', '--region', region]);
-if (build !== 0 && build !== 3) {
-  log('Build failed; leaving the task in place to retry tomorrow.');
-  process.exitCode = 1;
-} else {
-  const imported = run(['--env-file=.env', 'scripts/db/import-courses.ts']);
-  if (imported !== 0) {
-    log('Import failed; leaving the task in place to retry tomorrow.');
-    process.exitCode = 1;
-  } else if (build === 0) {
-    log(`${region} complete and imported. Removing the scheduled task.`);
-    spawnSync('schtasks', ['/Delete', '/TN', TASK, '/F'], { encoding: 'utf8' });
-  } else {
-    log('Quota reached; will continue after the next reset.');
+log('--- nightly run ---');
+let stopped = false;
+for (const state of queue) {
+  if (reached(state, 'done')) continue;
+  const st = state.toLowerCase();
+  log(`== ${state} (from ${progress[state]?.step ?? 'start'}) ==`);
+
+  if (!reached(state, 'seeded')) {
+    const build = run(['scripts/courses/build-seed.mjs', '--state', state]);
+    if (build === 3) { log(`Quota reached during ${state}; continuing after the next reset.`); stopped = true; break; }
+    if (build !== 0) { log(`Course fetch failed for ${state}; retrying tomorrow.`); stopped = true; process.exitCode = 1; break; }
+    mark(state, 'seeded');
   }
+  if (!reached(state, 'imported')) {
+    if (run(['--env-file=.env', 'scripts/db/import-courses.ts', '--state', st]) !== 0) {
+      log(`Import failed for ${state}; retrying tomorrow.`); stopped = true; process.exitCode = 1; break;
+    }
+    mark(state, 'imported');
+  }
+  if (!reached(state, 'extract')) {
+    try {
+      await downloadExtract(st, { log });
+      mark(state, 'extract');
+    } catch (e) {
+      log(`Extract download failed for ${state}: ${e.message}; retrying tomorrow.`); stopped = true; process.exitCode = 1; break;
+    }
+  }
+  // Courses with a map pass every check (all holes, lengths agree with the card); the rest stay map-less.
+  if (run(['--env-file=.env', 'scripts/courses/build-hole-maps.mjs', '--state', st, '--upload']) !== 0) {
+    log(`Map build failed for ${state}; retrying tomorrow.`); stopped = true; process.exitCode = 1; break;
+  }
+  mark(state, 'done');
+  log(`${state} done.`);
+}
+
+if (!stopped && queue.every((s) => reached(s, 'done'))) {
+  log('Every queued state is done. Removing the scheduled task.');
+  spawnSync('schtasks', ['/Delete', '/TN', TASK, '/F'], { encoding: 'utf8' });
 }

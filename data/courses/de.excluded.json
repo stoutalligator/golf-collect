@@ -1,0 +1,132 @@
+{
+  "generated": "2026-12-04",
+  "state": "DE",
+  "excluded": [
+    {
+      "ogapiId": "24c76ee7-8ddd-413a-ae8c-ac646514ed77",
+      "name": "Dupont Country Club Montchanin Course",
+      "city": "Wilmington",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "ab112c4d-a05c-4d4d-9f3d-1b593db789fa",
+      "name": "Dover Par 3 Driving Range",
+      "city": "Dover",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "a6e62790-cbed-453d-ad25-1959b64b7451",
+      "name": "Stengers Shamrock Farms Par 3 Golf Course",
+      "city": "Milton",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "e72341f2-f03d-4451-8acd-c084148ca9c0",
+      "name": "Midway Par 3 Golf Course",
+      "city": "Lewes",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "9b56b036-9562-4927-b884-04442fa60362",
+      "name": "The Peninsula Golf and County Club",
+      "city": "Millsboro",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "d742966f-c147-405f-90a6-d74f43cdcf59",
+      "name": "Golf Academy Of Delaware Vandegift Course",
+      "city": "Middletown",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "c64876cb-a97d-4437-afb4-8133aaf1f7f4",
+      "name": "Cavaliers Country Club",
+      "city": "Newark",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "00788a0a-0745-4d00-ab38-e4c4ff489132",
+      "name": "The Salt Pond Golf Club",
+      "city": "Bethany Beach",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "fa13d91a-a970-4926-8ebf-b239c71a8065",
+      "name": "Frog Hollow Golf Club",
+      "city": "Middletown",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "106788fd-cce2-4cd5-b6e1-501f18836de9",
+      "name": "Delcastle Golf Course",
+      "city": "Wilmington",
+      "holes": 18,
+      "reason": "implausible total par 87"
+    },
+    {
+      "ogapiId": "51eadda7-ae12-4836-98f2-f6553d91feb4",
+      "name": "Bethany Bay Golf Club",
+      "city": "Ocean View",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "f65f2dd5-f7a5-4b4f-9777-f096eec40a23",
+      "name": "Brandywine Country Club",
+      "city": "Talleyville",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "731effc8-c12c-4dc8-ba98-e704eac75016",
+      "name": "Eagle Creek Golf Course",
+      "city": "Dover Air Force Base",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "11a8d40c-87cb-4703-be4d-96f85beab02b",
+      "name": "Montchanin Course",
+      "city": "Talleyville",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "a521e8b9-76d1-41cb-91c4-b371f1241790",
+      "name": "Hoopers Landing Golf Course",
+      "city": "Seaford",
+      "holes": 18,
+      "reason": "unknown access type \"Municipal/Public\""
+    },
+    {
+      "ogapiId": "a109c022-1893-4b67-856a-5f0e5eaed958",
+      "name": "Kings Creek Country Club",
+      "city": "Rehoboth Beach",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "f0178d0a-e213-4221-ba37-85f1ccd052b8",
+      "name": "The Peninsula On The Indian River Bay Golf Club",
+      "city": "Millsboro",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "0661574f-b610-425e-a996-8c5e3890c112",
+      "name": "Bayside Resort Golf Club",
+      "city": "Selbyville",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Public\""
+    }
+  ]
+}

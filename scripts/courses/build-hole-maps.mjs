@@ -18,12 +18,10 @@ import { fileURLToPath } from 'node:url';
 
 import { linesByHole } from './lib-osm.mjs';
 import { localCourseFeatures } from './lib-local-osm.mjs';
+import { EXTRACT_NAMES, extractFor } from './extracts.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-// OpenStreetMap extracts (Geofabrik) on disk, one per state: no Overpass requests, so no server-capacity limits.
-const extractDir = join(root, 'scripts', 'courses', '.cache', 'osm-extract');
-const EXTRACT_NAMES = { ct: 'connecticut', ma: 'massachusetts', me: 'maine', nh: 'new-hampshire', ny: 'new-york', ri: 'rhode-island', vt: 'vermont', nc: 'north-carolina', nj: 'new-jersey', pa: 'pennsylvania', de: 'delaware', md: 'maryland', dc: 'district-of-columbia' };
-const extractFor = (state) => join(extractDir, `${EXTRACT_NAMES[state]}-latest.osm.pbf`);
+// OpenStreetMap extracts (Geofabrik) on disk, one per state (extracts.mjs): no Overpass requests, so no server-capacity limits.
 // Confirmed corrections to OpenStreetMap's hole numbers (scripts/courses/map-adjustments.json): a course whose nines
 // are numbered the other way round from its scorecard gets its hole lines renumbered before the check.
 const adjustments = JSON.parse(readFileSync(join(root, 'scripts', 'courses', 'map-adjustments.json'), 'utf8'));

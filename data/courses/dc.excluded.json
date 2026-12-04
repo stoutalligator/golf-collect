@@ -1,0 +1,34 @@
+{
+  "generated": "2026-12-04",
+  "state": "DC",
+  "excluded": [
+    {
+      "ogapiId": "4d94b22c-30cc-45d7-ab47-41639840f922",
+      "name": "Langston Golf Course",
+      "city": "Washington",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "91a374f7-28ff-4fc9-afa9-f5936242d87e",
+      "name": "Dunes At Monterey Peninsula Country Club",
+      "city": null,
+      "holes": 18,
+      "reason": "missing town"
+    },
+    {
+      "ogapiId": "37ce99b3-da2e-4d05-9cb5-c97f7ac40bb2",
+      "name": "Frederick Peak Golf Club",
+      "city": null,
+      "holes": 18,
+      "reason": "missing town"
+    },
+    {
+      "ogapiId": "769c1fc0-022b-4a20-af76-6fccf20fefe3",
+      "name": "U S Soldiers And Airmens Home Golf Course",
+      "city": "Washington",
+      "holes": 9,
+      "reason": "unknown access type \"Military\""
+    }
+  ]
+}
