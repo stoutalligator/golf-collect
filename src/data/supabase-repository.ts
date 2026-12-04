@@ -15,6 +15,7 @@ import type { CompetitionEvent, EventFormat, EventMember, EventRound } from '@/d
 import { makeJoinCode } from '@/domain/competition';
 
 import { todayISO } from '@/lib/format';
+import { nearest } from '@/domain/geo';
 import { prefetchCourseArt, setCourseArt, type CourseArtRow } from '@/art/remote';
 import { prefetchHoleMaps, setHoleMaps, type HoleMapRow } from '@/data/hole-maps';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -199,6 +200,7 @@ const toEventRound = (r: EventRoundRow): EventRound => ({
 /** Strip characters that would break a PostgREST `or=` filter. */
 /** The phone's saved copy of the course index, so search and Courses work at once on later launches. */
 const INDEX_KEY = 'gk.courseIndex';
+const INDEX_COLUMNS = 'id, name, city, state, county, region, access, lat, lng, par, hole_count';
 const safeQuery = (q: string) => q.replace(/[^\p{L}\p{N} _.'-]/gu, '').trim().slice(0, 40);
 
 type OutboxOp =
@@ -208,9 +210,9 @@ type OutboxOp =
 export class SupabaseRepository implements Repository {
   private snap: AppSnapshot | null = null;
   /** Course index + sim courses: shared reference data, fetched once per app session. */
-  private static reference: { index: CourseSummary[]; simCourses: SimCourse[] } | null = null;
-  /** True once this run has fetched the full course index (the phone's saved copy may be older). */
-  private static indexFresh = false;
+  private static reference: { simCourses: SimCourse[] } | null = null;
+  private static known = new Map<string, CourseSummary>();
+  private static knownReady = false;
   /** Full scorecards fetched so far (shared across users in this session). */
   private static fullCourses = new Map<string, Course>();
   /** round id → the owner's round_players id (needed to write hole scores). */
@@ -247,49 +249,84 @@ export class SupabaseRepository implements Repository {
     return data;
   }
 
-  /**
-   * What the first load needs of the reference data: sim courses and the list of uploaded heroes (both small), plus
-   * whatever course index this phone kept from last time. The full index is slow, so it loads afterwards
-   * (`loadReference`) and never holds up the home screen.
-   */
+  /** Course summaries this phone has seen (launch, search, nearby), kept across launches. */
+  private async loadKnown() {
+    if (SupabaseRepository.knownReady) return;
+    SupabaseRepository.knownReady = true;
+    const raw = await AsyncStorage.getItem(INDEX_KEY).catch(() => null);
+    for (const c of raw ? (JSON.parse(raw) as CourseSummary[]) : []) SupabaseRepository.known.set(c.id, c);
+  }
+
+  private learn(list: CourseSummary[]) {
+    if (!list.length) return;
+    for (const c of list) SupabaseRepository.known.set(c.id, c);
+    AsyncStorage.setItem(INDEX_KEY, JSON.stringify([...SupabaseRepository.known.values()])).catch(() => {});
+  }
+
+  /** The reference data every launch needs: sim courses, which courses have uploaded heroes, and the saved summaries. */
   private async referenceData() {
     if (SupabaseRepository.reference) return SupabaseRepository.reference;
-    const [sims, art, cached] = await Promise.all([
+    const [sims, art] = await Promise.all([
       this.must(this.db.from('sim_courses').select('id, name, platform, holes'), 'sim courses'),
       // Which courses have uploaded heroes (Storage). Optional: without it the app uses what it shipped with.
       this.db.from('course_art').select('course_id, kind, version, path, thumb_path'),
-      AsyncStorage.getItem(INDEX_KEY).then((raw) => (raw ? (JSON.parse(raw) as CourseSummary[]) : [])).catch(() => [] as CourseSummary[]),
+      this.loadKnown(),
     ]);
     if (!art.error && art.data) setCourseArt(art.data as CourseArtRow[]);
     SupabaseRepository.reference = {
-      index: cached,
       simCourses: (sims as { id: string; name: string; platform: string | null; holes: SimCourse['holes'] }[])
         .map((s) => ({ id: s.id, name: s.name, platform: s.platform ?? undefined, holes: s.holes })),
     };
     return SupabaseRepository.reference;
   }
 
-  /** Background: the full course index (paged; PostgREST returns at most 1000 rows per request) and the hole-map list. */
-  async loadReference(): Promise<void> {
-    if (SupabaseRepository.indexFresh) return;
-    const index: CourseSummary[] = [];
-    for (let from = 0; ; from += 1000) {
-      const page = (await this.must(
-        this.db.from('courses').select('id, name, city, state, county, region, access, lat, lng, par, hole_count').order('id').range(from, from + 999),
-        'course index',
-      )) as IndexRow[];
-      index.push(...page.map(toSummary));
-      if (page.length < 1000) break;
+  /** Courses this phone has seen, matching a search (what's available offline). */
+  private seenCourses(query: string): CourseSummary[] {
+    const q = query.trim().toLowerCase();
+    return [...SupabaseRepository.known.values()]
+      .filter((c) => !q || c.name.toLowerCase().includes(q) || c.city.toLowerCase().includes(q))
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .slice(0, 40);
+  }
+
+  async searchCourses(query: string): Promise<CourseSummary[]> {
+    const q = safeQuery(query);
+    const req = this.db.from('courses').select(INDEX_COLUMNS).order('name').limit(40);
+    try {
+      const found = ((await this.must(q ? req.or(`name.ilike.%${q}%,city.ilike.%${q}%`) : req, 'course search')) as IndexRow[]).map(toSummary);
+      this.learn(found);
+      return found;
+    } catch {
+      // No signal: search what this phone has already seen.
+      return this.seenCourses(query);
     }
-    // Which courses have hole maps (Storage); the files themselves download when opened.
-    const maps = await this.db.from('hole_maps').select('course_id, path');
-    if (!maps.error && maps.data) setHoleMaps(maps.data as HoleMapRow[]);
-    index.sort((a, b) => a.name.localeCompare(b.name));
-    const ref = await this.referenceData();
-    ref.index = index;
-    SupabaseRepository.indexFresh = true;
-    AsyncStorage.setItem(INDEX_KEY, JSON.stringify(index)).catch(() => {});
-    this.patch({ courseIndex: index });
+  }
+
+  async nearbyCourses(origin: { lat: number; lng: number }, n: number): Promise<CourseSummary[]> {
+    // Grow a box around the point until it holds enough courses (lat/lng ranges are cheap to index), then rank by distance.
+    let found: CourseSummary[] = [];
+    let deg = 0.2;
+    for (let step = 0; step < 8; step++, deg *= 2) {
+      const lngDeg = deg / Math.max(0.2, Math.cos((origin.lat * Math.PI) / 180));
+      const { data, error } = await this.db.from('courses').select(INDEX_COLUMNS)
+        .gte('lat', origin.lat - deg).lte('lat', origin.lat + deg)
+        .gte('lng', origin.lng - lngDeg).lte('lng', origin.lng + lngDeg)
+        .limit(500);
+      if (error) throw new Error(`nearby courses: ${error.message}`);
+      found = (data as IndexRow[]).map(toSummary);
+      if (found.length >= n) break;
+    }
+    const ranked = nearest(found, origin, { limit: n, maxMiles: Infinity });
+    this.learn(ranked);
+    return ranked;
+  }
+
+  async courseSummaries(ids: string[]): Promise<CourseSummary[]> {
+    const want = [...new Set(ids)].filter((id) => id && !SupabaseRepository.known.has(id));
+    if (!want.length) return ids.map((id) => SupabaseRepository.known.get(id)).filter((c): c is CourseSummary => !!c);
+    const found = ((await this.must(this.db.from('courses').select(INDEX_COLUMNS).in('id', want), 'course summaries')) as IndexRow[]).map(toSummary);
+    this.learn(found);
+    return found;
   }
 
   /** Fetch full scorecards (holes, tees, sources) for any of these ids not cached yet. */
@@ -366,6 +403,8 @@ export class SupabaseRepository implements Repository {
     const simIds = new Set(ref.simCourses.map((c) => c.id));
     const [profileRows] = await Promise.all([
       this.must(this.db.from('profiles').select('*').in('id', ids), 'profiles'),
+      // Summaries for the courses your data points at (not the whole catalogue).
+      this.courseSummaries([...rounds.map((r) => r.courseId), ...wishlist, ...eventRounds.map((r) => r.courseId)]),
       // Full scorecards only for courses that stats, feed and collections need right away.
       this.fetchCourses([...rounds.filter((r) => !simIds.has(r.courseId)).map((r) => r.courseId), ...wishlist, ...eventRounds.map((r) => r.courseId)]),
     ]);
@@ -378,6 +417,10 @@ export class SupabaseRepository implements Repository {
       ? { active: ent.premium && (!ent.expires_at || new Date(ent.expires_at) > new Date()), until: ent.expires_at ?? undefined, source: ent.source }
       : { active: !!mine.premium };
     mine.premium = premium.active || undefined;
+
+    // Your home course, so the Courses tab can sort by distance from it if location isn't allowed. The nearest list
+    // itself loads when you open the Courses tab.
+    if (mine.homeCourseId) await this.courseSummaries([mine.homeCourseId]);
 
     const social: SocialState = { reactions: {}, comments: {} };
     for (const r of reactions as { round_id: string; user_id: string; emoji: ReactionEmoji }[]) {
@@ -393,7 +436,7 @@ export class SupabaseRepository implements Repository {
       friends: pick(friendIds),
       others: pick([...new Set(taggedIds)].filter((id) => id !== me && !friendIds.includes(id))),
       requests: { incoming: pick(incomingIds), outgoing: pick(outgoingIds) },
-      courseIndex: ref.index,
+      courseIndex: [...SupabaseRepository.known.values()].sort((a, b) => a.name.localeCompare(b.name)),
       courses: this.loadedCourses(),
       simCourses: ref.simCourses,
       rounds: rounds.filter((r) => r.ownerId === me),
@@ -410,6 +453,8 @@ export class SupabaseRepository implements Repository {
     };
     this.reapplyOutbox();
     if (this.outbox.length) void this.flushOutbox();
+    // Which courses have hole maps (Storage): not needed for the first screen, so it loads in the background.
+    void this.db.from('hole_maps').select('course_id, path').then(({ data, error }) => { if (!error && data) setHoleMaps(data as HoleMapRow[]); });
     // Heroes you're likely to need soon, so they show even with no signal on the course.
     const active = rounds.filter((r) => r.status === 'active').map((r) => r.courseId);
     prefetchHoleMaps([...active, mine.homeCourseId ?? '', ...eventRounds.map((r) => r.courseId)]);
@@ -812,7 +857,7 @@ export class SupabaseRepository implements Repository {
     if (changes.tagline !== undefined) row.tagline = changes.tagline?.trim() || null;
     if (changes.homeCourseId !== undefined) {
       row.home_course_id = changes.homeCourseId;
-      row.home_state = changes.homeCourseId ? this.snap?.courseIndex.find((c) => c.id === changes.homeCourseId)?.state ?? null : null;
+      row.home_state = changes.homeCourseId ? SupabaseRepository.known.get(changes.homeCourseId)?.state ?? null : null;
     }
     if (changes.homeHero !== undefined) row.home_hero = changes.homeHero;
     const { error } = await this.db.from('profiles').update(row).eq('id', this.userId);

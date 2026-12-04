@@ -3,6 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { CompetitionEvent, EventKind, EventFormat, EventMatch, EventMember, EventRound } from '@/domain/competition';
 import { summarizeCourse, type Comment, type Course, type CourseSummary, type HoleScore, type Player, type ReactionEmoji, type Round, type SimCourse, type SocialState } from '@/domain/types';
 
+import { nearest } from '@/domain/geo';
 import { FRIENDS, generateFriendRounds, generateSampleRounds, ME } from './sample/generate';
 import { generateSocial } from './sample/social';
 import seed from './seed/courses.ct.json';
@@ -89,8 +90,12 @@ export type EventRoundChanges = Partial<Pick<EventRound, 'name' | 'scheduledOn' 
 export interface Repository {
   /** Cached after the first call; `force` refetches. */
   load(force?: boolean): Promise<AppSnapshot>;
-  /** Fetch the full course index in the background (after the first load). The snapshot from `load()` then includes it. Optional: local data has it already. */
-  loadReference?(): Promise<void>;
+  /** Courses matching a name or town, found on the server; the phone needn't hold every course. */
+  searchCourses(query: string): Promise<CourseSummary[]>;
+  /** The `n` courses nearest a point, nearest first. */
+  nearbyCourses(origin: { lat: number; lng: number }, n: number): Promise<CourseSummary[]>;
+  /** Summaries for specific courses (e.g. one you're looking at from a friend's round). */
+  courseSummaries(ids: string[]): Promise<CourseSummary[]>;
   /** Make sure full scorecards for these course ids are in the snapshot (no-op when already loaded). */
   loadCourses(ids: string[]): Promise<void>;
   /** Save a round you own, or one you're keeping score for (group scoring; `ownerId` is the friend).
@@ -239,6 +244,22 @@ export class LocalRepository implements Repository {
 
   async loadCourses() {
     // Offline demo: every bundled course is already loaded.
+  }
+
+  async searchCourses(query: string) {
+    const q = query.trim().toLowerCase();
+    return courses.map(summarizeCourse)
+      .filter((c) => !q || c.name.toLowerCase().includes(q) || c.city.toLowerCase().includes(q))
+      .slice(0, 40);
+  }
+
+  async nearbyCourses(origin: { lat: number; lng: number }, n: number) {
+    return nearest(courses.map(summarizeCourse), origin, { limit: n, maxMiles: Infinity });
+  }
+
+  async courseSummaries(ids: string[]) {
+    const want = new Set(ids);
+    return courses.map(summarizeCourse).filter((c) => want.has(c.id));
   }
 
   async saveRound(round: Round) {

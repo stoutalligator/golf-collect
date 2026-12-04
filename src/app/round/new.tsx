@@ -22,6 +22,7 @@ import { Tap } from '@/components/motion';
 import { PremiumTag, usePremiumGate } from '@/components/premium';
 import { defaultDraft, SideMatchEditor, type SideMatchDraft } from '@/components/side-match';
 
+import { useCourseSearch } from '@/state/course-search';
 type Holes = '18' | 'front' | 'back';
 /** Play now, log one you've already played, or plan one. */
 type When = 'now' | 'earlier' | 'later';
@@ -104,16 +105,19 @@ export default function NewRound() {
   const [teamCount, setTeamCount] = useState(1);
   const [assigned, setAssigned] = useState<Record<string, number>>({});
 
+  const { results: found } = useCourseSearch(query);
   const options = useMemo(() => {
-    const q = query.trim().toLowerCase();
     // Every course can be played on the course or on a simulator, so both pick from the same list.
-    const list = data.courseIndex.map((c) => ({ id: c.id, name: c.name, sub: `${c.city}, ${c.state}` }));
-    return list.filter((o) => !q || o.name.toLowerCase().includes(q) || o.sub.toLowerCase().includes(q));
-  }, [data.courseIndex, query]);
+    return (found ?? data.courseIndex).map((c) => ({ id: c.id, name: c.name, sub: `${c.city}, ${c.state}` }));
+  }, [found, data.courseIndex]);
 
   // Courses near you first (no search typed yet); ask for location only while picking a course.
   const picking = !courseId;
   const loc = useLocation(picking);
+  // Courses near you are added to the known list as soon as location is known (so the pickers can show them).
+  const { nearbyCourses } = data;
+  const hereNow = loc.status === 'ready' ? loc.here : null;
+  useEffect(() => { if (hereNow) void nearbyCourses(hereNow); }, [hereNow, nearbyCourses]);
   const nearby = useMemo(() => (loc.status === 'ready' ? nearest(data.courseIndex, loc.here, { limit: 8, maxMiles: 60 }) : []), [loc, data.courseIndex]);
   const recent = useMemo(() => {
     const ids = [...new Set([data.me.homeCourseId, ...data.roundsByDate.map((r) => r.courseId)].filter((x): x is string => !!x))];

@@ -4,7 +4,7 @@
  */
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -16,6 +16,7 @@ import { markWelcomeSeen } from '@/lib/welcome';
 import { useAppData } from '@/state/app-data';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 
+import { useCourseSearch } from '@/state/course-search';
 const USERNAME = /^[a-z0-9_]{3,20}$/;
 
 export default function Welcome() {
@@ -28,10 +29,7 @@ export default function Welcome() {
   const [error, setError] = useState<string | null>(null);
   const appName = Constants.expoConfig?.name ?? 'the app';
 
-  const matches = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return q.length < 2 ? [] : data.courseIndex.filter((c) => c.name.toLowerCase().includes(q) || c.city.toLowerCase().includes(q)).slice(0, 5);
-  }, [query, data.courseIndex]);
+  const matches = useCourseSearch(query).results?.slice(0, 5) ?? [];
   const home = me.homeCourseId ? data.courseSummary(me.homeCourseId) : undefined;
   const hasFriends = data.friends.length > 0 || data.requests.outgoing.length > 0;
   const hasRound = data.roundsByDate.length > 0;

@@ -6,7 +6,7 @@
  * or removes one. The league's members are the players, so there's no group size, invites or note.
  */
 import { router, useLocalSearchParams } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -24,6 +24,7 @@ import { addDaysISO, formatTeeTime, todayISO } from '@/lib/format';
 import { useAppData, useCourse } from '@/state/app-data';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 
+import { useCourseSearch } from '@/state/course-search';
 type Holes = EventRound['holes'];
 const GROUPS = [{ value: '2', label: '2' }, { value: '3', label: '3' }, { value: '4', label: '4' }, { value: '0', label: 'Any' }] as const;
 const WEEKDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -84,10 +85,7 @@ export default function Schedule() {
   const { course, loading } = useCourse(courseId);
   const tee = course ? (teeId ?? course.tees[Math.min(1, course.tees.length - 1)]?.id) : undefined;
   const teeInfo = course?.tees.find((t) => t.id === tee);
-  const matches = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return q.length < 2 ? [] : data.courseIndex.filter((c) => c.name.toLowerCase().includes(q) || c.city.toLowerCase().includes(q)).slice(0, 8);
-  }, [query, data.courseIndex]);
+  const matches = useCourseSearch(query).results?.slice(0, 8) ?? [];
   // An edited round that's already past can keep its own date.
   const firstDay = editRound && editRound.scheduledOn < todayISO() ? editRound.scheduledOn : todayISO();
 

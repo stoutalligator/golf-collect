@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { Linking, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/icons';
 import { Animated, enterItem, Tap } from '@/components/motion';
@@ -13,8 +13,12 @@ import { distanceMiles, formatMiles } from '@/domain/geo';
 import { ACCESS_LABEL } from '@/lib/format';
 import { useLocation } from '@/lib/location';
 import { useAppData } from '@/state/app-data';
-import { colors, fonts, radius, space, themed, type } from '@/theme';
+import { colors, fonts, space, themed, type } from '@/theme';
 
+import { useCourseSearch } from '@/state/course-search';
+
+/** How many courses the Courses tab shows before you search (the nearest). */
+const NEAR_COUNT = 25;
 type Filter = 'all' | 'played' | 'wishlist';
 const PAGE = 40;
 
@@ -22,29 +26,38 @@ export default function Courses() {
   const data = useAppData();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
-  const [state, setState] = useState<string>('all');
   const [limit, setLimit] = useState(PAGE);
 
   // Nearest first when location is already allowed; otherwise A–Z with a link to turn it on (no prompt on open).
   const loc = useLocation(false);
   const here = loc.status === 'ready' ? loc.here : null;
 
-  const states = useMemo(() => [...new Set(data.courseIndex.map((c) => c.state))].sort(), [data.courseIndex]);
+  const { results, searching } = useCourseSearch(query);
+  const { nearbyCourses } = data;
+  // Nearest to you, or to your home course when location isn't allowed.
+  const origin = here ?? data.courseSummary(data.me.homeCourseId ?? '')?.location ?? null;
+  const originKey = origin ? `${origin.lat},${origin.lng}` : null;
+  // Opening this tab looks up the nearest courses. Anything saved from last time shows at once; the list refreshes.
+  const [nearbyDoneFor, setNearbyDoneFor] = useState<string | null>(null);
+  useEffect(() => {
+    if (!origin || !originKey) return;
+    nearbyCourses(origin).finally(() => setNearbyDoneFor(originKey));
+  }, [origin, originKey, nearbyCourses]);
 
+
+  // Without a search: the nearest courses (25 at most). With a search or state: what the server found.
   const list = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const found = data.courseIndex
-      .filter((c) => state === 'all' || c.state === state)
-      .filter((c) => !q || c.name.toLowerCase().includes(q) || c.city.toLowerCase().includes(q))
-      .filter((c) => filter === 'all'
-        || (filter === 'played' && data.collections.get(c.id)?.played)
-        || (filter === 'wishlist' && data.wishlist.includes(c.id)));
-    if (!here) return found.map((c) => ({ ...c, miles: null as number | null }));
-    const located = (c: (typeof found)[number]) => !!c.location && Number.isFinite(c.location.lat) && !(c.location.lat === 0 && c.location.lng === 0);
-    return found
-      .map((c) => ({ ...c, miles: located(c) ? distanceMiles(here, c.location!) : null }))
-      .sort((a, b) => (a.miles ?? Infinity) - (b.miles ?? Infinity));
-  }, [data.courseIndex, data.collections, data.wishlist, query, filter, state, here]);
+    const pool = (results ?? data.courseIndex).filter((c) => filter === 'all'
+      || (filter === 'played' && data.collections.get(c.id)?.played)
+      || (filter === 'wishlist' && data.wishlist.includes(c.id)));
+    const located = (c: (typeof pool)[number]) => !!c.location && Number.isFinite(c.location.lat) && !(c.location.lat === 0 && c.location.lng === 0);
+    const withMiles = pool.map((c) => ({ ...c, miles: origin && located(c) ? distanceMiles(origin, c.location!) : null as number | null }));
+    if (results) return withMiles;
+    const sorted = origin
+      ? withMiles.sort((a, b) => (a.miles ?? Infinity) - (b.miles ?? Infinity))
+      : withMiles.sort((a, b) => a.name.localeCompare(b.name));
+    return filter === 'all' ? sorted.slice(0, NEAR_COUNT) : sorted;
+  }, [results, data.courseIndex, data.collections, data.wishlist, filter, origin]);
 
   const reset = () => setLimit(PAGE);
 
@@ -55,18 +68,6 @@ export default function Courses() {
         onChange={(v) => { setFilter(v); reset(); }}
         options={[{ value: 'all', label: 'All' }, { value: 'played', label: 'Played' }, { value: 'wishlist', label: 'Wishlist' }]}
       />
-      {states.length > 1 ? (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.states} style={styles.statesScroll}>
-          {['all', ...states].map((s) => {
-            const on = s === state;
-            return (
-              <Tap key={s} haptic={on ? 'none' : 'select'} scaleTo={0.94} onPress={() => { setState(s); reset(); }} accessibilityRole="button" accessibilityState={{ selected: on }} style={[styles.statePill, on && styles.statePillOn]}>
-                <Text style={[styles.stateText, on && styles.stateTextOn]}>{s === 'all' ? 'All states' : s}</Text>
-              </Tap>
-            );
-          })}
-        </ScrollView>
-      ) : null}
       <View style={styles.countRow}>
         <Text style={styles.count}>{list.length.toLocaleString('en-US')} {list.length === 1 ? 'course' : 'courses'}{here ? '  ·  nearest first' : ''}</Text>
         {!here && loc.status === 'denied' ? (
@@ -76,8 +77,8 @@ export default function Courses() {
           </Tap>
         ) : null}
       </View>
-      {list.length === 0 && !data.indexReady ? (
-        <Loading label="Loading courses…" />
+      {list.length === 0 && (searching || (origin && nearbyDoneFor !== originKey)) ? (
+        <Loading label={searching ? 'Searching…' : 'Finding courses near you…'} />
       ) : list.length === 0 ? (
         <Empty title="Nothing here yet" body={filter === 'wishlist' ? 'Bookmark a course to add it to your wishlist.' : 'No courses match your search.'} />
       ) : (
@@ -126,12 +127,6 @@ export default function Courses() {
 }
 
 const styles = themed(() => StyleSheet.create({
-  statesScroll: { marginHorizontal: -space.lg, marginTop: -space.md },
-  states: { gap: space.sm, paddingHorizontal: space.lg },
-  statePill: { paddingHorizontal: 14, minHeight: 34, justifyContent: 'center', borderRadius: radius.pill, backgroundColor: colors.paper },
-  statePillOn: { backgroundColor: colors.fairway },
-  stateText: { fontFamily: fonts.bodyMedium, fontSize: 13, color: colors.ink },
-  stateTextOn: { color: colors.cream, fontFamily: fonts.bodySemibold },
   countRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: -space.md },
   count: { ...type.caption, fontSize: 13, color: colors.inkMuted },
   nearMe: { flexDirection: 'row', alignItems: 'center', gap: 4 },

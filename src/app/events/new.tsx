@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -16,6 +16,7 @@ import { addDaysISO, formatDay, todayISO } from '@/lib/format';
 import { useAppData, useCourse } from '@/state/app-data';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
 
+import { useCourseSearch } from '@/state/course-search';
 type Holes = EventRound['holes'];
 
 const DEFAULT_NAME: Record<EventKind, string> = { league: 'Thursday Night League', tournament: 'Club Championship', outing: 'Saturday round' };
@@ -49,10 +50,7 @@ export default function NewEvent() {
 
   const { course, loading } = useCourse(courseId);
   const tee = course ? (teeId ?? course.tees[Math.min(1, course.tees.length - 1)]?.id) : undefined;
-  const matches = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return q.length < 2 ? [] : data.courseIndex.filter((c) => c.name.toLowerCase().includes(q) || c.city.toLowerCase().includes(q)).slice(0, 8);
-  }, [query, data.courseIndex]);
+  const matches = useCourseSearch(query).results?.slice(0, 8) ?? [];
 
   // A league starts with no schedule: the organizer adds rounds to it one at a time, whenever they're set.
   const league = kind === 'league';

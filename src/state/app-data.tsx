@@ -74,8 +74,12 @@ export interface FeedPost {
 
 export interface AppData extends AppSnapshot {
   ready: boolean;
-  /** The course list (search, Courses tab) is loaded. It fills in just after the home data, so screens that need it show a loader until then. */
-  indexReady: boolean;
+  /** Search courses on the server (name, town, optional state). Results join courseIndex so tapping one works. */
+  searchCourses(query: string): Promise<CourseSummary[]>;
+  /** The courses nearest a point (25 by default). They join courseIndex. */
+  nearbyCourses(origin: { lat: number; lng: number }): Promise<CourseSummary[]>;
+  /** Make sure these courses' summaries are known (e.g. a course linked from a friend's round). */
+  loadSummaries(ids: string[]): Promise<void>;
   /** Set when the last load failed (e.g. offline). */
   error: string | null;
   /** True when running on bundled sample data instead of Supabase. */
@@ -177,6 +181,8 @@ export interface AppData extends AppSnapshot {
 }
 
 const Ctx = createContext<AppData | null>(null);
+/** How many courses are shown as nearest to you. */
+const NEARBY_COUNT = 25;
 
 const EMPTY: AppSnapshot = {
   me: { id: 'me', name: '', initials: '', isMe: true }, friends: [], others: [], requests: { incoming: [], outgoing: [] },
@@ -195,31 +201,51 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   }, [auth.userId]);
   const [snap, setSnap] = useState<AppSnapshot>(EMPTY);
   const [ready, setReady] = useState(false);
-  const [indexLoaded, setIndexLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const loadedAt = useRef(0);
-  // The full course list loads after the home data so it never holds up the splash.
-  const loadIndex = useCallback((r: Repository, isCurrent: () => boolean = () => true) => {
-    if (!r.loadReference) { setIndexLoaded(true); return; }
-    r.loadReference()
-      .then(() => r.load())
-      .then((s) => { if (isCurrent()) { setSnap(s); setIndexLoaded(true); } })
-      .catch(() => {});
+  // Courses found after launch (search, nearby, a linked course) join the list the app knows about.
+  const learnCourses = useCallback((list: CourseSummary[]) => {
+    if (!list.length) return;
+    setSnap((s) => {
+      const have = new Set(s.courseIndex.map((c) => c.id));
+      const fresh = list.filter((c) => !have.has(c.id));
+      if (!fresh.length) return s;
+      return { ...s, courseIndex: [...s.courseIndex, ...fresh].sort((a, b) => a.name.localeCompare(b.name)) };
+    });
   }, []);
+  const searchCourses = useCallback(async (query: string) => {
+    if (!repo) return [];
+    const found = await repo.searchCourses(query);
+    learnCourses(found);
+    return found;
+  }, [repo, learnCourses]);
+  const nearbyCourses = useCallback(async (origin: { lat: number; lng: number }) => {
+    if (!repo) return [];
+    try {
+      const found = await repo.nearbyCourses(origin, NEARBY_COUNT);
+      learnCourses(found);
+      return found;
+    } catch {
+      return []; // no signal: the list keeps what's already on the phone
+    }
+  }, [repo, learnCourses]);
+  const loadSummaries = useCallback(async (ids: string[]) => {
+    if (!repo) return;
+    learnCourses(await repo.courseSummaries(ids));
+  }, [repo, learnCourses]);
   const reload = useCallback(async (force = false) => {
     if (!repo) return;
     try {
       setSnap(await repo.load(force));
       loadedAt.current = Date.now();
       setError(null);
-      loadIndex(repo);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setReady(true);
     }
-  }, [repo, loadIndex]);
+  }, [repo]);
 
   // New user (sign in / out): start from empty and load their data.
   const [loadedFor, setLoadedFor] = useState<Repository | null>(null);
@@ -227,7 +253,6 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     setLoadedFor(repo);
     setSnap(EMPTY);
     setReady(false);
-    setIndexLoaded(false);
   }
   // First load for this user. If the user changes (sign out / in) before it finishes, its result is dropped so one
   // account's data never lands on another's screen.
@@ -240,12 +265,11 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         setSnap(s);
         loadedAt.current = Date.now();
         setError(null);
-        loadIndex(repo, () => current);
       })
       .catch((e) => { if (current) setError(e instanceof Error ? e.message : String(e)); })
       .finally(() => { if (current) setReady(true); });
     return () => { current = false; };
-  }, [repo, loadIndex]);
+  }, [repo]);
 
   // Outbox status for the "Offline · will sync" indicator; when uploads finish, pick up the server's copy.
   const [sync, setSync] = useState<SyncStatus>({ pending: 0, failing: false, rejected: [] });
@@ -496,7 +520,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     ...snap,
     ...derived,
     ready,
-    indexReady: indexLoaded || snap.courseIndex.length > 0,
+    searchCourses,
+    nearbyCourses,
+    loadSummaries,
     error,
     offline: auth.offline,
     premium: !!snap.me.premium,
@@ -558,7 +584,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     updateEventRound: async (id, changes) => { await repo!.updateEventRound(id, changes); await reload(); },
     addEventRound: async (id, round) => { await repo!.addEventRound(id, round); await reload(); },
     deleteEventRound: async (id) => { await repo!.deleteEventRound(id); await reload(); },
-  }), [snap, derived, ready, indexLoaded, error, auth.offline, repo, reload, sync]);
+  }), [snap, derived, ready, error, auth.offline, repo, reload, sync, searchCourses, nearbyCourses, loadSummaries]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
@@ -578,11 +604,24 @@ export function useCourse(id: string | undefined): { course: Course | undefined;
   const course = id ? data.courseById(id) : undefined;
   const known = !!id && (!!course || !!data.courseSummary(id));
   const [failed, setFailed] = useState<string | null>(null);
+  const [tried, setTried] = useState<string | null>(null);
   const requested = useRef<string | null>(null);
+  const looked = useRef<string | null>(null);
+  const { loadSummaries } = data;
   useEffect(() => {
     if (!id || course || !known || requested.current === id) return;
     requested.current = id;
     data.loadCourses([id]).catch(() => setFailed(id));
   }, [id, course, known, data]);
-  return { course, loading: !!id && !course && known && failed !== id, missing: !!id && data.ready && data.indexReady && !known };
+  // A course this phone hasn't seen yet (e.g. from a friend's round): fetch its summary first.
+  useEffect(() => {
+    if (!id || known || !data.ready || looked.current === id) return;
+    looked.current = id;
+    loadSummaries([id]).catch(() => {}).finally(() => setTried(id));
+  }, [id, known, data.ready, loadSummaries]);
+  return {
+    course,
+    loading: !!id && !course && (known ? failed !== id : tried !== id),
+    missing: !!id && data.ready && !known && tried === id,
+  };
 }

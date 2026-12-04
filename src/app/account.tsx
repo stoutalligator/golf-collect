@@ -1,7 +1,7 @@
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Icon } from '@/components/icons';
@@ -12,6 +12,7 @@ import { useAppData } from '@/state/app-data';
 import { useAuth } from '@/state/auth';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
 
+import { useCourseSearch } from '@/state/course-search';
 const USERNAME = /^[a-z0-9_]{3,20}$/;
 
 /** Edit your profile (photo, name, username, tagline, home course) and change your password. */
@@ -80,11 +81,7 @@ export default function Account() {
   const handleOk = !handle || USERNAME.test(handle);
   const changed = name.trim() !== me.name || handle !== (me.username ?? '') || tagline.trim() !== (me.tagline ?? '') || homeId !== (me.homeCourseId ?? null);
 
-  const matches = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (q.length < 2) return [];
-    return data.courseIndex.filter((c) => c.name.toLowerCase().includes(q) || c.city.toLowerCase().includes(q)).slice(0, 12);
-  }, [query, data.courseIndex]);
+  const matches = useCourseSearch(query).results?.slice(0, 12) ?? [];
 
   const save = async () => {
     if (!changed || !nameOk || !handleOk || saving) return;
