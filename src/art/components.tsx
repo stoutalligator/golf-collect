@@ -1,5 +1,5 @@
 import { Image as ExpoImage, type ImageSource } from 'expo-image';
-import { useId } from 'react';
+import { useEffect, useId } from 'react';
 import { Image, View, type ImageSourcePropType, type ImageStyle, type ViewStyle } from 'react-native';
 import Svg, { Circle, ClipPath, Defs, G, Image as SvgImage, LinearGradient, Path, Stop, Text as SvgText, TextPath } from 'react-native-svg';
 
@@ -34,13 +34,19 @@ export function RemoteArt({ hit, size = 'full', style }: { hit: ArtHit; size?: '
 }
 
 /** Landscape: first painting found in `artKeys` (e.g. course hero → region), else the vector scene. */
-export function SceneImage({ artKeys: keys, seed, style }: { artKeys?: string | string[]; seed: string; style?: ViewStyle }) {
+export function SceneImage({ artKeys: keys, seed, style, onReady }: { artKeys?: string | string[]; seed: string; style?: ViewStyle; onReady?: () => void }) {
   useArtRevision();
   const hit = keys ? firstArt(Array.isArray(keys) ? keys : [keys]) : undefined;
   const fill = { width: '100%', height: '100%' } as const;
+  // `onReady` fires once the bundled painting has loaded. The vector scene and a downloaded painting (which shows its
+  // placeholder first) have nothing to wait for, so they report ready straight away.
+  const waits = !!hit && !hit.remote;
+  useEffect(() => {
+    if (!waits) onReady?.();
+  }, [waits, onReady]);
   return (
     <View style={[{ overflow: 'hidden' }, style]}>
-      {!hit ? <Landscape seed={seed} /> : hit.remote ? <RemoteArt hit={hit} style={fill} /> : <Image source={hit.src} style={fill} resizeMode="cover" />}
+      {!hit ? <Landscape seed={seed} /> : hit.remote ? <RemoteArt hit={hit} style={fill} /> : <Image source={hit.src} style={fill} resizeMode="cover" onLoad={onReady} />}
     </View>
   );
 }

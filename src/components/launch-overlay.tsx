@@ -1,6 +1,6 @@
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Animated, Platform, StyleSheet, Text, View } from 'react-native';
 
 import { Mark, SceneImage } from '@/art/components';
@@ -14,8 +14,10 @@ import { colors, fonts, radius, space, themed, type } from '@/theme';
 /** Web dev aid: `?splash=hold` keeps the splash up (design review / screenshots). */
 const hold = Platform.OS === 'web' && typeof window !== 'undefined' && /[?&]splash=hold(&|$)/.test(window.location.search);
 
-/** The splash stays at least this long, so it never just flashes. */
+/** The painted splash stays at least this long once it is on screen, so it never just flashes. */
 const MIN_MS = 1300;
+/** The native splash is never held longer than this waiting for the painting to load. */
+const SCENE_MS = 2500;
 /** After this long without data, the splash says we're still connecting (it keeps waiting). */
 const SLOW_MS = 6000;
 
@@ -27,6 +29,7 @@ const SLOW_MS = 6000;
 export function LaunchOverlay() {
   const auth = useAuth();
   const data = useAppData();
+  const [sceneReady, setSceneReady] = useState(false);
   const [minDone, setMinDone] = useState(false);
   const [slow, setSlow] = useState(false);
   const [retrying, setRetrying] = useState(false);
@@ -35,16 +38,24 @@ export function LaunchOverlay() {
   // One animated value for the overlay's lifetime (state initializer: created once, no ref read during render).
   const [opacity] = useState(() => new Animated.Value(1));
 
-  // The native splash hands over to this overlay as soon as it mounts (it's already painted with the same scene).
-  useEffect(() => {
-    SplashScreen.hideAsync();
-  }, []);
+  const onSceneReady = useCallback(() => setSceneReady(true), []);
 
+  // The native splash hides only once the painting is loaded, so the app opens on the splash with no blank or default
+  // frame in between. A slow image can't hold it for long.
   useEffect(() => {
-    if (hold) return;
-    const t = setTimeout(() => setMinDone(true), MIN_MS);
+    const t = setTimeout(() => setSceneReady(true), SCENE_MS);
     return () => clearTimeout(t);
   }, []);
+  useEffect(() => {
+    if (sceneReady) SplashScreen.hideAsync();
+  }, [sceneReady]);
+
+  // The minimum time counts from when the painting is showing.
+  useEffect(() => {
+    if (hold || !sceneReady) return;
+    const t = setTimeout(() => setMinDone(true), MIN_MS);
+    return () => clearTimeout(t);
+  }, [sceneReady]);
 
   // Each try gets its own "still connecting" timer.
   useEffect(() => {
@@ -84,7 +95,7 @@ export function LaunchOverlay() {
   return (
     <Animated.View style={[StyleSheet.absoluteFill, styles.root, { opacity }]} pointerEvents="box-none">
       <StatusBar style="dark" />
-      <SceneImage artKeys={scene} seed="splash" style={StyleSheet.absoluteFill} />
+      <SceneImage artKeys={scene} seed="splash" style={StyleSheet.absoluteFill} onReady={onSceneReady} />
       {wash ? <View style={styles.sky} /> : null}
       {drawBranding ? <View style={styles.brand}>
         <Mark size={84} onDark={false} />

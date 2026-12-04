@@ -60,7 +60,7 @@ export const ART_REGISTRY = {
   'brand/mark': require('../../assets/art/brand/mark.png'),
   'brand/premium-mark': require('../../assets/art/brand/premium-mark.png'),
   'brand/splash-dark': require('../../assets/art/brand/splash-dark.png'),
-  'brand/splash-scene': require('../../assets/art/brand/splash-scene.png'),
+  'brand/splash-scene': require('../../assets/art/brand/splash-scene.webp'),
   'brand/splash': require('../../assets/art/brand/splash.png'),
   'cards/2026-winter-classic/frames/winter-classic-chase': require('../../assets/art/cards/2026-winter-classic/frames/winter-classic-chase.webp'),
   'cards/2026-winter-classic/frames/winter-classic': require('../../assets/art/cards/2026-winter-classic/frames/winter-classic.webp'),
