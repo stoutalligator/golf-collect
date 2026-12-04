@@ -69,14 +69,63 @@ export interface CollectibleDef {
 }
 
 export interface CourseSetConfig {
+  /** A manual choice of pool items for this course (overrides the automatic pick). */
+  pick?: string[];
   remove?: string[];
   override?: Record<string, Partial<Omit<CollectibleDef, 'id'>>>;
   add?: CollectibleDef[];
 }
 
+/** Each course gets `count` of the `pool` items (the rest of the pool is left off that course). */
+export interface PickRule {
+  pool: string[];
+  count: number;
+}
+
 export interface CollectiblesConfig {
   default: CollectibleDef[];
+  pick?: PickRule;
   courses: Record<string, CourseSetConfig>;
+}
+
+/** What the picker needs to know about a course. Holes are optional: without them a course keeps every item. */
+export interface CourseLike {
+  id: string;
+  holes?: { par: number }[];
+}
+
+/** FNV-1a hash of a course id. The same number in the app and in scripts/art/art.mjs, so a course's pick never moves. */
+export function courseHash(id: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < id.length; i++) {
+    h ^= id.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h >>> 0;
+}
+
+/** Every way to choose `count` items from `items`, in order. */
+function combinations<T>(items: T[], count: number): T[][] {
+  if (count === 0) return [[]];
+  return items.flatMap((item, i) => combinations(items.slice(i + 1), count - 1).map((rest) => [item, ...rest]));
+}
+
+/**
+ * The pool items a course gets: its manual pick if it has one, else a stable automatic pick. The automatic pick
+ * chooses among the pairs (for count 2 and four items, six pairs), so each item shows up on about half of courses.
+ * Items whose rule needs a par 5 are left out of courses with no par 5.
+ */
+export function pickedFor(course: CourseLike, config: CollectiblesConfig, manual?: string[]): string[] {
+  const rule = config.pick;
+  if (!rule) return [];
+  if (manual) return rule.pool.filter((id) => manual.includes(id));
+  const hasParFive = !course.holes?.length || course.holes.some((h) => h.par === 5);
+  const eligible = rule.pool.filter((id) => {
+    const def = config.default.find((d) => d.id === id);
+    return !!def && (hasParFive || def.rule.type !== 'birdieOnParFive');
+  });
+  const options = combinations(eligible, Math.min(rule.count, eligible.length));
+  return options.length ? options[courseHash(course.id) % options.length] : [];
 }
 
 export const KIND_CATEGORY: Record<CollectibleItem, CollectibleCategory> = {
@@ -88,10 +137,14 @@ export const KIND_CATEGORY: Record<CollectibleItem, CollectibleCategory> = {
   'framed-scorecard': 'frames',
 };
 
-/** The resolved collectible set for one course: default set, then remove → override → add. */
-export function collectiblesFor(courseId: string, config: CollectiblesConfig): CollectibleDef[] {
-  const custom = config.courses[courseId];
+/** The resolved collectible set for one course: default set, then the pick, then remove → override → add. */
+export function collectiblesFor(course: CourseLike, config: CollectiblesConfig): CollectibleDef[] {
+  const custom = config.courses[course.id];
   let set = config.default.map((d) => ({ ...d }));
+  if (config.pick) {
+    const chosen = pickedFor(course, config, custom?.pick);
+    set = set.filter((d) => !config.pick!.pool.includes(d.id) || chosen.includes(d.id));
+  }
   if (!custom) return set;
   if (custom.remove) set = set.filter((d) => !custom.remove!.includes(d.id));
   if (custom.override) {
@@ -114,6 +167,8 @@ export interface ItemState {
 export interface CourseCollection {
   courseId: string;
   played: boolean;
+  /** Completed course rounds here (the chances for a per-round collectible). */
+  rounds: number;
   tier: EarnedTier | null;
   items: ItemState[];
   earnedCount: number;
@@ -175,6 +230,7 @@ export function courseCollection(course: Course, summaries: RoundSummary[], tier
   return {
     courseId: course.id,
     played: rounds.length > 0,
+    rounds: rounds.length,
     tier: courseTier(rounds, tiers),
     items,
     earnedCount,

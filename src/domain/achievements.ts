@@ -86,7 +86,7 @@ export interface AchievementContext {
   simCourses: SimCourse[];
   tiers: TierDef[];
   /** Resolved collectible set per course. */
-  setFor: (courseId: string) => CollectibleDef[];
+  setFor: (course: Course) => CollectibleDef[];
   /** Every completed round in the same group as this one (each player's own round, this one included). */
   groupOf?: (roundId: string) => RoundSummary[];
   /** The player has Premium: Premium collectibles count, and Premium badges are shown (free players earn them silently). */
@@ -231,7 +231,7 @@ function progress(rule: AchievementRule, rounds: RoundSummary[], ctx: Achievemen
     }
     case 'completeCollections':
     case 'collectiblesEarned': {
-      const cols = ctx.courses.map((c) => courseCollection(c, rounds, ctx.tiers, ctx.setFor(c.id), ctx.premium ?? true));
+      const cols = ctx.courses.map((c) => courseCollection(c, rounds, ctx.tiers, ctx.setFor(c), ctx.premium ?? true));
       const current = rule.type === 'completeCollections'
         ? cols.filter((c) => c.complete).length
         : cols.reduce((a, c) => a + c.earnedCount, 0);

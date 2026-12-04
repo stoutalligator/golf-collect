@@ -1,5 +1,5 @@
 {
-  "_readme": "Course collectibles. The ball marker is the 'I played here' collectible and the ONLY tiered item (tier = best score at the course, see TIERS in game.ts). Patch, pitch marker, bag tag and pin are per-course achievements with no tiers. `default` is every course's set; `courses.<courseId>` customizes one course. Read by the app, `npm run art:prompts` and `npm run art:specs`. Rule types: roundsAtCourse{count}, birdieAtCourse, birdieOnHole{hole}, parOrBetterOnHole{hole}, parOrBetterOnHardestHole, birdieOnParFive, scoreBelowAtCourse{score}, tierAtCourse{tier}. Items with \"premium\": true are Premium only (docs/plan/premium.md). Kinds (art shape): ball-marker, bag-tag, pitch-marker, patch, pin.",
+  "_readme": "Course collectibles. The ball marker is the 'I played here' collectible and the ONLY tiered item (tier = best score at the course, see TIERS in game.ts). Patch, pitch marker, bag tag and pin are per-course achievements with no tiers. `default` is every course's set. `pick` gives each course `count` of the `pool` items (a stable automatic choice; `courses.<id>.pick` lists a manual choice that overrides it); the rest of the pool is left off that course, and items that need a par 5 are left off courses with no par 5. `courses.<courseId>` customizes one course. Read by the app, `npm run art:prompts` and `npm run art:specs`. Rule types: roundsAtCourse{count}, birdieAtCourse, birdieOnHole{hole}, parOrBetterOnHole{hole}, parOrBetterOnHardestHole, birdieOnParFive, scoreBelowAtCourse{score}, tierAtCourse{tier}. Items with \"premium\": true are Premium only (docs/plan/premium.md). Kinds (art shape): ball-marker, bag-tag, pitch-marker, patch, pin.",
   "default": [
     {
       "id": "ball-marker",
@@ -60,6 +60,15 @@
       "premium": true
     }
   ],
+  "pick": {
+    "pool": [
+      "pitch-marker",
+      "bag-tag",
+      "patch",
+      "pin"
+    ],
+    "count": 2
+  },
   "courses": {
     "_example": {
       "_note": "Template only (not a real course id). Copy into a real course id and edit.",

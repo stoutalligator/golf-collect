@@ -290,7 +290,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       const rounds = allRounds.filter((r) => roundOwner(r) === player.id).sort(byNewest);
       // Scrambles are shown but never counted: no stats, collectibles, badges or handicap.
       const done = rounds.map((r) => summaries.get(r.id)).filter((s): s is RoundSummary => !!s && s.isComplete && s.kind !== 'scramble');
-      const collections = new Map(snap.courses.map((c) => [c.id, courseCollection(c, done, TIERS, collectiblesForCourse(c.id), !!player.premium)]));
+      const collections = new Map(snap.courses.map((c) => [c.id, courseCollection(c, done, TIERS, collectiblesForCourse(c), !!player.premium)]));
       const differentials = new Map<string, number>();
       for (const r of [...rounds].reverse()) {
         const s = summaries.get(r.id);

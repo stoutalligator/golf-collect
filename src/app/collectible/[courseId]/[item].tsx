@@ -29,7 +29,7 @@ export default function CollectibleDetail() {
   const { course, loading } = useCourse(courseId);
   const col = course ? data.collections.get(course.id) : undefined;
   const state = col?.items.find((i) => i.def.id === item);
-  const def = state?.def ?? (course ? collectiblesForCourse(course.id).find((d) => d.id === item) : undefined);
+  const def = state?.def ?? (course ? collectiblesForCourse(course).find((d) => d.id === item) : undefined);
   if (loading) return <Loading />;
   if (!course || !def) return <Empty title="Collectible not found" body="" />;
 

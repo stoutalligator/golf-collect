@@ -3,7 +3,7 @@
  * Everything that decides what a player earns lives here, not in screens.
  */
 import type { AchievementDef } from '@/domain/achievements';
-import { collectiblesFor, type CollectiblesConfig, type TierDef } from '@/domain/collection';
+import { collectiblesFor, type CollectiblesConfig, type CourseLike, type TierDef } from '@/domain/collection';
 
 import collectiblesJson from './collectibles.json';
 
@@ -17,7 +17,7 @@ export const TIERS: TierDef[] = [
 
 /** Default + per-course collectible sets (shared with the art scripts). */
 export const COLLECTIBLES = collectiblesJson as unknown as CollectiblesConfig;
-export const collectiblesForCourse = (courseId: string) => collectiblesFor(courseId, COLLECTIBLES);
+export const collectiblesForCourse = (course: CourseLike) => collectiblesFor(course, COLLECTIBLES);
 
 export const CATEGORY_LABELS = { 'bag-tags': 'Bag Tags', markers: 'Markers', patches: 'Patches', pins: 'Pins', frames: 'Framed Scorecards' } as const;
 

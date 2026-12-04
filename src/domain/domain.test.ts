@@ -5,7 +5,7 @@ import seed from '@/data/seed/courses.ct.json';
 import { generateSampleRounds, ME } from '@/data/sample/generate';
 
 import { evaluateAchievements, lockPremiumBadges, tierLine } from './achievements';
-import { collectiblesFor, courseCollection, courseTier } from './collection';
+import { collectiblesFor, courseCollection, courseTier, pickedFor } from './collection';
 import { careerStats, deriveGir, summarizeRound } from './stats';
 import type { Course, HoleScore, Round } from './types';
 
@@ -40,7 +40,7 @@ describe('stats', () => {
     expect(s.kind).toBe('scramble'); // so every course/sim filter skips it
     expect(s.strokes).toBe(52);
     expect(careerStats([s].filter((x) => x.kind === 'course')).rounds).toBe(0);
-    const col = courseCollection(keney, [s], TIERS, collectiblesForCourse(keney.id));
+    const col = courseCollection(keney, [s], TIERS, collectiblesForCourse(keney));
     expect(col.played).toBe(false);
     expect(col.tier).toBeNull();
   });
@@ -79,7 +79,7 @@ describe('collection', () => {
   // Keney Park is par 70: `over` extra strokes spread across the holes.
   const at = (over: number, id: string, date: string, kind: Round['kind'] = 'course') =>
     sum(makeRound({ id, date, kind, strokes: keney.holes.map((h, i) => h.par + Math.floor(over / 18) + (i < over % 18 ? 1 : 0)) }));
-  const set = collectiblesForCourse('keney-park');
+  const set = collectiblesForCourse(keney);
 
   it.each([
     [32, null], // 102
@@ -140,10 +140,10 @@ describe('collection', () => {
         },
       },
     };
-    const resolved = collectiblesFor('x', cfg);
+    const resolved = collectiblesFor({ id: 'x' }, cfg);
     expect(resolved.map((d) => d.id)).toEqual(['ball-marker', 'pitch-marker', 'patch', 'pin', 'framed-scorecard', 'extra']);
     expect(resolved.find((d) => d.id === 'pin')!.rule).toEqual({ type: 'parOrBetterOnHole', hole: 3 });
-    expect(collectiblesFor('unknown', cfg)).toHaveLength(COLLECTIBLES.default.length);
+    expect(collectiblesFor({ id: 'unknown' }, cfg)).toHaveLength(COLLECTIBLES.default.length);
   });
 
   it('evaluates hole-specific rules', () => {
@@ -155,6 +155,49 @@ describe('collection', () => {
     ];
     const col = courseCollection(keney, [s], TIERS, defs);
     expect(col.items.map((i) => i.earned)).toEqual([true, false]);
+  });
+});
+
+describe('two of four per course', () => {
+  const pool = COLLECTIBLES.pick!.pool;
+  const par5 = (id: string) => ({ id, holes: keney.holes.map((h) => ({ par: h.par })) });
+  const noPar5 = (id: string) => ({ id, holes: keney.holes.map((h) => ({ par: h.par === 5 ? 4 : h.par })) });
+  const extras = (id: string, cfg = COLLECTIBLES) => collectiblesFor({ id, holes: par5(id).holes }, cfg).map((d) => d.id).filter((x) => pool.includes(x));
+
+  it('gives every course exactly two of the four extras, and keeps the ball marker and framed scorecard', () => {
+    for (let i = 0; i < 200; i++) {
+      const id = 'course-' + i;
+      const set = collectiblesFor(par5(id), COLLECTIBLES).map((d) => d.id);
+      expect(extras(id)).toHaveLength(2);
+      expect(set).toContain('ball-marker');
+      expect(set).toContain('framed-scorecard');
+    }
+  });
+
+  it('spreads the picks evenly (each extra on about half of courses)', () => {
+    const counts = new Map<string, number>(pool.map((id) => [id, 0]));
+    const n = 1200;
+    for (let i = 0; i < n; i++) for (const id of extras('course-' + i)) counts.set(id, counts.get(id)! + 1);
+    for (const share of counts.values()) expect(share / n).toBeGreaterThan(0.42);
+    for (const share of counts.values()) expect(share / n).toBeLessThan(0.58);
+  });
+
+  it('is stable: the same course always gets the same pick', () => {
+    expect(extras('keney-park')).toEqual(extras('keney-park'));
+  });
+
+  it('leaves patches off courses with no par 5, and still gives two extras', () => {
+    for (let i = 0; i < 200; i++) {
+      const id = 'short-' + i;
+      const picked = pickedFor(noPar5(id), COLLECTIBLES);
+      expect(picked).toHaveLength(2);
+      expect(picked).not.toContain('patch');
+    }
+  });
+
+  it('uses a manual pick from the course config over the automatic one', () => {
+    const cfg = { ...COLLECTIBLES, courses: { ...COLLECTIBLES.courses, manual: { pick: ['pin', 'patch'] } } };
+    expect(collectiblesFor(par5('manual'), cfg).map((d) => d.id).filter((x) => pool.includes(x))).toEqual(['patch', 'pin']);
   });
 });
 

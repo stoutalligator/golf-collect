@@ -74,10 +74,37 @@ export function expectedOutputs() {
 
 const shortName = (name) => name.replace(/\s*\(.*\)$/, '').replace(/\s+(Golf Course|Golf Club|Golf Links|Country Club|Course)$/i, '').trim();
 
-/** Mirrors collectiblesFor() in src/domain/collection.ts. */
-function collectiblesFor(courseId, cfg) {
-  const custom = cfg.courses[courseId];
+/** Mirrors courseHash(), combinations(), pickedFor() and collectiblesFor() in src/domain/collection.ts. */
+function courseHash(id) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < id.length; i++) {
+    h ^= id.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h >>> 0;
+}
+function combinations(items, count) {
+  if (count === 0) return [[]];
+  return items.flatMap((item, i) => combinations(items.slice(i + 1), count - 1).map((rest) => [item, ...rest]));
+}
+function collectiblesFor(course, cfg) {
+  const custom = cfg.courses[course.id];
   let set = cfg.default.map((d) => ({ ...d }));
+  if (cfg.pick) {
+    const pool = cfg.pick.pool;
+    let chosen;
+    if (custom?.pick) chosen = pool.filter((id) => custom.pick.includes(id));
+    else {
+      const hasParFive = !course.holes?.length || course.holes.some((h) => h.par === 5);
+      const eligible = pool.filter((id) => {
+        const def = cfg.default.find((d) => d.id === id);
+        return !!def && (hasParFive || def.rule.type !== "birdieOnParFive");
+      });
+      const options = combinations(eligible, Math.min(cfg.pick.count, eligible.length));
+      chosen = options.length ? options[courseHash(course.id) % options.length] : [];
+    }
+    set = set.filter((d) => !pool.includes(d.id) || chosen.includes(d.id));
+  }
   if (!custom) return set;
   if (custom.remove) set = set.filter((d) => !custom.remove.includes(d.id));
   if (custom.override) set = set.map((d) => (custom.override[d.id] ? { ...d, ...custom.override[d.id], id: d.id } : d));
@@ -181,7 +208,7 @@ function createOverrideFiles(courses) {
       const p = `assets/art/courses/${c.id}/scorecard-engraving.png`;
       add(p, section('Scorecard engraving', p, '1200×400 PNG, transparent', ['{{ENGRAVED}}', 'A panoramic engraving of {{SCENE}}, low horizon, wide format, isolated on a transparent background.']));
     }
-    const set = collectiblesFor(c.id, cfg);
+    const set = collectiblesFor(c, cfg);
     for (const id of o.collectibles ?? []) {
       const def = set.find((d) => d.id === id);
       if (!def) {

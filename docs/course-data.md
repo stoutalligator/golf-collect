@@ -59,6 +59,24 @@ We don't need the club, GolfPass and OpenGolfAPI to all agree. One better source
 
 Course ids never change once rounds use them.
 
+## Collectibles for a new course
+
+Nothing to fill in per course. Each course gets its collectibles from the rules in [`src/data/config/collectibles.json`](../src/data/config/collectibles.json):
+
+- **Always:** the Ball Marker (tiered by score) and the Framed Scorecard (Premium).
+- **Two of four extras:** Pitch Marker, Bag Tag, Patch and Pin, from the `pick` rule (`pool` and `count`). The app picks the two from the course id with a fixed hash, so the same course always gets the same two, with each extra on about half of courses. Patch is left out of courses with no par 5 (its rule needs one).
+- **Art:** the shared frames and the region art, so a new course needs no new art to get its extras.
+
+So when we import a course (step 4 above), it gets its extras on the next launch. The app reads the course's holes to check for par 5s, so the scorecard must be in the import.
+
+To change a course's extras by hand, add an entry under `courses` with the course id:
+- `pick`: the two pool ids to use instead of the automatic pick. Check the course has a par 5 before picking `patch`; a manual pick isn't filtered for that.
+- `remove` / `override` / `add`: take off, change, or add a collectible for this course only (e.g. `keney-park` has an extra 18th-hole patch).
+
+Changing `pool` or `count` in `collectibles.json` moves picks for many courses at once. Earned items stay tied to rounds, but a course's extras may change, so do it deliberately and tell the team.
+
+The same picker runs in `scripts/art/art.mjs` (it builds the art prompts). Keep the two in step, and run the tests after any change.
+
 ## Verification levels
 
 | Status | Means |
