@@ -90,6 +90,8 @@ export type EventRoundChanges = Partial<Pick<EventRound, 'name' | 'scheduledOn' 
 export interface Repository {
   /** Cached after the first call; `force` refetches. */
   load(force?: boolean): Promise<AppSnapshot>;
+  /** What this phone saved last time, shown at launch while `load` fetches fresh data. Optional (local data is instant). */
+  cachedSnapshot?(): Promise<AppSnapshot | null>;
   /** Courses matching a name or town, found on the server; the phone needn't hold every course. */
   searchCourses(query: string): Promise<CourseSummary[]>;
   /** The `n` courses nearest a point, nearest first. */
@@ -114,6 +116,8 @@ export interface Repository {
   /** Outbox state for the "Offline · will sync" indicator; the callback fires on every change. */
   outboxStatus(): SyncStatus;
   onOutboxChange(cb: () => void): () => void;
+  /** Called when data changed in the background (a refresh after an action finished). Optional. */
+  onSnapshotChange?(cb: () => void): () => void;
   /** Hide a refused-save notice once the player has read it. */
   dismissSyncNotice(id: string): void;
   deleteRound(id: string): Promise<void>;

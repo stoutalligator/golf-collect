@@ -1,5 +1,5 @@
 import { Image as ExpoImage, type ImageSource } from 'expo-image';
-import { useEffect, useId } from 'react';
+import { useEffect, useId, type ReactNode } from 'react';
 import { Image, View, type ImageSourcePropType, type ImageStyle, type ViewStyle } from 'react-native';
 import Svg, { Circle, ClipPath, Defs, G, Image as SvgImage, LinearGradient, Path, Stop, Text as SvgText, TextPath } from 'react-native-svg';
 
@@ -31,6 +31,14 @@ export function RemoteArt({ hit, size = 'full', style }: { hit: ArtHit; size?: '
       style={style}
     />
   );
+}
+
+/**
+ * A bundled (or downloaded) art image drawn through expo-image: decoded off the main thread at the size it's shown,
+ * and kept in memory, so lists of badges, collectibles and thumbnails scroll and reappear without re-decoding.
+ */
+export function ArtImage({ source, style, fit = 'contain' }: { source: ImageSourcePropType; style?: ImageStyle; fit?: 'contain' | 'cover' | 'fill' }) {
+  return <ExpoImage source={source as ImageSource} style={style} contentFit={fit} cachePolicy="memory-disk" transition={0} />;
 }
 
 /** Landscape: first painting found in `artKeys` (e.g. course hero → region), else the vector scene. */
@@ -105,7 +113,7 @@ export function Collectible({ courseId, region, kind, id = kind, tier, label, su
   if (kind !== 'ball-marker') tier = null;
 
   const custom = getArt(artKeys.courseCollectible(courseId, id));
-  if (custom) return <Image source={custom} style={{ width: size, height: size, opacity }} resizeMode="contain" />;
+  if (custom) return <ArtImage source={custom} style={{ width: size, height: size, opacity }} />;
 
   const frame = kind === 'ball-marker'
     ? firstArt([artKeys.frame(kind, tier), artKeys.frame(kind)])?.src
@@ -117,28 +125,50 @@ export function Collectible({ courseId, region, kind, id = kind, tier, label, su
   const hero = kind === 'framed-scorecard' ? firstArt(courseHeroKeys({ id: courseId, region })) : undefined;
   const vignette = hero ? (size < 240 ? hero.thumb : hero.src) : getArt(artKeys.regionVignette(region));
   const text = label.toUpperCase();
+  const k = size / CANVAS;
+  const fill = { position: 'absolute', left: 0, top: 0, width: size, height: size } as const;
+  // Layers: the painting in the window, the frame over it, then the name and scores. Images go through expo-image
+  // (cached, decoded off the main thread); SVG only clips a shaped window and draws the text.
+  let windowLayer: ReactNode = null;
+  if (layout.window?.type === 'circle') {
+    const w = layout.window;
+    const r = w.r + 6;
+    windowLayer = (
+      <View style={{ position: 'absolute', left: (w.cx - r) * k, top: (w.cy - r) * k, width: 2 * r * k, height: 2 * r * k, borderRadius: r * k, overflow: 'hidden' }}>
+        {vignette
+          ? <ArtImage source={vignette} fit="cover" style={{ position: 'absolute', left: -2 * k, top: -2 * k, width: (2 * r + 4) * k, height: (2 * r + 4) * k }} />
+          : <Svg width="100%" height="100%" viewBox={`${w.cx - r} ${w.cy - r} ${2 * r} ${2 * r}`}><WindowScene region={region} layout={layout} /></Svg>}
+      </View>
+    );
+  } else if (layout.window) {
+    const win = layout.window;
+    windowLayer = (
+      <Svg width={size} height={size} viewBox={`0 0 ${CANVAS} ${CANVAS}`} style={fill}>
+        <Defs>
+          <ClipPath id={clipId}>
+            <Path d={win.d} />
+          </ClipPath>
+        </Defs>
+        <G clipPath={`url(#${clipId})`}>
+          {vignette ? <WindowImage src={vignette} layout={layout} /> : <WindowScene region={region} layout={layout} />}
+        </G>
+      </Svg>
+    );
+  }
+  const hasText = !!layout.label || (!!card && !!layout.boxes);
   return (
-    <Svg width={size} height={size} viewBox={`0 0 ${CANVAS} ${CANVAS}`} opacity={opacity}>
-      {layout.window ? (
-        <>
-          <Defs>
-            <ClipPath id={clipId}>
-              {layout.window.type === 'circle'
-                ? <Circle cx={layout.window.cx} cy={layout.window.cy} r={layout.window.r + 6} />
-                : <Path d={layout.window.d} />}
-            </ClipPath>
-          </Defs>
-          <G clipPath={`url(#${clipId})`}>
-            {vignette ? <WindowImage src={vignette} layout={layout} /> : <WindowScene region={region} layout={layout} />}
-          </G>
-        </>
+    <View style={{ width: size, height: size, opacity }}>
+      {windowLayer}
+      <ArtImage source={frame} style={fill} />
+      {hasText ? (
+        <Svg width={size} height={size} viewBox={`0 0 ${CANVAS} ${CANVAS}`} style={fill} pointerEvents="none">
+          {layout.label?.type === 'ring'
+            ? <RingLabel id={clipId} text={text} sub={sublabel?.toUpperCase()} tier={tier} layout={layout.label} />
+            : layout.label ? <FrameLabel text={text} layout={layout.label} /> : null}
+          {card && layout.boxes ? <CardScores card={card} boxes={layout.boxes} dates={size >= 300} /> : null}
+        </Svg>
       ) : null}
-      <SvgImage href={frame} x={0} y={0} width={CANVAS} height={CANVAS} preserveAspectRatio="xMidYMid meet" />
-      {layout.label?.type === 'ring'
-        ? <RingLabel id={clipId} text={text} sub={sublabel?.toUpperCase()} tier={tier} layout={layout.label} />
-        : layout.label ? <FrameLabel text={text} layout={layout.label} /> : null}
-      {card && layout.boxes ? <CardScores card={card} boxes={layout.boxes} dates={size >= 300} /> : null}
-    </Svg>
+    </View>
   );
 }
 
@@ -310,20 +340,24 @@ function BadgeImage({ id, name, sim, earned = true, size = 72 }: { id: string; n
     const l = (entry ?? badgeLayouts.default) as RibbonLayout | { label: false };
     const text = name.toUpperCase();
     return (
-      <Svg width={size} height={size} viewBox="0 0 1024 1024" opacity={earned ? 1 : 0.45}>
-        <SvgImage href={src} x={0} y={0} width={1024} height={1024} preserveAspectRatio="xMidYMid meet" />
-        {'label' in l ? null : <SvgText
-          x={l.x}
-          y={l.y}
-          fontSize={fitSize(text, l.maxWidth, l.maxFontSize)}
-          fontFamily={fonts.displayBold}
-          fill={l.color}
-          textAnchor="middle"
-          alignmentBaseline="middle"
-          letterSpacing={2}>
-          {text}
-        </SvgText>}
-      </Svg>
+      <View style={{ width: size, height: size, opacity: earned ? 1 : 0.45 }}>
+        <ArtImage source={src} style={{ width: size, height: size }} />
+        {'label' in l ? null : (
+          <Svg width={size} height={size} viewBox="0 0 1024 1024" style={{ position: 'absolute', left: 0, top: 0 }} pointerEvents="none">
+            <SvgText
+              x={l.x}
+              y={l.y}
+              fontSize={fitSize(text, l.maxWidth, l.maxFontSize)}
+              fontFamily={fonts.displayBold}
+              fill={l.color}
+              textAnchor="middle"
+              alignmentBaseline="middle"
+              letterSpacing={2}>
+              {text}
+            </SvgText>
+          </Svg>
+        )}
+      </View>
     );
   }
   return <BadgeArt id={id} name={name} symbol={BADGE_SYMBOLS[id]} sim={sim} earned={earned} size={size} />;
@@ -332,7 +366,7 @@ function BadgeImage({ id, name, sim, earned = true, size = 72 }: { id: string; n
 /** Brand emblem (shield + laurels). On dark backgrounds uses the reversed cream/gold version when available. */
 export function Emblem({ size = 40, onDark = true }: { size?: number; onDark?: boolean }) {
   const src = firstArt(onDark ? [artKeys.emblemOnDark, artKeys.emblem] : [artKeys.emblem, artKeys.emblemOnDark])?.src;
-  if (src) return <Image source={src} style={{ width: size, height: size }} resizeMode="contain" />;
+  if (src) return <ArtImage source={src} style={{ width: size, height: size }} />;
   return <EmblemMark size={size} flagColor={onDark ? '#F2E6CF' : '#1F3D2F'} />;
 }
 
@@ -345,12 +379,12 @@ export function Mark({ size = 40, onDark }: { size?: number; onDark?: boolean })
   const dark = onDark ?? scheme === 'dark';
   const src = getArt(dark ? artKeys.markDark : artKeys.markLight);
   if (!src) return <EmblemMark size={size} flagColor={dark ? '#F2E6CF' : '#1F3D2F'} />;
-  return <Image source={src} style={{ width: size, height: size * 0.64 }} resizeMode="contain" />;
+  return <ArtImage source={src} style={{ width: size, height: size * 0.64 }} />;
 }
 
 export function Tree({ size = 44 }: { size?: number }) {
   const src = getArt(artKeys.scorecardTree);
-  if (src) return <Image source={src} style={{ width: size, height: size * 0.8 }} resizeMode="contain" />;
+  if (src) return <ArtImage source={src} style={{ width: size, height: size * 0.8 }} />;
   return <TreeMark size={size} />;
 }
 

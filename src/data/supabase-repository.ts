@@ -200,6 +200,29 @@ const toEventRound = (r: EventRoundRow): EventRound => ({
 /** Strip characters that would break a PostgREST `or=` filter. */
 /** The phone's saved copy of the course index, so search and Courses work at once on later launches. */
 const INDEX_KEY = 'gk.courseIndex';
+/** A round with its players and hole scores. */
+const ROUND_SELECT = 'id, owner_id, kind, course_id, sim_course_id, tee_id, played_on, status, hole_numbers, created_at, completed_at, event_round_id, scored_by, group_id, format, created_tz_offset_min, round_players(id, profile_id, guest_name, is_owner, hole_scores(hole_number, strokes, putts, fairway, green, gir, penalties, chips, sand_shots, entered_by))';
+/** Other people's rounds loaded at launch (newest first): the feed, groups and events. */
+const OTHER_ROUNDS = 300;
+
+/** `next`, but reusing `prev`'s item wherever it's unchanged (and `prev` itself when every item is). */
+function keepSame<T>(prev: T[] | undefined, next: T[], key: (x: T) => string): T[] {
+  if (!prev) return next;
+  const old = new Map(prev.map((x) => [key(x), x]));
+  let same = prev.length === next.length;
+  const out = next.map((x, i) => {
+    const o = old.get(key(x));
+    if (o !== undefined && JSON.stringify(o) === JSON.stringify(x)) {
+      if (prev[i] !== o) same = false;
+      return o;
+    }
+    same = false;
+    return x;
+  });
+  return same ? prev : out;
+}
+/** `prev` when it holds the same data as `next`. */
+const keepValue = <T,>(prev: T | undefined, next: T): T => (prev !== undefined && JSON.stringify(prev) === JSON.stringify(next) ? prev : next);
 const INDEX_COLUMNS = 'id, name, city, state, county, region, access, lat, lng, par, hole_count';
 const safeQuery = (q: string) => q.replace(/[^\p{L}\p{N} _.'-]/gu, '').trim().slice(0, 40);
 
@@ -208,7 +231,66 @@ type OutboxOp =
   | { kind: 'holes'; round: Round; holes: { hole: number; score: HoleScore | null }[] };
 
 export class SupabaseRepository implements Repository {
-  private snap: AppSnapshot | null = null;
+  private current: AppSnapshot | null = null;
+  /** The copy saved on this phone at the last launch (shown at once; fresh data replaces it). */
+  private saved: AppSnapshot | null = null;
+  private persistTimer: ReturnType<typeof setTimeout> | null = null;
+  private get snapKey() { return `gk.snapshot.${this.userId}`; }
+  // Every change to the cached snapshot is also saved on the phone (shortly after, batched).
+  private get snap(): AppSnapshot | null { return this.current; }
+  private set snap(next: AppSnapshot | null) {
+    this.current = next;
+    if (!next) return;
+    if (this.persistTimer) clearTimeout(this.persistTimer);
+    this.persistTimer = setTimeout(() => {
+      this.persistTimer = null;
+      if (this.current) AsyncStorage.setItem(this.snapKey, JSON.stringify(this.current)).catch(() => {});
+    }, 1000);
+  }
+
+  /** What this phone saw last time, to show while the fresh load runs (null on a first launch). */
+  async cachedSnapshot(): Promise<AppSnapshot | null> {
+    try {
+      const raw = await AsyncStorage.getItem(this.snapKey);
+      if (!raw) return null;
+      const snap = JSON.parse(raw) as AppSnapshot;
+      if (snap.me?.id !== this.userId) return null;
+      // Scorecards it needs, so summaries and course pages work before the fresh load.
+      for (const c of snap.courses) if (!SupabaseRepository.fullCourses.has(c.id)) SupabaseRepository.fullCourses.set(c.id, c);
+      this.saved = snap;
+      return snap;
+    } catch {
+      return null;
+    }
+  }
+
+  /** Fresh data that matches what's already shown keeps the same objects, so nothing redraws or recomputes for it. */
+  private keepUnchanged(next: AppSnapshot): AppSnapshot {
+    const prev = this.current ?? this.saved;
+    if (!prev) return next;
+    const byId = <T extends { id: string }>(a: T[] | undefined, b: T[]) => keepSame(a, b, (x) => x.id);
+    return {
+      ...next,
+      me: keepValue(prev.me, next.me),
+      friends: byId(prev.friends, next.friends),
+      others: byId(prev.others, next.others),
+      requests: keepValue(prev.requests, next.requests),
+      courseIndex: byId(prev.courseIndex, next.courseIndex),
+      courses: byId(prev.courses, next.courses),
+      simCourses: byId(prev.simCourses, next.simCourses),
+      rounds: byId(prev.rounds, next.rounds),
+      friendRounds: byId(prev.friendRounds, next.friendRounds),
+      wishlist: keepValue(prev.wishlist, next.wishlist),
+      social: keepValue(prev.social, next.social),
+      events: byId(prev.events, next.events),
+      eventMembers: keepSame(prev.eventMembers, next.eventMembers, (m) => `${m.eventId}:${m.playerId}`),
+      eventRounds: byId(prev.eventRounds, next.eventRounds),
+      eventMatches: byId(prev.eventMatches, next.eventMatches),
+      sideMatches: keepSame(prev.sideMatches, next.sideMatches, (m) => m.groupKey),
+      premiumStatus: keepValue(prev.premiumStatus, next.premiumStatus),
+      cards: next.cards && prev.cards ? byId(prev.cards, next.cards) : next.cards,
+    };
+  }
   /** Course index + sim courses: shared reference data, fetched once per app session. */
   private static reference: { simCourses: SimCourse[] } | null = null;
   private static known = new Map<string, CourseSummary>();
@@ -354,23 +436,33 @@ export class SupabaseRepository implements Repository {
     if (this.snap && SupabaseRepository.fullCourses.size !== before) this.patch({ courses: this.loadedCourses() });
   }
 
+  /** Reactions and comments on these rounds, fetched in batches (a long id list doesn't fit in one request). */
+  private async loadSocial(roundIds: string[]) {
+    const batches: string[][] = [];
+    for (let i = 0; i < roundIds.length; i += 100) batches.push(roundIds.slice(i, i + 100));
+    const parts = await Promise.all(batches.map((ids) => Promise.all([
+      this.must(this.db.from('reactions').select('round_id, user_id, emoji').in('round_id', ids), 'reactions'),
+      this.must(this.db.from('comments').select('id, round_id, user_id, body, created_at').in('round_id', ids).order('created_at'), 'comments'),
+    ])));
+    return {
+      reactions: parts.flatMap(([r]) => r as { round_id: string; user_id: string; emoji: ReactionEmoji }[]),
+      comments: parts.flatMap(([, c]) => c as { id: string; round_id: string; user_id: string; body: string; created_at: string }[])
+        .sort((a, b) => a.created_at.localeCompare(b.created_at)),
+    };
+  }
+
   async load(force = false): Promise<AppSnapshot> {
     if (this.snap && !force) return this.snap;
     await this.readOutbox();
     const me = this.userId;
-    const [ref, friendships, roundRows, wish, reactions, comments, eventRows, memberRows, eventRoundRows, matchRows, entitlement, sideMatches, cards] = await Promise.all([
+    const [ref, friendships, myRoundRows, otherRoundRows, wish, eventRows, memberRows, eventRoundRows, matchRows, entitlement, sideMatches, cards] = await Promise.all([
       this.referenceData(),
       this.must(this.db.from('friendships').select('requester_id, addressee_id, status'), 'friendships'),
-      this.must(
-        this.db.from('rounds')
-          .select('id, owner_id, kind, course_id, sim_course_id, tee_id, played_on, status, hole_numbers, created_at, completed_at, event_round_id, scored_by, group_id, format, created_tz_offset_min, round_players(id, profile_id, guest_name, is_owner, hole_scores(hole_number, strokes, putts, fairway, green, gir, penalties, chips, sand_shots, entered_by))')
-          .order('played_on', { ascending: false })
-          .limit(500),
-        'rounds',
-      ),
+      // All of your rounds (they're your stats and collection), and other people's most recent ones (feed, groups,
+      // events). Kept apart so friends' rounds can never push your own older rounds out.
+      this.must(this.db.from('rounds').select(ROUND_SELECT).eq('owner_id', me).order('played_on', { ascending: false }).limit(1000), 'rounds'),
+      this.must(this.db.from('rounds').select(ROUND_SELECT).neq('owner_id', me).order('played_on', { ascending: false }).limit(OTHER_ROUNDS), 'other rounds'),
       this.must(this.db.from('wishlist').select('course_id'), 'wishlist'),
-      this.must(this.db.from('reactions').select('round_id, user_id, emoji'), 'reactions'),
-      this.must(this.db.from('comments').select('id, round_id, user_id, body, created_at').order('created_at'), 'comments'),
       this.must(this.db.from('events').select('id, kind, name, organizer_id, format, join_code, starts_on, ends_on, created_at'), 'events'),
       this.must(this.db.from('event_members').select('event_id, profile_id, role, status'), 'event members'),
       this.must(this.db.from('event_rounds').select('id, event_id, seq, name, course_id, tee_id, scheduled_on, tee_time, holes').order('scheduled_on'), 'event rounds'),
@@ -391,7 +483,7 @@ export class SupabaseRepository implements Repository {
     const incomingIds = fs.filter((f) => f.status === 'pending' && f.addressee_id === me).map((f) => f.requester_id);
     const outgoingIds = fs.filter((f) => f.status === 'pending' && f.requester_id === me).map((f) => f.addressee_id);
 
-    const rounds = (roundRows as RoundRow[]).map((r) => {
+    const rounds = [...(myRoundRows as RoundRow[]), ...(otherRoundRows as RoundRow[])].map((r) => {
       const owner = r.round_players.find((p) => p.is_owner && p.profile_id === r.owner_id);
       if (owner && (r.owner_id === me || r.scored_by === me)) this.ownerSlot.set(r.id, owner.id);
       return toRound(r);
@@ -401,8 +493,10 @@ export class SupabaseRepository implements Repository {
     // Profiles and full scorecards don't depend on each other, so they load together.
     const wishlist = (wish as { course_id: string }[]).map((w) => w.course_id);
     const simIds = new Set(ref.simCourses.map((c) => c.id));
-    const [profileRows] = await Promise.all([
+    const [profileRows, { reactions, comments }] = await Promise.all([
       this.must(this.db.from('profiles').select('*').in('id', ids), 'profiles'),
+      // Reactions and comments for the rounds on the phone (not every one ever made).
+      this.loadSocial(rounds.map((r) => r.id)),
       // Summaries for the courses your data points at (not the whole catalogue).
       this.courseSummaries([...rounds.map((r) => r.courseId), ...wishlist, ...eventRounds.map((r) => r.courseId)]),
       // Full scorecards only for courses that stats, feed and collections need right away.
@@ -423,15 +517,15 @@ export class SupabaseRepository implements Repository {
     if (mine.homeCourseId) await this.courseSummaries([mine.homeCourseId]);
 
     const social: SocialState = { reactions: {}, comments: {} };
-    for (const r of reactions as { round_id: string; user_id: string; emoji: ReactionEmoji }[]) {
+    for (const r of reactions) {
       (social.reactions[r.round_id] ??= []).push({ playerId: r.user_id, emoji: r.emoji });
     }
-    for (const c of comments as { id: string; round_id: string; user_id: string; body: string; created_at: string }[]) {
+    for (const c of comments) {
       (social.comments[c.round_id] ??= []).push({ id: c.id, playerId: c.user_id, text: c.body, at: c.created_at });
     }
 
     const pick = (list: string[]) => list.map((id) => byId.get(id)).filter((p): p is Player => !!p);
-    this.snap = {
+    this.snap = this.keepUnchanged({
       me: mine,
       friends: pick(friendIds),
       others: pick([...new Set(taggedIds)].filter((id) => id !== me && !friendIds.includes(id))),
@@ -450,7 +544,7 @@ export class SupabaseRepository implements Repository {
       sideMatches,
       premiumStatus: premium,
       cards,
-    };
+    });
     this.reapplyOutbox();
     if (this.outbox.length) void this.flushOutbox();
     // Which courses have hole maps (Storage): not needed for the first screen, so it loads in the background.
@@ -623,7 +717,7 @@ export class SupabaseRepository implements Repository {
     const snap = this.snap ?? (await this.load());
     const rows = (await this.must(
       this.db.from('rounds')
-        .select('id, owner_id, kind, course_id, sim_course_id, tee_id, played_on, status, hole_numbers, created_at, completed_at, event_round_id, scored_by, group_id, format, created_tz_offset_min, round_players(id, profile_id, guest_name, is_owner, hole_scores(hole_number, strokes, putts, fairway, green, gir, penalties, chips, sand_shots, entered_by))')
+        .select(ROUND_SELECT)
         .or(`id.eq.${groupKey},group_id.eq.${groupKey}`),
       'group rounds',
     )) as RoundRow[];
@@ -706,18 +800,101 @@ export class SupabaseRepository implements Repository {
 
   async claimPremium(plan: 'monthly' | 'yearly') {
     const until = (await this.must(this.db.rpc('claim_premium', { plan }), 'start Premium')) as string | null;
-    await this.load(true);
+    await this.refreshProfile();
     return until;
   }
 
   async endPremium() {
     await this.must(this.db.rpc('end_premium'), 'end Premium');
-    await this.load(true);
+    await this.refreshProfile();
   }
 
   async removeSideMatch(groupKey: string) {
     await this.must(this.db.from('side_matches').delete().eq('group_key', groupKey), 'remove side match');
     if (this.snap) this.patch({ sideMatches: this.snap.sideMatches.filter((x) => x.groupKey !== groupKey) });
+  }
+
+  // ── Targeted refreshes (after an action, instead of reloading everything) ─────────────────────────────────
+
+  private changeListeners = new Set<() => void>();
+  onSnapshotChange(cb: () => void) {
+    this.changeListeners.add(cb);
+    return () => { this.changeListeners.delete(cb); };
+  }
+  private refreshTimer: ReturnType<typeof setTimeout> | null = null;
+  /** A full refresh shortly after, in the background (e.g. a new friend's rounds); screens update when it lands. */
+  private refreshLater() {
+    if (this.refreshTimer) clearTimeout(this.refreshTimer);
+    this.refreshTimer = setTimeout(() => {
+      this.refreshTimer = null;
+      this.load(true).then(() => this.changeListeners.forEach((l) => l())).catch(() => {});
+    }, 1500);
+  }
+
+  /** Your profile and Premium, re-read after you change them. */
+  private async refreshProfile() {
+    const me = this.userId;
+    const [row, entitlement] = await Promise.all([
+      this.must(this.db.from('profiles').select('*').eq('id', me).single(), 'profile'),
+      this.db.from('entitlements').select('premium, source, expires_at').eq('profile_id', me).maybeSingle(),
+    ]);
+    const mine = toPlayer(row as ProfileRow, me);
+    const ent = entitlement.data as { premium: boolean; source: PremiumStatus['source']; expires_at: string | null } | null;
+    const premium: PremiumStatus = ent
+      ? { active: ent.premium && (!ent.expires_at || new Date(ent.expires_at) > new Date()), until: ent.expires_at ?? undefined, source: ent.source }
+      : { active: !!mine.premium };
+    mine.premium = premium.active || undefined;
+    if (mine.homeCourseId) await this.courseSummaries([mine.homeCourseId]);
+    this.patch({ me: mine, premiumStatus: premium, courseIndex: [...SupabaseRepository.known.values()].sort((a, b) => a.name.localeCompare(b.name)) });
+  }
+
+  /** Friends and requests, re-read after a friend action. */
+  private async refreshPeople() {
+    const me = this.userId;
+    const fs = (await this.must(this.db.from('friendships').select('requester_id, addressee_id, status'), 'friendships')) as { requester_id: string; addressee_id: string; status: 'pending' | 'accepted' }[];
+    const other = (f: (typeof fs)[number]) => (f.requester_id === me ? f.addressee_id : f.requester_id);
+    const friendIds = fs.filter((f) => f.status === 'accepted').map(other);
+    const incomingIds = fs.filter((f) => f.status === 'pending' && f.addressee_id === me).map((f) => f.requester_id);
+    const outgoingIds = fs.filter((f) => f.status === 'pending' && f.requester_id === me).map((f) => f.addressee_id);
+    const ids = [...new Set([...friendIds, ...incomingIds, ...outgoingIds])];
+    const rows = ids.length ? ((await this.must(this.db.from('profiles').select('*').in('id', ids), 'profiles')) as ProfileRow[]) : [];
+    const byId = new Map(rows.map((p) => [p.id, toPlayer(p, me)]));
+    const pick = (list: string[]) => list.map((id) => byId.get(id)).filter((p): p is Player => !!p);
+    const friends = new Set(friendIds);
+    this.patch({
+      friends: pick(friendIds),
+      others: (this.snap?.others ?? []).filter((p) => !friends.has(p.id)),
+      requests: { incoming: pick(incomingIds), outgoing: pick(outgoingIds) },
+    });
+  }
+
+  /** Leagues, tournaments and outings, re-read after an event action (so a new event opens straight away). */
+  private async refreshEvents() {
+    const [eventRows, memberRows, eventRoundRows, matchRows] = await Promise.all([
+      this.must(this.db.from('events').select('id, kind, name, organizer_id, format, join_code, starts_on, ends_on, created_at'), 'events'),
+      this.must(this.db.from('event_members').select('event_id, profile_id, role, status'), 'event members'),
+      this.must(this.db.from('event_rounds').select('id, event_id, seq, name, course_id, tee_id, scheduled_on, tee_time, holes').order('scheduled_on'), 'event rounds'),
+      this.must(this.db.from('event_matches').select('id, event_round_id, player_a, player_b'), 'event matches'),
+    ]);
+    const events = (eventRows as EventRow[]).map(toEvent);
+    const eventMembers = (memberRows as MemberRow[]).map((m) => ({ eventId: m.event_id, playerId: m.profile_id, role: m.role, status: m.status }));
+    const eventRounds = (eventRoundRows as EventRoundRow[]).map(toEventRound);
+    const eventMatches = (matchRows as MatchRow[]).map((m) => ({ id: m.id, eventRoundId: m.event_round_id, playerA: m.player_a, playerB: m.player_b }));
+    // People and courses the events mention that this phone hasn't loaded yet.
+    const snap = this.snap;
+    const knownPeople = new Set([this.userId, ...(snap?.friends ?? []).map((p) => p.id), ...(snap?.others ?? []).map((p) => p.id)]);
+    const newIds = [...new Set([...eventMembers.map((m) => m.playerId), ...events.map((e) => e.organizerId)])].filter((id) => !knownPeople.has(id));
+    const [rows] = await Promise.all([
+      newIds.length ? this.must(this.db.from('profiles').select('*').in('id', newIds), 'profiles') : Promise.resolve([]),
+      this.fetchCourses(eventRounds.map((r) => r.courseId)),
+      this.courseSummaries(eventRounds.map((r) => r.courseId)),
+    ]);
+    this.patch({
+      events, eventMembers, eventRounds, eventMatches,
+      others: [...(snap?.others ?? []), ...(rows as ProfileRow[]).map((p) => toPlayer(p, this.userId))],
+      courses: this.loadedCourses(),
+      courseIndex: [...SupabaseRepository.known.values()].sort((a, b) => a.name.localeCompare(b.name)),
+    });
   }
 
   private patch(next: Partial<AppSnapshot>) {
@@ -866,7 +1043,7 @@ export class SupabaseRepository implements Repository {
       if (/username_check/.test(error.message)) throw new Error('Usernames are 3–20 lowercase letters, numbers or underscores.');
       throw new Error(error.message);
     }
-    await this.load(true);
+    await this.refreshProfile();
   }
 
   /** Upload a profile photo (a small JPEG, base64) or remove it (null). Older photos in your folder are deleted. */
@@ -889,7 +1066,7 @@ export class SupabaseRepository implements Repository {
     const keep = url?.split('/').pop();
     const old = (files ?? []).filter((f) => f.name !== keep).map((f) => `${this.userId}/${f.name}`);
     if (old.length) await bucket.remove(old);
-    await this.load(true);
+    await this.refreshProfile();
   }
 
   async clearRounds() {
@@ -972,7 +1149,7 @@ export class SupabaseRepository implements Repository {
 
   async sendFriendRequest(playerId: string) {
     await this.must(this.db.from('friendships').insert({ requester_id: this.userId, addressee_id: playerId }), 'friend request');
-    await this.load(true);
+    await this.refreshPeople();
   }
 
   async respondToRequest(playerId: string, accept: boolean) {
@@ -982,7 +1159,9 @@ export class SupabaseRepository implements Repository {
     } else {
       await this.must(q.delete().eq('requester_id', playerId).eq('addressee_id', this.userId), 'decline');
     }
-    await this.load(true);
+    await this.refreshPeople();
+    // A new friend's rounds become visible: pick them up in the background.
+    if (accept) this.refreshLater();
   }
 
   async removeFriend(playerId: string) {
@@ -991,7 +1170,9 @@ export class SupabaseRepository implements Repository {
       this.db.from('friendships').delete().or(`and(requester_id.eq.${me},addressee_id.eq.${playerId}),and(requester_id.eq.${playerId},addressee_id.eq.${me})`),
       'remove friend',
     );
-    await this.load(true);
+    await this.refreshPeople();
+    // Their rounds drop out of your feed.
+    this.refreshLater();
   }
 
   // ── Events ──────────────────────────────────────────────────────────────
@@ -1018,36 +1199,39 @@ export class SupabaseRepository implements Repository {
     if (invite.length) {
       await this.must(this.db.from('event_members').insert(invite.map((profile_id) => ({ event_id: event!.id, profile_id, invited_by: this.userId }))), 'invites');
     }
-    await this.load(true);
+    await this.refreshEvents();
     return event.id;
   }
 
   async joinEvent(code: string): Promise<string> {
     const { data, error } = await this.db.rpc('join_event', { code });
     if (error) throw new Error(/No event/.test(error.message) ? 'No event with that code.' : error.message);
-    await this.load(true);
+    await this.refreshEvents();
+    // Other members' rounds in it may now be visible.
+    this.refreshLater();
     return data as string;
   }
 
   async respondToEvent(eventId: string, accept: boolean) {
     await this.must(this.db.from('event_members').update({ status: accept ? 'joined' : 'declined' }).eq('event_id', eventId).eq('profile_id', this.userId), 'respond');
-    await this.load(true);
+    await this.refreshEvents();
+    if (accept) this.refreshLater();
   }
 
   async inviteToEvent(eventId: string, playerIds: string[]) {
     if (!playerIds.length) return;
     await this.must(this.db.from('event_members').upsert(playerIds.map((profile_id) => ({ event_id: eventId, profile_id, invited_by: this.userId, status: 'invited' })), { onConflict: 'event_id,profile_id', ignoreDuplicates: true }), 'invite');
-    await this.load(true);
+    await this.refreshEvents();
   }
 
   async leaveEvent(eventId: string) {
     await this.must(this.db.from('event_members').delete().eq('event_id', eventId).eq('profile_id', this.userId), 'leave');
-    await this.load(true);
+    await this.refreshEvents();
   }
 
   async deleteEvent(eventId: string) {
     await this.must(this.db.from('events').delete().eq('id', eventId), 'delete event');
-    await this.load(true);
+    await this.refreshEvents();
   }
 
   async updateEvent(eventId: string, changes: { name?: string; format?: EventFormat }) {
@@ -1055,7 +1239,7 @@ export class SupabaseRepository implements Repository {
       ...(changes.name !== undefined ? { name: changes.name.trim() } : {}),
       ...(changes.format ? { format: changes.format } : {}),
     }).eq('id', eventId), 'update event');
-    await this.load(true);
+    await this.refreshEvents();
   }
 
   async updateEventRound(eventRoundId: string, changes: EventRoundChanges) {
@@ -1069,7 +1253,7 @@ export class SupabaseRepository implements Repository {
     await this.must(this.db.from('event_rounds').update(row).eq('id', eventRoundId), 'update event round');
     const eventId = this.snap?.eventRounds.find((r) => r.id === eventRoundId)?.eventId;
     if (changes.scheduledOn && eventId) await this.syncEventDates(eventId);
-    await this.load(true);
+    await this.refreshEvents();
   }
 
   async addEventRound(eventId: string, round: NewEventRound) {
@@ -1079,14 +1263,14 @@ export class SupabaseRepository implements Repository {
       scheduled_on: round.scheduledOn, tee_time: round.teeTime ?? null, holes: round.holes,
     }), 'add round');
     await this.syncEventDates(eventId);
-    await this.load(true);
+    await this.refreshEvents();
   }
 
   async deleteEventRound(eventRoundId: string) {
     const eventId = this.snap?.eventRounds.find((r) => r.id === eventRoundId)?.eventId;
     await this.must(this.db.from('event_rounds').delete().eq('id', eventRoundId), 'remove round');
     if (eventId) await this.syncEventDates(eventId);
-    await this.load(true);
+    await this.refreshEvents();
   }
 
   /** Keep an event's date range spanning its schedule (an empty schedule keeps the start date it has). */
@@ -1101,6 +1285,6 @@ export class SupabaseRepository implements Repository {
     if (pairs.length) {
       await this.must(this.db.from('event_matches').insert(pairs.map(([a, b]) => ({ event_round_id: eventRoundId, player_a: a, player_b: b }))), 'pairings');
     }
-    await this.load(true);
+    await this.refreshEvents();
   }
 }

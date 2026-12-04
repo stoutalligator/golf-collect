@@ -4,9 +4,10 @@
  * else. The database enforces the same gates; these just explain them instead of failing.
  */
 import { router } from 'expo-router';
-import { Image, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { artKeys, getArt } from '@/art';
+import { ArtImage } from '@/art/components';
 import { useAppData } from '@/state/app-data';
 import { colors, fonts, radius, themed } from '@/theme';
 
@@ -18,7 +19,7 @@ export function PremiumMark({ size = 17, style }: { size?: number; style?: Style
   const src = getArt(artKeys.premiumMark);
   return (
     <View style={[{ width: size, height: size }, style]} accessible accessibilityLabel="Premium">
-      {src ? <Image source={src} style={{ width: size, height: size }} resizeMode="contain" /> : <View style={[styles.fallback, { borderRadius: size / 2 }]} />}
+      {src ? <ArtImage source={src} style={{ width: size, height: size }} /> : <View style={[styles.fallback, { borderRadius: size / 2 }]} />}
     </View>
   );
 }

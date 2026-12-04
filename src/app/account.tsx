@@ -179,8 +179,19 @@ export default function Account() {
 
         {auth.offline ? null : (
           <Card style={styles.card}>
+            <Text style={styles.section}>Email</Text>
+            <View style={{ gap: 6 }}>
+              <Text style={styles.label}>Sign-in email</Text>
+              <View style={[styles.inputWrap, styles.readOnly]} accessible accessibilityLabel={`Sign-in email, ${auth.email ?? ''}`}>
+                <Text style={styles.readOnlyText} numberOfLines={1}>{auth.email}</Text>
+              </View>
+            </View>
+          </Card>
+        )}
+
+        {auth.offline ? null : (
+          <Card style={styles.card}>
             <Text style={styles.section}>Password</Text>
-            <Text style={styles.hint}>Signed in as {auth.email}</Text>
             <Field label="New password" value={password} onChange={setPassword} placeholder="At least 6 characters" secure onSubmit={changePassword} />
             {pwMessage ? <Text style={[styles.message, pwMessage.kind === 'error' && styles.error]} accessibilityLiveRegion="polite">{pwMessage.text}</Text> : null}
             <Button variant="secondary" label={pwBusy ? 'Updating…' : 'Change password'} onPress={changePassword} disabled={password.length < 6 || pwBusy} />
@@ -227,6 +238,8 @@ const styles = themed(() => StyleSheet.create({
   card: { padding: space.lg, gap: space.lg },
   section: { fontFamily: fonts.display, fontSize: 20, color: colors.fairway },
   label: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.ink },
+  readOnly: { opacity: 0.75 },
+  readOnlyText: { flex: 1, fontFamily: fonts.body, fontSize: 16, color: colors.inkMuted },
   inputWrap: { flexDirection: 'row', alignItems: 'center', height: 50, borderRadius: radius.md, backgroundColor: colors.paper, paddingHorizontal: space.md },
   prefix: { fontFamily: fonts.bodySemibold, fontSize: 16, color: colors.inkMuted, marginRight: 2 },
   input: { flex: 1, height: 50, fontFamily: fonts.body, fontSize: 16, color: colors.ink, outlineStyle: 'none' } as never,

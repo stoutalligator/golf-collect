@@ -4,12 +4,13 @@
  * segments, text in ink tokens (never the series color), selective labels, touch-to-inspect on line charts.
  */
 import { useState, type ReactNode } from 'react';
-import { Image, StyleSheet, Text, View, type GestureResponderEvent, type ImageSourcePropType, type LayoutChangeEvent } from 'react-native';
+import { StyleSheet, Text, View, type GestureResponderEvent, type ImageSourcePropType, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, Line, Path, Rect } from 'react-native-svg';
 
 import { Tap } from '@/components/motion';
 import { haptics } from '@/lib/haptics';
 import { getArt } from '@/art';
+import { ArtImage } from '@/art/components';
 import { chart, colors, currentScheme, fonts, radius, shadow, space, themed, type } from '@/theme';
 
 function useWidth(): [number, (e: LayoutChangeEvent) => void] {
@@ -512,7 +513,7 @@ function PaintedMap({ art, spots, zones, total, noun, summary, label }: { art: I
       <View onLayout={onLayout} style={[styles.painting, { height: height || 1 }]} accessibilityRole="image" accessibilityLabel={label}>
         {width > 0 ? (
           <>
-            <Image source={art} style={{ position: 'absolute', left: 0, top: 0, width, height }} resizeMode="cover" accessibilityIgnoresInvertColors />
+            <ArtImage source={art} fit="cover" style={{ position: 'absolute', left: 0, top: 0, width, height }} />
             {currentScheme() === 'dark' ? <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.paintingWash]} /> : null}
             {zones.map((z) => {
               const sp = spots[z.key];

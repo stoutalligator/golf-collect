@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
-import { Image, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { courseHeroKeys, firstArt, useArtRevision } from '@/art';
-import { RemoteArt } from '@/art/components';
+import { ArtImage, RemoteArt } from '@/art/components';
 import { hashString, Landscape } from '@/art/placeholders';
 import { Icon } from '@/components/icons';
 import { Tap } from '@/components/motion';
@@ -44,7 +44,7 @@ export function CourseThumb({ course, style }: { course?: { id: string; region: 
   return (
     <View style={[styles.thumb, style]}>
       {hit ? (
-        <Image source={hit.src} resizeMode="cover" style={{ position: 'absolute', width: `${zoom * 100}%`, height: `${zoom * 100}%`, left: `${ox}%`, top: `${oy}%` }} />
+        <ArtImage source={hit.src} fit="cover" style={{ position: 'absolute', width: `${zoom * 100}%`, height: `${zoom * 100}%`, left: `${ox}%`, top: `${oy}%` }} />
       ) : (
         <Landscape seed={course.region} />
       )}

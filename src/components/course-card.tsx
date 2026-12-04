@@ -5,11 +5,11 @@
  * Where everything goes is in src/art/cards.json; which variants exist is config in data/config/cards.ts.
  */
 import { useMemo, useState } from 'react';
-import { Animated as RNAnimated, Easing, Image, PanResponder, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Animated as RNAnimated, Easing, PanResponder, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { getArt } from '@/art';
 import cardsLayout from '@/art/cards.json';
-import { courseHeroKeys, SceneImage } from '@/art/components';
+import { ArtImage, courseHeroKeys, SceneImage } from '@/art/components';
 import { cardSet } from '@/data/config/cards';
 import { formatDate } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
@@ -109,7 +109,7 @@ export function CourseCard({ course, variant, setId = '2027', date, width = 300,
         style={place({ x: w.x - HERO_BLEED, y: w.y - HERO_BLEED, w: w.w + HERO_BLEED * 2, h: w.h + HERO_BLEED * 2 })}
       />
       {/* Explicit size, not absoluteFill: on web an absolutely-filled image keeps its natural size and gets cropped. */}
-      <Image source={frame} style={{ position: 'absolute', left: 0, top: 0, width, height }} resizeMode="stretch" />
+      <ArtImage source={frame} fit="fill" style={{ position: 'absolute', left: 0, top: 0, width, height }} />
       <FitText text={shortCourseName(course.name)} box={layout.name} k={k} font={layout.name.italic ? fonts.displayItalic : fonts.displayBold} color={layout.name.color} max={layout.name.max ?? 78} em={0.58} angle={layout.name.angle} />
       <FitText text={caption} box={layout.caption} k={k} font={fonts.bodySemibold} color={layout.caption.color} max={40} em={0.56} angle={layout.caption.angle} />
       {layout.year ? (
