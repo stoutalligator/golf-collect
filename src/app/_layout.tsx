@@ -75,10 +75,6 @@ function AppStack() {
   const data = useAppData();
   const { scheme } = useAppearance();
 
-  useEffect(() => {
-    if (auth.ready) SplashScreen.hideAsync();
-  }, [auth.ready]);
-
   // Signing out (or deleting the account) lands on sign-in. Without this the router falls back to another screen that
   // stays available signed out (privacy, terms).
   const wasSignedIn = useRef(auth.signedIn);
