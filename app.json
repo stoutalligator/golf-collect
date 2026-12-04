@@ -46,6 +46,16 @@
           "dark": {
             "backgroundColor": "#121915",
             "image": "./assets/images/splash-icon-dark.png"
+          },
+          "ios": {
+            "enableFullScreenImage_legacy": true,
+            "resizeMode": "cover",
+            "backgroundColor": "#B3C2D3",
+            "image": "./assets/images/splash-scene.png",
+            "dark": {
+              "backgroundColor": "#B3C2D3",
+              "image": "./assets/images/splash-scene.png"
+            }
           }
         }
       ],

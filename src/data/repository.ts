@@ -89,6 +89,8 @@ export type EventRoundChanges = Partial<Pick<EventRound, 'name' | 'scheduledOn' 
 export interface Repository {
   /** Cached after the first call; `force` refetches. */
   load(force?: boolean): Promise<AppSnapshot>;
+  /** Fetch the full course index in the background (after the first load). The snapshot from `load()` then includes it. Optional: local data has it already. */
+  loadReference?(): Promise<void>;
   /** Make sure full scorecards for these course ids are in the snapshot (no-op when already loaded). */
   loadCourses(ids: string[]): Promise<void>;
   /** Save a round you own, or one you're keeping score for (group scoring; `ownerId` is the friend).

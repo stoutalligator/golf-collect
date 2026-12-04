@@ -197,6 +197,8 @@ const toEventRound = (r: EventRoundRow): EventRound => ({
 });
 
 /** Strip characters that would break a PostgREST `or=` filter. */
+/** The phone's saved copy of the course index, so search and Courses work at once on later launches. */
+const INDEX_KEY = 'gk.courseIndex';
 const safeQuery = (q: string) => q.replace(/[^\p{L}\p{N} _.'-]/gu, '').trim().slice(0, 40);
 
 type OutboxOp =
@@ -207,6 +209,8 @@ export class SupabaseRepository implements Repository {
   private snap: AppSnapshot | null = null;
   /** Course index + sim courses: shared reference data, fetched once per app session. */
   private static reference: { index: CourseSummary[]; simCourses: SimCourse[] } | null = null;
+  /** True once this run has fetched the full course index (the phone's saved copy may be older). */
+  private static indexFresh = false;
   /** Full scorecards fetched so far (shared across users in this session). */
   private static fullCourses = new Map<string, Course>();
   /** round id → the owner's round_players id (needed to write hole scores). */
@@ -243,9 +247,31 @@ export class SupabaseRepository implements Repository {
     return data;
   }
 
-  /** Lightweight index of every course (paged; PostgREST returns at most 1000 rows per request). */
+  /**
+   * What the first load needs of the reference data: sim courses and the list of uploaded heroes (both small), plus
+   * whatever course index this phone kept from last time. The full index is slow, so it loads afterwards
+   * (`loadReference`) and never holds up the home screen.
+   */
   private async referenceData() {
     if (SupabaseRepository.reference) return SupabaseRepository.reference;
+    const [sims, art, cached] = await Promise.all([
+      this.must(this.db.from('sim_courses').select('id, name, platform, holes'), 'sim courses'),
+      // Which courses have uploaded heroes (Storage). Optional: without it the app uses what it shipped with.
+      this.db.from('course_art').select('course_id, kind, version, path, thumb_path'),
+      AsyncStorage.getItem(INDEX_KEY).then((raw) => (raw ? (JSON.parse(raw) as CourseSummary[]) : [])).catch(() => [] as CourseSummary[]),
+    ]);
+    if (!art.error && art.data) setCourseArt(art.data as CourseArtRow[]);
+    SupabaseRepository.reference = {
+      index: cached,
+      simCourses: (sims as { id: string; name: string; platform: string | null; holes: SimCourse['holes'] }[])
+        .map((s) => ({ id: s.id, name: s.name, platform: s.platform ?? undefined, holes: s.holes })),
+    };
+    return SupabaseRepository.reference;
+  }
+
+  /** Background: the full course index (paged; PostgREST returns at most 1000 rows per request) and the hole-map list. */
+  async loadReference(): Promise<void> {
+    if (SupabaseRepository.indexFresh) return;
     const index: CourseSummary[] = [];
     for (let from = 0; ; from += 1000) {
       const page = (await this.must(
@@ -255,19 +281,15 @@ export class SupabaseRepository implements Repository {
       index.push(...page.map(toSummary));
       if (page.length < 1000) break;
     }
-    const sims = await this.must(this.db.from('sim_courses').select('id, name, platform, holes'), 'sim courses');
-    // Which courses have uploaded heroes (Storage). Optional: without it the app uses what it shipped with.
-    const art = await this.db.from('course_art').select('course_id, kind, version, path, thumb_path');
-    if (!art.error && art.data) setCourseArt(art.data as CourseArtRow[]);
     // Which courses have hole maps (Storage); the files themselves download when opened.
     const maps = await this.db.from('hole_maps').select('course_id, path');
     if (!maps.error && maps.data) setHoleMaps(maps.data as HoleMapRow[]);
-    SupabaseRepository.reference = {
-      index: index.sort((a, b) => a.name.localeCompare(b.name)),
-      simCourses: (sims as { id: string; name: string; platform: string | null; holes: SimCourse['holes'] }[])
-        .map((s) => ({ id: s.id, name: s.name, platform: s.platform ?? undefined, holes: s.holes })),
-    };
-    return SupabaseRepository.reference;
+    index.sort((a, b) => a.name.localeCompare(b.name));
+    const ref = await this.referenceData();
+    ref.index = index;
+    SupabaseRepository.indexFresh = true;
+    AsyncStorage.setItem(INDEX_KEY, JSON.stringify(index)).catch(() => {});
+    this.patch({ courseIndex: index });
   }
 
   /** Fetch full scorecards (holes, tees, sources) for any of these ids not cached yet. */
@@ -299,7 +321,7 @@ export class SupabaseRepository implements Repository {
     if (this.snap && !force) return this.snap;
     await this.readOutbox();
     const me = this.userId;
-    const [ref, friendships, roundRows, wish, reactions, comments, eventRows, memberRows, eventRoundRows, matchRows, entitlement] = await Promise.all([
+    const [ref, friendships, roundRows, wish, reactions, comments, eventRows, memberRows, eventRoundRows, matchRows, entitlement, sideMatches, cards] = await Promise.all([
       this.referenceData(),
       this.must(this.db.from('friendships').select('requester_id, addressee_id, status'), 'friendships'),
       this.must(
@@ -318,6 +340,8 @@ export class SupabaseRepository implements Repository {
       this.must(this.db.from('event_matches').select('id, event_round_id, player_a, player_b'), 'event matches'),
       // Your Premium: the entitlement (with its end date) is the truth; profiles.is_premium is the public mark.
       this.db.from('entitlements').select('premium, source, expires_at').eq('profile_id', me).maybeSingle(),
+      this.loadSideMatches(),
+      this.loadCards(),
     ]);
     const events = (eventRows as EventRow[]).map(toEvent);
     const eventMembers = (memberRows as MemberRow[]).map((m) => ({ eventId: m.event_id, playerId: m.profile_id, role: m.role, status: m.status }));
@@ -337,7 +361,15 @@ export class SupabaseRepository implements Repository {
     });
     const taggedIds = [...rounds.flatMap((r) => r.playerIds), ...eventMembers.map((m) => m.playerId), ...events.map((e) => e.organizerId)];
     const ids = [...new Set([me, ...friendIds, ...incomingIds, ...outgoingIds, ...taggedIds])];
-    const profiles = (await this.must(this.db.from('profiles').select('*').in('id', ids), 'profiles')) as ProfileRow[];
+    // Profiles and full scorecards don't depend on each other, so they load together.
+    const wishlist = (wish as { course_id: string }[]).map((w) => w.course_id);
+    const simIds = new Set(ref.simCourses.map((c) => c.id));
+    const [profileRows] = await Promise.all([
+      this.must(this.db.from('profiles').select('*').in('id', ids), 'profiles'),
+      // Full scorecards only for courses that stats, feed and collections need right away.
+      this.fetchCourses([...rounds.filter((r) => !simIds.has(r.courseId)).map((r) => r.courseId), ...wishlist, ...eventRounds.map((r) => r.courseId)]),
+    ]);
+    const profiles = profileRows as ProfileRow[];
     const byId = new Map(profiles.map((p) => [p.id, toPlayer(p, me)]));
     const mine = byId.get(me);
     if (!mine) throw new Error('Your profile is missing. Try signing out and in again.');
@@ -354,11 +386,6 @@ export class SupabaseRepository implements Repository {
     for (const c of comments as { id: string; round_id: string; user_id: string; body: string; created_at: string }[]) {
       (social.comments[c.round_id] ??= []).push({ id: c.id, playerId: c.user_id, text: c.body, at: c.created_at });
     }
-
-    const wishlist = (wish as { course_id: string }[]).map((w) => w.course_id);
-    // Full scorecards only for courses that stats, feed and collections need right away.
-    const simIds = new Set(ref.simCourses.map((c) => c.id));
-    await this.fetchCourses([...rounds.filter((r) => !simIds.has(r.courseId)).map((r) => r.courseId), ...wishlist, ...eventRounds.map((r) => r.courseId)]);
 
     const pick = (list: string[]) => list.map((id) => byId.get(id)).filter((p): p is Player => !!p);
     this.snap = {
@@ -377,9 +404,9 @@ export class SupabaseRepository implements Repository {
       eventMembers,
       eventRounds,
       eventMatches,
-      sideMatches: await this.loadSideMatches(),
+      sideMatches,
       premiumStatus: premium,
-      cards: await this.loadCards(),
+      cards,
     };
     this.reapplyOutbox();
     if (this.outbox.length) void this.flushOutbox();

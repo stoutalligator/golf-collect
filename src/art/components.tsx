@@ -26,8 +26,8 @@ export function RemoteArt({ hit, size = 'full', style }: { hit: ArtHit; size?: '
       placeholder={hit.placeholder as number | undefined}
       placeholderContentFit="cover"
       contentFit="cover"
-      cachePolicy="disk"
-      transition={200}
+      cachePolicy="memory-disk"
+      transition={120}
       style={style}
     />
   );
@@ -46,7 +46,7 @@ export function SceneImage({ artKeys: keys, seed, style, onReady }: { artKeys?: 
   }, [waits, onReady]);
   return (
     <View style={[{ overflow: 'hidden' }, style]}>
-      {!hit ? <Landscape seed={seed} /> : hit.remote ? <RemoteArt hit={hit} style={fill} /> : <Image source={hit.src} style={fill} resizeMode="cover" onLoad={onReady} />}
+      {!hit ? <Landscape seed={seed} /> : hit.remote ? <RemoteArt hit={hit} style={fill} /> : <ExpoImage source={hit.src as ImageSource} style={fill} contentFit="cover" cachePolicy="memory-disk" transition={0} onLoad={onReady} />}
     </View>
   );
 }

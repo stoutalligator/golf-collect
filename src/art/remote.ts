@@ -92,9 +92,20 @@ export function useArtRevision(): number {
  * Download these courses' heroes ahead of time (home course, recent rounds, saved and scheduled courses), so the
  * course you're standing on is there without signal. Thumbnails always; the full size only for the first few.
  */
-export function prefetchCourseArt(courseIds: string[], fullFor = 5) {
+export function prefetchCourseArt(courseIds: string[], fullFor = 5): Promise<unknown> {
   const list = [...new Set(courseIds)].map((id) => heroes.get(id)).filter((h): h is RemoteHero => !!h);
-  if (!list.length) return;
+  if (!list.length) return Promise.resolve();
   const urls = [...list.map((h) => h.thumbUri), ...list.slice(0, fullFor).map((h) => h.uri)];
-  Image.prefetch(urls, 'disk').catch(() => {});
+  return Image.prefetch(urls, 'memory-disk').catch(() => {});
+}
+
+/**
+ * The heroes the first screen will draw (thumbnails and the first full size), decoded into memory. The splash waits for
+ * this, at most `maxMs`, so images are there when the screen appears and nothing swaps in afterwards.
+ */
+export function warmCourseArt(courseIds: string[], maxMs = 1500): Promise<void> {
+  return Promise.race([
+    prefetchCourseArt(courseIds, 2).then(() => undefined),
+    new Promise<void>((resolve) => setTimeout(resolve, maxMs)),
+  ]);
 }

@@ -5,6 +5,7 @@ import { Animated, Platform, StyleSheet, Text, View } from 'react-native';
 
 import { Mark, SceneImage } from '@/art/components';
 import { artKeys, getArt, homeHeroKeys } from '@/art';
+import { warmCourseArt } from '@/art/remote';
 import artSettings from '@/art/settings.json';
 import { Button } from '@/components/ui';
 import { useAppData } from '@/state/app-data';
@@ -35,6 +36,7 @@ export function LaunchOverlay() {
   const [retrying, setRetrying] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [done, setDone] = useState(false);
+  const [artReady, setArtReady] = useState(false);
   // One animated value for the overlay's lifetime (state initializer: created once, no ref read during render).
   const [opacity] = useState(() => new Animated.Value(1));
 
@@ -69,7 +71,15 @@ export function LaunchOverlay() {
   const empty = !data.rounds.length && !data.courseIndex.length;
   // The load finished with an error and there's nothing on the phone to show.
   const failed = loaded && auth.signedIn && !!data.error && empty;
-  const canLeave = minDone && loaded && !failed;
+  // Once the data is in, the splash waits (briefly) for the home screen's course photos, so they're on screen at once.
+  useEffect(() => {
+    if (!loaded || failed || artReady) return;
+    let live = true;
+    const ids = [data.me.homeCourseId, ...data.rounds.slice(0, 8).map((r) => r.courseId), ...data.wishlist.slice(0, 4)].filter((x): x is string => !!x);
+    warmCourseArt(ids).then(() => { if (live) setArtReady(true); });
+    return () => { live = false; };
+  }, [loaded, failed, artReady, data.rounds, data.wishlist, data.me.homeCourseId]);
+  const canLeave = minDone && loaded && !failed && (artReady || !auth.signedIn);
 
   useEffect(() => {
     if (hold || !canLeave) return;

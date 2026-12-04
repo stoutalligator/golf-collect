@@ -195,6 +195,8 @@ function createOverrideFiles(courses) {
         .replaceAll('{{COURSE_NAME}}', c.name)
         .replace('{{COURSE_FACTS}}', `*${c.city}, ${c.state} · ${c.access}. Course id \`${c.id}\`.*`)
         .replace('SHORT_NAME: {{SHORT_NAME}}', `SHORT_NAME: ${shortName(c.name)}`);
+    // Art may be PNG or WebP (the converted set is WebP); an existing file's extension wins.
+    const extOf = (base) => ['webp', 'png'].find((e) => existsSync(join(root, `assets/art/${base}.${e}`))) ?? 'png';
     const before = text;
     const add = (path, sec) => { if (!text.includes(path)) text = text.trimEnd() + '\n' + sec; };
     // A course hero may be any image type, and once uploaded (`npm run art:upload`) it isn't in assets/art at all:
@@ -205,7 +207,7 @@ function createOverrideFiles(courses) {
       add(p, heroSection(c, p));
     }
     if (o.scorecardEngraving) {
-      const p = `assets/art/courses/${c.id}/scorecard-engraving.png`;
+      const p = `assets/art/courses/${c.id}/scorecard-engraving.${extOf(`courses/${c.id}/scorecard-engraving`)}`;
       add(p, section('Scorecard engraving', p, '1200×400 PNG, transparent', ['{{ENGRAVED}}', 'A panoramic engraving of {{SCENE}}, low horizon, wide format, isolated on a transparent background.']));
     }
     const set = collectiblesFor(c, cfg);
@@ -215,7 +217,7 @@ function createOverrideFiles(courses) {
         console.warn(`⚠ ${c.id}: art override for unknown collectible "${id}"`);
         continue;
       }
-      const p = `assets/art/courses/${c.id}/collectibles/${id}.png`;
+      const p = `assets/art/courses/${c.id}/collectibles/${id}.${extOf(`courses/${c.id}/collectibles/${id}`)}`;
       add(p, section(`${def.name} (complete one-off ${def.kind.replace('-', ' ')})`, p, '1024×1024 PNG, transparent; the full finished item (no layers added by the app)', ['{{PAINTERLY}}', KIND_PROMPTS[def.kind], '{{OBJECT}}']));
     }
     if (text !== before) {

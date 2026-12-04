@@ -74,6 +74,8 @@ export interface FeedPost {
 
 export interface AppData extends AppSnapshot {
   ready: boolean;
+  /** The course list (search, Courses tab) is loaded. It fills in just after the home data, so screens that need it show a loader until then. */
+  indexReady: boolean;
   /** Set when the last load failed (e.g. offline). */
   error: string | null;
   /** True when running on bundled sample data instead of Supabase. */
@@ -193,21 +195,31 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   }, [auth.userId]);
   const [snap, setSnap] = useState<AppSnapshot>(EMPTY);
   const [ready, setReady] = useState(false);
+  const [indexLoaded, setIndexLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const loadedAt = useRef(0);
+  // The full course list loads after the home data so it never holds up the splash.
+  const loadIndex = useCallback((r: Repository, isCurrent: () => boolean = () => true) => {
+    if (!r.loadReference) { setIndexLoaded(true); return; }
+    r.loadReference()
+      .then(() => r.load())
+      .then((s) => { if (isCurrent()) { setSnap(s); setIndexLoaded(true); } })
+      .catch(() => {});
+  }, []);
   const reload = useCallback(async (force = false) => {
     if (!repo) return;
     try {
       setSnap(await repo.load(force));
       loadedAt.current = Date.now();
       setError(null);
+      loadIndex(repo);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setReady(true);
     }
-  }, [repo]);
+  }, [repo, loadIndex]);
 
   // New user (sign in / out): start from empty and load their data.
   const [loadedFor, setLoadedFor] = useState<Repository | null>(null);
@@ -215,6 +227,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     setLoadedFor(repo);
     setSnap(EMPTY);
     setReady(false);
+    setIndexLoaded(false);
   }
   // First load for this user. If the user changes (sign out / in) before it finishes, its result is dropped so one
   // account's data never lands on another's screen.
@@ -227,11 +240,12 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         setSnap(s);
         loadedAt.current = Date.now();
         setError(null);
+        loadIndex(repo, () => current);
       })
       .catch((e) => { if (current) setError(e instanceof Error ? e.message : String(e)); })
       .finally(() => { if (current) setReady(true); });
     return () => { current = false; };
-  }, [repo]);
+  }, [repo, loadIndex]);
 
   // Outbox status for the "Offline · will sync" indicator; when uploads finish, pick up the server's copy.
   const [sync, setSync] = useState<SyncStatus>({ pending: 0, failing: false, rejected: [] });
@@ -482,6 +496,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     ...snap,
     ...derived,
     ready,
+    indexReady: indexLoaded || snap.courseIndex.length > 0,
     error,
     offline: auth.offline,
     premium: !!snap.me.premium,
@@ -543,7 +558,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     updateEventRound: async (id, changes) => { await repo!.updateEventRound(id, changes); await reload(); },
     addEventRound: async (id, round) => { await repo!.addEventRound(id, round); await reload(); },
     deleteEventRound: async (id) => { await repo!.deleteEventRound(id); await reload(); },
-  }), [snap, derived, ready, error, auth.offline, repo, reload, sync]);
+  }), [snap, derived, ready, indexLoaded, error, auth.offline, repo, reload, sync]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
@@ -569,5 +584,5 @@ export function useCourse(id: string | undefined): { course: Course | undefined;
     requested.current = id;
     data.loadCourses([id]).catch(() => setFailed(id));
   }, [id, course, known, data]);
-  return { course, loading: !!id && !course && known && failed !== id, missing: !!id && data.ready && !known };
+  return { course, loading: !!id && !course && known && failed !== id, missing: !!id && data.ready && data.indexReady && !known };
 }
