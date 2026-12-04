@@ -2,6 +2,8 @@ import { useMemo } from 'react';
 
 import type { CollectibleDef, ItemState } from '@/domain/collection';
 import type { CollectibleItem, Course, Tier } from '@/domain/types';
+import { formatDate } from '@/lib/format';
+import { TIERS } from '@/data/config/game';
 
 import { useAppData, type PlayerData } from './app-data';
 
@@ -12,6 +14,8 @@ export interface ShelfEntry {
   /** Course ball-marker tier (only drawn on ball markers). */
   tier: Tier | undefined;
   played: boolean;
+  /** Your completed rounds at this course. */
+  rounds: number;
 }
 
 export interface Shelf {
@@ -22,6 +26,8 @@ export interface Shelf {
   earned: ShelfEntry[];
   /** Not yet earned: courses you've played first, then closest to done. */
   locked: ShelfEntry[];
+  /** The piece to show on the tile: the newest earned one, else the first still to earn. */
+  featured: ShelfEntry | undefined;
   /** What this player can earn (Premium pieces don't count for free players). */
   total: number;
   /** Every piece on this shelf is Premium and this player doesn't have it (shown as a teaser). */
@@ -46,20 +52,34 @@ export function useShelves(pd: PlayerData): Shelf[] {
     const entries: ShelfEntry[] = courses.flatMap((course) => {
       const col = pd.collections.get(course.id);
       if (!col || !(col.played || (pd.player.isMe && wishlist.includes(course.id)))) return [];
-      return col.items.map((state) => ({ course, def: state.def, state, tier: col.tier?.tier, played: col.played }));
+      return col.items.map((state) => ({ course, def: state.def, state, tier: col.tier?.tier, played: col.played, rounds: col.rounds }));
     });
     const progress = (e: ShelfEntry) => (e.state.progress ? e.state.progress.current / e.state.progress.target : 0);
     return SHELF_ORDER.map(({ kind, title, hint }) => {
       const mine = entries.filter((e) => e.def.kind === kind);
+      const earned = mine.filter((e) => e.state.earned).sort((a, b) => (b.state.earnedOn ?? '').localeCompare(a.state.earnedOn ?? ''));
+      const locked = mine.filter((e) => !e.state.earned).sort((a, b) => Number(b.played) - Number(a.played) || progress(b) - progress(a) || a.course.name.localeCompare(b.course.name));
       return {
         kind,
         title,
         hint,
-        earned: mine.filter((e) => e.state.earned).sort((a, b) => (b.state.earnedOn ?? '').localeCompare(a.state.earnedOn ?? '')),
-        locked: mine.filter((e) => !e.state.earned).sort((a, b) => Number(b.played) - Number(a.played) || progress(b) - progress(a) || a.course.name.localeCompare(b.course.name)),
+        earned,
+        locked,
+        featured: earned[0] ?? locked.find((e) => !e.state.locked),
         total: mine.filter((e) => !e.state.locked).length,
         premiumLocked: mine.length > 0 && mine.every((e) => e.state.locked),
       };
     });
   }, [courses, wishlist, pd]);
+}
+
+/** The line under a piece's course name on the tile list: unlocked date, progress, or how many times you missed it. */
+export function entryLine(e: ShelfEntry, kind: string, rounds: number): { text: string; locked: boolean } {
+  if (e.state.earned) {
+    const tier = kind === 'ball-marker' && e.tier ? `${TIERS.find((x) => x.tier === e.tier)?.name ?? ''} · ` : '';
+    return { text: `${tier}Unlocked ${e.state.earnedOn ? formatDate(e.state.earnedOn) : ''}`, locked: false };
+  }
+  if (!e.played) return { text: e.def.howToEarn, locked: true };
+  if (e.state.progress) return { text: `${e.state.progress.current} of ${e.state.progress.target} rounds`, locked: true };
+  return { text: `Missed ${rounds} ${rounds === 1 ? 'time' : 'times'}`, locked: true };
 }

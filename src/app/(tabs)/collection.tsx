@@ -1,18 +1,17 @@
 import { router } from 'expo-router';
-import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { Badge, Collectible } from '@/art/components';
+import { Icon } from '@/components/icons';
 import { Animated, CountUp, enterItem, Tap } from '@/components/motion';
-import { LockMark, ProgressBar, SectionHeader, SheetScreen } from '@/components/ui';
-import { TIERS } from '@/data/config/game';
-import type { CollectibleItem } from '@/domain/types';
+import { LockMark, ProgressBar, SheetScreen } from '@/components/ui';
+import type { AchievementState } from '@/domain/achievements';
 import { shortCourseName } from '@/lib/names';
 import { useAppData } from '@/state/app-data';
-import { useShelves, type ShelfEntry } from '@/state/collection-view';
+import { useShelves, type Shelf } from '@/state/collection-view';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 
-/** Trophy Room: one shelf per collectible type plus a badge shelf; each opens its full case. */
+/** Trophy Room: a tile per collectible type and one for badges. Each shows its newest piece and the count; tapping opens it. */
 export default function Collection() {
   const data = useAppData();
   const shelves = useShelves(data.meData);
@@ -26,9 +25,10 @@ export default function Collection() {
     <SheetScreen title="Trophy Room">
       <Animated.View entering={enterItem(0)} style={styles.summary}>
         <View style={styles.summaryTop}>
+          <Text style={styles.summaryLabel}>Your collection</Text>
           <Text style={styles.summaryValue}>
             <CountUp value={owned} style={styles.summaryValue} />
-            <Text style={styles.summaryOf}> of {total} collected</Text>
+            <Text style={styles.summaryOf}> / {total}</Text>
           </Text>
         </View>
         <ProgressBar value={owned} max={total} />
@@ -37,79 +37,89 @@ export default function Collection() {
         </Text>
       </Animated.View>
 
-      {shelves.map((s, i) => (
-        <Animated.View key={s.kind} entering={enterItem(i + 1)}>
-          <Shelf
-            title={s.title}
-            count={s.premiumLocked ? 'Premium' : `${s.earned.length}/${s.total}`}
-            onOpen={() => router.push(`/collection/${s.kind}`)}
-            empty={s.earned.length === 0 ? s.hint : undefined}>
-            {s.earned.map((e) => <ShelfItem key={`${e.course.id}-${e.def.id}`} entry={e} kind={s.kind} />)}
-            {s.locked.slice(0, Math.max(1, 3 - s.earned.length)).map((e) => <ShelfItem key={`${e.course.id}-${e.def.id}`} entry={e} kind={s.kind} locked />)}
-          </Shelf>
+      <View style={styles.grid}>
+        {shelves.map((s, i) => (
+          <Animated.View key={s.kind} entering={enterItem(i + 1)} style={styles.tileWrap}>
+            <Tile shelf={s} />
+          </Animated.View>
+        ))}
+        <Animated.View entering={enterItem(shelves.length + 1)} style={styles.tileWide}>
+          <BadgeTile earned={badgesEarned} total={badges.length} />
         </Animated.View>
-      ))}
-
-      <Animated.View entering={enterItem(shelves.length + 1)}>
-        <Shelf title="Badges" count={`${badgesEarned.length}/${badges.length}`} onOpen={() => router.push('/achievements')}>
-          {badgesEarned.map((b) => (
-            <Tap key={b.def.id} onPress={() => router.push(`/achievement/${b.def.id}`)} scaleTo={0.94} accessibilityRole="button" accessibilityLabel={b.def.name} style={styles.item}>
-              <Badge id={b.def.id} name={b.def.name} sim={b.def.track === 'sim'} tier={b.tier} size={84} />
-              <Text style={styles.itemName} numberOfLines={1}>{b.def.name}</Text>
-            </Tap>
-          ))}
-        </Shelf>
-      </Animated.View>
+      </View>
     </SheetScreen>
   );
 }
 
-/** A section with a horizontal row of items standing on a soft ledge (no card around it). */
-function Shelf({ title, count, onOpen, empty, children }: { title: string; count: string; onOpen: () => void; empty?: string; children: ReactNode }) {
+/** One tile: the newest piece of this type (or a dimmed placeholder), the name, and how many you have. */
+function Tile({ shelf }: { shelf: Shelf }) {
+  const f = shelf.featured;
+  const count = shelf.premiumLocked ? 'Premium' : `${shelf.earned.length} / ${shelf.total}`;
   return (
-    <View style={styles.shelf}>
-      <SectionHeader title={title} count={count} action="View all" onAction={onOpen} />
-      <View>
-        <View style={styles.ledge} />
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.shelfRow} style={styles.shelfScroll}>
-          {children}
-        </ScrollView>
+    <Tap onPress={() => router.push(`/collection/${shelf.kind}`)} scaleTo={0.96} accessibilityRole="button" accessibilityLabel={`${shelf.title}, ${count}`} style={styles.tile}>
+      <View style={styles.tileArt}>
+        {f ? (
+          <Collectible
+            courseId={f.course.id}
+            region={f.course.region}
+            kind={shelf.kind}
+            id={f.def.id}
+            tier={f.state.earned ? f.tier : undefined}
+            label={shortCourseName(f.course.name)}
+            size={120}
+            dim={!f.state.earned}
+          />
+        ) : null}
+        {!f ? <LockMark size={44} /> : null}
+        {f && !f.state.earned ? <View style={styles.lock}><LockMark /></View> : null}
       </View>
-      {empty ? <Text style={styles.shelfEmpty}>{empty}</Text> : null}
-    </View>
+      <View style={styles.tileFoot}>
+        <View style={styles.tileText}>
+          <Text style={styles.tileTitle}>{shelf.title}</Text>
+          <Text style={styles.tileCount}>{count}</Text>
+        </View>
+        <Icon name="chevron-right" size={18} color={colors.ink} strokeWidth={2} />
+      </View>
+    </Tap>
   );
 }
 
-function ShelfItem({ entry, kind, locked }: { entry: ShelfEntry; kind: CollectibleItem; locked?: boolean }) {
-  const { course, def, tier } = entry;
-  const short = shortCourseName(course.name);
-  const tierName = kind === 'ball-marker' && tier ? TIERS.find((t) => t.tier === tier)?.name : undefined;
+/** Badges, full width: the newest badge you've earned, the count, and the list behind it. */
+function BadgeTile({ earned, total }: { earned: AchievementState[]; total: number }) {
+  const latest = earned[0];
   return (
-    <Tap onPress={() => router.push(`/collectible/${course.id}/${def.id}`)} scaleTo={0.94} accessibilityRole="button" accessibilityLabel={`${short} ${def.name}${tierName ? `, ${tierName}` : ''}${locked ? ', not yet earned' : ''}`} style={styles.item}>
-      <View>
-        <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind={kind} id={def.id} tier={tier} label={short} size={84} dim={locked} />
-        {locked ? <View style={styles.lock}><LockMark /></View> : null}
+    <Tap onPress={() => router.push('/achievements')} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={`Badges, ${earned.length} of ${total}`} style={styles.wide}>
+      <View style={styles.wideArt}>
+        {latest ? <Badge id={latest.def.id} name={latest.def.name} sim={latest.def.track === 'sim'} tier={latest.tier} size={96} /> : null}
       </View>
-      <Text style={[styles.itemName, locked && { color: colors.inkMuted }]} numberOfLines={2}>{short}</Text>
-      {tierName && !locked ? <Text style={styles.itemTier}>{tierName}</Text> : null}
+      <View style={styles.tileText}>
+        <Text style={styles.tileTitle}>Badges</Text>
+        <Text style={styles.tileCount}>{earned.length} / {total}</Text>
+        {latest ? <Text style={styles.tileSub} numberOfLines={1}>Latest: {latest.def.name}</Text> : null}
+      </View>
+      <Icon name="chevron-right" size={18} color={colors.ink} strokeWidth={2} />
     </Tap>
   );
 }
 
 const styles = themed(() => StyleSheet.create({
   summary: { backgroundColor: colors.creamLight, borderRadius: radius.xl, padding: space.lg, gap: space.sm, ...shadow.card },
-  summaryTop: { flexDirection: 'row', alignItems: 'baseline' },
-  summaryValue: { fontFamily: fonts.displayBold, fontSize: 36, lineHeight: 42, color: colors.fairway },
-  summaryOf: { fontFamily: fonts.body, fontSize: 16, color: colors.inkMuted },
-  summaryLine: { ...type.caption, fontSize: 13, color: colors.inkMuted },
-  shelf: { gap: space.md },
-  shelfScroll: { marginHorizontal: -space.lg },
-  shelfRow: { gap: space.md, paddingHorizontal: space.lg, paddingTop: space.xs, paddingBottom: space.xs },
-  // The ledge the items stand on: under the bottom of the 84-pt art (row padding 4), names sit below it.
-  ledge: { position: 'absolute', left: 0, right: 0, top: 78, height: 12, borderRadius: radius.sm, backgroundColor: colors.paper },
-  shelfEmpty: { ...type.caption, fontSize: 13, color: colors.inkMuted },
-  item: { width: 92, alignItems: 'center', gap: 2 },
-  itemName: { fontFamily: fonts.bodyMedium, fontSize: 12, lineHeight: 15, color: colors.ink, textAlign: 'center', marginTop: 10 },
-  itemTier: { ...type.caption, fontSize: 11, color: colors.inkMuted },
-  lock: { position: 'absolute', right: 2, bottom: 2 },
+  summaryTop: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
+  summaryValue: { fontFamily: fonts.displayBold, fontSize: 30, lineHeight: 36, color: colors.fairway },
+  summaryOf: { fontFamily: fonts.body, fontSize: 18, color: colors.inkMuted },
+  summaryLabel: { fontFamily: fonts.display, fontSize: 20, color: colors.fairway },
+  summaryLine: { ...type.caption, fontSize: 13, color: colors.inkMuted, textAlign: 'center' },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: space.md },
+  tileWrap: { width: '48%' },
+  tileWide: { width: '100%' },
+  tile: { backgroundColor: colors.creamLight, borderRadius: radius.xl, padding: space.md, gap: space.sm, ...shadow.card },
+  tileArt: { height: 130, alignItems: 'center', justifyContent: 'center' },
+  lock: { position: 'absolute', right: 0, bottom: 0 },
+  tileFoot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  tileText: { flex: 1, gap: 2 },
+  tileTitle: { fontFamily: fonts.display, fontSize: 18, color: colors.fairway },
+  tileCount: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.inkMuted },
+  tileSub: { ...type.caption, fontSize: 13, color: colors.inkMuted },
+  wide: { flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: colors.creamLight, borderRadius: radius.xl, padding: space.md, ...shadow.card },
+  wideArt: { width: 110, height: 110, alignItems: 'center', justifyContent: 'center' },
 }));
