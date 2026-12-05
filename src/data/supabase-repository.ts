@@ -548,7 +548,18 @@ export class SupabaseRepository implements Repository {
     this.reapplyOutbox();
     if (this.outbox.length) void this.flushOutbox();
     // Which courses have hole maps (Storage): not needed for the first screen, so it loads in the background.
-    void this.db.from('hole_maps').select('course_id, path').then(({ data, error }) => { if (!error && data) setHoleMaps(data as HoleMapRow[]); });
+    // Read in pages: the API returns at most 1000 rows a request, and a cut-off list would hide every map past it
+    // (setHoleMaps replaces the list). Only a complete read is applied.
+    void (async () => {
+      const rows: HoleMapRow[] = [];
+      for (let from = 0; ; from += 1000) {
+        const { data, error } = await this.db.from('hole_maps').select('course_id, path').order('course_id').range(from, from + 999);
+        if (error || !data) return;
+        rows.push(...(data as HoleMapRow[]));
+        if (data.length < 1000) break;
+      }
+      setHoleMaps(rows);
+    })().catch(() => {});
     // Heroes you're likely to need soon, so they show even with no signal on the course.
     const active = rounds.filter((r) => r.status === 'active').map((r) => r.courseId);
     prefetchHoleMaps([...active, mine.homeCourseId ?? '', ...eventRounds.map((r) => r.courseId)]);
