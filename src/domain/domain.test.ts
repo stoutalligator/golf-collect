@@ -8,6 +8,7 @@ import { evaluateAchievements, lockPremiumBadges, tierLine } from './achievement
 import { collectiblesFor, courseCollection, courseTier, pickedFor, COLLECTIBLE_STYLES, collectibleStyle, pitchMarkerStyle } from './collection';
 import { careerStats, deriveGir, summarizeRound } from './stats';
 import type { Course, HoleScore, Round } from './types';
+import { parseShowcase, SHOWCASE_MAX, showcaseCardIds, toggleShowcase } from './showcase';
 
 const courses = seed.courses as Course[];
 const keney = courses.find((c) => c.id === 'keney-park')!;
@@ -419,5 +420,34 @@ describe('collectibleStyle', () => {
   });
   it('gives other kinds the classic look', () => {
     expect(collectibleStyle('ball-marker', 'keney-park')).toBe('classic');
+  });
+});
+
+describe('profile showcase', () => {
+  const marker = { t: 'item', course: 'keney-park', item: 'ball-marker', tier: 'gold' } as const;
+
+  it('keeps well-formed entries in order and drops the rest', () => {
+    const out = parseShowcase([marker, { t: 'badge', id: 'break-90', tier: 'nope' }, { t: 'card', id: 'abc' }, { t: 'wat' }, null, 5, { t: 'item', course: '', item: 'x' }]);
+    expect(out).toEqual([marker, { t: 'badge', id: 'break-90' }, { t: 'card', id: 'abc' }]);
+    expect(parseShowcase('nope')).toEqual([]);
+  });
+
+  it('removes duplicates (a collectible is its course + item, whatever the tier) and caps the list', () => {
+    expect(parseShowcase([marker, { ...marker, tier: 'silver' }])).toHaveLength(1);
+    const many = Array.from({ length: 10 }, (_, i) => ({ t: 'badge', id: `b${i}` }));
+    expect(parseShowcase(many)).toHaveLength(SHOWCASE_MAX);
+  });
+
+  it('toggles an entry in and out, and refuses a seventh', () => {
+    let list = toggleShowcase([], marker);
+    expect(list).toEqual([marker]);
+    expect(toggleShowcase(list, marker)).toEqual([]);
+    for (let i = 0; i < SHOWCASE_MAX; i++) list = toggleShowcase(list, { t: 'badge', id: `b${i}` });
+    expect(list).toHaveLength(SHOWCASE_MAX);
+    expect(toggleShowcase(list, { t: 'card', id: 'x' })).toBe(list);
+  });
+
+  it('lists the card ids to look up', () => {
+    expect(showcaseCardIds([marker, { t: 'card', id: 'a' }, { t: 'card', id: 'b' }])).toEqual(['a', 'b']);
   });
 });

@@ -111,6 +111,7 @@ function AppStack() {
         <Stack.Screen name="collectible/[courseId]/[item]" />
         <Stack.Screen name="collection/[kind]" />
         <Stack.Screen name="cards" />
+        <Stack.Screen name="showcase" />
         <Stack.Screen name="achievements" />
         <Stack.Screen name="achievement/[id]" />
         <Stack.Screen name="profile" />

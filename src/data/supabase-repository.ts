@@ -23,13 +23,14 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { AppSnapshot, CourseReport, EventRoundChanges, NewEvent, NewEventRound, PremiumStatus, ProfileChanges, Repository, SyncNotice, SyncStatus } from './repository';
 import type { SideMatch } from '@/domain/sideMatch';
 import type { CourseCard } from '@/domain/cards';
+import { parseShowcase } from '@/domain/showcase';
 
 // ── Row shapes (only the columns we read) ───────────────────────────────────
 
 type ProfileRow = {
   id: string; username: string | null; display_name: string; tagline: string | null; avatar_url: string | null;
   home_state: string | null; home_course_id: string | null; created_at: string; is_premium?: boolean;
-  home_hero?: string | null;
+  home_hero?: string | null; showcase?: unknown;
 };
 type HoleScoreRow = {
   hole_number: number; strokes: number; putts: number | null; fairway: FairwayResult | null; green?: GreenResult | null; gir: boolean | null;
@@ -63,6 +64,7 @@ function toPlayer(p: ProfileRow, me: string): Player {
     avatarUrl: p.avatar_url ?? undefined,
     premium: p.is_premium || undefined,
     homeHero: p.home_hero ?? undefined,
+    showcase: parseShowcase(p.showcase),
     memberSince: p.created_at.slice(0, 10),
     isMe: p.id === me,
   };
@@ -803,6 +805,14 @@ export class SupabaseRepository implements Repository {
     return all;
   }
 
+  /** Opened cards by id: your own, and friends' cards they've put in their showcase (the database only returns those). */
+  async showcaseCards(ids: string[]): Promise<CourseCard[]> {
+    if (!ids.length) return [];
+    const { data, error } = await this.db.from('course_cards').select('*').in('id', ids.slice(0, 60));
+    if (error) throw new Error(error.message);
+    return ((data ?? []) as CardRow[]).map(toCard);
+  }
+
   async openCard(id: string) {
     const at = new Date().toISOString();
     await this.must(this.db.from('course_cards').update({ opened_at: at }).eq('id', id), 'open pack');
@@ -1048,6 +1058,7 @@ export class SupabaseRepository implements Repository {
       row.home_state = changes.homeCourseId ? SupabaseRepository.known.get(changes.homeCourseId)?.state ?? null : null;
     }
     if (changes.homeHero !== undefined) row.home_hero = changes.homeHero;
+    if (changes.showcase !== undefined) row.showcase = parseShowcase(changes.showcase);
     const { error } = await this.db.from('profiles').update(row).eq('id', this.userId);
     if (error) {
       if (error.code === '23505' || /username/.test(error.message) && /duplicate|unique/i.test(error.message)) throw new Error('That username is taken.');

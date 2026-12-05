@@ -8,6 +8,7 @@ import { Badge, Collectible, SceneImage } from '@/art/components';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import type { IconName } from '@/components/icons';
 import { RoundRow } from '@/components/round-card';
+import { ShowcaseGrid } from '@/components/showcase';
 import { Avatar } from '@/components/social';
 import { NameMark } from '@/components/premium';
 import { Group, IconButton, ListRow, SectionHeader, StatStrip, usePullToRefresh } from '@/components/ui';
@@ -86,7 +87,12 @@ export function ProfileView({ pd, headerRight, children }: { pd: PlayerData; hea
           {children}
 
           <View style={{ gap: space.md }}>
-            <SectionHeader title="Trophy Case" action={isMe ? 'Trophy Room' : undefined} onAction={isMe ? () => router.navigate('/collection') : undefined} />
+            <SectionHeader title="Trophy Case" action={isMe ? 'Choose' : undefined} onAction={isMe ? () => router.push('/showcase') : undefined} />
+            {p.showcase?.length ? (
+              <View style={styles.case}>
+                <ShowcaseGrid items={p.showcase} />
+              </View>
+            ) : (
             <View style={styles.case}>
               <View style={styles.caseRow}>
                 {markers.length ? markers.map(({ c, col }) => (
@@ -109,6 +115,7 @@ export function ProfileView({ pd, headerRight, children }: { pd: PlayerData; hea
                 </>
               ) : null}
             </View>
+            )}
           </View>
 
           <View style={{ gap: space.md }}>

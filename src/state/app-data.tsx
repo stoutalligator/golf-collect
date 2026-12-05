@@ -95,6 +95,8 @@ export interface AppData extends AppSnapshot {
   cards: CourseCard[];
   /** Ask the server for the cards your finished rounds have earned; returns all your cards afterwards. */
   claimCards(): Promise<CourseCard[]>;
+  /** Opened trading cards by id that you may see: friends' showcased cards (the server filters), and your own. */
+  showcaseCards(ids: string[]): Promise<CourseCard[]>;
   /** Mark a card's pack opened. */
   openCard(id: string): Promise<void>;
   /** Preview checkout (no payment yet): Premium for a month or a year; and ending it again. */
@@ -610,6 +612,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     premium: !!snap.me.premium,
     premiumStatus: snap.premiumStatus ?? { active: !!snap.me.premium },
     cards: snap.cards ?? [],
+    showcaseCards: (ids) => repo!.showcaseCards(ids),
     claimCards: async () => { const all = await repo!.claimCards(); setSnap((s) => ({ ...s, cards: all })); return all; },
     openCard: async (id) => { await repo!.openCard(id); setSnap((s) => ({ ...s, cards: (s.cards ?? []).map((c) => (c.id === id ? { ...c, openedAt: c.openedAt ?? new Date().toISOString() } : c)) })); },
     claimPremium: async (plan) => { const until = await repo!.claimPremium(plan); await reload(); return until; },

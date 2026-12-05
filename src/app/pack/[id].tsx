@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CourseCard } from '@/components/course-card';
+import { useShowcaseCards } from '@/components/showcase';
 import { PackReveal } from '@/components/pack-reveal';
 import { Tap } from '@/components/motion';
 import { cardSet } from '@/data/config/cards';
@@ -22,7 +23,9 @@ export default function PackScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
   const data = useAppData();
-  const card = data.cards.find((c) => c.id === id);
+  // Yours, or a friend's card they've put in their showcase (the server only lets you read those).
+  const showcased = useShowcaseCards(id ? [{ t: 'card', id }] : []);
+  const card = data.cards.find((c) => c.id === id) ?? (id ? showcased.get(id) : undefined);
   const { course } = useCourse(card?.courseId);
   const [opened, setOpened] = useState(false);
   const wasOpen = !!card?.openedAt;

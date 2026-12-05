@@ -9,6 +9,7 @@ import { generateSocial } from './sample/social';
 import seed from './seed/courses.ct.json';
 import type { SideMatch } from '@/domain/sideMatch';
 import type { CourseCard } from '@/domain/cards';
+import type { ShowcaseItem } from '@/domain/showcase';
 
 /** Everything the app reads. `SupabaseRepository` (signed in) and `LocalRepository` (offline demo) both produce it. */
 export interface AppSnapshot {
@@ -125,6 +126,8 @@ export interface Repository {
   refreshGroup(groupKey: string): Promise<AppSnapshot>;
   /** Ask the server which trading cards your finished rounds have earned; returns all your cards afterwards (throws when offline). */
   claimCards(): Promise<CourseCard[]>;
+  /** Opened trading cards by id that you're allowed to see: friends' cards they've put in their showcase (and your own). */
+  showcaseCards(ids: string[]): Promise<CourseCard[]>;
   /** Mark a card's pack opened (so its reveal plays once, on any phone). */
   openCard(id: string): Promise<void>;
   /** Add or change a group's side match (while a round in the group is in progress). */
@@ -180,6 +183,8 @@ export interface ProfileChanges {
   homeCourseId?: string | null;
   /** Premium look: the course painting for Home and the profile header (null = the seasonal one). */
   homeHero?: string | null;
+  /** What to show off on your profile (at most 6; empty = let the profile pick). */
+  showcase?: ShowcaseItem[];
 }
 
 export const COURSE_DATA_ATTRIBUTION = seed._attribution;
@@ -329,6 +334,7 @@ export class LocalRepository implements Repository {
 
   // Trading cards need an account (the draw is made on the server).
   async claimCards(): Promise<CourseCard[]> { return []; }
+  async showcaseCards(): Promise<CourseCard[]> { return []; }
 
   async openCard() {}
 

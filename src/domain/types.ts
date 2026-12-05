@@ -1,3 +1,5 @@
+import type { ShowcaseItem } from './showcase';
+
 /**
  * Core domain types. Pure data, no React. Persisted shapes are kept
  * backend-agnostic so a remote repository can replace local storage later.
@@ -136,6 +138,8 @@ export interface Player {
   premium?: boolean;
   /** Premium look (applied only while they have Premium): the course whose painting is on their Home and profile header. */
   homeHero?: string;
+  /** What they've chosen to show off on their profile (in order); empty = the profile picks for them. */
+  showcase?: ShowcaseItem[];
 }
 
 // ── Collection ─────────────────────────────────────────────────────────────
