@@ -1,0 +1,461 @@
+{
+  "generated": "2026-12-05",
+  "state": "WV",
+  "excluded": [
+    {
+      "ogapiId": "d67c0137-fe56-4e72-87d7-dfb30a50eedb",
+      "name": "Highland Springs Golf Course",
+      "city": "Wellsburg",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "f84d34f3-e7c7-4951-8b00-da9f92881612",
+      "name": "The Ashford Short Course",
+      "city": "White Sulphur Springs",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "name": "Lakeview Golf Resort Lakeview Course",
+      "city": "Morgantown",
+      "holes": 18,
+      "reason": "duplicate of lakeview-golf-resort-and-spa-lakeview-course (same card and 0.46 mi apart, \"Lakeview Golf Resort and Spa Lakeview Course\" ≈ \"Lakeview Golf Resort Lakeview Course\")"
+    },
+    {
+      "name": "Oglebay Resort Crispin Golf Course",
+      "city": "Wheeling",
+      "holes": 18,
+      "reason": "duplicate of oglebay-resort-crispin-course (same card and 0.15 mi apart, \"Oglebay Resort Crispin Course\" ≈ \"Oglebay Resort Crispin Golf Course\")"
+    },
+    {
+      "name": "Speidel Jones Golf Course",
+      "city": "Wheeling",
+      "holes": 18,
+      "reason": "duplicate of oglebay-resort-jones-golf-course-speidel-course (same card and 0.13 mi apart, \"Oglebay Resort (Jones Golf Course Speidel Course)\" ≈ \"Speidel Jones Golf Course\")"
+    },
+    {
+      "name": "Speidel Palmer Golf Course",
+      "city": "Wheeling",
+      "holes": 18,
+      "reason": "duplicate of oglebay-resort-palmer-golf-course-speidel-course (same card and 0.39 mi apart, \"Oglebay Resort (Palmer Golf Course Speidel Course)\" ≈ \"Speidel Palmer Golf Course\")"
+    },
+    {
+      "name": "Raven Golf Course",
+      "city": "Slaty Fork",
+      "holes": 18,
+      "reason": "duplicate of snowshoe-mountain-raven-golf-club-course (same card and 0.30 mi apart, \"Raven Golf Course\" ≈ \"Snowshoe Mountain (Raven Golf Club Course)\")"
+    },
+    {
+      "name": "Greenbrier Old White Course",
+      "city": "White Sulphur Springs",
+      "holes": 18,
+      "reason": "duplicate of the-greenbrier-the-old-white-tpc (same card and 0.41 mi apart, \"Greenbrier Old White Course\" ≈ \"The Greenbrier - The Old White TPC\")"
+    },
+    {
+      "name": "Twin Falls Resort State Park Golf Course",
+      "city": "Saulsville",
+      "holes": 18,
+      "reason": "duplicate of twin-falls-state-park (same card and 0.34 mi apart, \"Twin Falls Resort State Park Golf Course\" ≈ \"Twin Falls State Park\")"
+    },
+    {
+      "ogapiId": "6954b4b7-7d80-45a9-8557-6e097cdd32fd",
+      "name": "Deerfield Country Club Golf Course",
+      "city": "Weston",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "dfe91b28-9344-4db9-b5c1-5200f44e6f6f",
+      "name": "Pleasant Valley Country Club",
+      "city": "Weirton",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "06cd7025-2044-49e6-a017-830aa2415e00",
+      "name": "Putt-Putt Golf",
+      "city": "Weston",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "9fcc2d85-c540-48ee-9bcb-46dd1ba3f6f5",
+      "name": "Barbour Country Club Golf Course",
+      "city": "Philippi",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "6935ab20-3ab5-4b8c-b16b-22d08656f33e",
+      "name": "Glenville Golf Club",
+      "city": "Glenville",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "8be8d7cc-93c5-4692-ad24-e81f627c670a",
+      "name": "Nicholas Memorial Golf Course",
+      "city": "Summersville",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "6df00c6c-6619-481d-ae34-8cf4e4feb56e",
+      "name": "Par 3 Golf At Sandy Bottom Park",
+      "city": "Bridgewater",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "645f3134-02ab-4c98-bf72-42e47bce92f5",
+      "name": "Apple Valley Country Club Golf Course",
+      "city": "White Hall",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "b16b9f65-0fe2-4f12-94b6-9ad3f6f203b1",
+      "name": "Green Hills Country Club",
+      "city": "Fairmont",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "8f640b7b-a5ee-440a-9dd0-bc4082fee949",
+      "name": "Big Bend Golf Course",
+      "city": "Tornado",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "e662bfbe-9128-41b6-8858-37b1e6a615ca",
+      "name": "Brier Patch Golf Links",
+      "city": "Beckley",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "c011a9c6-8d3e-4885-9101-18fb8dc12338",
+      "name": "Pipestem Resort State Park Championship Course",
+      "city": "Pipestem",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "c371b59b-66e9-4ce2-83df-0bc4bcf185d6",
+      "name": "Route 56 Golf Course",
+      "city": "Nuzums",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "32a9fd64-35fe-451f-b9b1-c6488dcfb309",
+      "name": "Canaan Valley Resort Golf Club",
+      "city": "Davis",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "a5e82c0e-f805-4660-aac2-7010f00b6de3",
+      "name": "Pikewood National Golf Club",
+      "city": "Morgantown",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "c4364921-496a-4d33-bba9-2c90755a8e36",
+      "name": "Riveria Country Club Golf Course",
+      "city": "Cox Landing",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "941b54f4-871b-4923-96b6-168db6daef3d",
+      "name": "The Resort at Glade Springs Woodhaven Course",
+      "city": "Glade Springs",
+      "holes": 18,
+      "reason": "hole data has 23 holes"
+    },
+    {
+      "ogapiId": "b1b326c8-30e3-4a73-85e5-3fef1157439b",
+      "name": "Cherry Hill Country Club",
+      "city": "Richwood",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "4800a5b6-161e-4604-aeb2-25b6d9f8d219",
+      "name": "Elks Golf Course",
+      "city": "Glenmore",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "6a2f09e8-f246-4f74-bfbe-f1d58107e79d",
+      "name": "Greenbrier Hills Golf Club",
+      "city": "Rainelle",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "97276230-9821-451b-b329-2a0253217503",
+      "name": "Hawks Nest State Park Golf Course",
+      "city": "Gauley Bridge",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "64e34f07-b2f3-4f42-8c20-173be6cc33be",
+      "name": "Hide A Way Golf Course",
+      "city": "Country Club",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "f86f38b0-01a9-4808-9d1e-58c5b7e5fb86",
+      "name": "Holly Meadows Golf Course",
+      "city": "Parsons",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "d85cb229-bef6-44a2-831d-e0d481c81e61",
+      "name": "Logan Country Club Golf Course",
+      "city": "Chapmanville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "9d5ca6dc-c99a-4651-8893-18780426ae5b",
+      "name": "Mill Creek Country Club Golf Course",
+      "city": "Burlington",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "07f7b6bc-a6b3-49f5-b2e0-a9b0680725d4",
+      "name": "Paradise Lake Golf Course",
+      "city": "Morgantown",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "cbe0e076-30b4-43d9-b0ae-a8b97f4bca03",
+      "name": "Polish Pines Country Club Golf Course",
+      "city": "Keyser",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "e3b18aa3-8d19-4268-b6bb-586250de2687",
+      "name": "Riverbend Golf Club at EvUnBreth",
+      "city": "Buckhannon",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "3b15b915-4b77-449a-bd37-99f48cf62165",
+      "name": "Stonebridge Golf Club",
+      "city": "Martinsburg",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "b0b14d2b-a186-4575-a3fc-cd047a64cf5d",
+      "name": "Sunny Croft Country Club",
+      "city": "Clarksburg",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "bd9483df-50b2-468c-9fe6-af9e63108c30",
+      "name": "White Oak Country Club",
+      "city": "Oak Hill",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "cb6b7d20-a3eb-42b5-ac57-7f28f5a6011b",
+      "name": "Sistersville Country Club Golf Course",
+      "city": "Sistersville",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "ca2bef12-2bbc-44ce-be1d-9ae2caae223d",
+      "name": "North Bend Golf Course",
+      "city": "Harrisville",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "7e1daa0a-4c63-4d57-8269-f0b130d95637",
+      "name": "Willow Wood Country Club",
+      "city": "Wiggins",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "f8e14bbd-8e46-4728-9e60-bd88e6151717",
+      "name": "Wheeling Park Minature Golf",
+      "city": "Wheeling",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "01d13086-f50d-457f-98dc-4cae3471ed0e",
+      "name": "Historic Black Knight Municipal Park",
+      "city": "Beckley",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "657133e3-663c-4216-9cfe-3d9adf33bcdd",
+      "name": "Pocahontas Country Club",
+      "city": "Marlinton",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "f65ef6a8-86dc-4fc3-aa3d-d267cd3696c6",
+      "name": "Princeton Elks Golf Course",
+      "city": "Princeton",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "13c7796b-5afa-4d62-ac53-5b81980600e8",
+      "name": "Bluefield Elks Country Club",
+      "city": "Bluefield",
+      "holes": 9,
+      "reason": "implausible total par 44"
+    },
+    {
+      "ogapiId": "af9d6991-fa9f-4ac1-b772-2600cddab8ab",
+      "name": "Mountaineer Woodview Golf Course",
+      "city": "New Cumberland",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "5b2f74db-9f2c-40c5-97ef-537dc4bfb857",
+      "name": "Riverview Country Club",
+      "city": "Madison",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "87acacc6-9827-4c93-8299-23192bd58687",
+      "name": "Mountaineer Golf Country Club",
+      "city": "Morgantown",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "2172fbf4-c57a-4cec-8fad-ea0fe038d85a",
+      "name": "Alpine Lake Resort",
+      "city": "Terra Alta",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "2b579823-b27b-4386-bb0a-d4c13fb0f4d5",
+      "name": "Bel Meadow Country Club",
+      "city": "Craigmoor",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "fff3a650-48df-47bb-ba53-8ae3bce60954",
+      "name": "Oglebay Resort Speidel Golf Club Par 3 Course",
+      "city": "Wheeling",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "3d308f82-1444-449f-aa41-2d0d0c06ea08",
+      "name": "Rocky Gap Casino Resort",
+      "city": "Flintstone",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "bee82e48-d657-4852-b48f-15bb7f545827",
+      "name": "Saddlebrook Resort Oak Cypress",
+      "city": "Wesley Chapel",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "38145569-5599-4d13-b48f-5f5c53d7266e",
+      "name": "The Frog At The Georgian",
+      "city": "Villa Rica",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "4ffaf342-c5c5-4b41-8abc-7092f5d3dafe",
+      "name": "Lewisburg Elks Country Club",
+      "city": "Lewisburg",
+      "holes": 18,
+      "reason": "implausible total par 88"
+    },
+    {
+      "ogapiId": "2893023b-5889-4ac2-9c97-6aca3b965680",
+      "name": "Greenbrier Greenbrier Course",
+      "city": "White Sulphur Springs",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "07ff5d68-ca34-4e27-824e-3ba40c3e81e6",
+      "name": "Oglebay Resort Par 3 Course",
+      "city": "Wheeling",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "ed750728-167f-4b38-b4bc-ecd7ca4d2e0e",
+      "name": "Woodbrier Golf Course",
+      "city": "Martinsburg",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "4f71fb7f-527d-4774-9c87-fbffb15510db",
+      "name": "Hidden Valley Country Club",
+      "city": "Point Pleasant",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "a69aaea4-2f84-4943-bb9b-45af13983f3e",
+      "name": "Black Wolf Links",
+      "city": "Gary",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "223b6550-c2b0-4501-b29e-b822edc1d948",
+      "name": "Cress Creek Country Club Golf Course",
+      "city": "Shepherdstown",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "af2a98af-d0b8-440b-9a85-47fea6c0bbca",
+      "name": "Grandview Country Club Golf Course",
+      "city": "Daniels",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "ab42cd97-2048-411d-8eab-28badeec29c3",
+      "name": "Cacapon Resort State Park",
+      "city": "Berkeley Springs",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Municipal\""
+    }
+  ]
+}

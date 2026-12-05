@@ -46,6 +46,12 @@
   "detail": "hole lines don't match the scorecard (#16 118 vs 188)",
   "checked": "2026-12-05"
  },
+ "a-j-jolly-golf-course": {
+  "name": "A. J. Jolly Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "abac-forest-lakes-golf-club-course": {
   "name": "Abac (Forest Lakes Golf Club Course)",
   "state": "ga",
@@ -307,6 +313,20 @@
   "name": "Anderson Creek Golf Club",
   "state": "nc",
   "map": true,
+  "checked": "2026-12-05"
+ },
+ "andover-golf-country-club": {
+  "name": "Andover Golf & Country Club",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "andrew-johnson-golf-club": {
+  "name": "Andrew Johnson Golf Club",
+  "state": "tn",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#8 122 vs 189)",
   "checked": "2026-12-05"
  },
  "androscoggin-valley-country-club": {
@@ -761,6 +781,19 @@
   "detail": "hole lines don't match the scorecard (#11 126 vs 237)",
   "checked": "2026-12-04"
  },
+ "audubon-country-club": {
+  "name": "Audubon Country Club",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
+ "audubon-the-links-course": {
+  "name": "Audubon (The Links Course)",
+  "state": "tn",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 6",
+  "checked": "2026-12-05"
+ },
  "augusta-country-club": {
   "name": "Augusta Country Club",
   "state": "me",
@@ -950,6 +983,13 @@
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "barren-river-lake-state-park-golf-course": {
+  "name": "Barren River Lake State Park Golf Course",
+  "state": "ky",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#2 126 vs 201)",
+  "checked": "2026-12-05"
  },
  "barren-view-golf-course": {
   "name": "Barren View Golf Course",
@@ -1174,6 +1214,12 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "bear-trace-at-cumberland-mountain-state-park": {
+  "name": "Bear Trace at Cumberland Mountain State Park",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "bear-trap-dunes-golf-club-black-bear-grizzly-course": {
   "name": "Bear Trap Dunes Golf Club Black Bear Grizzly Course",
   "state": "de",
@@ -1250,6 +1296,12 @@
   "detail": "hole lines don't match the scorecard (#12 147 vs 472; #14 400 vs 165; #16 379 vs 233; #17 159 vs 420; #3 401 vs 162; #5 157 vs 410; #7 186 vs 423; #8 408 vs 180)",
   "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
   "checked": "2026-12-04"
+ },
+ "beaver-creek-country-club-halls-crossroads": {
+  "name": "Beaver Creek Country Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "beaver-creek-golf-course": {
   "name": "Beaver Creek Golf Course",
@@ -1440,11 +1492,23 @@
   "detail": "holes with more than one line: 16",
   "checked": "2026-12-04"
  },
+ "belle-meade": {
+  "name": "Belle Meade",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "belle-meade-country-club": {
   "name": "Belle Meade Country Club",
   "state": "ga",
   "reason": "some holes missing",
   "detail": "holes without a line: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-05"
+ },
+ "bellefonte-country-club": {
+  "name": "Bellefonte Country Club",
+  "state": "ky",
+  "map": true,
   "checked": "2026-12-05"
  },
  "bellewood-golf-club": {
@@ -1490,6 +1554,19 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "ben-hawes-state-park-ben-hawes-course": {
+  "name": "Ben Hawes State Park (Ben Hawes Course)",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
+ "ben-hawes-state-park-par-3-course": {
+  "name": "Ben Hawes State Park (Par 3 Course)",
+  "state": "ky",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#1 358 vs 97; #2 424 vs 119; #4 389 vs 173; #5 464 vs 150; #7 344 vs 112; #8 357 vs 111; #9 360 vs 109)",
+  "checked": "2026-12-05"
+ },
  "bensalem-township-country-club": {
   "name": "Bensalem Township Country Club",
   "state": "pa",
@@ -1501,6 +1578,13 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-01"
+ },
+ "bent-creek-golf-course": {
+  "name": "Bent Creek Golf Course",
+  "state": "tn",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#11 223 vs 362)",
+  "checked": "2026-12-05"
  },
  "bent-tree-country-club": {
   "name": "Bent Tree Country Club",
@@ -1604,6 +1688,12 @@
   "detail": "holes without a line: 14",
   "checked": "2026-12-05"
  },
+ "berry-hills-country-club": {
+  "name": "Berry Hills Country Club",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "bethel-inn-country-club": {
   "name": "Bethel Inn Country Club",
   "state": "me",
@@ -1679,6 +1769,13 @@
   "map": true,
   "checked": "2026-12-03"
  },
+ "beverly-park-junior-golf-course": {
+  "name": "Beverly Park Junior Golf Course",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "bey-lea-golf-course": {
   "name": "Bey Lea Golf Course",
   "state": "nj",
@@ -1724,6 +1821,13 @@
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "big-spring-country-club": {
+  "name": "Big Spring Country Club",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "bill-flynns-windham-country-club": {
   "name": "Bill Flynns Windham Country Club",
@@ -1805,6 +1909,13 @@
   "state": "ct",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "black-creek-club": {
+  "name": "Black Creek Club",
+  "state": "tn",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "black-creek-golf-club": {
   "name": "Black Creek Golf Club",
@@ -1932,6 +2043,13 @@
   "state": "ma",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "bloch-memorial-golf-course": {
+  "name": "Bloch Memorial Golf Course",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "blowing-rock-country-club": {
   "name": "Blowing Rock Country Club",
@@ -2156,6 +2274,20 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "boone-links-golf-course": {
+  "name": "Boone Links Golf Course",
+  "state": "ky",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-05"
+ },
+ "boone-s-trace-national-golf-club": {
+  "name": "Boone's Trace National Golf Club",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "boonsboro-country-club": {
   "name": "Boonsboro Country Club",
   "state": "va",
@@ -2321,6 +2453,12 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "brainerd-golf-course": {
+  "name": "Brainerd Golf Course",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "braintree-municipal-golf-course": {
   "name": "Braintree Municipal Golf Course",
   "state": "ma",
@@ -2372,12 +2510,26 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "breckinridge-county-community-center": {
+  "name": "Breckinridge County Community Center",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "brentwood-country-club": {
   "name": "Brentwood Country Club",
   "state": "ny",
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#5 92 vs 149)",
   "checked": "2026-12-04"
+ },
+ "brentwood-country-club-brentwood": {
+  "name": "Brentwood Country Club",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "brentwood-golf-club-and-banquet-center": {
   "name": "Brentwood Golf Club and Banquet Center",
@@ -2494,9 +2646,21 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "bridge-haven-golf-club": {
+  "name": "Bridge Haven Golf Club",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "bridgemill-athletic-club": {
   "name": "Bridgemill Athletic Club",
   "state": "ga",
+  "map": true,
+  "checked": "2026-12-05"
+ },
+ "bridgeport-country-club": {
+  "name": "Bridgeport Country Club",
+  "state": "wv",
   "map": true,
   "checked": "2026-12-05"
  },
@@ -2524,6 +2688,27 @@
   "state": "nj",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "bright-leaf-golf-resort-eighteen-hole-course": {
+  "name": "Bright Leaf Golf Resort (Eighteen Hole Course)",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "bright-leaf-golf-resort-nine-hole-course": {
+  "name": "Bright Leaf Golf Resort (Nine Hole Course)",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "bright-leaf-golf-resort-par-3-course": {
+  "name": "Bright Leaf Golf Resort (Par 3 Course)",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "bright-meadows-golf-course-championship": {
   "name": "Bright Meadows Golf Course Championship",
@@ -2590,6 +2775,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "brooke-hills-park-golf-course": {
+  "name": "Brooke Hills Park Golf Course",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "brookfield-country-club": {
   "name": "Brookfield Country Club",
   "state": "ny",
@@ -2640,6 +2832,13 @@
   "state": "va",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "brown-acres-golf-course": {
+  "name": "Brown Acres Golf Course",
+  "state": "tn",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 7, 8, 9, 10, 18",
+  "checked": "2026-12-05"
  },
  "browns-mill-golf-course": {
   "name": "Browns Mill Golf Course",
@@ -2715,6 +2914,12 @@
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "buckhannon-country-club-golf-course": {
+  "name": "Buckhannon Country Club Golf Course",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "buckmeadow-golf-club": {
   "name": "Buckmeadow Golf Club",
@@ -3038,6 +3243,12 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "campbellsville-country-club": {
+  "name": "Campbellsville Country Club",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "camroden-golf-course": {
   "name": "Camroden Golf Course",
   "state": "ny",
@@ -3093,6 +3304,13 @@
   "state": "sc",
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "canewood-golf-course": {
+  "name": "Canewood Golf Course",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
  "canoe-brook-country-club-north-course": {
@@ -3212,6 +3430,13 @@
   "state": "ga",
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "capon-springs-golf-course": {
+  "name": "Capon Springs Golf Course",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
  "captain-s-cove-golf-and-yacht-club": {
@@ -3502,6 +3727,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "cato-park": {
+  "name": "Cato Park",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "catskill-golf-club": {
   "name": "Catskill Golf Club",
   "state": "ny",
@@ -3581,6 +3813,13 @@
   "reason": "some holes missing",
   "detail": "holes without a line: 2",
   "checked": "2026-12-04"
+ },
+ "cedar-crest-golf-club": {
+  "name": "Cedar Crest Golf Club",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "cedar-glen-golf-club": {
   "name": "Cedar Glen Golf Club",
@@ -3760,6 +3999,13 @@
   "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
   "checked": "2026-12-04"
  },
+ "centennial-golf-course": {
+  "name": "Centennial Golf Course",
+  "state": "tn",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 9",
+  "checked": "2026-12-05"
+ },
  "centerpointe-country-club": {
   "name": "Centerpointe Country Club",
   "state": "ny",
@@ -3842,6 +4088,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "champions-run-golf-course": {
+  "name": "Champions Run Golf Course",
+  "state": "tn",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#8 431 vs 260)",
+  "checked": "2026-12-05"
+ },
  "champlain-country-club": {
   "name": "Champlain Country Club",
   "state": "vt",
@@ -3919,6 +4172,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "charlie-vettner-golf-course": {
+  "name": "Charlie Vettner Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "charlie-yates-golf-course": {
   "name": "Charlie Yates Golf Course",
   "state": "ga",
@@ -3974,6 +4233,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "chatata-valley-golf-club": {
+  "name": "Chatata Valley Golf Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "chateau-elan-golf-club": {
   "name": "Chateau Elan Golf Club",
   "state": "ga",
@@ -4024,6 +4289,13 @@
   "name": "Chattahoochee Golf Club",
   "state": "ga",
   "map": true,
+  "checked": "2026-12-05"
+ },
+ "chattanooga-golf-country-club": {
+  "name": "Chattanooga Golf Country Club",
+  "state": "tn",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
  "chattooga-golf-club": {
@@ -4106,6 +4378,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "cherokee-country-club": {
+  "name": "Cherokee Country Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "cherokee-national-golf-course": {
   "name": "Cherokee National Golf Course",
   "state": "sc",
@@ -4150,6 +4428,12 @@
   "state": "sc",
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#2 392 vs 143; #4 143 vs 365; #8 218 vs 363; #10 264 vs 410; #12 344 vs 190; #14 178 vs 289; #15 363 vs 186; #16 236 vs 521; #17 148 vs 461)",
+  "checked": "2026-12-05"
+ },
+ "cherry-blossom-golf-club": {
+  "name": "Cherry Blossom Golf Club",
+  "state": "ky",
+  "map": true,
   "checked": "2026-12-05"
  },
  "cherry-creek-golf-the-links-course": {
@@ -4249,6 +4533,12 @@
   "state": "md",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "chickasaw-country-club": {
+  "name": "Chickasaw Country Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "chickasaw-point-golf-course": {
   "name": "Chickasaw Point Golf Course",
@@ -4353,6 +4643,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "cincinnati-country-club": {
+  "name": "Cincinnati Country Club",
+  "state": "wv",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "circlestone-country-club": {
   "name": "Circlestone Country Club",
   "state": "ga",
@@ -4364,6 +4661,13 @@
   "name": "City Club Marietta",
   "state": "ga",
   "map": true,
+  "checked": "2026-12-05"
+ },
+ "city-of-florence-golf-course": {
+  "name": "City of Florence Golf Course",
+  "state": "ky",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#2 279 vs 162; #3 108 vs 205; #5 77 vs 220; #6 87 vs 170; #9 286 vs 179)",
   "checked": "2026-12-05"
  },
  "city-of-portsmouth-bide-a-wee-golf-course": {
@@ -4384,6 +4688,19 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "clarksburg-country-club": {
+  "name": "Clarksburg Country Club",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "clarksville-country-club": {
+  "name": "Clarksville Country Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "clayton-country-club": {
   "name": "Clayton Country Club",
   "state": "ny",
@@ -4396,11 +4713,25 @@
   "map": true,
   "checked": "2026-12-01"
  },
+ "clear-creek-golf-center": {
+  "name": "Clear Creek Golf Center",
+  "state": "ky",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-05"
+ },
  "clear-creek-golf-club": {
   "name": "Clear Creek Golf Club",
   "state": "va",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "clear-fork-valley-country-club": {
+  "name": "Clear Fork Valley Country Club",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "clearbrook-golf-course": {
   "name": "Clearbrook Golf Course",
@@ -4467,6 +4798,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "clinchview-golf-club": {
+  "name": "Clinchview Golf Club",
+  "state": "tn",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#12 285 vs 473)",
+  "checked": "2026-12-05"
+ },
  "clinton-country-club": {
   "name": "Clinton Country Club",
   "state": "ct",
@@ -4525,6 +4863,13 @@
   "state": "md",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "coal-ridge-golf-course": {
+  "name": "Coal Ridge Golf Course",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "coastal-carolina-university-general-james-hackler-golf-course": {
   "name": "Coastal Carolina University (General James Hackler Golf Course)",
@@ -4632,6 +4977,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "cole-park-golf-course": {
+  "name": "Cole Park Golf Course",
+  "state": "tn",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#15 105 vs 181; #17 90 vs 140; #2 293 vs 456; #7 124 vs 201)",
+  "checked": "2026-12-05"
+ },
  "college-hill-golf-course": {
   "name": "College Hill Golf Course",
   "state": "ny",
@@ -4675,6 +5027,12 @@
  "colonial-country-club": {
   "name": "Colonial Country Club",
   "state": "nc",
+  "map": true,
+  "checked": "2026-12-05"
+ },
+ "colonial-country-club-memphis": {
+  "name": "Colonial Country Club",
+  "state": "tn",
   "map": true,
   "checked": "2026-12-05"
  },
@@ -4789,6 +5147,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "concord-golf-club": {
+  "name": "Concord Golf Club",
+  "state": "tn",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 16",
+  "checked": "2026-12-05"
+ },
  "concordia-golf-club": {
   "name": "Concordia Golf Club",
   "state": "nj",
@@ -4879,6 +5244,12 @@
   "map": true,
   "checked": "2026-12-01"
  },
+ "coonskin-golf-course": {
+  "name": "Coonskin Golf Course",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "coosaw-creek-country-club": {
   "name": "Coosaw Creek Country Club",
   "state": "sc",
@@ -4896,6 +5267,13 @@
   "state": "vt",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "copper-basin-golf-club": {
+  "name": "Copper Basin Golf Club",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "copper-hill-country-club": {
   "name": "Copper Hill Country Club",
@@ -4960,6 +5338,13 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "council-fire-golf-club": {
+  "name": "Council Fire Golf Club",
+  "state": "tn",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-05"
  },
  "country-club-of-asheville-the": {
   "name": "Country Club Of Asheville The",
@@ -5103,6 +5488,12 @@
  "country-club-of-orangeburg": {
   "name": "Country Club Of Orangeburg",
   "state": "sc",
+  "map": true,
+  "checked": "2026-12-05"
+ },
+ "country-club-of-paducah": {
+  "name": "Country Club of Paducah",
+  "state": "ky",
   "map": true,
   "checked": "2026-12-05"
  },
@@ -5262,6 +5653,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "covington-country-club": {
+  "name": "Covington Country Club",
+  "state": "tn",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#2 293 vs 467; #4 212 vs 364; #6 295 vs 478; #7 212 vs 339; #11 206 vs 343; #12 157 vs 315; #14 202 vs 364; #16 201 vs 315)",
+  "checked": "2026-12-05"
+ },
  "cowans-ford-country-club": {
   "name": "Cowans Ford Country Club",
   "state": "nc",
@@ -5348,6 +5746,19 @@
  "creekside-golf-country-club": {
   "name": "Creekside Golf Country Club",
   "state": "ga",
+  "map": true,
+  "checked": "2026-12-05"
+ },
+ "creekside-golf-course": {
+  "name": "Creekside Golf Course",
+  "state": "wv",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#1 374 vs 245; #4 157 vs 98; #11 150 vs 85; #12 292 vs 140)",
+  "checked": "2026-12-05"
+ },
+ "crescent-hill-golf-course": {
+  "name": "Crescent Hill Golf Course",
+  "state": "ky",
   "map": true,
   "checked": "2026-12-05"
  },
@@ -5503,6 +5914,13 @@
   "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
   "checked": "2026-12-03"
  },
+ "crosswinds-municipal-golf-course": {
+  "name": "CrossWinds Municipal Golf Course",
+  "state": "ky",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 4, 5, 6, 7, 11, 12, 13, 14, 15, 16, 17",
+  "checked": "2026-12-05"
+ },
  "crotched-mountain-golf-club": {
   "name": "Crotched Mountain Golf Club",
   "state": "nh",
@@ -5585,6 +6003,13 @@
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "cumberland-cove-golf-course": {
+  "name": "Cumberland Cove Golf Course",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "cumberland-golf-club": {
   "name": "Cumberland Golf Club",
@@ -5697,6 +6122,13 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "dandridge-golf-country-club": {
+  "name": "Dandridge Golf & Country Club",
+  "state": "tn",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-05"
+ },
  "daniel-island-club-beresford-creek-course": {
   "name": "Daniel Island Club Beresford Creek Course",
   "state": "sc",
@@ -5735,6 +6167,12 @@
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "davy-crockett-the-links-course": {
+  "name": "Davy Crockett (The Links Course)",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "deal-golf-country-club": {
   "name": "Deal Golf Country Club",
@@ -5824,11 +6262,25 @@
   "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
   "checked": "2026-12-04"
  },
+ "deerfield-golf-club": {
+  "name": "Deerfield Golf Club",
+  "state": "ky",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2",
+  "checked": "2026-12-05"
+ },
  "deerfield-golf-tennis-club": {
   "name": "Deerfield Golf Tennis Club",
   "state": "de",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "deerfield-the-greens-course": {
+  "name": "Deerfield (The Greens Course)",
+  "state": "tn",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 9",
+  "checked": "2026-12-05"
  },
  "deerwood-country-club": {
   "name": "Deerwood Country Club",
@@ -5882,6 +6334,12 @@
   "state": "ma",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "derrick-s-creek-golf-course-at-edgewood-country-club": {
+  "name": "Derrick's Creek Golf Course at Edgewood Country Club",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "derryfield-country-club": {
   "name": "Derryfield Country Club",
@@ -5940,10 +6398,24 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "doe-valley": {
+  "name": "Doe Valley",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "dogwood-golf-country-club": {
   "name": "Dogwood Golf Country Club",
   "state": "ga",
   "map": true,
+  "checked": "2026-12-05"
+ },
+ "dogwood-hills": {
+  "name": "Dogwood Hills",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
  "dogwood-hills-golf-club": {
@@ -6067,6 +6539,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "druid-hills-golf-club-fairfield-glade": {
+  "name": "Druid Hills Golf Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "drumlins-golf-club-east-private-course": {
   "name": "Drumlins Golf Club (East Private Course)",
   "state": "ny",
@@ -6107,6 +6585,13 @@
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "duckers-lake-golf-club": {
+  "name": "Duckers Lake Golf Club",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "dudley-hill-golf-club": {
   "name": "Dudley Hill Golf Club",
@@ -6210,6 +6695,13 @@
   "map": true,
   "checked": "2026-12-03"
  },
+ "dyersburg-municipal-golf-course": {
+  "name": "Dyersburg Municipal Golf Course",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "dyker-beach-golf-course": {
   "name": "Dyker Beach Golf Course",
   "state": "ny",
@@ -6242,6 +6734,12 @@
   "state": "nc",
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "eagle-creek-golf-course": {
+  "name": "Eagle Creek Golf Course",
+  "state": "ky",
+  "map": true,
   "checked": "2026-12-05"
  },
  "eagle-creek-the-golf-club-course": {
@@ -6288,6 +6786,12 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "eagle-trace-golf-course": {
+  "name": "Eagle Trace Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "eagle-vale-golf-course": {
   "name": "Eagle Vale Golf Course",
@@ -6541,6 +7045,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-03"
  },
+ "egwani-farms": {
+  "name": "Egwani Farms",
+  "state": "tn",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 3",
+  "checked": "2026-12-05"
+ },
  "eisenhower-golf-course": {
   "name": "Eisenhower Golf Course",
   "state": "md",
@@ -6593,6 +7104,13 @@
   "state": "va",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "elizabethton-municipal-golf-course": {
+  "name": "Elizabethton Municipal Golf Course",
+  "state": "tn",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-05"
  },
  "elk-river-club": {
   "name": "Elk River Club",
@@ -6756,6 +7274,13 @@
   "detail": "holes with more than one line: 16",
   "checked": "2026-12-04"
  },
+ "esquire-country-club": {
+  "name": "Esquire Country Club",
+  "state": "wv",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#5 156 vs 325)",
+  "checked": "2026-12-05"
+ },
  "essex-country-club": {
   "name": "Essex Country Club",
   "state": "vt",
@@ -6852,6 +7377,12 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "fair-oaks-golf-course": {
+  "name": "Fair Oaks Golf Course",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "fairdale-country-club": {
   "name": "Fairdale Country Club",
   "state": "sc",
@@ -6884,6 +7415,12 @@
   "map": true,
   "checked": "2026-12-03"
  },
+ "fairmont-field-club": {
+  "name": "Fairmont Field Club",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "fairmount-country-club": {
   "name": "Fairmount Country Club",
   "state": "nj",
@@ -6907,6 +7444,13 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-01"
+ },
+ "fairvue": {
+  "name": "Fairvue",
+  "state": "tn",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-05"
  },
  "fairway-mews-golf-club": {
   "name": "Fairway Mews Golf Club",
@@ -6934,12 +7478,25 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "falcon-pointe-golf-club": {
+  "name": "Falcon Pointe Golf Club",
+  "state": "tn",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "falkirk-estate-country-club": {
   "name": "Falkirk Estate Country Club",
   "state": "ny",
   "reason": "more than one line per hole",
   "detail": "holes with more than one line: 2",
   "checked": "2026-12-04"
+ },
+ "fall-creek-falls-golf-course": {
+  "name": "Fall Creek Falls Golf Course",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "fall-river-country-club": {
   "name": "Fall River Country Club",
@@ -7074,6 +7631,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "farmsley-golf-center": {
+  "name": "Farmsley Golf Center",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "farmstead-golf-country-club-clubview-valleyview-course": {
   "name": "Farmstead Golf Country Club Clubview Valleyview Course",
   "state": "nj",
@@ -7205,6 +7769,13 @@
   "reason": "some holes missing",
   "detail": "holes without a line: 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
   "checked": "2026-12-04"
+ },
+ "fisher-mountain-the-highlands-golf-club-course": {
+  "name": "Fisher Mountain (The Highlands Golf Club Course)",
+  "state": "wv",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "fishers-island-golf-country-club": {
   "name": "Fishers Island Golf Country Club",
@@ -7338,6 +7909,13 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "forest-hill-golf-course": {
+  "name": "Forest Hill Golf Course",
+  "state": "tn",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "forest-hills-golf-club": {
   "name": "Forest Hills Golf Club",
   "state": "ga",
@@ -7427,6 +8005,13 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "fort-mitchell-country-club-golf-course": {
+  "name": "Fort Mitchell Country Club Golf Course",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "foster-country-club": {
   "name": "Foster Country Club",
   "state": "ri",
@@ -7451,6 +8036,13 @@
   "state": "md",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "fountain-springs-golf-course": {
+  "name": "Fountain Springs Golf Course",
+  "state": "wv",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10",
+  "checked": "2026-12-05"
  },
  "four-oaks-golf-course": {
   "name": "Four Oaks Golf Course",
@@ -7498,6 +8090,12 @@
   "detail": "hole lines don't match the scorecard (#15 237 vs 125)",
   "checked": "2026-12-05"
  },
+ "fox-den-country-club": {
+  "name": "Fox Den Country Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "fox-hill-country-club": {
   "name": "Fox Hill Country Club",
   "state": "pa",
@@ -7523,6 +8121,13 @@
   "state": "ct",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "fox-meadows-the-links-course": {
+  "name": "Fox Meadows (The Links Course)",
+  "state": "tn",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 3",
+  "checked": "2026-12-05"
  },
  "fox-ridge-golf-club": {
   "name": "Fox Ridge Golf Club",
@@ -7667,6 +8272,13 @@
   "detail": "hole lines don't match the scorecard (#3 117 vs 216)",
   "checked": "2026-12-04"
  },
+ "french-oaks-golf-club": {
+  "name": "French Oaks Golf Club",
+  "state": "ky",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#3 345 vs 185; #5 185 vs 305; #7 419 vs 175; #8 178 vs 415; #9 529 vs 345; #12 147 vs 555; #14 439 vs 175; #18 509 vs 225)",
+  "checked": "2026-12-05"
+ },
  "french-woods-golf-course": {
   "name": "French Woods Golf Course",
   "state": "ny",
@@ -7785,6 +8397,12 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "galloway-the-links-course": {
+  "name": "Galloway (The Links Course)",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "galway-golf-course": {
   "name": "Galway Golf Course",
   "state": "ny",
@@ -7862,6 +8480,13 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "gatlinburg-golf-course": {
+  "name": "Gatlinburg Golf Course",
+  "state": "tn",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-05"
+ },
  "general-electric-athletic-club": {
   "name": "General Electric Athletic Club",
   "state": "ma",
@@ -7931,6 +8556,12 @@
   "map": true,
   "checked": "2026-12-01"
  },
+ "gibson-bay-golf-course": {
+  "name": "Gibson Bay Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "giles-country-club": {
   "name": "Giles Country Club",
   "state": "va",
@@ -7949,6 +8580,12 @@
   "state": "ct",
   "map": true,
   "checked": "2026-12-03"
+ },
+ "glade-springs-stonehaven-course-the-resort-course": {
+  "name": "Glade Springs Stonehaven Course (The Resort Course)",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "glade-valley-golf-club": {
   "name": "Glade Valley Golf Club",
@@ -8041,6 +8678,13 @@
   "detail": "holes without a line: 16",
   "checked": "2026-12-04"
  },
+ "glen-oaks-country-club": {
+  "name": "Glen Oaks Country Club",
+  "state": "ky",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#2 420 vs 175; #3 217 vs 430; #6 340 vs 557; #11 318 vs 170; #12 174 vs 621; #14 366 vs 237; #15 343 vs 569; #18 155 vs 307)",
+  "checked": "2026-12-05"
+ },
  "glen-ridge-country-club": {
   "name": "Glen Ridge Country Club",
   "state": "nj",
@@ -8119,6 +8763,12 @@
   "state": "ri",
   "map": true,
   "checked": "2026-12-03"
+ },
+ "golden-eagle-golf-club": {
+  "name": "Golden Eagle Golf Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "golden-hills-country-club": {
   "name": "Golden Hills Country Club",
@@ -8207,6 +8857,20 @@
   "detail": "hole lines don't match the scorecard (#2 391 vs 201; #4 155 vs 545; #7 216 vs 449; #8 370 vs 179; #10 332 vs 569)",
   "checked": "2026-12-05"
  },
+ "golf-club-of-the-bluegrass": {
+  "name": "Golf Club of the Bluegrass",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "golf-club-of-west-virginia": {
+  "name": "Golf Club of West Virginia",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "goodwin-golf-course-goodwin-course": {
   "name": "Goodwin Golf Course (Goodwin Course)",
   "state": "ct",
@@ -8286,6 +8950,13 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-01"
+ },
+ "grand-vue-park-golf-course": {
+  "name": "Grand Vue Park Golf Course",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "grande-dunes-resort-club": {
   "name": "Grande Dunes Resort Club",
@@ -8438,6 +9109,13 @@
   "map": true,
   "checked": "2026-12-01"
  },
+ "green-county-golf-association": {
+  "name": "Green County Golf Association",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "green-gables-golf-course": {
   "name": "Green Gables Golf Course",
   "state": "ct",
@@ -8510,6 +9188,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "green-meadow-country-club": {
+  "name": "Green Meadow Country Club",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "green-meadow-golf-club-jungle-course": {
   "name": "Green Meadow Golf Club (Jungle Course)",
   "state": "nh",
@@ -8535,6 +9219,13 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "green-ridge-public-golf-course": {
+  "name": "Green Ridge Public Golf Course",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "green-spring-valley-hunt-club": {
   "name": "Green Spring Valley Hunt Club",
@@ -8587,6 +9278,19 @@
   "state": "va",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "greenbrier-meadows-course": {
+  "name": "Greenbrier Meadows Course",
+  "state": "wv",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
+  "checked": "2026-12-05"
+ },
+ "greenbrier-sporting-club-snead-course": {
+  "name": "Greenbrier Sporting Club Snead Course",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "greencastle-golf-club": {
   "name": "Greencastle Golf Club",
@@ -8688,6 +9392,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "greystone-golf-club": {
+  "name": "Greystone Golf Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "greystone-golf-course": {
   "name": "Greystone Golf Course",
   "state": "md",
@@ -8767,6 +9477,12 @@
   "state": "md",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "guyan-golf-and-country-club": {
+  "name": "Guyan Golf and Country Club",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "h-smith-richardson": {
   "name": "H. Smith Richardson Golf Course",
@@ -9017,6 +9733,13 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "harlan-country-club": {
+  "name": "Harlan Country Club",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "harlem-valley-golf-club": {
   "name": "Harlem Valley Golf Club",
   "state": "ny",
@@ -9036,6 +9759,18 @@
   "reason": "some holes missing",
   "detail": "holes without a line: 9, 12, 13, 15, 16, 17, 18",
   "checked": "2026-12-04"
+ },
+ "harmony-landing": {
+  "name": "Harmony Landing",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
+ "harpeth-hills-golf-course": {
+  "name": "Harpeth Hills Golf Course",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "harris-hill-golf-center": {
   "name": "Harris Hill Golf Center",
@@ -9198,6 +9933,13 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "heatherhurst-golf-club": {
+  "name": "Heatherhurst Golf Club",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "heathland-golf-course": {
   "name": "Heathland Golf Course",
   "state": "sc",
@@ -9251,11 +9993,24 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "henderson-country-club": {
+  "name": "Henderson Country Club",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "henderson-golf-club": {
   "name": "Henderson Golf Club",
   "state": "ga",
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "henderson-municipal-golf-course": {
+  "name": "Henderson Municipal Golf Course",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
  "henson-creek-golf-course": {
@@ -9295,6 +10050,12 @@
   "state": "ga",
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#1 520 vs 189; #3 142 vs 343; #4 335 vs 162; #9 420 vs 208)",
+  "checked": "2026-12-05"
+ },
+ "heritage-hill-golf-course": {
+  "name": "Heritage Hill Golf Course",
+  "state": "ky",
+  "map": true,
   "checked": "2026-12-05"
  },
  "heritage-hills-golf-resort": {
@@ -9350,6 +10111,13 @@
   "reason": "more than one line per hole",
   "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
   "checked": "2026-12-04"
+ },
+ "hermitage-golf-course": {
+  "name": "Hermitage Golf Course",
+  "state": "tn",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5",
+  "checked": "2026-12-05"
  },
  "hermon-meadow-golf-club-training-center": {
   "name": "Hermon Meadow Golf Club Training Center",
@@ -9567,6 +10335,13 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "hidden-valley-golf-club-lawrenceburg": {
+  "name": "Hidden Valley Golf Club",
+  "state": "wv",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "hidden-valley-rv-and-golf-park": {
   "name": "Hidden Valley Rv And Golf Park",
   "state": "nh",
@@ -9677,6 +10452,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "highland-spring-golf-course": {
+  "name": "Highland Spring Golf Course",
+  "state": "wv",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "highlands-golf-club-hidden-valley-course": {
   "name": "Highlands Golf Club Hidden Valley Course",
   "state": "pa",
@@ -9728,6 +10510,13 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "hillcrest": {
+  "name": "Hillcrest",
+  "state": "ky",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-05"
+ },
  "hillcrest-country-club": {
   "name": "Hillcrest Country Club",
   "state": "ma",
@@ -9765,6 +10554,12 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "hillwood-country-club": {
+  "name": "Hillwood Country Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "hilton-head-national-golf-club": {
   "name": "Hilton Head National Golf Club",
@@ -9856,6 +10651,13 @@
   "state": "nj",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "holston-hills-country-club": {
+  "name": "Holston Hills Country Club",
+  "state": "tn",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#11 123 vs 200; #14 125 vs 212)",
+  "checked": "2026-12-05"
  },
  "homestead-golf-course": {
   "name": "Homestead Golf Course",
@@ -9954,6 +10756,12 @@
   "detail": "hole lines don't match the scorecard (#3 179 vs 107)",
   "checked": "2026-12-03"
  },
+ "hopkinsville-golf-and-country-club": {
+  "name": "Hopkinsville Golf and Country Club",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "hopkinton-country-club": {
   "name": "Hopkinton Country Club",
   "state": "ma",
@@ -10014,6 +10822,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "houston-oaks-golf-course": {
+  "name": "Houston Oaks Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "howell-park-golf-course": {
   "name": "Howell Park Golf Course",
   "state": "nj",
@@ -10054,6 +10868,20 @@
  "hunters-creek-plantation-willow-oak-course": {
   "name": "Hunters Creek Plantation (Willow Oak Course)",
   "state": "sc",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "hunters-point-golf-club": {
+  "name": "Hunters Point Golf Club",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "hunting-creek-golf-course": {
+  "name": "Hunting Creek Golf Course",
+  "state": "ky",
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
@@ -10159,6 +10987,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "idle-hour-country-club": {
+  "name": "Idle Hour Country Club",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "idle-hour-golf-country-club": {
   "name": "Idle Hour Golf Country Club",
   "state": "ga",
@@ -10240,6 +11074,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "indian-hills-golf-club": {
+  "name": "Indian Hills Golf Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "indian-hills-state-golf-course": {
   "name": "Indian Hills State Golf Course",
   "state": "ny",
@@ -10303,6 +11143,13 @@
   "state": "nj",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "indian-springs-country-club": {
+  "name": "Indian Springs Country Club",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "indian-springs-golf-club": {
   "name": "Indian Springs Golf Club",
@@ -10479,6 +11326,12 @@
   "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
   "checked": "2026-12-04"
  },
+ "iroquois-golf-course": {
+  "name": "Iroquois Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "irwin-country-club": {
   "name": "Irwin Country Club",
   "state": "pa",
@@ -10497,6 +11350,12 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "island-pointe-golf-club": {
+  "name": "Island Pointe Golf Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "island-valley-golf-course": {
   "name": "Island Valley Golf Course",
@@ -10536,6 +11395,12 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-01"
+ },
+ "jackson-national-golf-club": {
+  "name": "Jackson National Golf Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "jackson-valley-country-club": {
   "name": "Jackson Valley Country Club",
@@ -10651,11 +11516,24 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "john-james-audubon-golf-course": {
+  "name": "John James Audubon Golf Course",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "john-p-larkin-country-club": {
   "name": "John P Larkin Country Club",
   "state": "vt",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "johnson-city-country-club": {
+  "name": "Johnson City Country Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "johnson-county-country-club": {
   "name": "Johnson County Country Club",
@@ -10704,6 +11582,12 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "juniper-hill-golf-course": {
+  "name": "Juniper Hill Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "juniper-hill-golf-course-lakeside-course": {
   "name": "Juniper Hill Golf Course (Lakeside Course)",
   "state": "ma",
@@ -10745,6 +11629,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-03"
  },
+ "kearney-hill-golf-links": {
+  "name": "Kearney Hill Golf Links",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "kebo-valley-club": {
   "name": "Kebo Valley Club",
   "state": "me",
@@ -10757,6 +11647,13 @@
   "reason": "some holes missing",
   "detail": "holes without a line: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
   "checked": "2026-12-03"
+ },
+ "keene-run-golf-course": {
+  "name": "Keene Run Golf Course",
+  "state": "ky",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#4 203 vs 431; #12 248 vs 444)",
+  "checked": "2026-12-05"
  },
  "keith-hills-golf-club-black-course": {
   "name": "Keith Hills Golf Club Black Course",
@@ -10808,6 +11705,19 @@
   "map": true,
   "checked": "2026-12-01"
  },
+ "kenny-perry-s-country-creek-golf-course": {
+  "name": "Kenny Perry's Country Creek Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
+ "kentucky-dam-village-state-resort-park": {
+  "name": "Kentucky Dam Village State Resort Park",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "kenwood-golf-country-club": {
   "name": "Kenwood Golf Country Club",
   "state": "md",
@@ -10853,6 +11763,13 @@
   "state": "nc",
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#6 243 vs 459)",
+  "checked": "2026-12-05"
+ },
+ "kerry-landing-clubhouse": {
+  "name": "Kerry Landing Clubhouse",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
  "kershaw-country-club": {
@@ -11139,6 +12056,12 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "knoxville-municipal-golf-course": {
+  "name": "Knoxville Municipal Golf Course",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "kountryside-golf-course": {
   "name": "Kountryside Golf Course",
   "state": "sc",
@@ -11207,6 +12130,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-03"
  },
+ "lafayette-golf-course": {
+  "name": "Lafayette Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "laguna-oaks-golf-course": {
   "name": "Laguna Oaks Golf Course",
   "state": "nj",
@@ -11233,6 +12162,13 @@
   "reason": "some holes missing",
   "detail": "holes without a line: 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
   "checked": "2026-12-04"
+ },
+ "lake-barrington-shores-golf-club": {
+  "name": "Lake Barrington Shores Golf Club",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "lake-bonaventure-country-club": {
   "name": "Lake Bonaventure Country Club",
@@ -11438,6 +12374,13 @@
   "map": true,
   "checked": "2026-12-01"
  },
+ "lakeland-golf-course-of-baneberry": {
+  "name": "Lakeland Golf Course of Baneberry",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "lakeshore-golf-course": {
   "name": "Lakeshore Golf Course",
   "state": "nc",
@@ -11469,6 +12412,12 @@
   "state": "ny",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "lakeside-golf-course-lexington": {
+  "name": "Lakeside Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "lakeview-golf-and-country-club": {
   "name": "Lakeview Golf And Country Club",
@@ -11518,6 +12467,26 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "lakeview-golf-resort-and-spa-lakeview-course": {
+  "name": "Lakeview Golf Resort and Spa Lakeview Course",
+  "state": "wv",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-05"
+ },
+ "lakeview-golf-resort-mountainview-course": {
+  "name": "Lakeview Golf Resort Mountainview Course",
+  "state": "wv",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-05"
+ },
+ "lakeview-springs-golf": {
+  "name": "Lakeview Springs Golf",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "lakeville-country-club": {
   "name": "Lakeville Country Club",
   "state": "ma",
@@ -11543,6 +12512,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "lakewood-golf-country-club-tullahoma": {
+  "name": "Lakewood Golf & Country Club",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "lakewood-golf-course": {
   "name": "Lakewood Golf Course",
   "state": "me",
@@ -11554,6 +12530,13 @@
   "state": "sc",
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "lambert-acres-golf-club": {
+  "name": "Lambert Acres Golf Club",
+  "state": "tn",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
   "checked": "2026-12-05"
  },
  "lancaster-country-club": {
@@ -11651,6 +12634,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "lassing-pointe-golf-course": {
+  "name": "Lassing Pointe Golf Course",
+  "state": "ky",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 5",
+  "checked": "2026-12-05"
+ },
  "latourette-golf-course": {
   "name": "Latourette Golf Course",
   "state": "ny",
@@ -11710,6 +12700,12 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "laurel-oaks-golf-course": {
+  "name": "Laurel Oaks Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "laurel-ridge-country-club": {
   "name": "Laurel Ridge Country Club",
   "state": "nc",
@@ -11735,6 +12731,12 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-01"
+ },
+ "lawrenceburg-golf-and-country-club": {
+  "name": "Lawrenceburg Golf and Country Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "laytonsville-golf-course": {
   "name": "Laytonsville Golf Course",
@@ -11882,6 +12884,13 @@
   "map": true,
   "checked": "2026-12-03"
  },
+ "lexington-country-club": {
+  "name": "Lexington Country Club",
+  "state": "ky",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-05"
+ },
  "liberty-forge-golf-course": {
   "name": "Liberty Forge Golf Course",
   "state": "pa",
@@ -11973,6 +12982,13 @@
   "detail": "hole lines don't match the scorecard (#10 294 vs 455; #12 79 vs 185; #17 86 vs 190)",
   "checked": "2026-12-04"
  },
+ "link-hills-country-club": {
+  "name": "Link Hills Country Club",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "links-at-perry-cabin": {
   "name": "Links at Perry Cabin",
   "state": "md",
@@ -12046,6 +13062,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "little-creek-golf-course-south-charleston": {
+  "name": "Little Creek Golf Course",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "little-harbor-country-club": {
   "name": "Little Harbor Country Club",
   "state": "ma",
@@ -12116,6 +13138,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "locust-hills-golf-course": {
+  "name": "Locust Hills Golf Course",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "lodestone-golf-course": {
   "name": "Lodestone Golf Course",
   "state": "md",
@@ -12159,6 +13188,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "long-hollow-golf-course": {
+  "name": "Long Hollow Golf Course",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "long-island-national-golf-club": {
   "name": "Long Island National Golf Club",
   "state": "ny",
@@ -12170,6 +13205,13 @@
   "state": "me",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "long-run-golf-course": {
+  "name": "Long Run Golf Course",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "longhis-golf": {
   "name": "Longhis Golf",
@@ -12268,6 +13310,12 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "louisville-country-club": {
+  "name": "Louisville Country Club",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "lucerne-in-maine-golf-course": {
   "name": "Lucerne In Maine Golf Course",
   "state": "me",
@@ -12336,6 +13384,13 @@
   "detail": "holes without a line: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
   "checked": "2026-12-05"
  },
+ "mac-river-trace-golf-course": {
+  "name": "Mac (River Trace Golf Course)",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "macgregor-downs-country-club": {
   "name": "Macgregor Downs Country Club",
   "state": "nc",
@@ -12348,6 +13403,12 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "madisonville-country-club": {
+  "name": "Madisonville Country Club",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "maggie-valley-resort-country-club": {
   "name": "Maggie Valley Resort Country Club",
@@ -12616,6 +13677,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "marion-country-club-the-heritage-course": {
+  "name": "Marion Country Club (The Heritage Course)",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "marion-golf-club": {
   "name": "Marion Golf Club",
   "state": "ma",
@@ -12795,6 +13863,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "meadow-ponds-golf-course": {
+  "name": "Meadow Ponds Golf Course",
+  "state": "wv",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "meadowbrook-country-club": {
   "name": "Meadowbrook Country Club",
   "state": "va",
@@ -12834,10 +13909,24 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "meadowland-golf-course": {
+  "name": "Meadowland Golf Course",
+  "state": "wv",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "meadowlands-golf-course": {
   "name": "Meadowlands Golf Course",
   "state": "nc",
   "map": true,
+  "checked": "2026-12-05"
+ },
+ "meadowood-golf-course": {
+  "name": "Meadowood Golf Course",
+  "state": "ky",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#5 292 vs 455)",
   "checked": "2026-12-05"
  },
  "meadows-farms-golf-course-island-green-longest-hole-course": {
@@ -12920,6 +14009,27 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "memphis-athletic-ministries-park-golf-course": {
+  "name": "Memphis Athletic Ministries Park Golf Course",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "memphis-national-golf-club-champions-course": {
+  "name": "Memphis National Golf Club Champions Course",
+  "state": "tn",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 11, 12, 13, 14, 15, 16, 17",
+  "checked": "2026-12-05"
+ },
+ "memphis-national-golf-club-legends-course": {
+  "name": "Memphis National Golf Club Legends Course",
+  "state": "tn",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 11, 12, 13, 14, 15, 16, 17",
+  "checked": "2026-12-05"
  },
  "mendham-golf-tennis-club": {
   "name": "Mendham Golf Tennis Club",
@@ -13077,6 +14187,12 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "midland-trail-golf-club": {
+  "name": "Midland Trail Golf Club",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "midland-valley-golf-club": {
   "name": "Midland Valley Golf Club",
   "state": "sc",
@@ -13226,6 +14342,12 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "mineral-mound-state-park-golf-course": {
+  "name": "Mineral Mound State Park Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "minerals-golf-club": {
   "name": "Minerals Golf Club",
   "state": "nj",
@@ -13233,11 +14355,24 @@
   "detail": "holes without a line: 1, 2, 3, 4, 5",
   "checked": "2026-12-04"
  },
+ "mingo-bottom-golf-club": {
+  "name": "Mingo Bottom Golf Club",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "mingo-springs-golf-course": {
   "name": "Mingo Springs Golf Course",
   "state": "me",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "minibel-golf-course": {
+  "name": "Minibel Golf Course",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "minisceongo-golf-club": {
   "name": "Minisceongo Golf Club",
@@ -13279,6 +14414,12 @@
   "state": "ri",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "moccasin-bend-golf-club": {
+  "name": "Moccasin Bend Golf Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "moccasin-run-golf-course": {
   "name": "Moccasin Run Golf Course",
@@ -13543,6 +14684,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "moundsville-country-club": {
+  "name": "Moundsville Country Club",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "mount-airy-country-club": {
   "name": "Mount Airy Country Club",
   "state": "nc",
@@ -13588,6 +14735,13 @@
   "state": "vt",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "mount-vernon-country-club": {
+  "name": "Mount Vernon Country Club",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "mount-vintage-golf-club-chester-course": {
   "name": "Mount Vintage Golf Club Chester Course",
@@ -13860,11 +15014,24 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "nashboro-golf-club": {
+  "name": "Nashboro Golf Club",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "nashua-country-club": {
   "name": "Nashua Country Club",
   "state": "nh",
   "map": true,
   "checked": "2026-12-03"
+ },
+ "nashville-golf-athletic-club": {
+  "name": "Nashville Golf & Athletic Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "nassau-country-club": {
   "name": "Nassau Country Club",
@@ -13966,6 +15133,12 @@
   "state": "vt",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "nevel-meade-golf-course": {
+  "name": "Nevel Meade Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "nevillewood-the-club-course": {
   "name": "Nevillewood (The Club Course)",
@@ -14621,6 +15794,13 @@
   "detail": "holes without a line: 10, 11, 12, 13, 14",
   "checked": "2026-12-04"
  },
+ "oakview-links": {
+  "name": "Oakview Links",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "oakwood-golf-course": {
   "name": "Oakwood Golf Course",
   "state": "ny",
@@ -14714,6 +15894,26 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "oglebay-resort-crispin-course": {
+  "name": "Oglebay Resort Crispin Course",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
+ },
+ "oglebay-resort-jones-golf-course-speidel-course": {
+  "name": "Oglebay Resort (Jones Golf Course Speidel Course)",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "oglebay-resort-palmer-golf-course-speidel-course": {
+  "name": "Oglebay Resort (Palmer Golf Course Speidel Course)",
+  "state": "wv",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 3, 7",
+  "checked": "2026-12-05"
  },
  "ohoopee-match-club": {
   "name": "Ohoopee Match Club",
@@ -14932,6 +16132,13 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "olde-stone-golf-course": {
+  "name": "Olde Stone Golf Course",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "olde-stonewall-golf-club": {
   "name": "Olde Stonewall Golf Club",
   "state": "pa",
@@ -14942,6 +16149,12 @@
  "olde-sycamore-golf-club": {
   "name": "Olde Sycamore Golf Club",
   "state": "nc",
+  "map": true,
+  "checked": "2026-12-05"
+ },
+ "oldham-county-country-club": {
+  "name": "Oldham County Country Club",
+  "state": "ky",
   "map": true,
   "checked": "2026-12-05"
  },
@@ -14978,6 +16191,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "ooltewah-club": {
+  "name": "Ooltewah Club",
+  "state": "tn",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "orange-hills-country-club": {
   "name": "Orange Hills Country Club",
   "state": "ct",
@@ -14996,6 +16216,13 @@
   "state": "ny",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "orchard-hills-golf-club": {
+  "name": "Orchard Hills Golf Club",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "orchard-hills-golf-course": {
   "name": "Orchard Hills Golf Course",
@@ -15027,6 +16254,13 @@
   "state": "ma",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "orgill-golf-course": {
+  "name": "Orgill Golf Course",
+  "state": "tn",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "oriskany-hill-golf-club": {
   "name": "Oriskany Hill Golf Club",
@@ -15104,12 +16338,25 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "overton-park-the-links-course": {
+  "name": "Overton Park (The Links Course)",
+  "state": "tn",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 9",
+  "checked": "2026-12-05"
+ },
  "owens-brockway-golf-course": {
   "name": "Owens Brockway Golf Course",
   "state": "pa",
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "owensboro-country-club": {
+  "name": "Owensboro Country Club",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "oxbow-creek-golf-course": {
   "name": "Oxbow Creek Golf Course",
@@ -15129,6 +16376,12 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-01"
+ },
+ "oxmoor-country-club": {
+  "name": "Oxmoor Country Club",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "oyster-bay-golf-links": {
   "name": "Oyster Bay Golf Links",
@@ -15161,6 +16414,12 @@
   "state": "va",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "paintsville-golf-course": {
+  "name": "Paintsville Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "palmer": {
   "name": "Palmer",
@@ -15322,6 +16581,13 @@
   "map": true,
   "checked": "2026-12-03"
  },
+ "paul-hunt-thompson-golf-course": {
+  "name": "Paul Hunt Thompson Golf Course",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "paupack-hills-golf-country-club": {
   "name": "Paupack Hills Golf Country Club",
   "state": "pa",
@@ -15340,6 +16606,12 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-01"
+ },
+ "paxton-park-golf-course": {
+  "name": "Paxton Park Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "pb-dye-golf-club": {
   "name": "PB Dye Golf Club",
@@ -15531,6 +16803,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "pennyrile-forest-state-park-resort": {
+  "name": "Pennyrile Forest State Park Resort",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "penobscot-valley-country-club": {
   "name": "Penobscot Valley Country Club",
   "state": "me",
@@ -15562,6 +16840,19 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "persimmon-ridge-golf-club": {
+  "name": "Persimmon Ridge Golf Club",
+  "state": "ky",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13",
+  "checked": "2026-12-05"
+ },
+ "pete-dye-golf-club": {
+  "name": "Pete Dye Golf Club",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "pete-dye-river-course-of-virginia-tech": {
   "name": "Pete Dye River Course Of Virginia Tech",
@@ -15640,6 +16931,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "picadome-gay-brewer-jr-course": {
+  "name": "Picadome (Gay Brewer Jr Course)",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "pickens-golf-club": {
   "name": "Pickens Golf Club",
   "state": "sc",
@@ -15652,6 +16950,12 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-01"
+ },
+ "pickwick-landing-state-park-golf-course": {
+  "name": "Pickwick Landing State Park Golf Course",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "piedmont-driving-club": {
   "name": "Piedmont Driving Club",
@@ -15743,6 +17047,13 @@
   "detail": "hole lines don't match the scorecard (#7 186 vs 115; #2 387 vs 202)",
   "checked": "2026-12-03"
  },
+ "pine-hill-the-links-course": {
+  "name": "Pine Hill (The Links Course)",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "pine-hills-country-club": {
   "name": "Pine Hills Country Club",
   "state": "ny",
@@ -15825,6 +17136,13 @@
   "state": "ma",
   "map": true,
   "checked": "2026-12-03"
+ },
+ "pine-mountain-state-park-golf-course-wasioto-winds-course": {
+  "name": "Pine Mountain State Park Golf Course (Wasioto Winds Course)",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "pine-needles-country-club": {
   "name": "Pine Needles Country Club",
@@ -16097,11 +17415,30 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "pioneer-family-golf-center": {
+  "name": "Pioneer Family Golf Center",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "pioneer-hills-golf-course": {
   "name": "Pioneer Hills Golf Course",
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "pipestem-state-park-resort-eighteen-hole-regulation-course": {
+  "name": "Pipestem State Park Resort (Eighteen Hole Regulation Course)",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
+ },
+ "pipestem-state-park-resort-the-par-3-course": {
+  "name": "Pipestem State Park Resort (The Par 3 Course)",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "piping-rock-club": {
   "name": "Piping Rock Club",
@@ -16179,12 +17516,26 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "pleasant-hill-golf-club": {
+  "name": "Pleasant Hill Golf Club",
+  "state": "wv",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "pleasant-hills-golf-course": {
   "name": "Pleasant Hills Golf Course",
   "state": "pa",
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "pleasant-hills-golf-course-rockbridge": {
+  "name": "Pleasant Hills Golf Course",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "pleasant-valley-country-club": {
   "name": "Pleasant Valley Country Club",
@@ -16275,6 +17626,12 @@
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "polo-fields-golf-and-country-club": {
+  "name": "Polo Fields Golf and Country Club",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "polo-golf-country-club": {
   "name": "Polo Golf Country Club",
@@ -16518,6 +17875,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "preston-country-club-golf-course": {
+  "name": "Preston Country Club Golf Course",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "prestonwood-country-club": {
   "name": "Prestonwood Country Club",
   "state": "nc",
@@ -16678,6 +18042,13 @@
   "map": true,
   "checked": "2026-12-01"
  },
+ "quail-chase-golf-course": {
+  "name": "Quail Chase Golf Course",
+  "state": "ky",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
+  "checked": "2026-12-05"
+ },
  "quail-hollow-country-club": {
   "name": "Quail Hollow Country Club",
   "state": "ma",
@@ -16701,6 +18072,13 @@
   "name": "Quail Ridge Country Club",
   "state": "nc",
   "map": true,
+  "checked": "2026-12-05"
+ },
+ "quail-ridge-golf-course": {
+  "name": "Quail Ridge Golf Course",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
  "quail-valley-golf-course": {
@@ -16933,6 +18311,12 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "raven-rock-golf-course": {
+  "name": "Raven Rock Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "ravenwood-golf-course": {
   "name": "Ravenwood Golf Course",
   "state": "ny",
@@ -17128,6 +18512,13 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "richland-country-club": {
+  "name": "Richland Country Club",
+  "state": "tn",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#1 316 vs 507; #5 413 vs 185; #6 87 vs 547; #7 427 vs 200; #9 254 vs 458; #11 99 vs 200; #14 125 vs 500; #15 453 vs 171; #16 139 vs 520)",
+  "checked": "2026-12-05"
+ },
  "richland-golf-club": {
   "name": "Richland Golf Club",
   "state": "md",
@@ -17196,6 +18587,12 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "ridgeway-country-club": {
+  "name": "Ridgeway Country Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "ridgewood-country-club": {
   "name": "Ridgewood Country Club",
   "state": "ct",
@@ -17243,6 +18640,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "river-bend-golf-club": {
+  "name": "River Bend Golf Club",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "river-bend-golf-club-the-lynx-course": {
   "name": "River Bend Golf Club (The Lynx Course)",
   "state": "ny",
@@ -17267,6 +18670,13 @@
   "name": "River Club",
   "state": "va",
   "map": true,
+  "checked": "2026-12-05"
+ },
+ "river-club-clarksville": {
+  "name": "River Club",
+  "state": "tn",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
  "river-club-suwanee": {
@@ -17392,6 +18802,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "river-s-edge-golf-club": {
+  "name": "River's Edge Golf Club",
+  "state": "wv",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "river-vale-country-club": {
   "name": "River Vale Country Club",
   "state": "nj",
@@ -17481,6 +18898,12 @@
   "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
   "checked": "2026-12-03"
  },
+ "riverside-the-links-course": {
+  "name": "Riverside (The Links Course)",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "riverton-golf-club": {
   "name": "Riverton Golf Club",
   "state": "ny",
@@ -17526,6 +18949,13 @@
   "state": "nc",
   "reason": "some holes missing",
   "detail": "holes without a line: 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-05"
+ },
+ "roane-county-country-club": {
+  "name": "Roane County Country Club",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
  "roanoke-country-club": {
@@ -17991,6 +19421,19 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "rosewood-golf-country-club": {
+  "name": "Rosewood Golf & Country Club",
+  "state": "ky",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#5 122 vs 200)",
+  "checked": "2026-12-05"
+ },
+ "ross-creek-landing-golf-course": {
+  "name": "Ross Creek Landing Golf Course",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "rothland-golf-course-gold-white-course": {
   "name": "Rothland Golf Course (Gold White Course)",
   "state": "ny",
@@ -18095,6 +19538,13 @@
  "royster-memorial-golf-course": {
   "name": "Royster Memorial Golf Course",
   "state": "nc",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "ruggles-ferry-golf-course": {
+  "name": "Ruggles Ferry Golf Course",
+  "state": "tn",
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
@@ -18227,6 +19677,13 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "saint-marys-golf-club": {
+  "name": "Saint Marys Golf Club",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "sakonnet-golf-club": {
   "name": "Sakonnet Golf Club",
@@ -18571,6 +20028,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "scarlet-oaks-country-club": {
+  "name": "Scarlet Oaks Country Club",
+  "state": "wv",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#11 173 vs 95; #13 341 vs 222; #17 412 vs 96)",
+  "checked": "2026-12-05"
+ },
  "scarsdale-golf-club": {
   "name": "Scarsdale Golf Club",
   "state": "ny",
@@ -18813,6 +20277,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "seneca-golf-course": {
+  "name": "Seneca Golf Course",
+  "state": "ky",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
+  "checked": "2026-12-05"
+ },
  "seneca-hickory-stick-golf-course": {
   "name": "Seneca Hickory Stick Golf Course",
   "state": "ny",
@@ -18845,6 +20316,13 @@
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "sevierville-golf-club": {
+  "name": "Sevierville Golf Club",
+  "state": "tn",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-05"
  },
  "sewickley-heights-golf-club": {
   "name": "Sewickley Heights Golf Club",
@@ -18988,6 +20466,12 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "shawnee-golf-course": {
+  "name": "Shawnee Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "shawnee-inn-golf-resort-blue-red-course": {
   "name": "Shawnee Inn Golf Resort (Blue Red Course)",
   "state": "pa",
@@ -19023,6 +20507,12 @@
   "state": "me",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "shelbyville-country-club": {
+  "name": "Shelbyville Country Club",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "shelter-harbor-golf-club-championship-course": {
   "name": "Shelter Harbor Golf Club Championship Course",
@@ -19132,6 +20622,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "shiloh-golf-course": {
+  "name": "Shiloh Golf Course",
+  "state": "tn",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "shining-rock-golf-club": {
   "name": "Shining Rock Golf Club",
   "state": "ma",
@@ -19210,6 +20707,12 @@
   "map": true,
   "checked": "2026-12-03"
  },
+ "signal-mountain-golf-and-country-club": {
+  "name": "Signal Mountain Golf and Country Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "silo-point-country-club": {
   "name": "Silo Point Country Club",
   "state": "ct",
@@ -19228,6 +20731,12 @@
   "state": "nc",
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "silos-golf-course": {
+  "name": "Silos Golf Course",
+  "state": "ky",
+  "map": true,
   "checked": "2026-12-05"
  },
  "silver-creek-golf-club": {
@@ -19378,11 +20887,24 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "sleepy-hollow-golf-club": {
+  "name": "Sleepy Hollow Golf Club",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "sleepy-hollow-golf-country-club": {
   "name": "Sleepy Hollow Golf Country Club",
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "sleepy-hollow-golf-country-club-charles-town": {
+  "name": "Sleepy Hollow Golf Country Club",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "sleepy-hollow-golf-course": {
   "name": "Sleepy Hollow Golf Course",
@@ -19469,6 +20991,13 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "snowshoe-mountain-raven-golf-club-course": {
+  "name": "Snowshoe Mountain (Raven Golf Club Course)",
+  "state": "wv",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "soaring-eagles-golf-course": {
   "name": "Soaring Eagles Golf Course",
@@ -19566,6 +21095,12 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-01"
+ },
+ "south-hills-golf-club": {
+  "name": "South Hills Golf Club",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "south-hills-golf-club-north-south-course": {
   "name": "South Hills Golf Club (North South Course)",
@@ -19733,6 +21268,13 @@
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "southwest-point-golf-course": {
+  "name": "Southwest Point Golf Course",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "southwick-country-club": {
   "name": "Southwick Country Club",
@@ -20108,6 +21650,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "standard-country-club": {
+  "name": "Standard Country Club",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "stanley-golf-course-blue-white": {
   "name": "Stanley Golf Course Blue White",
   "state": "ct",
@@ -20185,6 +21733,12 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "steel-creek-golf-course": {
+  "name": "Steel Creek Golf Course",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "sterling-farms-golf-course": {
   "name": "Sterling Farms Golf Course",
@@ -20288,11 +21842,32 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "stonebridge-golf-course": {
+  "name": "Stonebridge Golf Course",
+  "state": "tn",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 6",
+  "checked": "2026-12-05"
+ },
  "stonebridge-golf-links-country-club": {
   "name": "Stonebridge Golf Links Country Club",
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "stonebridge-vanmetre-9-course": {
+  "name": "Stonebridge (Vanmetre 9 Course)",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "stonecrest-golf-course": {
+  "name": "Stonecrest Golf Course",
+  "state": "ky",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#5 111 vs 172; #18 280 vs 435)",
+  "checked": "2026-12-05"
  },
  "stonegate-golf-course": {
   "name": "Stonegate Golf Course",
@@ -20325,6 +21900,13 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "stones-river-country-club": {
+  "name": "Stones River Country Club",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "stonewall-golf-club": {
   "name": "Stonewall Golf Club",
   "state": "va",
@@ -20342,6 +21924,12 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "stonewall-resort-the-arnold-palmer-signature-course": {
+  "name": "Stonewall Resort (The Arnold Palmer Signature Course)",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "stonington-country-club": {
   "name": "Stonington Country Club",
@@ -20495,12 +22083,25 @@
   "map": true,
   "checked": "2026-12-03"
  },
+ "sugarwood-golf-club": {
+  "name": "Sugarwood Golf Club",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "sullivan-county-golf-country-club": {
   "name": "Sullivan County Golf Country Club",
   "state": "ny",
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#3 468 vs 160; #4 150 vs 505; #8 505 vs 150)",
   "checked": "2026-12-04"
+ },
+ "sullivans-par-3": {
+  "name": "Sullivans Par 3",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "summergrove-golf-club": {
   "name": "Summergrove Golf Club",
@@ -20522,6 +22123,13 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "summit-hills-country-club": {
+  "name": "Summit Hills Country Club",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "summit-hills-golf-club": {
   "name": "Summit Hills Golf Club",
@@ -20546,6 +22154,12 @@
  "sun-city-hidden-cypress-golf-club": {
   "name": "Sun City - Hidden Cypress Golf Club",
   "state": "sc",
+  "map": true,
+  "checked": "2026-12-05"
+ },
+ "sun-valley-golf-course": {
+  "name": "Sun Valley Golf Course",
+  "state": "ky",
   "map": true,
   "checked": "2026-12-05"
  },
@@ -20693,6 +22307,12 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "swan-lake-golf-course": {
+  "name": "Swan Lake Golf Course",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "swan-point-yacht-country-club": {
   "name": "Swan Point Yacht Country Club",
   "state": "md",
@@ -20726,6 +22346,12 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "sweetens-cove-golf-club": {
+  "name": "Sweetens Cove Golf Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "swingin-things-fletchers-landing-course": {
   "name": "Swingin Things (Fletchers Landing Course)",
@@ -20796,6 +22422,13 @@
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "tamarack-golf-club-morehead": {
+  "name": "Tamarack Golf Club",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "tamarack-golf-course": {
   "name": "Tamarack Golf Course",
@@ -20877,6 +22510,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-03"
  },
+ "tates-creek-golf-course": {
+  "name": "Tates Creek Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "tatnuck-country-club": {
   "name": "Tatnuck Country Club",
   "state": "ma",
@@ -20895,6 +22534,12 @@
   "state": "va",
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "ted-rhodes-golf-course": {
+  "name": "Ted Rhodes Golf Course",
+  "state": "tn",
+  "map": true,
   "checked": "2026-12-05"
  },
  "tedesco-country-club": {
@@ -20936,6 +22581,13 @@
   "state": "ma",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "temple-hills-golf-course": {
+  "name": "Temple Hills Golf Course",
+  "state": "tn",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18",
+  "checked": "2026-12-05"
  },
  "templewood-golf-course": {
   "name": "Templewood Golf Course",
@@ -21094,6 +22746,12 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "the-country-club": {
+  "name": "The Country Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "the-country-club-of-greenfield": {
   "name": "The Country Club Of Greenfield",
   "state": "ma",
@@ -21161,6 +22819,12 @@
   "state": "ny",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "the-crossings-golf-course": {
+  "name": "The Crossings Golf Course",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "the-divide-golf-club": {
   "name": "The Divide Golf Club",
@@ -21268,6 +22932,20 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "the-golf-club-at-windriver": {
+  "name": "The Golf Club at WindRiver",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "the-golf-club-of-bristol": {
+  "name": "The Golf Club Of Bristol",
+  "state": "tn",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#3 173 vs 389; #5 206 vs 424; #6 491 vs 184; #8 473 vs 210)",
+  "checked": "2026-12-05"
+ },
  "the-golf-club-of-georgia": {
   "name": "The Golf Club of Georgia",
   "state": "ga",
@@ -21287,6 +22965,19 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "the-golf-ranch": {
+  "name": "The Golf Ranch",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "the-greenbrier-the-old-white-tpc": {
+  "name": "The Greenbrier - The Old White TPC",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "the-hamptons-golf-course-lakes-links": {
   "name": "The Hamptons Golf Course Lakes Links",
@@ -21366,6 +23057,12 @@
   "state": "va",
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "the-honors-course": {
+  "name": "The Honors Course",
+  "state": "tn",
+  "map": true,
   "checked": "2026-12-05"
  },
  "the-kaddyshack-par-3-golf-course": {
@@ -21459,6 +23156,13 @@
   "state": "me",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "the-legacy": {
+  "name": "The Legacy",
+  "state": "tn",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "the-legends-golf-course": {
   "name": "The Legends Golf Course",
@@ -21593,11 +23297,25 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "the-patch-at-the-preserve": {
+  "name": "The Patch at The Preserve",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "the-patch-augusta-municipal-golf-course-the-loop-course": {
   "name": "The Patch (Augusta Municipal Golf Course The Loop Course)",
   "state": "ga",
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "the-pearl-club": {
+  "name": "The Pearl Club",
+  "state": "ky",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
   "checked": "2026-12-05"
  },
  "the-pearl-golf-links-east-course": {
@@ -21641,6 +23359,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "the-pines-country-club": {
+  "name": "The Pines Country Club",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "the-poconos-club": {
   "name": "The Poconos Club",
   "state": "pa",
@@ -21674,6 +23398,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "the-resort-at-glade-springs-cobb-course": {
+  "name": "The Resort at Glade Springs Cobb Course",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "the-ridge-country-club": {
   "name": "The Ridge Country Club",
   "state": "nh",
@@ -21692,6 +23422,13 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-01"
+ },
+ "the-riverside-club-of-west-virginia": {
+  "name": "The Riverside Club of West Virginia",
+  "state": "wv",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#2 404 vs 192; #4 168 vs 541; #5 364 vs 159; #7 530 vs 210; #9 136 vs 523; #11 222 vs 399; #14 145 vs 369; #16 332 vs 165; #18 505 vs 145)",
+  "checked": "2026-12-05"
  },
  "the-rookery-south": {
   "name": "The Rookery South",
@@ -21836,6 +23573,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "the-woodford-club": {
+  "name": "The Woodford Club",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "the-woodlands-golf-country-club": {
   "name": "The Woodlands Golf Country Club",
   "state": "sc",
@@ -21847,6 +23591,20 @@
   "state": "ma",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "the-woods-resort-mountain-view-course": {
+  "name": "The Woods Resort Mountain View Course",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "the-woods-resort-stony-lick-course": {
+  "name": "The Woods Resort Stony Lick Course",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "thendara-golf-club": {
   "name": "Thendara Golf Club",
@@ -21932,6 +23690,12 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "three-ridges-golf-course": {
+  "name": "Three Ridges Golf Course",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "thunderhart-golf-course": {
   "name": "Thunderhart Golf Course",
@@ -22136,6 +23900,12 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "tpc-southwind": {
+  "name": "Tpc Southwind",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "tpc-wakefield-plantation": {
   "name": "Tpc Wakefield Plantation",
   "state": "nc",
@@ -22242,6 +24012,13 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "tri-cities-golf-course-lake-woods-course": {
+  "name": "Tri Cities Golf Course (Lake Woods Course)",
+  "state": "tn",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
+  "checked": "2026-12-05"
+ },
  "triggs-memorial-golf-course": {
   "name": "Triggs Memorial Golf Course",
   "state": "ri",
@@ -22251,6 +24028,13 @@
  "trillium-links": {
   "name": "Trillium Links",
   "state": "nc",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "troubadour-golf-and-field-club": {
+  "name": "Troubadour Golf and Field Club",
+  "state": "tn",
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
@@ -22327,6 +24111,12 @@
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#13 129 vs 218)",
   "checked": "2026-12-04"
+ },
+ "tug-valley-country-club": {
+  "name": "Tug Valley Country Club",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "tumble-brook-country-club-blue-nine": {
   "name": "Tumble Brook Country Club Blue Nine",
@@ -22497,6 +24287,20 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "twin-creeks-golf-course": {
+  "name": "Twin Creeks Golf Course",
+  "state": "tn",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "twin-falls-state-park": {
+  "name": "Twin Falls State Park",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "twin-hickory-golf-club": {
   "name": "Twin Hickory Golf Club",
   "state": "ny",
@@ -22556,6 +24360,12 @@
   "detail": "hole lines don't match the scorecard (#2 104 vs 174)",
   "checked": "2026-12-04"
  },
+ "twin-oaks-golf-and-plantation-club": {
+  "name": "Twin Oaks Golf and Plantation Club",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "twin-ponds-golf-club": {
   "name": "Twin Ponds Golf Club",
   "state": "pa",
@@ -22583,11 +24393,29 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "twisted-gun-golf-course": {
+  "name": "Twisted Gun Golf Course",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "two-rivers-country-club": {
   "name": "Two Rivers Country Club",
   "state": "va",
   "reason": "some holes missing",
   "detail": "holes without a line: 6, 7, 8, 9, 10, 11, 12",
+  "checked": "2026-12-05"
+ },
+ "two-rivers-golf-course": {
+  "name": "Two Rivers Golf Course",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
+ "tygart-lake-golf-course": {
+  "name": "Tygart Lake Golf Course",
+  "state": "wv",
+  "map": true,
   "checked": "2026-12-05"
  },
  "tyngsboro-country-club": {
@@ -22678,9 +24506,22 @@
   "map": true,
   "checked": "2026-12-01"
  },
+ "university-club-of-kentucky": {
+  "name": "University Club of Kentucky",
+  "state": "ky",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-05"
+ },
  "university-of-georgia-golf-course": {
   "name": "University Of Georgia Golf Course",
   "state": "ga",
+  "map": true,
+  "checked": "2026-12-05"
+ },
+ "university-of-louisville-golf-club": {
+  "name": "University of Louisville Golf Club",
+  "state": "ky",
   "map": true,
   "checked": "2026-12-05"
  },
@@ -22737,6 +24578,12 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "valhalla-golf-club": {
+  "name": "Valhalla Golf Club",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "valley-brook-golf-course": {
   "name": "Valley Brook Golf Course",
   "state": "nj",
@@ -22784,17 +24631,36 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "valley-view-country-club": {
+  "name": "Valley View Country Club",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "valley-view-golf": {
   "name": "Valley View Golf",
   "state": "pa",
   "map": true,
   "checked": "2026-12-01"
  },
+ "valley-view-golf-course": {
+  "name": "Valley View Golf Course",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "valley-view-municipal-golf-course": {
   "name": "Valley View Municipal Golf Course",
   "state": "ny",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "valleybrook-golf-and-country-club": {
+  "name": "Valleybrook Golf and Country Club",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "van-cortlandt-golf-course": {
   "name": "Van Cortlandt Golf Course",
@@ -23152,6 +25018,12 @@
   "state": "nc",
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
+ "warriors-path-state-park-golf-course": {
+  "name": "Warriors Path State Park Golf Course",
+  "state": "tn",
+  "map": true,
   "checked": "2026-12-05"
  },
  "warwick-country-club": {
@@ -23581,6 +25453,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "westhaven-golf-club": {
+  "name": "Westhaven Golf Club",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "westminster-country-club": {
   "name": "Westminster Country Club",
   "state": "ma",
@@ -23682,6 +25561,19 @@
   "state": "ct",
   "map": true,
   "checked": "2026-12-03"
+ },
+ "wheeling-country-club-golf-course": {
+  "name": "Wheeling Country Club Golf Course",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
+ },
+ "wheeling-park-golf-course": {
+  "name": "Wheeling Park Golf Course",
+  "state": "wv",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "whip-poor-will-golf-course": {
   "name": "Whip Poor Will Golf Course",
@@ -23823,6 +25715,13 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "white-plains-golf-course-cookeville": {
+  "name": "White Plains Golf Course",
+  "state": "tn",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-05"
+ },
  "white-river-golf-club": {
   "name": "White River Golf Club",
   "state": "vt",
@@ -23836,6 +25735,12 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "whitehaven-the-links-course": {
+  "name": "Whitehaven (The Links Course)",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "whitemarsh-valley-country-club": {
   "name": "Whitemarsh Valley Country Club",
   "state": "pa",
@@ -23848,6 +25753,13 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "whitetail-golf-resort": {
+  "name": "Whitetail Golf Resort",
+  "state": "wv",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "whitetail-run-golf-course": {
   "name": "Whitetail Run Golf Course",
@@ -23937,11 +25849,25 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "wild-oaks-golf-course-willow-oaks-pin-oaks": {
+  "name": "Wild Oaks Golf Course Willow Oaks Pin Oaks",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "wild-quail-golf-country-club": {
   "name": "Wild Quail Golf Country Club",
   "state": "de",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "wild-rock-golf-club-at-the-wilderness": {
+  "name": "Wild Rock Golf Club at The Wilderness",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "wild-turkey-golf-club": {
   "name": "Wild Turkey Golf Club",
@@ -23963,6 +25889,13 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "wild-wing-plantation-hummingbird-course-pineville": {
+  "name": "Wild Wing Plantation Hummingbird Course",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "wild-wing-plantation-hummingbird-course-royston": {
   "name": "Wild Wing Plantation Hummingbird Course",
@@ -23991,6 +25924,14 @@
   "detail": "hole lines don't match the scorecard (#2 190 vs 374; #5 245 vs 415; #6 111 vs 204; #7 220 vs 363; #9 235 vs 430; #11 202 vs 407; #12 199 vs 433; #13 116 vs 204; #14 196 vs 379; #15 298 vs 524; #16 102 vs 209; #17 194 vs 374; #18 254 vs 395)",
   "checked": "2026-12-05"
  },
+ "wildwood-country-club": {
+  "name": "Wildwood Country Club",
+  "state": "ky",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#3 197 vs 304; #4 423 vs 177; #8 179 vs 477; #9 458 vs 199; #12 300 vs 195; #13 181 vs 424; #17 475 vs 178; #18 200 vs 464)",
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-05"
+ },
  "wildwood-golf-club": {
   "name": "Wildwood Golf Club",
   "state": "pa",
@@ -24015,6 +25956,20 @@
   "state": "ma",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "williams-country-club": {
+  "name": "Williams Country Club",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
+ },
+ "williams-creek-golf-course": {
+  "name": "Williams Creek Golf Course",
+  "state": "tn",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#3 96 vs 167)",
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-05"
  },
  "williamsburg-golf-club": {
   "name": "Williamsburg Golf Club",
@@ -24242,6 +26197,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "winchester-country-club-winchester-2": {
+  "name": "Winchester Country Club",
+  "state": "ky",
+  "map": true,
+  "checked": "2026-12-05"
+ },
  "windber-country-club": {
   "name": "Windber Country Club",
   "state": "pa",
@@ -24288,6 +26249,26 @@
   "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
   "checked": "2026-12-05"
  },
+ "windyke-country-club": {
+  "name": "Windyke Country Club",
+  "state": "tn",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#6 579 vs 379; #12 215 vs 441; #13 441 vs 233; #16 192 vs 406; #17 505 vs 170)",
+  "checked": "2026-12-05"
+ },
+ "windyke-country-club-east-course": {
+  "name": "Windyke Country Club (East Course)",
+  "state": "tn",
+  "map": true,
+  "checked": "2026-12-05"
+ },
+ "windyke-country-club-west-course": {
+  "name": "Windyke Country Club (West Course)",
+  "state": "tn",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#6 579 vs 379; #12 215 vs 441; #13 441 vs 233; #16 192 vs 406; #17 505 vs 170)",
+  "checked": "2026-12-05"
+ },
  "winged-foot-golf-club-east-course": {
   "name": "Winged Foot Golf Club (East Course)",
   "state": "ny",
@@ -24300,6 +26281,13 @@
   "state": "ri",
   "map": true,
   "checked": "2026-12-03"
+ },
+ "winnfield-golf": {
+  "name": "Winnfield Golf",
+  "state": "wv",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "wintergreen-resort-devils-knob": {
   "name": "Wintergreen Resort Devils Knob",
@@ -24472,6 +26460,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "woodhaven-country-club-louisville": {
+  "name": "Woodhaven Country Club",
+  "state": "ky",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "woodhaven-golf-club": {
   "name": "Woodhaven Golf Club",
   "state": "sc",
@@ -24523,6 +26518,19 @@
   "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
   "checked": "2026-12-04"
  },
+ "woodridge-golf-club": {
+  "name": "Woodridge Golf Club",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
+ },
+ "woods-fort-golf-course": {
+  "name": "Woods Fort Golf Course",
+  "state": "tn",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "woods-golf-course-the-blue-white-course": {
   "name": "Woods Golf Course The (Blue White Course)",
   "state": "ga",
@@ -24571,6 +26579,13 @@
   "detail": "holes with more than one line: 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 16, 17, 18",
   "checked": "2026-12-05"
  },
+ "woodson-bend-resort": {
+  "name": "Woodson Bend Resort",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "woodstock-country-club": {
   "name": "Woodstock Country Club",
   "state": "vt",
@@ -24604,6 +26619,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "world-of-golf": {
+  "name": "World Of Golf",
+  "state": "ky",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-05"
+ },
  "world-tour-golf-links": {
   "name": "World Tour Golf Links",
   "state": "sc",
@@ -24616,6 +26638,12 @@
   "state": "ma",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "worthington-golf-club-parkersburg": {
+  "name": "Worthington Golf Club",
+  "state": "wv",
+  "map": true,
+  "checked": "2026-12-05"
  },
  "worthington-manor-golf-club": {
   "name": "Worthington Manor Golf Club",
@@ -24655,6 +26683,13 @@
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#14 253 vs 168)",
   "checked": "2026-12-03"
+ },
+ "wynridge-golf-club": {
+  "name": "Wynridge Golf Club",
+  "state": "tn",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-05"
  },
  "wyoming-valley-country-club": {
   "name": "Wyoming Valley Country Club",

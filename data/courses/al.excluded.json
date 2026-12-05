@@ -1,0 +1,712 @@
+{
+  "generated": "2026-12-05",
+  "state": "AL",
+  "excluded": [
+    {
+      "ogapiId": "cd5628ec-0981-45f4-8e1e-0e5da7a26b2f",
+      "name": "Blackberry Trails Golf Course",
+      "city": "Florence",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "88f9b8db-5a09-450b-8a78-dfb3e3f0ec8d",
+      "name": "Headland Country Club",
+      "city": "Headland",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "name": "Greystone G&CC Legacy",
+      "city": "Hoover",
+      "holes": 18,
+      "reason": "duplicate of greystone-g-cc-legacy (same card and 0.89 mi apart, \"Greystone G&CC Legacy\" ≈ \"Greystone G&CC Legacy\")"
+    },
+    {
+      "ogapiId": "320c72bb-d168-4164-88e7-49714b51d308",
+      "name": "Aliceville Golf Course",
+      "city": "Aliceville",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "5ab894b7-29f4-497f-a477-c9c86a626cc3",
+      "name": "Greene County Golf Course",
+      "city": "Eutaw",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "a8710c8d-6522-48d4-b0fc-c398a17db689",
+      "name": "Montevallo Golf Course",
+      "city": "Montevallo",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "3ee18a76-6e79-478f-a335-6e0f1c6ccbf6",
+      "name": "Repar Golf DP",
+      "city": "Decatur",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "a7c27fa0-ff43-45e8-aa78-0888e9662b60",
+      "name": "Slab Creek Golf Course",
+      "city": "Horton",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "4c0cf77d-e303-4dc6-b640-6350452fffcf",
+      "name": "Valley View Golf Course",
+      "city": "Huntsville",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "4e75635a-ed82-46da-8bff-a8027e3d8c75",
+      "name": "Gateway Golf & Learning Center",
+      "city": "Montgomery",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "517b7484-2881-4eca-80e8-335944b547f7",
+      "name": "RTJ Oxmoor Valley Golf",
+      "city": "Birmingham",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "71da8692-8c7b-4dbe-a7d4-c73dcf23b8cd",
+      "name": "Lakeview Country Club",
+      "city": "Greensboro",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "491f4669-6e8f-4b9f-8cae-4b60062ad14d",
+      "name": "The Meadows Golf Course",
+      "city": "Harpersville",
+      "holes": 18,
+      "reason": "hole data has 12 holes"
+    },
+    {
+      "ogapiId": "8651a69f-9065-429b-a529-2b62cdb1443d",
+      "name": "Cypress Creek Golf Course",
+      "city": "Mobile",
+      "holes": 18,
+      "reason": "hole data has 13 holes"
+    },
+    {
+      "ogapiId": "71e0826e-20bb-41ce-8736-9bd922a59952",
+      "name": "Indian Hills Golf Course",
+      "city": "Tuscaloosa",
+      "holes": 18,
+      "reason": "hole data has 13 holes"
+    },
+    {
+      "ogapiId": "318a2297-eae8-4235-a02b-486462bac8ef",
+      "name": "Lake Forest Golf Course",
+      "city": "Daphne",
+      "holes": 18,
+      "reason": "hole data has 14 holes"
+    },
+    {
+      "ogapiId": "348e0efd-92d5-4237-b47b-2d80172a219a",
+      "name": "Kolomi",
+      "city": "Montgomery",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "535e7b91-879a-42f3-acde-40edddd2b39c",
+      "name": "Heritage Golf",
+      "city": "Oneonta",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "8468874c-725a-4782-bc8f-bcb8895e1020",
+      "name": "Spring Hill Golf Course",
+      "city": "Mobile",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "8b00f8dd-4ed7-4d7e-96e9-b79174c91a2f",
+      "name": "Glenlakes Golf Club Lakes Course",
+      "city": "Foley",
+      "holes": 18,
+      "reason": "hole data has 23 holes"
+    },
+    {
+      "ogapiId": "500dd4e9-6cf0-4882-91a0-5e5f6d5d1878",
+      "name": "Glenlakes Golf Club Vista Dunes Course",
+      "city": "Foley",
+      "holes": 18,
+      "reason": "hole data has 23 holes"
+    },
+    {
+      "ogapiId": "dce3be1c-06e0-4b2d-9b53-298edbf2e005",
+      "name": "Golden Lakes Golf Course",
+      "city": "Foley",
+      "holes": 18,
+      "reason": "hole data has 23 holes"
+    },
+    {
+      "ogapiId": "782e5390-b3e8-4027-b0e7-f71a9a93677e",
+      "name": "Cambrian Ridge",
+      "city": "Greenville",
+      "holes": 18,
+      "reason": "hole data has 26 holes"
+    },
+    {
+      "ogapiId": "95035c37-d372-40bd-80a3-e220239cd55d",
+      "name": "FarmLinks Golf Course at Pursell Farms",
+      "city": "Sylacauga",
+      "holes": 18,
+      "reason": "hole data has 27 holes"
+    },
+    {
+      "ogapiId": "f226d1c9-b176-4aa2-9fee-cb5fe3f0b1a3",
+      "name": "Glenlakes Golf Club",
+      "city": "Foley",
+      "holes": 18,
+      "reason": "hole data has 27 holes"
+    },
+    {
+      "ogapiId": "77c60af9-5ea7-4a61-baae-492873f98389",
+      "name": "RTJ Ross Bridge Golf",
+      "city": "Hoover",
+      "holes": 18,
+      "reason": "hole data has 28 holes"
+    },
+    {
+      "ogapiId": "c1eb1c86-54d7-403b-9b82-1d75cd1cf88a",
+      "name": "Robert Trent Jones Golf Trail at the Shoals",
+      "city": "Alabama Shores",
+      "holes": 18,
+      "reason": "hole data has 33 holes"
+    },
+    {
+      "ogapiId": "59562759-9d4f-4c40-8396-23a8b473b9f7",
+      "name": "RTJ Grand National Golf",
+      "city": "Opelika",
+      "holes": 18,
+      "reason": "hole data has 33 holes"
+    },
+    {
+      "ogapiId": "9d3f6909-00cf-4aed-a1c5-3932a3599a17",
+      "name": "Mountain Brook Club",
+      "city": "Mountain Brook",
+      "holes": 18,
+      "reason": "hole data has 5 holes"
+    },
+    {
+      "ogapiId": "fd316e22-8c10-4349-8a0d-99a329eb4e27",
+      "name": "Burning Tree Country Club",
+      "city": "Decatur",
+      "holes": 18,
+      "reason": "hole data has 8 holes"
+    },
+    {
+      "ogapiId": "aa1eeb95-ec79-4904-9c1d-673398d14b13",
+      "name": "Clanton Country Club",
+      "city": "Clanton",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "3772eeb1-d733-48f7-9147-e406402d6504",
+      "name": "Desoto Country Club and Golf Course",
+      "city": "Fort Payne",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "685abc75-b265-4190-9a46-8d4190475b1c",
+      "name": "Evans Barnes Golf Course",
+      "city": "Andalusia",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "ab3ed3ab-0954-4ceb-bd81-1a2744fd82e0",
+      "name": "Evergreen Golf Club",
+      "city": "Evergreen",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "25cdf556-548e-4176-9818-15eeb2fae147",
+      "name": "Holly Hills Country Club",
+      "city": "Bay Minette",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "5174db9d-c069-4cce-adc2-702ec7829ad7",
+      "name": "Jackson Links",
+      "city": "Jackson",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "f867fb40-0bc5-4d6a-9dec-3138bebccc37",
+      "name": "Lakeside Golf Course",
+      "city": "Huntsville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "6c64821d-ac9c-4ade-ac25-25b1859b354e",
+      "name": "Marion Military Institute Golf Course",
+      "city": "Marion",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "e2e3a8be-36dc-4abd-adba-ffc8c57530e0",
+      "name": "Pell City Country Club",
+      "city": "Pell City",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "0af3475a-38a8-4fab-a5c8-a0f29f8ebf2e",
+      "name": "Scottsboro Country Club and Golf Course",
+      "city": "Scottsboro",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "290d61e5-c38c-4a66-8ee0-031d392f9f3f",
+      "name": "Valleyside Golf Course",
+      "city": "Huntsville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "e7f3caaa-1867-4dfa-be4b-8d8952b39487",
+      "name": "Knolls Country Club",
+      "city": "Reform",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "945dfdf9-37e5-4b22-b09e-0f236b84f20f",
+      "name": "Sumter Country Club",
+      "city": "York",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "a365552a-f856-4084-a0cb-ac8c15a08dd5",
+      "name": "Oak Hill Country Club",
+      "city": "Sulligent",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "72183d80-0c08-4242-89d3-e34ce078f7cd",
+      "name": "Arrowhead Country Club",
+      "city": "Montgomery",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "78e23fc1-2c15-4897-a172-e2e284eb8422",
+      "name": "Lakewood Golf Course",
+      "city": "Phenix City",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "bed07908-d238-4123-935b-f2631b088131",
+      "name": "Anniston Country Club",
+      "city": "Anniston",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "ccd46d2c-4fb2-4f55-9f28-d2d54d53bd67",
+      "name": "Enterprise Country Club",
+      "city": "Enterprise",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "5c23d4ff-d28b-4682-8a82-1b8f2912fc82",
+      "name": "Magnolia Meadows Golf Course",
+      "city": "Columbiana",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "5f8fa840-182a-427e-a1c7-b2c76006d13d",
+      "name": "Selma Valley Golf Course",
+      "city": "Valley Grande",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "ec695d24-9b8d-4f71-bdce-18af6eef1087",
+      "name": "The Pines Of Chatom Golf Course",
+      "city": "Chatom",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "4e7da5f0-b172-4225-96b1-3d27ea12ba94",
+      "name": "Mill Creek Golf Course",
+      "city": "Citronelle",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "1eb297f6-c091-4e53-a66e-927e2fb3571c",
+      "name": "Pine Tree Country Club",
+      "city": "Irondale",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "5bc66d5e-c298-49ee-97f1-252441348497",
+      "name": "Dothan National Golf Club",
+      "city": "Dothan",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "a8b68475-4a51-4807-b326-48fcae8e8449",
+      "name": "Gulf Links Golf Course",
+      "city": "Foley",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "ba9bcf70-59b9-4d6a-8f0f-d0f6f524de34",
+      "name": "Lakepoint State Park Resort Golf Course",
+      "city": "Eufaula",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "079f890e-82d5-4e43-b671-28c94956c7ef",
+      "name": "Moores Mill Golf Club",
+      "city": "Auburn",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "1a42b3a7-f75c-422e-93ca-c9e653ca7ba2",
+      "name": "Old Overton Club",
+      "city": "Vestavia Hills",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "fda48650-f989-4626-af25-510e7bbffe9f",
+      "name": "Pikeville Country Club",
+      "city": "Guin",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "2097aa9f-1eea-44ea-b351-3b1069418e5a",
+      "name": "Saugahatchee Country Club",
+      "city": "Opelika",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "62b9ff10-cdd6-425e-b481-96db4133e1fe",
+      "name": "Decatur Golf and Country Club",
+      "city": "Decatur",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "66c24f46-fa6b-4d94-be41-b0328d680632",
+      "name": "Fox Run",
+      "city": "Meridianville",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "f9d653b1-b2d2-4fef-8174-973628722dd4",
+      "name": "Terrapin Hills Country Club",
+      "city": "Fort Payne",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "0c03b701-5a8d-40d6-a9dc-b8f725d5c4af",
+      "name": "Trussville Country Club",
+      "city": "Trussville",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "a50cd8d6-f0ee-4237-9f43-ea364322e47a",
+      "name": "Eufaula Country Club",
+      "city": "Eufaula",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "cbb608ea-0126-4c79-b18b-b85834c10545",
+      "name": "Goosepond Plantation Golf Course",
+      "city": "Scottsboro",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "218fc265-efdf-4fb1-a28d-57ab4a20122e",
+      "name": "Indian Oaks Golf Club",
+      "city": "Anniston",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "2f89c1ac-90b5-4b85-9874-debe8b991849",
+      "name": "Lilmole Run Golf Course",
+      "city": "Mentone",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "ffb6d128-f283-433e-bf31-6c99b3201dcf",
+      "name": "Quail Walk Golf Course",
+      "city": "Wetumpka",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "263fd591-dc8d-4bfa-be48-e63ad2483b3c",
+      "name": "Redmont Country Club",
+      "city": "Red Bay",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "32d55312-2516-4ac9-ada3-bfea4f24b537",
+      "name": "Troy Country Club",
+      "city": "Troy",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "68db696a-37bd-4571-b6ab-62764315df08",
+      "name": "Auburn University Club",
+      "city": "Auburn",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "f2108d73-8e56-4cc7-8683-3e3c13756c2c",
+      "name": "Country Club Of Alabama",
+      "city": "Eufaula",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "db547673-b47b-494b-afe6-b51f1238efc4",
+      "name": "Old Overton Club",
+      "city": "Vestavia Hills",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "3583e0f9-893b-4698-9e86-5fd461a14784",
+      "name": "Sunset Landing Golf Course",
+      "city": "Huntsville",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "c8b65271-7854-4e53-885f-d7d408ab5e3b",
+      "name": "The Golf Club of the Wharf",
+      "city": "Gulf Shores",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "eb5e24b5-3efe-489f-8ccb-83103cf01bed",
+      "name": "Hidden Meadows Golf Course",
+      "city": "Northport",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "166e7f1b-9d45-457a-b8a1-019d066b7da8",
+      "name": "Kilgore's Roundabout Plantation Golf Course",
+      "city": "Dothan",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "0f7a852a-5f1e-44c8-8336-7e3796a356fe",
+      "name": "Steelwood Country Club",
+      "city": "Loxley",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "6479bded-e9a4-4abe-ac80-751989478872",
+      "name": "Tartan Pines Golf Club",
+      "city": "Enterprise",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "1a26c357-e18a-4c09-9457-f76c41280776",
+      "name": "Auburn Links",
+      "city": "Auburn",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "3a2b6b3c-bfca-4399-9e6b-102f7b39ee3a",
+      "name": "Cottonwood Golf Club",
+      "city": "Montgomery",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "907906de-7c32-4ac3-a68c-94e31ddf4bd7",
+      "name": "Gulf Shores Gulf Club",
+      "city": "Gulf Shores",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "7ec89d66-35f4-4358-9a68-a1b4c66d97bc",
+      "name": "The Links",
+      "city": "Tuscaloosa",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "14df9878-bf0a-4c2e-9762-36bb7f89572a",
+      "name": "Isle Dauphine Golf Club",
+      "city": "Dauphin Island",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "b721453d-99f2-48a2-b3e0-a46335a8c399",
+      "name": "Spring Creek Golf Course",
+      "city": "Tuscumbia",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "72294e5e-198f-493e-a0c2-dcbf64ec2875",
+      "name": "Kraftsmens Club",
+      "city": "Gulf Shores",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "5c16cce1-eda2-4883-9574-d28f91f52c89",
+      "name": "Attalla Country Club",
+      "city": "Attalla",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "1469fd75-3795-4819-8e12-26321c5e44d4",
+      "name": "Briarmeade Golf Club",
+      "city": "Glencoe",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "3daf5a53-7445-4a4e-b610-73d4db7211e5",
+      "name": "Castle Pines Golf Course",
+      "city": "Gardendale",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "07a89c79-b2eb-40c9-9e7e-2f45cbfa77bd",
+      "name": "Cullman Golf Course",
+      "city": "Hanceville",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "95973a8e-0fe5-4bbc-9702-46f065df55ad",
+      "name": "Cypress Tree Golf Club",
+      "city": "Montgomery",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "61d46810-8d11-4048-91b2-1e02fce81201",
+      "name": "Pine Hill Country Club",
+      "city": "Choccolocco",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "bc420ca9-daa7-4e5b-9108-4400d2efb457",
+      "name": "River Run",
+      "city": "Redland",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "11e74294-5f08-41b9-9798-d615938bd4c7",
+      "name": "Tall Pines Golf Club",
+      "city": "Tuscaloosa",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "352bc95c-e2f6-4634-8d73-835ee5916465",
+      "name": "The Golf Club",
+      "city": "Anderson",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "2c89aa94-15c8-4c12-9e6e-7aae5201e89d",
+      "name": "Timber Creek Golf Club",
+      "city": "Daphne",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "b30a2807-56c2-4fc9-8513-3114321908be",
+      "name": "The Links at Redstone",
+      "city": "Huntsville",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "613d5cee-30ab-44a5-b462-77a662e9c149",
+      "name": "Albertville Golf and Country Club",
+      "city": "Albertville",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "d4cd3b20-0077-4f77-b598-ba90f7be9568",
+      "name": "Silver Lakes",
+      "city": "Glencoe",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "fde3d8f2-2e16-4da8-9f48-35ef2fee3a10",
+      "name": "Willow Point Golf & Country Club",
+      "city": "Alexander City",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    }
+  ]
+}

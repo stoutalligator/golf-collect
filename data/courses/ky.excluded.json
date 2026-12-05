@@ -1,0 +1,475 @@
+{
+  "generated": "2026-12-05",
+  "state": "KY",
+  "excluded": [
+    {
+      "ogapiId": "8a9a9aa4-ef2d-4cb7-9fea-fd705921e8ed",
+      "name": "Bobby Nichols Golf Course",
+      "city": "Louisville",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "76986124-8a91-4073-b625-ce21df8d76f8",
+      "name": "Fairdale Country Club",
+      "city": "Fairdale",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "0dfb975f-68ce-4e92-8e75-7b760c279941",
+      "name": "Pendleton Hills",
+      "city": "New Washington",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "5d2220dc-78ce-4a18-a8f7-783e85ea69da",
+      "name": "Athens Golf Center",
+      "city": "Lexington",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "6695a097-8840-44d8-b711-73c4f9f0187b",
+      "name": "Jenny Wiley State Resort Park",
+      "city": "Prestonsburg",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "8a4ab401-8260-45c1-9852-888d672cdc6c",
+      "name": "Man O' War Golf Learning Center",
+      "city": "Lexington",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "84c131c7-021a-4a96-8ab1-3aea586d9a75",
+      "name": "Mini-golf Course",
+      "city": "Middletown",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "6af07830-6f13-4ef7-a10a-85cd6a0eedc3",
+      "name": "Pleasant Valley Country Club",
+      "city": "West Liberty",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "981885ed-a5b9-409f-8ccb-36556a433ad9",
+      "name": "Caveland Country Club",
+      "city": "Horse Cave",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "9f8cd481-13e5-4767-95b3-b3d3787f701a",
+      "name": "Paul Walker Municipal Golf Course",
+      "city": "Bowling Green",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "b48f4543-9126-4601-a221-52ecc8be860f",
+      "name": "Lake Forest Country Club",
+      "city": "Louisville",
+      "holes": 18,
+      "reason": "hole data has 12 holes"
+    },
+    {
+      "ogapiId": "9eee410c-473d-46b4-8970-427af10a27cb",
+      "name": "Rolling Hills Golf Course",
+      "city": "Russellville",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "87c6d112-a01e-43e1-9660-7e9e8c98e2f9",
+      "name": "Spring Valley Golf Club",
+      "city": "Lexington",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "50dcaf57-6469-4f4d-a7f8-9668321b6c19",
+      "name": "Breckinridge Golf Course",
+      "city": "Morganfield",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "86d5cfb1-c579-47c4-8b0f-989cebfeba13",
+      "name": "Eagle Ridge Golf Course",
+      "city": "Adams",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "bd809f2a-91cd-4b0f-906e-516551f6cefa",
+      "name": "Hickory Sticks Golf Club",
+      "city": "California",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "b3c8b36c-317d-4a1a-97a9-5993946768b2",
+      "name": "Indian Hills Country Club",
+      "city": "Bowling Green",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "9423c970-c5a3-4153-8fc3-4b33e993a3da",
+      "name": "LaRue County Golf Course",
+      "city": "Hodgenville",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "5197b6fe-97ec-4e71-9b03-fe9710161de4",
+      "name": "The Links Resort Golf Course",
+      "city": "Jamestown",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "5075126f-5267-404b-80bf-c1819ed7565d",
+      "name": "Weissinger Hills Golf Course",
+      "city": "Shelbyville",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "1f0ddd80-9e10-41d5-96c8-cac7de5e7562",
+      "name": "Champions Trace",
+      "city": "Nicholasville",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "216f0835-e651-4b18-826c-4ff4a9fdaacb",
+      "name": "Old Silo Golf Course",
+      "city": "Mount Sterling",
+      "holes": 18,
+      "reason": "hole data has 27 holes"
+    },
+    {
+      "ogapiId": "26397eda-7b30-4165-b6c8-ca91d970a7b0",
+      "name": "Hurstbourne Country Club",
+      "city": "Hurstbourne",
+      "holes": 18,
+      "reason": "hole data has 29 holes"
+    },
+    {
+      "ogapiId": "21f7d774-fd96-4c51-b6c6-aec7d0742df4",
+      "name": "Kincaid Lake Golf Course",
+      "city": "Girard",
+      "holes": 18,
+      "reason": "hole data has 31 holes"
+    },
+    {
+      "ogapiId": "1b51998f-fd21-4b7b-96ab-2699b8058978",
+      "name": "Highland Country Club",
+      "city": "Fort Thomas",
+      "holes": 18,
+      "reason": "hole data has 36 holes"
+    },
+    {
+      "ogapiId": "52b7aa6b-1991-4c8f-b704-24d9c7f7afba",
+      "name": "Big Hickory Golf Course",
+      "city": "Manchester",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "eb4ac89b-812a-4410-86bf-f6dba8f3db12",
+      "name": "City Park Golf Course",
+      "city": "Madisonville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "9b441a16-b601-4771-a71b-4b59df970d86",
+      "name": "Elk Fork Country Club",
+      "city": "Elkton",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "65f6c496-2898-4c70-afc4-5f77c9480225",
+      "name": "Estill County Golf Club",
+      "city": "Irvine",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "4b692952-d971-43a9-9eeb-9b4b2f0177ae",
+      "name": "Hickman Country Club",
+      "city": "Hickman",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "b7805efb-b0d6-4b97-9297-7757ac24c8e9",
+      "name": "Kentucky Hills Golf Course",
+      "city": "Edmonton",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "908271ea-9ac9-45ca-b482-cfc6a72637b5",
+      "name": "Lebanon Country Club",
+      "city": "Lebanon",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "eb342ac7-21df-4d60-b9a5-00a5927fb2cb",
+      "name": "Ohio County Community Golf Course",
+      "city": "Hartford",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "b4fc8038-9e47-4a99-914e-63228dba3f52",
+      "name": "Owl Creek Country Club",
+      "city": "Anchorage",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "80c19cf0-1f1e-430a-99c0-6818a56454fd",
+      "name": "Perry Park Golf Resort - Antlers",
+      "city": "Perry Park",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "053037ea-daa2-4be5-a463-dc488001a05a",
+      "name": "Perry Park Golf Resort - Buckskin",
+      "city": "Perry Park",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "67f7791e-d2aa-4c61-9d84-327ce4fc28c2",
+      "name": "Perry Park Golf Resort - Whitetail",
+      "city": "Perry Park",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "56787c7b-f361-45f9-aa01-6853fcffacb0",
+      "name": "Stoner Creek",
+      "city": "Paris",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "bed34d3b-259b-4e34-947c-e4dbb78ba817",
+      "name": "Kenton Station Golf Course",
+      "city": "Maysville",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "2cad1afc-1f8c-4eab-9903-b4d8e96d4f25",
+      "name": "Meadowbrook Golf Course",
+      "city": "Lexington",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "51da5938-e991-4acc-b464-ca23765c3dd0",
+      "name": "Lincoln Homestead State Park",
+      "city": "Springfield",
+      "holes": 18,
+      "reason": "implausible total par 78"
+    },
+    {
+      "ogapiId": "bccf3514-ef30-4e42-be13-0f281907759f",
+      "name": "Benton Golf & Country Club",
+      "city": "Benton",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "024e1f38-3fd2-473c-94d1-e2163bcff4d4",
+      "name": "General Burnside State Park",
+      "city": "Burnside",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "1316f825-8d6a-471f-96e2-5085ff957ae1",
+      "name": "Wayne county country club",
+      "city": "Monticello",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "935d2957-af08-4c0e-ab10-b89c9947a878",
+      "name": "Connemara Golf Course",
+      "city": "Nicholasville",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "cff39b36-b3b1-4d45-b46f-bd1a02434f68",
+      "name": "The Brook Golf Club",
+      "city": "Versailles",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "6492e095-c0b4-47c1-ac99-e1832e17c18d",
+      "name": "The Pines At Lindsey Wilson",
+      "city": "Columbia",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "2fa46ae9-92ef-4382-ae8c-a216fb698dda",
+      "name": "Crooked Creek Golf Club",
+      "city": "London",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "cbadf5fd-eb54-4af8-b3e5-c390f29e0f32",
+      "name": "Fox Hollow Golf Club",
+      "city": "Glasgow",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "a8a89268-dc9d-4842-a04c-fe3cc0221a6e",
+      "name": "Hidden Hills Golf and Country Club",
+      "city": "Tompkinsville",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "5ce225fe-49e0-4477-ab97-80e908603aef",
+      "name": "Lakeshore Country Club",
+      "city": "Madisonville",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "45196121-3c69-4820-9846-3cbac610a072",
+      "name": "Olde Stone Golf Course",
+      "city": "Bowling Green",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "b35de359-ed7e-4174-b82f-99d69852eb64",
+      "name": "Thoroughbred Golf Club",
+      "city": "Nicholasville",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "a44f819e-bfa1-4d86-ac7d-e512f1253d7c",
+      "name": "Fulton Country Club",
+      "city": null,
+      "holes": 18,
+      "reason": "missing town"
+    },
+    {
+      "ogapiId": "b7f79a4f-29d9-43cd-ba32-17821cf764e5",
+      "name": "Fleming County Golf Association",
+      "city": "Flemingsburg",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "997497f0-0b1c-49d0-841f-0a4ff1e24ed6",
+      "name": "Middlesboro Country Club",
+      "city": "Middlesboro",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "82bcfdd7-a2d9-40d9-bf2c-c2bdd57527be",
+      "name": "Sleepy Hollow Country Club",
+      "city": "Cumberland",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "e7bc6f98-32ca-4e43-9805-766020751708",
+      "name": "Cozy Acres Golf Links",
+      "city": "Catlettsburg",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "955e3692-3d50-4014-98ac-ffbb8bcc5e9a",
+      "name": "Ryland Lakes Golf Course",
+      "city": "Bellevue",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "5fc4bda7-3739-461a-9aa9-483be0b24242",
+      "name": "Emerald Greens Golf Course",
+      "city": "Pikeville",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "5e01ed17-d192-4990-9e4d-b9be54ab8ed4",
+      "name": "Glenmary Country Club",
+      "city": "Louisville",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "4d152714-7d82-44c2-a223-810999164a71",
+      "name": "Legacy Golf Course (Closed)",
+      "city": "Leitchfield",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "bf6d6267-8b43-44e7-945b-20266e87a398",
+      "name": "Lindsey Golf Course",
+      "city": "Fort Knox",
+      "holes": 18,
+      "reason": "unknown access type \"Military/Public\""
+    },
+    {
+      "ogapiId": "de4a91d2-10f1-4be2-932e-c35ac411f0fc",
+      "name": "Lakewood Country Club of Russell Springs",
+      "city": "Russell Springs",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "bf864576-1dd3-4db9-aa2e-4a8301ad2385",
+      "name": "Peninsula Golf Resort",
+      "city": "Lancaster",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Public\""
+    },
+    {
+      "ogapiId": "093fde6b-9994-41ae-8961-1522abdf0a36",
+      "name": "Dan Hall Mountain Resort",
+      "city": "Pineville",
+      "holes": 9,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "ogapiId": "99e67c86-ea1d-4c76-8b99-56585c02ba55",
+      "name": "Longview Golf Club",
+      "city": "Georgetown",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    }
+  ]
+}
