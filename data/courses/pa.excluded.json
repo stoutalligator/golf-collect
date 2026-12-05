@@ -1422,6 +1422,36 @@
       "city": "Hawley",
       "holes": 18,
       "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "name": "Hershey Country Club",
+      "city": "Palmdale",
+      "holes": 18,
+      "reason": "duplicate of country-club-of-hershey-west-course (same card and 0.45 mi apart, \"Country Club Of Hershey (West Course)\" ≈ \"Hershey Country Club\")"
+    },
+    {
+      "name": "Merion Golf Club (West Course)",
+      "city": "Ardmore",
+      "holes": 18,
+      "reason": "duplicate of merion-golf-club-west (same card and 0.26 mi apart, \"Merion Golf Club West\" ≈ \"Merion Golf Club (West Course)\")"
+    },
+    {
+      "name": "Philadelphia Cricket Club (Wissahickon Golf Course)",
+      "city": "Flourtown",
+      "holes": 18,
+      "reason": "duplicate of wissahickon (same card and 0.29 mi apart, \"Philadelphia Cricket Club (Wissahickon Golf Course)\" ≈ \"Wissahickon\")"
+    },
+    {
+      "name": "Shawnee Inn Golf Resort (White Blue Course)",
+      "city": "Shawnee on Delaware",
+      "holes": 18,
+      "reason": "duplicate of shawnee-inn-golf-resort-white-blue-course (same card and 0.61 mi apart, \"Shawnee Inn Golf Resort (White Blue Course)\" ≈ \"Shawnee Inn Golf Resort (White Blue Course)\")"
+    },
+    {
+      "name": "Union League Golf Club",
+      "city": "Philadelphia",
+      "holes": 18,
+      "reason": "duplicate of torresdale-union-league-golf-club-course (same card and 0.41 mi apart, \"Torresdale (Union League Golf Club Course)\" ≈ \"Union League Golf Club\")"
     }
   ]
 }

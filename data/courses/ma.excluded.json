@@ -477,6 +477,12 @@
       "city": "South Yarmouth",
       "holes": 18,
       "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "name": "Tyngsboro Country Club",
+      "city": "Tyngsborough",
+      "holes": 9,
+      "reason": "duplicate of tyngsboro-country-club (same card and 0.14 mi apart, \"Tyngsboro Country Club\" ≈ \"Tyngsboro Country Club\")"
     }
   ]
 }

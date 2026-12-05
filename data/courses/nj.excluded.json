@@ -862,6 +862,18 @@
       "city": "Hamburg",
       "holes": 18,
       "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "name": "Bey Lea Municipal Golf Course",
+      "city": "Toms River",
+      "holes": 18,
+      "reason": "duplicate of bey-lea-golf-course (same card and 0.23 mi apart, \"Bey Lea Golf Course\" ≈ \"Bey Lea Municipal Golf Course\")"
+    },
+    {
+      "name": "Trump National Golf Club, Colts Neck",
+      "city": "Colts Neck",
+      "holes": 18,
+      "reason": "duplicate of trump-national-golf-club-colts-neck-championship-course (same card and 0.32 mi apart, \"Trump National Golf Club, Colts Neck\" ≈ \"Trump National Golf Club Colts Neck Championship Course\")"
     }
   ]
 }

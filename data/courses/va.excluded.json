@@ -1,0 +1,903 @@
+{
+  "generated": "2026-12-04",
+  "state": "VA",
+  "excluded": [
+    {
+      "ogapiId": "b40bff4d-9569-407a-8e2b-d9bc913a13f2",
+      "name": "Monte Vista Golf Club",
+      "city": "Gibson Station",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "2eb4c362-e8e8-436b-8064-b4a48f7565a7",
+      "name": "Blue At Ringgold Golf Club",
+      "city": "Ringgold",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "55329ab7-5a8d-46ba-9336-f8573c5b12ef",
+      "name": "Cedar Hills Golf Club",
+      "city": "Lynchburg",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "7ba6584d-b2b7-44bd-8ea9-a2458f16f06c",
+      "name": "Four Seasons Golf Center",
+      "city": "Braddock",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "a5519f25-9837-482a-a3a1-35df86f2fff8",
+      "name": "Horsepasture Par 3 Golf Course",
+      "city": "Horse Pasture",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "d2e0fe50-5f43-4a51-905e-ff828793cd6a",
+      "name": "JMU Practice Golf",
+      "city": "Harrisonburg",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "063987c7-7391-4587-b67c-e6cf56eb6640",
+      "name": "Peaks Par 3 Golf Course",
+      "city": "Lynchburg",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "f2784cd5-8671-4684-b3b4-53b13e904482",
+      "name": "Putt-Putt Fun Center",
+      "city": "Roanoke",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "d992f8f9-fbb4-49d7-a96d-b4c23d98cdac",
+      "name": "Red White At Ringgold Golf Club",
+      "city": "Ringgold",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "c253a431-a101-499a-92fa-fb377e3f542d",
+      "name": "Shadow Ridge Golf Club",
+      "city": "Amherst",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "dcfcf17b-330f-4a72-a962-20cd389396e1",
+      "name": "Top Golf",
+      "city": "Virginia Beach",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "0cd3597b-4cfa-4567-9034-991496a3ee20",
+      "name": "Topgolf",
+      "city": "One Loudoun",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "83cfbbf3-008c-436c-8142-8f364c5df27b",
+      "name": "Glen Oak Golf Club",
+      "city": "Danville",
+      "holes": 18,
+      "reason": "hole data has 14 holes"
+    },
+    {
+      "ogapiId": "90db344e-f0d2-4bdc-aa6d-d16663edaace",
+      "name": "Heronwood",
+      "city": "Upperville",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "cf80febc-be43-456f-a941-fb558af7730d",
+      "name": "Lakeview Golf Club Eagle Eye Par 3 Course",
+      "city": "Harrisonburg",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "713ae899-936b-426a-a9d6-623c7e824432",
+      "name": "Meadows Golf Club",
+      "city": "Locust Grove",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "1653c1ec-82f4-4d02-933c-f4082dc82c8d",
+      "name": "Old Course",
+      "city": "Hot Springs",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "d92a3d34-0304-4568-af45-7352148f63b0",
+      "name": "The Cascades",
+      "city": "Hot Springs",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "c6e7a5e0-eb6b-46d2-93e5-896a1db8b1f5",
+      "name": "The Shoe Course At Golden Horseshoe Golf Club",
+      "city": "Williamsburg",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "248cafec-570a-41e9-ab7b-7f6939c36d71",
+      "name": "Westpark Golf Club",
+      "city": "Leesburg",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "c08ed00f-75c5-4a5a-b50c-0ef0a41bd4b4",
+      "name": "Waynesboro Country Club",
+      "city": "Waynesboro",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "7e9a50e1-68a0-46b4-a82b-0f7ef7bbe8e3",
+      "name": "Cedar Point Country Club Par 3 Course",
+      "city": "Suffolk",
+      "holes": 18,
+      "reason": "hole data has 24 holes"
+    },
+    {
+      "ogapiId": "609b60eb-4652-4695-8e69-6f9dbe4745cb",
+      "name": "Bayville Golf Club",
+      "city": "Virginia Beach",
+      "holes": 18,
+      "reason": "hole data has 26 holes"
+    },
+    {
+      "ogapiId": "de219263-4f70-423a-ab9a-27a515224528",
+      "name": "The Golf Club of Virginia at Beacon Hill",
+      "city": "Leesburg",
+      "holes": 18,
+      "reason": "hole data has 26 holes"
+    },
+    {
+      "ogapiId": "73d66101-05c6-4cbb-a179-e65a7b5e7af7",
+      "name": "Bay Creek Golf Course",
+      "city": "Cape Charles",
+      "holes": 18,
+      "reason": "hole data has 28 holes"
+    },
+    {
+      "ogapiId": "4a26de90-c3cb-4993-8027-57c5960f8695",
+      "name": "Trump National Golf Club",
+      "city": "Reston",
+      "holes": 18,
+      "reason": "hole data has 37 holes"
+    },
+    {
+      "ogapiId": "8674195e-31e7-4531-b570-68b6d014ce22",
+      "name": "Bowling Green Country Club",
+      "city": "Front Royal",
+      "holes": 18,
+      "reason": "hole data has 39 holes"
+    },
+    {
+      "ogapiId": "01b45096-b3d9-460f-a64f-f45c78a7919f",
+      "name": "Amelia Golf Country Club",
+      "city": "Amelia Court House",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "867cf0d5-2ac4-4c8e-a20c-51b650cd0d83",
+      "name": "Farmville Municipal Golf Course",
+      "city": "Farmville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "b6258bbc-1559-4624-ba0b-ab2f4c33bd8a",
+      "name": "Loch Lowman Golf Course",
+      "city": "Fairlawn",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "ad58c5f3-40a0-40f4-8c45-e21c424834f6",
+      "name": "Sycamore Ridge Golf Club",
+      "city": "Goodview",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "be93ff7d-0eb3-47b2-8a7b-58a9f8ced11c",
+      "name": "Woodside Country Club",
+      "city": "Tappahannock",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "904bc97f-8863-43a6-8248-177df74571eb",
+      "name": "Bedford Country Club",
+      "city": "Bedford",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "c66fdab8-2d6c-4e26-98ba-f03ddef8c707",
+      "name": "West Point Country Club",
+      "city": "West Point",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "36ee5adb-cee4-4498-b782-ae9634231cd5",
+      "name": "Briery Country Club",
+      "city": "Keysville",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "83c0083f-423c-4941-a8ee-01309904fc90",
+      "name": "Lunenburg Country Club",
+      "city": "Kenbridge",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "3e247f21-2887-4ac2-be14-5325debf0b76",
+      "name": "Tanglewood Shores Golf Country Club",
+      "city": "Bracey",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "d2d8b4e1-d4e1-4dc2-96b8-1300e6b74bd7",
+      "name": "Willow Creek Country Club",
+      "city": "Rocky Mount",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "6372972f-de70-4cc1-b9c1-35071dc5eb4b",
+      "name": "Millwood Country Club",
+      "city": "Boyce",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "216260ca-94ea-483a-9787-c0847babe042",
+      "name": "Crewe Country Club",
+      "city": "Crewe",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "ebc5ee5e-4354-457c-8e78-da305af9601a",
+      "name": "Mecklenburg Country Club",
+      "city": "Chase City",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "1a88b3b5-d7f8-406e-af8f-734b8e31123e",
+      "name": "River Ridge Golf Club",
+      "city": "Bracey",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "05e2111b-88bd-41f7-be57-7134bc9cdba4",
+      "name": "The Willows At Runk Pratt",
+      "city": "Hurt",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "f907b6f8-9569-44c3-ab47-1736f385c8c1",
+      "name": "Gloucester Country Club",
+      "city": "Gloucester",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "46e610b9-b480-4533-8b78-43567938e7f1",
+      "name": "Eaglewood Golf Course Eagle Course",
+      "city": "Hampton",
+      "holes": 9,
+      "reason": "implausible total par 45"
+    },
+    {
+      "ogapiId": "2f7e95d1-ac05-4cd1-86a4-7a471b7608c8",
+      "name": "Eaglewood Golf Course Raptor Course",
+      "city": "Hampton",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "a3fa88e7-216a-4c17-bffc-d61d6e6fa473",
+      "name": "Cypress Cove Country Club",
+      "city": "Franklin",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "a8911e07-37cd-4351-a210-04d6ac73a607",
+      "name": "Kempsville Greens Golf Course",
+      "city": "Virginia Beach",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "b62cc9aa-c7ac-4e9b-9c98-bcfc306faba9",
+      "name": "Mount Vernon Country Club",
+      "city": "Alexandria",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "66ee2284-1c41-436f-b55d-3f8134dc795e",
+      "name": "The Country Club Of Virginia James River Course",
+      "city": "Richmond",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "9206d961-9eda-492f-87bd-815bb0736d53",
+      "name": "Beaver Creek Golf Club",
+      "city": "Martinsville",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "33c15570-f295-4b2b-8a8e-eadf8c964843",
+      "name": "Cedar Hill Country Club",
+      "city": "Jonesville",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "2f38014c-a22b-4a51-a887-69fba6f9b4c1",
+      "name": "Chesapeake Golf Club",
+      "city": "Chesapeake",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "da19d962-a7bb-4dd8-bfd1-16e9a536d181",
+      "name": "Country Club Of Culpeper",
+      "city": "Culpeper",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "8759e49e-1ae8-4c9d-8751-4629795ab44e",
+      "name": "Eagle Haven Golf Course",
+      "city": "Virginia Beach",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "a7952c9b-b5e0-4cf9-8b8a-01914fc1d837",
+      "name": "Eastern Shore Yacht Country Club",
+      "city": "Melfa",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "89229b23-0dba-4e6e-9c95-f8cda8b2209d",
+      "name": "Lake Gaston Golf Club",
+      "city": "Gasburg",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "8b34573a-ffb5-4465-aa5c-b2b873bb251e",
+      "name": "Lake Of The Woods Country Club",
+      "city": "Locust Grove",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "461152d1-0040-4335-bea9-f1a89831bbb3",
+      "name": "Stumpy Lake Golf Course",
+      "city": "Virginia Beach",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "3fd6021c-4e0f-4940-a4d5-a0580ba571ae",
+      "name": "The Waterfront Country Club",
+      "city": "Moneta",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "d209f43d-8374-470c-a1d0-a2c401aa1d28",
+      "name": "Wintergreen Resort Stoney Creek Shamokin Tuckahoe",
+      "city": "Wintergreen",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "adbd5173-bdc4-4871-a71c-7982ae051811",
+      "name": "Forest Park Country Club",
+      "city": "Martinsville",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "9927cd56-751c-4443-8947-d8b02c289bef",
+      "name": "Golden Eagle Golf Club At Tides Inn Resort",
+      "city": "Irvington",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "1945d979-9f52-4bf7-b04b-e2413b882254",
+      "name": "Gordon Trent Golf Course",
+      "city": "Stuart",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "9e6d2fff-166c-4e57-8960-7f34c9823136",
+      "name": "Gypsy Hill Golf Club",
+      "city": "Staunton",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "26f9b254-610c-479e-be7d-cd18dc64b3b0",
+      "name": "Hobbs Hole Golf Course",
+      "city": "Tappahannock",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "0cda56d0-c43f-4183-93a7-55da6b12a3b6",
+      "name": "Holston Hills Community Golf Course",
+      "city": "Marion",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "8992bbbc-a3f0-4cde-aa29-4eb5b3408e32",
+      "name": "Ingleside Resort Country Club",
+      "city": "Staunton",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "95957ae6-32c0-4c4a-877c-15147bb51c0a",
+      "name": "Lees Hill Golf Club",
+      "city": "Fredericksburg",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "64b4de87-88ce-445a-b933-1c5952159b4a",
+      "name": "Lexington Golf Country Club",
+      "city": "Lexington",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "f4a7b1cd-60d1-4793-8567-8c2870059928",
+      "name": "Stoney Creek Golf Course",
+      "city": "Nellysford",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "730b04af-d4ba-44f5-a14c-3860c9c6a3ed",
+      "name": "The Club Of Staunton",
+      "city": "Staunton",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "39f32f47-3061-4820-aaa8-b1a12156646e",
+      "name": "The Manor Golf Club",
+      "city": "Farmville",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "bd19ee38-10bd-4f4b-ab45-d7f7530fcc2d",
+      "name": "The Pines Golf Course At Fort Eustis Ponderosa Pines Shortleaf Pines",
+      "city": "Newport News",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "15582084-df9b-4624-a98a-bd05f7d8819f",
+      "name": "Caverns Country Club Resort",
+      "city": "Luray",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "fe933dbf-7b16-4f43-9e72-92b6ef1ddda0",
+      "name": "Greene Hills Club",
+      "city": "Stanardsville",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "b13ff3f2-aca0-4aad-88b7-fe4550543595",
+      "name": "Mill Quarter Plantation Country Club",
+      "city": "Powhatan",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "17d4c75b-8c25-4d6a-936c-365f30b00c8b",
+      "name": "Westlake Golf Country Club",
+      "city": "Hardy",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "045fb506-0933-426d-9721-a8f42cfc7955",
+      "name": "Augustine Golf Club",
+      "city": "Stafford",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "9f1d8719-6fee-4ddb-8d1d-42d562375758",
+      "name": "Danville Golf Club",
+      "city": "Danville",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "d7fb2d9c-6191-4112-9f73-f61cc0a593e1",
+      "name": "Forest Greens Golf Club",
+      "city": "Triangle",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "fe3b4b94-739b-46e5-9cf5-2dc53a5b4852",
+      "name": "Glenmore Country Club",
+      "city": "Keswick",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "c6f547db-0722-40e4-b6c0-00916aa0f240",
+      "name": "The Pines Golf Course At Fort Eustis Virginia Pines Shortleaf Pines",
+      "city": "Newport News",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "8b110485-9db7-48dc-bb3c-b6f5418724f6",
+      "name": "Tuscarora Country Club",
+      "city": "Danville",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "8cc9f5b2-fcfd-403d-a35b-da2f7fbdee7b",
+      "name": "Emporia Country Club",
+      "city": "Emporia",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "6eae7270-24b0-4051-bcac-d1d90f01c133",
+      "name": "Falling River Country Club",
+      "city": "Appomattox",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "8d1379a7-21cf-4cd9-a1c2-5d0bbd889730",
+      "name": "Halifax Country Club",
+      "city": "Halifax",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "22369eba-ca32-4e8a-af95-9a08ba9e8ab2",
+      "name": "Indian Creek Yacht & Country Club",
+      "city": "Kilmarnock",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "3b9e17f9-cdef-43c2-994e-6100fc391a19",
+      "name": "International Country Club",
+      "city": "Fairfax",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "0df9fa45-ce98-4d84-a829-4c4cbadf3588",
+      "name": "Kinderton Country Club",
+      "city": "Clarksville",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "c55ed669-d76a-43eb-a4ec-cd17984ea276",
+      "name": "Piedmont Club - Haymarket",
+      "city": "Haymarket",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "6861f00a-7ad3-4e28-a52e-f50b6a21f5a5",
+      "name": "Swannanoa Country Club",
+      "city": "Afton",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "2de80f10-288c-4cc1-9edc-4670c91aaa44",
+      "name": "Wolf Creek Golf Country Club",
+      "city": "Bastian",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "4e82f949-4046-4065-9ced-4861ac84cf95",
+      "name": "Broad Bay Country Club",
+      "city": "Virginia Beach",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "86a90871-c775-4e91-a807-5dbe82f52203",
+      "name": "Quinton Oaks Golf Course",
+      "city": "Callao",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "8c3d1abd-7577-4690-9881-79260a6ddb17",
+      "name": "Southern Hills Golf Course",
+      "city": "Danville",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "6d5cbd75-8cbd-4542-bc43-859e8054b5b5",
+      "name": "Suffolk Golf Course",
+      "city": "Suffolk",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "9ac4b0a6-e96d-412b-b33f-368aded80ba7",
+      "name": "Greens Folly Golf Course",
+      "city": "South Boston",
+      "holes": 18,
+      "reason": "implausible total par 87"
+    },
+    {
+      "ogapiId": "fe84272e-e309-4de6-af73-2150a0005baa",
+      "name": "Heritage Golf Club",
+      "city": "Bassett",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "5e4f04b7-acb6-4531-8265-6e7a27631f5c",
+      "name": "Nottoway River Country Club",
+      "city": "Blackstone",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "645b8abc-b37e-4dd6-91c5-79f7ef9ab1a7",
+      "name": "The First Tee Of Hampton Roads",
+      "city": "Virginia Beach",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "6abde1b5-1cb0-44e8-afb3-60d9fb2648ec",
+      "name": "Scenic View Golf Course",
+      "city": "Chilhowie",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "bf7b477a-8303-4647-a803-fc47c8281c40",
+      "name": "The Golf Club at Lansdowne",
+      "city": "Lansdowne",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "aba1cc1d-1a33-476f-aa00-770c16d3cc5b",
+      "name": "Aeropines Golf Club Hornet Course",
+      "city": "Virginia Beach",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "ad13f8ad-488f-4b8a-baed-a32c00ecbc91",
+      "name": "Aeropines Golf Club Tomcat Course",
+      "city": "Virginia Beach",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "49ae830b-648e-4554-a080-19db23482330",
+      "name": "Cardinal Golf Club At Fort Gregg Adams Blue Course",
+      "city": "Fort Lee",
+      "holes": 9,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "ca761ef6-af0d-4cac-aabd-0b4d7ac2e384",
+      "name": "Cardinal Golf Club At Fort Gregg Adams Red Course",
+      "city": "Fort Lee",
+      "holes": 9,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "d84a3add-a47b-4420-874b-2c978a79ed8f",
+      "name": "Cardinal Golf Club At Fort Gregg Adams White Course",
+      "city": "Fort Lee",
+      "holes": 9,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "b3f2474a-7902-4343-b9b0-f74e88fcde6c",
+      "name": "Deer Cove",
+      "city": "Williamsburg",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "5d82cb9d-dcdd-466b-bc92-8c1cf71ddfd3",
+      "name": "Fort Belvoir Golf Club Gunston Course",
+      "city": "Fort Belvoir",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "5e14e352-8330-4b35-85d0-2ce42b997456",
+      "name": "Fort Belvoir Golf Club Woodlawn Course",
+      "city": "Fort Belvoir",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "2a52c3d3-42a8-473f-9228-7d47a1d6e3b7",
+      "name": "Medal Of Honor Golf Course",
+      "city": "Quantico",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "bac802a3-f7e9-45de-bb0b-f270aa7ade3b",
+      "name": "Sewells Point Golf Course",
+      "city": "Norfolk",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "62839a87-1b94-4aa6-af1e-8f2ff884415d",
+      "name": "The Pines Golf Course At Fort Eustis Virginia Pines Ponderosa Pines",
+      "city": "Newport News",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "32440d80-95d3-4276-933a-6724f9142a28",
+      "name": "The Golf Club At Creighton Farms",
+      "city": "Aldie",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Community\""
+    },
+    {
+      "ogapiId": "346e16c9-313e-423f-a457-cc621a7da243",
+      "name": "Ballyhack Golf Club",
+      "city": "Roanoke",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "ffd4db13-1c58-481e-a692-866d7585e325",
+      "name": "Evergreen Country Club",
+      "city": "Haymarket",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "2cb68c74-3a39-4c02-93a8-d38d15664069",
+      "name": "Regency At Dominion Valley Country Club",
+      "city": "Haymarket",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "d9535a78-7e78-45a9-af44-22c9c8ab8f6d",
+      "name": "Potomac Shores Golf Club",
+      "city": "Potomac Shores",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Public\""
+    },
+    {
+      "ogapiId": "51cbe2ba-f026-4ac8-9179-f3b1b4654d9f",
+      "name": "The Wedgewood Club",
+      "city": "Farmville",
+      "holes": 9,
+      "reason": "unknown access type \"Semi-Private/Municipal\""
+    },
+    {
+      "ogapiId": "d0654386-3054-4c5b-9982-cb4426e56e87",
+      "name": "Cliff View Golf Club And Inn",
+      "city": "Covington",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "ogapiId": "865f7788-4dca-442d-b2e2-48fd0eb6766e",
+      "name": "Dan Hall Mountain Resort",
+      "city": "Coeburn",
+      "holes": 9,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "ogapiId": "255d68ca-06b6-44dc-9b1c-42c459ce24ae",
+      "name": "Hells Point Golf Club",
+      "city": "Virginia Beach",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "name": "Centerville (Battlefield Golf Club Course)",
+      "city": "Chesapeake",
+      "holes": 18,
+      "reason": "duplicate of battlefield-golf-club (same card and 0.38 mi apart, \"Battlefield Golf Club\" ≈ \"Centerville (Battlefield Golf Club Course)\")"
+    },
+    {
+      "name": "Golden Horseshoe Golf Club The (Green Course)",
+      "city": "Williamsburg",
+      "holes": 18,
+      "reason": "duplicate of golden-horseshoe-golf-club-green-course (same card and 0.49 mi apart, \"Golden Horseshoe Golf Club Green Course\" ≈ \"Golden Horseshoe Golf Club The (Green Course)\")"
+    },
+    {
+      "name": "Lake Manassas (Stonewall Golf Club Course)",
+      "city": "Gainesville",
+      "holes": 18,
+      "reason": "duplicate of stonewall-golf-club (same card and 0.36 mi apart, \"Lake Manassas (Stonewall Golf Club Course)\" ≈ \"Stonewall Golf Club\")"
+    },
+    {
+      "name": "Massanutten Resort Golf Club",
+      "city": "Massanutten",
+      "holes": 18,
+      "reason": "duplicate of massanutten-resort-woodstone-meadows-course (same card and 0.33 mi apart, \"Massanutten Resort Golf Club\" ≈ \"Massanutten Resort Woodstone Meadows Course\")"
+    },
+    {
+      "name": "Newport News Golf Club at Deer Run",
+      "city": "Newport News",
+      "holes": 18,
+      "reason": "duplicate of newport-news-golf-club-deer-run-championship-course (same card and 0.56 mi apart, \"Newport News Golf Club at Deer Run\" ≈ \"Newport News Golf Club (Deer Run Championship Course)\")"
+    },
+    {
+      "name": "Pleasant Valley Golf Club",
+      "city": "Chantilly",
+      "holes": 18,
+      "reason": "duplicate of pleasant-valley-golfers-club (same card and 0.25 mi apart, \"Pleasant Valley Golf Club\" ≈ \"Pleasant Valley Golfers' Club\")"
+    }
+  ]
+}

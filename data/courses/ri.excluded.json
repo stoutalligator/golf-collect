@@ -71,6 +71,12 @@
       "city": "Richmond",
       "holes": 18,
       "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "name": "Newport National Golf Club",
+      "city": "Middletown",
+      "holes": 18,
+      "reason": "duplicate of newport-national-golf-club-orchard-course (same card and 0.30 mi apart, \"Newport National Golf Club\" ≈ \"Newport National Golf Club Orchard Course\")"
     }
   ]
 }

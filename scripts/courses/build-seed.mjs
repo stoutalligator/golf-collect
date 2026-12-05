@@ -18,6 +18,7 @@ import {
   QuotaExhausted, ACCESS, ATTRIBUTION, cardProblem, nineProblem, courseDetail, describe, displayName, mapLimit, ogapiSource, regionFor, root, slug,
   stateIndex, statesInRegion, sum, teesFrom,
 } from './lib.mjs';
+import { findDuplicates } from './dedupe.mjs';
 
 const args = process.argv.slice(2);
 const refresh = args.includes('--refresh');
@@ -158,14 +159,23 @@ async function buildState(state) {
   const previous = new Map(existsSync(outFile) ? JSON.parse(readFileSync(outFile, 'utf8')).courses.map((c) => [c.id, c]) : []);
   const undated = (c) => JSON.stringify(c, (k, v) => (k === 'checked' ? undefined : v));
   const keep = (c) => (previous.has(c.id) && undated(previous.get(c.id)) === undated(c) ? previous.get(c.id) : c);
-  const courses = [...curated, ...results.flatMap((r) => (r.course ? [keep(r.course)] : []))].sort((a, b) => a.name.localeCompare(b.name));
-  const excluded = results.flatMap((r) => (r.excluded ? [r.excluded] : [])).sort((a, b) => a.reason.localeCompare(b.reason) || a.name.localeCompare(b.name));
+  const built = [...curated, ...results.flatMap((r) => (r.course ? [keep(r.course)] : []))];
+  // The same course listed twice (e.g. an OpenStreetMap entry and a resort entry): keep the best-verified one, leave the
+  // rest out with the reason. Doubtful pairs are only reported (scripts/courses/dedupe.mjs says what counts as the same).
+  const { groups: dupeGroups, unclear: dupeUnclear } = findDuplicates(built);
+  const dupes = new Map(dupeGroups.flatMap((g) => g.drop.map((d) => [d.id, `duplicate of ${g.keep} (${d.reason})`])));
+  const courses = built.filter((c) => !dupes.has(c.id)).sort((a, b) => a.name.localeCompare(b.name));
+  const excluded = [
+    ...results.flatMap((r) => (r.excluded ? [r.excluded] : [])),
+    ...built.filter((c) => dupes.has(c.id)).map((c) => ({ ogapiId: c.verification?.sources?.[0]?.id, name: c.name, city: c.city, holes: c.holes.length, reason: dupes.get(c.id) })),
+  ].sort((a, b) => a.reason.localeCompare(b.reason) || a.name.localeCompare(b.name));
+  for (const u of dupeUnclear) console.log(`    check: ${u.a} ~ ${u.b} (${u.why})`);
   writeFileSync(outFile, JSON.stringify({ _attribution: ATTRIBUTION, generated: today, state, courses }, null, 2) + '\n');
   writeFileSync(join(outDir, `${state.toLowerCase()}.excluded.json`), JSON.stringify({ generated: today, state, excluded }, null, 2) + '\n');
 
   const reasons = new Map();
   for (const e of excluded) {
-    const key = e.reason.replace(/".*"/, '"…"').replace(/has \d+ holes$/, 'has the wrong number of holes').replace(/par \d+$/, 'par');
+    const key = e.reason.replace(/".*"/, '"…"').replace(/has \d+ holes$/, 'has the wrong number of holes').replace(/par \d+$/, 'par').replace(/^duplicate of .*/, 'duplicate of another entry');
     reasons.set(key, (reasons.get(key) ?? 0) + 1);
   }
   console.log(`${state}: ${courses.length} courses (${curated.length} curated) · ${excluded.length} excluded of ${index.length} listed`);

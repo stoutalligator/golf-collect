@@ -267,6 +267,12 @@
       "city": "Old Orchard Beach",
       "holes": 18,
       "reason": "unknown access type \"Resort/Public\""
+    },
+    {
+      "name": "Sugarloaf Golf Club Resort",
+      "city": "Carrabassett Valley",
+      "holes": 18,
+      "reason": "duplicate of sugarloaf-golf-club (same card and 0.39 mi apart, \"Sugarloaf Golf Club\" ≈ \"Sugarloaf Golf Club Resort\")"
     }
   ]
 }

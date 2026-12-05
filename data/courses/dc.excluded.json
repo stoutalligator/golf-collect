@@ -29,6 +29,12 @@
       "city": "Washington",
       "holes": 9,
       "reason": "unknown access type \"Military\""
+    },
+    {
+      "name": "East Potomac Blue Course",
+      "city": "Washington",
+      "holes": 18,
+      "reason": "duplicate of east-potomac-golf-links-blue-course (same card and 0.48 mi apart, \"East Potomac Blue Course\" ≈ \"East Potomac Golf Links Blue Course\")"
     }
   ]
 }

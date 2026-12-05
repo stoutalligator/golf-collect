@@ -407,6 +407,12 @@
       "city": "Cambridge",
       "holes": 18,
       "reason": "unknown access type \"Resort/Public\""
+    },
+    {
+      "name": "Bay Hills Golf Club",
+      "city": "Arnold",
+      "holes": 18,
+      "reason": "duplicate of bay-hills-golf-club (same card and 0.40 mi apart, \"Bay Hills Golf Club\" ≈ \"Bay Hills Golf Club\")"
     }
   ]
 }

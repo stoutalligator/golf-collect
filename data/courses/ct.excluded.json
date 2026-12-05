@@ -197,6 +197,12 @@
       "city": "Westport",
       "holes": 18,
       "reason": "unknown access type \"Semi-Private/Municipal\""
+    },
+    {
+      "name": "Candlewood Lake Club",
+      "city": "Brookfield",
+      "holes": 9,
+      "reason": "duplicate of candlewood-lake-club (same card and 0.20 mi apart, \"Candlewood Lake Club\" ≈ \"Candlewood Lake Club\")"
     }
   ]
 }

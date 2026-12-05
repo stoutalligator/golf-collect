@@ -2437,6 +2437,66 @@
       "city": "Plattsburgh",
       "holes": 18,
       "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "name": "Hay Harbor Golf Club",
+      "city": "Fishers Island",
+      "holes": 9,
+      "reason": "duplicate of hay-harbor-golf-club (same card and 0.17 mi apart, \"Hay Harbor Golf Club\" ≈ \"Hay Harbor Golf Club\")"
+    },
+    {
+      "name": "Turning Stone (Kaluhyat Golf Club Course)",
+      "city": "Verona",
+      "holes": 18,
+      "reason": "duplicate of kaluhyat-golf-course (same card and 0.46 mi apart, \"Kaluhyat Golf Course\" ≈ \"Turning Stone (Kaluhyat Golf Club Course)\")"
+    },
+    {
+      "name": "McCann Golf Course",
+      "city": "City of Poughkeepsie",
+      "holes": 18,
+      "reason": "duplicate of mccann-memorial-golf-course (same card and 0.38 mi apart, \"McCann Golf Course\" ≈ \"Mccann Memorial Golf Course\")"
+    },
+    {
+      "name": "Mohawk River Country Club",
+      "city": "Town of Clifton Park",
+      "holes": 18,
+      "reason": "duplicate of mohawk-river-country-club-chateau (same card and 0.27 mi apart, \"Mohawk River Country Club\" ≈ \"Mohawk River Country Club Chateau\")"
+    },
+    {
+      "name": "Montauk Downs State Park",
+      "city": "Montauk",
+      "holes": 18,
+      "reason": "duplicate of montauk-downs (same card and 0.26 mi apart, \"Montauk Downs\" ≈ \"Montauk Downs State Park\")"
+    },
+    {
+      "name": "Oak Hill Country Club (West Course)",
+      "city": "Rochester",
+      "holes": 18,
+      "reason": "duplicate of oak-hill-country-club-west-course (same card and 0.32 mi apart, \"Oak Hill Country Club (West Course)\" ≈ \"Oak Hill Country Club (West Course)\")"
+    },
+    {
+      "name": "Orchard Creek Public Golf Club",
+      "city": "Altamont",
+      "holes": 18,
+      "reason": "duplicate of orchard-creek-golf-club (same card and 0.34 mi apart, \"Orchard Creek Golf Club\" ≈ \"Orchard Creek Public Golf Club\")"
+    },
+    {
+      "name": "Springbrook Greens State Golf Course",
+      "city": "Town of Sterling",
+      "holes": 18,
+      "reason": "duplicate of springbrook-greens-golf-course (same card and 0.52 mi apart, \"Springbrook Greens Golf Course\" ≈ \"Springbrook Greens State Golf Course\")"
+    },
+    {
+      "name": "Valley View Golf Course;Valley View",
+      "city": "City of Utica",
+      "holes": 18,
+      "reason": "duplicate of valley-view-municipal-golf-course (same card and 0.50 mi apart, \"Valley View Golf Course;Valley View\" ≈ \"Valley View Municipal Golf Course\")"
+    },
+    {
+      "name": "Victor Hills Golf Club (North Course)",
+      "city": "Victor",
+      "holes": 18,
+      "reason": "duplicate of victor-hills-north-course (same card and 0.29 mi apart, \"Victor Hills Golf Club (North Course)\" ≈ \"Victor Hills - North Course\")"
     }
   ]
 }
