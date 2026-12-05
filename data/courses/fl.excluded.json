@@ -1,0 +1,4444 @@
+{
+  "generated": "2026-12-05",
+  "state": "FL",
+  "excluded": [
+    {
+      "ogapiId": "a126d56b-ef3a-40ed-978b-dabd13267c42",
+      "name": "Eagle Ridge Golf Club Heritage Course",
+      "city": "Summerfield",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "c1cb44bc-6177-4fd8-8786-c467dab8b3f5",
+      "name": "Eagle Ridge Golf Club Masters Course",
+      "city": "Summerfield",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "46bb7b47-52c3-4201-a483-f9f4ad5efc64",
+      "name": "Eagle Ridge Golf Club Memorial Course",
+      "city": "Summerfield",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "a33baf71-c467-4eec-b3a7-a9f6b3121ae3",
+      "name": "Jake Gaither Municipal Golf Course",
+      "city": "Tallahassee",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "9fa18096-e48a-437c-9412-8e58e528dc0a",
+      "name": "Pines Golf Course",
+      "city": "Winter Park",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "e6cbdb4d-d4f7-4298-b2d7-118e3946fe8a",
+      "name": "St Johns Golf Club",
+      "city": "Elkton",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "name": "Colony West Country Club (Championship Course)",
+      "city": "Tamarac",
+      "holes": 18,
+      "reason": "duplicate of colony-west-golf-club-championship-course (same card and 0.33 mi apart, \"Colony West Country Club (Championship Course)\" ≈ \"Colony West Golf Club - Championship Course\")"
+    },
+    {
+      "name": "Colony West Country Club (Glades Course)",
+      "city": "Tamarac",
+      "holes": 18,
+      "reason": "duplicate of colony-west-golf-club-glades-course (same card and 0.52 mi apart, \"Colony West Country Club (Glades Course)\" ≈ \"Colony West Golf Club - Glades Course\")"
+    },
+    {
+      "name": "Hammock Dunes Links Course",
+      "city": "Palm Coast",
+      "holes": 18,
+      "reason": "duplicate of hammock-dunes-tom-fazio-links-course (same card and 0.40 mi apart, \"Hammock Dunes Links Course\" ≈ \"Hammock Dunes Tom Fazio Links Course\")"
+    },
+    {
+      "name": "The Golden Marsh",
+      "city": "Palm City",
+      "holes": 18,
+      "reason": "duplicate of harbour-ridge-yacht-country-club-golden-marsh-course (same card and 0.71 mi apart, \"Harbour Ridge Yacht Country Club (Golden Marsh Course)\" ≈ \"The Golden Marsh\")"
+    },
+    {
+      "name": "Havana Golf Country Club",
+      "city": "Havana",
+      "holes": 9,
+      "reason": "duplicate of havana-golf-country-club (same card and 0.00 mi apart, \"Havana Golf Country Club\" ≈ \"Havana Golf Country Club\")"
+    },
+    {
+      "name": "Imperial Golf Club (West Course)",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "duplicate of imperial-west-course (same card and 0.52 mi apart, \"Imperial Golf Club (West Course)\" ≈ \"Imperial West Course\")"
+    },
+    {
+      "name": "Links at Spruce Creek",
+      "city": "The Villages",
+      "holes": 18,
+      "reason": "duplicate of links-of-spruce-creek-south (same card and 0.16 mi apart, \"Links at Spruce Creek\" ≈ \"Links Of Spruce Creek South\")"
+    },
+    {
+      "name": "Little Sandy Short Course",
+      "city": "Fernandina Beach",
+      "holes": 18,
+      "reason": "duplicate of omni-amelia-island-resort-spa-little-sandy-short-course (same card and 0.36 mi apart, \"Little Sandy Short Course\" ≈ \"Omni Amelia Island Resort Spa Little Sandy Short Course\")"
+    },
+    {
+      "name": "PGA Golf Club",
+      "city": "Port St. Lucie",
+      "holes": 18,
+      "reason": "duplicate of pga-golf-club (same card and 1.23 mi apart, \"PGA Golf Club\" ≈ \"PGA Golf Club\")"
+    },
+    {
+      "name": "PGA The Estates",
+      "city": "The Acreage",
+      "holes": 18,
+      "reason": "duplicate of pga-national-resort-estates-course (same card and 0.53 mi apart, \"Pga National Resort Estates Course\" ≈ \"PGA The Estates\")"
+    },
+    {
+      "name": "Baytowne Golf Club",
+      "city": "Miramar Beach",
+      "holes": 18,
+      "reason": "duplicate of sandestin-golf-and-beach-resort-baytowne-course (same card and 0.36 mi apart, \"Baytowne Golf Club\" ≈ \"Sandestin Golf And Beach Resort (Baytowne Course)\")"
+    },
+    {
+      "name": "Soleta Golf Golf Club",
+      "city": "Myakka City",
+      "holes": 18,
+      "reason": "duplicate of soleta-golf-golf-club-the-colt (same card and 0.00 mi apart, \"Soleta Golf Golf Club\" ≈ \"Soleta Golf Golf Club The Colt\")"
+    },
+    {
+      "name": "Stonegate Golf Club - Cypress Course",
+      "city": "Poinciana",
+      "holes": 18,
+      "reason": "duplicate of stonegate-golf-club-cypress-course (same card and 0.50 mi apart, \"Stonegate Golf Club (Cypress Course)\" ≈ \"Stonegate Golf Club - Cypress Course\")"
+    },
+    {
+      "name": "Ponte Vedra (Plantation Course)",
+      "city": "Ponte Vedra Beach",
+      "holes": 18,
+      "reason": "duplicate of the-plantation-at-ponte-vedra-beach (same card and 0.62 mi apart, \"Ponte Vedra (Plantation Course)\" ≈ \"The Plantation at Ponte Vedra Beach\")"
+    },
+    {
+      "ogapiId": "3bbbfd98-6ee5-48ef-807f-32152a5048c4",
+      "name": "Alico Family Golf Short Course",
+      "city": "Fort Myers",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "5579ba5b-dac3-4bd4-8b26-eda133055b81",
+      "name": "Anglers Green",
+      "city": "Mulberry",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "0053b85b-b834-49fd-bdcd-25be978db1db",
+      "name": "Blue Cypress Golf Rv Resort",
+      "city": "Okeechobee",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "8c022ac4-2ee0-4e80-99ae-2fc253553b47",
+      "name": "Breckenridge Golf Tennis Club",
+      "city": "Estero",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "c0c1a648-f06b-465c-8c71-a37ea86fe277",
+      "name": "Candler Hills Hole 3",
+      "city": "Ocala",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "ec39b447-c298-489d-85d8-13bb10e15611",
+      "name": "Cheeca Lodge",
+      "city": "Islamorada",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "3db8940a-31c2-4372-8dcc-48281324539b",
+      "name": "Congo River Golf",
+      "city": "Bonita Springs",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "19558e0f-0fae-4e6c-9365-ac910173b354",
+      "name": "Crystal Lake Country Club - Tam O'Shanter Golf Course (closed)",
+      "city": "Deerfield Beach",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "8b01a162-1776-4b20-bf66-f574b28ab2d2",
+      "name": "Deer Run Course",
+      "city": "Sebring",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "fb8e6316-93db-4fbb-a5e1-602a0fb79aa2",
+      "name": "East Lake Community Church",
+      "city": "Eustis",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "299b05a5-7791-467b-814f-b81127489c3a",
+      "name": "Fishermans Cove Golf Marina",
+      "city": "Tavares",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "7df000e1-c9e4-490d-8835-e33b6ff81db3",
+      "name": "Grand Lake Rv And Golf Resort",
+      "city": "Citra",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "e6ea42e0-ecc1-48aa-8dfc-1f731edd4005",
+      "name": "Hidden Lake Park",
+      "city": "Boca Raton",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "42114cb3-af59-425f-9640-26465c00de36",
+      "name": "Lakes At Leesburg",
+      "city": "Leesburg",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "4e1e4bb5-4a3e-46e5-a52f-653e409b1298",
+      "name": "Oakview Lakes Golf Course",
+      "city": "Fort Meade",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "585a2ee1-aec9-4376-8a20-4fa707adf28b",
+      "name": "Practice Disc Golf Course",
+      "city": "Freeport",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "5bb1693b-c8b0-4483-a766-94141cb2208e",
+      "name": "Summit Golf Inc",
+      "city": "Pensacola",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "4dce65ed-9142-4c69-be70-3a1071b56dc4",
+      "name": "Travelers Rest Rv Resort Golf Course",
+      "city": "Dade City",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "b25ef41a-7832-44a8-866c-a0fa4c93c413",
+      "name": "John Prince Golf Learning Center",
+      "city": "Lake Worth Beach",
+      "holes": 18,
+      "reason": "hole data has 1 holes"
+    },
+    {
+      "ogapiId": "1e7e35fc-ed56-4f37-a8df-f5b766bfde09",
+      "name": "Rainbow's End Golf Club",
+      "city": "Dunnellon",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "ae62fbce-25f5-4b3d-9db6-f9975b72bbed",
+      "name": "Winter Park Golf Course",
+      "city": "Winter Park",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "2aa5a720-2389-42a5-8eaf-86c41a0bf425",
+      "name": "Harbourside Golf Course (Longboat Key Club)",
+      "city": "Longboat Key",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "9e24a084-83f5-4613-bbd0-57297c2e7884",
+      "name": "Paradise Golf Course",
+      "city": "Arcadia",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "fdeeb9e7-3bd4-4e20-b81b-e45d253a0675",
+      "name": "Stonecrest Golf Club Meadows Course",
+      "city": "Summerfield",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "7818379b-2169-401e-b09e-34cb120c9be0",
+      "name": "Mirror Lakes Golf Club",
+      "city": "Lehigh Acres",
+      "holes": 18,
+      "reason": "hole data has 12 holes"
+    },
+    {
+      "ogapiId": "32eccdb5-ac67-4db9-a604-4c637e328f71",
+      "name": "The Golf Garden Of Destin",
+      "city": "Miramar Beach",
+      "holes": 18,
+      "reason": "hole data has 12 holes"
+    },
+    {
+      "ogapiId": "9df039c4-9ab5-4c44-915a-808b459e520a",
+      "name": "The Sanctuary Golf Course At Pennbrooke Fairways",
+      "city": "Sanibel",
+      "holes": 18,
+      "reason": "hole data has 12 holes"
+    },
+    {
+      "ogapiId": "abe72181-c1f8-42e1-a905-edd6a8b0d566",
+      "name": "Tributary At River Strand Golf And Country Club",
+      "city": "Bradenton",
+      "holes": 18,
+      "reason": "hole data has 12 holes"
+    },
+    {
+      "ogapiId": "dbde5b4c-50f7-47a7-a1f2-90734f401973",
+      "name": "Raven Golf Club",
+      "city": "Miramar Beach",
+      "holes": 18,
+      "reason": "hole data has 13 holes"
+    },
+    {
+      "ogapiId": "5d42ed92-d3d8-4fed-8c29-93f32991b6e6",
+      "name": "Terraverde Country Club",
+      "city": "Fort Myers",
+      "holes": 18,
+      "reason": "hole data has 13 holes"
+    },
+    {
+      "ogapiId": "34c4becb-fb92-44cf-bafe-6df031c2abcc",
+      "name": "East",
+      "city": "Hialeah",
+      "holes": 18,
+      "reason": "hole data has 14 holes"
+    },
+    {
+      "ogapiId": "cde94ffe-5784-42a5-88f7-0b3d16030707",
+      "name": "Meadows Oaks Golf Course At Pennbrooke Fairways",
+      "city": "Hudson",
+      "holes": 18,
+      "reason": "hole data has 14 holes"
+    },
+    {
+      "ogapiId": "e5858f7a-9899-4308-b5c2-ec409a0ce394",
+      "name": "Sunnybreeze Golf Course",
+      "city": "Arcadia",
+      "holes": 18,
+      "reason": "hole data has 14 holes"
+    },
+    {
+      "ogapiId": "17ff2fad-e070-443a-a3fa-0438c1c0a351",
+      "name": "Tesero Golf Club",
+      "city": "Port Saint Lucie",
+      "holes": 18,
+      "reason": "hole data has 14 holes"
+    },
+    {
+      "ogapiId": "23e437f2-0236-4e47-a68d-f515bd4d25c7",
+      "name": "Turkey Creek Golf Course",
+      "city": "Alachua",
+      "holes": 18,
+      "reason": "hole data has 14 holes"
+    },
+    {
+      "ogapiId": "da43b5fc-efd6-4668-917c-f686eeb800db",
+      "name": "Long Pine Country Club",
+      "city": "West Palm Beach",
+      "holes": 18,
+      "reason": "hole data has 15 holes"
+    },
+    {
+      "ogapiId": "21a293f2-ac16-4c99-8d04-6042b10c8cbf",
+      "name": "Shady Brook",
+      "city": "Sumterville",
+      "holes": 18,
+      "reason": "hole data has 15 holes"
+    },
+    {
+      "ogapiId": "b514a5f7-09a4-4bae-8e65-e3d311f174fa",
+      "name": "Trilogy Golf Club At Ocala Preserve Players Loop",
+      "city": "Ocala",
+      "holes": 18,
+      "reason": "hole data has 15 holes"
+    },
+    {
+      "ogapiId": "e9f03b70-3e15-4412-81bb-39f148c152fb",
+      "name": "16 holes",
+      "city": "Four Corners",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "a8c2c90e-8428-497c-9f81-6e8c4f6910fe",
+      "name": "El Diablo & El Santiago Golf Course (The Villages)",
+      "city": "The Villages",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "1fd98c19-7c53-449d-8ad9-6fbb4e76f37e",
+      "name": "Errol Estate Golf & Country Club",
+      "city": "Apopka",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "4b9cbb7e-308b-4410-a002-0a4f7e84c185",
+      "name": "Esplanade At St Marys",
+      "city": "Lakewood Ranch",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "ae115033-1d3a-490c-b380-94a4b987d5d9",
+      "name": "Grenelefe Golf & Tennis Resort - South Course",
+      "city": "Haines City",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "57ca45f3-8c73-4643-af27-604742560b81",
+      "name": "Sawgrass Gleneagles At Waterford Golf Club",
+      "city": "Venice",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "597b32a1-ac7a-4ea1-8440-dd58b99af115",
+      "name": "Sebring International Golf Resort Green Course",
+      "city": "Sebring",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "c78133e4-d721-4361-88dd-05f1bda9d0df",
+      "name": "Sebring International Golf Resort Red Course",
+      "city": "Sebring",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "c688eaa1-d354-46af-978b-19f48f50a148",
+      "name": "Sebring International Golf Resort The 12",
+      "city": "Sebring",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "86d1d069-db58-4974-8ae3-1547f6f07833",
+      "name": "Sebring International Golf Resort Yellow Course",
+      "city": "Sebring",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "6a2e3a83-8fa5-4fc2-8b01-5f9857aeee51",
+      "name": "American Golf Club",
+      "city": "Vero Beach",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "a75e173b-256d-4138-ada7-3f9e4a337e49",
+      "name": "Banyan Cay",
+      "city": "West Palm Beach",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "cccf7608-6932-4c0a-b59c-94c6753bc8c6",
+      "name": "Diamond Dunes At Black Diamond Ranch Golf Country Club",
+      "city": "Lecanto",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "3e39ade2-7cd6-4918-8518-c7063e9d962d",
+      "name": "Meadows Golf Club",
+      "city": "Sarasota",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "c81f4b48-ea74-477c-86dd-d8f724bd6aed",
+      "name": "Santa Rosa Golf Beach Club The Loop",
+      "city": "Santa Rosa Beach",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "73a0b086-f528-4ad8-8dcb-7fdc7db6e481",
+      "name": "East At Wycliffe Country Club",
+      "city": "Wellington",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "a1b2580c-87a1-4538-97f9-2b07b2b21e06",
+      "name": "Gulf Harbour Yacht & Country Club",
+      "city": "Iona",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "ad031e3b-100b-4a28-a931-d49942e3a90e",
+      "name": "Lpga International Practice Academy",
+      "city": "Daytona Beach",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "af37b451-718a-4e8f-a471-94025532940d",
+      "name": "North Course",
+      "city": "Tampa",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "45680369-2e4e-48f3-964e-cf22ddc38974",
+      "name": "Pelican Golf Club",
+      "city": "Belleair",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "1c2625fd-d5a2-4f8a-a194-59d7dc9cab2d",
+      "name": "Pelican Preserve Golf Club",
+      "city": "Fort Myers",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "22a7b639-22b4-45bf-bfa8-e19cd4c8dc1b",
+      "name": "South Course",
+      "city": "Tampa",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "0ca3ec3e-9d2c-42f9-a63f-c70315356a7a",
+      "name": "The Concession Golf Club The Gimme Course",
+      "city": "Bradenton",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "0c139366-c3ee-4e9a-8b26-1d20c5113524",
+      "name": "TPC Blue Monster",
+      "city": "Miami",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "ec49a2a4-4738-452e-9815-c5d99fe2a2ad",
+      "name": "Tranquilo Golf Course",
+      "city": "Golden Oak",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "bb6b0fff-a6f8-413f-89a9-a0cc7131e21b",
+      "name": "USF The Claw Golf Course",
+      "city": "Tampa",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "b7fdca71-7692-4bc5-afd8-c4bd56bfb15b",
+      "name": "West At Wycliffe Country Club",
+      "city": "Wellington",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "39042408-5198-4111-963e-2d1292ea102c",
+      "name": "Weston Hills Country Club Golf Course",
+      "city": "Weston",
+      "holes": 18,
+      "reason": "hole data has 2 holes"
+    },
+    {
+      "ogapiId": "6a459836-a194-47e9-b9aa-12f0233ddc2f",
+      "name": "Bay Point Resort Golf Club",
+      "city": "Panama City Beach",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "231a8ce1-b311-45ff-a3d1-0fb75d33afbb",
+      "name": "Grand Cypress Golf Club Cypress Course",
+      "city": "Orlando",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "ad3910d6-f64e-4dce-8227-82daaee308e8",
+      "name": "Grand Cypress Golf Club Links Course",
+      "city": "Orlando",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "481ab725-2ca6-422e-9aeb-63a31bc268a0",
+      "name": "Kissimmee Golf Club, FL",
+      "city": "Kissimmee",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "d826cb73-e939-4e4d-a935-b4c6de384bd2",
+      "name": "La Gorce Country Club",
+      "city": "Miami Beach",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "cb67f0bd-d48e-43f7-9e16-7b9dad9466dc",
+      "name": "Lake Wales Country Club",
+      "city": "Lake Wales",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "5eee1765-9f7c-453b-9281-287ae050df5e",
+      "name": "Palma Ceia Golf Country Club",
+      "city": "Tampa",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "c1cc1120-aaaa-4825-b2d8-c096fe227c73",
+      "name": "Pine Royale Golf Club",
+      "city": "Callahan",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "fd5587f1-4472-4aa4-9200-a7b37bb613f1",
+      "name": "Quail Ridge Country Club - North Course",
+      "city": "Boynton Beach",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "32735178-0329-47ad-bd42-edd3652a4d0c",
+      "name": "Stirrup Cup Course At Glenview Champions Country Club",
+      "city": "The Villages",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "3ded7ae6-8ca3-4002-807d-a3b3a0801f60",
+      "name": "The Classics Course at Lely Resort",
+      "city": "Lely Resort",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "3411982b-4b3d-450c-b1d4-35526d961821",
+      "name": "Turtle Creek Club",
+      "city": "Tequesta",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "e6037eaf-a7b7-4376-8749-18b106139eca",
+      "name": "Turtle Creek Golf Club",
+      "city": "Tequesta",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "000ade28-1dc6-4523-aa8e-878b3321af74",
+      "name": "Grande Oaks Golf Club Par 3",
+      "city": "Davie",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "549e1b89-74ca-4b6b-8e69-ca298c5942a5",
+      "name": "West",
+      "city": "Hialeah",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "85c9e42b-153e-4bd3-a65c-cdfdfe39aaae",
+      "name": "Quarry Course",
+      "city": "Black Diamond",
+      "holes": 18,
+      "reason": "hole data has 23 holes"
+    },
+    {
+      "ogapiId": "9953ab5b-3b5f-4410-b0b4-711eeb265961",
+      "name": "Streamsong Resort Black Course",
+      "city": "Bowling Green",
+      "holes": 18,
+      "reason": "hole data has 23 holes"
+    },
+    {
+      "ogapiId": "7cb47279-7dea-48b0-9b36-7a10a821fde7",
+      "name": "The Breakers Ocean Course",
+      "city": "Palm Beach",
+      "holes": 18,
+      "reason": "hole data has 23 holes"
+    },
+    {
+      "ogapiId": "811ab528-1c5b-4b5e-88ed-05b9ee01593d",
+      "name": "Lagoon At Ponte Vedra Inn Club",
+      "city": "Ponte Vedra Beach",
+      "holes": 18,
+      "reason": "hole data has 24 holes"
+    },
+    {
+      "ogapiId": "a7baa3b0-b2ce-45d6-956b-791b657ec7a4",
+      "name": "Ocean At Ponte Vedra Inn Club",
+      "city": "Ponte Vedra Beach",
+      "holes": 18,
+      "reason": "hole data has 24 holes"
+    },
+    {
+      "ogapiId": "e46286f6-144e-48d2-a5e2-8cd5ab6f686d",
+      "name": "Pablo Creek Club",
+      "city": "Jacksonville",
+      "holes": 18,
+      "reason": "hole data has 25 holes"
+    },
+    {
+      "ogapiId": "0277aa69-b446-42ee-8560-917246a25747",
+      "name": "Weston Hills Country Club Tour Course",
+      "city": "FL 33332",
+      "holes": 18,
+      "reason": "hole data has 25 holes"
+    },
+    {
+      "ogapiId": "c49915cf-db09-48b9-9da9-455573b26148",
+      "name": "Addison Reserve Country Club",
+      "city": "Delray Beach",
+      "holes": 18,
+      "reason": "hole data has 26 holes"
+    },
+    {
+      "ogapiId": "77090ea5-18cf-4ae9-a103-b5922484133b",
+      "name": "Bonifay Country Club (The Villages)",
+      "city": "The Villages",
+      "holes": 18,
+      "reason": "hole data has 26 holes"
+    },
+    {
+      "ogapiId": "cd2df505-6d86-403d-b5cd-a4e6767d028c",
+      "name": "Mediterra Golf Course",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "hole data has 26 holes"
+    },
+    {
+      "ogapiId": "3cb5ecb3-e39d-46fc-9232-8821d7b48208",
+      "name": "Turtle Creek Golf Club",
+      "city": "Rockledge",
+      "holes": 18,
+      "reason": "hole data has 26 holes"
+    },
+    {
+      "ogapiId": "8e7af3f1-2703-4ed7-bb59-5ac7ac211f9a",
+      "name": "Cabot Citrus Farms The Wedge Course",
+      "city": "Brooksville",
+      "holes": 18,
+      "reason": "hole data has 27 holes"
+    },
+    {
+      "ogapiId": "731c1491-2b31-4386-ae6e-5f0aec71cc64",
+      "name": "Crane's Bend",
+      "city": "Four Corners",
+      "holes": 18,
+      "reason": "hole data has 27 holes"
+    },
+    {
+      "ogapiId": "19a35349-8f18-4531-82f5-ddad0ada0a44",
+      "name": "Jonathans Landing Village Course",
+      "city": "Jupiter",
+      "holes": 18,
+      "reason": "hole data has 28 holes"
+    },
+    {
+      "ogapiId": "018f680a-5b76-4dd4-a473-9b8624763706",
+      "name": "Naval Air Station Jacksonville Golf Course",
+      "city": "Jacksonville",
+      "holes": 18,
+      "reason": "hole data has 28 holes"
+    },
+    {
+      "ogapiId": "bb9e681b-566e-462a-a433-8c2e6c2f3825",
+      "name": "Blue White At Sugar Mill Country Club",
+      "city": "New Smyrna Beach",
+      "holes": 18,
+      "reason": "hole data has 29 holes"
+    },
+    {
+      "ogapiId": "5f9ef577-6e79-4159-8a37-b0e6178febfc",
+      "name": "Red Blue At Sugar Mill Country Club",
+      "city": "New Smyrna Beach",
+      "holes": 18,
+      "reason": "hole data has 29 holes"
+    },
+    {
+      "ogapiId": "e9eadd93-515b-4065-9a7d-6c301d8a87aa",
+      "name": "White Red At Sugar Mill Country Club",
+      "city": "New Smyrna Beach",
+      "holes": 18,
+      "reason": "hole data has 29 holes"
+    },
+    {
+      "ogapiId": "24522961-2432-4aa9-b352-251046eac0d8",
+      "name": "Oak Harbor Country Club",
+      "city": "Vero Beach",
+      "holes": 18,
+      "reason": "hole data has 3 holes"
+    },
+    {
+      "ogapiId": "de58d666-9cc1-4be2-ae20-fa6898c3e297",
+      "name": "The Hills",
+      "city": "Rotonda",
+      "holes": 18,
+      "reason": "hole data has 3 holes"
+    },
+    {
+      "ogapiId": "88d30245-532a-4f02-a21d-fcc11996c55f",
+      "name": "The Yards",
+      "city": "Ponte Vedra Beach",
+      "holes": 18,
+      "reason": "hole data has 3 holes"
+    },
+    {
+      "ogapiId": "20a4d529-3c12-4269-87a7-cf3cfae0d0bd",
+      "name": "The Park West Palm",
+      "city": "West Palm Beach",
+      "holes": 18,
+      "reason": "hole data has 30 holes"
+    },
+    {
+      "ogapiId": "97dec6b1-b211-47f6-a815-8d27af6d5a4d",
+      "name": "The Reserve",
+      "city": "Kissimmee",
+      "holes": 18,
+      "reason": "hole data has 30 holes"
+    },
+    {
+      "ogapiId": "c3aae2bc-100e-490c-a7ed-7c85887f82e5",
+      "name": "Dye Course At Pga Golf Club",
+      "city": "Port St. Lucie",
+      "holes": 18,
+      "reason": "hole data has 31 holes"
+    },
+    {
+      "ogapiId": "5c2f7213-64d7-47fd-abc2-4cab73f38317",
+      "name": "Ryder Course At Pga Golf Club",
+      "city": "Port St. Lucie",
+      "holes": 18,
+      "reason": "hole data has 31 holes"
+    },
+    {
+      "ogapiId": "ed212a93-3a96-4300-8b51-2662cb7c8007",
+      "name": "Wanamaker Course At Pga Golf Club",
+      "city": "Port St. Lucie",
+      "holes": 18,
+      "reason": "hole data has 31 holes"
+    },
+    {
+      "ogapiId": "439707c2-16d4-42fa-ad9d-9fe6cbc8f4b9",
+      "name": "Hollybrook Golf and Tennis Club - Executive Course",
+      "city": "Pembroke Pines",
+      "holes": 18,
+      "reason": "hole data has 32 holes"
+    },
+    {
+      "ogapiId": "0cbcf444-8c0a-44bc-996b-814ee4bd699d",
+      "name": "Timber Pines The Highlands Course",
+      "city": "Spring Hill",
+      "holes": 18,
+      "reason": "hole data has 33 holes"
+    },
+    {
+      "ogapiId": "eb0a405f-80f2-49f3-abc1-38066e0c6700",
+      "name": "St Andrews Club",
+      "city": "Boca Raton",
+      "holes": 18,
+      "reason": "hole data has 36 holes"
+    },
+    {
+      "ogapiId": "abe580a9-d2ae-4550-b628-54e2dbd701cc",
+      "name": "St Andrews Country Club Fazio Ii Course",
+      "city": "Boca Raton",
+      "holes": 18,
+      "reason": "hole data has 36 holes"
+    },
+    {
+      "ogapiId": "20067474-654f-44fc-9414-d22cffa04055",
+      "name": "Streamsong Resort - Red and Blue Courses",
+      "city": "Fort Green",
+      "holes": 18,
+      "reason": "hole data has 37 holes"
+    },
+    {
+      "ogapiId": "a82d5d33-6db5-40d2-b912-36dedbc947b1",
+      "name": "PGA National Resort",
+      "city": "Palm Beach Gardens",
+      "holes": 18,
+      "reason": "hole data has 39 holes"
+    },
+    {
+      "ogapiId": "b3cbfba2-c20e-4a13-85ce-31cff8b371a2",
+      "name": "South At Frenchmans Creek Beach Country Club",
+      "city": "Palm Beach Gardens",
+      "holes": 18,
+      "reason": "hole data has 39 holes"
+    },
+    {
+      "ogapiId": "0add94c9-cfe6-4401-8647-bbe0a45b06c1",
+      "name": "Hawks Landing Golf Club",
+      "city": "Orlando",
+      "holes": 18,
+      "reason": "hole data has 4 holes"
+    },
+    {
+      "ogapiId": "34d37d85-588f-4391-84a0-7e25bb77a1d1",
+      "name": "The Legacy Golf Course",
+      "city": "Bradenton",
+      "holes": 18,
+      "reason": "hole data has 4 holes"
+    },
+    {
+      "ogapiId": "43b4dc70-e1b4-4af8-b819-520199715542",
+      "name": "Tooth 9 Hole Course At Orange County National",
+      "city": "Winter Garden",
+      "holes": 18,
+      "reason": "hole data has 42 holes"
+    },
+    {
+      "ogapiId": "b42e6318-cc06-48bb-96bc-5a0ec6b5d7a6",
+      "name": "The Bear S Club Par 3 Course",
+      "city": "Jupiter",
+      "holes": 18,
+      "reason": "hole data has 43 holes"
+    },
+    {
+      "ogapiId": "c9e8d2a0-a09d-4e44-8f08-5c82c52b79e4",
+      "name": "Innisbrook Resort Golf Club Fox Squirrel Course",
+      "city": "Palm Harbor",
+      "holes": 18,
+      "reason": "hole data has 60 holes"
+    },
+    {
+      "ogapiId": "ac340d54-2e07-4188-adca-f2f3ed44a5ca",
+      "name": "Saint Lucie Trail Golf Club",
+      "city": "Port Saint Lucie",
+      "holes": 18,
+      "reason": "hole data has 62 holes"
+    },
+    {
+      "ogapiId": "24ec4ab6-023c-452d-9d9e-e6b4414c10f8",
+      "name": "St Lucie Trail Golf Club",
+      "city": "Port Saint Lucie",
+      "holes": 18,
+      "reason": "hole data has 62 holes"
+    },
+    {
+      "ogapiId": "1e2ccb17-51aa-41c6-a5f5-883058e49d20",
+      "name": "Ocean Reef - Dolphone Course",
+      "city": "Key Largo",
+      "holes": 18,
+      "reason": "hole data has 7 holes"
+    },
+    {
+      "ogapiId": "8a7f36a2-0d33-42bf-91e0-66f0c517db25",
+      "name": "Orange At Palmetto Pines Golf Course",
+      "city": "Cape Coral",
+      "holes": 18,
+      "reason": "hole data has 7 holes"
+    },
+    {
+      "ogapiId": "77379265-e84c-4341-bfb1-c7335b96fa5d",
+      "name": "Par 3 At Westchester Golf Country Club",
+      "city": "Boynton Beach",
+      "holes": 18,
+      "reason": "hole data has 7 holes"
+    },
+    {
+      "ogapiId": "2445e354-dbf8-445b-ac2b-062b26c8db65",
+      "name": "Red At Palmetto Pines Golf Course",
+      "city": "Cape Coral",
+      "holes": 18,
+      "reason": "hole data has 7 holes"
+    },
+    {
+      "ogapiId": "f1d9e022-78f2-4862-bc67-72248985f9b1",
+      "name": "Sandpiper Cove Golf Course",
+      "city": "FL 32541",
+      "holes": 18,
+      "reason": "hole data has 7 holes"
+    },
+    {
+      "ogapiId": "bf5e00fd-1ffd-43e5-bd54-7f4722a211c5",
+      "name": "Sombrero Country Club",
+      "city": "Marathon",
+      "holes": 18,
+      "reason": "hole data has 8 holes"
+    },
+    {
+      "ogapiId": "fa73f575-254e-4fbb-a8fa-3d4e8bda0be2",
+      "name": "Streamsong Resort The Chain",
+      "city": "Bowling Green",
+      "holes": 18,
+      "reason": "hole data has 8 holes"
+    },
+    {
+      "ogapiId": "e7df3a45-5128-4cb4-8a9d-61c6b5926aa3",
+      "name": "Belmont Golf Course (The Villages)",
+      "city": "The Villages",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "41e9257e-9469-4788-be04-f27ec8d28f9d",
+      "name": "Cypress Point Golf Club",
+      "city": "Osteen",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "24cdbc5a-8c23-4b28-9a4c-957f3bd475a7",
+      "name": "Hawkes Bay Golf course (The Villages)",
+      "city": "The Villages",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "f7bbcc93-94e3-4a2b-b606-27c24bc0e0b3",
+      "name": "Heritage Bay Golf and Country Club",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "905a9338-1e5c-46c7-af68-c7b24a87a325",
+      "name": "Kove Estates Golf Course",
+      "city": "Osteen",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "fce393c7-bf06-44ce-af48-50033eef1c86",
+      "name": "Lauderhill Golf Course",
+      "city": "Fort Lauderdale",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "a4401f33-ffe3-4838-933a-10e9147fbce5",
+      "name": "Legends Walk",
+      "city": "Kissimmee",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "b152b522-029c-4367-8063-4c3e7444a28e",
+      "name": "River Ranch Golf Course",
+      "city": "River Ranch",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "106b1774-c3ba-4b74-b954-f30025769d68",
+      "name": "Saddlebrook Golf course (The Villages)",
+      "city": "The Villages",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "e06b056d-4a66-4de5-8107-d20edc0c5450",
+      "name": "Silver Lakes Rv Resort Golf Club",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "0292eb71-41c2-4b34-b8ee-2b134d99966e",
+      "name": "Sorrento Par 3 Golf Course",
+      "city": "Nokomis",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "c054b6d7-03ca-4e73-8768-b9fb767790d8",
+      "name": "Southern Star At The Villages Executive Golf Trail",
+      "city": "The Villages",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "8ec83142-ac67-4a46-8456-888c4300851e",
+      "name": "Spanish Lakes Country Club",
+      "city": "Fort Pierce",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "5877af0d-408a-4237-9409-652a5b9faeb4",
+      "name": "Spanish Lakes Golf Village",
+      "city": "Port St. Lucie",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "f45a1380-1c9f-4917-974e-9af9b62fa57b",
+      "name": "Sugarmill Woods Country Club Cypress Course",
+      "city": "Homosassa",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "1196a2de-c546-4f3d-814e-13b9657725d0",
+      "name": "Sugarmill Woods Country Club Oak Course",
+      "city": "Homosassa",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "3bddd3d4-3150-4ebb-ad33-f1413af77abf",
+      "name": "Sugarmill Woods Country Club Pine Course",
+      "city": "Homosassa",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "a57cf50c-fb45-4528-aa9a-7328eee54280",
+      "name": "Tarpon Boil At The Villages Executive Golf Trail",
+      "city": "The Villages",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "60d37a3a-44e1-4aff-9069-dd86cc294c11",
+      "name": "The Clutch",
+      "city": "Captiva",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "2490794e-b371-4b0f-9669-294b30209815",
+      "name": "The First Tee Of North Florida Brentwood Golf Course",
+      "city": "Jacksonville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "9c435901-34db-496d-9712-cdabd23df177",
+      "name": "The Glades Resort",
+      "city": "Moore Haven",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "a76853a4-b0a6-4f72-a09d-c7f5851acd8b",
+      "name": "The Park West Palm The Lit 9",
+      "city": "West Palm Beach",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "13b34e3c-a264-415d-97f5-abd50e91894b",
+      "name": "The Village Of Fenney Gray Fox Course",
+      "city": "Wildwood",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "6d7009d6-9498-46ad-8c6e-813e5136b293",
+      "name": "Treasure Bay Golf Tennis",
+      "city": "Treasure Island",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "1331a778-eb1f-4bec-90a6-7f0907211109",
+      "name": "Truman At The Villages Executive Golf Trail",
+      "city": "The Villages",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "0f0fe403-96f3-415d-a196-e0805f2e4f40",
+      "name": "Trump International Golf Club The Executive Golf Course",
+      "city": "West Palm Beach",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "16981afd-806a-40a3-84d3-085d5c844044",
+      "name": "Twin Brooks Golf Course",
+      "city": "Saint Petersburg",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "233983d7-6996-420c-bc8d-eab9d077740c",
+      "name": "Unf Golf Complex At The Hayt Learning Center",
+      "city": "Jacksonville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "96b6f6cf-a8a0-4854-a8cf-b14f5433eafb",
+      "name": "Volusia At The Villages Executive Golf Trail",
+      "city": "The Villages",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "83334b04-8a78-4430-b1ec-cc3b1acb2d08",
+      "name": "Wedgewood Golf Course",
+      "city": "Grand Island",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "ede9df9c-82cf-481f-9570-faaa65c0846b",
+      "name": "Willow Lakes Golf Club",
+      "city": "Titusville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "152c0ccf-8c97-4dbf-b632-07a65bb0fa12",
+      "name": "Ymca Par 3 Home Of The First Tee Of Lakeland",
+      "city": "Lakeland",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "501cd4a9-c763-4008-93c4-3100c6c94fc7",
+      "name": "Zenwoods Golf Club",
+      "city": "Inverness",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "aae63f33-6e0a-4edf-b891-2700be7035c3",
+      "name": "Keystone Golf Country Club",
+      "city": "Keystone Heights",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "ab47f7d9-1f2a-43df-9cce-543badc16523",
+      "name": "Rainbow S End Golf Club",
+      "city": "Dunnellon",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "74bd456c-7323-4305-b351-e51201b8c047",
+      "name": "Brentwood Farms Golf Club",
+      "city": "Lecanto",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "6f69316e-0120-4ec5-977d-bf82f9c25f8b",
+      "name": "Perry Golf Country Club",
+      "city": "Perry",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "d48c8a49-7042-4669-8481-8673ab7aa905",
+      "name": "Summertree Golf Course",
+      "city": "New Port Richey",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "dec3cc40-8b16-4b24-ad38-e4cb0c17bb17",
+      "name": "Suwannee Country Club",
+      "city": "Live Oak",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "b5ad2ee5-7720-46b6-84a8-3bee177bd2cc",
+      "name": "Madison Country Club",
+      "city": "Madison",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "1d825e3c-cb29-42eb-bdaf-bf1cc1fd01b2",
+      "name": "Starke Country Club",
+      "city": "Starke",
+      "holes": 9,
+      "reason": "implausible total par 44"
+    },
+    {
+      "ogapiId": "980c7717-88f8-4d87-b224-03705c18cf07",
+      "name": "Swiss Fairways Golf Course",
+      "city": "Clermont",
+      "holes": 9,
+      "reason": "implausible total par 45"
+    },
+    {
+      "ogapiId": "d468fbc1-9276-427f-85b8-0e08985b2799",
+      "name": "Boca Dunes Golf Country Club",
+      "city": "Boca Raton",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "29ce2f82-757d-4f9f-8069-2251d145339e",
+      "name": "Cape Haze Links At Rotonda Golf Country Club",
+      "city": "Rotonda West",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "7cd28956-64b3-420c-9e32-a5c1498a614f",
+      "name": "Panama Country Club",
+      "city": "Lynn Haven",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "6e78613a-5766-4098-956e-647f75ce1d78",
+      "name": "Pelicans Nest Golf Club Gator Course",
+      "city": "Bonita Springs",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "19e8b18a-a59d-4974-8b33-5cdbae150cde",
+      "name": "Pelicans Nest Golf Club Hurricane Course",
+      "city": "Bonita Springs",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "6d3cf9a8-7895-4532-8456-b99eed3fc047",
+      "name": "Seagate Country Club",
+      "city": "Delray Beach",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "e82d9584-015d-4a8f-9404-24d8c6f35fd4",
+      "name": "Six Lakes Country Club",
+      "city": "North Fort Myers",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "bdc5a304-350d-465c-880e-76daa049cd80",
+      "name": "Greens Of Manatee Golf Course",
+      "city": "Bradenton",
+      "holes": 18,
+      "reason": "implausible total par 78"
+    },
+    {
+      "ogapiId": "f1f8b19c-e2e5-48b1-92cf-ffb80fd3fff1",
+      "name": "Hollywood Beach Golf Country Club",
+      "city": "Hollywood",
+      "holes": 18,
+      "reason": "implausible total par 78"
+    },
+    {
+      "ogapiId": "020d15a5-8eb7-4b2f-979b-f68488749116",
+      "name": "Lakeview Golf Club",
+      "city": "Delray Beach",
+      "holes": 18,
+      "reason": "implausible total par 78"
+    },
+    {
+      "ogapiId": "ad707cc9-73de-4b17-87d9-64d40bee1ef6",
+      "name": "Myerlee Country Club",
+      "city": "Fort Myers",
+      "holes": 18,
+      "reason": "implausible total par 78"
+    },
+    {
+      "ogapiId": "9fdc422a-5520-4e2c-a784-ce1043854dff",
+      "name": "Oyster Creek Golf Country Club",
+      "city": "Englewood",
+      "holes": 18,
+      "reason": "implausible total par 78"
+    },
+    {
+      "ogapiId": "3abbffb5-71f0-46d6-8d33-c87bd1ef79b3",
+      "name": "The Spruce Creek Preserve Golf Club",
+      "city": "Dunnellon",
+      "holes": 18,
+      "reason": "implausible total par 78"
+    },
+    {
+      "ogapiId": "441b7e28-3744-4feb-bd56-ca1db7ed777b",
+      "name": "Village Green Golf Club",
+      "city": "Sarasota",
+      "holes": 18,
+      "reason": "implausible total par 78"
+    },
+    {
+      "ogapiId": "ea570233-572a-4fa9-ae60-d4ce7b1ef38f",
+      "name": "Abbey Course At St Leo University The",
+      "city": "St Leo",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "93f3db12-3cd4-4843-ad26-b9d9bd3b7f73",
+      "name": "Arcadia Municipal Golf Course",
+      "city": "Arcadia",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "f91dce56-d236-47a1-98ff-5c2bba075853",
+      "name": "Barefoot Bay Golf Recreation Park",
+      "city": "Barefoot Bay",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "cbd64609-accc-4110-92f3-cd8604bd87fa",
+      "name": "Freedom Fairways",
+      "city": "Sun City Center",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "023e5840-875f-45c0-821f-4a499c5d9728",
+      "name": "Heathrow Country Club",
+      "city": "Lake Mary",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "17d4d19c-01b5-4d93-9755-83ab8522a32d",
+      "name": "Heritage Harbour Golf Club",
+      "city": "Bradenton",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "5e2d44c9-880f-451d-9b39-1232b8cc6e3e",
+      "name": "Kelly Greens Golf Country Club",
+      "city": "Fort Myers",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "17707ede-02c8-40f0-85f8-36fa4b5c541e",
+      "name": "Loxahatchee Club",
+      "city": "Jupiter",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "77da9b69-19b1-4ff5-af0a-3062772c282c",
+      "name": "Naples Grande Golf Club",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "79d580f4-031d-4f59-a3d9-f74373270cbd",
+      "name": "Red White At Myakka Pines Golf Club",
+      "city": "Englewood",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "4775248c-f8b1-4927-a149-64c354643dc8",
+      "name": "South East At Killearn Country Club Inn",
+      "city": "Tallahassee",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "72c6cac7-d391-487b-9d4a-df09fb47f238",
+      "name": "Terra Ceia Bay Golf Tennis Club",
+      "city": "Palmetto",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "39545b5d-5d58-4cf1-8ca0-ed53adfab6d3",
+      "name": "Blue Red At Myakka Pines Golf Club",
+      "city": "Englewood",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "57ff0c9b-ede6-4af2-b891-513c276f417c",
+      "name": "Country Club Of Sebring",
+      "city": "Sebring",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "562fa24b-de17-4af9-9860-2e3b82df7cda",
+      "name": "Countryway Golf Club",
+      "city": "Tampa",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "9eb10512-b6d5-49f6-838b-b4cb5f9b9c85",
+      "name": "Deer Creek Rv Golf Country Club",
+      "city": "Davenport",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "d65af8e6-d5fc-48ae-9460-e4324f984de7",
+      "name": "East North At Killearn Country Club Inn",
+      "city": "Tallahassee",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "f9b87489-15c5-4340-a753-25a8c76e90d8",
+      "name": "Everglades Golf Course",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "126bb89b-c8be-4bc6-9c24-669ba4b2b8db",
+      "name": "Forest Glen Golf Country Club",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "5bb99341-3596-4190-be94-f858dcb7171e",
+      "name": "Mainlands Golf Course",
+      "city": "Pinellas Park",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "6a1fa097-89f4-4fc1-a685-64774db21bf8",
+      "name": "North South At Killearn Country Club Inn",
+      "city": "Tallahassee",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "720c6251-5dbf-4c6c-a59b-9b63f42d54e5",
+      "name": "Placid Lakes Country Club",
+      "city": "Lake Placid",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "cc19fb7b-b0d2-4bea-bf98-dfffc8e5a666",
+      "name": "Quail Village Golf Club",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "d8331e44-3d1e-4193-91b0-14132417f841",
+      "name": "Reunion Resort Palmer Course",
+      "city": "Kissimmee",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "8a6fc1e3-902d-44c6-8fb1-eca4d63361db",
+      "name": "Savanna Club Golf Course",
+      "city": "Port St. Lucie",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "4b11e1f4-1737-424b-b0da-a17d79cce287",
+      "name": "The Links Of Naples",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "74041008-3759-4676-b7cf-ee23f4c6b4c6",
+      "name": "The Polo Club Boca Raton",
+      "city": "Boca Raton",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "8be29cdb-de67-4bb6-aaad-221e5b59e659",
+      "name": "Via Mizner Golf Country Club",
+      "city": "Boca Raton",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "c6930350-2768-49ec-9dc4-e19c33f4f6cd",
+      "name": "Zephyrhills City Golf Course",
+      "city": "Zephyrhills",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "68f119a5-8261-49a1-a0bd-8b88fbc616ef",
+      "name": "5 holes",
+      "city": "Four Corners",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "6d69e238-3eb1-4c9e-a3de-ec34583ffde6",
+      "name": "Aberdeen Golf Country Club",
+      "city": "Boynton Beach",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "a503c1dc-7936-486e-8457-86e81449a771",
+      "name": "Arlington Ridge Golf Club",
+      "city": "Leesburg",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "253704d9-4284-4638-bece-59e148d2441d",
+      "name": "Atlantic Beach Country Club",
+      "city": "Atlantic Beach",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "4f08ecb3-ad18-4792-9978-e08f67d0d1fe",
+      "name": "Babe Zaharias Golf Course",
+      "city": "Tampa",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "dd483f70-ce94-460e-bc6a-47f5e34b403d",
+      "name": "Banyan Creek Golf Club",
+      "city": "Palm City",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "e31bb772-d31b-43c8-9991-0cee3207ce55",
+      "name": "Bishops Gate Golf And Lakeside Community",
+      "city": "HOWEY IN HLS",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "8b9b7a61-50e5-4361-9bfd-4f076921a7bf",
+      "name": "Cecil Field Golf Club",
+      "city": "Jacksonville",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "a9769b94-7064-4960-9f5e-8efe3e9712ce",
+      "name": "Cedar Hammock Golf Country Club",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "d9369fa4-b916-4a31-80a7-0a7eb6b07653",
+      "name": "Cheval Golf & Country Club",
+      "city": "Cheval",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "9bb41235-2be7-4f35-8ea2-25988c14663a",
+      "name": "Club Adena",
+      "city": "Ocala",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "ecaec575-b808-4637-ac7c-31e85158c951",
+      "name": "Continental Country Club",
+      "city": "Wildwood",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "dcc96ac8-3e8b-41a5-a8b2-b1e4df6da974",
+      "name": "Dogwood Lakes Golf Club",
+      "city": "Bonifay",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "c1be6d08-772c-4f90-8337-9ec2344d075d",
+      "name": "Eagle Lakes Golf Club",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "c22631eb-892d-4d1f-adcc-dd277bec031a",
+      "name": "Eagle Landing Golf Club",
+      "city": "Orange Park",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "907a54f6-d137-4480-9505-3df325dfdd4d",
+      "name": "Fairways Country Club",
+      "city": "Orlando",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "d48523bb-c884-422d-8028-f87fb03db002",
+      "name": "Gleneagles Turnberry At Waterford Golf Club",
+      "city": "Venice",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "b1853586-e3d3-4e9f-9553-cce1c30adf83",
+      "name": "Golf Club Of The Everglades",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "b23969a6-3ea5-4db8-8130-5bba3f580e6a",
+      "name": "Hills At Rotonda Golf Country Club",
+      "city": "Rotonda West",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "dd6030e8-431e-43ca-b271-bff2550c8df1",
+      "name": "Lakeside Golf Course",
+      "city": "Inverness",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "3a926228-ec52-4d9b-9892-2bd56be677b4",
+      "name": "Legacy Golf Club",
+      "city": "Panama City Beach",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "ae11fc82-bd12-460f-af83-36d2e273e6e4",
+      "name": "Moccasin Wallow Golf Club",
+      "city": "Palmetto",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "9838c2a5-8d7d-4421-a092-4f4604a311f1",
+      "name": "Oriole Golf Club",
+      "city": "Margate",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "e3d0305d-fcf2-4f9e-917d-7a23776d9e64",
+      "name": "Poinciana Country Club",
+      "city": "Greenacres",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "c80e3b3f-272a-4208-8dda-634053dcf5ba",
+      "name": "Reunion Resort Watson Course",
+      "city": "Kissimmee",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "dd7dd20f-a7a4-4337-a016-2f1112028b9a",
+      "name": "River Hills Country Club",
+      "city": "Valrico",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "e3da853c-00c6-42a7-b187-3bf50783f1d7",
+      "name": "Royal Wood Golf & Country Club",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "bb2415f1-89f4-4e5d-a0ae-acbdcd95d10d",
+      "name": "Sawgrass Turnberry At Waterford Golf Club",
+      "city": "Venice",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "378f294a-67b2-478d-9d27-ef59b8e3cae7",
+      "name": "Shadow Wood Country Club - North Course",
+      "city": "Shadow Wood",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "e110ad98-3feb-4996-a267-5b439ccad070",
+      "name": "Shalimar Pointe Golf Club",
+      "city": "Shalimar",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "4b9a4aa7-ef11-43b9-a834-ad8119947b68",
+      "name": "Sherwood Golf Club",
+      "city": "Titusville",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "4e6c04ab-3a6f-4c69-a7ca-5dead5a38b5e",
+      "name": "Signal Hill Golf Course",
+      "city": "Panama City Beach",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "a7486c60-891b-4c66-83e7-10ae3d0ef0a3",
+      "name": "Southern Hills Plantation",
+      "city": "Brooksville",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "7c1ebb1d-3c8f-4b49-bdcc-0d9ccad997aa",
+      "name": "Southwood Golf Club",
+      "city": "Tallahassee",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "7f0ed3b9-d21c-483e-9632-699e3d21c193",
+      "name": "Stone Creek Golf Club",
+      "city": "Ocala",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "db404846-d7a9-4be3-8c13-612ccec3fff9",
+      "name": "Stonebridge Country Club",
+      "city": "Boca Raton",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "d392de1c-fd92-4224-8840-d7b6dc43dedf",
+      "name": "Stonebridge Golf Country Club",
+      "city": "Boca Raton",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "c36181a8-89b7-4c4c-a10d-65631a5ef8ac",
+      "name": "Stonegate Golf Club - Oaks Course",
+      "city": "Kissimmee",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "1562a5d1-acbc-4b8e-bc0e-03b81bc6ed9b",
+      "name": "Sweetwater Golf Tennis Club",
+      "city": "Haines City",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "3926a4d8-c96b-479a-a7ea-099f092524ad",
+      "name": "The Champion Turf Club At St James",
+      "city": "Port Saint Lucie",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "c26f913e-26e9-4c0b-9266-dae7c036161c",
+      "name": "The Club At Eaglebrooke",
+      "city": "Lakeland",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "07d80719-21e1-4dad-ac1a-c77bb21485ec",
+      "name": "The Colony Golf Country Club",
+      "city": "Bonita Springs",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "a1a12e18-5260-4632-953f-b77390657c50",
+      "name": "The Groves Golf Course",
+      "city": "Land O' Lakes",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "f4810601-32c3-4519-9ffe-1a40269a2a09",
+      "name": "The Links At Greenfield Plantation",
+      "city": "Bradenton",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "6b2528f0-5c07-4e0e-ac42-b2fee946ffc7",
+      "name": "The Moorings Yacht Country Club Moorings Course",
+      "city": "Vero Beach",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "5b8063d3-85b5-4226-b73f-8adac0af276d",
+      "name": "The Oaks Club Eagle Course",
+      "city": "Osprey",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "cfde90e0-a904-40d4-942f-a29f7a1558fe",
+      "name": "The Oaks Club Heron Course",
+      "city": "Osprey",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "d9ddd62d-c35a-4c6c-8cbf-acdc2e8d256c",
+      "name": "The Saints At Port St Lucie",
+      "city": "Port St. Lucie",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "9411d7b3-c86c-4607-b607-5a940143fc7d",
+      "name": "Trilogy Golf Club At Ocala Preserve Skills Course",
+      "city": "Ocala",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "d348ac22-77d5-4f05-907f-bfd8344e2c44",
+      "name": "Venetian Golf Club",
+      "city": "Nokomis",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "a902b5b1-d844-4269-ad4c-90622c25b2d9",
+      "name": "Wekiva Golf Club",
+      "city": "Longwood",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "ac763b9d-fb34-41ea-bfdd-4dc883210c80",
+      "name": "White Blue At Myakka Pines Golf Club",
+      "city": "Englewood",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "4abde40b-7213-4e1d-a53a-4c87c86792cd",
+      "name": "Worthington Country Club",
+      "city": "Bonita Springs",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "c794b848-9779-488c-9b13-8397ee31c49c",
+      "name": "Carolina Golf Club",
+      "city": "Margate",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "055913ce-4447-49eb-8bfe-8d3569b1f76e",
+      "name": "Golden Eagle Country Club",
+      "city": "Tallahassee",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "3442a1de-b800-4e84-9531-8e58181d03ae",
+      "name": "Indianwood Golf Country Club",
+      "city": "Indiantown",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "0b8404b8-abad-4b6f-ad2d-ea2bd486e944",
+      "name": "Island Pines Golf Club",
+      "city": "Fort Pierce",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "b27222e4-3420-4d56-9e7a-2eac44fe21b5",
+      "name": "Lone Palm Golf Club",
+      "city": "Lakeland",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "418de8c2-ef61-4fe3-92f9-fba2a197acbd",
+      "name": "Miles Grant Country Club",
+      "city": "Stuart",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "e6e01432-4dbf-4be2-ac0b-7c5dbfe5c272",
+      "name": "Mystic Dunes Golf Club",
+      "city": "Kissimmee",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "823b4202-8a20-4cc1-b874-d1892ffb782d",
+      "name": "Parkland Golf Club",
+      "city": "Parkland",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "b20f1b2a-f19d-4612-af3c-fd3a71275907",
+      "name": "Plantation On Crystal River Championship Course",
+      "city": "Crystal River",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "6c3561bc-11df-47cf-a982-872aa17b76a3",
+      "name": "River Greens Golf Course",
+      "city": "Avon Park",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "e8951bbd-293a-416b-911f-0e0b5917bade",
+      "name": "River Ridge Golf Club",
+      "city": "New Port Richey",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "dcecf889-4cb5-40f7-8025-23b179b749cd",
+      "name": "Rock Springs Ridge Golf Club",
+      "city": "Apopka",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "2c8f6d99-67a6-4cbb-ae00-a07bd71a3c52",
+      "name": "Shell Point Golf Club",
+      "city": "Fort Myers",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "0c777c40-6917-47fc-b63e-60d02d8b09c7",
+      "name": "South North At Fernandina Beach Golf Club",
+      "city": "Fernandina Beach",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "545f1b86-8f84-4238-8862-297bbc7aabd2",
+      "name": "The Club At River Wilderness",
+      "city": "Parrish",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "df04f06e-a94c-4d01-a48a-b4d6de0f6866",
+      "name": "The Country Club Of Mount Dora",
+      "city": "Mt Dora",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "dcfec53c-c7b3-43a3-9b30-97e94608000a",
+      "name": "The Golf Club At Bluewater Bay",
+      "city": "Niceville",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "13f9baf7-1935-466c-82e3-b346ffb030ea",
+      "name": "The Golf Club Of Jupiter",
+      "city": "Jupiter",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "ccaf5783-e5cf-4a74-836d-44c6920fee57",
+      "name": "The Savannahs Golf Course",
+      "city": "Merritt Island",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "8dca082c-4d8a-430e-9438-1ce1b5a58bf7",
+      "name": "The Shores Of North River Golf Club",
+      "city": "Stuart",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "668eca3e-e0a5-4a38-9018-02c133b7e2e3",
+      "name": "Tierra Del Sol Golf Country Club",
+      "city": "Lady Lake",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "5ffeaa5c-44a8-499a-b66f-91824b6b23c4",
+      "name": "Twisted Oaks Golf Club",
+      "city": "Beverly Hills",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "21727d58-15d4-41a3-ab09-24586ea6065c",
+      "name": "Village Golf Course",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "ff3ef2dc-850f-4c07-b4dc-56b7191776a2",
+      "name": "Wakulla Sands Golf Club",
+      "city": "Crawfordville",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "f0176dd7-791e-47b7-965a-faa78a1d361f",
+      "name": "West Orange Country Club",
+      "city": "Winter Garden",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "1276cb51-476c-4fb4-9fd3-7ac077403eeb",
+      "name": "Windsor Parke Golf Club",
+      "city": "Jacksonville",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "732d6245-4335-4ffd-9df1-be922c74e073",
+      "name": "Audubon Country Club",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "ba776d55-b82e-4e22-8970-fddbb32a5740",
+      "name": "Bent Tree Country Club",
+      "city": "Sarasota",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "02702d8f-ff33-48cc-9050-a9cc545679bb",
+      "name": "Bloomingdale Golfers Club",
+      "city": "Valrico",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "7a2cbab5-5683-450b-a9b0-847f29434488",
+      "name": "Boca Pointe Country Club",
+      "city": "Boca Raton",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "b141e221-e8cd-4f41-989e-b8739c5cc8db",
+      "name": "Bonita Bay Club West",
+      "city": "Bonita Springs",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "6ff3cf3b-e7ae-4c68-bda9-e39934ac4582",
+      "name": "Club Med Sandpiper Bay",
+      "city": "Port St. Lucie",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "dea9c5d3-6d0d-4a79-a221-b42a4601501c",
+      "name": "Eastpointe Country Club",
+      "city": "Palm Beach Gardens",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "0029b4a9-c5c1-4b52-ad18-be6d2211ef20",
+      "name": "Eastpointe Country Club East Course",
+      "city": "Palm Beach Gardens",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "b10c9ff4-9203-49e7-b48d-4b00fa4fde72",
+      "name": "Grand Reserve Golf Club",
+      "city": "Bunnell",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "f4930f00-4513-4801-be36-c75981d01cb2",
+      "name": "Heritage Landing Golf Country Club",
+      "city": "Punta Gorda",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "70a7a60b-88ea-4abf-8c6a-14674ad9a1b8",
+      "name": "Ibis Landing Golf Country Club",
+      "city": "Lehigh Acres",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "bc1b5826-b6fa-459a-abdd-c37cc9f4c8d2",
+      "name": "Imperial Lakes Golf Country Club",
+      "city": "Mulberry",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "3bd74d41-3fbc-4786-8e1d-09e7eee76dcc",
+      "name": "Jensen Beach Golf Club",
+      "city": "Jensen Beach",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "3c66a050-097f-4642-acad-5bc67db03eaf",
+      "name": "Lake Pine Golf Course At Countryside Country Club",
+      "city": "Clearwater",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "40d39071-0b96-4c69-b4ed-6c88447e6973",
+      "name": "Legends Golf Country Club",
+      "city": "Clermont",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "d6073df3-f18d-4d40-bbd1-e2c9c27e1a62",
+      "name": "Lemon Bay Golf Club",
+      "city": "Englewood",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "83c038c0-184e-42d7-8328-dca13f44e040",
+      "name": "Links Of Lake Mary",
+      "city": "Lake Mary",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "8604ff7c-d733-4554-a271-29e35faa78f9",
+      "name": "Panther Run Golf Club",
+      "city": "Ave Maria",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "cc3a2313-f172-4273-8d73-b58d2e6874c7",
+      "name": "Pine Bayhead Golf Course At Countryside Country Club",
+      "city": "Clearwater",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "079842b8-2eeb-4283-afeb-95018d852e3c",
+      "name": "Pinecrest Golf Club",
+      "city": "Avon Park",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "7cfba7e9-346d-4793-8a8f-12c1a9eea186",
+      "name": "Royal Oaks Golf Club",
+      "city": "Ocala",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "1a6ed8c9-f0c7-4daf-85db-e95edecbc3b9",
+      "name": "Sailfish Sands Golf Course Sailfish Course",
+      "city": "Stuart",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "64d2555d-1bda-4900-8b1b-86640ff09ae5",
+      "name": "Sherman Hills Golf Club",
+      "city": "Brooksville",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "0948c562-6aee-49f9-a78f-06513d58a26f",
+      "name": "Stonecrest Golf Club",
+      "city": "Summerfield",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "c31b7abf-cfdb-4474-bd4d-af76f0fb7d5a",
+      "name": "Tampa Bay Golf Country Club",
+      "city": "San Antonio",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "ab668fc1-d7d1-4633-969e-790a99f8582a",
+      "name": "The Oaks Golf Club",
+      "city": "Crescent City",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "01a60572-dc8c-4b98-a5d0-2b7eebed9377",
+      "name": "The Plantation Golf Club Cranes Roost Course",
+      "city": "Leesburg",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "656ae359-510c-45ec-9ae6-9b03ec88f0b2",
+      "name": "Vanderbilt Country Club",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "05723c20-5571-4a5a-9a04-2371d9c46fe1",
+      "name": "West Bay Golf Club",
+      "city": "Estero",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "1102af3b-5a4f-43a0-9f3f-d718ff897e15",
+      "name": "Woodfield Country Club",
+      "city": "Boca Raton",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "64e34ad7-9603-4a21-ad59-807422ad4ef1",
+      "name": "19 1 At University Park Country Club",
+      "city": "University Park",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "ba69d2a3-4606-4335-8b20-2cbb5aff1af0",
+      "name": "Ardea Country Club South Course",
+      "city": "Oldsmar",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "d2a0f14a-9122-4fb3-894a-c1aab536e6c6",
+      "name": "Bartow Golf Course",
+      "city": "Bartow",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "f89446f5-20eb-4550-8e98-93cdf526bea6",
+      "name": "Bella Collina Golf Club",
+      "city": "Montverde",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "27cac807-e71c-45d9-95c1-75b2430eb166",
+      "name": "Bluewater Bay Resort",
+      "city": "Niceville",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "7d12972e-d893-4daf-ae8b-522d14f5c82e",
+      "name": "Boca Royale Golf Country Club",
+      "city": "Englewood",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "7cb69332-ced8-4d69-90cd-c7f91848dec5",
+      "name": "Bonaventure Golf Club",
+      "city": "Weston",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "3cb5c6ed-20fd-4ac0-a6f3-8ccb0886c794",
+      "name": "Bonita National Golf Country Club",
+      "city": "Bonita Springs",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "a668d2db-f75b-4dec-b4d6-1e076ec933cf",
+      "name": "Buffalo Creek Golf Course",
+      "city": "Palmetto",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "d3a0ae4c-e0e0-4c0d-bd29-183a3f05a6e5",
+      "name": "Camp Creek Golf Club",
+      "city": "Inlet Beach",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "955c9838-9f2f-4ec5-b7dd-a05da56cbf8b",
+      "name": "Camp Phosphate Co #1",
+      "city": "Citrus Springs",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "401bd15b-27f8-4a46-8c9a-195f57411c6b",
+      "name": "Coral Oaks Golf Course",
+      "city": "Cape Coral",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "ae9a1659-cf57-4a6e-b135-4833527ff10f",
+      "name": "Coral Ridge Country Club",
+      "city": "Fort Lauderdale",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "2a282790-2f8c-4f5d-9dd7-20064d32d0d2",
+      "name": "Country Club Of Winter Haven",
+      "city": "Winter Haven",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "075a3f96-ca6a-4a72-9fc3-8a28c43a1949",
+      "name": "Eagle Dunes Golf Club",
+      "city": "Sorrento",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "cdc5f82d-2ab9-4c47-b2f2-377ebd2acb86",
+      "name": "Eastpointe Country Club",
+      "city": "Palm Beach Gardens",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "0c1fe26d-ea1b-4c00-9d6a-609c0f427add",
+      "name": "Eastpointe Country Club",
+      "city": "West Palm Beach",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "39f3fc4a-da0c-4f0a-a1c9-e341230abb50",
+      "name": "Flamingo Lakes Country Club",
+      "city": "Pembroke Pines",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "b739e5d6-0e0d-48af-8a8f-931499bdc24b",
+      "name": "Glen Kernan Club",
+      "city": "Jacksonville",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "5f81e7d8-8790-4d89-9785-2f0d748b9715",
+      "name": "Grand Royal At Grand Palms Golf Country Club",
+      "city": "Pembroke Pines",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "9ef47fe7-e48b-4dff-bd87-fa99961792df",
+      "name": "Heritage Oaks Golf Country Club",
+      "city": "Sarasota",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "4d46eb26-7490-4653-afdf-7312289b0cea",
+      "name": "Heron Creek Golf And Country Club Marsh Creek Course",
+      "city": "North Port",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "8d5c0ca5-193a-4dee-9293-8e162fef8806",
+      "name": "Heron Creek Golf And Country Club Oaks Marsh Course",
+      "city": "North Port",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "28d95fff-0831-4225-9a20-5064a9961f68",
+      "name": "Loblolly Pines Golf Course",
+      "city": "Hobe Sound",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "75c3ff51-079a-4467-80dd-82ffc02b82c1",
+      "name": "Meadowood Golf Tennis Club",
+      "city": "Fort Pierce",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "451591c8-b49c-4a13-ae28-763954b5401b",
+      "name": "North West At Fernandina Beach Golf Club",
+      "city": "Fernandina Beach",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "54adcca8-f452-4035-9460-dba4c2432ca6",
+      "name": "Northdale Golf & Tennis Club",
+      "city": "Northdale",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "afa0c993-db64-41e9-b4b6-37df52a17727",
+      "name": "Olde Hickory Golf Country Club",
+      "city": "Fort Myers",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "c41d7ea3-059f-491c-9760-64fc1a89ccd6",
+      "name": "Reunion Resort Golf Course",
+      "city": "Kissimmee",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "2360c287-465c-408a-863f-de1156469dec",
+      "name": "Shadow Wood Preserve",
+      "city": "Fort Myers",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "65b65c83-f938-44bd-91fa-c2c6a9e660fb",
+      "name": "Silverthorn Country Club",
+      "city": "Spring Hill",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "e299dd2f-29a0-4814-8d36-fa1caceb7420",
+      "name": "Tarpon Woods Golf Club",
+      "city": "Palm Harbor",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "c10ba70d-9277-49fb-b4dd-505b7bd615df",
+      "name": "The Club At Gateway",
+      "city": "Fort Myers",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "d4d5237a-2961-4ffa-aa7f-920040734c90",
+      "name": "The Highlands Golf Course",
+      "city": "Avon Park",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "24bcef41-e731-42a0-8256-6f6a13c07bd8",
+      "name": "The Moorings Yacht Country Club Hawks Nest",
+      "city": "Vero Beach",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "0e63113a-f5eb-4bd2-bf6e-4867d66a8a12",
+      "name": "Valencia Golf Country Club",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "24dd2f7f-4bbb-490a-8874-b4b38cee82c9",
+      "name": "Water Oak Golf Club",
+      "city": "Lady Lake",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "085d07c3-71d5-4156-8de5-29f0dcfa12db",
+      "name": "West South At Fernandina Beach Golf Club",
+      "city": "Fernandina Beach",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "15141db2-a7e3-42c2-b1cb-6c18c1f955b3",
+      "name": "Windstar On Naples Bay",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "e12b3e79-4a1a-4e31-a941-ddf985c12b66",
+      "name": "1 10 At University Park Country Club",
+      "city": "University Park",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "ae8fce56-0829-405b-af7d-2ea7cd59a35f",
+      "name": "10 19 At University Park Country Club",
+      "city": "University Park",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "b749a671-cf18-4518-b920-bc4cedabb596",
+      "name": "Alden Pines Country Club",
+      "city": "Bokeelia",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "3af8bb9e-e016-4b59-a25d-7c2bac4aadb6",
+      "name": "Ardea Country Club North Course",
+      "city": "Oldsmar",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "eeed29d0-ee2e-469d-bd68-cf54551dfd22",
+      "name": "Arrowhead Golf Course",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "155fd4cb-e77d-4e7a-9ab7-7490ad5cca7d",
+      "name": "Boca Greens Country Club",
+      "city": "Boca Raton",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "9a0b8c04-9164-4895-98d6-5e6eca7fa894",
+      "name": "Capri Isles Golf Club",
+      "city": "Venice",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "c5c5efe5-55bc-4d29-81d9-0aed00f395a2",
+      "name": "Citrus National Golf Club",
+      "city": "Homosassa",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "263e0a44-bb90-4615-959f-71a682bfed42",
+      "name": "Citrus Springs Golf Country Club",
+      "city": "Citrus Springs",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "f2cd934d-55c3-41e5-892f-b335e69ed57f",
+      "name": "Clewiston Golf Course",
+      "city": "Clewiston",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "18ba0524-1a44-450b-babb-ee9578d2600a",
+      "name": "Club at Pelican Bay South Course",
+      "city": "Daytona Beach",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "06026e9d-7275-4d85-a60e-8d9f7bfa7f26",
+      "name": "Cove Cay Golf Club",
+      "city": "Clearwater",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "107e1018-3edf-4cce-9bc4-46177c8d0d7a",
+      "name": "Fairwinds Golf Course",
+      "city": "Fort Pierce",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "7cb3d127-976a-40b5-b9fc-d96c5fc38a81",
+      "name": "Fernandina Beach Municipal Golf Course",
+      "city": "Fernandina Beach",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "e832be2f-7fb7-4814-8b24-584be3d053fe",
+      "name": "Golden Ocala Golf Equestrian Club",
+      "city": "Ocala",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "9fe2df65-693a-4e4e-8fce-72fcc109b5bd",
+      "name": "Heron Creek Golf And Country Club Creek Oaks Course",
+      "city": "North Port",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "d96aa37d-39bb-4e0e-b09e-bbe9b8455d2b",
+      "name": "Huntington Golf Club",
+      "city": "Lakeland",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "ae6b8acd-df39-4eba-b01c-8b4c153e5917",
+      "name": "Isla Del Sol",
+      "city": "Saint Petersburg",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "2ea48b09-c7be-4bf2-a1e9-c4b3c9a79e07",
+      "name": "Isla Del Sol Golf Yacht Country Club",
+      "city": "St. Petersburg",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "70f0e149-f24b-4623-bc01-f668be76e7aa",
+      "name": "Jacksonville Beach Golf Club",
+      "city": "Jacksonville Beach",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "03cfc8e8-77ad-4187-ac1a-bc7a98f47826",
+      "name": "Lansbrook Golf Club",
+      "city": "Palm Harbor",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "b4ee32d5-4105-4e75-91a0-85f7ceaa80b3",
+      "name": "LekaricA Hills",
+      "city": "Lake Wales",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "6995156d-09c3-4d05-bad7-637b246e7735",
+      "name": "Lost Tree Club",
+      "city": "North Palm Beach",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "942fb1ea-22b5-4098-bc54-db9b66ff5d22",
+      "name": "Mariner Sands Country Club Blue Course",
+      "city": "Stuart",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "00a61908-18ea-49d2-ac8a-5388987269b3",
+      "name": "Mariner Sands Country Club Gold Course",
+      "city": "Stuart",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "cc45294e-b6b1-43dd-a18b-d702690ab1b8",
+      "name": "Martin Downs Country Club Osprey Creek Course",
+      "city": "Palm City",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "748456de-0fec-4f08-b1eb-07c4d56efcac",
+      "name": "Mayacoo Lakes Country Club",
+      "city": "West Palm Beach",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "74f20c20-20a9-4dda-ae9a-336748b53265",
+      "name": "Palatka Golf Club",
+      "city": "Palatka",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "d7565e4c-2bf9-4519-92ee-f88b3466da2b",
+      "name": "Riomar Country Club",
+      "city": "Vero Beach",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "84f3928f-743b-4802-9d31-b0842c4b8218",
+      "name": "Rivard Golf Country Club",
+      "city": "Brooksville",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "6252a4b9-d0ad-49d1-8956-eb34dd31e68d",
+      "name": "Royal Sabal At Grand Palms Golf Country Club",
+      "city": "Pembroke Pines",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "b81ad21e-8bd3-4b9e-b52f-051da3a23c68",
+      "name": "Royal Wood Golf Country Club",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "361c34a8-1256-45cc-8a95-1520150b9787",
+      "name": "Sabal Grand At Grand Palms Golf Country Club",
+      "city": "Pembroke Pines",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "c04e7cf8-42ee-4fb8-a0ae-defe34229d6d",
+      "name": "Seascape Golf Beach And Tennis",
+      "city": "Miramar Beach",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "360a9707-4762-480d-93b8-82fcb65955ca",
+      "name": "Seminole Legacy Golf Club",
+      "city": "Tallahassee",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "10237704-d42f-47a8-bebf-bce65c2082f9",
+      "name": "Sweetwater Golf Country Club",
+      "city": "Apopka",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "f1a47e9c-bba3-4ef3-a402-c3e8ab3ab4c4",
+      "name": "The Bobcat At Plantation Golf Country Club",
+      "city": "Fort Myers",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "664e382f-ffb6-401e-8223-3814754bf798",
+      "name": "The Champions Club",
+      "city": "Stuart",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "f3daa2d6-b867-4dde-ae33-769ca21b5467",
+      "name": "The Country Club At Lake City",
+      "city": "Lake City",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "99b8f4db-fee6-4a71-8b6a-2b18e7b648f6",
+      "name": "The Florida Club",
+      "city": "Stuart",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "f6a46af9-b5b6-4901-96aa-7b70af30709d",
+      "name": "The Founders Golf Club",
+      "city": "Sarasota",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "74df904b-e5b0-498f-81a8-4c409251f5fd",
+      "name": "The Golf Club At Summerbrooke",
+      "city": "Tallahassee",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "c44b99e6-c8d5-4b58-a894-ed2793abb409",
+      "name": "The Golf Club of Amelia Island",
+      "city": "Fernandina Beach",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "bebfc9ee-ed1c-4278-9df7-68aca6b251d1",
+      "name": "The Panther At Plantation Golf Country Club",
+      "city": "Fort Myers",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "55a4c5f3-434b-4143-b697-4de404adfd49",
+      "name": "The Plantation Golf And Country Club",
+      "city": "Fort Myers",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "ec005806-5c3e-4ab8-a465-f51302a708f8",
+      "name": "The Sanctuary Golf Club",
+      "city": "Sanibel",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "64bb0941-eaa5-4b70-9250-0a296e4020b2",
+      "name": "The Tesoro Club Palmer Course",
+      "city": "Port St. Lucie",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "58f34fac-6e11-40d9-824f-da9e213f81bf",
+      "name": "The Tesoro Club Watson Course",
+      "city": "Port St. Lucie",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "8e057c15-5f32-448c-a3a2-b9fde1500941",
+      "name": "Venice Golf Country Club",
+      "city": "Venice",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "a3376dfc-8a18-468f-8d5a-ec9c89960dd6",
+      "name": "Willoughby Golf Club",
+      "city": "Stuart",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "d8588c12-7054-4c9e-97a3-5cd3eb3f0a17",
+      "name": "Bluffs Golf Course",
+      "city": "Zolfo Springs",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "9e4ef1f0-a755-4f51-a33a-9e357854137e",
+      "name": "Deerwood Club The",
+      "city": "Jacksonville",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "757ef99f-e5bc-4397-a743-39c5f772ff09",
+      "name": "Eagle Trace Country Club",
+      "city": "Coral Springs",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "1edce6b1-cbb0-4143-89d9-b19061519120",
+      "name": "Hammock Creek Golf Club",
+      "city": "Palm City",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "8a7a4119-fa44-4b4d-93bf-8f0353eb53e5",
+      "name": "Hidden Hills Country Club",
+      "city": "Jacksonville",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "aa7fd4a1-f127-4867-962b-0f5602cf0531",
+      "name": "Indian Lake Estates Golf Country Club",
+      "city": "Indian Lake Estates",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "ca50c3fb-a8d5-4092-b9a8-53b572f3d557",
+      "name": "Kings Ridge Golf Club Kings Course",
+      "city": "Clermont",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "c265eed1-83ca-4faa-b193-07968a7b55c3",
+      "name": "Lakewood Ranch Golf Country Club Cypress Links Course",
+      "city": "Lakewood Ranch",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "67a2656d-67e5-4747-ad2f-57f673e2f32b",
+      "name": "Lakewood Ranch Golf Country Club King Dunes Course",
+      "city": "Lakewood Ranch",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "34686a51-c46b-47e1-823a-3c99588a01e1",
+      "name": "Lakewood Ranch Golf Country Club Royal Lakes Course",
+      "city": "Lakewood Ranch",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "1117836a-e677-4524-86fd-acd7f5634d3e",
+      "name": "Meadow Oaks Golf Country Club",
+      "city": "Hudson",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "7179eeeb-bb7c-4581-8b1e-2a61174c5934",
+      "name": "Mission Inn Resort Club El Campeon Course",
+      "city": "Howey-In-The-Hills",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "c3eee049-af2f-400b-87c5-3ca70508bdfb",
+      "name": "Mission Inn Resort Club Las Colinas Course",
+      "city": "Howey-In-The-Hills",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "7b33b7e9-5aa0-42ec-ac1a-1c93a97d9bf0",
+      "name": "Monarch Golf Club At Royal Highlands",
+      "city": "Leesburg",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "15e4b1a8-8404-4a6f-9bc1-52b20b056837",
+      "name": "North Course At Shadow Wood Country Club",
+      "city": "Bonita Springs",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "9cd8694c-2422-49b2-8dd9-af2b124ba877",
+      "name": "Pinecrest on Lotela Golf Club",
+      "city": "Avon Park",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "0db2e07a-844a-4636-a578-d5fd672e26e8",
+      "name": "Pipers Landing Country Club",
+      "city": "Palm City",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "df035787-4dd1-4c4c-80ae-af880f69b8cd",
+      "name": "River Hall Country Club",
+      "city": "Alva",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "f8b26593-78ab-4f4d-90b2-672c860f31e9",
+      "name": "Schalamar Creek Golf Club",
+      "city": "Lakeland",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "4af331f7-1830-4498-8bee-bdf617d68cd4",
+      "name": "South Course At Highlands Ridge",
+      "city": "Avon Park",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "800f2be4-72c1-47aa-b848-2d1c82d54e6f",
+      "name": "South Course At Shadow Wood Country Club",
+      "city": "Bonita Springs",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "dbcb6cd6-a7da-4c1c-afa2-b4fabe552688",
+      "name": "Stoneybrook Golf Country Club",
+      "city": "Sarasota",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "5b03f960-b278-462e-a06a-f2cff0101f13",
+      "name": "The Plantation Golf Club Otter Creek Course",
+      "city": "Leesburg",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "2e94e10a-6af1-40c0-8cbd-bd720a308fc5",
+      "name": "The Senator Course At Shulas Golf Club",
+      "city": "Miami Lakes",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "5cb24c2c-b080-4b09-a3fd-fef386d084e0",
+      "name": "Timber Greens Country Club",
+      "city": "New Port Richey",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "aa9af91c-3b9b-41e6-88db-02470216a3b5",
+      "name": "Vero Beach Country Club",
+      "city": "Vero Beach",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "c1d874e7-75bb-4f16-b867-108917048e1a",
+      "name": "Villa Del Ray Golf Club",
+      "city": "Delray Beach",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "a295651c-b380-4b21-a15a-0d5b2c21e9c1",
+      "name": "Deep Creek Golf Club",
+      "city": "Punta Gorda",
+      "holes": 18,
+      "reason": "implausible total par 87"
+    },
+    {
+      "ogapiId": "0e06ae7c-1a35-4257-bebe-71e1491fd4ae",
+      "name": "North Course At Highlands Ridge",
+      "city": "Avon Park",
+      "holes": 18,
+      "reason": "implausible total par 87"
+    },
+    {
+      "ogapiId": "371b5af6-c583-4ed0-8e7a-8b36ed83fc35",
+      "name": "The Preserve At Ironhorse",
+      "city": "West Palm Beach",
+      "holes": 18,
+      "reason": "implausible total par 87"
+    },
+    {
+      "ogapiId": "ec45d3ec-9c45-4333-b2d3-158d43712814",
+      "name": "Atkinson Resort Country Club Par 3 Course",
+      "city": null,
+      "holes": 9,
+      "reason": "missing town"
+    },
+    {
+      "ogapiId": "fd2a0a2f-a5f0-4568-814d-1b4f76c4e5a5",
+      "name": "Shore At Monterey Peninsula Country Club",
+      "city": null,
+      "holes": 18,
+      "reason": "missing town"
+    },
+    {
+      "ogapiId": "6f43f972-ef74-4f96-995e-156526562f5e",
+      "name": "Timber Toss Disc Golf",
+      "city": null,
+      "holes": 18,
+      "reason": "missing town"
+    },
+    {
+      "ogapiId": "0f5473c1-d88f-4f56-a509-fab3442966b1",
+      "name": "Tomoka Oaks Golf Country Club",
+      "city": null,
+      "holes": 18,
+      "reason": "missing town"
+    },
+    {
+      "ogapiId": "b1cb0a2b-f265-4e1c-8d04-a2bcf69217a2",
+      "name": "American Golf Club Vero Beach White Course",
+      "city": "Vero Beach",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "240dad91-671e-4826-aad2-930f78479de2",
+      "name": "Bobby Jones Golf Club John Hamilton Gillespie Course",
+      "city": "Sarasota",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "85607785-8701-43ee-9c19-f66a5be353d7",
+      "name": "Championsgate Golf Club Champions 9",
+      "city": "Championsgate",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "a731a657-ca6f-44eb-a499-bdc0a236d1a6",
+      "name": "Cypress Greens Golf Tennis Community",
+      "city": "Fort Myers",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "a4a7aa58-7c3d-4c90-bfaf-1eec2325173b",
+      "name": "Hunters Run Golf Course",
+      "city": "Cape Coral",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "eec47760-c0cf-4472-a2d9-9d3b54dd9ce0",
+      "name": "Key Royale Club",
+      "city": "Holmes Beach",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "3f5f25b3-fd1c-4c87-8559-8fee4cf11713",
+      "name": "Loblolly Executive Golf Course",
+      "city": "Wildwood",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "a174e3a5-bbb4-426c-93d0-98a0a97ffd8b",
+      "name": "Lowlands Executive Golf Course",
+      "city": "Wildwood",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "e914b0da-ade3-4b48-8835-0c6527eb3606",
+      "name": "Origins Golf Club",
+      "city": "Panama City",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "de17c9fe-dabf-43db-99b7-c519e12ca0a1",
+      "name": "Plantation On Crystal River Lagoons Course",
+      "city": "Crystal River",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "dd89ca8c-2fb4-486e-82f7-7b77fc9d584f",
+      "name": "Polo Park East",
+      "city": "Davenport",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "852f1275-cd96-4ce1-9635-8655f12bbd4d",
+      "name": "Rogers Park Golf Course Short Course",
+      "city": "Tampa",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "c9b2a71e-13f0-406e-9496-c4aabdec56bc",
+      "name": "The Village Of Fenney Red Fox Course",
+      "city": "Wildwood",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "eefde076-5a0d-4518-a3d6-48ebe6c091e7",
+      "name": "Jo Daddys Golf Course",
+      "city": "Malabar",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "0f54edad-56fc-4e90-ac11-e28adafc9b61",
+      "name": "Candler Hills Hole 1",
+      "city": "Ocala",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "3673698d-17de-4ac3-88c2-683a4b63a5aa",
+      "name": "Cooper Colony Country Club",
+      "city": "Cooper City",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "cbf2f5a6-5e61-4e94-8aef-e370207be808",
+      "name": "Eighteen Hole At On Top Of The World Golf Club",
+      "city": "Ocala",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "2ab23c91-bbd8-439e-9c69-1c5d64acf540",
+      "name": "Medalist Village Club & Spa",
+      "city": "Hobe Sound",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "b700e614-f08c-4ce2-90d2-f020260a3bab",
+      "name": "Myakka Pines Golf Course",
+      "city": "Englewood",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "6da0825e-a512-4291-86c6-ce9400669c0b",
+      "name": "Palms Course",
+      "city": "Pompano Beach",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "944bd2b5-17a5-4301-99fe-ba69f442a668",
+      "name": "Rainbow Springs Golf and Country Club",
+      "city": "Rainbow Springs",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "a87c50a8-078d-4690-a082-c86ec97232bc",
+      "name": "Sanlan Golf Course",
+      "city": "Lakeland",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "15b849db-6df8-46c2-a934-97f3b582c5fd",
+      "name": "Sherwood Park Golf Club",
+      "city": "Delray Beach",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "7db26af5-5d7a-43e5-a6d1-3a50ff7ecbef",
+      "name": "Spring Run Golf Club",
+      "city": "Bonita Springs",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "d0eb4642-29f0-4a7d-8c32-50721a05ccc1",
+      "name": "Sun 'n Lake Golf Course",
+      "city": "Sebring",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "4e317f70-934b-48a7-9db5-072452e45f06",
+      "name": "The Floridian The Harmon Par 3 Course",
+      "city": "Palm City",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "4f65fa11-3818-4e7d-8b85-89900bf3a72f",
+      "name": "The Forest Country Club",
+      "city": "Fort Myers",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "1a6baaa1-cee4-4827-93e9-9be9cb488e9f",
+      "name": "The Legacy Golf Tennis Club Executive Course",
+      "city": "Port St. Lucie",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "48c42f9e-86bf-48d3-b878-36175a60baa2",
+      "name": "The Little Club",
+      "city": "Delray Beach",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "e7080886-fb2a-4d62-b3ba-5d80b9610c01",
+      "name": "The Ocean Club at Hutchinson Island Marriott Beach Resort",
+      "city": "Stuart",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "44383e04-9e33-453f-8a1d-e2161349772c",
+      "name": "Turtle Run Course",
+      "city": "Sebring",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "96dd7262-3839-4160-abc3-6d834d1d466c",
+      "name": "Woodmont Country Club",
+      "city": "Tamarac",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "12c4b919-fafa-4a8a-a9f5-dcebe1b0bfc8",
+      "name": "Calusa Country Club",
+      "city": "Lakewood Ranch",
+      "holes": 18,
+      "reason": "unknown access type \"72\""
+    },
+    {
+      "ogapiId": "cae02707-fa43-4024-beb1-da13a07d88fc",
+      "name": "Stoneybrook Golf Club",
+      "city": "Estero",
+      "holes": 18,
+      "reason": "unknown access type \"championship\""
+    },
+    {
+      "ogapiId": "ab2393b4-11e1-4939-8772-92a587a6b74e",
+      "name": "Saltleaf Golf Preserve The Leaf",
+      "city": "Bonita Springs",
+      "holes": 9,
+      "reason": "unknown access type \"desert\""
+    },
+    {
+      "ogapiId": "286f922f-1f86-4e97-b5ae-df5758a03831",
+      "name": "Saltleaf Golf Preserve The Preserve",
+      "city": "Bonita Springs",
+      "holes": 18,
+      "reason": "unknown access type \"desert\""
+    },
+    {
+      "ogapiId": "808f11f8-5cb1-42c3-af73-d8b15a659fc1",
+      "name": "Southern Dunes Golf Country Club",
+      "city": "Haines City",
+      "holes": 18,
+      "reason": "unknown access type \"desert\""
+    },
+    {
+      "ogapiId": "357fec13-89d7-4bcd-80a3-9b91ef2eeffa",
+      "name": "South At Hunters Run Golf Course",
+      "city": "Cape Coral",
+      "holes": 18,
+      "reason": "unknown access type \"executive\""
+    },
+    {
+      "ogapiId": "ddd0dc01-3f81-444c-a99c-87b54c6d98d3",
+      "name": "Scotland Yards Golf Club",
+      "city": "Dade City",
+      "holes": 18,
+      "reason": "unknown access type \"links\""
+    },
+    {
+      "ogapiId": "33264bac-9cae-4ff6-8464-0f31a8b01c3a",
+      "name": "The Resort At Longboat Key Club Links On Longboat",
+      "city": "Longboat Key",
+      "holes": 18,
+      "reason": "unknown access type \"links\""
+    },
+    {
+      "ogapiId": "03672273-ec3b-4866-8e74-e6c2bef78d5f",
+      "name": "Bayou Lakeview At A C Read Golf Course",
+      "city": "Pensacola",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "57976e3e-cc20-448e-b7d7-b88a96a1411f",
+      "name": "Bayview Bayou At A C Read Golf Course",
+      "city": "Pensacola",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "5ed08004-777b-464e-8644-4f8d031accdd",
+      "name": "Eglin Afb Golf Course Eagle",
+      "city": "Niceville",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "4ba96aff-0ae7-40b0-aba7-b747308c6502",
+      "name": "Eglin Afb Golf Course Falcon",
+      "city": "Niceville",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "94dde206-bbbc-4383-b3bd-1b1e2316a33b",
+      "name": "Eglin Golf Course",
+      "city": "Niceville",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "b4fcda52-c558-4924-9ca7-2cfd5e6c0dc2",
+      "name": "Executive At A C Read Golf Course",
+      "city": "Pensacola",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "6093e664-03f4-4897-9710-7beecc699138",
+      "name": "Gator Lakes Golf Course",
+      "city": "Hurlburt Field",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "216e0fb1-65c2-4417-9084-76e1880ddf87",
+      "name": "Manatee Cove Golf Course",
+      "city": "Patrick Space Force Base",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "074f22dc-d216-47b5-8309-f80778f00ebb",
+      "name": "Nas Jacksonville Golf Club Blue Nine",
+      "city": "Jacksonville",
+      "holes": 9,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "09508001-9f53-4966-a08f-5ed313d903a7",
+      "name": "Nas Jacksonville Golf Club Red Nine",
+      "city": "Jacksonville",
+      "holes": 9,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "bc587e5d-076e-4e03-8e0f-36f8f783a021",
+      "name": "Nas Jacksonville Golf Club White Nine",
+      "city": "Jacksonville Beach",
+      "holes": 9,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "1d6c12fc-c735-40b3-a7f0-b4cc580e2294",
+      "name": "North At Bay Palms Golf Complex",
+      "city": "Tampa",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "16eba2cb-670e-4aa8-8051-67dd650029b9",
+      "name": "Calusa Country Club 12 Hole Course",
+      "city": "Lakewood Ranch",
+      "holes": 18,
+      "reason": "unknown access type \"N/A\""
+    },
+    {
+      "ogapiId": "1a48e6b3-e3bd-40f1-848e-1664bf47cbb2",
+      "name": "Hillsboro Pines Golf Course",
+      "city": "Deerfield Beach",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "d97f0870-319e-4e6a-b7df-9496e51d8aa7",
+      "name": "Keys Gate Golf Course",
+      "city": "Homestead",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "93775528-0775-4449-a364-cbf2aa23023b",
+      "name": "Miona Lake Golf Club",
+      "city": "Wildwood",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "6667cde4-e933-4682-a907-b4f1b3a83e79",
+      "name": "Sandhill At The Villages Executive Golf Trail",
+      "city": "The Villages",
+      "holes": 9,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "b8349ded-261b-4fad-89a8-3158a3d62121",
+      "name": "Sandhill Golf Course",
+      "city": "Lady Lake",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "56157b21-31ec-4a28-b60c-78d8b76052e3",
+      "name": "Sanlan Golf Course Alligator Course",
+      "city": "Lakeland",
+      "holes": 9,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "ac5f126b-7ae3-44c8-88ee-37672bb5732b",
+      "name": "Sanlan Golf Course Bobcat Course",
+      "city": "Lakeland",
+      "holes": 9,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "a9ade34e-afbd-4a11-95dc-8f9c24216b60",
+      "name": "Sanlan Golf Course Coyote Course",
+      "city": "Lakeland",
+      "holes": 9,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "ce352db3-74fc-4e46-8e8a-6d9120244867",
+      "name": "Santa Lucia River Club The Ballantrae Golf Course",
+      "city": "Port Saint Lucie",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "f2250ca9-b1d0-4e21-9e6f-90af5038d18f",
+      "name": "Sarasota National Golf Club",
+      "city": "Venice",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "800da22d-defb-43b9-81da-704693ecc4a5",
+      "name": "Seminole Golf Club",
+      "city": "Juno Beach",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "fcbfce52-8ab9-4e14-ad65-3420c6c2dfab",
+      "name": "Silver Lake At The Villages Executive Golf Trail",
+      "city": "Lady Lake",
+      "holes": 9,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "23bffe07-c7ac-4606-9bf9-24721ca68111",
+      "name": "Silverado Golf Country Club",
+      "city": "Zephyrhills",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "a89acae5-b0c9-4f71-8425-2946837147f4",
+      "name": "Skyview At Terra Vista",
+      "city": "Hernando",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "8b12465d-c3e3-4cb8-87f1-d2f7e1bef3fe",
+      "name": "South At Daytona Beach Golf Country Club",
+      "city": "Daytona Beach",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "02b1d0cf-9c6f-4706-ace6-bd9fa1e23c7f",
+      "name": "South At Fountains Country Club",
+      "city": "Greenacres",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "0a3a6fc3-30a2-45e4-8d38-92986576c8f2",
+      "name": "South At Vineyards Of Naples The",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "84f5fb0f-e5db-4309-af0e-2b3b530d3a3e",
+      "name": "South East At Spanish Wells Country Club",
+      "city": "Bonita Springs",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "7612b7ca-b4ad-467c-9109-2b3f4bca8e6f",
+      "name": "South North At Ocean Breeze Golf Country Club",
+      "city": "Boca Raton",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "4511bcac-4335-4ce3-9d91-1a6db5df862f",
+      "name": "Southern Oaks Golf Club",
+      "city": "FL 34785",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "fce2220a-2afc-4b29-9e31-92ad7223f1d7",
+      "name": "Southwinds Golf Course",
+      "city": "Boca Raton",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "0f1f6726-b3fc-41cb-8b6d-f7c940338ea7",
+      "name": "Spruce Creek Country Club",
+      "city": "Port Orange",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "e088da18-a8ba-4144-81a2-196d9697f8fe",
+      "name": "St Andrews Country Club Arnold Palmer Course",
+      "city": "The Villages",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "8f42978f-c775-4591-9bf5-4fe2a6e70893",
+      "name": "Stonebrook Golf Course",
+      "city": "Pace",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "6de5f867-0f9c-4e51-97be-e055c4efee4e",
+      "name": "Stoneybrook East Golf Course",
+      "city": "Orlando",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "3e72ca05-522d-452b-9123-5ab4b71ba932",
+      "name": "Sunrise Country Club",
+      "city": "Sunrise",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "13ae3689-f58f-449c-9da6-0a125e70985d",
+      "name": "Sweetgum At The Villages Executive Golf Trail",
+      "city": "The Villages",
+      "holes": 9,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "86b26939-31ee-4da7-90a4-f8d7351f0da3",
+      "name": "Talley Ho Course At Glenview Champions Country Club",
+      "city": "The Villages",
+      "holes": 9,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "0a201a13-1477-4839-a510-8c8f28b399bc",
+      "name": "Tampa Bay Golf Country Club Executive Course",
+      "city": "San Antonio",
+      "holes": 9,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "4bea87ca-1cc7-46d4-8541-49b40a95d3ac",
+      "name": "Tara Golf Country Club",
+      "city": "Bradenton",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "d5e8e11e-b65a-4702-92b4-6727a689b030",
+      "name": "Tarpon Springs Golf Course",
+      "city": "Tarpon Springs",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "04381a97-5bf0-44df-9c59-8a7a1ac555d4",
+      "name": "Tatum Ridge Golf Links",
+      "city": "Sarasota",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "a607aba6-f029-4e41-8f58-433674903cb8",
+      "name": "Terrace Hill Golf Club",
+      "city": "Temple Terrace",
+      "holes": 9,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "2b2aa040-e7b1-42c9-a7c9-ea72daff55ed",
+      "name": "The Champions Club At Summerfield",
+      "city": "Stuart",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "b7f9d29c-25e8-416c-bf42-cbb6630030c4",
+      "name": "The Club At Emerald Hills",
+      "city": "Hollywood",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "d6a9e872-9bce-40c0-aa48-4a4cdcc093df",
+      "name": "The Club At The Strand Preserve Savannah Course",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "4acabde2-9acb-4a07-b2cc-e6d9f5135201",
+      "name": "The Club At Venetian Bay",
+      "city": "New Smyrna Beach",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "7fa0d021-3797-493a-bec5-95a46a449927",
+      "name": "The Club At Westminster",
+      "city": "Lehigh Acres",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "5d7bdd8b-c447-45bc-876b-67ba700b2d72",
+      "name": "The Club Pelican Bay Club Bay Course",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "786eff17-4538-4b3b-a13b-415a8bee7096",
+      "name": "The Club Pelican Bay Club Pelican Course",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "4da7962a-d350-4a41-9287-ccdeb29ca3da",
+      "name": "The Club Renaissance",
+      "city": "Fort Myers",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "f4afcd1f-e7ec-4c3c-a2c1-5b3980495033",
+      "name": "The Concession Golf Club",
+      "city": "Bradenton",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "abeb4708-00e1-4710-b140-b9adfffe5251",
+      "name": "The Country Club Of Orlando",
+      "city": "Orlando",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "b38b2a01-c05e-41af-9164-50b60f049e22",
+      "name": "The Cypress At Palm Beach Polo Country Club",
+      "city": "Wellington",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "716c7abf-af51-4e53-bb9c-449c26e21287",
+      "name": "The Falls Club Of The Palm Beaches",
+      "city": "Greenacres",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "c4f202f2-f363-49fb-b4ab-bc796c368664",
+      "name": "The Floridian",
+      "city": "Palm City",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "bdbbd4d5-69fe-46fc-81ca-aed7c7f1020f",
+      "name": "The Golf Club Of Cypress Creek",
+      "city": "Ruskin",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "9e3bce98-07bc-427d-8594-f0cac67735a4",
+      "name": "The Links At Boynton Beach The Family Course",
+      "city": "Boynton Beach",
+      "holes": 9,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "e25da54d-9fbc-4aa7-b01a-99f170e1d2a0",
+      "name": "The Links Golf Club",
+      "city": "Miramar Beach",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "7f3ab038-eb15-4f10-b241-2a99265f9e73",
+      "name": "The Majors Golf Club At Bayside Lakes",
+      "city": "Palm Bay",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "a8170fc4-a047-4328-8999-c687d18bb4f3",
+      "name": "The National Golf Country Club",
+      "city": "Ave Maria",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "439610b4-0e28-4eb0-bcac-68de1ceab277",
+      "name": "The Old Collier Golf Club",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "2ebea468-4e12-4516-b48b-714716b2d246",
+      "name": "The Palms Golf Club At Forest Lakes",
+      "city": "Sarasota",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "2e929a83-a4d8-4499-a7d4-fdfacb541399",
+      "name": "The Preserve Golf Club",
+      "city": "Bradenton",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "994284af-ac1d-4d8d-80e7-d3094fd6d9a0",
+      "name": "The River Club",
+      "city": "Lakewood Ranch",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "4d58741c-12f9-4e3d-8947-cf4d7f2c4190",
+      "name": "Tpc Treviso Bay",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "83d4be06-c1c2-4b49-a9f0-1c0dacc61aee",
+      "name": "Turtle Mound At The Villages Executive Golf Trail",
+      "city": "The Villages",
+      "holes": 9,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "0e7a35b1-32c3-43c6-901d-de096b77ad28",
+      "name": "Turtle Run At Sun N Lake Golf Country Club",
+      "city": "Sebring",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "1d129720-6f5b-4c01-acee-4fd847d96059",
+      "name": "Tuscawilla Golf Course",
+      "city": "Winter Springs",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "c8a14acb-5ffa-4fff-922c-6328e526f27f",
+      "name": "Twin Isles Country Club",
+      "city": "Punta Gorda",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "0439d5b6-c546-447b-94ab-a1f779954ae8",
+      "name": "Twineagles Golf Country Club Talon Course",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "dde98866-2d9f-47e8-96c3-f797271ba48c",
+      "name": "Ventura Country Club",
+      "city": "Orlando",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "2533743d-dc3d-4ae2-a95c-75c2b07436d4",
+      "name": "Victoria Hills Golf Club",
+      "city": "DeLand",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "4f33288f-fe1f-4282-a569-7cb2cf78b614",
+      "name": "Virginia Amelia At Mallory Hill Golf Course",
+      "city": "Lady Lake",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "2c51efa2-d166-48ac-b14f-a4c09f17e5fb",
+      "name": "Walnut Grove At The Villages Executive Golf Trail",
+      "city": "The Villages",
+      "holes": 9,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "a0b1482f-7159-4dcf-b874-865c3ab50efd",
+      "name": "Wedgefield Golf Club",
+      "city": "Orlando",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "5aa7d9ad-02bd-4bc1-841b-393538bd2241",
+      "name": "Wellen Park Golf Country Club",
+      "city": "North Port",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "152943d4-ccc3-495f-9e85-023013b07e2b",
+      "name": "West At Johns Island Club",
+      "city": "FL 32958",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "08b3130b-00a9-4cda-a351-b9008a617ade",
+      "name": "West Course At Belleair Country Club",
+      "city": "Belleair",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "9687f451-5012-43f4-b67b-196c1da2c35c",
+      "name": "Westgate River Ranch Resort",
+      "city": "River Ranch",
+      "holes": 9,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "43215d96-c883-4db8-9a43-5240f6484e0b",
+      "name": "Wildcat Crossing Golf Club",
+      "city": "Lehigh Acres",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "bb25d149-5a6d-49a7-97f1-62e1d7ed8b4a",
+      "name": "Windy Harbor Golf Club",
+      "city": "Jacksonville",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "ba3ddd2c-f632-4c25-9af2-3c0de342c518",
+      "name": "Woodlands Championship Golf Course",
+      "city": "Wildwood",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "6cea2d36-9489-4036-b29b-a97340450ef2",
+      "name": "Woods At Boca Woods Country Club",
+      "city": "Boca Raton",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "8926a6b2-996b-433f-ae08-6ab751475aba",
+      "name": "Wynmoor Golf Course",
+      "city": "Coconut Creek",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "b1af4da8-a496-4a27-bcdf-fd7e5d6be2c9",
+      "name": "Yankee Clipper At The Villages Executive Golf Trail",
+      "city": "The Villages",
+      "holes": 9,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "1e78d489-ce48-43d1-9db8-0cc8eed55a93",
+      "name": "Shallow Creek Golf Club",
+      "city": "Wildwood",
+      "holes": 18,
+      "reason": "unknown access type \"parkland\""
+    },
+    {
+      "ogapiId": "4f05672b-5f09-4b75-9d7b-99e4385ccf85",
+      "name": "Southport Springs Golf Country Club",
+      "city": "Zephyrhills",
+      "holes": 18,
+      "reason": "unknown access type \"parkland\""
+    },
+    {
+      "ogapiId": "3dcaadfb-b62e-4a24-82be-67f0183b8753",
+      "name": "Summerglen Golf Club",
+      "city": "Ocala",
+      "holes": 18,
+      "reason": "unknown access type \"parkland\""
+    },
+    {
+      "ogapiId": "3a830091-d99f-4d84-a504-626c0c29cea4",
+      "name": "Talis Park Golf Club",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "unknown access type \"parkland\""
+    },
+    {
+      "ogapiId": "e643ab84-5a52-4bea-b692-a6c884bb536b",
+      "name": "Tpc Sawgrass The Players Stadium Course",
+      "city": "Ponte Vedra Beach",
+      "holes": 18,
+      "reason": "unknown access type \"parkland\""
+    },
+    {
+      "ogapiId": "a98851ae-b8e4-4d5c-b27e-8062dd21a593",
+      "name": "Valley Pines Golf Club",
+      "city": "Rotonda",
+      "holes": 9,
+      "reason": "unknown access type \"parkland\""
+    },
+    {
+      "ogapiId": "c9b324af-58ed-4628-92df-f2e0ce786d97",
+      "name": "West End Golf Course",
+      "city": "Newberry",
+      "holes": 18,
+      "reason": "unknown access type \"parkland\""
+    },
+    {
+      "ogapiId": "6fce4cfe-c6d4-4e52-8b39-90b44ee8111c",
+      "name": "Winston Trails Golf Club",
+      "city": "Lake Worth Beach",
+      "holes": 18,
+      "reason": "unknown access type \"parkland\""
+    },
+    {
+      "ogapiId": "6e42b886-754a-4a47-9e9d-63c13aafd796",
+      "name": "Esplanade at Azario",
+      "city": "Lakewood Ranch",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Community\""
+    },
+    {
+      "ogapiId": "bc507f99-fe2f-4c54-99e8-e28f1a4b7437",
+      "name": "Esplanade At Azario Lakewood Ranch",
+      "city": "Lakewood Ranch",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Community\""
+    },
+    {
+      "ogapiId": "b191dc71-286a-4f2b-8e0e-98412ec697da",
+      "name": "Aileron Golf Club",
+      "city": "Lake Suzy",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "ea94843d-d321-46b2-90b1-d3183538dcd0",
+      "name": "Carrollwood Country Club Cypress Meadows Course",
+      "city": "Tampa",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "5aefd663-34d5-4de9-95d4-32aaabd5f764",
+      "name": "Carrollwood Country Club Meadows Pines Course",
+      "city": "Tampa",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "3041fb46-c9e5-4cec-9359-0224df52eaa7",
+      "name": "Carrollwood Country Club Pines Cypress Course",
+      "city": "Tampa",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "6ec7c56f-2775-4019-b26c-079e8d45c384",
+      "name": "Gasparilla Inn Golf Course",
+      "city": "Boca Grande",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "f1ff2f15-aa58-4b6f-aeb3-680a4f6bb1df",
+      "name": "Heritage Springs Country Club",
+      "city": "Trinity",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "ec69215a-8d98-4661-873c-fa5be93472a6",
+      "name": "Laplaya Beach Golf Resort",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "995727f5-a525-432c-b033-78ec994bb21f",
+      "name": "LaPlaya Golf Club",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "33ee43cb-66d8-4bfa-9248-5c4e5b6e3036",
+      "name": "Reunion Resort Nicklaus Course",
+      "city": "Kissimmee",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "3408e2d2-83fe-44ca-b696-3d0f6fd52b21",
+      "name": "Ritz Carlton Members Golf Club",
+      "city": "Bradenton",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "13fae2ba-51cf-436d-93da-2faa8cecc2c9",
+      "name": "Bay Hill Club Lodge Championship Course",
+      "city": "Orlando",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Private\""
+    },
+    {
+      "ogapiId": "567ff501-25d0-49da-9cca-2962c7fd174c",
+      "name": "Bay Hill Club Lodge Charger Course",
+      "city": "Orlando",
+      "holes": 9,
+      "reason": "unknown access type \"Resort/Private\""
+    },
+    {
+      "ogapiId": "17138356-8b3c-4ec2-8b00-d0418f493fd0",
+      "name": "Dolphin At Ocean Reef Club",
+      "city": "Key Largo",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Private\""
+    },
+    {
+      "ogapiId": "7e1289af-1647-4d75-b49f-37a47084b3d3",
+      "name": "Hammock At Ocean Reef Club",
+      "city": "Key Largo",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Private\""
+    },
+    {
+      "ogapiId": "671c9e55-7fc6-4866-bcac-c49ec10a7d27",
+      "name": "Hammock Beach Resort The Conservatory Course",
+      "city": "Palm Coast",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Private\""
+    },
+    {
+      "ogapiId": "bcc23409-7ba0-4dd6-a598-b844f6b62293",
+      "name": "Hammock Beach Resort The Ocean Course",
+      "city": "Palm Coast",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Private\""
+    },
+    {
+      "ogapiId": "1d7e7fb2-c2a0-468e-91b7-17d06aa034ed",
+      "name": "Ocean Reef - Hammock Course",
+      "city": "Key Largo",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Private\""
+    },
+    {
+      "ogapiId": "eb3d4702-aba0-48a6-a633-28574a0e80a4",
+      "name": "Esplanade Golf",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Semi-Private\""
+    },
+    {
+      "ogapiId": "a76b97ae-4444-4fe1-a289-9b86b18cef9e",
+      "name": "Esplanade Golf And Country Club Of Naples",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Semi-Private\""
+    },
+    {
+      "ogapiId": "9948e483-429a-4a01-bdfb-c5c6b453c3f1",
+      "name": "Esplanade Golf Country Club At Lakewood Ranch",
+      "city": "Lakewood Ranch",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Semi-Private\""
+    },
+    {
+      "ogapiId": "7e2c72ad-cb7e-44be-a18e-827b291a99c3",
+      "name": "Heron Osprey At Burnt Store Marina Country Club",
+      "city": "Punta Gorda",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Semi-Private\""
+    },
+    {
+      "ogapiId": "5eabee09-c06f-4204-af40-7f45187256f6",
+      "name": "Heron Pelican At Burnt Store Marina Country Club",
+      "city": "Punta Gorda",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Semi-Private\""
+    },
+    {
+      "ogapiId": "747fc93d-866e-4963-adec-c7b36bc34373",
+      "name": "Pelican Osprey At Burnt Store Marina Country Club",
+      "city": "Punta Gorda",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Semi-Private\""
+    },
+    {
+      "ogapiId": "dcf18e2b-65bb-40b9-8f68-c6535b165b1d",
+      "name": "Quality Inn Suites Golf Resort",
+      "city": "Naples",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Semi-Private\""
+    },
+    {
+      "ogapiId": "25912100-1604-4e6b-a5da-b988e4256822",
+      "name": "Burnt Pine At Sandestin Golf And Beach Resort",
+      "city": "Miramar Beach",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "ogapiId": "755ed097-d14b-4d8a-baa5-fcc8ba71f3b1",
+      "name": "Championsgate Golf Club International",
+      "city": "Championsgate",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "ogapiId": "93603571-04f0-49a7-80cf-db33f8d9a2db",
+      "name": "Championsgate Golf Club National",
+      "city": "Championsgate",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "ogapiId": "4a8455bb-4b42-455e-ad54-e022391775d0",
+      "name": "Emerald Bay Golf Club",
+      "city": "Destin",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "ogapiId": "03e19880-fc62-42bf-aac8-548eed559b21",
+      "name": "Koa Fairways Golf Course",
+      "city": "Okeechobee",
+      "holes": 9,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "ogapiId": "d12cf79e-3a30-4b3b-995c-806ead75c8f4",
+      "name": "Riverside Golf Course",
+      "city": "Ruskin",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "ogapiId": "10bfe4b7-ac5a-4b39-8ecd-ddf198ee55ce",
+      "name": "Rolling Greens Executive Golf Course",
+      "city": "Ocala",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "ogapiId": "a6f7779a-8640-454e-b754-ad5a848ce52b",
+      "name": "St Mellion Golf Club Nicklaus Course",
+      "city": "Kissimmee",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    }
+  ]
+}
