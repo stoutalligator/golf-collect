@@ -159,3 +159,5 @@ Things that stay in app config for now: tier rules, collectible sets per course 
 3. **Guests:** do we want guest players on the scorecard now, or only friends?
 4. ~~Account deletion~~ **Decided:** deleting a user removes their rounds; their tags on other people's rounds become guest names (migration `…000300`).
 5. **ODbL share-alike:** does serving OpenGolfAPI-derived course data from our database count as publishing a derived database? Decide before public launch.
+
+**Friends' round pushes** (migration `…20261205000100_friend_round_push.sql`): when a round is finished and every hole has a score, the owner's accepted friends (except anyone in the round) get "<name> finished a round" / "<course>: 84 (+12)". Once per round (`rounds.friends_notified_at`); never for private, imported or scramble rounds, or rounds played more than 2 days ago. The migration marked every already-finished round as notified. It runs from both the `rounds` and `hole_scores` triggers because the last hole's score can land just after the status flips.
