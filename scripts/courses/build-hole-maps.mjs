@@ -17,7 +17,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { linesByHole } from './lib-osm.mjs';
-import { localCourseFeatures } from './lib-local-osm.mjs';
+import { chunkState, localCourseFeatures } from './lib-local-osm.mjs';
 import { EXTRACT_NAMES, extractFor } from './extracts.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -245,6 +245,15 @@ function writeCoverage() {
 }
 
 mkdirSync(outDir, { recursive: true });
+// One pass over each state's extract cuts every course's features (chunk-osm.py); the per-course build then reads its
+// own small file. A state with no extract on disk falls through to the per-course path, which says so.
+for (const st of new Set(todo.map((id) => courses.get(id)?.state).filter(Boolean))) {
+  const pbf = extractFor(st);
+  if (!EXTRACT_NAMES[st.toLowerCase()] || !existsSync(pbf)) continue;
+  const list = todo.filter((id) => courses.get(id)?.state === st).map((id) => ({ id, location: courses.get(id).location }));
+  const cut = chunkState(list, { pbf, cacheDir, refresh });
+  if (cut) console.log(`${st.toUpperCase()}: cut ${cut} courses from the extract in one pass`);
+}
 const tally = { built: 0, skipped: {}, unpublished: 0, failed: 0 };
 for (const [i, id] of todo.entries()) {
   try {

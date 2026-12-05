@@ -7,7 +7,7 @@
 //
 // © OpenStreetMap contributors (ODbL 1.0). Extract: Geofabrik.
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -48,6 +48,29 @@ function extractBox(course, { pbf, cacheDir, refresh }) {
     });
   }
   return JSON.parse(readFileSync(file, 'utf8'));
+}
+
+/**
+ * Cut a whole state's golf features into one file per course, in one pass over the extract (chunk-osm.py), before
+ * its courses are built. Courses whose file already exists are skipped (or all, with refresh). Returns how many were cut.
+ */
+export function chunkState(courses, { pbf, cacheDir, refresh }) {
+  const boxes = {};
+  for (const c of courses) {
+    if (!c.location || (!refresh && existsSync(join(cacheDir, `local-${c.id}.json`)))) continue;
+    const { lat, lng } = c.location;
+    boxes[c.id] = [lat - BOX_DEG, lng - BOX_DEG, lat + BOX_DEG, lng + BOX_DEG];
+  }
+  const ids = Object.keys(boxes);
+  if (!ids.length) return 0;
+  const boxFile = join(cacheDir, `boxes-${process.pid}.json`);
+  writeFileSync(boxFile, JSON.stringify(boxes));
+  try {
+    execFileSync('python', [join(here, 'chunk-osm.py'), pbf, boxFile, cacheDir], { stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 });
+  } finally {
+    rmSync(boxFile, { force: true });
+  }
+  return ids.length;
 }
 
 /**
