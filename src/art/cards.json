@@ -365,6 +365,24 @@
             "r": 80
           }
         }
+      },
+      "pack": {
+        "_note": "The Winter Classic pack has its title and EVENT PACK plate printed in, so the label is the blank cream plate (measured from the art): no year heading and no set-name plate. Tear line as the 2027 pack.",
+        "tearY": 135,
+        "year": false,
+        "label": {
+          "x": 215,
+          "y": 850,
+          "w": 594,
+          "h": 175,
+          "color": "#14284B",
+          "subColor": "#3A4E6E"
+        },
+        "plate": null,
+        "body": {
+          "x": 58,
+          "w": 908
+        }
       }
     }
   }

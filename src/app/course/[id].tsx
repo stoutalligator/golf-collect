@@ -7,7 +7,8 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { courseHeroKeys, firstArt, getArt, useArtRevision } from '@/art';
 import { Collectible, CourseScene } from '@/art/components';
 import { CourseCard } from '@/components/course-card';
-import { cardSet } from '@/data/config/cards';
+import { CARD_SETS, cardSet } from '@/data/config/cards';
+import { cardSetFor } from '@/domain/cards';
 import { Icon } from '@/components/icons';
 import { Animated, enterItem, popIn, Tap } from '@/components/motion';
 import { RoundRow } from '@/components/round-card';
@@ -16,8 +17,8 @@ import { PremiumTag } from '@/components/premium';
 import { Button, Empty, Group, IconButton, Loading, SectionHeader, StatStrip, usePullToRefresh } from '@/components/ui';
 import { TIERS } from '@/data/config/game';
 import { formatToPar } from '@/domain/stats';
-import { countsForStats, roundOwner } from '@/domain/types';
-import { ACCESS_LABEL } from '@/lib/format';
+import { countsForStats, roundOwner, type Course } from '@/domain/types';
+import { ACCESS_LABEL, formatDate, todayISO } from '@/lib/format';
 import { useHasHoleMap } from '@/data/hole-maps';
 import { COURSE_DATA_CREDIT } from '@/lib/credits';
 import { shortCourseName } from '@/lib/names';
@@ -146,19 +147,6 @@ export default function CourseDetail() {
           <View style={{ gap: space.md }}>
             <SectionHeader title="Collectibles" count={`${col?.earnedCount ?? 0}/${col?.items.filter((i) => !i.locked).length ?? 0}`} action={tierName ? `${tierName} marker` : undefined} />
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.collectRow} style={styles.collectScroll}>
-              {data.cards.filter((c) => c.courseId === course.id).map((c) => {
-                const packArt = getArt(`cards/${c.setId}/pack`);
-                const vname = cardSet(c.setId)?.variants.find((v) => v.id === c.variant)?.name;
-                return (
-                  <Tap key={c.id} scaleTo={0.94} onPress={() => router.push(`/pack/${c.id}`)} style={styles.collectible} accessibilityRole="button" accessibilityLabel={c.openedAt ? `${c.setId} trading card, ${vname}` : `${c.setId} trading card pack, tap to open`}>
-                    <View style={{ height: 80, justifyContent: 'center' }}>
-                      {c.openedAt || !packArt ? <CourseCard course={course} variant={c.variant} setId={c.setId} date={c.earnedAt.slice(0, 10)} width={53} interactive={false} /> : <Image source={packArt} resizeMode="contain" style={{ width: 53, height: 80 }} />}
-                    </View>
-                    <Text style={styles.collectibleLabel} numberOfLines={1}>{c.setId} Card</Text>
-                    <Text style={styles.collectibleState}>{c.openedAt ? vname : 'Tap to open'}</Text>
-                  </Tap>
-                );
-              })}
               {(col?.items ?? []).map(({ def, earned, locked }) => (
                 <Tap key={def.id} scaleTo={0.94} onPress={() => router.push(`/collectible/${course.id}/${def.id}`)} style={styles.collectible} accessibilityRole="button" accessibilityLabel={`${def.name}${earned ? ', earned' : locked ? ', Premium' : ', not yet earned'}`}>
                   <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind={def.kind} id={def.id} tier={col?.tier?.tier} label={shortCourseName(course.name)} size={80} dim={!earned} />
@@ -168,6 +156,8 @@ export default function CourseDetail() {
               ))}
             </ScrollView>
           </View>
+
+          <CourseCards course={course} />
 
           {board.length ? (
             <View style={{ gap: space.md }}>
@@ -227,6 +217,40 @@ function SaveButton({ saved, onPress }: { saved: boolean; onPress: () => void })
   );
 }
 
+/** Trading cards earned at this course: sealed packs to open, and the cards already opened. */
+function CourseCards({ course }: { course: Course }) {
+  const data = useAppData();
+  const mine = data.cards.filter((c) => c.courseId === course.id).sort((a, b) => (a.openedAt ? 1 : 0) - (b.openedAt ? 1 : 0) || b.earnedAt.localeCompare(a.earnedAt));
+  const open = cardSetFor(todayISO(), CARD_SETS);
+  const missing = open && !mine.some((c) => c.setId === open.id);
+  if (!mine.length && !open) return null;
+  const toOpen = mine.filter((c) => !c.openedAt).length;
+  return (
+    <View style={{ gap: space.md }}>
+      <SectionHeader title="Trading cards" count={mine.length ? String(mine.length) : undefined} action={toOpen ? `${toOpen} to open` : undefined} />
+      {mine.length ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.collectRow} style={styles.collectScroll}>
+          {mine.map((c) => {
+            const packArt = getArt(`cards/${c.setId}/pack`);
+            const set = cardSet(c.setId);
+            const vname = set?.variants.find((v) => v.id === c.variant)?.name;
+            return (
+              <Tap key={c.id} scaleTo={0.94} onPress={() => router.push(`/pack/${c.id}`)} style={styles.collectible} accessibilityRole="button" accessibilityLabel={c.openedAt ? `${set?.name} trading card, ${vname}` : `${set?.name} trading card pack, tap to open`}>
+                <View style={{ height: 100, justifyContent: 'center' }}>
+                  {c.openedAt || !packArt ? <CourseCard course={course} variant={c.variant} setId={c.setId} date={c.earnedAt.slice(0, 10)} width={66} interactive={false} /> : <Image source={packArt} resizeMode="contain" style={{ width: 66, height: 100 }} />}
+                </View>
+                <Text style={styles.collectibleLabel} numberOfLines={2}>{set?.name ?? c.setId}</Text>
+                <Text style={styles.collectibleState}>{c.openedAt ? vname : 'Tap to open'}</Text>
+              </Tap>
+            );
+          })}
+        </ScrollView>
+      ) : null}
+      {missing ? <Text style={styles.cardsHint}>Play a round here before {formatDate(open.end)} to earn a {open.name} pack.</Text> : null}
+    </View>
+  );
+}
+
 const styles = themed(() => StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.cream },
   hero: { height: 300, backgroundColor: colors.paper },
@@ -244,6 +268,7 @@ const styles = themed(() => StyleSheet.create({
   collectible: { alignItems: 'center', gap: 2, width: 92 },
   collectibleLabel: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.ink, textAlign: 'center', marginTop: 4 },
   collectibleState: { ...type.caption, fontSize: 11, color: colors.inkMuted, textAlign: 'center' },
+  cardsHint: { ...type.caption, color: colors.inkMuted },
   source: { ...type.caption, fontSize: 11, color: colors.inkMuted, textAlign: 'center' },
   sourceTap: { gap: 2, paddingVertical: space.xs },
   sourceLink: { textDecorationLine: 'underline' },

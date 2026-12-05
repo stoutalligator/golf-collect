@@ -1,13 +1,16 @@
 import { router } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
+import { getArt } from '@/art';
 import { Badge, Collectible } from '@/art/components';
+import { CourseCard } from '@/components/course-card';
 import { Icon } from '@/components/icons';
 import { Animated, CountUp, enterItem, Tap } from '@/components/motion';
 import { LockMark, ProgressBar, SheetScreen } from '@/components/ui';
 import type { AchievementState } from '@/domain/achievements';
 import { shortCourseName } from '@/lib/names';
-import { useAppData } from '@/state/app-data';
+import { cardSet } from '@/data/config/cards';
+import { useAppData, useCourse } from '@/state/app-data';
 import { useShelves, type Shelf } from '@/state/collection-view';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 
@@ -44,6 +47,9 @@ export default function Collection() {
           </Animated.View>
         ))}
         <Animated.View entering={enterItem(shelves.length + 1)} style={styles.tileWide}>
+          <CardsTile />
+        </Animated.View>
+        <Animated.View entering={enterItem(shelves.length + 2)} style={styles.tileWide}>
           <BadgeTile earned={badgesEarned} total={badges.length} />
         </Animated.View>
       </View>
@@ -80,6 +86,32 @@ function Tile({ shelf }: { shelf: Shelf }) {
         </View>
         <Icon name="chevron-right" size={18} color={colors.ink} strokeWidth={2} />
       </View>
+    </Tap>
+  );
+}
+
+/** Trading cards, full width: a sealed pack waiting to be opened (or your newest card), the count and what's to open. */
+function CardsTile() {
+  const data = useAppData();
+  const sealed = data.cards.filter((c) => !c.openedAt);
+  const featured = sealed[0] ?? [...data.cards].sort((a, b) => b.earnedAt.localeCompare(a.earnedAt))[0];
+  const { course } = useCourse(featured?.courseId);
+  const packArt = featured ? getArt(`cards/${featured.setId}/pack`) : undefined;
+  const showPack = !!featured && (!featured.openedAt || !course);
+  return (
+    <Tap onPress={() => router.push('/cards')} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={`Trading cards, ${data.cards.length}${sealed.length ? `, ${sealed.length} to open` : ''}`} style={styles.wide}>
+      <View style={styles.wideArt}>
+        {!featured ? <LockMark size={44} /> : showPack ? (packArt ? <Image source={packArt} resizeMode="contain" style={{ width: 64, height: 96 }} /> : null) : (
+          <CourseCard course={course!} variant={featured.variant} setId={featured.setId} date={featured.earnedAt.slice(0, 10)} width={64} interactive={false} />
+        )}
+      </View>
+      <View style={styles.tileText}>
+        <Text style={styles.tileTitle}>Trading Cards</Text>
+        <Text style={styles.tileCount}>{data.cards.length}</Text>
+        {sealed.length ? <Text style={[styles.tileSub, { color: colors.gold }]} numberOfLines={1}>{sealed.length} {sealed.length === 1 ? 'pack' : 'packs'} to open</Text>
+          : featured ? <Text style={styles.tileSub} numberOfLines={1}>Latest: {cardSet(featured.setId)?.name}</Text> : <Text style={styles.tileSub} numberOfLines={1}>Earned by finishing a round</Text>}
+      </View>
+      <Icon name="chevron-right" size={18} color={colors.ink} strokeWidth={2} />
     </Tap>
   );
 }

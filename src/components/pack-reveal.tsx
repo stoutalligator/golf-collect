@@ -33,7 +33,9 @@ import { fonts, palettes, space, themed, type } from '@/theme';
 const colors = palettes.light;
 
 interface Box { x: number; y: number; w: number; h: number }
-const SET_LAYOUT = (id: string) => (cardsLayout as unknown as { sets: Record<string, { pack?: { tearY: number; label: Box & { color: string; subColor: string }; plate: Box & { color: string }; body: { x: number; w: number } } }> }).sets[id]?.pack;
+const SET_LAYOUT = (id: string) => (cardsLayout as unknown as { sets: Record<string, { pack?: { tearY: number; label: Box & { color: string; subColor: string }; year?: boolean; plate: (Box & { color: string }) | null; body: { x: number; w: number } } }> }).sets[id]?.pack;
+/** A set without its own pack layout or art uses the base set's, so a sealed pack always shows and can be opened. */
+const FALLBACK_SET = '2027';
 const CANVAS = cardsLayout.canvas;
 
 /** The card starts small enough to hide inside the pack, and grows as it comes out. */
@@ -87,8 +89,8 @@ export function PackReveal({ course, setId = '2027', variantId, date, onRevealed
   const { width: screenW } = useWindowDimensions();
   const set = cardSet(setId);
   const def = set?.variants.find((v) => v.id === variantId);
-  const pack = SET_LAYOUT(setId);
-  const packArt = getArt(`cards/${setId}/pack`);
+  const pack = SET_LAYOUT(setId) ?? SET_LAYOUT(FALLBACK_SET);
+  const packArt = getArt(`cards/${setId}/pack`) ?? getArt(`cards/${FALLBACK_SET}/pack`);
   const style = RARITY_STYLE[def?.rarity ?? 'common'];
 
   const cardW = Math.min(screenW - space.lg * 2, 330);
@@ -147,18 +149,31 @@ export function PackReveal({ course, setId = '2027', variantId, date, onRevealed
   const flashStyle = useAnimatedStyle(() => ({ opacity: flash.value, transform: [{ scale: 0.8 + flash.value * 0.5 }] }));
 
   // The jagged torn edge along the top of the opened pack body.
+  // It spans the pack's own width (the art has transparent margins inside the canvas), and only shows as the foil tears off.
+  const bodyX = (pack?.body.x ?? 0) * kp;
+  const bodyW = (pack?.body.w ?? CANVAS.w) * kp;
   const teeth = useMemo(() => {
     const n = 22;
-    const step = packW / n;
-    const h = Math.max(5, packW * 0.03);
+    const step = bodyW / n;
+    const h = Math.max(5, bodyW * 0.03);
     const pts = [`0,${h}`];
     for (let i = 0; i < n; i++) pts.push(`${i * step + step / 2},${i % 2 ? h : 0}`, `${(i + 1) * step},${h}`);
-    pts.push(`${packW},${h * 2}`, `0,${h * 2}`);
-    return { points: pts.join(' '), h: h * 2 };
-  }, [packW]);
+    pts.push(`${bodyW},${h * 2}`, `0,${h * 2}`);
+    return { points: pts.join(' '), h: h * 2, w: bodyW };
+  }, [bodyW]);
+  const teethStyle = useAnimatedStyle(() => ({ opacity: strip.value }));
 
   if (!def || !set) return null;
   const sealedLines = twoLines(shortCourseName(course.name));
+  // A pack with the set name printed on it (Winter Classic) has no year heading or name plate: the course name and
+  // town use the whole blank label instead.
+  const noHeading = pack?.year === false;
+  const lines2 = sealedLines.length > 1;
+  const nameTop = noHeading ? (lines2 ? 0.04 : 0.14) : 0.36;
+  const nameStep = noHeading ? 0.3 : 0.2;
+  const nameH = noHeading ? 0.3 : 0.2;
+  const townTop = noHeading ? (lines2 ? 0.68 : 0.5) : lines2 ? 0.78 : 0.62;
+  const townH = noHeading ? 0.26 : 0.16;
 
   return (
     <View style={styles.wrap}>
@@ -180,17 +195,19 @@ export function PackReveal({ course, setId = '2027', variantId, date, onRevealed
               <Image source={packArt} resizeMode="stretch" style={{ position: 'absolute', left: 0, top: -tearY, width: packW, height: packH }} />
               {/* label: set year, course, town */}
               <View style={{ position: 'absolute', left: 0, top: -tearY, width: packW, height: packH }}>
-                <Fit text={setId} box={{ ...pack.label, h: pack.label.h * 0.34 }} k={kp} font={fonts.displayBold} color={pack.label.color} max={120} em={0.62} letterSpacing={2} />
+                {noHeading ? null : <Fit text={setId} box={{ ...pack.label, h: pack.label.h * 0.34 }} k={kp} font={fonts.displayBold} color={pack.label.color} max={120} em={0.62} letterSpacing={2} />}
                 {sealedLines.map((line, i) => (
-                  <Fit key={line} text={line} box={{ x: pack.label.x, y: pack.label.y + pack.label.h * (0.36 + i * 0.2), w: pack.label.w, h: pack.label.h * 0.2 }} k={kp} font={fonts.displayItalic} color={pack.label.color} max={76} em={0.5} />
+                  <Fit key={line} text={line} box={{ x: pack.label.x, y: pack.label.y + pack.label.h * (nameTop + i * nameStep), w: pack.label.w, h: pack.label.h * nameH }} k={kp} font={fonts.displayItalic} color={pack.label.color} max={76} em={0.5} />
                 ))}
-                <Fit text={`${course.city}, ${course.state}`} box={{ x: pack.label.x, y: pack.label.y + pack.label.h * (sealedLines.length > 1 ? 0.78 : 0.62), w: pack.label.w, h: pack.label.h * 0.16 }} k={kp} font={fonts.bodySemibold} color={pack.label.subColor} max={38} em={0.55} />
-                <Fit text={set.name.replace(/^\d+\s*/, '').toUpperCase()} box={pack.plate} k={kp} font={fonts.bodyBold} color={pack.plate.color} max={34} em={0.62} letterSpacing={3} />
+                <Fit text={`${course.city}, ${course.state}`} box={{ x: pack.label.x, y: pack.label.y + pack.label.h * townTop, w: pack.label.w, h: pack.label.h * townH }} k={kp} font={fonts.bodySemibold} color={pack.label.subColor} max={38} em={0.55} />
+                {pack.plate ? <Fit text={set.name.replace(/^\d+\s*/, '').toUpperCase()} box={pack.plate} k={kp} font={fonts.bodyBold} color={pack.plate.color} max={34} em={0.62} letterSpacing={3} /> : null}
               </View>
               {/* torn foil edge */}
-              <Svg width={packW} height={teeth.h} style={{ position: 'absolute', left: 0, top: 0 }}>
-                <Polygon points={teeth.points} fill="#CBA24A" />
-              </Svg>
+              <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: bodyX, top: 0, width: teeth.w, height: teeth.h }, teethStyle]}>
+                <Svg width={teeth.w} height={teeth.h}>
+                  <Polygon points={teeth.points} fill="#CBA24A" />
+                </Svg>
+              </Animated.View>
             </Animated.View>
             <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: 0, top: 0, width: packW, height: tearY, overflow: 'hidden' }, stripStyle]}>
               <Image source={packArt} resizeMode="stretch" style={{ position: 'absolute', left: 0, top: 0, width: packW, height: packH }} />
