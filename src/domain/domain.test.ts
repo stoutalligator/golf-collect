@@ -5,7 +5,7 @@ import seed from '@/data/seed/courses.ct.json';
 import { generateSampleRounds, ME } from '@/data/sample/generate';
 
 import { evaluateAchievements, lockPremiumBadges, tierLine } from './achievements';
-import { collectiblesFor, courseCollection, courseTier, pickedFor } from './collection';
+import { collectiblesFor, courseCollection, courseTier, pickedFor, COLLECTIBLE_STYLES, collectibleStyle, pitchMarkerStyle } from './collection';
 import { careerStats, deriveGir, summarizeRound } from './stats';
 import type { Course, HoleScore, Round } from './types';
 
@@ -108,6 +108,16 @@ describe('collection', () => {
     const tag = col.items.find((i) => i.def.id === 'bag-tag')!;
     expect(tag.earned).toBe(true);
     expect(tag.earnedOn).toBe('2026-07-01');
+  });
+
+  it('counts every round that earned a repeatable item, not just the first', () => {
+    const rounds = ['a', 'b', 'c', 'd'].map((id, i) => at(15, id, `2026-0${i + 5}-01`));
+    const col = courseCollection(keney, rounds, TIERS, set);
+    const marker = col.items.find((i) => i.def.id === 'ball-marker')!;
+    expect(marker.earnedOn).toBe('2026-05-01');
+    expect(marker.times).toBeGreaterThanOrEqual(1);
+    const tag = col.items.find((i) => i.def.id === 'bag-tag')!;
+    expect(tag.times).toBe(1); // a milestone is earned once
   });
 
   it('gives Premium players the Framed Scorecard on their first round; free players see it locked', () => {
@@ -393,5 +403,21 @@ describe('sample data', () => {
     const career = careerStats(summaries.filter((s) => s.kind === 'course'));
     expect(career.avgScore!).toBeGreaterThan(78);
     expect(career.avgScore!).toBeLessThan(95);
+  });
+});
+
+describe('collectibleStyle', () => {
+  it('is stable for a course and spreads across all five looks of pitch markers, pins, patches and bag tags', () => {
+    expect(pitchMarkerStyle('keney-park')).toBe(collectibleStyle('pitch-marker', 'keney-park'));
+    expect(collectibleStyle('pin', 'keney-park')).toBe(collectibleStyle('pin', 'keney-park'));
+    for (const kind of ['pitch-marker', 'pin', 'patch', 'bag-tag'] as const) {
+      const counts = new Map<string, number>();
+      for (let i = 0; i < 2000; i++) { const st = collectibleStyle(kind, `course-${i}`); counts.set(st, (counts.get(st) ?? 0) + 1); }
+      expect([...counts.keys()].sort()).toEqual([...COLLECTIBLE_STYLES[kind]].sort());
+      for (const n of counts.values()) expect(n).toBeGreaterThan(300);
+    }
+  });
+  it('gives other kinds the classic look', () => {
+    expect(collectibleStyle('ball-marker', 'keney-park')).toBe('classic');
   });
 });

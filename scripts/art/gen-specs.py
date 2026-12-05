@@ -153,11 +153,11 @@ SPECS = [
          replaces='The vector collectibles. The app layers the region vignette **under** the frame and draws the course name **on top**.',
          files=[('assets/art/collectibles/frames/ball-marker.png', 'untiered: play a round')]
                + [(f'assets/art/collectibles/frames/ball-marker-{t}.png', {'bronze': 'break 100', 'silver': 'break 90', 'gold': 'break 80', 'diamond': 'even par or better'}[t]) for t in TIERS]
-               + [(f'assets/art/collectibles/frames/{k}.png', '') for k in ('pitch-marker', 'patch', 'bag-tag', 'pin')],
+               + [(f'assets/art/collectibles/frames/{k}.png', '') for k in ('pitch-marker', 'pin')],
          canvas='1024 × 1024 px', fmt='PNG with **transparent** background **and a transparent window**',
          shown=[('Collection grid', '118 pt', shot('06-collection', '06 Collection')), ('Course detail row', '78 pt', shot('04-course-detail', '04 Course detail')),
                 ('Collectible detail', '230 pt; tier row 58 pt', shot('07-collectible-detail', '07 Collectible detail'))],
-         safe='\n'.join(f'- **{k}**: {window_text(k)}' for k in ('ball-marker', 'pitch-marker', 'patch', 'bag-tag', 'pin'))
+         safe='\n'.join(f'- **{k}**: {window_text(k)}' for k in ('ball-marker', 'pitch-marker', 'pin'))
               + '\n\nCoordinates are in pixels on the 1024 canvas (source of truth: `src/art/frames.json`). If your painted frame ends up slightly different, adjust the JSON to match the art rather than repainting.',
          extra='No scene, no text, no course identity: these frames are shared by every course. Ball-marker tiers must be the same coin with a different rim (Silver: engraved border; Gold: double rim; Diamond: faceted icy rim plus a set diamond), so they differ by more than color.',
          checks=['The window is truly transparent (check on a dark background).', 'The label areas (patch banner, lower bag tag) are blank.',

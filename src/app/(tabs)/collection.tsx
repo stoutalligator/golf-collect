@@ -112,7 +112,7 @@ const styles = themed(() => StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: space.md },
   tileWrap: { width: '48%' },
   tileWide: { width: '100%' },
-  tile: { backgroundColor: colors.creamLight, borderRadius: radius.xl, padding: space.md, gap: space.sm, ...shadow.card },
+  tile: { flex: 1, backgroundColor: colors.creamLight, borderRadius: radius.xl, padding: space.md, gap: space.sm, ...shadow.card },
   tileArt: { height: 130, alignItems: 'center', justifyContent: 'center' },
   lock: { position: 'absolute', right: 0, bottom: 0 },
   tileFoot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

@@ -258,6 +258,8 @@ export const fonts = {
   display: 'PlayfairDisplay_600SemiBold',
   displayBold: 'PlayfairDisplay_700Bold',
   displayItalic: 'PlayfairDisplay_400Regular_Italic',
+  /** Varsity slab (Graduate, OFL, assets/fonts): the stitched course name on bag tags. */
+  embroidery: 'Graduate',
   body: 'Inter_400Regular',
   bodyMedium: 'Inter_500Medium',
   bodySemibold: 'Inter_600SemiBold',

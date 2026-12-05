@@ -128,6 +128,27 @@ export function pickedFor(course: CourseLike, config: CollectiblesConfig, manual
   return options.length ? options[courseHash(course.id) % options.length] : [];
 }
 
+/**
+ * Some collectibles come in several looks so the collection doesn't read as one repeated item: a pitch marker or pin
+ * is the classic frame or one of four more, a patch or bag tag is one of five. A course's look comes from its id, so it never moves; the kind in the hash
+ * keeps each kind's look independent of the others and of the item pick above.
+ * Frames: `collectibles/frames/<kind>` (classic) and `<kind>-<style>`; layouts in src/art/frames.json.
+ */
+export const COLLECTIBLE_STYLES = {
+  'pitch-marker': ['classic', 'oak', 'compass', 'crest', 'laurel'],
+  pin: ['classic', 'pines', 'bridge', 'sunset', 'lighthouse'],
+  // Patches have no classic: all five are new, so every patch is one of these.
+  patch: ['cartouche', 'diamond', 'arch', 'pennant', 'vista'],
+  // Bag tags have no classic either: all five are new.
+  'bag-tag': ['arch', 'scallop', 'saddle', 'oval', 'diamond'],
+} as const;
+export function collectibleStyle(kind: string, courseId: string): string {
+  const styles = (COLLECTIBLE_STYLES as Record<string, readonly string[]>)[kind];
+  return styles ? styles[courseHash(`${kind}:${courseId}`) % styles.length] : 'classic';
+}
+export const PITCH_MARKER_STYLES = COLLECTIBLE_STYLES['pitch-marker'];
+export const pitchMarkerStyle = (courseId: string) => collectibleStyle('pitch-marker', courseId);
+
 export const KIND_CATEGORY: Record<CollectibleItem, CollectibleCategory> = {
   'ball-marker': 'markers',
   'pitch-marker': 'markers',
@@ -160,6 +181,9 @@ export interface ItemState {
   earnedOn?: string;
   roundId?: string;
   progress?: { current: number; target: number };
+  /** How many rounds here earned it (a birdie on the hole in 10 rounds = 10). 1 for milestones that are earned once. Newest first date in `lastEarnedOn`. */
+  times?: number;
+  lastEarnedOn?: string;
   /** A Premium item and this player doesn't have Premium: shown locked, never earned. */
   locked?: boolean;
 }
@@ -190,9 +214,14 @@ export function courseCollection(course: Course, summaries: RoundSummary[], tier
   const items = defs.map((def): ItemState => {
     if (def.premium && !premium) return { def, earned: false, locked: true };
     const rule = def.rule;
-    const firstMatch = (test: (s: RoundSummary, i: number) => boolean): ItemState => {
+    // `each` is the per-round version of `test` (they differ only for tiers, which build up over rounds): every round
+    // that meets it is another time earned, so a repeatable achievement can be earned many times over.
+    const firstMatch = (test: (s: RoundSummary, i: number) => boolean, each?: (s: RoundSummary) => boolean): ItemState => {
       const i = rounds.findIndex(test);
-      return i >= 0 ? { def, earned: true, earnedOn: rounds[i].date, roundId: rounds[i].roundId } : { def, earned: false };
+      if (i < 0) return { def, earned: false };
+      const hits = rounds.filter((r, k) => (each ? each(r) : test(r, k)));
+      const times = Math.max(1, hits.length);
+      return { def, earned: true, earnedOn: rounds[i].date, roundId: rounds[i].roundId, times, lastEarnedOn: (hits[hits.length - 1] ?? rounds[i]).date };
     };
     switch (rule.type) {
       case 'roundsAtCourse': {
@@ -200,7 +229,7 @@ export function courseCollection(course: Course, summaries: RoundSummary[], tier
         const progress = { current: Math.min(rounds.length, target), target };
         if (rounds.length >= target) {
           const r = rounds[target - 1];
-          return { def, earned: true, earnedOn: r.date, roundId: r.roundId, progress };
+          return { def, earned: true, earnedOn: r.date, roundId: r.roundId, progress, times: 1, lastEarnedOn: r.date };
         }
         return { def, earned: false, progress };
       }
@@ -219,6 +248,9 @@ export function courseCollection(course: Course, summaries: RoundSummary[], tier
       case 'tierAtCourse':
         return firstMatch((_, i) => {
           const t = courseTier(rounds.slice(0, i + 1), tiers);
+          return !!t && tierRank(t.tier) >= tierRank(rule.tier);
+        }, (s) => {
+          const t = courseTier([s], tiers);
           return !!t && tierRank(t.tier) >= tierRank(rule.tier);
         });
     }

@@ -95,7 +95,12 @@ export default function CollectibleDetail() {
         ) : state?.earned ? (
           <Card style={styles.earned} onPress={state.roundId ? () => router.push(`/round/${state.roundId}`) : undefined}>
             <Icon name="check" size={18} color={colors.fairway} strokeWidth={2.2} />
-            <Text style={styles.earnedText}>Earned {state.earnedOn ? formatDate(state.earnedOn) : ''}</Text>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.earnedText}>Earned {state.earnedOn ? formatDate(state.earnedOn) : ''}</Text>
+              {(state.times ?? 1) > 1 ? (
+                <Text style={styles.timesText}>{state.times} times here{state.lastEarnedOn ? `  ·  latest ${formatDate(state.lastEarnedOn)}` : ''}</Text>
+              ) : null}
+            </View>
             {state.roundId ? <Icon name="chevron-right" size={16} color={colors.inkMuted} /> : null}
           </Card>
         ) : (
@@ -164,7 +169,8 @@ const styles = themed(() => StyleSheet.create({
   subtitle: { ...type.caption, fontSize: 13, color: colors.inkMuted, textAlign: 'center' },
   body: { ...type.body, color: colors.ink, textAlign: 'center' },
   earned: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, padding: space.md },
-  earnedText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.fairway, flex: 1 },
+  earnedText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.fairway },
+  timesText: { ...type.caption, color: colors.inkMuted },
   locked: { padding: space.lg, gap: space.sm },
   lockedTitle: { ...type.label, color: colors.gold, textAlign: 'center' },
   progressText: { ...type.caption, color: colors.inkMuted, textAlign: 'center' },

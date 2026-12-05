@@ -31,6 +31,7 @@ export default function RootLayout() {
     Inter_500Medium,
     Inter_600SemiBold,
     Inter_700Bold,
+    Graduate: require('../../assets/fonts/Graduate-Regular.ttf'),
   });
 
   if (!loaded && !error) return null;

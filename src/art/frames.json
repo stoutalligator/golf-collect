@@ -44,44 +44,223 @@
       },
       "label": null
     },
-    "patch": {
-      "_measured": "2026-11-25 from the painted frame (shield interior traced; banner measured)",
+    "pitch-marker-oak": {
+      "_measured": "2026-12-04 from the keyed frame (enclosed window, area-equivalent radius); a style of the pitch marker picked per course (pitchMarkerStyle in src/domain/collection.ts)",
+      "window": {
+        "type": "circle",
+        "cx": 510.5,
+        "cy": 323.5,
+        "r": 158
+      },
+      "label": null
+    },
+    "pitch-marker-compass": {
+      "_measured": "2026-12-04 from the keyed frame (enclosed window, area-equivalent radius); a style of the pitch marker picked per course (pitchMarkerStyle in src/domain/collection.ts)",
+      "window": {
+        "type": "circle",
+        "cx": 511.0,
+        "cy": 328.5,
+        "r": 152
+      },
+      "label": null
+    },
+    "pitch-marker-crest": {
+      "_measured": "2026-12-04 from the keyed frame (enclosed window, area-equivalent radius); a style of the pitch marker picked per course (pitchMarkerStyle in src/domain/collection.ts)",
+      "window": {
+        "type": "circle",
+        "cx": 511.5,
+        "cy": 337.5,
+        "r": 155
+      },
+      "label": null
+    },
+    "pitch-marker-laurel": {
+      "_measured": "2026-12-04 from the keyed frame (enclosed window, area-equivalent radius); a style of the pitch marker picked per course (pitchMarkerStyle in src/domain/collection.ts)",
+      "window": {
+        "type": "circle",
+        "cx": 508.5,
+        "cy": 303.0,
+        "r": 152
+      },
+      "label": null
+    },
+    "patch-cartouche": {
+      "_measured": "2026-12-04 from the keyed frame: window traced from the enclosed transparent area (grown 5 px); the course name sits inside it, over the painting, in cream with a dark outline. One of five patch styles picked per course (collectibleStyle in src/domain/collection.ts)",
       "window": {
         "type": "path",
-        "d": "M512 152 L500 158 L488 164 L475 170 L462 176 L449 182 L435 188 L420 194 L404 200 L386 206 L371 212 L350 218 L330 224 L306 230 L279 236 L249 242 L211 248 L185 254 L182 260 L181 266 L181 272 L180 278 L180 284 L180 290 L180 296 L180 302 L179 308 L180 314 L179 320 L178 326 L179 332 L179 338 L179 344 L179 350 L179 356 L180 362 L180 368 L180 374 L180 380 L180 386 L180 392 L181 398 L182 404 L182 410 L183 416 L183 422 L184 428 L185 434 L185 440 L187 446 L187 452 L189 458 L189 464 L191 470 L192 476 L194 482 L194 488 L196 494 L198 500 L199 506 L201 512 L202 518 L204 524 L206 530 L207 536 L210 542 L211 548 L213 554 L215 560 L217 566 L220 572 L222 578 L225 584 L227 590 L230 596 L232 602 L235 608 L237 614 L242 620 L245 622 L787 622 L789 620 L793 614 L796 608 L799 602 L802 596 L805 590 L808 584 L811 578 L813 572 L815 566 L817 560 L820 554 L822 548 L824 542 L826 536 L828 530 L830 524 L831 518 L833 512 L835 506 L837 500 L839 494 L840 488 L841 482 L842 476 L843 470 L844 464 L846 458 L848 452 L848 446 L849 440 L849 434 L850 428 L851 422 L851 416 L853 410 L853 404 L853 398 L854 392 L854 386 L854 380 L855 374 L855 368 L855 362 L855 356 L855 350 L855 344 L855 338 L855 332 L855 326 L855 320 L855 314 L855 308 L855 302 L854 296 L853 290 L853 284 L853 278 L853 272 L852 266 L852 260 L849 254 L820 248 L785 242 L754 236 L724 230 L700 224 L680 218 L660 212 L644 206 L626 200 L609 194 L596 188 L582 182 L568 176 L555 170 L542 164 L530 158 L518 152 Z",
+        "d": "M369 364 L350 368 L339 372 L333 376 L327 380 L320 384 L314 388 L306 392 L292 396 L271 400 L261 404 L253 408 L247 412 L241 416 L237 420 L232 424 L228 428 L224 432 L221 436 L217 440 L215 444 L212 448 L209 452 L207 456 L205 460 L203 464 L201 468 L199 472 L198 476 L197 480 L195 484 L194 488 L193 492 L193 496 L191 500 L191 504 L190 508 L190 512 L190 516 L190 520 L190 524 L190 528 L190 532 L190 536 L191 540 L192 544 L193 548 L194 552 L194 556 L195 560 L197 564 L199 568 L200 572 L202 576 L204 580 L207 584 L209 588 L213 592 L216 596 L220 600 L224 604 L229 608 L234 612 L241 616 L247 620 L252 624 L258 628 L260 632 L263 636 L266 640 L269 644 L270 648 L273 652 L275 656 L276 660 L278 664 L280 668 L281 672 L282 676 L284 680 L288 684 L407 688 L424 692 L438 696 L451 700 L460 704 L471 708 L479 712 L488 716 L496 720 L503 724 L511 728 L517 728 L524 724 L533 720 L541 716 L549 712 L557 708 L567 704 L577 700 L589 696 L604 692 L619 688 L733 684 L737 680 L740 676 L741 672 L742 668 L744 664 L745 660 L747 656 L749 652 L751 648 L754 644 L756 640 L758 636 L761 632 L765 628 L768 624 L773 620 L779 616 L786 612 L791 608 L796 604 L800 600 L804 596 L808 592 L811 588 L815 584 L817 580 L819 576 L821 572 L823 568 L825 564 L826 560 L827 556 L828 552 L830 548 L830 544 L831 540 L831 536 L831 532 L832 528 L831 524 L831 520 L831 516 L831 512 L831 508 L830 504 L830 500 L829 496 L828 492 L827 488 L826 484 L825 480 L823 476 L822 472 L820 468 L818 464 L817 460 L815 456 L812 452 L809 448 L807 444 L804 440 L800 436 L797 432 L793 428 L789 424 L785 420 L781 416 L776 412 L770 408 L762 404 L751 400 L730 396 L718 392 L709 388 L702 384 L697 380 L690 376 L684 372 L674 368 L656 364 Z",
         "box": [
-          178,
-          152,
-          855,
-          622
+          190,
+          364,
+          833,
+          729
         ]
       },
-      "label": {
-        "x": 512,
-        "y": 688,
-        "maxWidth": 500,
-        "maxFontSize": 66,
-        "lines": 1,
-        "color": "#F2E6CF",
-        "font": "display"
-      }
+      "label": null
     },
-    "bag-tag": {
-      "_measured": "2026-11-25 from the painted frame (blank panel below the gold divider)",
+    "patch-diamond": {
+      "_measured": "2026-12-04 from the keyed frame: window traced from the enclosed transparent area (grown 5 px); the course name sits inside it, over the painting, in cream with a dark outline. One of five patch styles picked per course (collectibleStyle in src/domain/collection.ts)",
+      "window": {
+        "type": "path",
+        "d": "M426 318 L420 322 L413 326 L408 330 L401 334 L395 338 L389 342 L383 346 L377 350 L371 354 L366 358 L359 362 L354 366 L348 370 L342 374 L335 378 L330 382 L323 386 L317 390 L312 394 L306 398 L300 402 L294 406 L288 410 L281 414 L275 418 L270 422 L263 426 L258 430 L252 434 L246 438 L240 442 L234 446 L228 450 L222 454 L216 458 L210 462 L204 466 L198 470 L192 474 L188 478 L184 482 L185 486 L189 490 L193 494 L197 498 L201 502 L204 506 L205 510 L205 514 L204 518 L201 522 L197 526 L193 530 L189 534 L185 538 L187 542 L191 546 L196 550 L202 554 L208 558 L214 562 L220 566 L226 570 L232 574 L237 578 L243 582 L249 586 L256 590 L261 594 L266 598 L273 602 L279 606 L285 610 L291 614 L296 618 L303 622 L308 626 L315 630 L320 634 L327 638 L333 642 L339 646 L346 650 L350 654 L357 658 L362 662 L369 666 L375 670 L381 674 L387 678 L393 682 L399 686 L405 690 L412 694 L603 694 L609 690 L616 686 L622 682 L628 678 L634 674 L640 670 L646 666 L653 662 L658 658 L664 654 L670 650 L676 646 L683 642 L689 638 L695 634 L700 630 L707 626 L713 622 L719 618 L724 614 L730 610 L737 606 L743 602 L750 598 L755 594 L762 590 L767 586 L774 582 L780 578 L786 574 L792 570 L799 566 L804 562 L810 558 L816 554 L822 550 L828 546 L832 542 L834 538 L831 534 L827 530 L823 526 L819 522 L816 518 L815 514 L814 510 L815 506 L818 502 L822 498 L826 494 L830 490 L834 486 L836 482 L833 478 L829 474 L823 470 L817 466 L810 462 L805 458 L799 454 L792 450 L786 446 L780 442 L774 438 L768 434 L762 430 L757 426 L750 422 L745 418 L738 414 L732 410 L726 406 L720 402 L715 398 L708 394 L702 390 L696 386 L690 382 L684 378 L678 374 L672 370 L666 366 L659 362 L653 358 L647 354 L641 350 L634 346 L628 342 L623 338 L616 334 L610 330 L604 326 L598 322 L592 318 Z",
+        "box": [
+          184,
+          318,
+          837,
+          696
+        ]
+      },
+      "label": null
+    },
+    "patch-arch": {
+      "_measured": "2026-12-04 from the keyed frame: window traced from the enclosed transparent area (grown 5 px); the course name sits inside it, over the painting, in cream with a dark outline. One of five patch styles picked per course (collectibleStyle in src/domain/collection.ts)",
+      "window": {
+        "type": "path",
+        "d": "M487 236 L444 240 L420 244 L402 248 L386 252 L370 256 L359 260 L348 264 L338 268 L327 272 L319 276 L311 280 L303 284 L296 288 L289 292 L282 296 L275 300 L269 304 L263 308 L258 312 L253 316 L248 320 L242 324 L238 328 L233 332 L229 336 L225 340 L220 344 L216 348 L213 352 L209 356 L205 360 L201 364 L197 368 L194 372 L191 376 L188 380 L185 384 L182 388 L179 392 L177 396 L174 400 L172 404 L169 408 L167 412 L165 416 L163 420 L161 424 L159 428 L158 432 L156 436 L155 440 L154 444 L153 448 L151 452 L150 456 L149 460 L148 464 L148 468 L147 472 L147 476 L147 480 L147 484 L147 488 L147 492 L147 496 L147 500 L147 504 L147 508 L147 512 L147 516 L147 520 L147 524 L147 528 L147 532 L147 536 L148 540 L152 544 L220 548 L221 552 L222 556 L221 560 L219 564 L216 568 L217 572 L221 576 L225 580 L230 584 L232 588 L234 592 L233 596 L230 600 L227 604 L229 608 L233 612 L237 616 L290 620 L292 624 L292 628 L291 632 L288 636 L289 640 L293 644 L297 648 L301 652 L301 656 L300 660 L304 664 L308 668 L408 672 L434 676 L455 680 L471 684 L486 688 L502 692 L517 696 L529 700 L553 700 L578 696 L594 692 L608 688 L627 684 L653 680 L691 676 L707 672 L711 668 L712 664 L710 660 L710 656 L712 652 L716 648 L720 644 L724 640 L723 636 L721 632 L721 628 L721 624 L723 620 L777 616 L781 612 L784 608 L787 604 L787 600 L783 596 L781 592 L781 588 L782 584 L784 580 L788 576 L792 572 L796 568 L799 564 L800 560 L796 556 L795 552 L794 548 L794 544 L796 540 L798 536 L870 532 L874 528 L874 524 L874 520 L874 516 L874 512 L874 508 L874 504 L876 500 L875 496 L874 492 L874 488 L874 484 L874 480 L874 476 L874 472 L873 468 L873 464 L872 460 L871 456 L870 452 L869 448 L868 444 L866 440 L866 436 L864 432 L862 428 L861 424 L859 420 L857 416 L855 412 L852 408 L850 404 L848 400 L845 396 L843 392 L840 388 L837 384 L835 380 L831 376 L828 372 L825 368 L822 364 L818 360 L815 356 L811 352 L807 348 L803 344 L799 340 L794 336 L790 332 L786 328 L780 324 L775 320 L770 316 L764 312 L759 308 L753 304 L746 300 L740 296 L734 292 L726 288 L718 284 L710 280 L702 276 L693 272 L684 268 L674 264 L663 260 L651 256 L638 252 L623 248 L603 244 L580 240 L538 236 Z",
+        "box": [
+          147,
+          236,
+          877,
+          703
+        ]
+      },
+      "label": null
+    },
+    "patch-pennant": {
+      "_measured": "2026-12-04 from the keyed frame: window traced from the enclosed transparent area (grown 5 px); the course name sits inside it, over the painting, in cream with a dark outline. One of five patch styles picked per course (collectibleStyle in src/domain/collection.ts)",
+      "window": {
+        "type": "path",
+        "d": "M348 281 L317 285 L300 289 L286 293 L274 297 L264 301 L256 305 L247 309 L240 313 L233 317 L226 321 L221 325 L214 329 L209 333 L204 337 L199 341 L194 345 L190 349 L185 353 L181 357 L177 361 L173 365 L169 369 L165 373 L165 377 L165 381 L165 385 L165 389 L165 393 L165 397 L165 401 L165 405 L165 409 L165 413 L165 417 L165 421 L165 425 L165 429 L165 433 L165 437 L165 441 L165 445 L165 449 L165 453 L165 457 L165 461 L165 465 L165 469 L165 473 L165 477 L165 481 L165 485 L165 489 L165 493 L165 497 L165 501 L165 505 L165 509 L165 513 L165 517 L165 521 L165 525 L165 529 L165 533 L165 537 L165 541 L165 545 L165 549 L165 553 L165 557 L165 561 L165 565 L165 569 L165 573 L165 577 L165 581 L165 585 L165 589 L165 593 L165 597 L165 601 L165 605 L165 609 L165 613 L165 617 L165 621 L165 625 L165 629 L165 633 L165 637 L165 641 L165 645 L165 649 L165 653 L165 657 L165 661 L165 665 L166 669 L169 673 L173 677 L461 681 L473 685 L519 685 L538 681 L554 677 L569 673 L583 669 L597 665 L610 661 L625 657 L642 653 L658 649 L854 645 L858 641 L861 637 L861 633 L859 629 L858 625 L856 621 L855 617 L854 613 L853 609 L851 605 L850 601 L848 597 L847 593 L845 589 L844 585 L842 581 L841 577 L840 573 L836 569 L832 565 L820 561 L822 557 L822 553 L823 549 L823 545 L824 541 L826 537 L826 533 L826 529 L826 525 L826 521 L826 517 L827 513 L828 509 L830 505 L831 501 L833 497 L834 493 L835 489 L837 485 L839 481 L840 477 L842 473 L843 469 L845 465 L847 461 L849 457 L850 453 L852 449 L853 445 L855 441 L857 437 L859 433 L860 429 L861 425 L863 421 L865 417 L867 413 L868 409 L870 405 L871 401 L873 397 L875 393 L876 389 L877 385 L879 381 L881 377 L882 373 L883 369 L882 365 L878 361 L645 357 L632 353 L620 349 L608 345 L596 341 L585 337 L575 333 L565 329 L554 325 L545 321 L534 317 L524 313 L513 309 L501 305 L489 301 L475 297 L462 293 L446 289 L427 285 L393 281 Z",
+        "box": [
+          165,
+          281,
+          885,
+          689
+        ]
+      },
+      "label": null
+    },
+    "patch-vista": {
+      "_measured": "2026-12-04 from the keyed frame: window traced from the enclosed transparent area (grown 5 px); the course name sits inside it, over the painting, in cream with a dark outline. One of five patch styles picked per course (collectibleStyle in src/domain/collection.ts)",
+      "window": {
+        "type": "path",
+        "d": "M468 312 L414 316 L379 320 L356 324 L336 328 L321 332 L308 336 L297 340 L289 344 L281 348 L274 352 L267 356 L262 360 L257 364 L253 368 L249 372 L245 376 L241 380 L238 384 L236 388 L233 392 L231 396 L229 400 L227 404 L214 408 L203 412 L195 416 L188 420 L182 424 L177 428 L172 432 L168 436 L164 440 L161 444 L158 448 L154 452 L152 456 L149 460 L147 464 L144 468 L142 472 L140 476 L138 480 L137 484 L135 488 L134 492 L132 496 L131 500 L130 504 L130 508 L129 512 L129 516 L128 520 L128 524 L132 528 L180 532 L182 536 L182 540 L177 544 L175 548 L178 552 L182 556 L186 560 L190 564 L191 568 L188 572 L184 576 L183 580 L187 584 L191 588 L228 592 L231 596 L233 600 L230 604 L228 608 L231 612 L235 616 L239 620 L244 624 L244 628 L240 632 L240 636 L244 640 L250 644 L254 648 L258 652 L315 656 L339 660 L356 664 L371 668 L384 672 L397 676 L409 680 L422 684 L435 688 L449 692 L464 696 L489 696 L511 692 L529 688 L545 684 L562 680 L577 676 L592 672 L612 668 L633 664 L660 660 L773 656 L777 652 L782 648 L786 644 L787 640 L784 636 L784 632 L789 628 L793 624 L796 620 L797 616 L794 612 L795 608 L798 604 L802 600 L805 596 L807 592 L809 588 L828 584 L832 580 L836 576 L838 572 L834 568 L829 564 L831 560 L836 556 L840 552 L843 548 L842 544 L838 540 L837 536 L885 532 L889 528 L892 524 L892 520 L892 516 L891 512 L891 508 L890 504 L889 500 L888 496 L887 492 L885 488 L884 484 L882 480 L880 476 L878 472 L876 468 L874 464 L872 460 L869 456 L866 452 L863 448 L860 444 L856 440 L852 436 L848 432 L843 428 L838 424 L832 420 L825 416 L816 412 L804 408 L794 404 L792 400 L790 396 L788 392 L785 388 L782 384 L779 380 L775 376 L771 372 L767 368 L763 364 L758 360 L753 356 L746 352 L739 348 L731 344 L723 340 L712 336 L699 332 L683 328 L664 324 L641 320 L607 316 L553 312 Z",
+        "box": [
+          128,
+          312,
+          893,
+          698
+        ]
+      },
+      "label": null
+    },
+    "bag-tag-arch": {
+      "_measured": "2026-12-04 from the keyed frame: the blank leather panel between the gold divider and the bottom ornament (detected from the pixels); the course name is stitched there in gold thread (Graduate). One of five bag tag styles picked per course (collectibleStyle in src/domain/collection.ts)",
       "window": null,
       "label": {
-        "x": 512,
-        "y": 767,
-        "maxWidth": 395,
-        "maxFontSize": 87,
-        "lines": 2,
-        "lineHeight": 109,
-        "color": "#E8C98A",
-        "font": "display"
+        "x": 508,
+        "y": 673,
+        "maxWidth": 402,
+        "maxHeight": 134,
+        "maxFontSize": 84,
+        "lines": 3,
+        "lineHeight": 100,
+        "color": "#ECC66C",
+        "outline": "#96681C",
+        "embroidery": true,
+        "font": "embroidery"
+      }
+    },
+    "bag-tag-scallop": {
+      "_measured": "2026-12-04 from the keyed frame: the blank leather panel between the gold divider and the bottom ornament (detected from the pixels); the course name is stitched there in gold thread (Graduate). One of five bag tag styles picked per course (collectibleStyle in src/domain/collection.ts)",
+      "window": null,
+      "label": {
+        "x": 509,
+        "y": 666,
+        "maxWidth": 318,
+        "maxHeight": 122,
+        "maxFontSize": 84,
+        "lines": 3,
+        "lineHeight": 100,
+        "color": "#ECC66C",
+        "outline": "#96681C",
+        "embroidery": true,
+        "font": "embroidery"
+      }
+    },
+    "bag-tag-saddle": {
+      "_measured": "2026-12-04 from the keyed frame: the blank leather panel between the gold divider and the bottom ornament (detected from the pixels); the course name is stitched there in gold thread (Graduate). One of five bag tag styles picked per course (collectibleStyle in src/domain/collection.ts)",
+      "window": null,
+      "label": {
+        "x": 507,
+        "y": 708,
+        "maxWidth": 351,
+        "maxHeight": 124,
+        "maxFontSize": 84,
+        "lines": 3,
+        "lineHeight": 100,
+        "color": "#ECC66C",
+        "outline": "#96681C",
+        "embroidery": true,
+        "font": "embroidery"
+      }
+    },
+    "bag-tag-oval": {
+      "_measured": "2026-12-04 from the keyed frame: the blank leather panel between the gold divider and the bottom ornament (detected from the pixels); the course name is stitched there in gold thread (Graduate). One of five bag tag styles picked per course (collectibleStyle in src/domain/collection.ts)",
+      "window": null,
+      "label": {
+        "x": 509,
+        "y": 664,
+        "maxWidth": 352,
+        "maxHeight": 134,
+        "maxFontSize": 84,
+        "lines": 3,
+        "lineHeight": 100,
+        "color": "#ECC66C",
+        "outline": "#96681C",
+        "embroidery": true,
+        "font": "embroidery"
+      }
+    },
+    "bag-tag-diamond": {
+      "_measured": "2026-12-04 from the keyed frame: the blank leather panel between the gold divider and the bottom ornament (detected from the pixels); the course name is stitched there in gold thread (Graduate). One of five bag tag styles picked per course (collectibleStyle in src/domain/collection.ts)",
+      "window": null,
+      "label": {
+        "x": 510,
+        "y": 653,
+        "maxWidth": 189,
+        "maxHeight": 160,
+        "maxFontSize": 84,
+        "lines": 3,
+        "lineHeight": 100,
+        "color": "#ECC66C",
+        "outline": "#96681C",
+        "embroidery": true,
+        "font": "embroidery"
       }
     },
     "pin": {
       "_measured": "2026-11-25",
+      "window": null,
+      "label": null
+    },
+    "pin-pines": {
+      "_measured": "2026-12-04 a style of the pin (picked per course, collectibleStyle in src/domain/collection.ts); like the classic pin it has no window or label",
+      "window": null,
+      "label": null
+    },
+    "pin-bridge": {
+      "_measured": "2026-12-04 a style of the pin (picked per course, collectibleStyle in src/domain/collection.ts); like the classic pin it has no window or label",
+      "window": null,
+      "label": null
+    },
+    "pin-sunset": {
+      "_measured": "2026-12-04 a style of the pin (picked per course, collectibleStyle in src/domain/collection.ts); like the classic pin it has no window or label",
+      "window": null,
+      "label": null
+    },
+    "pin-lighthouse": {
+      "_measured": "2026-12-04 a style of the pin (picked per course, collectibleStyle in src/domain/collection.ts); like the classic pin it has no window or label",
       "window": null,
       "label": null
     },

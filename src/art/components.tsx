@@ -3,6 +3,7 @@ import { useEffect, useId, type ReactNode } from 'react';
 import { Image, View, type ImageSourcePropType, type ImageStyle, type ViewStyle } from 'react-native';
 import Svg, { Circle, ClipPath, Defs, G, Image as SvgImage, LinearGradient, Path, Stop, Text as SvgText, TextPath } from 'react-native-svg';
 
+import { collectibleStyle } from '@/domain/collection';
 import type { CollectibleItem, Tier } from '@/domain/types';
 import { useAppearance } from '@/state/appearance';
 import { fonts } from '@/theme';
@@ -69,13 +70,13 @@ export function CourseScene({ course, style }: { course: { id: string; region: s
 type FrameLayout = {
   window: { type: 'circle'; cx: number; cy: number; r: number } | { type: 'path'; d: string; box: number[] } | null;
   label:
-    | { type?: 'lines'; x: number; y: number; maxWidth: number; maxFontSize: number; lines: number; lineHeight?: number; color: string; font: string }
+    | { type?: 'lines'; x: number; y: number; maxWidth: number; maxFontSize: number; lines: number; lineHeight?: number; color: string; /** Dark edge, for a name written over a painting. */ outline?: string; /** Stitched look: gold thread with a satin edge (`outline`), a soft shadow and a dashed highlight. */ embroidery?: boolean; /** Most height the name block may take, so more lines mean smaller type. */ maxHeight?: number; font: string }
     | { type: 'ring'; cx: number; cy: number; rTop: number; rBottom: number; maxFontSize: number; subMaxFontSize: number; maxArc: number; color: string; colorByTier?: Partial<Record<Tier, string>>; rBottomByTier?: Partial<Record<Tier, number>>; font: string }
     | null;
   /** Score boxes (the Framed Scorecard): rows of nine hole boxes plus a total box, in canvas units. */
   boxes?: { rows: { y: number[]; holes: number[][]; total: number[] }[]; color: string; underColor: string; dateColor: string; font: string };
 };
-const FRAMES = frames.frames as unknown as Record<CollectibleItem, FrameLayout>;
+const FRAMES = frames.frames as unknown as Record<string, FrameLayout>;
 
 /** What the Framed Scorecard writes into its boxes: best score per hole (with par, and the date it was made). */
 export interface FrameCard {
@@ -115,12 +116,16 @@ export function Collectible({ courseId, region, kind, id = kind, tier, label, su
   const custom = getArt(artKeys.courseCollectible(courseId, id));
   if (custom) return <ArtImage source={custom} style={{ width: size, height: size, opacity }} />;
 
-  const frame = kind === 'ball-marker'
+  // Pitch markers and pins have five looks, picked per course; a look without art yet falls back to the classic frame.
+  const style = collectibleStyle(kind, courseId);
+  const styled = style === 'classic' ? undefined : getArt(artKeys.frame(`${kind}-${style}`));
+  const frameKind = styled ? `${kind}-${style}` : kind;
+  const frame = styled ?? (kind === 'ball-marker'
     ? firstArt([artKeys.frame(kind, tier), artKeys.frame(kind)])?.src
-    : getArt(artKeys.frame(kind));
+    : getArt(artKeys.frame(kind)));
   if (!frame) return <CollectibleArt courseId={region} item={kind} tier={tier ?? 'base'} label={label} sublabel={sublabel} size={size} dim={dim} vignette={getArt(artKeys.regionVignette(region))} />;
 
-  const layout = FRAMES[kind];
+  const layout = FRAMES[frameKind] ?? FRAMES[kind];
   // The Framed Scorecard hangs the course's own painting (or its region's) in its window; others use the vignette.
   const hero = kind === 'framed-scorecard' ? firstArt(courseHeroKeys({ id: courseId, region })) : undefined;
   const vignette = hero ? (size < 240 ? hero.thumb : hero.src) : getArt(artKeys.regionVignette(region));
@@ -252,27 +257,66 @@ function RingLabel({ id, text, sub, tier, layout }: { id: string; text: string; 
   );
 }
 
+/** `words` in `n` lines, split so the longest line is as short as it can be. */
+function balancedLines(words: string[], n: number): string[] {
+  let best: string[] = [words.join(' ')];
+  let bestMax = Infinity;
+  const go = (from: number, left: number, acc: string[]) => {
+    if (left === 1) {
+      const lines = [...acc, words.slice(from).join(' ')];
+      const longest = Math.max(...lines.map((l) => l.length));
+      if (longest < bestMax) { bestMax = longest; best = lines; }
+      return;
+    }
+    for (let end = from + 1; end <= words.length - (left - 1); end++) go(end, left - 1, [...acc, words.slice(from, end).join(' ')]);
+  };
+  go(0, Math.min(n, words.length), []);
+  return best;
+}
+
+/** A name over a painting: of 1..max lines, the split that lets the type be biggest (fewer lines on a tie). */
+function bestLines(text: string, layout: { maxWidth: number; maxFontSize: number; lines: number; maxHeight?: number }): string[] {
+  const words = text.split(' ');
+  let best = [text];
+  let bestSize = -1;
+  for (let n = 1; n <= Math.min(layout.lines, words.length); n++) {
+    const lines = balancedLines(words, n);
+    const size = Math.min(...lines.map((l) => fitSize(l, layout.maxWidth, layout.maxFontSize)), layout.maxHeight ? layout.maxHeight / (n * 1.15) : Infinity);
+    if (size > bestSize + 0.5) { bestSize = size; best = lines; }
+  }
+  return best;
+}
+
 function FrameLabel({ text, layout }: { text: string; layout: Extract<NonNullable<FrameLayout['label']>, { type?: 'lines' }> }) {
-  const lines = splitLines(text, layout.lines);
+  const overPainting = !!layout.outline || !!layout.embroidery;
+  const lines = overPainting ? bestLines(text, layout) : splitLines(text, layout.lines);
   // One size for every line (the longest line decides), so wrapped names look evenly set.
-  const size = Math.min(...lines.map((l) => fitSize(l, layout.maxWidth, layout.maxFontSize)));
-  const lh = layout.lineHeight ?? layout.maxFontSize * 1.1;
+  const size = Math.min(...lines.map((l) => fitSize(l, layout.maxWidth, layout.maxFontSize)), layout.maxHeight ? layout.maxHeight / (lines.length * 1.15) : Infinity);
+  // A name over a painting or stitched on sets its lines close to the size actually used, so a long, small name doesn't float apart.
+  const lh = overPainting ? Math.min(layout.lineHeight ?? layout.maxFontSize * 1.1, size * 1.2) : (layout.lineHeight ?? layout.maxFontSize * 1.1);
   const startY = layout.y - ((lines.length - 1) * lh) / 2;
+  const family = layout.font === 'embroidery' ? fonts.embroidery : layout.font === 'display' ? fonts.displayBold : fonts.bodyBold;
   return (
     <>
-      {lines.map((line, i) => (
-        <SvgText
-          key={i}
-          x={layout.x}
-          y={startY + i * lh}
-          fontSize={size}
-          fontFamily={layout.font === 'display' ? fonts.displayBold : fonts.bodyBold}
-          fill={layout.color}
-          textAnchor="middle"
-          alignmentBaseline="middle">
-          {line}
-        </SvgText>
-      ))}
+      {lines.map((line, i) => {
+        const common = { x: layout.x, y: startY + i * lh, fontSize: size, fontFamily: family, textAnchor: 'middle', alignmentBaseline: 'middle' } as const;
+        return (
+          <G key={i}>
+            {layout.embroidery ? (
+              <>
+                <SvgText {...common} x={layout.x + size * 0.035} y={common.y + size * 0.05} fill="#0B0D18" fillOpacity={0.55} stroke="#0B0D18" strokeOpacity={0.55} strokeWidth={size * 0.06} strokeLinejoin="round">{line}</SvgText>
+                <SvgText {...common} fill={layout.color} stroke={layout.outline ?? layout.color} strokeWidth={size * 0.05} strokeLinejoin="round">{line}</SvgText>
+                <SvgText {...common} fill="none" stroke="#FFF0B0" strokeOpacity={0.9} strokeWidth={size * 0.022} strokeDasharray={[size * 0.07, size * 0.05]}>{line}</SvgText>
+              </>
+            ) : (
+              <>
+                {layout.outline ? <SvgText {...common} fill={layout.outline} stroke={layout.outline} strokeWidth={size * 0.2} strokeLinejoin="round">{line}</SvgText> : null}
+                <SvgText {...common} fill={layout.color}>{line}</SvgText>
+              </>
+            )}
+          </G>
+        );
+      })}
     </>
   );
 }
