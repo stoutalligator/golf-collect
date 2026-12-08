@@ -11,6 +11,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "27-pines-golf-course": {
+  "name": "27 Pines Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "3-lakes-golf-course": {
   "name": "3 Lakes Golf Course",
   "state": "pa",
@@ -385,6 +392,20 @@
   "map": true,
   "checked": "2026-12-01"
  },
+ "alpine-resort-golf-course": {
+  "name": "Alpine Resort Golf Course",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
+ "alpine-valley-resort": {
+  "name": "Alpine Valley Resort",
+  "state": "wi",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
+ },
  "alverthorpe-park": {
   "name": "Alverthorpe Park",
   "state": "pa",
@@ -455,6 +476,13 @@
  "american-legion-golf-course-kokomo": {
   "name": "American Legion Golf Course",
   "state": "in",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
+ "amery-golf-club": {
+  "name": "Amery Golf Club",
+  "state": "wi",
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-08"
@@ -650,6 +678,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "apostle-highlands-golf-course": {
+  "name": "Apostle Highlands Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "apple-creek-country-club": {
   "name": "Apple Creek Country Club",
   "state": "ny",
@@ -804,6 +839,13 @@
   "state": "mi",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "arcadia-country-club": {
+  "name": "Arcadia Country Club",
+  "state": "wi",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 5, 6, 7, 8, 9",
+  "checked": "2026-12-08"
  },
  "arcadia-hills-golf-club": {
   "name": "Arcadia Hills Golf Club",
@@ -1320,6 +1362,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "autumn-ridge-colf-course": {
+  "name": "Autumn Ridge Colf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "autumn-ridge-golf": {
   "name": "Autumn Ridge Golf",
   "state": "in",
@@ -1404,6 +1453,12 @@
   "reason": "some holes missing",
   "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
   "checked": "2026-12-05"
+ },
+ "badlands-golf-course": {
+  "name": "Badlands Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "baiting-hollow-club": {
   "name": "Baiting Hollow Club",
@@ -1542,6 +1597,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "baraboo-country-club": {
+  "name": "Baraboo Country Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "bardmoor-golf-tennis-club": {
   "name": "Bardmoor Golf Tennis Club",
   "state": "fl",
@@ -1582,6 +1644,13 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "barnyard-9-golf-course": {
+  "name": "Barnyard 9 Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "barracks-golf-course": {
   "name": "Barracks Golf Course",
@@ -2222,6 +2291,13 @@
   "map": true,
   "checked": "2026-12-08"
  },
+ "beechwood-golf-course-porterfield": {
+  "name": "Beechwood Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "beechwood-greens-golf-club": {
   "name": "Beechwood Greens Golf Club",
   "state": "mi",
@@ -2446,6 +2522,13 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "beloit-club": {
+  "name": "Beloit Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "belterra-golf-course": {
   "name": "Belterra Golf Course",
@@ -2841,10 +2924,24 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "big-oaks-golf-course-pleasant-prairie": {
+  "name": "Big Oaks Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "big-run-golf-club": {
   "name": "Big Run Golf Club",
   "state": "il",
   "map": true,
+  "checked": "2026-12-08"
+ },
+ "big-sand-lake-club-golf-course": {
+  "name": "Big Sand Lake Club Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-08"
  },
  "big-spring-country-club": {
@@ -2982,6 +3079,13 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "bishops-bay-golf-course": {
+  "name": "Bishops Bay Golf Course",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "bittersweet-golf-club": {
   "name": "Bittersweet Golf Club",
   "state": "il",
@@ -3005,6 +3109,13 @@
   "state": "mi",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "black-bear-golf-course": {
+  "name": "Black Bear Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "black-birch-golf-club": {
   "name": "Black Birch Golf Club",
@@ -3120,6 +3231,12 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "blackhawk-country-club-shorewood-hills": {
+  "name": "Blackhawk Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "blackhead-mountain-lodge-country-club": {
   "name": "Blackhead Mountain Lodge Country Club",
   "state": "ny",
@@ -3202,6 +3319,13 @@
   "reason": "some holes missing",
   "detail": "holes without a line: 2, 3, 4, 5, 6, 10, 11, 12, 13, 14, 15, 16, 17, 18",
   "checked": "2026-12-05"
+ },
+ "blackwolf-run-golf-course-meadow-valleys-course": {
+  "name": "Blackwolf Run Golf Course (Meadow Valleys Course)",
+  "state": "wi",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
  },
  "blackwood-golf-course": {
   "name": "Blackwood Golf Course",
@@ -3419,6 +3543,13 @@
   "state": "md",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "blue-mound-golf-country-club": {
+  "name": "Blue Mound Golf & Country Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "blue-mountain-view-golf-course": {
   "name": "Blue Mountain View Golf Course",
@@ -3667,6 +3798,13 @@
   "map": true,
   "checked": "2026-12-08"
  },
+ "bomber-s-golf-course": {
+  "name": "Bomber's Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "bon-air-country-club": {
   "name": "Bon Air Country Club",
   "state": "pa",
@@ -3848,6 +3986,13 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "botten-s-green-acres": {
+  "name": "Botten's Green Acres",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "boulder-creek-golf-club": {
   "name": "Boulder Creek Golf Club",
@@ -4293,6 +4438,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "bridges-golf-course": {
+  "name": "Bridges Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "bridgewater-golf-club": {
   "name": "Bridgewater Golf Club",
   "state": "in",
@@ -4352,6 +4503,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "brighton-dale-links": {
+  "name": "Brighton Dale Links",
+  "state": "wi",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
+ },
  "brighton-park-golf-course": {
   "name": "Brighton Park Golf Course",
   "state": "ny",
@@ -4391,11 +4549,24 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "broadlands-golf-club": {
+  "name": "Broadlands Golf Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "broadmoor-country-club": {
   "name": "Broadmoor Country Club",
   "state": "in",
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
+ "broadmoor-country-club-caledonia": {
+  "name": "Broadmoor Country Club",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-08"
  },
  "broadmoor-golf-links": {
@@ -4597,6 +4768,18 @@
   "reason": "some holes missing",
   "detail": "holes without a line: 1, 7, 8, 9, 10, 18",
   "checked": "2026-12-05"
+ },
+ "brown-county-golf-course": {
+  "name": "Brown County Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
+ "brown-deer-park-golf-course": {
+  "name": "Brown Deer Park Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "brown-s-run-country-club": {
   "name": "Brown's Run Country Club",
@@ -4986,6 +5169,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "butte-des-morts-country-club": {
+  "name": "Butte des Morts Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "butter-valley-golf-port": {
   "name": "Butter Valley Golf Port",
   "state": "pa",
@@ -5023,6 +5212,13 @@
   "state": "ma",
   "map": true,
   "checked": "2026-12-03"
+ },
+ "butternut-hills-golf-course": {
+  "name": "Butternut Hills Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "button-hole-short-course-teaching-center": {
   "name": "Button Hole Short Course Teaching Center",
@@ -5884,6 +6080,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "castle-rock-golf-course": {
+  "name": "Castle Rock Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "castle-rock-golf-recreation": {
   "name": "Castle Rock Golf Recreation",
   "state": "va",
@@ -6029,6 +6231,12 @@
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "cecelia-s-golf-course": {
+  "name": "CeCelia's Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "cedar-beach-golf-course": {
   "name": "Cedar Beach Golf Course",
@@ -6176,6 +6384,13 @@
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "cedar-springs-golf-course": {
+  "name": "Cedar Springs Golf Course",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "cedar-trace": {
   "name": "Cedar Trace",
@@ -6616,6 +6831,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "chaska-golf-course": {
+  "name": "Chaska Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "chastain-park-golf-course": {
   "name": "Chastain Park Golf Course",
   "state": "ga",
@@ -6775,11 +6996,24 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "chenequa-country-club": {
+  "name": "Chenequa Country Club",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#1 426 vs 241; #6 329 vs 160; #8 183 vs 120; #11 395 vs 240; #16 406 vs 230; #18 314 vs 135)",
+  "checked": "2026-12-08"
+ },
  "chenoweth": {
   "name": "Chenoweth",
   "state": "oh",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "chequamegon-bay-golf-club": {
+  "name": "Chequamegon Bay Golf Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "chequessett-yacht-country-club": {
   "name": "Chequessett Yacht Country Club",
@@ -7384,6 +7618,12 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "clear-lake-golf-club": {
+  "name": "Clear Lake Golf Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "clearbrook": {
   "name": "Clearbrook",
   "state": "il",
@@ -7422,6 +7662,13 @@
   "state": "fl",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "clearwater-lake-golf-course": {
+  "name": "Clearwater Lake Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "cleghorn-golf-sports-club": {
   "name": "Cleghorn Golf & Sports Club",
@@ -7490,6 +7737,20 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "clifton-highlands-short-course": {
+  "name": "Clifton Highlands Short Course",
+  "state": "wi",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
+ },
+ "clifton-hollow-golf-club": {
+  "name": "Clifton Hollow Golf Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "clifton-park-golf-course": {
   "name": "Clifton Park Golf Course",
   "state": "md",
@@ -7541,6 +7802,13 @@
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "clintonville-riverside-golf-course": {
+  "name": "Clintonville Riverside Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "clio-country-club": {
   "name": "Clio Country Club",
@@ -7768,6 +8036,12 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "cold-water-canyon-golf-course": {
+  "name": "Cold Water Canyon Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "coldstream-country-club": {
   "name": "Coldstream Country Club",
   "state": "oh",
@@ -7780,6 +8054,13 @@
   "state": "mi",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "cole-acres-golf-course": {
+  "name": "Cole Acres Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "cole-park-golf-course": {
   "name": "Cole Park Golf Course",
@@ -8334,6 +8615,13 @@
   "reason": "more than one line per hole",
   "detail": "holes with more than one line: 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
   "checked": "2026-12-05"
+ },
+ "country-club-estates-golf-course": {
+  "name": "Country Club Estates Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "country-club-of-asheville-the": {
   "name": "Country Club Of Asheville The",
@@ -8955,6 +9243,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "crane-meadows-golf-course": {
+  "name": "Crane Meadows Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "crane-s-landing-golf-club-at-marriott-lincolnshire-resort": {
   "name": "Crane's Landing Golf Club at Marriott Lincolnshire Resort",
   "state": "il",
@@ -9399,6 +9694,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "crystal-springs-golf-course-town-of-seymour": {
+  "name": "Crystal Springs Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "crystal-tree-golf-and-country-club": {
   "name": "Crystal Tree Golf and Country Club",
   "state": "il",
@@ -9437,6 +9738,12 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-01"
+ },
+ "cumberland-golf-club-cumberland": {
+  "name": "Cumberland Golf Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "cumberland-trail-golf-club": {
   "name": "Cumberland Trail Golf Club",
@@ -9641,6 +9948,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "dairymens-country-club": {
+  "name": "Dairymens Country Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "dan-valley-golf-course": {
   "name": "Dan Valley Golf Course",
   "state": "nc",
@@ -9765,6 +10079,13 @@
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "de-smidt-s-golf-course-country-club": {
+  "name": "De Smidt's Golf Course & Country Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "deal-golf-country-club": {
   "name": "Deal Golf Country Club",
@@ -10120,6 +10441,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "delbrook-golf-club": {
+  "name": "Delbrook Golf Club",
+  "state": "wi",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
+ },
  "delphi-falls-golf-course": {
   "name": "Delphi Falls Golf Course",
   "state": "ny",
@@ -10216,6 +10544,13 @@
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#2 201 vs 121; #4 164 vs 540; #9 504 vs 301; #14 427 vs 129; #10 181 vs 333)",
   "checked": "2026-12-05"
+ },
+ "devils-head-resort-convention-center-glacier-course": {
+  "name": "Devils Head Resort Convention Center Glacier Course",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "devils-lake-golf-course": {
   "name": "Devils Lake Golf Course",
@@ -10347,6 +10682,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "dodge-point-country-club": {
+  "name": "Dodge Point Country Club",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#10 204 vs 520; #11 463 vs 155; #8 386 vs 180; #6 189 vs 326; #7 354 vs 552; #18 123 vs 374; #13 390 vs 190; #15 170 vs 509; #2 363 vs 202; #4 183 vs 423; #9 140 vs 391)",
+  "checked": "2026-12-08"
+ },
  "doe-valley": {
   "name": "Doe Valley",
   "state": "ky",
@@ -10466,6 +10808,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "door-creek-golf-course": {
+  "name": "Door Creek Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "dormie-club": {
   "name": "Dormie Club",
   "state": "nc",
@@ -10568,12 +10916,25 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "dretzka-park-golf-course": {
+  "name": "Dretzka Park Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "drew-country-club": {
   "name": "Drew Country Club",
   "state": "ms",
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "drugan-s-castle-mound": {
+  "name": "Drugan's Castle Mound",
+  "state": "wi",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 14",
+  "checked": "2026-12-08"
  },
  "druid-hills-golf-club": {
   "name": "Druid Hills Golf Club",
@@ -10934,6 +11295,12 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "eagle-links-golf-club": {
+  "name": "Eagle Links Golf Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "eagle-mountain-golf-course": {
   "name": "Eagle Mountain Golf Course",
   "state": "nh",
@@ -10985,6 +11352,12 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "eagle-river-golf-course": {
+  "name": "Eagle River Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "eagle-rock-golf-club": {
   "name": "Eagle Rock Golf Club",
@@ -11205,6 +11578,13 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "eastland-fairways": {
+  "name": "Eastland Fairways",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#5 329 vs 200; #8 207 vs 422; #9 558 vs 298)",
+  "checked": "2026-12-08"
+ },
  "eastlyn-golf-course": {
   "name": "Eastlyn Golf Course",
   "state": "nj",
@@ -11296,6 +11676,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "edelweiss-chalet-country-club": {
+  "name": "Edelweiss Chalet Country Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "eden-valley-golf-course": {
   "name": "Eden Valley Golf Course",
   "state": "ny",
@@ -11315,12 +11702,25 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-08"
  },
+ "edgerton-towne-country-club": {
+  "name": "Edgerton Towne Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "edgewater-beach-resort-golf-course": {
   "name": "Edgewater Beach Resort Golf Course",
   "state": "fl",
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "edgewater-country-club": {
+  "name": "Edgewater Country Club",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "edgewater-golf-club": {
   "name": "Edgewater Golf Club",
@@ -11380,6 +11780,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "edgewood-golf-course-big-bend": {
+  "name": "Edgewood Golf Course",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#1 433 vs 142; #3 194 vs 342; #5 485 vs 132; #8 165 vs 337; #9 482 vs 165)",
+  "checked": "2026-12-08"
+ },
  "edgewood-greens-golf-course": {
   "name": "Edgewood Greens Golf Course",
   "state": "mi",
@@ -11397,6 +11804,13 @@
   "name": "Edgewood Valley Country Club",
   "state": "il",
   "map": true,
+  "checked": "2026-12-08"
+ },
+ "edinburgh-usa": {
+  "name": "Edinburgh USA",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-08"
  },
  "edison-club-the-first-nine-course": {
@@ -11641,6 +12055,12 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "ellsworth-country-club": {
+  "name": "Ellsworth Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "ellsworth-meadows-golf-club": {
   "name": "Ellsworth Meadows Golf Club",
   "state": "oh",
@@ -11811,6 +12231,12 @@
   "detail": "holes with more than one line: 16",
   "checked": "2026-12-04"
  },
+ "erin-hills": {
+  "name": "Erin Hills",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "escanaba-country-club": {
   "name": "Escanaba Country Club",
   "state": "mi",
@@ -11928,12 +12354,33 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-08"
  },
+ "evansville-country-club-evansville": {
+  "name": "Evansville Country Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
+ "evergreen-country-club": {
+  "name": "Evergreen Country Club",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "evergreen-country-club-evergreen-1-course": {
   "name": "Evergreen Country Club (Evergreen 1 Course)",
   "state": "ny",
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "evergreen-golf-club": {
+  "name": "Evergreen Golf Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "evergreen-golf-course": {
   "name": "Evergreen Golf Course",
@@ -11955,6 +12402,13 @@
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "evergreen-golf-course-plymouth": {
+  "name": "Evergreen Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "evergreen-hills-golf-course": {
   "name": "Evergreen Hills Golf Course",
@@ -12121,6 +12575,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "fairways-of-woodside": {
+  "name": "Fairways of Woodside",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "falcon-golf-course": {
   "name": "Falcon Golf Course",
   "state": "mi",
@@ -12240,6 +12701,13 @@
   "state": "il",
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
+ "far-vu-golf-course": {
+  "name": "Far Vu Golf Course",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#13 412 vs 262; #17 663 vs 399)",
   "checked": "2026-12-08"
  },
  "farm-golf-club-the": {
@@ -12514,6 +12982,13 @@
   "state": "oh",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "fire-ridge-golf-club": {
+  "name": "Fire Ridge Golf Club",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#2 412 vs 121; #3 185 vs 375; #10 516 vs 333; #11 209 vs 368; #13 339 vs 530; #14 526 vs 129; #16 427 vs 217; #17 166 vs 344)",
+  "checked": "2026-12-08"
  },
  "firefly-golf-course": {
   "name": "Firefly Golf Course",
@@ -13158,6 +13633,13 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "fox-creek": {
+  "name": "Fox Creek",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "fox-creek-golf-club": {
   "name": "Fox Creek Golf Club",
   "state": "ga",
@@ -13221,6 +13703,13 @@
   "state": "ct",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "fox-lake-golf-club": {
+  "name": "Fox Lake Golf Club",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#14 259 vs 430)",
+  "checked": "2026-12-08"
  },
  "fox-meadow-golf-course": {
   "name": "Fox Meadow Golf Course",
@@ -13300,12 +13789,26 @@
   "map": true,
   "checked": "2026-12-08"
  },
+ "fox-valley-golf-course": {
+  "name": "Fox Valley Golf Course",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#3 507 vs 186; #5 175 vs 565; #11 349 vs 201; #12 196 vs 520)",
+  "checked": "2026-12-08"
+ },
  "fox-woods-golf-course": {
   "name": "Fox Woods Golf Course",
   "state": "mi",
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "foxboro-golf-club": {
+  "name": "Foxboro Golf Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "foxborough-country-club": {
   "name": "Foxborough Country Club",
@@ -13351,6 +13854,13 @@
   "reason": "more than one line per hole",
   "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
   "checked": "2026-12-05"
+ },
+ "foxfire-golf-club": {
+  "name": "Foxfire Golf Club",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "foxfire-resort-golf-club-red-fox-course": {
   "name": "Foxfire Resort Golf Club Red Fox Course",
@@ -13932,6 +14442,13 @@
   "map": true,
   "checked": "2026-12-03"
  },
+ "glacier-club-golf-course": {
+  "name": "Glacier Club Golf Course",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "glade-springs-stonehaven-course-the-resort-course": {
   "name": "Glade Springs Stonehaven Course (The Resort Course)",
   "state": "wv",
@@ -14031,6 +14548,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-03"
  },
+ "glen-erin-golf-club": {
+  "name": "Glen Erin Golf Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "glen-flora-country-club": {
   "name": "Glen Flora Country Club",
   "state": "il",
@@ -14042,6 +14565,13 @@
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "glen-hills-golf-club": {
+  "name": "Glen Hills Golf Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "glen-mills-golf-course": {
   "name": "Glen Mills Golf Course",
@@ -14368,6 +14898,12 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "golden-sands-golf-community": {
+  "name": "Golden Sands Golf Community",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "goldsboro-municipal-golf-course": {
   "name": "Goldsboro Municipal Golf Course",
   "state": "nc",
@@ -14456,6 +14992,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "golf-courses-of-lawsonia": {
+  "name": "Golf Courses of Lawsonia",
+  "state": "wi",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
+ },
  "golf-hammock-country-club": {
   "name": "Golf Hammock Country Club",
   "state": "fl",
@@ -14503,6 +15046,13 @@
   "reason": "some holes missing",
   "detail": "holes without a line: 2, 3, 4, 5, 6, 8, 9",
   "checked": "2026-12-03"
+ },
+ "gordon-pines-golf-course": {
+  "name": "Gordon Pines Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "gorham-country-club": {
   "name": "Gorham Country Club",
@@ -14575,6 +15125,27 @@
   "state": "mi",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "grand-geneva-golf-resort": {
+  "name": "Grand Geneva Golf Resort",
+  "state": "wi",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
+ },
+ "grand-geneva-resort-spa-brute-course": {
+  "name": "Grand Geneva Resort Spa (Brute Course)",
+  "state": "wi",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 15, 16, 17, 18",
+  "checked": "2026-12-08"
+ },
+ "grand-geneva-resort-spa-highlands-course": {
+  "name": "Grand Geneva Resort Spa (Highlands Course)",
+  "state": "wi",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18",
+  "checked": "2026-12-08"
  },
  "grand-harbor-golf-beach-club-the-harbor-course": {
   "name": "Grand Harbor Golf Beach Club (The Harbor Course)",
@@ -14736,6 +15307,20 @@
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-03"
+ },
+ "grant-golf-club": {
+  "name": "Grant Golf Club",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#7 213 vs 380; #5 156 vs 358; #1 298 vs 522)",
+  "checked": "2026-12-08"
+ },
+ "grantsburg-golf-course": {
+  "name": "Grantsburg Golf Course",
+  "state": "wi",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
+  "checked": "2026-12-08"
  },
  "grantwood-golf-course": {
   "name": "Grantwood Golf Course",
@@ -15175,6 +15760,12 @@
   "state": "va",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "greenfield-park-golf-course": {
+  "name": "Greenfield Park Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "greenock-country-club": {
   "name": "Greenock Country Club",
@@ -15681,6 +16272,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "hammond-golf-club": {
+  "name": "Hammond Golf Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "hampden-country-club": {
   "name": "Hampden Country Club",
   "state": "me",
@@ -16179,6 +16776,13 @@
   "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
   "checked": "2026-12-05"
  },
+ "hawk-s-view-golf-club": {
+  "name": "Hawk's View Golf Club",
+  "state": "wi",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
+ },
  "hawk-valley-golf-club": {
   "name": "Hawk Valley Golf Club",
   "state": "pa",
@@ -16191,6 +16795,13 @@
   "state": "ct",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "hawks-landing-golf-club": {
+  "name": "Hawks Landing Golf Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "hawkshead-links-golf-course": {
   "name": "Hawkshead Links Golf Course",
@@ -16211,6 +16822,13 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "hawthorne-hills-golf-course": {
+  "name": "Hawthorne Hills Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "hay-harbor-golf-club": {
   "name": "Hay Harbor Golf Club",
   "state": "ny",
@@ -16229,6 +16847,12 @@
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#9 416 vs 125; #8 524 vs 318)",
   "checked": "2026-12-03"
+ },
+ "hayward-golf-club": {
+  "name": "Hayward Golf Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "hazelton-golf-club": {
   "name": "Hazelton Golf Club",
@@ -16672,6 +17296,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "hiawatha-golf-club": {
+  "name": "Hiawatha Golf Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "hiawatha-landing-the-links-course": {
   "name": "Hiawatha Landing (The Links Course)",
   "state": "ny",
@@ -16711,6 +17342,13 @@
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#4 168 vs 470; #7 317 vs 173; #11 178 vs 492; #13 497 vs 197; #14 178 vs 288; #15 318 vs 531; #16 485 vs 169; #17 182 vs 404)",
   "checked": "2026-12-05"
+ },
+ "hickory-grove-country-club": {
+  "name": "Hickory Grove Country Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "hickory-grove-golf-club": {
   "name": "Hickory Grove Golf Club",
@@ -16771,6 +17409,12 @@
   "state": "mi",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "hickory-hills-country-club": {
+  "name": "Hickory Hills Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "hickory-hills-golf-club": {
   "name": "Hickory Hills Golf Club",
@@ -16924,6 +17568,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "hidden-greens-north": {
+  "name": "Hidden Greens North",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "hidden-hills": {
   "name": "Hidden Hills",
   "state": "in",
@@ -17029,6 +17679,13 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-03"
+ },
+ "hidden-waters-golf-course": {
+  "name": "Hidden Waters Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "hideaway-beach-golf-course": {
   "name": "Hideaway Beach Golf Course",
@@ -17294,6 +17951,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "highlands-course": {
+  "name": "Highlands Course",
+  "state": "wi",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
+ },
  "highlands-golf-club-hidden-valley-course": {
   "name": "Highlands Golf Club Hidden Valley Course",
   "state": "pa",
@@ -17491,6 +18155,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "hilly-haven-golf-course": {
+  "name": "Hilly Haven Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "hilton-head-national-golf-club": {
   "name": "Hilton Head National Golf Club",
   "state": "sc",
@@ -17658,6 +18328,13 @@
   "state": "nj",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "hon-e-kor-country-club": {
+  "name": "Hon-E-Kor Country Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "honesdale-golf-club": {
   "name": "Honesdale Golf Club",
@@ -17829,6 +18506,13 @@
   "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
   "checked": "2026-12-05"
  },
+ "house-on-the-rock-resort": {
+  "name": "House on the Rock Resort",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "houston-country-club": {
   "name": "Houston Country Club",
   "state": "ms",
@@ -17930,6 +18614,13 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "hunters-glen-golf-club": {
+  "name": "Hunters Glen Golf Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "hunters-green-country-club": {
   "name": "Hunters Green Country Club",
@@ -18183,6 +18874,12 @@
  "idlewild-country-club": {
   "name": "Idlewild Country Club",
   "state": "il",
+  "map": true,
+  "checked": "2026-12-08"
+ },
+ "idlewild-golf-club": {
+  "name": "IdleWild Golf Club",
+  "state": "wi",
   "map": true,
   "checked": "2026-12-08"
  },
@@ -18568,6 +19265,12 @@
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "indianhead-golf-course": {
+  "name": "Indianhead Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "indianola-country-club": {
   "name": "Indianola Country Club",
@@ -18992,6 +19695,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-08"
  },
+ "ives-grove-golf-links": {
+  "name": "Ives Grove Golf Links",
+  "state": "wi",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
+  "checked": "2026-12-08"
+ },
  "ives-hill-country-club": {
   "name": "Ives Hill Country Club",
   "state": "ny",
@@ -19109,6 +19819,13 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "janesville-country-club": {
+  "name": "Janesville Country Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "jasper-hills-golf-club": {
   "name": "Jasper Hills Golf Club",
@@ -19577,6 +20294,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "kenosha-country-club": {
+  "name": "Kenosha Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "kensington-driving-range": {
   "name": "Kensington Driving Range",
   "state": "oh",
@@ -19685,6 +20408,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "kestrel-ridge-golf-club": {
+  "name": "Kestrel Ridge Golf Club",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "keswick-hall-and-golf-club-full-cry-course": {
   "name": "Keswick Hall And Golf Club (Full Cry Course)",
   "state": "va",
@@ -19697,6 +20427,13 @@
   "state": "ma",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "kettle-hills-golf-course": {
+  "name": "Kettle Hills Golf Course",
+  "state": "wi",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
  },
  "keweenaw-mountain-lodge-golf-course": {
   "name": "Keweenaw Mountain Lodge Golf Course",
@@ -20153,6 +20890,19 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "krooked-kreek-golf-course": {
+  "name": "Krooked Kreek Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
+ "krueger-haskell-golf-course": {
+  "name": "Krueger-Haskell Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "kutchers-golf-course": {
   "name": "Kutchers Golf Course",
   "state": "ny",
@@ -20312,6 +21062,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "lake-breeze-golf-club": {
+  "name": "Lake Breeze Golf Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "lake-caroline-golf-club": {
   "name": "Lake Caroline Golf Club",
   "state": "ms",
@@ -20378,6 +21134,19 @@
   "state": "il",
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
+ "lake-forest-golf-club": {
+  "name": "Lake Forest Golf Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
+ "lake-geneva-country-club": {
+  "name": "Lake Geneva Country Club",
+  "state": "wi",
+  "map": true,
   "checked": "2026-12-08"
  },
  "lake-henry-golf-club-north-course": {
@@ -20528,6 +21297,13 @@
   "detail": "hole lines don't match the scorecard (#7 53 vs 84; #13 50 vs 100; #11 116 vs 64; #10 41 vs 115)",
   "checked": "2026-12-08"
  },
+ "lake-park-golf-course-milwaukee": {
+  "name": "Lake Park Golf Course",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#1 81 vs 357; #2 49 vs 411; #3 45 vs 381; #4 52 vs 539; #5 55 vs 388; #6 41 vs 154; #7 58 vs 507; #8 57 vs 200; #9 54 vs 340; #10 38 vs 370; #11 65 vs 445; #12 80 vs 367; #13 53 vs 153; #14 46 vs 364; #15 70 vs 527; #16 71 vs 141; #17 77 vs 509; #18 70 vs 336)",
+  "checked": "2026-12-08"
+ },
  "lake-placid-club-golf-courses": {
   "name": "Lake Placid Club Golf Courses",
   "state": "ny",
@@ -20566,6 +21342,12 @@
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "lake-ripley-country-club": {
+  "name": "Lake Ripley Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "lake-shore-country-club": {
   "name": "Lake Shore Country Club",
@@ -20659,11 +21441,25 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "lake-windsor-country-club": {
+  "name": "Lake Windsor Country Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "lake-winnipesaukee-golf-club": {
   "name": "Lake Winnipesaukee Golf Club",
   "state": "nh",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "lake-wisconsin-country-club": {
+  "name": "Lake Wisconsin Country Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "lake-worth-beach-golf-club": {
   "name": "Lake Worth Beach Golf Club",
@@ -20987,6 +21783,13 @@
   "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
   "checked": "2026-12-04"
  },
+ "lancaster-country-club-lancaster": {
+  "name": "Lancaster Country Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "lancaster-country-club-meadow-creek-dogwood-course": {
   "name": "Lancaster Country Club (Meadow Creek Dogwood Course)",
   "state": "pa",
@@ -21284,6 +22087,19 @@
   "state": "ma",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "ledgeview-golf-course": {
+  "name": "Ledgeview Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
+ "legacy-courses-at-cragun-s": {
+  "name": "Legacy Courses at Cragun's",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "legacy-golf-club-executive-course": {
   "name": "Legacy Golf Club Executive Course",
@@ -21831,6 +22647,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "little-river-country-club": {
+  "name": "Little River Country Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "little-river-golf-course": {
   "name": "Little River Golf Course",
   "state": "nc",
@@ -22262,6 +23085,13 @@
   "detail": "holes with more than one line: 1, 5, 6, 7, 8, 9",
   "checked": "2026-12-04"
  },
+ "ludden-lake-golf-club": {
+  "name": "Ludden Lake Golf Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "ludlow-country-club": {
   "name": "Ludlow Country Club",
   "state": "ma",
@@ -22378,6 +23208,13 @@
   "state": "il",
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
+ "madeline-island-golf-club": {
+  "name": "Madeline Island Golf Club",
+  "state": "wi",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 4, 13",
   "checked": "2026-12-08"
  },
  "madison-country-club": {
@@ -22526,6 +23363,13 @@
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "majestic-oaks-at-lake-lawn-resort": {
+  "name": "Majestic Oaks at Lake Lawn Resort",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#11 161 vs 335; #12 518 vs 190; #14 529 vs 226; #2 336 vs 165; #3 174 vs 502; #5 226 vs 535)",
+  "checked": "2026-12-08"
  },
  "majestic-springs-golf-club": {
   "name": "Majestic Springs Golf Club",
@@ -22714,6 +23558,12 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "maple-bluff-country-club": {
+  "name": "Maple Bluff Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "maple-bluff-golf-club": {
   "name": "Maple Bluff Golf Club",
   "state": "il",
@@ -22831,6 +23681,12 @@
   "state": "in",
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
+ "maplecrest-country-club-kenosha": {
+  "name": "Maplecrest Country Club",
+  "state": "wi",
+  "map": true,
   "checked": "2026-12-08"
  },
  "maplegate-country-club": {
@@ -23058,6 +23914,12 @@
   "map": true,
   "checked": "2026-12-03"
  },
+ "marshfield-country-club-marshfield": {
+  "name": "Marshfield Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "martindale-country-club": {
   "name": "Martindale Country Club",
   "state": "me",
@@ -23140,6 +24002,12 @@
   "state": "oh",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "maxwelton-braes-golf-resort": {
+  "name": "Maxwelton Braes Golf Resort",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "maxwelton-golf-club": {
   "name": "Maxwelton Golf Club",
@@ -23310,6 +24178,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "meadow-links-golf-course": {
+  "name": "Meadow Links Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "meadow-oak-golf-club": {
   "name": "Meadow Oak Golf Club",
   "state": "ms",
@@ -23355,6 +24230,12 @@
   "state": "mi",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "meadowbrook-country-club-racine": {
+  "name": "Meadowbrook Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "meadowbrook-golf-club": {
   "name": "Meadowbrook Golf Club",
@@ -23462,6 +24343,12 @@
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#7 173 vs 470; #6 379 vs 135; #4 505 vs 280; #3 178 vs 320; #2 384 vs 155)",
   "checked": "2026-12-03"
+ },
+ "meadows-of-six-mile-creek": {
+  "name": "Meadows Of Six Mile Creek",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "meadowview-golf-course": {
   "name": "Meadowview Golf Course",
@@ -23704,6 +24591,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "merrill-golf-club": {
+  "name": "Merrill Golf Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "merrimack-valley-golf-club": {
   "name": "Merrimack Valley Golf Club",
   "state": "ma",
@@ -23822,6 +24716,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "mickey-s-on-flambeau": {
+  "name": "Mickey S On Flambeau",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "mid-carolina-club": {
   "name": "Mid Carolina Club",
   "state": "sc",
@@ -23846,6 +24747,13 @@
   "state": "nc",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "mid-vallee-golf-course": {
+  "name": "Mid Vallee Golf Course",
+  "state": "wi",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
+  "checked": "2026-12-08"
  },
  "middle-bay-the-golf-club-course": {
   "name": "Middle Bay (The Golf Club Course)",
@@ -24054,6 +24962,12 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "mill-run-golf-course": {
+  "name": "Mill Run Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "mill-valley-country-club": {
   "name": "Mill Valley Country Club",
   "state": "ma",
@@ -24080,6 +24994,12 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "millers-glen-golf-gourse": {
+  "name": "Millers Glen Golf Gourse",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "millstone-executive-golf-course": {
   "name": "Millstone Executive Golf Course",
   "state": "sc",
@@ -24099,6 +25019,12 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-03"
+ },
+ "milwaukee-country-club": {
+  "name": "Milwaukee Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "mimosa-hills-golf-country-club": {
   "name": "Mimosa Hills Golf Country Club",
@@ -24227,6 +25153,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "missing-links-golf-course": {
+  "name": "Missing Links Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "mission-valley-golf-country-club": {
   "name": "Mission Valley Golf Country Club",
   "state": "fl",
@@ -24349,6 +25282,12 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "monona-golf-course": {
+  "name": "Monona Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "monoosnock-country-club": {
   "name": "Monoosnock Country Club",
   "state": "ma",
@@ -24360,6 +25299,13 @@
   "state": "nc",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "monroe-country-club-monroe": {
+  "name": "Monroe Country Club",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#8 141 vs 379; #9 353 vs 558; #12 159 vs 524; #13 535 vs 185; #14 165 vs 441; #17 544 vs 300; #18 498 vs 307)",
+  "checked": "2026-12-08"
  },
  "monroe-golf-and-country-club-regency-course": {
   "name": "Monroe Golf And Country Club (Regency Course)",
@@ -24502,6 +25448,13 @@
   "map": true,
   "checked": "2026-12-04"
  },
+ "moor-downs-golf-course": {
+  "name": "Moor Downs Golf Course",
+  "state": "wi",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
+ },
  "mooresville-golf-club": {
   "name": "Mooresville Golf Club",
   "state": "nc",
@@ -24579,6 +25532,12 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-08"
  },
+ "morningstar-golf-s-club": {
+  "name": "Morningstar Golf's Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "morris-county-golf-club": {
   "name": "Morris County Golf Club",
   "state": "nj",
@@ -24650,6 +25609,13 @@
   "state": "oh",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "mound-view-golf-course": {
+  "name": "Mound View Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "moundsville-country-club": {
   "name": "Moundsville Country Club",
@@ -24897,6 +25863,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "mr-golfs-ultimate-range": {
+  "name": "Mr Golfs Ultimate Range",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "mt-anthony-golf-tennis-club": {
   "name": "Mt Anthony Golf Tennis Club",
   "state": "vt",
@@ -24996,6 +25969,14 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "muskego-lakes-country-club": {
+  "name": "Muskego Lakes Country Club",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#7 209 vs 523; #8 389 vs 145; #16 532 vs 205; #17 148 vs 385)",
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-08"
+ },
  "muskegon-country-club": {
   "name": "Muskegon Country Club",
   "state": "mi",
@@ -25086,6 +26067,12 @@
   "state": "ma",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "naga-waukee-war-memorial-golf-course": {
+  "name": "Naga-Waukee War Memorial Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "nahma-golf-course": {
   "name": "Nahma Golf Course",
@@ -25292,6 +26279,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "nemadji-golf-course": {
+  "name": "Nemadji Golf Course",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "neshaminy-valley-golf-club": {
   "name": "Neshaminy Valley Golf Club",
   "state": "pa",
@@ -25386,6 +26380,13 @@
   "detail": "hole lines don't match the scorecard (#15 131 vs 346; #13 324 vs 174; #8 377 vs 146; #7 188 vs 552; #5 456 vs 207)",
   "checked": "2026-12-03"
  },
+ "new-berlin-hills-golf-course": {
+  "name": "New Berlin Hills Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "new-ellenton-golf-course": {
   "name": "New Ellenton Golf Course",
   "state": "sc",
@@ -25417,6 +26418,20 @@
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "new-richmond-golf-club": {
+  "name": "New Richmond Golf Club",
+  "state": "wi",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 6",
+  "checked": "2026-12-08"
+ },
+ "new-richmond-links-course": {
+  "name": "New Richmond Links Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "new-river-country-club": {
   "name": "New River Country Club",
@@ -25555,6 +26570,13 @@
   "state": "ny",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "nippersink-resort": {
+  "name": "Nippersink Resort",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "nippo-lake-golf-club": {
   "name": "Nippo Lake Golf Club",
@@ -25745,6 +26767,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "north-hills-country-club-menomonee-falls": {
+  "name": "North Hills Country Club",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#2 160 vs 385; #4 487 vs 178; #6 417 vs 165; #7 172 vs 411; #10 431 vs 154; #12 168 vs 501; #13 379 vs 152; #17 216 vs 427)",
+  "checked": "2026-12-08"
+ },
  "north-hills-country-club-north-hills": {
   "name": "North Hills Country Club",
   "state": "pa",
@@ -25834,6 +26863,20 @@
   "map": true,
   "checked": "2026-12-08"
  },
+ "north-shore-country-club-mequon": {
+  "name": "North Shore Country Club",
+  "state": "wi",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
+ },
+ "north-shore-golf-club": {
+  "name": "North Shore Golf Club",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#3 398 vs 226; #4 172 vs 400; #5 506 vs 196; #7 160 vs 595; #8 354 vs 562; #10 336 vs 214; #13 424 vs 198; #14 186 vs 404; #15 557 vs 320; #18 360 vs 562)",
+  "checked": "2026-12-08"
+ },
  "north-shore-golf-course": {
   "name": "North Shore Golf Course",
   "state": "ny",
@@ -25880,6 +26923,12 @@
   "map": true,
   "checked": "2026-12-01"
  },
+ "northbrook-country-club": {
+  "name": "Northbrook Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "northdale-golf-club": {
   "name": "Northdale Golf Club",
   "state": "fl",
@@ -25892,6 +26941,13 @@
   "state": "me",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "northern-bay-resort": {
+  "name": "Northern Bay Resort",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#2 115 vs 223; #17 91 vs 167)",
+  "checked": "2026-12-08"
  },
  "northern-pines-golf-club": {
   "name": "Northern Pines Golf Club",
@@ -26334,6 +27390,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "oaks-golf-club-the": {
+  "name": "Oaks Golf Club The",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#3 510 vs 279; #6 449 vs 276; #9 511 vs 294)",
+  "checked": "2026-12-08"
+ },
  "oaks-national-golf-club": {
   "name": "Oaks National Golf Club",
   "state": "fl",
@@ -26534,6 +27597,18 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "oconomowoc-golf-club": {
+  "name": "Oconomowoc Golf Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
+ "odana-hills-golf-course": {
+  "name": "Odana Hills Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "odessa-national-golf-club": {
   "name": "Odessa National Golf Club",
   "state": "de",
@@ -26580,6 +27655,20 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "ojibwa-golf-bowl": {
+  "name": "Ojibwa Golf & Bowl",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#3 303 vs 155; #5 108 vs 172; #4 120 vs 285)",
+  "checked": "2026-12-08"
+ },
+ "ojibwa-golf-bowl-chippewa-falls": {
+  "name": "Ojibwa Golf Bowl",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#5 108 vs 182)",
+  "checked": "2026-12-08"
  },
  "okatie-creek-golf-club": {
   "name": "Okatie Creek Golf Club",
@@ -26686,6 +27775,13 @@
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "old-hickory-golf-club-beaver-dam": {
+  "name": "Old Hickory Golf Club",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#8 299 vs 542; #11 417 vs 207; #12 216 vs 564; #13 327 vs 168; #16 535 vs 186; #17 167 vs 623)",
+  "checked": "2026-12-08"
  },
  "old-hickory-golf-club-woodbridge": {
   "name": "Old Hickory Golf Club",
@@ -27049,6 +28145,12 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "oneida-golf-country-club": {
+  "name": "Oneida Golf & Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "oneonta-country-club": {
   "name": "Oneonta Country Club",
   "state": "ny",
@@ -27280,6 +28382,12 @@
   "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
   "checked": "2026-12-05"
  },
+ "oshkosh-country-club": {
+  "name": "Oshkosh Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "osprey-point-golf-club-falcon-raven-course": {
   "name": "Osprey Point Golf Club Falcon Raven Course",
   "state": "fl",
@@ -27477,11 +28585,25 @@
   "detail": "hole lines don't match the scorecard (#16 116 vs 204)",
   "checked": "2026-12-05"
  },
+ "ozaukee-country-club": {
+  "name": "Ozaukee Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "packsaddle-ridge-golf-course": {
   "name": "Packsaddle Ridge Golf Course",
   "state": "va",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "paganica-golf-course": {
+  "name": "Paganica Golf Course",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#12 216 vs 376; #15 539 vs 351; #16 431 vs 130; #3 371 vs 216; #6 343 vs 536; #7 127 vs 435)",
+  "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
+  "checked": "2026-12-08"
  },
  "paint-creek-country-club": {
   "name": "Paint Creek Country Club",
@@ -27838,6 +28960,13 @@
   "name": "Parkview Golf Course",
   "state": "il",
   "map": true,
+  "checked": "2026-12-08"
+ },
+ "parkway-golf-course": {
+  "name": "Parkway Golf Course",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#2 291 vs 185; #3 129 vs 389; #4 543 vs 216; #6 206 vs 384; #12 132 vs 371; #13 230 vs 413; #14 313 vs 160; #16 123 vs 454; #17 493 vs 205)",
   "checked": "2026-12-08"
  },
  "parto-s-big-on-golf": {
@@ -28241,6 +29370,12 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "peninsula-state-park-golf-course": {
+  "name": "Peninsula State Park Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "penn-oaks-country-club": {
   "name": "Penn Oaks Country Club",
   "state": "pa",
@@ -28390,6 +29525,12 @@
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "petrifying-springs-golf-course": {
+  "name": "Petrifying Springs Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "pfau-indiana-university-golf-course": {
   "name": "Pfau Indiana University Golf Course",
@@ -28627,6 +29768,13 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "pine-acres-golf-course": {
+  "name": "Pine Acres Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "pine-barrens": {
   "name": "Pine Barrens",
@@ -29000,6 +30148,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-03"
  },
+ "pine-valley-golf-course-marathon": {
+  "name": "Pine Valley Golf Course",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#2 295 vs 172; #6 180 vs 334; #7 383 vs 164; #9 167 vs 407)",
+  "checked": "2026-12-08"
+ },
  "pine-view-golf-course": {
   "name": "Pine View Golf Course",
   "state": "mi",
@@ -29204,6 +30359,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "pines-course": {
+  "name": "Pines Course",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#1 161 vs 373; #3 362 vs 225; #8 499 vs 135; #9 152 vs 442; #11 403 vs 147; #12 505 vs 159; #14 485 vs 162; #17 158 vs 260; #13 188 vs 361)",
+  "checked": "2026-12-08"
+ },
  "pines-crossing-golf-course": {
   "name": "Pines Crossing Golf Course",
   "state": "al",
@@ -29257,6 +30419,20 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "pinewood-country-club-harshaw": {
+  "name": "Pinewood Country Club",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
+ "pinewood-golf-course": {
+  "name": "Pinewood Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "piney-apple-golf-course": {
   "name": "Piney Apple Golf Course",
   "state": "pa",
@@ -29303,6 +30479,13 @@
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "pioneer-pointe": {
+  "name": "Pioneer Pointe",
+  "state": "wi",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
  },
  "pipestem-state-park-resort-eighteen-hole-regulation-course": {
   "name": "Pipestem State Park Resort (Eighteen Hole Regulation Course)",
@@ -29453,6 +30636,13 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "platteville-golf-and-country-club": {
+  "name": "Platteville Golf and Country Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "pleasant-hill-golf-club": {
   "name": "Pleasant Hill Golf Club",
   "state": "wv",
@@ -29559,6 +30749,13 @@
   "state": "oh",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "pleasant-view-golf-course": {
+  "name": "Pleasant View Golf Course",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "plum-brook-country-club": {
   "name": "Plum Brook Country Club",
@@ -29839,6 +31036,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "poplar-golf-course": {
+  "name": "Poplar Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "poplar-grove-golf-club": {
   "name": "Poplar Grove Golf Club",
   "state": "va",
@@ -29910,6 +31114,13 @@
   "detail": "hole lines don't match the scorecard (#3 142 vs 398; #5 368 vs 179; #8 352 vs 181; #12 367 vs 163; #14 174 vs 397; #17 175 vs 377; #18 342 vs 552)",
   "hint": "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it).",
   "checked": "2026-12-05"
+ },
+ "portage-golf-club": {
+  "name": "Portage Golf Club",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#2 80 vs 520; #3 148 vs 403; #4 368 vs 134; #6 124 vs 409; #14 310 vs 115; #18 264 vs 500; #16 128 vs 350; #15 363 vs 173; #13 455 vs 284; #10 188 vs 372; #8 453 vs 191; #7 304 vs 543)",
+  "checked": "2026-12-08"
  },
  "portage-hills-country-club": {
   "name": "Portage Hills Country Club",
@@ -30052,6 +31263,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "prairie-pines-golf-course": {
+  "name": "Prairie Pines Golf Course",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#8 194 vs 389; #6 164 vs 460; #2 402 vs 181)",
+  "checked": "2026-12-08"
+ },
  "prairie-view-golf-club": {
   "name": "Prairie View Golf Club",
   "state": "oh",
@@ -30078,6 +31296,12 @@
   "map": true,
   "checked": "2026-12-08"
  },
+ "prairie-woods-golf-course": {
+  "name": "Prairie Woods Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "preakness-valley-golf-course-east": {
   "name": "Preakness Valley Golf Course East",
   "state": "nj",
@@ -30090,6 +31314,13 @@
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#4 205 vs 384; #6 473 vs 166; #7 308 vs 528; #8 358 vs 178; #9 135 vs 372; #10 141 vs 376; #13 335 vs 190)",
   "checked": "2026-12-04"
+ },
+ "prentice-pines-golf-course": {
+  "name": "Prentice Pines Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "presidents-golf-course": {
   "name": "Presidents Golf Course",
@@ -30182,6 +31413,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "princeton-valley-golf-course": {
+  "name": "Princeton Valley Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "proctor-pittsford-country-club": {
   "name": "Proctor Pittsford Country Club",
   "state": "vt",
@@ -30245,6 +31482,13 @@
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#11 585 vs 338)",
   "checked": "2026-12-05"
+ },
+ "pumpkin-hollow-driving-range": {
+  "name": "Pumpkin Hollow Driving Range",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "pumpkin-vine-golf-course": {
   "name": "Pumpkin Vine Golf Course",
@@ -30662,6 +31906,12 @@
   "state": "ct",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "racine-country-club": {
+  "name": "Racine Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "rackham-golf-course": {
   "name": "Rackham Golf Course",
@@ -31305,6 +32555,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "ridgeway-country-club-neenah": {
+  "name": "Ridgeway Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "ridgewood-country-club": {
   "name": "Ridgewood Country Club",
   "state": "ct",
@@ -31426,6 +32682,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "river-club-of-mequon": {
+  "name": "River Club of Mequon",
+  "state": "wi",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
+  "checked": "2026-12-08"
+ },
  "river-club-suwanee": {
   "name": "River Club",
   "state": "ga",
@@ -31483,6 +32746,13 @@
   "state": "sc",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "river-island-golf-course": {
+  "name": "River Island Golf Course",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "river-isles-golf-course": {
   "name": "River Isles Golf Course",
@@ -31569,6 +32839,13 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "river-run-golf-course": {
+  "name": "River Run Golf Course",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#5 334 vs 554; #7 581 vs 384; #13 171 vs 369; #14 471 vs 207; #15 178 vs 614; #16 459 vs 165)",
+  "checked": "2026-12-08"
+ },
  "river-run-golf-links": {
   "name": "River Run Golf Links",
   "state": "fl",
@@ -31642,6 +32919,12 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "riverdale-country-club": {
+  "name": "Riverdale Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "riverfront-golf-club": {
   "name": "Riverfront Golf Club",
   "state": "va",
@@ -31662,6 +32945,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "rivermoor-golf-club": {
+  "name": "Rivermoor Golf Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "riverpines-golf-course": {
   "name": "Riverpines Golf Course",
   "state": "ga",
@@ -31675,6 +32965,13 @@
   "reason": "more than one line per hole",
   "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
   "checked": "2026-12-05"
+ },
+ "rivers-bend-golf-club": {
+  "name": "Rivers Bend Golf Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "rivers-edge-golf-club": {
   "name": "Rivers Edge Golf Club",
@@ -31739,6 +33036,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "riverside-golf-course-janesville": {
+  "name": "Riverside Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "riverside-golf-course-north-course": {
   "name": "Riverside Golf Course North Course",
   "state": "il",
@@ -31752,6 +33056,13 @@
   "reason": "more than one line per hole",
   "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
   "checked": "2026-12-03"
+ },
+ "riverside-golf-recreation": {
+  "name": "Riverside Golf & Recreation",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "riverside-the-links-course": {
   "name": "Riverside (The Links Course)",
@@ -31777,6 +33088,13 @@
   "reason": "some holes missing",
   "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
   "checked": "2026-12-04"
+ },
+ "riverview-golf-course-antigo": {
+  "name": "Riverview Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "riverview-golf-course-newton-falls": {
   "name": "Riverview Golf Course",
@@ -32287,6 +33605,13 @@
   "map": true,
   "checked": "2026-12-03"
  },
+ "rolling-greens-golf-course-durand": {
+  "name": "Rolling Greens Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "rolling-hills": {
   "name": "Rolling Hills",
   "state": "mi",
@@ -32367,6 +33692,13 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "rolling-meadows-golf-course-fond-du-lac": {
+  "name": "Rolling Meadows Golf Course",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#5 162 vs 412; #8 344 vs 169; #11 134 vs 520; #15 168 vs 367; #17 479 vs 225)",
+  "checked": "2026-12-08"
  },
  "rolling-meadows-golf-course-gosport": {
   "name": "Rolling Meadows Golf Course",
@@ -32675,6 +34007,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "royal-saint-patrick-s-golf-links": {
+  "name": "Royal Saint Patrick's Golf Links",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "royal-st-augustine-golf-and-country-club": {
   "name": "Royal St Augustine Golf And Country Club",
   "state": "fl",
@@ -32855,6 +34193,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "saddle-ridge": {
+  "name": "Saddle Ridge",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "saddlebrook-golf-club": {
   "name": "SaddleBrook Golf Club",
   "state": "in",
@@ -32967,6 +34312,13 @@
   "state": "mi",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "saint-germain-golf-club": {
+  "name": "Saint Germain Golf Club",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#5 384 vs 135; #6 164 vs 341; #7 378 vs 191; #9 357 vs 583; #10 451 vs 292; #12 585 vs 385)",
+  "checked": "2026-12-08"
  },
  "saint-ignace-golf-country-club": {
   "name": "Saint Ignace Golf & Country Club",
@@ -33484,6 +34836,13 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "savannah-oaks-golf-club": {
+  "name": "Savannah Oaks Golf Club",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "sawgrass-country-club-east-south": {
   "name": "Sawgrass Country Club East South",
@@ -34265,6 +35624,12 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "shawano-lake-golf-course": {
+  "name": "Shawano Lake Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "shawnee-country-club": {
   "name": "Shawnee Country Club",
   "state": "ny",
@@ -34598,6 +35963,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "short-course": {
+  "name": "Short Course",
+  "state": "wi",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 7, 8, 9",
+  "checked": "2026-12-08"
+ },
  "short-hills-country-club": {
   "name": "Short Hills Country Club",
   "state": "il",
@@ -34753,6 +36125,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "silver-spring-golf-club": {
+  "name": "Silver Spring Golf Club",
+  "state": "wi",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 4, 5, 6, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
+ },
  "silver-wings-golf-course": {
   "name": "Silver Wings Golf Course",
   "state": "al",
@@ -34791,6 +36170,13 @@
   "state": "il",
   "reason": "more than one line per hole",
   "detail": "holes with more than one line: 5",
+  "checked": "2026-12-08"
+ },
+ "siren-national-golf-club": {
+  "name": "Siren National Golf Club",
+  "state": "wi",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 3",
   "checked": "2026-12-08"
  },
  "skaneateles-country-club": {
@@ -34850,6 +36236,13 @@
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "skyline-golf-course": {
+  "name": "Skyline Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "skytop-lodge-poconos-golf-course": {
   "name": "Skytop Lodge Poconos Golf Course",
@@ -35110,6 +36503,12 @@
   "map": true,
   "checked": "2026-12-01"
  },
+ "songbird-hills-golf-club": {
+  "name": "Songbird Hills Golf Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "sonnys-par-3-and-driving-range": {
   "name": "Sonnys Par 3 And Driving Range",
   "state": "me",
@@ -35230,6 +36629,13 @@
   "reason": "more than one line per hole",
   "detail": "holes with more than one line: 11",
   "checked": "2026-12-04"
+ },
+ "south-hills-golf-country-club": {
+  "name": "South Hills Golf & Country Club",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#18 255 vs 496; #13 372 vs 170; #12 255 vs 578; #10 179 vs 482; #6 176 vs 353; #4 163 vs 449; #3 526 vs 207)",
+  "checked": "2026-12-08"
  },
  "south-portland-municipal-golf-course": {
   "name": "South Portland Municipal Golf Course",
@@ -35552,6 +36958,12 @@
   "map": true,
   "checked": "2026-12-01"
  },
+ "spooner-golf-club": {
+  "name": "Spooner Golf Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "spotswood-country-club": {
   "name": "Spotswood Country Club",
   "state": "va",
@@ -35593,6 +37005,20 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-01"
+ },
+ "spring-green-municipal-golf-course": {
+  "name": "Spring Green Municipal Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
+ "spring-hill-golf-club": {
+  "name": "Spring Hill Golf Club",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "spring-hills-golf-club": {
   "name": "Spring Hills Golf Club",
@@ -35684,6 +37110,13 @@
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "spring-valley-golf-course-spring-valley": {
+  "name": "Spring Valley Golf Course",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#1 275 vs 521; #2 410 vs 172; #5 121 vs 272)",
+  "checked": "2026-12-08"
  },
  "springbrook-golf-club": {
   "name": "Springbrook Golf Club",
@@ -36175,6 +37608,12 @@
   "detail": "holes without a line: 6",
   "checked": "2026-12-05"
  },
+ "stevens-point-country-club": {
+  "name": "Stevens Point Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "stillmeadow-country-club": {
   "name": "Stillmeadow Country Club",
   "state": "oh",
@@ -36375,6 +37814,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-03"
  },
+ "stonehedge-golf-course-egg-harbor": {
+  "name": "Stonehedge Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "stonehedge-north": {
   "name": "Stonehedge North",
   "state": "mi",
@@ -36558,6 +38004,13 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-01"
+ },
+ "stoughton-country-club": {
+  "name": "Stoughton Country Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "stow-acres-country-club-stow-north-course": {
   "name": "Stow Acres Country Club (Stow North Course)",
@@ -37006,6 +38459,13 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "sunset-par-3": {
+  "name": "Sunset Par 3",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "sunset-ridge-country-club": {
   "name": "Sunset Ridge Country Club",
   "state": "il",
@@ -37038,6 +38498,13 @@
   "state": "nj",
   "map": true,
   "checked": "2026-12-01"
+ },
+ "sunset-view-golf-course": {
+  "name": "Sunset View Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "suntree-country-club": {
   "name": "Suntree Country Club",
@@ -37243,6 +38710,13 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "tagalong-golf-resort": {
+  "name": "Tagalong Golf & Resort",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "talamore-golf-resort": {
   "name": "Talamore Golf Resort",
   "state": "nc",
@@ -37396,6 +38870,12 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "tanglewood-greens": {
+  "name": "Tanglewood Greens",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "tanglewood-manor-golf-club": {
   "name": "Tanglewood Manor Golf Club",
@@ -37654,6 +39134,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "thal-acres-golf-course": {
+  "name": "Thal Acres Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "thatcher-golf-course": {
   "name": "Thatcher Golf Course",
   "state": "in",
@@ -37749,6 +39236,12 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "the-bog": {
+  "name": "The Bog",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "the-bourne": {
   "name": "The Bourne",
   "state": "il",
@@ -37787,6 +39280,13 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "the-bull-at-pinehurst-farms": {
+  "name": "The Bull at Pinehurst Farms",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#3 119 vs 216; #7 205 vs 321; #12 141 vs 236; #15 98 vs 180; #16 269 vs 425; #17 365 vs 572)",
+  "checked": "2026-12-08"
  },
  "the-cannon-club": {
   "name": "The Cannon Club",
@@ -37858,6 +39358,18 @@
   "reason": "more than one line per hole",
   "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
   "checked": "2026-12-05"
+ },
+ "the-club-at-lac-la-belle": {
+  "name": "The Club at Lac La Belle",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
+ "the-club-at-strawberry-creek": {
+  "name": "The Club at Strawberry Creek",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "the-club-at-tartan-fields": {
   "name": "The Club at Tartan Fields",
@@ -38188,6 +39700,13 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "the-four-seasons-island-resort": {
+  "name": "The Four Seasons Island Resort",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "the-fox-golf-club": {
   "name": "The Fox Golf Club",
   "state": "mi",
@@ -38220,11 +39739,24 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-08"
  },
+ "the-glen-golf-park": {
+  "name": "The Glen Golf Park",
+  "state": "wi",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
+ },
  "the-glen-traditions-course": {
   "name": "The Glen (Traditions Course)",
   "state": "ny",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "the-golf-club-at-cedar-creek": {
+  "name": "The Golf Club at Cedar Creek",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "the-golf-club-at-eagle-pointe": {
   "name": "The Golf Club at Eagle Pointe",
@@ -38299,6 +39831,13 @@
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "the-golf-course-at-branch-river": {
+  "name": "The Golf Course at Branch River",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "the-golf-preserve": {
   "name": "The Golf Preserve",
@@ -38518,6 +40057,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "the-lakes": {
+  "name": "The Lakes",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#3 184 vs 406; #9 576 vs 218; #12 542 vs 174; #13 241 vs 397; #14 436 vs 189; #16 162 vs 400)",
+  "checked": "2026-12-08"
+ },
  "the-lakes-country-club": {
   "name": "The Lakes Country Club",
   "state": "nc",
@@ -38644,6 +40190,26 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "the-legend-at-bergamont": {
+  "name": "The Legend at Bergamont",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
+ "the-legend-at-bristlecone": {
+  "name": "The Legend at Bristlecone",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
+ "the-legend-at-merrill-hills": {
+  "name": "The Legend at Merrill Hills",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#2 548 vs 350; #4 498 vs 181; #5 208 vs 402; #15 386 vs 190; #16 143 vs 442)",
+  "checked": "2026-12-08"
  },
  "the-legend-golf-course": {
   "name": "The Legend Golf Course",
@@ -38790,6 +40356,12 @@
   "reason": "some holes missing",
   "detail": "holes without a line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11",
   "checked": "2026-12-05"
+ },
+ "the-national": {
+  "name": "The National",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "the-neuse-golf-club": {
   "name": "The Neuse Golf Club",
@@ -39128,6 +40700,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
  },
+ "the-ridges-golf-course": {
+  "name": "The Ridges Golf Course",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#3 348 vs 187; #5 204 vs 376; #6 286 vs 149; #8 150 vs 522)",
+  "checked": "2026-12-08"
+ },
  "the-ritz-carlton-golf-club-orlando-grande-lakes": {
   "name": "The Ritz Carlton Golf Club Orlando Grande Lakes",
   "state": "fl",
@@ -39147,6 +40726,13 @@
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#2 404 vs 192; #4 168 vs 541; #5 364 vs 159; #7 530 vs 210; #9 136 vs 523; #11 222 vs 399; #14 145 vs 369; #16 332 vs 165; #18 505 vs 145)",
   "checked": "2026-12-05"
+ },
+ "the-rock-golf-club": {
+  "name": "The Rock Golf Club",
+  "state": "wi",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
  },
  "the-rock-golf-course": {
   "name": "The Rock Golf Course",
@@ -39334,6 +40920,12 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "the-valley-golf-course": {
+  "name": "The Valley Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "the-villages-executive-golf-trail-amberwood-course": {
   "name": "The Villages Executive Golf Trail (Amberwood Course)",
@@ -39946,6 +41538,19 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "timber-ridge-golf-club-minocqua": {
+  "name": "Timber Ridge Golf Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
+ "timber-terrace-golf-course": {
+  "name": "Timber Terrace Golf Course",
+  "state": "wi",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
+ },
  "timber-trace-golf-club": {
   "name": "Timber Trace Golf Club",
   "state": "mi",
@@ -40262,11 +41867,32 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "tpc-twin-cities": {
+  "name": "TPC Twin Cities",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "tpc-wakefield-plantation": {
   "name": "Tpc Wakefield Plantation",
   "state": "nc",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "tpc-wisconsin": {
+  "name": "Tpc Wisconsin",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
+ "tpc-wisconsin-madison": {
+  "name": "TPC Wisconsin",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "traces-golf-club-the-woodlands-creekside-course": {
   "name": "Traces Golf Club The (Woodlands Creekside Course)",
@@ -40306,6 +41932,25 @@
   "state": "in",
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
+ "trapp-river-golf-course": {
+  "name": "Trapp River Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
+ "trappers-turn-golf-club": {
+  "name": "Trappers Turn Golf Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
+ "traveler-s-country-club": {
+  "name": "Traveler's Country Club",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-08"
  },
  "traverse-city-golf-and-country-club": {
@@ -40451,6 +42096,12 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "troy-burne-golf-club": {
+  "name": "Troy Burne Golf Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "true-blue-golf-club": {
   "name": "True Blue Golf Club",
   "state": "sc",
@@ -40577,6 +42228,12 @@
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#13 129 vs 218)",
   "checked": "2026-12-04"
+ },
+ "tuckaway-country-club": {
+  "name": "Tuckaway Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "tug-valley-country-club": {
   "name": "Tug Valley Country Club",
@@ -40792,6 +42449,12 @@
   "map": true,
   "checked": "2026-12-08"
  },
+ "turtleback": {
+  "name": "Turtleback",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "tuscarora-golf-club": {
   "name": "Tuscarora Golf Club",
   "state": "ny",
@@ -40899,6 +42562,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-03"
  },
+ "twin-lakes-country-club": {
+  "name": "Twin Lakes Country Club",
+  "state": "wi",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 3, 4, 5, 6, 7, 8, 9",
+  "checked": "2026-12-08"
+ },
  "twin-lakes-golf-club": {
   "name": "Twin Lakes Golf Club",
   "state": "in",
@@ -40956,6 +42626,13 @@
  "twin-lakes-village-golf-course": {
   "name": "Twin Lakes Village Golf Course",
   "state": "il",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
+ "twin-oaks-country-club": {
+  "name": "Twin Oaks Country Club",
+  "state": "wi",
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-08"
@@ -41038,6 +42715,12 @@
   "state": "wv",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "two-oaks-north-golf-club": {
+  "name": "Two Oaks North Golf Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "two-rivers-country-club": {
   "name": "Two Rivers Country Club",
@@ -41532,6 +43215,13 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "verona-meadows": {
+  "name": "Verona Meadows",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "vesper-country-club": {
   "name": "Vesper Country Club",
   "state": "ma",
@@ -41618,6 +43308,13 @@
   "map": true,
   "checked": "2026-12-05"
  },
+ "viking-golf-course": {
+  "name": "Viking Golf Course",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#1 365 vs 153; #2 167 vs 279; #3 317 vs 105; #4 341 vs 115; #5 490 vs 152; #6 133 vs 261; #7 498 vs 179; #9 357 vs 139)",
+  "checked": "2026-12-08"
+ },
  "villa-olivia-country-club": {
   "name": "Villa Olivia Country Club",
   "state": "il",
@@ -41656,6 +43353,13 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-04"
+ },
+ "village-green-golf-course-green-bay": {
+  "name": "Village Green Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "village-green-golf-course-north-kingsville": {
   "name": "Village Green Golf Course",
@@ -41933,6 +43637,13 @@
   "map": true,
   "checked": "2026-12-03"
  },
+ "walsh-golf-center": {
+  "name": "Walsh Golf Center",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "waltz-golf-farm": {
   "name": "Waltz Golf Farm",
   "state": "pa",
@@ -41958,12 +43669,25 @@
   "map": true,
   "checked": "2026-11-30"
  },
+ "wanaki-golf-course": {
+  "name": "Wanaki Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "wanango-country-club": {
   "name": "Wanango Country Club",
   "state": "pa",
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#13 110 vs 175)",
   "checked": "2026-12-04"
+ },
+ "wander-springs-golf-course": {
+  "name": "Wander Springs Golf Course",
+  "state": "wi",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
+  "checked": "2026-12-08"
  },
  "wannamoisett-country-club": {
   "name": "Wannamoisett Country Club",
@@ -41988,6 +43712,13 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "warnimont-park-golf-course": {
+  "name": "Warnimont Park Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "warren-valley-golf-course": {
   "name": "Warren Valley Golf Course",
@@ -42043,6 +43774,13 @@
   "detail": "hole lines don't match the scorecard (#1 376 vs 220; #3 461 vs 305; #8 204 vs 381)",
   "checked": "2026-12-08"
  },
+ "washington-county-golf-course": {
+  "name": "Washington County Golf Course",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#6 185 vs 499; #4 181 vs 406; #3 529 vs 167; #14 194 vs 428; #8 327 vs 519; #11 351 vs 152; #9 453 vs 201)",
+  "checked": "2026-12-08"
+ },
  "washington-golf-country-club": {
   "name": "Washington Golf Country Club",
   "state": "va",
@@ -42054,6 +43792,12 @@
   "state": "oh",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "washington-park-municipal-golf-course": {
+  "name": "Washington Park Municipal Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "washington-township-municipal-golf-course": {
   "name": "Washington Township Municipal Golf Course",
@@ -42122,6 +43866,12 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "watertown-coutry-club": {
+  "name": "Watertown Coutry Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "watertown-golf-club": {
   "name": "Watertown Golf Club",
   "state": "ct",
@@ -42166,6 +43916,27 @@
   "reason": "some holes missing",
   "detail": "holes without a line: 1",
   "checked": "2026-12-03"
+ },
+ "wausau-country-club": {
+  "name": "Wausau Country Club",
+  "state": "wi",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
+ },
+ "wausaukee-club": {
+  "name": "Wausaukee Club",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
+ "waushara-country-club": {
+  "name": "Waushara Country Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "waverly-oaks-golf-club": {
   "name": "Waverly Oaks Golf Club",
@@ -42261,6 +44032,13 @@
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "wedgewood": {
+  "name": "Wedgewood",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "wedgewood-golf-club-maple-course": {
   "name": "Wedgewood Golf Club Maple Course",
@@ -42458,6 +44236,20 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-03"
+ },
+ "west-bend-country-club": {
+  "name": "West Bend Country Club",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
+ "west-bend-lakes": {
+  "name": "West Bend Lakes",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "west-bolton-golf-club": {
   "name": "West Bolton Golf Club",
@@ -42706,6 +44498,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "westhaven-golf-club-oshkosh": {
+  "name": "Westhaven Golf Club",
+  "state": "wi",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 5",
+  "checked": "2026-12-08"
+ },
  "westminster-country-club": {
   "name": "Westminster Country Club",
   "state": "ma",
@@ -42717,6 +44516,12 @@
   "state": "md",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "westmoor-country-club": {
+  "name": "Westmoor Country Club",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "westmoreland-country-club": {
   "name": "Westmoreland Country Club",
@@ -42761,6 +44566,13 @@
   "reason": "more than one line per hole",
   "detail": "holes with more than one line: 1",
   "checked": "2026-12-05"
+ },
+ "westridge-golf-club": {
+  "name": "Westridge Golf Club",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "westview-golf-course": {
   "name": "Westview Golf Course",
@@ -42945,6 +44757,12 @@
   "map": true,
   "checked": "2026-12-01"
  },
+ "whispering-pines-golf-course-cadott": {
+  "name": "Whispering Pines Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "whispering-pines-golf-course-myrtle-beach": {
   "name": "Whispering Pines Golf Course",
   "state": "sc",
@@ -42957,6 +44775,13 @@
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "whispering-springs-golf-club": {
+  "name": "Whispering Springs Golf Club",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "whispering-willows-golf-course": {
   "name": "Whispering Willows Golf Course",
@@ -42977,6 +44802,13 @@
   "state": "pa",
   "map": true,
   "checked": "2026-12-01"
+ },
+ "whistling-straits": {
+  "name": "Whistling Straits",
+  "state": "wi",
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
  },
  "white-beeches-golf-country-club": {
   "name": "White Beeches Golf Country Club",
@@ -43055,6 +44887,13 @@
   "state": "il",
   "reason": "lines disagree with the card",
   "detail": "hole lines don't match the scorecard (#17 503 vs 185; #16 213 vs 450; #14 528 vs 202; #12 176 vs 466; #6 576 vs 227; #5 196 vs 414)",
+  "checked": "2026-12-08"
+ },
+ "white-eagle-golf-club-hudson": {
+  "name": "White Eagle Golf Club",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#2 239 vs 433; #3 104 vs 166; #5 106 vs 225; #10 116 vs 218; #13 89 vs 185)",
   "checked": "2026-12-08"
  },
  "white-heron-golf-club": {
@@ -43199,6 +45038,13 @@
   "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
   "checked": "2026-12-05"
  },
+ "whitehall-public-golf-course": {
+  "name": "Whitehall Public Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "whitehaven-the-links-course": {
   "name": "Whitehaven (The Links Course)",
   "state": "tn",
@@ -43257,6 +45103,13 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "whitnall-park-golf-course": {
+  "name": "Whitnall Park Golf Course",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#10 233 vs 370)",
+  "checked": "2026-12-08"
  },
  "whitney-farms-chris-bargas-golf-club-course": {
   "name": "Whitney Farms (Chris Bargas Golf Club Course)",
@@ -43344,6 +45197,13 @@
   "state": "de",
   "map": true,
   "checked": "2026-12-04"
+ },
+ "wild-ridge-golf-course": {
+  "name": "Wild Ridge Golf Course",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#4 303 vs 551; #5 385 vs 183; #6 122 vs 462; #11 295 vs 510; #14 533 vs 308)",
+  "checked": "2026-12-08"
  },
  "wild-rock-golf-club-at-the-wilderness": {
   "name": "Wild Rock Golf Club at The Wilderness",
@@ -43551,6 +45411,13 @@
   "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
   "checked": "2026-12-04"
  },
+ "willow-brook-golf-course-whitewater": {
+  "name": "Willow Brook Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "willow-creek-golf-country-club": {
   "name": "Willow Creek Golf Country Club",
   "state": "ny",
@@ -43563,6 +45430,13 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "willow-creek-golf-course-le-mars": {
+  "name": "Willow Creek Golf Course",
+  "state": "wi",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-08"
  },
  "willow-creek-golf-course-stockbridge-township": {
   "name": "Willow Creek Golf Course",
@@ -43885,6 +45759,20 @@
   "state": "oh",
   "map": true,
   "checked": "2026-12-05"
+ },
+ "windwood-of-watertown": {
+  "name": "Windwood of Watertown",
+  "state": "wi",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
+ },
+ "windy-acres-golf-course": {
+  "name": "Windy Acres Golf Course",
+  "state": "wi",
+  "reason": "some holes missing",
+  "detail": "holes without a line: 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "checked": "2026-12-08"
  },
  "windy-hill-golf-course-lakes-course": {
   "name": "Windy Hill Golf Course (Lakes Course)",
@@ -44224,17 +46112,38 @@
   "detail": "hole lines don't match the scorecard (#2 376 vs 245; #5 484 vs 161; #7 476 vs 314)",
   "checked": "2026-12-05"
  },
+ "woodland-golf-course-oak-creek": {
+  "name": "Woodland Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "woodland-hills-golf-club": {
   "name": "Woodland Hills Golf Club",
   "state": "ga",
   "map": true,
   "checked": "2026-12-05"
  },
+ "woodland-ridge-golf-course": {
+  "name": "Woodland Ridge Golf Course",
+  "state": "wi",
+  "reason": "no hole lines in OpenStreetMap",
+  "detail": "no hole lines in OpenStreetMap",
+  "checked": "2026-12-08"
+ },
  "woodlands-club": {
   "name": "Woodlands Club",
   "state": "me",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "woodlands-course": {
+  "name": "Woodlands Course",
+  "state": "wi",
+  "reason": "lines disagree with the card",
+  "detail": "hole lines don't match the scorecard (#1 161 vs 424; #4 307 vs 179; #5 340 vs 538; #8 499 vs 168; #9 152 vs 388; #10 302 vs 494; #12 505 vs 198; #16 303 vs 536; #17 158 vs 397; #13 188 vs 417)",
+  "checked": "2026-12-08"
  },
  "woodlands-golf-course": {
   "name": "Woodlands Golf Course",
@@ -44574,6 +46483,12 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "yahara-hills-golf-course": {
+  "name": "Yahara Hills Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
+ },
  "yalobusha-country-club": {
   "name": "Yalobusha Country Club",
   "state": "ms",
@@ -44619,6 +46534,12 @@
   "reason": "no course outline in OpenStreetMap",
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
+ },
+ "yellowstone-golf-course": {
+  "name": "Yellowstone Golf Course",
+  "state": "wi",
+  "map": true,
+  "checked": "2026-12-08"
  },
  "yinglings-golf-center": {
   "name": "Yinglings Golf Center",

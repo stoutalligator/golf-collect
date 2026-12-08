@@ -58,7 +58,9 @@ for (const state of queue) {
       await downloadExtract(st, { log });
       mark(state, 'extract');
     } catch (e) {
-      log(`Extract download failed for ${state}: ${e.message}; retrying tomorrow.`); stopped = true; process.exitCode = 1; break;
+      // fetch() only says "fetch failed"; the real reason (reset, timeout, DNS) is on e.cause.
+      const cause = e.cause ? ` (${e.cause.code ?? e.cause.message ?? e.cause})` : '';
+      log(`Extract download failed for ${state}: ${e.message}${cause}; retrying tomorrow.`); stopped = true; process.exitCode = 1; break;
     }
   }
   // Courses with a map pass every check (all holes, lengths agree with the card); the rest stay map-less.
