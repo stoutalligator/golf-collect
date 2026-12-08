@@ -1,0 +1,670 @@
+{
+  "generated": "2026-12-08",
+  "state": "MN",
+  "excluded": [
+    {
+      "ogapiId": "b9514a1b-6dd7-42fe-9400-d4d6281dfa6d",
+      "name": "Braemar Golf Course",
+      "city": "Edina",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "a9172900-dbd9-4941-87c8-f2647c31285a",
+      "name": "Ely Golf Club",
+      "city": "Ely",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "56b8eb15-6314-4701-9cca-5358891a2017",
+      "name": "Luverne Country Club",
+      "city": "Magnolia Township",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "4913b7dd-3e6d-4fc5-a4cb-6000d3286172",
+      "name": "Pine Creek Golf Course",
+      "city": "La Crescent",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "name": "Eagle Lake - Eagle Course",
+      "city": "Plymouth",
+      "holes": 9,
+      "reason": "duplicate of eagle-lake-birdie-course (same card and 0.20 mi apart, \"Eagle Lake - Birdie Course\" ≈ \"Eagle Lake - Eagle Course\")"
+    },
+    {
+      "ogapiId": "f42d423a-9d68-4889-b800-60d24e3a2c93",
+      "name": "Bentwood Golf Course",
+      "city": "Climax",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "2840a038-3a8c-476e-a79e-2a147d18bbaf",
+      "name": "Fairways At Howards Barn",
+      "city": "Fifty Lakes",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "62ed0c25-7f18-48da-aeae-c741292401a7",
+      "name": "IBM Disc Golf Course",
+      "city": "Rochester",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "4dbb933d-29f2-4a18-8ddf-7d761df7804a",
+      "name": "Mini Golf",
+      "city": "High Forest Township",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "2b8958ce-ff53-4e41-ad28-ef45502b0a96",
+      "name": "Pheasand Hills Golf Course",
+      "city": "Hammond",
+      "holes": 9,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "01dcf5ec-06c3-4717-8d2d-f5568e73e1d2",
+      "name": "Pokegama Pitch & Putt",
+      "city": "Pokegama Township",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "9744cbea-d8e2-42f6-856a-fe8cea0a33f4",
+      "name": "Prairie Dunes Golf Course",
+      "city": "Goodwin",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "de425e40-ec0d-4787-affc-4cc10c093527",
+      "name": "Putting Green Mini Golf",
+      "city": "New Ulm",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "3484f90c-d44a-4738-8356-fe49cd2fe278",
+      "name": "St. Urho",
+      "city": "Unorganized Thunder Bay District",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "d35799b6-5632-442e-bde6-ee2eddcff978",
+      "name": "Tepetonka Golf Club",
+      "city": "Lake Andrew Township",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "125de2ce-66d0-4b38-a42d-3f9c7c461ca0",
+      "name": "Fulda Town and Country Golf",
+      "city": "Fulda",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "3e7154b4-6716-4364-972b-5b275853fab4",
+      "name": "Pinewood Golf Course",
+      "city": "Elk River",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "8679245c-5876-4cef-9fcd-f3c26a661b05",
+      "name": "Preston Golf and Country Club",
+      "city": "Emerson",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "1de76650-c52b-41f9-a9cb-fe98b3c58b54",
+      "name": "Wells Golf Course",
+      "city": "Wells",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "a03eff64-68bc-4c48-b783-687509d1f44c",
+      "name": "The Loop at Chaska",
+      "city": "Chaska",
+      "holes": 18,
+      "reason": "hole data has 12 holes"
+    },
+    {
+      "ogapiId": "3db283f6-ba55-4696-97f3-d00dd68843d9",
+      "name": "Cragun S Legacy Lehman 18",
+      "city": "West Crow Wing",
+      "holes": 18,
+      "reason": "hole data has 14 holes"
+    },
+    {
+      "ogapiId": "4996209d-8dd2-49bb-8333-d6fc224654a2",
+      "name": "Green Haven Golf Course",
+      "city": "Anoka",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "e40c81f6-4001-4c97-9bd3-fe4abdaeb3ae",
+      "name": "Albany 18 Hole Public Course",
+      "city": "Albany",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "cd829fc4-caed-45b4-ba46-16100fb4dcf2",
+      "name": "Stewartville Golf Club",
+      "city": "Stewartville",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "8a945291-f637-4f92-9080-0eccf2a40017",
+      "name": "Stonebrooke Golf Course",
+      "city": "Shakopee",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "df1c243a-8fa5-462c-9db9-8216aa7fc39e",
+      "name": "Tanner's Brook",
+      "city": "Forest Lake",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "cb9e7b70-f1b7-41b1-9ef7-5f5f55c936f2",
+      "name": "The Oaks Golf Club",
+      "city": "Prior Lake",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "d13a5fe6-deae-455b-9352-3d0fe451f760",
+      "name": "The Quarry",
+      "city": "Aurora",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "1ce6e07f-96f8-4435-ae94-3f55c4dbfc7f",
+      "name": "Fox Hollow Golf Course",
+      "city": "Saint Michael",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "ce2ce168-a8b8-4b81-824a-c72e2a8ad158",
+      "name": "Minniwaska Golf Club",
+      "city": "Long Beach",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "2bc4ebdd-13e8-4e8a-bb3d-c797a2d4febd",
+      "name": "Oak Ridge Country Club",
+      "city": "Hopkins",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "b4da2fdd-6c6d-4d1b-aa42-2bba242d916b",
+      "name": "Pokegama Golf Course",
+      "city": "Grand Rapids",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "7e31db56-b921-40f1-a0ce-d3fce5e609f0",
+      "name": "The Ledgend",
+      "city": "Aurora",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "9b13cf68-61f1-4f5a-8960-da8bee3c0168",
+      "name": "Burl Oaks Golf Club",
+      "city": "Minnetrista",
+      "holes": 18,
+      "reason": "hole data has 24 holes"
+    },
+    {
+      "ogapiId": "9a80de6d-fdfb-425b-8023-97b401262e5b",
+      "name": "Lester Park Golf Course",
+      "city": "Duluth",
+      "holes": 18,
+      "reason": "hole data has 30 holes"
+    },
+    {
+      "ogapiId": "86954ec4-a157-4e7b-923d-f9e808f26643",
+      "name": "St Malo Golf Cabins",
+      "city": "Nisswa",
+      "holes": 18,
+      "reason": "hole data has 6 holes"
+    },
+    {
+      "ogapiId": "5a266dac-1775-4ae6-b3a9-539850afd2f4",
+      "name": "Disc Golf Course",
+      "city": "Rochester",
+      "holes": 18,
+      "reason": "hole data has 8 holes"
+    },
+    {
+      "ogapiId": "0e04b06d-429e-4b48-b85a-51ed8b8a055b",
+      "name": "B's On The  River",
+      "city": "Watertown Township",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "563b059d-31cb-4ecf-be16-ede6631f6844",
+      "name": "Brookside resort",
+      "city": "Two Inlets",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "318a864e-d587-4619-b5ec-86691a76a6ad",
+      "name": "Green Valley Golf Course",
+      "city": "Lake Park",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "24b616fc-a146-487c-a310-98c602d927e1",
+      "name": "Lewiston Golf & Country Club",
+      "city": "Lewiston",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "57f06969-9fad-4004-9d9c-3adea79765b9",
+      "name": "Maple Ridge Golf Course",
+      "city": "Bemidji",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "32a59a30-f5ae-4dd7-acc3-373be4221336",
+      "name": "Northwest Angle Golf Course",
+      "city": "Angle Inlet",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "92337bfc-55ff-4aa8-aadd-2e993fc7c41e",
+      "name": "Stephen Golf Course",
+      "city": "Stephen",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "ec512bbc-1247-474a-905d-f4aee17bab77",
+      "name": "Sundance Golf Banquet Bowl",
+      "city": "Dayton",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "cd786d5c-6cdf-498e-9ba4-26f6d9f064af",
+      "name": "Vermillion Fairways",
+      "city": "Fifty Lakes",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "d500993a-7202-4918-b67b-2f4de39dac24",
+      "name": "Veterans Golf Course",
+      "city": "Merrifield",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "f0421ef3-e703-4519-9f9b-e06666e91f30",
+      "name": "Blooming Prairie Country Club",
+      "city": "Blooming Prairie",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "28ebe10e-b53f-4a32-ba8a-d9a0581852ab",
+      "name": "Pheasant Links",
+      "city": "Emmons",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "3d014cd2-5c57-4718-a084-cc3e74468dad",
+      "name": "Pine Ridge Golf Course",
+      "city": "Sartell",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "5ea6d4aa-60c1-4630-95ba-426689aa747d",
+      "name": "Cottonwood Country Club",
+      "city": "Cottonwood",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "bd858f3b-1535-4676-b775-49d18acbdf12",
+      "name": "Heart of the Valley Golf Club",
+      "city": "Ada",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "79c2b4ea-9d91-4d31-a627-eb152945ceac",
+      "name": "Old Course Sauk Centre",
+      "city": "Sauk Centre",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "ccfed867-507c-4b0f-9105-386be3f7c92e",
+      "name": "Dawson Golf Course",
+      "city": "Dawson",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "94828a65-ed07-462d-8450-2657f28c8e9b",
+      "name": "Grandy Nine Golf & Camp",
+      "city": "Cambridge Township",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "a9597096-caea-45b0-a87d-0432c9513fa0",
+      "name": "Sandstone Area Golf Course",
+      "city": "Sandstone",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "5c11e7f1-281e-434d-8e7a-6b0c0a00421b",
+      "name": "Grand National Golf Course",
+      "city": "Hinckley",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "b6b288a7-32e6-484d-a155-4472a1ff2912",
+      "name": "Long Bow Golf Club",
+      "city": "Walker",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "b668092f-14ab-44b6-96fd-c5d7d97a24e3",
+      "name": "Redwood Falls Golf Club",
+      "city": "Redwood Falls",
+      "holes": 18,
+      "reason": "implausible total par 78"
+    },
+    {
+      "ogapiId": "045a6a39-3a91-4795-8ed4-8cdcfe547d41",
+      "name": "Stones Throw Golf Course",
+      "city": "Milaca Township",
+      "holes": 18,
+      "reason": "implausible total par 78"
+    },
+    {
+      "ogapiId": "e2baa2cf-5db2-45ee-9881-75bddc763336",
+      "name": "Chomonix Golf Course",
+      "city": "Lino Lakes",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "9de6541c-c5ab-4306-be3e-0786693ea01c",
+      "name": "Mount Frontenac Golf Course",
+      "city": "Frontenac",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "80c31144-927b-453d-bf13-403f2c6482aa",
+      "name": "Eagle View Golf Course",
+      "city": "Arago",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "b9db0fba-d592-4ed0-991e-657b2e3fa2c6",
+      "name": "St. Charles Disc Golf Course",
+      "city": "Saint Charles",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "f5d04a47-539a-4ec7-9f34-2bae7d1f0e3b",
+      "name": "Coffee Mill Country Club",
+      "city": "Wabasha",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "e90666a2-e2fe-4e0c-b6d7-c0ad49ed546b",
+      "name": "Bearpath",
+      "city": "Eden Prairie",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "d9e7a9b8-a76a-4c2c-8d9d-a3b76187617b",
+      "name": "Lake City Golf",
+      "city": "Lake City",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "b1a80b83-9ff9-4447-b28f-b80ae3568ed3",
+      "name": "Lakeside Country Club",
+      "city": "Woodville Township",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "56b3b3e8-2b8a-41ee-af9a-232b939dd5f5",
+      "name": "Oak Marsh Golf Course",
+      "city": "Oakdale",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "a64eeb1b-a117-4d10-89b7-212153db8bfd",
+      "name": "Red Wing Golf Club",
+      "city": "Red Wing",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "39e3c8ea-5318-4185-a203-713c8a7a2bb9",
+      "name": "The Crossings At Montevideo",
+      "city": "Montevideo",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "8d8cef4a-2bbb-4f2d-85f5-5a6a9d66d05c",
+      "name": "Legacy Golf Course",
+      "city": "Faribault",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "1ea8d439-ea6e-4ba5-8698-5a449f32e982",
+      "name": "Oakdale Golf Course",
+      "city": "Buffalo Lake",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "1a7c67f1-f1f9-41a1-8122-250f979c1621",
+      "name": "The Bluffs At Coffee Mill",
+      "city": "Wabasha",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "a0456917-c9c6-4428-ade6-1228f233c0f7",
+      "name": "Wapicada Golf Club",
+      "city": "Sank Rapids",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "3dfaee69-8338-4b18-9599-51c9c95408a8",
+      "name": "Forest Ridges Golf Course",
+      "city": null,
+      "holes": 18,
+      "reason": "missing town"
+    },
+    {
+      "ogapiId": "a544677d-111d-4169-a655-4c0b2a2b2f51",
+      "name": "Lake of the Sandhills",
+      "city": null,
+      "holes": 18,
+      "reason": "missing town"
+    },
+    {
+      "ogapiId": "1a4180f7-9a04-4e41-b40b-82c43b7f8b1c",
+      "name": "Birnamwood Golf Course",
+      "city": "Burnsville",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "be895c02-244c-40e5-9d75-a26ad5eddd82",
+      "name": "Cedarholm Golf Course",
+      "city": "Roseville",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "c66ddabb-3679-45c2-bf32-11e77c678357",
+      "name": "Chaska Par 30",
+      "city": "Chaska",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "be0bfd9c-d4b2-4b0e-9616-8ef649ee9864",
+      "name": "Cragun S Legacy Dutch 27 Blue Nine",
+      "city": "East Gull Lake",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "d577e1b7-343f-485f-a4c0-d4b674fc0000",
+      "name": "Hoyt Lakes Municipal Golf Course",
+      "city": "Hoyt Lakes",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "5d68800f-cb0d-435a-a28f-04c0d0ed44e8",
+      "name": "Kyle Memorial Golf Course",
+      "city": "Dominion City",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "a067ff69-78a3-4d55-9ffd-107a4eded22a",
+      "name": "Mendota Heights Par 3 Golf Course",
+      "city": "Mendota Heights",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "8318ec84-17cb-4fb4-8f8a-81655a7b10f2",
+      "name": "The Ponds at Battle Creek",
+      "city": "Maplewood",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "4a331d5b-53b2-47c2-99ad-26e7d628a9d3",
+      "name": "Voyager Village",
+      "city": "New Hope",
+      "holes": 9,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "a7edacc9-822e-4b28-9506-12d68ca14b11",
+      "name": "Mountain Lake Golf Course",
+      "city": "Mountain Lake",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "6f4958de-5a1e-43bb-9ad9-1dc24b42bac6",
+      "name": "Bear Cave Park DISC Golf Course",
+      "city": "Stewartville",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "6782e46d-ff02-4852-8044-c195c9385eaf",
+      "name": "Esquagama Golf Course",
+      "city": "Gilbert",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "01ddaa20-81bb-46d1-9855-afe93d8f0d86",
+      "name": "Forest Hills Golf Course",
+      "city": "Detroit Lakes",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "a0d5b575-0cdf-4a34-b710-0eb7ee5fea30",
+      "name": "Halla Greens",
+      "city": "Chanhassen",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "9ae258f1-a8a6-4d3e-9c6f-b70ba511effe",
+      "name": "River Oaks Golf Club",
+      "city": "Austin",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "32daf941-ef5c-47b2-9243-019a8e72d021",
+      "name": "Hole 1",
+      "city": "Stanton Township",
+      "holes": 9,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "6a483dae-b0e4-4858-bc80-3ac038865d32",
+      "name": "Hole 2",
+      "city": "Stanton Township",
+      "holes": 9,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "8ebff11e-e871-44c2-bbca-f90896b6d351",
+      "name": "Hole 3",
+      "city": "Stanton Township",
+      "holes": 9,
+      "reason": "unknown access type \"Private/Resort\""
+    }
+  ]
+}

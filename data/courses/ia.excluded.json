@@ -1,0 +1,762 @@
+{
+  "generated": "2026-12-08",
+  "state": "IA",
+  "excluded": [
+    {
+      "ogapiId": "0884f697-ac62-47b0-8fc7-ff58064e343d",
+      "name": "Fontenelle Golf Course",
+      "city": "Glenwood",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "1da5d9ac-73ee-439f-895d-6565a56b97cd",
+      "name": "Glynns Creek Golf Course",
+      "city": "Long Grove",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "733ed1c5-d3d3-4386-aea6-dc096fd64c43",
+      "name": "Maquoketa Country Club",
+      "city": "Maquoketa",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "1b05dd2b-f7c6-43ea-b6d7-6e9e1e9a255a",
+      "name": "Woodlyn Hills Golf Course",
+      "city": "Milford",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "3fbb4701-30f6-4d78-ab4a-475fc7c64615",
+      "name": "Anthon Golf Club",
+      "city": "Anthon",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "fdb64a9d-c5e0-45e8-a6b1-175381d26df6",
+      "name": "Pierson Golf Course",
+      "city": "Pierson",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "0d86d44b-31bf-456c-bfbe-ff34cd523e4e",
+      "name": "Sioux Valley Golf Course",
+      "city": "Alton",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "9f521b58-f665-4f9d-8354-6cda20597a8e",
+      "name": "Travis Pointe Country Club",
+      "city": "Ann Arbor",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "e63bdd38-5d54-40a6-8d5a-fd95460357c0",
+      "name": "5 by 80 Golf and Country Club",
+      "city": "Menlo",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "895f7fd0-54e7-4f5e-94c2-6435069ed1c4",
+      "name": "All Vets Golf Course",
+      "city": "Clear Lake",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "155f218f-a4c5-4cd9-839c-5046cd15af21",
+      "name": "Deer Run Golf Course",
+      "city": "Hinton",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "4cf810eb-7d83-4f2c-958a-3427fcc894f9",
+      "name": "Red Dog Run",
+      "city": "Davenport",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "2e34918c-622e-4292-942b-a330dd927268",
+      "name": "Rooling Hills Golf Course",
+      "city": "Hull",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "ffe8ecf0-c73b-4647-b0ad-0a38751bbb57",
+      "name": "Cyclone golf performance center",
+      "city": "Ames",
+      "holes": 18,
+      "reason": "hole data has 12 holes"
+    },
+    {
+      "ogapiId": "a71f2fdc-53c6-41a8-9c3a-ad1d5daad2c3",
+      "name": "Westwood Golf Course (9-hole)",
+      "city": "Council Bluffs",
+      "holes": 18,
+      "reason": "hole data has 13 holes"
+    },
+    {
+      "ogapiId": "dca02c96-ceb8-4d12-ac9f-535837135bbc",
+      "name": "The Inn Golf Course",
+      "city": "Okoboji",
+      "holes": 18,
+      "reason": "hole data has 14 holes"
+    },
+    {
+      "ogapiId": "43ac45c9-27ff-4506-beff-15182785d72e",
+      "name": "Buena Vista University Golf Course at Lake Creek",
+      "city": "Storm Lake",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "c22a9502-34fa-47cf-bb03-dde0f8dec1af",
+      "name": "Willow Creek Golf Course",
+      "city": "West Des Moines",
+      "holes": 18,
+      "reason": "hole data has 30 holes"
+    },
+    {
+      "ogapiId": "def9950d-5d62-4126-ab68-5923d19600a1",
+      "name": "3/30 Golf & Country Club",
+      "city": "Lowden",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "142d7f79-3b08-45fd-9b82-0dc3b02a66d9",
+      "name": "Card Inc. Golf & Country Club",
+      "city": "Clarksville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "2980d446-c7e3-43ad-82e2-c6c64deba2b5",
+      "name": "Cherokee Golf and Country Club",
+      "city": "Cherokee",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "301e8af1-d56c-49dd-a503-8882591ea3d5",
+      "name": "Conrad Golf Course",
+      "city": "Conrad",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "ac68bd53-a85c-4af6-beae-bd8b4de184b6",
+      "name": "Deer Run Golf Course",
+      "city": "Hinton",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "b3974b26-5977-426d-a21a-e1c1150c43b1",
+      "name": "Dyersville Golf and Country Club",
+      "city": "Dyersville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "bb830085-da5f-43e1-befe-8af06ab3253a",
+      "name": "Garner Golf and Country Club",
+      "city": "Garner",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "167d4905-3cf5-4643-90f8-3812a43a5b0d",
+      "name": "Guttenberg Golf and Country Club",
+      "city": "Guttenberg",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "10080a16-1a0f-40b3-bb2a-d45493d3c445",
+      "name": "Hillcrest Country Club of Dallas County",
+      "city": "Adel",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "bd437fa2-8ca9-4baf-9804-e64bebfc6038",
+      "name": "Lakeview Country Club",
+      "city": "Winterset",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "80369f4f-4f22-43d4-be46-14e19809cf1c",
+      "name": "Mapple Hills",
+      "city": "Tripoli",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "ea46a7b9-5da8-4463-bfdf-33c2fcc404d7",
+      "name": "Montezuma Country Club",
+      "city": "Montezuma",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "01a26d1e-c13c-4991-b5c6-755f7a6a5556",
+      "name": "Nishna Valley Golf Course",
+      "city": "Griswold",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "1e3c1a9c-a0b6-465e-9634-cdfe3dcd9f43",
+      "name": "Oakleaf Golf and Country Club",
+      "city": "Reinbeck",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "01e0b27b-f94c-4bea-bc35-b8e00e62d46a",
+      "name": "Rolling Knolls Golf Course",
+      "city": "Dyersville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "ed1592c2-7af4-4858-9126-05ede4cc8768",
+      "name": "Sun Valley Golf Course",
+      "city": "Sioux City",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "4fce9039-8116-4b97-a232-cba785d39b27",
+      "name": "The Oaks Golf Course",
+      "city": "Clinton",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "c7076d94-577d-4b29-8c18-b5df71c939c0",
+      "name": "Tri-Club Golf Club",
+      "city": "Luana",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "472610b7-d678-42bf-a6b5-b64db3c5b855",
+      "name": "Breda Golf Club",
+      "city": "Breda",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "33191959-e10d-4516-9835-63d638deccb3",
+      "name": "La Porte City Golf Club",
+      "city": "La Porte City",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "bc531a83-3c67-4b02-bedb-ae9557d4f4f5",
+      "name": "Lakeshore Golf and Country Club",
+      "city": "Afton",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "aca192ff-c4a5-4e82-8838-aab9a7085ea9",
+      "name": "Schleswig Community Golf Club",
+      "city": "Schleswig",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "598e82f3-155c-4f9b-ab7c-e9957546658d",
+      "name": "Tama Toledo Country Club",
+      "city": "Tama",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "8d5b3b57-aa88-4162-9bac-2d38e57bd088",
+      "name": "3 30 Club",
+      "city": "Lowden",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "9d2ec005-03c5-465e-b845-b5616b190fd1",
+      "name": "Acorn Park Golf Course",
+      "city": "Saint Ansgar",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "ad34381d-c31f-47ab-acc2-0a4910e9f754",
+      "name": "Akron Golf Club",
+      "city": "Akron",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "45b46785-ab84-469e-a683-c429df6202b2",
+      "name": "Crestmoor Golf Club",
+      "city": "Creston",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "9f569da4-e8a5-4d7e-ba2c-d511e2e180b3",
+      "name": "Gateway Recreation Golf Course",
+      "city": "Monroe",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "200381c6-2100-41de-8cab-f3457245ea80",
+      "name": "Gruis Golf Course",
+      "city": "Buffalo Center",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "e215f39e-fd49-478a-9afe-ce0bb67b2717",
+      "name": "Harlan Golf and Country Club",
+      "city": "Harlan",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "934f5aa1-a288-4246-ab0a-0e97be52efe7",
+      "name": "Hickory Grove Golf Course",
+      "city": "Oelwein",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "df527b5b-d74e-48d8-bfb6-af65d8a775ee",
+      "name": "Jesup Golf & Country Club",
+      "city": "Jesup",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "e5072763-d7ab-4ac7-bbfd-60fe21ba17b9",
+      "name": "Monticello Golf Club",
+      "city": "Monticello",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "0d11204b-9c12-4879-af8d-4b42b836f837",
+      "name": "Tara Hills Country Club",
+      "city": "Van Horne",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "173bf720-5d0b-4de3-b5d7-af393eedae4f",
+      "name": "Brookside Golf Club",
+      "city": "Kingsley",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "a85ededd-c19d-4697-838f-21158cfcb082",
+      "name": "Fremont County Golf Course",
+      "city": "Sidney",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "f632b5d5-3add-4740-9a42-311c295fac83",
+      "name": "Quimby Golf Course",
+      "city": "Quimby",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "7e96824f-a352-4a5c-b660-e6843ee79c06",
+      "name": "Silver Springs Golf Club",
+      "city": "Ossian",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "13a85881-f502-4170-9f50-fff06d1cf4ce",
+      "name": "Wildwood Golf Course",
+      "city": "Charles City",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "bf416990-1a93-41b2-9297-fe4fb977d837",
+      "name": "Deerwood Golf Club",
+      "city": "New London",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "1ad55f3b-a723-4091-85a6-0293555090fd",
+      "name": "Hubbard Golf and Recreation Club",
+      "city": "Hubbard",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "cf81a01f-2204-42eb-b63e-b7012f6840f2",
+      "name": "Lone Pine Golf Course",
+      "city": "Colesburg",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "ace438bd-af72-41f7-a76b-ad22fbe580b1",
+      "name": "River Ridge Golf Club",
+      "city": "Independence",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "50e431f6-7efa-44f3-b553-30a40793c100",
+      "name": "Webster City Country Club",
+      "city": "Webster City",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "e08ee233-7c21-4f42-9239-55ecc978ce7d",
+      "name": "West Bend Golf and Country Club",
+      "city": "West Bend",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "7c23fb7c-7e5a-45e7-90ea-1439b8bb43ff",
+      "name": "Hawarden Golf Course",
+      "city": "Hawarden",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "2a3830f6-6cda-44da-8e24-c7e7c453f306",
+      "name": "Hillside Golf Club",
+      "city": "Hutchins",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "c4101345-21a8-4f2e-b809-4a55c3e2c569",
+      "name": "Plum River Golf Course",
+      "city": "Preston",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "4c32572d-e5d1-4424-8e7b-739e2aff8739",
+      "name": "Riceville Country Club",
+      "city": "Riceville",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "404505a4-ab53-4257-b7bd-9598207e1ef3",
+      "name": "Silvercrest Golf Club",
+      "city": "Decorah",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "f89a6e01-5625-414e-aaef-9fddb0199500",
+      "name": "Sloan Golf Course",
+      "city": "Sloan",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "aeebc84b-0c90-4734-bcd1-01922a04a2c7",
+      "name": "Traer Golf Club",
+      "city": "Traer",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "f68c93f5-5756-4b1a-9d64-f19836ff947f",
+      "name": "Laurens Golf and Country Club",
+      "city": "Laurens",
+      "holes": 9,
+      "reason": "implausible total par 44"
+    },
+    {
+      "ogapiId": "2bc15f25-27eb-4893-9742-efb00a4156fd",
+      "name": "Legend Trail Golf Course",
+      "city": "Parkersburg",
+      "holes": 9,
+      "reason": "implausible total par 44"
+    },
+    {
+      "ogapiId": "cf0253ba-a00f-433b-80d1-eaeaaae149fd",
+      "name": "Maple Heights Golf and Country Club",
+      "city": "Elma",
+      "holes": 9,
+      "reason": "implausible total par 44"
+    },
+    {
+      "ogapiId": "80f0b5fd-7a4b-47f1-b691-da46e3093f0b",
+      "name": "Pleasant Valley Sports Club",
+      "city": "Clermont",
+      "holes": 9,
+      "reason": "implausible total par 44"
+    },
+    {
+      "ogapiId": "2096166b-5afb-44a2-823d-e1eb35322171",
+      "name": "Muscatine Municipal Golf Course",
+      "city": "Muscatine",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "4f33f7a2-6e4a-4780-bd0c-4ce3e16caa2d",
+      "name": "Rice Lake Golf and Country Club",
+      "city": "Lake Mills",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "afb5b3b0-b267-4ce2-b3b8-52e71929fea0",
+      "name": "Jones Golf Course",
+      "city": "Cedar Rapids",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "ffa9e0ca-cde1-418f-ae1f-0cf770d00531",
+      "name": "Oakland Acres Golf Club",
+      "city": "Grinnell",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "ee993106-1f47-471f-891d-6bb82041f64e",
+      "name": "Sheaffer Memorial Golf Park",
+      "city": "Fort Madison",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "add4f967-6d47-48a9-b660-9134b54c8b65",
+      "name": "Jester Park Learning and Practice Facility",
+      "city": "Granger",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "68a253fc-5e58-4a4d-9eaf-ff783cfe95f6",
+      "name": "Sioux City Country Club",
+      "city": "Sioux City",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "949061db-cfb6-45a5-be09-2dd42c083f80",
+      "name": "Fox Ridge Golf Course",
+      "city": "Dike",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "37441997-6571-4842-abc3-e51672627bd2",
+      "name": "Highland Park Golf Course",
+      "city": "Mason City",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "b43cb4a2-dd2f-4138-b77a-adc740c973a2",
+      "name": "Oskaloosa Golf",
+      "city": "Oskaloosa",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "994b8226-3a56-4ccd-bd7e-8a0e7599d848",
+      "name": "Prairie Links Golf Course & Event Center",
+      "city": "Waverly",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "a15234da-da13-40e7-b9b4-373b3dda0b99",
+      "name": "Bear Creek Golf Course",
+      "city": "Forest City",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "0a01dfd7-7f07-4499-a8b5-bf0f9a25dd35",
+      "name": "Manchester Golf and Country Club",
+      "city": "Manchester",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "39ec9e69-f140-49ea-8233-ec71c78c3ee6",
+      "name": "Council Bluffs Country Club",
+      "city": "Council Bluffs",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "302ebcc4-6187-44ec-9ab0-636ce828d572",
+      "name": "South Hills Golf Course",
+      "city": "Waterloo",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "c0a1d04b-1a4c-4959-9b12-78fc72f1e07f",
+      "name": "Shady Oaks Golf Course",
+      "city": "Ackworth",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "451f57ee-1ccb-4351-a724-0686128d74a7",
+      "name": "Dunlap Golf Club",
+      "city": "Dunlap",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "e5615b3a-9850-4c8d-87bf-4321a37791b2",
+      "name": "Hidden Acres Golf Course",
+      "city": "Sioux City",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "d9634723-db9b-4eee-9559-c7e63016d159",
+      "name": "Hillcrest Golf and Country Club",
+      "city": "Graettinger",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "415929fb-497c-4e5f-b6a4-07af5e09cab2",
+      "name": "Indian Hills Golf Club",
+      "city": "Spirit Lake",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "f571362b-aecc-4814-8333-06ffa8b62bdb",
+      "name": "Kernoustie Golf Club",
+      "city": "Mount Vernon",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "8eb55e84-b2a6-44cd-adb4-332935dad597",
+      "name": "Rolling Hills Golf Course",
+      "city": "Norwalk",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "815e3465-6668-4d99-bd5d-3a5d2cf4f05b",
+      "name": "Fawn Creek Golf Course",
+      "city": "Anamosa",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "b6806fb5-8d90-40e7-aefa-7a7a4d47d3fb",
+      "name": "Gowrie Municipal Golf Course",
+      "city": "Gowrie",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "27e56801-62e2-4544-b7d0-7b5f0b324f9b",
+      "name": "Grinnell Cow Paddy Golf Club",
+      "city": "Grinnell",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "719d80de-f415-4557-8500-18a46eaed14a",
+      "name": "Hill Golf Course",
+      "city": "Grand Junction",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "90c57bac-1dde-4f96-a5a2-d8306414c045",
+      "name": "Keokuk Country Club",
+      "city": "Keokuk",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "c8ad822d-b20e-4f55-b7a6-66e82d105dcf",
+      "name": "Oak Ridge Golf Course",
+      "city": "Goldfield",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "ff60d6ef-c514-414e-99ff-aaac8a2a04a7",
+      "name": "Pocahontas Golf Club",
+      "city": "Pocahontas",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "32dba50f-c09f-4ff2-9c61-b1e66ca80c85",
+      "name": "Hart Ridge Golf Course",
+      "city": "Manchester",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "046e4751-e493-43c9-8e7b-97fb1415b34a",
+      "name": "Lincoln Valley Golf Course / City of State Center",
+      "city": "state center",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "4cbe61e7-dc23-4680-87f2-4e4b9ce19b41",
+      "name": "Beech Nut Golf Course",
+      "city": "Hudson",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "5837164c-de4a-401f-a648-85b9c9607840",
+      "name": "Lake Panorama National Golf Course",
+      "city": "Panora",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "ogapiId": "26cf61eb-c24e-4d40-8427-5f398d814312",
+      "name": "Panorama West Golf Course",
+      "city": "Panora",
+      "holes": 9,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    }
+  ]
+}
