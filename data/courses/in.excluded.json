@@ -1,0 +1,578 @@
+{
+  "generated": "2026-12-08",
+  "state": "IN",
+  "excluded": [
+    {
+      "ogapiId": "3e82627b-b23c-4269-8fbc-e2fdca73afa0",
+      "name": "Arsenal Island Golf Course",
+      "city": "Rock Island",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "77a19c64-cca6-4859-8695-c206951c3d3e",
+      "name": "Forest Park Golf Course",
+      "city": "Valparaiso",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "762a82cb-272c-45f2-b9c4-7351e0978e29",
+      "name": "Sandy Pines Golf Course",
+      "city": "DeMotte",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "bad5efbe-5fdd-4149-9724-9e1b3efa829b",
+      "name": "Turkey Creek Golf Course",
+      "city": "Merrillville",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "c4b953b0-f5ed-4940-be17-c1f6209a6476",
+      "name": "White Hawk Country Club",
+      "city": "Crown Point",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "name": "The Links at Rising Star Casino Resort",
+      "city": "Rising Sun",
+      "holes": 18,
+      "reason": "duplicate of rising-star-casino-the-links-course (same card and 0.17 mi apart, \"Rising Star Casino (The Links Course)\" ≈ \"The Links at Rising Star Casino Resort\")"
+    },
+    {
+      "name": "Saddlebrook Golf Course",
+      "city": "Indianapolis",
+      "holes": 18,
+      "reason": "duplicate of saddlebrook-golf-club (same card and 0.78 mi apart, \"SaddleBrook Golf Club\" ≈ \"Saddlebrook Golf Course\")"
+    },
+    {
+      "ogapiId": "b7cb7ede-9615-47de-af05-29f7de1a1476",
+      "name": "Bachelor Runn Campground",
+      "city": "Flora",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "14d9ec9f-9ebe-4188-8ad5-514f2ab60a0b",
+      "name": "Disk Golf Course",
+      "city": "Westville",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "4c976935-e023-4500-a7ed-b48fe91afaa9",
+      "name": "Howell Par 3 Golf Course",
+      "city": "Evansville",
+      "holes": 9,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "1f7cad4f-b349-485b-ac86-1ac8a5bed11b",
+      "name": "Point O' Woods",
+      "city": "Oxford",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "5a130442-8640-4ea6-ac7f-5b0c32fd4781",
+      "name": "Walther's Golf Driving Range",
+      "city": "Evansville",
+      "holes": 18,
+      "reason": "hole data has 1 holes"
+    },
+    {
+      "ogapiId": "e32e9724-f12d-4eec-bf8d-1cf2ad82990b",
+      "name": "Studebaker Park",
+      "city": "South Bend",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "1595fa19-c60c-440e-b125-4a1483f32d31",
+      "name": "Sycamore Golf Club",
+      "city": "North Manchester",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "60b34089-d06a-442f-930a-c9974c8ec9e4",
+      "name": "Briar Leaf Golf Club",
+      "city": "La Porte",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "6d1f05c0-4dd7-4a56-bbfd-b241d822d7a3",
+      "name": "Country Oaks Golf Course",
+      "city": "Cannelburg",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "b3b56bf3-3454-4926-83c0-b6a1a0eb9fef",
+      "name": "Hazelden Country Club",
+      "city": "Brook",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "5e860f41-2e40-422f-bf36-e64d5d06cd3a",
+      "name": "High Pointe Golf Course",
+      "city": "Bicknell",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "dd488711-a52b-4360-9ba7-89784e83f821",
+      "name": "Memorial Park Golf Course",
+      "city": "Foley",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "6093811e-7ff4-4658-a06c-dc8c9b91c5d1",
+      "name": "Sarah Shank Golf Course",
+      "city": "Indianapolis",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "5addd6ed-7c9f-43b0-bfd8-15394149c679",
+      "name": "South Shore Golf Club",
+      "city": "Syracuse",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "c77000af-57f9-422e-b1af-921ac0b5dda0",
+      "name": "St. Anne's Golf Course",
+      "city": "North Vernon",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "2e0b453d-572d-49ca-a4e6-8cdcfc03758d",
+      "name": "Stonycreek Golf Club",
+      "city": "Noblesville",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "6407ce25-de6b-4c31-a8df-d3c46322b51f",
+      "name": "Summertree Golf Club",
+      "city": "Crown Point",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "731c7f5b-bb0c-405a-9032-035dd52f40da",
+      "name": "William S. Sahm Park Golf Course",
+      "city": "Indianapolis",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "bd444807-5529-431a-b87b-cd68a7b9bd2c",
+      "name": "Chestnut Hills Golf Club",
+      "city": "Fort Wayne",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "eb0818a2-73a5-4b3b-9a14-9a084f9db89f",
+      "name": "Erskine Golf Course",
+      "city": "South Bend",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "52e15c31-bab6-4348-9b80-9273cc8becc9",
+      "name": "Helfrich Golf Course",
+      "city": "Evansville",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "b3c0b063-daba-435f-97e8-654dc7e08c0c",
+      "name": "Legacy Golf Course 3 Holes Course",
+      "city": "La Porte",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "3159f37f-321a-4b35-b55f-a3d6c0f4bf6f",
+      "name": "Sultan’s Run Golf Club",
+      "city": "Jasper",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "7bd144ed-54f9-40d3-94cf-c188a1fff6ec",
+      "name": "Stonecrest",
+      "city": "Bedford",
+      "holes": 18,
+      "reason": "hole data has 31 holes"
+    },
+    {
+      "ogapiId": "5f3184f0-fd24-439f-ba3a-0998c7859e2a",
+      "name": "McArthur Golf Course",
+      "city": "East Chicago",
+      "holes": 18,
+      "reason": "hole data has 8 holes"
+    },
+    {
+      "ogapiId": "2203339c-e2fc-442a-bcec-e3632d336c9e",
+      "name": "Heartland Resort",
+      "city": "Greenfield",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "f7ba834a-ed58-493f-b042-69b8543b9db6",
+      "name": "Arlington Park Golf Course",
+      "city": "Fort Wayne",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "e829a4a1-90c8-45ef-9763-02ea56ab57e3",
+      "name": "Clifty Creek Golf Course",
+      "city": "Hope",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "bb454e8f-e98b-4aa9-be1e-52d4339b5c44",
+      "name": "Dakota Landing Golf Course",
+      "city": "Indianapolis",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "729b679f-adab-4220-84a3-2952f6f17f4d",
+      "name": "Westwood Golf Course",
+      "city": "Scottsburg",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "3467c0ee-57f7-4c81-81f1-f3c8a10e66d3",
+      "name": "Crooked Lake Golf Club",
+      "city": "Columbia City",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "e8d00252-3fa0-4e8f-b81e-9f43a9083d64",
+      "name": "Seymour Golf Course",
+      "city": "Seymour",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "1f0e9fed-0074-47c2-96be-cb40c80ea791",
+      "name": "Hickory Bend Golf Course",
+      "city": "Zionsville",
+      "holes": 9,
+      "reason": "implausible total par 44"
+    },
+    {
+      "ogapiId": "d3cb5e57-08d0-4cf5-b4d7-fb856b94c8fc",
+      "name": "Valle Vista Golf Course",
+      "city": "Greenwood",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "3b980bc9-068e-440f-8bec-94e8efc002ed",
+      "name": "South Gleason Park Course",
+      "city": "Gary",
+      "holes": 18,
+      "reason": "implausible total par 78"
+    },
+    {
+      "ogapiId": "978e2173-4d94-44f4-a80f-8a0d94ddf48f",
+      "name": "Greenfield Country Club",
+      "city": "Greenfield",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "54c16746-2e29-47ce-a885-edda7f98f6fc",
+      "name": "Hawks Tail Of Greenfield",
+      "city": "Greenfield",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "6a1e88d1-3a86-4b89-8721-5052ab002c31",
+      "name": "Chesapeake Run Golf Club",
+      "city": "North Judson",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "5995b5ed-4076-4333-8f58-ce28fbe0924e",
+      "name": "Fall Creek Golf Club",
+      "city": "Pendleton",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "63844dc0-9d64-4742-a548-4dabfd2b9a7a",
+      "name": "Whispering Pines Golf Course",
+      "city": "Fish Lake",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "21fe7053-53c0-49c0-b53d-03ed95e178dc",
+      "name": "Elks Country Club",
+      "city": "Kendallville",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "30f65622-f945-43d9-9170-e080b85bc3f6",
+      "name": "Grandview Golf Course",
+      "city": "Anderson",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "3fb00602-3d3d-42aa-8a75-a3c749aad3ad",
+      "name": "Hoosier Links Golf Club",
+      "city": "Milan",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "26a6397a-ceb3-4b8d-933b-e0fa94d10e45",
+      "name": "Blackford Golf Club",
+      "city": "Hartford City",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "39aa2791-400d-4173-b111-7c007afc8179",
+      "name": "Meadowbrook Golf Course",
+      "city": "Anderson",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "5758e88f-d43a-4587-b494-aba242dd34fa",
+      "name": "Elk Run Golf Club",
+      "city": "Jeffersonville",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "2dc20a8c-3b5e-4c58-9bb9-e4aab9cdebf0",
+      "name": "Clover Meadows Golf Course",
+      "city": "Cloverdale",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "10532e05-bbd7-4b9c-a6e6-d4cb7a704b59",
+      "name": "Windy Hill Country Club",
+      "city": "Greencastle",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "c60289d1-8305-41f3-b545-da8c91b5359c",
+      "name": "Hidden Valley Golf Course",
+      "city": "Metz",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "9365e1f0-233a-4484-a557-4ce967868a2e",
+      "name": "Prestwick Country Club",
+      "city": "Avon",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "69bc6f24-5db7-4e2f-a110-980784256ce6",
+      "name": "Tameka Woods Golf Course",
+      "city": "Samaria",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "d448b8a0-84a3-44a8-9577-bef0afe68fe1",
+      "name": "The Ravines Golf Course",
+      "city": "West Lafayette",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "544a333d-d55c-4fa4-9d31-08c07fc3b12c",
+      "name": "Tri-County Golf Club",
+      "city": "Sulphur Springs",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "dfd21ea9-4cdb-47c5-9b78-4a15f8dd2480",
+      "name": "Victoria National Golf Club",
+      "city": "Lamar",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "aafb5919-5d89-47be-9d32-cdae4b8b9897",
+      "name": "Logansport Country Club",
+      "city": "Anoka",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "2d5ef4dc-23bb-4709-8653-26888dfa310c",
+      "name": "Winding Branch Golf Course",
+      "city": "Pershing",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "38a85e74-880c-46db-b374-5e1f23cad12d",
+      "name": "Heron Creek Golf Club",
+      "city": "Lagrange",
+      "holes": 18,
+      "reason": "implausible total par 87"
+    },
+    {
+      "ogapiId": "60bbcf2f-6cde-4a17-8303-6d5bf6fb5275",
+      "name": "Crawfordsville Golf Course",
+      "city": "Crawfordsville",
+      "holes": 18,
+      "reason": "implausible total par 88"
+    },
+    {
+      "ogapiId": "54e7c157-244d-427b-b9d9-e10e49da3f6b",
+      "name": "Bowler's Country Club",
+      "city": "South Bend",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "4028e5a3-4fd6-480d-bbc2-5cb77f99032a",
+      "name": "Hartley Hills Country Club",
+      "city": "Hagerstown",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "21fa1c2b-019f-423a-bdb4-4d3095331f83",
+      "name": "Lakes of the Four Seasons Golf Course",
+      "city": "Crown Point",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "cbb14361-b8c2-44f3-a4b0-c01522612f4f",
+      "name": "Legacy Golf Course",
+      "city": "La Porte",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "9a0a07f1-f979-4f29-99e4-dba96832244d",
+      "name": "Oak Knoll Golf Course",
+      "city": "Crown Point",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "d4ccae24-5e77-4c1e-88c9-3b8b5463456f",
+      "name": "Parke County Golf Course",
+      "city": "Rockville",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "31ce6f11-2d7a-43eb-8e2e-3be8427e8388",
+      "name": "Woodstock Club",
+      "city": "Indianapolis",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "50a82ab1-193c-4c1b-8d0d-f2da98033483",
+      "name": "Hollow Acres Golf Center",
+      "city": "Monticello",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "cdc1e19c-33d5-48dc-a3ee-14d408baeb96",
+      "name": "Driving Range",
+      "city": "Fort Wayne",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "e2f4957d-97e2-437c-97fd-7bb51aca81f1",
+      "name": "Horseshoe Bend Golf Course",
+      "city": "Rushville",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "bd6bbb63-d1e5-4726-bd17-e7c08edf6a46",
+      "name": "Mad Anthony III's Short Course",
+      "city": "Fort Wayne",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "dac39c4d-daf0-4d07-800c-b54fa6fd71e1",
+      "name": "River Glen Country Club",
+      "city": "Fishers",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "cbcd6d5c-b43c-40ae-b0a2-f78d370a00f8",
+      "name": "Plymouth Country Club",
+      "city": "Plymouth",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "1452077d-e5dc-4f7e-836c-23151dc97226",
+      "name": "Warren Golf Course",
+      "city": "Notre Dame",
+      "holes": 18,
+      "reason": "unknown access type \"Public/University\""
+    },
+    {
+      "ogapiId": "2e3ba955-1951-4d9c-8065-32c352f36b59",
+      "name": "Brickyard Crossing Golf Course",
+      "city": "Indianapolis",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Public\""
+    },
+    {
+      "ogapiId": "a083d501-c7db-4ed5-96a7-510a3a0517e1",
+      "name": "Holliday Farms",
+      "city": "Zionsville",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "ogapiId": "9795eda1-c80a-4992-b21b-7c6f39872d9e",
+      "name": "Pete Dye Course",
+      "city": "West Baden Springs",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    }
+  ]
+}

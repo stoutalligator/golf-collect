@@ -1,0 +1,1031 @@
+{
+  "generated": "2026-12-08",
+  "state": "IL",
+  "excluded": [
+    {
+      "ogapiId": "6240ee50-8a23-4b74-96f2-ecb794786d0f",
+      "name": "Black Sheep Golf Club",
+      "city": "North Aurora",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "9f76567f-61b9-49a2-ac8b-903faea5b117",
+      "name": "Fyre Lake Golf Club",
+      "city": "Sherrard",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "d7d7fa84-98d6-4d96-831c-8f273f2bd70c",
+      "name": "Gibson Woods Golf Course",
+      "city": "Monmouth",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "71307d0d-1d1f-4ad1-93f0-4a46298a6719",
+      "name": "Glen Ellyn Village Links Golf Course",
+      "city": "Glen Ellyn",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "5656206a-8653-4ff9-8021-2ce187ddb9af",
+      "name": "Heather Ridge Golf Course",
+      "city": "Gurnee",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "0025f00f-c6a4-4b88-9d9b-80989af19af3",
+      "name": "Jackson Park Golf Course",
+      "city": "Chicago",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "4a4479fb-f69b-4602-bc32-f021cd8b07c3",
+      "name": "Legends Golf Course",
+      "city": "Champaign",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "cd668d28-65dc-4dd0-9e0d-b0e0c10e39f3",
+      "name": "Mission Hills Country Club",
+      "city": "Northbrook",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "15c4f040-d47e-40db-88f3-32a11bf9ca21",
+      "name": "Silver Oaks Golf Club",
+      "city": "Braidwood",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "name": "Cantigny Golf",
+      "city": "Wheaton",
+      "holes": 9,
+      "reason": "duplicate of cantigny-golf-youth-links (same card and 0.61 mi apart, \"Cantigny Golf\" ≈ \"Cantigny Golf Youth Links\")"
+    },
+    {
+      "name": "Eaglewood Resort and Spa",
+      "city": "Itasca",
+      "holes": 18,
+      "reason": "duplicate of eaglewood-resort-spa (same card and 0.17 mi apart, \"Eaglewood Resort and Spa\" ≈ \"Eaglewood Resort Spa\")"
+    },
+    {
+      "name": "George W. Dunne National Golf Course",
+      "city": "Oak Forest",
+      "holes": 18,
+      "reason": "duplicate of george-w-dunne-national-driving-range (same card and 0.30 mi apart, \"George W. Dunne National Driving Range\" ≈ \"George W. Dunne National Golf Course\")"
+    },
+    {
+      "name": "Bourne Golf Club",
+      "city": "Danway",
+      "holes": 18,
+      "reason": "duplicate of the-bourne (same card and 0.28 mi apart, \"Bourne Golf Club\" ≈ \"The Bourne\")"
+    },
+    {
+      "ogapiId": "26c61727-036f-4dc7-bc34-3f63fae99551",
+      "name": "Baehmann's Par 3 Course",
+      "city": "Walnut",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "5d0f58c3-6729-458b-9ee4-8526337c2d5d",
+      "name": "Better Shots Driving Range",
+      "city": "Gilberts",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "4286e7df-1d42-4b08-8e18-9417f5ce75fb",
+      "name": "Fox River Resort",
+      "city": "Sheridan",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "eaa876db-4ceb-48d9-a673-397f58097b52",
+      "name": "Lamoine Valley Golf Club",
+      "city": "La Harpe",
+      "holes": 9,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "f991fdae-150d-45ab-9348-ddd46cc440a1",
+      "name": "Mini-Golf",
+      "city": "Tinley Park",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "9afc1179-336e-4868-a5de-1e55bd7a3847",
+      "name": "Miniature Golf",
+      "city": "Elmhurst",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "f5fac157-dda9-47db-bd34-c8d0b1216a5d",
+      "name": "Oakton Driving Range",
+      "city": "Park Ridge",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "98e73f24-3272-4c6b-94b1-e58f2265877a",
+      "name": "Studio59 Golf - Libertyville Golf Course",
+      "city": "Libertyville",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "630f589c-048b-4548-a849-920580bb880e",
+      "name": "Sugar River Greens",
+      "city": "Rockton",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "d5c0cf82-9b7f-478d-86a0-779deb838fcd",
+      "name": "Westwood Golf Course",
+      "city": "Ottawa",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "12534b32-8dc2-49f0-bd6c-bbefe31155a6",
+      "name": "Brook Tree Golf Course",
+      "city": "Owatonna",
+      "holes": 18,
+      "reason": "hole data has 1 holes"
+    },
+    {
+      "ogapiId": "35926d27-9682-4f56-aa32-88a00c40517d",
+      "name": "Golf Academy at Terra Cotta",
+      "city": "Prairie Grove",
+      "holes": 18,
+      "reason": "hole data has 1 holes"
+    },
+    {
+      "ogapiId": "6b45414c-4a8d-4e3e-b330-e1384be762bc",
+      "name": "Lakeview Golf Club",
+      "city": "Loda",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "31cf8f3b-e3cf-4d36-9785-a025921bfd52",
+      "name": "Deer Valley Golf Club",
+      "city": "Deer Grove",
+      "holes": 18,
+      "reason": "hole data has 12 holes"
+    },
+    {
+      "ogapiId": "a6a0916a-c3a9-4994-918c-38c577c4e3b8",
+      "name": "Willowhill Golf Course",
+      "city": "Glenview",
+      "holes": 18,
+      "reason": "hole data has 12 holes"
+    },
+    {
+      "ogapiId": "6ab3c350-e3a1-4822-b794-d44f89ee2826",
+      "name": "The Oaks Golf Course",
+      "city": "Springfield",
+      "holes": 18,
+      "reason": "hole data has 14 holes"
+    },
+    {
+      "ogapiId": "b059b32a-6e6d-42e1-8243-ad440f644d48",
+      "name": "Hilton Chicago/Indian Lakes Resort",
+      "city": "Bloomingdale",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "391f04b3-b5ab-44c4-86dc-cb132fdb19ef",
+      "name": "The Arboretum Club",
+      "city": "Buffalo Grove",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "5ae9c9ee-39e8-4b16-9351-1991e77d0b8e",
+      "name": "Foss Park Golf Course",
+      "city": "North Chicago",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "7a8d17ae-8c20-459a-8da9-d294504cde93",
+      "name": "Fox Lake Country Club",
+      "city": "Fox Lake",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "3435a28f-4475-4005-b57e-d0542e4ff90c",
+      "name": "Highland Florida Golf Club",
+      "city": "Hoffman Estates",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "3af6540f-03a2-43b1-b438-7e001b578cd9",
+      "name": "Highland Woods Golf Course",
+      "city": "Hoffman Estates",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "75f50a64-89f8-4072-8570-db26d8bfc1f7",
+      "name": "Hinsdale Golf Club",
+      "city": "Clarendon Hills",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "581bcf52-d08b-4d53-9d79-85fd53e24846",
+      "name": "Hunter Country Club",
+      "city": "Richmond",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "93f9f883-cdec-40b5-9f8c-7c0ad48da007",
+      "name": "Kewanee Dunes Golf Club",
+      "city": "Kewanee",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "d20853fa-7778-4903-a364-cccd01bb805a",
+      "name": "Meadows Golf Club",
+      "city": "Blue Island",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "da064122-daac-4c1b-ab53-b64f99888f68",
+      "name": "Oak Brook Golf Club",
+      "city": "Edwardsville",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "6d65c119-2379-4f63-bd3a-36fdd8a3f9da",
+      "name": "Oak Brook Golf Course",
+      "city": "Oak Brook",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "84ef3166-e11b-49d9-aa65-a0027eb01478",
+      "name": "Old Elm Club",
+      "city": "Highland Park",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "ec4aeb5c-0728-450e-bb0e-b6a0a4fea85d",
+      "name": "Plum Tree Country Club",
+      "city": "Harvard",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "7b8632f6-a3ff-420c-9ff4-bac0d93991bd",
+      "name": "Salt Creek Golf Club",
+      "city": "Wood Dale",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "d178fe2f-fa3d-4324-bc2d-3d76c1ddf7f9",
+      "name": "Swan Hills Golf Course",
+      "city": "Timberlane",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "4f230f18-06a9-4861-b17c-800052d6ef95",
+      "name": "Swansea Clinton Hills Conservation Park",
+      "city": "Swansea",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "587e4c59-63a2-41fe-b0af-922d119627da",
+      "name": "The Ledges",
+      "city": "Roscoe",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "a96d1035-3bb5-4858-8cf3-14614879acab",
+      "name": "Urbana Country Club",
+      "city": "Urbana",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "c03e8f30-4945-4db0-96f4-127a3d7c6109",
+      "name": "Barlett hills golf club",
+      "city": "bartlett",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "8e4ce360-2e82-4813-a6ea-129666269e33",
+      "name": "Harrison Park Golf Course",
+      "city": "Danville",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "a62513c7-be24-4186-8388-970c976cdd0c",
+      "name": "Hawthorne Ridge Golf Course",
+      "city": "Aledo",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "5cb1cdbb-da12-47b9-90d0-3f2d52b0d767",
+      "name": "River Club",
+      "city": "Elmhurst",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "d42f0957-bd6a-46ff-b928-57cd21652f3d",
+      "name": "Eagles Brooke Golf And Country Club",
+      "city": "Geneva",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "11b8b413-797f-4537-9746-c67943d7429f",
+      "name": "Forest Hills Country Club",
+      "city": "Rockford",
+      "holes": 18,
+      "reason": "hole data has 23 holes"
+    },
+    {
+      "ogapiId": "ea6f04ae-8f1d-47cd-96d4-e0da3e90a9be",
+      "name": "Blackstone Golf Club",
+      "city": "Marengo",
+      "holes": 18,
+      "reason": "hole data has 24 holes"
+    },
+    {
+      "ogapiId": "d4d3f0b4-5d87-4498-8385-5afabab75f9e",
+      "name": "Rolling Hills Golf Course",
+      "city": "Godfrey",
+      "holes": 18,
+      "reason": "hole data has 29 holes"
+    },
+    {
+      "ogapiId": "90697836-d23f-4248-b20a-5bc84d28b1d3",
+      "name": "Saint Andrew's Golf and Country Club",
+      "city": "West Chicago",
+      "holes": 18,
+      "reason": "hole data has 36 holes"
+    },
+    {
+      "ogapiId": "67eab422-1262-4f33-9664-d6855cb636e0",
+      "name": "Saddle Cycle Club",
+      "city": "Chicago",
+      "holes": 18,
+      "reason": "hole data has 4 holes"
+    },
+    {
+      "ogapiId": "a7220987-d09c-430e-8787-c22ea2624f43",
+      "name": "Country View Golf Course",
+      "city": "East Moline",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "2cd4b24b-fec5-4107-9921-989a784fa238",
+      "name": "Cross Creek Golf Course",
+      "city": "Morrison",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "d2dee234-a758-4982-be80-a1e0c43cd2ea",
+      "name": "Geneseo Golf Course",
+      "city": "Geneseo",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "7100686c-d1ae-4b3d-951c-7c239ba027a6",
+      "name": "Greeville Country Club",
+      "city": "Greenville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "15410bf0-b449-4e2e-9f1a-06af09748dfd",
+      "name": "Jefferson Barracks Golf Tee",
+      "city": "Columbia",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "ed56853c-6dd0-4042-8b4c-73bc5c163a9a",
+      "name": "LeRoy Golf Course",
+      "city": "Le Roy",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "f2473ae9-ab5c-4af4-9508-af99da86ef7a",
+      "name": "Oregon Country Club",
+      "city": "Oregon",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "e6ff46e3-7624-45c3-ab05-f51221d40462",
+      "name": "The Eastwood Golf Course & Restaurant",
+      "city": "Streator",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "68150f24-5c19-4a51-95af-55d0ec26c0de",
+      "name": "Timber Lake Club",
+      "city": "Peoria",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "905ecd4e-09b5-4eff-ae62-f743b0c3a72c",
+      "name": "Tri-City Country Club",
+      "city": "Villa Grove",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "45225c0d-9ab5-491d-8ce1-87effa7442ec",
+      "name": "Hickory Creek Golf Course",
+      "city": "Matteson",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "2b95b2b5-3d41-42d4-8022-99bd338cab74",
+      "name": "Northridge Hills",
+      "city": "Jacksonville",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "7056aeea-af72-4aea-b286-7ea358868b90",
+      "name": "Rock Spring Golf Course",
+      "city": "Alton",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "6084c80d-03a2-493a-aa3b-eda0edc3d85b",
+      "name": "Sparta Country Club",
+      "city": "Sparta",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "b0e43fa0-2e57-467c-8874-17e81388b072",
+      "name": "Westlake Country Club",
+      "city": "Jerseyville",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "0240811a-5082-4413-bb1c-496d8c2ea4a7",
+      "name": "Kaufman Golf Course",
+      "city": "Eureka",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "dccc0348-ccaa-4aae-b1ba-5facdb896784",
+      "name": "Chicago Heights Park District Golf Course East",
+      "city": "Chicago Heights",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "3b8f42ce-18ab-4c8a-8b61-1f7b2d008ef3",
+      "name": "North County Country Club",
+      "city": "Red Bud",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "4ac5a236-c560-4d77-843a-4c40a2d8ea06",
+      "name": "Apple Canyon Lake Golf Course",
+      "city": "Apple River",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "9f6ad236-c3fe-4e60-8666-3cbb6f3cfc50",
+      "name": "Lakewood Golf Course",
+      "city": "Bath",
+      "holes": 9,
+      "reason": "implausible total par 44"
+    },
+    {
+      "ogapiId": "0b4bc87a-6145-4088-af26-7e993217c2e8",
+      "name": "Nashville Golf Course",
+      "city": "Nashville",
+      "holes": 9,
+      "reason": "implausible total par 44"
+    },
+    {
+      "ogapiId": "75c85460-f5d9-47be-91cb-45e94bf65348",
+      "name": "Aspen Ridge Golf Course",
+      "city": "Bradley",
+      "holes": 18,
+      "reason": "implausible total par 78"
+    },
+    {
+      "ogapiId": "df61fa73-5046-494a-89f9-b80ff451f143",
+      "name": "Arlington Greens Golf Course",
+      "city": "Granite City",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "ad402b5b-39f3-4866-8981-4702ae0c27e1",
+      "name": "Calumet Country Club",
+      "city": "Homewood",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "ec9f7071-466d-46b1-ba5d-83e582e69e51",
+      "name": "Eagle Ridge Golf Course",
+      "city": "Paris",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "95dcbcb7-ebf5-4926-839f-596df12f1b41",
+      "name": "Rolling Greens Golf Course",
+      "city": "Mount Sterling",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "40e0f6fc-ab76-4b46-bed1-7e276f63a4fd",
+      "name": "Royal Fox Golf Club",
+      "city": "St. Charles",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "df381212-2ee5-4f22-af6e-7fff4792d304",
+      "name": "Balmoral Woods Country Club",
+      "city": "Crete",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "94fa4363-6738-4d80-bade-4cdd0c6100cd",
+      "name": "Black Hawk Run Golf Club",
+      "city": "Stockton",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "26fa1b95-9888-464d-942c-8628d94c8c60",
+      "name": "Country Club of Decatur",
+      "city": "Decatur",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "1dcb54f7-ffe6-4f8b-98d5-115bc3cc3156",
+      "name": "Jacksonville Country Club",
+      "city": "Jacksonville",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "8aebecb0-e3e6-4fa8-9bbd-152f7c43003f",
+      "name": "The National Golf Course at Eagle Creek",
+      "city": "Findley",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "380bd339-cb18-4268-8407-f169eec51918",
+      "name": "River Heights Golf Course",
+      "city": "Dekalb",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "d1dbdd34-5311-412a-aab8-1844787b5acf",
+      "name": "Royal Fox Country Club",
+      "city": "St. Charles",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "022d99cb-eca2-4bef-bb97-6836fb917210",
+      "name": "Shambolee Golf Course",
+      "city": "Petersburg",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "ed295959-b535-4c05-96d4-f1fbcbc21ddf",
+      "name": "Wolf Run Golf Course",
+      "city": "Montgomery",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "fce0871a-1d24-4b1e-9130-aa1f6f571543",
+      "name": "Chicago Golf Association",
+      "city": "Sag Bridge",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "5a778caa-9adc-4f75-a614-ce53c1120be3",
+      "name": "Hilldale Golf Club",
+      "city": "Hoffman Estates",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "a2269325-c392-4ad4-ae30-e825b1f5e4b7",
+      "name": "Jackson County Country Club",
+      "city": "Murphysboro",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "62141df5-b1fa-4480-b4d9-77b09ed9971b",
+      "name": "Sunset Hills Country Club",
+      "city": "Edwardsville",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "38d0749b-2783-4062-9845-d06db92cc43e",
+      "name": "Biltmore Country Club",
+      "city": "North Barrington",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "3ae236a0-e5f3-4616-a880-9cd7992f18b9",
+      "name": "Kankakee Country Club",
+      "city": "Kankakee",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "500daedb-59c3-45a8-8088-ebaeeafa8a59",
+      "name": "Mill Creek Golf Club",
+      "city": "Geneva",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "3cd67e2e-d3de-4eae-8e8d-e4e8e73a98dd",
+      "name": "Manteno Golf Club",
+      "city": "Manteno",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "c6ce0b9e-347a-4d4b-a853-80664cbadea6",
+      "name": "River Lakes Golf Course",
+      "city": "Columbia",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "52c46111-e772-412d-9821-7cddf7ce8aa3",
+      "name": "Spring Creek Golf Club",
+      "city": "Spring Creek",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "3afcfde6-3398-46b0-b899-b21bd52f2532",
+      "name": "Fairfield Golf Club",
+      "city": "Columbia",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "d2916c0e-c1c4-4cef-b22f-abf3d06a3975",
+      "name": "Foxford Hills Golf Course",
+      "city": "Cary",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "c7ed8541-0fd7-48e9-93ee-3dc18121be9f",
+      "name": "Hickory Ridge Public Golf Center",
+      "city": "Carbondale",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "de70dbee-7a63-4519-990f-a9d734ce84e5",
+      "name": "The Highlands Golf Course",
+      "city": "Fairmont City",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "15215816-f71c-45dc-8546-c17c471268e8",
+      "name": "Metropolis Country Club",
+      "city": "Metropolis",
+      "holes": 18,
+      "reason": "implausible total par 87"
+    },
+    {
+      "ogapiId": "b20db2fa-07fb-4709-b909-75cab8f8a69c",
+      "name": "Timber Creek Golf",
+      "city": "Dixon",
+      "holes": 18,
+      "reason": "implausible total par 87"
+    },
+    {
+      "ogapiId": "f8ec9d1d-b080-4c9b-9e71-681f1140adb9",
+      "name": "Boughton Ridge Golf Course",
+      "city": "Bolingbrook",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "108abfa6-d4d4-4b2b-a075-23c28b669cb3",
+      "name": "Cedardell Golf Club",
+      "city": "Plano",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "daa59fd8-c141-4ae2-a900-00e0880d0a77",
+      "name": "Earlville Country Club",
+      "city": "Earlville",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "a3f07676-a3be-4235-a859-14de0d93c79e",
+      "name": "Edgewood Golf Club (Closed)",
+      "city": "Polo",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "c2a65c5c-1b4c-4bb2-965e-8987b5d793ec",
+      "name": "Geneva Golf Club",
+      "city": "Geneva",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "bd19604c-3518-4083-8f6d-9d7ac7c799ee",
+      "name": "Golf Learning Center",
+      "city": "Peoria",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "aff9d675-7038-4004-b4b6-96d407302140",
+      "name": "Langendorf Park Golf Course",
+      "city": "Barrington",
+      "holes": 18,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "b5b8e33a-4c26-490c-a621-bd90ef84bd00",
+      "name": "Links & Tees Golf Facility",
+      "city": "Addison",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "d4970d60-68e4-4507-9c5c-1f181a8345a6",
+      "name": "Monmouth Country Club",
+      "city": "Monmouth",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "6ef4930f-b2af-41ba-8a10-d1eb86ee1f47",
+      "name": "Nickol Knoll Golf Course",
+      "city": "Arlington Heights",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "e170075e-e57c-4a48-81ce-fe4232b99a6e",
+      "name": "Palos Country Club",
+      "city": "Orland Park",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "8e3aaf6e-aeb8-496c-81a2-aea6fd43c758",
+      "name": "Round Lake Public Golf Course",
+      "city": "Round Lake Beach",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "76d245a2-251e-4d5b-9ce7-4986ab07ae3d",
+      "name": "Saint Elmo Golf Club",
+      "city": "Saint Elmo",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "8fcaaee8-f42b-4f38-b245-628a533f79f6",
+      "name": "Shawnee Hills Country Club",
+      "city": "Harrisburg",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "c6cf6935-5bdc-434a-b49d-fc6c50415bd8",
+      "name": "Sunset Golf Course",
+      "city": "Mount Morris",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "3006199b-d755-4f3b-83cc-be86b452019e",
+      "name": "Wayton Hill's Golf Course",
+      "city": "Princeton",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "6f0d9981-e498-403d-a925-6dc641a488f2",
+      "name": "Weber Park Golf Course",
+      "city": "Skokie",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "f5a43340-8d1e-4d4d-9924-a012bb1985da",
+      "name": "Wolves Crossing Golf Course",
+      "city": "Jerseyville",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "8e4d989b-28d0-4861-9494-1141e699ac12",
+      "name": "Knights of Columbus Par 3 Course",
+      "city": "Quincy",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "3e54ca6a-d85f-4cc8-8e54-899594008b2d",
+      "name": "Leisure Village Par 3",
+      "city": "Fox Lake",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "995d5c20-a7a4-414f-9c52-0d3c0738b256",
+      "name": "Rogala Public Links",
+      "city": "Mattoon",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "17fd46f3-dd72-4837-8b83-718e157b26d9",
+      "name": "Emerald Hill Golf Course",
+      "city": "Dixon",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "4bc53168-6abe-48f9-adaa-c6de64382a4e",
+      "name": "Gof Mohr Golf Course",
+      "city": "East Moline",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "8d18ccad-c82c-4975-ae7f-bc7d394ad306",
+      "name": "Pinnacle Country Club and Golf Course",
+      "city": "Milan",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "3840b4e8-58a8-4bdf-802e-0d7fc1f71605",
+      "name": "Prestbury Golf Course",
+      "city": "Sugar Grove",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "2146845b-8372-47db-bd7e-060250be2640",
+      "name": "Shamrock Golf Course",
+      "city": "Saint Anne",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "3c461a1b-134d-4f90-8753-fa883ca310d3",
+      "name": "Veterans Memorial Golf Course",
+      "city": "Great Lakes",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "c670cea4-aa8b-47da-b243-892c1ed8a580",
+      "name": "Cheyenne Shadows Golf Course Coyote Run Junior",
+      "city": "Flossmoor",
+      "holes": 18,
+      "reason": "unknown access type \"Military/Public\""
+    },
+    {
+      "ogapiId": "cdddb3b3-c653-4eb8-8271-6eb3ee4595d1",
+      "name": "Southwestern Lakes Golf Course",
+      "city": "Percy",
+      "holes": 9,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "5e2adb4a-a531-4ca5-a446-ba80a83c20fa",
+      "name": "Lockport Hole 1",
+      "city": "Lockport",
+      "holes": 9,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "0e7b96e4-212f-4620-81f7-49ad940b49c8",
+      "name": "Lockport Hole 2",
+      "city": "Lockport",
+      "holes": 9,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "c152e0bd-aa44-48ed-aae5-734be23ff892",
+      "name": "Lockport Hole 3",
+      "city": "Lockport",
+      "holes": 9,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "715f2492-231b-4617-bb66-ca68a86c7be0",
+      "name": "Lockport Hole 4",
+      "city": "Lockport",
+      "holes": 9,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "71075575-e600-4634-861a-3291eac504d6",
+      "name": "Rich Harvest Farms Golf Course",
+      "city": "Big Rock",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "0c9838b8-0aec-48ec-ac42-2932b8ca30a6",
+      "name": "Inverness Hotel Golf Club",
+      "city": "Inverness",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Semi-Private\""
+    },
+    {
+      "ogapiId": "880befbe-0b58-430f-855b-c09a8d57aa3e",
+      "name": "Kankakee Elks Country Club",
+      "city": "Aroma Park",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "ogapiId": "25e908a3-77c9-44c1-a90e-88d9e1331281",
+      "name": "The Glen Club",
+      "city": "Glenview",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    }
+  ]
+}
