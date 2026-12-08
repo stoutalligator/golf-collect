@@ -1,0 +1,726 @@
+{
+  "generated": "2026-12-08",
+  "state": "MO",
+  "excluded": [
+    {
+      "ogapiId": "f5f2e83c-4c4f-4a0d-9fe2-7acdb40a5424",
+      "name": "Meramec Lakes Golf Course",
+      "city": "Saint Clair",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "name": "Tower Tee",
+      "city": "Affton",
+      "holes": 9,
+      "reason": "duplicate of tower-tee-golf-recreation (same card and 0.10 mi apart, \"Tower Tee\" ≈ \"Tower Tee Golf & Recreation\")"
+    },
+    {
+      "ogapiId": "66bff79b-e21f-4fe4-8aa3-5d9cf0c175d2",
+      "name": "Carrollton Country Club",
+      "city": "Carrollton",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "04f22bef-1036-4916-8c80-a7de871ded11",
+      "name": "Country Greens Golf Course",
+      "city": "Union",
+      "holes": 9,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "b5e2c0d2-986b-465f-93aa-69511042ac94",
+      "name": "Elm Hills Public Golf Course",
+      "city": "Sedalia",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "f537e738-2369-4cec-9e5f-6c56cc5383dc",
+      "name": "Harris Park Golf Course",
+      "city": "Kansas City",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "aee08d0e-dc19-4cc3-ac6f-08b38796a2d5",
+      "name": "Lake Nehai Golf Course",
+      "city": "Keytesville",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "3d4b5848-2cb5-49dd-b11e-1b5a8dbf931a",
+      "name": "Lakeview Golf Course",
+      "city": "Hamilton",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "f1eab6d3-899a-4866-b1a6-b6bda4734d7f",
+      "name": "Norman K. Probstein Golf Course",
+      "city": "Saint Louis",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "2cd067f5-df3b-42a2-80bc-baff82ba022c",
+      "name": "Pallo's Par 3 Golf Course",
+      "city": "Bonne Terre",
+      "holes": 9,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "288d443f-e117-4d2b-88c7-13c4110a64ad",
+      "name": "Saint Robert Golf Course",
+      "city": "Saint Robert",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "778e943f-cb5d-425a-ae17-d47970259c0a",
+      "name": "Sycamore Hills Country Club",
+      "city": "Doniphan",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "8ba294c0-88dc-41c4-835f-54cec7d2ee6e",
+      "name": "Charleston Country Club",
+      "city": "Charleston",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "5f549a89-972a-4bfe-a5cf-1896c67927ff",
+      "name": "Crowley's Ridge Recreation Center",
+      "city": "Bloomfield",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "6c045421-23a9-48fb-b6c9-90e5405bd434",
+      "name": "Heritage of Hawk Ridge",
+      "city": "Lake Saint Louis",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "ec7a748a-8da2-446a-b6da-704bb469085b",
+      "name": "Malden Municipal Golf Course",
+      "city": "Malden",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "fd3059cb-9c11-42b4-9e87-9101128d0c5a",
+      "name": "Ruth Park Golf Couse",
+      "city": "University City",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "3bc92665-7bba-445a-864c-933a68b99f40",
+      "name": "Shawnee Bend Golf Course",
+      "city": "Warsaw",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "241f499f-3e25-4ae4-a475-b12c28ec7268",
+      "name": "Spring Creek Golf and Country Club",
+      "city": "Salem",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "8e56396a-34ba-44b8-85ff-2984fe48fb13",
+      "name": "Stone Hedge Golf Club",
+      "city": "Marshall",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "e2f29fc4-d167-45a0-befc-35f8110b9e21",
+      "name": "The Unity Village Golf Course",
+      "city": "Unity Village",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "af4209e1-2156-4dfd-9dba-cdbae5cadcef",
+      "name": "Viburnum Golf & Country Club",
+      "city": "Viburnum",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "1097d63f-2301-47d3-9f5b-527ef1a7a6dd",
+      "name": "Betty Allison Family Golf Center",
+      "city": "Springfield",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "414cc6e9-34b7-4b0a-a6ab-2386496abd4e",
+      "name": "Millwood Gold and Racquet Club",
+      "city": "Springfield",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "077c954d-af1c-4e5a-9624-b9bd133b089d",
+      "name": "Randel-Hinkle Municipal Golf Course",
+      "city": "Mountain Grove",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "0ff3f876-e20d-4cfe-86fc-6a9c6aa6da72",
+      "name": "Bogey Club The",
+      "city": "Saint Louis",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "6a4c7358-a1f5-4bc8-a2da-f0299289ca04",
+      "name": "Country Club Gardens",
+      "city": "Blue Springs",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "c422b160-c8b0-488c-9d26-2ea47ec75128",
+      "name": "Crown Pointe Golf Club",
+      "city": "Farmington",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "1fa80811-145d-46a6-a4a0-ed5b7971890d",
+      "name": "Florissant Golf Club",
+      "city": "Florissant",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "fa7a5cbb-9536-4434-aa18-d6faf99e5b8f",
+      "name": "Golf Headquarters Golfplex",
+      "city": "O'Fallon",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "cbd9719d-b8b7-4c86-8ee3-3d045d73d776",
+      "name": "Log Cabin Club",
+      "city": "Saint Louis",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "f47fe846-6169-494b-91e4-b2534daea4dd",
+      "name": "Meadow Lake Country Club",
+      "city": "Clinton",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "7648a621-8dec-4238-a1ef-d0ee1c014134",
+      "name": "Rolling Hills Country Club",
+      "city": "Versailles",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "84a4dac0-c8d3-45a5-879a-283f3e2f8ee2",
+      "name": "Sandstone Country Club",
+      "city": "Warrensburg",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "e8973e41-deaf-4699-8e19-c472ebbebe33",
+      "name": "St. Peters Golf Course",
+      "city": "Saint Peters",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "085f0cd0-8357-49d4-a280-59b79a9831c6",
+      "name": "West Plains Municipal Golf Course",
+      "city": "West Plains",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "b407fee1-b99c-4725-a98b-1a44e537ce23",
+      "name": "The 9 Hole",
+      "city": "Osage Beach",
+      "holes": 18,
+      "reason": "hole data has 2 holes"
+    },
+    {
+      "ogapiId": "e985779e-9940-4bcb-93e7-0a0c6b38c934",
+      "name": "Grand Summit Golf & Country Club",
+      "city": "Grandview",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "e1e669db-e379-4872-8fb1-5431887e1fcb",
+      "name": "Oak Meadow Country Club",
+      "city": "Rolla",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "c51c8fb4-4815-4ed6-8aad-d319c10c866b",
+      "name": "Old Kinderhook Resort, Golf, Club & Spa",
+      "city": "Camdenton",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "f0182ba8-d486-4dd8-966b-9bb9c1f4496c",
+      "name": "Shamrock Hills Golf Club",
+      "city": "Lee's Summit",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "32e5aedd-1f36-47e4-b3ea-c0c232125d5b",
+      "name": "The Deuce at the National",
+      "city": "Parkville",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "a04e8bcb-450c-47f2-9ae6-5b6ab2c8db0b",
+      "name": "Meadow Lake Acres Country Club",
+      "city": "New Bloomfield",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "56398f98-9abe-4b54-a509-708e016b73ba",
+      "name": "Drumm Farm Golf Club",
+      "city": "Independence",
+      "holes": 18,
+      "reason": "hole data has 23 holes"
+    },
+    {
+      "ogapiId": "bef2c474-f084-4a36-a41d-34b3b4819ba8",
+      "name": "LedgeStone Championship Golf Course",
+      "city": "Branson West",
+      "holes": 18,
+      "reason": "hole data has 24 holes"
+    },
+    {
+      "ogapiId": "50e28862-6c13-4233-a1c3-86b32c5614b8",
+      "name": "Loch Lloyd Country Club Sechrest Nine",
+      "city": "Village of Loch Lloyd",
+      "holes": 18,
+      "reason": "hole data has 24 holes"
+    },
+    {
+      "ogapiId": "1d07506f-8492-445e-bc04-bd4204ed96ce",
+      "name": "Columbia Country Club",
+      "city": "Columbia",
+      "holes": 18,
+      "reason": "hole data has 25 holes"
+    },
+    {
+      "ogapiId": "5dde2dc6-aa35-4d0e-9870-0b117f2b0aa0",
+      "name": "Paradise Point Golf Course",
+      "city": "Smithville",
+      "holes": 18,
+      "reason": "hole data has 41 holes"
+    },
+    {
+      "ogapiId": "dc49651a-75b9-4f63-bb0b-c48f6818444b",
+      "name": "Bootheel Golf Course (closed)",
+      "city": "Sikeston",
+      "holes": 18,
+      "reason": "hole data has 6 holes"
+    },
+    {
+      "ogapiId": "b604965f-0c90-46d4-93b0-ed56f6e04369",
+      "name": "American Legion Golf Course",
+      "city": "Hannibal",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "a4c689b5-703a-43ac-8b4f-11405af40866",
+      "name": "Bolivar Municpal Golf Course",
+      "city": "Bolivar",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "7984d36a-24ea-4400-8da1-1094a601dccc",
+      "name": "Center Creek Country Club",
+      "city": "Reeds",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "09b84373-0adb-41cf-ab49-c4ce03a3639e",
+      "name": "Chillicothe Country Club",
+      "city": "Chillicothe",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "0562bacb-5c3d-4a57-b8b6-16e8357774a6",
+      "name": "Fulton Country Club",
+      "city": "Fulton",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "4fef081d-2fe7-412f-a604-6404e05a6830",
+      "name": "Gene Pray Memorial Golf Course",
+      "city": "El Dorado Springs",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "61abdd8a-9e5b-496a-8c31-71a5c3cb6425",
+      "name": "Higginsville Country Club",
+      "city": "Higginsville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "79fa230f-1f29-43db-a245-9f661dfae1cb",
+      "name": "Hurryville Driving Range",
+      "city": "Farmington",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "13fd9af9-bf80-4528-8126-115efa332b81",
+      "name": "Hurryville Driving Range Par 3",
+      "city": "Farmington",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "dc44207d-d864-4782-8e61-4ac784ce7f05",
+      "name": "Marceline Golf Club",
+      "city": "Marceline",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "62d03952-6a62-4ea0-ab96-6a15d27c205a",
+      "name": "Maryville Country Club",
+      "city": "Maryville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "f72374a0-d5db-4325-b5a5-f6e816427834",
+      "name": "Mosswood Meadows",
+      "city": "Monroe City",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "5f102752-c6a9-4684-9430-422f4225cad0",
+      "name": "Osage Country Club",
+      "city": "Linn",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "051e0d44-5f05-4643-a317-05aec6a05bf2",
+      "name": "Saint James Golf Club",
+      "city": "St. James",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "c362a855-8a6f-4767-b413-9b3955134c3c",
+      "name": "Shelbina Lakeside Golf Course",
+      "city": "Shelbina",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "6bc7f250-f919-449e-a676-db7e290dade1",
+      "name": "Stockton Country Club",
+      "city": "Stockton",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "df656142-29b3-40ca-8ac7-22e1c66604c7",
+      "name": "The Links Golf & Country Club",
+      "city": "Columbia",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "eeece2fb-929d-459a-94b3-4eb23a41d1f9",
+      "name": "Tipton Country Club",
+      "city": "Tipton",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "142ac8d1-c113-4b28-b304-ee1ebf8a728a",
+      "name": "Tri-City Country Club",
+      "city": "Emma",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "de69fa4a-4cb1-435a-b9f9-541e42adaebc",
+      "name": "Twin Lakes Of Kahoka",
+      "city": "Kahoka",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "c62eaf5d-eeba-41e3-87b9-df73842f00cd",
+      "name": "Butler Country Club",
+      "city": "Butler",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "99037323-704c-4984-ad25-2fff09fbd4ec",
+      "name": "Kira S Kingdom Golf Course",
+      "city": "Drexel",
+      "holes": 9,
+      "reason": "implausible total par 45"
+    },
+    {
+      "ogapiId": "1c296036-76cd-4865-9cc1-f147fc22cd67",
+      "name": "Clinton Country Club",
+      "city": "Clinton",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "c8be2d3b-16fd-4d85-a451-f09d4413c00b",
+      "name": "Holiday Hills Resort And Golf Club",
+      "city": "Branson",
+      "holes": 18,
+      "reason": "implausible total par 78"
+    },
+    {
+      "ogapiId": "75af0b5c-7f06-4fe0-a60c-ad9cbb8c39e9",
+      "name": "Bent Oak Park",
+      "city": "Oak Grove",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "05f63a3c-960e-403a-a73c-1555550d0e4a",
+      "name": "Indian Rock Golf Club",
+      "city": "Laurie",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "78eb2275-7eda-4238-b253-42b2f97e0290",
+      "name": "The Pointe Golf Course",
+      "city": "Branson",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "7b05b789-8109-4273-a25c-5486a03e616f",
+      "name": "Shadow Lake Golf Course",
+      "city": "Wheatland",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "d3ff7371-9251-4daf-a72f-a554dc369651",
+      "name": "Triple Creek Golf Course",
+      "city": "Cole Camp",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "6dbf2e79-3aaf-49e4-b1a5-8196955cb60b",
+      "name": "Greatlife Golf Fitness Lebanon",
+      "city": "Lebanon",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "7904cb16-04b6-405e-b5a8-0c0d783d8ef8",
+      "name": "Warrenton Golf Course",
+      "city": "Warrenton",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "7e3b52b5-d73b-4ab3-8328-79cbe0f42b32",
+      "name": "Country Creek Golf Club - Hoot's Hollow",
+      "city": "Pleasant Hill",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "27b1ad1c-d208-4ba6-84ef-8735c887904b",
+      "name": "Briarbrook Golf Course",
+      "city": "Carl Junction",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "c2208233-e06d-44de-95ac-e0f66e966f56",
+      "name": "Bald Eagle Course At Eagle Creek Golf Club",
+      "city": "Loma Linda",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "36f612a2-c77f-4aa0-a27d-943380596356",
+      "name": "Perryville Country Club",
+      "city": "Perryville",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "5985f8e7-d3ba-4c39-a2ae-750028cbf426",
+      "name": "Cabot Links",
+      "city": "Inverness",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "39b750e2-87c6-478e-a2d9-e926b8d8c8d8",
+      "name": "Fellows Creek Municipal Golf Club",
+      "city": "Canton",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "30cdd65e-758b-4f46-afc0-a033e2070771",
+      "name": "Lake Saint Louis 9-Hole Golf Course",
+      "city": "Lake Saint Louis",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "762f35a2-b91b-413c-90bc-fb59f79dcd32",
+      "name": "Cameron Veteran's Memorial Golf Club",
+      "city": "Cameron",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "1811a617-34f5-43ef-a770-096109ee4602",
+      "name": "Carrollton Park DGC",
+      "city": "Bridgeton",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "4abb3440-dcf1-462e-8300-6932a602fc27",
+      "name": "Deer Lake Golf Course",
+      "city": "Springfield",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "d698d173-ba7b-47b9-aad1-03d45ff413d5",
+      "name": "Green Hills Golf Course",
+      "city": "Chillicothe",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "3ba89565-347f-4c53-a368-9ea50cb4f41f",
+      "name": "Holiday Hills Golf Course",
+      "city": "Branson",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "4395caf3-8c64-4e39-b02e-881eec52b826",
+      "name": "Honey Creek Golf Club",
+      "city": "Aurora",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "8c2a5377-f1ee-4d0e-a36d-346d26a5f121",
+      "name": "Lake of the Woods Golf Course",
+      "city": "Columbia",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "90e1ccb4-2485-4161-a14b-c4a5070fee3c",
+      "name": "Par 3 course",
+      "city": "Kansas City",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "a202d9cc-77c1-4fdd-abba-9a317b04c3e6",
+      "name": "Raintree Country Club",
+      "city": "Hillsboro",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "60f89b84-3b92-4591-b125-4fe89bf12024",
+      "name": "Sycamore Creek Golf Club",
+      "city": "Osage Beach",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "240cc09d-3856-470b-9823-d601bd4f9b73",
+      "name": "The Falls Golf Club",
+      "city": "O'Fallon",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "9204b798-a68f-4531-93ea-953b66db48bc",
+      "name": "Mountain Top Course",
+      "city": "Hollister",
+      "holes": 18,
+      "reason": "unknown access type \"39\""
+    },
+    {
+      "ogapiId": "2c0bac2f-83ec-4caf-8e79-c58b0672bd11",
+      "name": "Piney Valley",
+      "city": "Fort Leonard Wood",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "321efdce-74c6-493e-8ee6-47e6ca5c81b0",
+      "name": "Royal Oaks Golf Course",
+      "city": "Knob Noster",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "9368302f-0a6b-4bc8-847f-ac33b605ba5a",
+      "name": "Loch Lloyd Country Club",
+      "city": "Village of Loch Lloyd",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "833c3760-ba2f-48ee-b851-5c2cb5dc0d3d",
+      "name": "Thousand Hills Resort Golf Club",
+      "city": "Branson",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Public\""
+    }
+  ]
+}
