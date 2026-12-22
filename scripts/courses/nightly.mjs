@@ -17,11 +17,16 @@ import { cacheDir, root } from './lib.mjs';
 
 const TASK = 'GreensKeeper Course Fetch';
 const log = (msg) => appendFileSync(join(cacheDir, 'nightly.log'), `[${new Date().toISOString()}] ${msg}\n`);
-const queue = JSON.parse(readFileSync(join(root, 'scripts', 'courses', 'state-queue.json'), 'utf8')).states.map((s) => s.toUpperCase());
+const allStates = JSON.parse(readFileSync(join(root, 'scripts', 'courses', 'state-queue.json'), 'utf8')).states.map((s) => s.toUpperCase());
+// Optional: `node nightly.mjs HI ND SD` works only those states (several runs can split the queue; each takes its own).
+const only = process.argv.slice(2).map((s) => s.toUpperCase());
+const queue = only.length ? allStates.filter((s) => only.includes(s)) : allStates;
 const progressFile = join(cacheDir, 'nightly-progress.json');
+const readProgress = () => (existsSync(progressFile) ? JSON.parse(readFileSync(progressFile, 'utf8')) : {});
 /** state → { step: 'seeded' | 'imported' | 'extract' | 'done', at } */
-const progress = existsSync(progressFile) ? JSON.parse(readFileSync(progressFile, 'utf8')) : {};
-const mark = (state, step) => { progress[state] = { step, at: new Date().toISOString() }; writeFileSync(progressFile, JSON.stringify(progress, null, 2) + '\n'); };
+let progress = readProgress();
+// Re-read before each save: another run may have marked its own states since this one started.
+const mark = (state, step) => { progress = readProgress(); progress[state] = { step, at: new Date().toISOString() }; writeFileSync(progressFile, JSON.stringify(progress, null, 2) + '\n'); };
 const STEPS = ['seeded', 'imported', 'extract', 'done'];
 const reached = (state, step) => STEPS.indexOf(progress[state]?.step) >= STEPS.indexOf(step);
 
@@ -71,7 +76,8 @@ for (const state of queue) {
   log(`${state} done.`);
 }
 
-if (!stopped && queue.every((s) => reached(s, 'done'))) {
+// Only when the whole queue is done (a run on part of it must not remove the task for the rest).
+if (!stopped && allStates.every((s) => reached(s, 'done'))) {
   log('Every queued state is done. Removing the scheduled task.');
   spawnSync('schtasks', ['/Delete', '/TN', TASK, '/F'], { encoding: 'utf8' });
 }

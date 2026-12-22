@@ -161,8 +161,16 @@ if (upload) {
   db = createClient(process.env.EXPO_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 }
 const shipped = existsSync(shippedFile) ? JSON.parse(readFileSync(shippedFile, 'utf8')) : {};
+// Several builds can run at once (one per group of states) on different courses, so a save re-reads the file and
+// applies only this run's changes instead of writing back its own copy.
+const changedShipped = new Map();
 /** Saved after every change, so an interrupted run keeps what it published. */
-const saveShipped = () => writeFileSync(shippedFile, JSON.stringify(Object.fromEntries(Object.entries(shipped).sort()), null, 2) + '\n');
+const saveShipped = () => {
+  const latest = existsSync(shippedFile) ? JSON.parse(readFileSync(shippedFile, 'utf8')) : {};
+  for (const [id, path] of changedShipped) { if (path) latest[id] = path; else delete latest[id]; }
+  Object.assign(shipped, latest);
+  writeFileSync(shippedFile, JSON.stringify(Object.fromEntries(Object.entries(latest).sort()), null, 2) + '\n');
+};
 const must = async (p, what) => { const { data, error } = await p; if (error) throw new Error(`${what}: ${error.message}`); return data; };
 
 async function publish(id, json, holes) {
@@ -176,6 +184,7 @@ async function publish(id, json, holes) {
   const old = (await must(db.storage.from('hole-maps').list(id), `list ${id}`)).map((f) => `${id}/${f.name}`).filter((p) => p !== path);
   if (old.length) await must(db.storage.from('hole-maps').remove(old), `remove old ${id}`);
   shipped[id] = path;
+  changedShipped.set(id, path);
   saveShipped();
 }
 
@@ -185,6 +194,7 @@ async function unpublish(id) {
   const files = (await must(db.storage.from('hole-maps').list(id), `list ${id}`)).map((f) => `${id}/${f.name}`);
   if (files.length) await must(db.storage.from('hole-maps').remove(files), `remove ${id}`);
   delete shipped[id];
+  changedShipped.set(id, null);
   saveShipped();
   return true;
 }
@@ -200,11 +210,17 @@ const REASONS = [
   ['lines disagree with the card', 'Hole lines disagree with the scorecard', "At least one hole line is under 0.65× or over 1.5× the card's yardage for that hole, so the map could show the wrong hole. Either OpenStreetMap numbers the holes differently or our card is wrong: check against the course (line length vs card yardage below)."],
   ['more than one line per hole', 'More than one line for a hole', 'OpenStreetMap has two or more lines for the same hole number around this course (a site with several courses or nines), so we cannot tell which are ours. Fix: tell the courses apart in OpenStreetMap, e.g. a separate golf course outline for each, or distinct hole numbers.'],
 ];
+const changedStatus = new Set();
 function record(id, result) {
   const c = courses.get(id);
   status[id] = { name: c?.name ?? id, state: c?.state ?? '?', ...result, checked: new Date().toISOString().slice(0, 10) };
+  changedStatus.add(id);
 }
 function writeCoverage() {
+  // Keep other runs' courses: take the file as it is now, then put back this run's own results.
+  const latest = existsSync(statusFile) ? JSON.parse(readFileSync(statusFile, 'utf8')) : {};
+  const mine = Object.fromEntries([...changedStatus].map((id) => [id, status[id]]));
+  Object.assign(status, latest, mine);
   writeFileSync(statusFile, JSON.stringify(Object.fromEntries(Object.entries(status).sort()), null, 1) + '\n');
   const byState = {};
   for (const [id, s] of Object.entries(status)) (byState[s.state] ??= []).push({ id, ...s });

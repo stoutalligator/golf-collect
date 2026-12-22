@@ -45,9 +45,7 @@ export async function downloadExtract(state, { maxAgeDays = 14, log = console.lo
   }
   mkdirSync(extractDir, { recursive: true });
   const url = urlFor(state);
-  const md5Res = await fetch(`${url}.md5`);
-  if (!md5Res.ok) throw new Error(`${url}.md5: HTTP ${md5Res.status}`);
-  const expectedMd5 = (await md5Res.text()).trim().split(/\s+/)[0];
+  const expectedMd5 = (await fetchText(`${url}.md5`)).trim().split(/\s+/)[0];
 
   const size = await downloadWithResume(url, file, { log, md5: expectedMd5 });
   log(`Downloaded ${url} (${(size / 1048576).toFixed(0)} MB, MD5 ok)`);
@@ -55,6 +53,20 @@ export async function downloadExtract(state, { maxAgeDays = 14, log = console.lo
 }
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** A small file (the .md5): a dropped connection waits and retries rather than ending the state. */
+async function fetchText(url, attempts = 6) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+      return await res.text();
+    } catch (e) {
+      if (attempt >= attempts) throw e;
+      await sleep(Math.min(60000, 5000 * 2 ** (attempt - 1)));
+    }
+  }
+}
 
 /**
  * Downloads `url` to `file`. A dropped connection doesn't restart a large file: the partial `${file}.part` is kept and
