@@ -1,0 +1,321 @@
+{
+  "generated": "2026-12-22",
+  "state": "ND",
+  "excluded": [
+    {
+      "ogapiId": "6575ec78-57da-4be2-8950-14b0ab5904e3",
+      "name": "Mayville Golf Club",
+      "city": "Mayville",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "5dee6ff4-2192-477b-b23c-b4dc9804c8be",
+      "name": "Rugby Country Club",
+      "city": "Rugby",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "5b6e9f03-16fe-4f6f-b7c5-38ffee9de88c",
+      "name": "Berthold Golf Club",
+      "city": "Berthold",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "9d2b4366-62f7-4b6b-a891-746f8a4cee33",
+      "name": "Lampman Golf Club",
+      "city": "Lampman",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "1d2b297b-f54d-41d3-9a84-0a8d3ba1d5dd",
+      "name": "Leeds Golf Club",
+      "city": "Leeds",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "2bccbcf5-673e-4551-9911-f3ef05cd6699",
+      "name": "Michigan Public Golf Course",
+      "city": "Michigan City",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "0f58f8b2-891d-47a8-bc26-f8fb31c6137f",
+      "name": "New England Golf Club",
+      "city": "New England",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "fda6bde4-3a43-4889-b419-e4e491b0489d",
+      "name": "St Malo Golf Cabins",
+      "city": "St Malo",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "62e198b4-eba2-45ae-bd5b-6e21cac5993a",
+      "name": "Waskada Golf Club",
+      "city": "Waskada",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "07b3e7c3-74ef-471d-b03e-5c168070bbe5",
+      "name": "Cooperstown Country Club",
+      "city": "Cooperstown",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "e9107453-cc00-44ef-abf0-20d781d986e9",
+      "name": "Hettinger Country Club",
+      "city": "Hettinger",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "81483f87-3626-4f52-9781-697b368982eb",
+      "name": "Hope Golf Club",
+      "city": "Hope",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "a27d7df3-8b98-43b1-879f-d9e72f8f6ff1",
+      "name": "Lisbon Bissell Golf Course",
+      "city": "Lisbon",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "016c957c-0c79-4972-b0a7-bcff3499cdea",
+      "name": "Louse Creek Country Club",
+      "city": "Flasher",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "da4da0e6-ee39-4ef4-b586-4814b89dc8f9",
+      "name": "University of North Dakota Golf Course",
+      "city": "Grand Forks",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "2439e00c-7928-4c1b-a479-571df29bd1fa",
+      "name": "Lakota Rock Creek Golf Course",
+      "city": "Lakota",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "74984f9b-ba89-4132-8145-d77d375c9b33",
+      "name": "Mandan Municipal Golf Course",
+      "city": "Mandan",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "7debc6db-3aa1-4c11-b525-38f7f5fbbe71",
+      "name": "Hillcrest Municiple Golf Course",
+      "city": "Jamestown",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "df4b5b63-2134-4e7f-8c56-c074dc92cb2a",
+      "name": "Judge Rodney S. Webb Memorial Golf Park",
+      "city": "Fargo",
+      "holes": 18,
+      "reason": "hole data has 2 holes"
+    },
+    {
+      "ogapiId": "433cb62c-3090-4a15-ad3d-ae3bf5b5498a",
+      "name": "The Dak Club",
+      "city": "Wilton",
+      "holes": 18,
+      "reason": "hole data has 2 holes"
+    },
+    {
+      "ogapiId": "d367f4fe-de90-43cb-89ca-cf2a510304c3",
+      "name": "Watford City Golf Course",
+      "city": "Watford City",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "75085eea-a4df-42c6-b53f-b96642d5de52",
+      "name": "Vardon Golf Club",
+      "city": "Minot",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "c12b8eb2-03e9-4081-9cfe-40cd7125889c",
+      "name": "Souris Valley Golf Course",
+      "city": "Minot",
+      "holes": 18,
+      "reason": "hole data has 26 holes"
+    },
+    {
+      "ogapiId": "d70b25bf-83dd-478e-aa0c-c6e2492dfe0c",
+      "name": "Crossroads Golf Course Glen Ullin ND",
+      "city": "Glen Ullin",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "38c6f9b3-773d-4178-838f-be612339d00c",
+      "name": "Edgewater Country Club",
+      "city": "New Town",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "f8bea82a-4fcc-427b-ade7-212011f88dc0",
+      "name": "Fair Oaks",
+      "city": "Grafton",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "5d13cf64-d625-46b0-a6b0-fbc2ee449e80",
+      "name": "Forman Golf Course",
+      "city": "Forman",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "32a33360-73d3-48c4-b852-f2722b88d119",
+      "name": "Garden Gate Golf Course",
+      "city": "East Dunseith",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "a5b7e751-44f0-4d8a-9b7c-97d10bc46fff",
+      "name": "Lakeview Golf Course",
+      "city": "Milnor",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "df389274-4aac-4268-b85b-f042021fe975",
+      "name": "Medicine Hole Golf Course",
+      "city": "Killdeer",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "60d20c7a-276e-4877-b8ef-ab94f6d82fc5",
+      "name": "Oakes Golf Club",
+      "city": "Oakes",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "c4eefdca-3e50-43c8-ba14-8235df01b229",
+      "name": "Splickan Golf Course",
+      "city": "Edgeley",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "21a021c2-1185-40a9-9110-6e674cd2aa98",
+      "name": "Westhope Country Club",
+      "city": "Westhope",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "5ce2593e-b9fd-4a70-bf76-59023004b03d",
+      "name": "Williston Municipal Golf Course",
+      "city": "Williston",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "79aba4f5-14cb-4317-80b5-6e202f4bb5fc",
+      "name": "Northwood Golf Club",
+      "city": "Northwood",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "80685625-8572-4c55-ad17-233a25ea735e",
+      "name": "Apple Creek Country Club",
+      "city": "Bismarck",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "010564d5-97ab-433d-8e3d-323c4ebcf66d",
+      "name": "El Zagal Golf Course",
+      "city": "Fargo",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "847e3543-1740-4352-9ff9-150f0c684bbf",
+      "name": "New Rockford Golf Club",
+      "city": "New Rockford",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "0d354e27-7eaa-4d16-bf4f-d85118650b79",
+      "name": "Whispering Oaks Golf Club",
+      "city": "Manvel",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "417cd82c-7838-466a-828c-4a1ac23ed630",
+      "name": "Estevan Woodlawn Golf Club",
+      "city": "Estevan",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "890469b3-ecbd-44e2-9503-05cbf8a01408",
+      "name": "Hidden Valley Golf Resort",
+      "city": "Estevan",
+      "holes": 9,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "1752b0a1-5ebc-4952-9e0a-08beb0c91008",
+      "name": "Killarney Lakeside Golf Club",
+      "city": "Killarney",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "93fe932e-4b83-41a6-84d7-1355fd644918",
+      "name": "Winkler Golf Club",
+      "city": "Winkler",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "5a6347fe-b55f-41c3-8dd9-591499c6ddad",
+      "name": "Valley City Golf & Country Club",
+      "city": "Valley City",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "44374f90-a54c-4b92-849e-bdbda9be6665",
+      "name": "Prairie West Colf Course",
+      "city": "Mandan",
+      "holes": 18,
+      "reason": "unknown access type \"Municipal/Public\""
+    }
+  ]
+}

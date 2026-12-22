@@ -1,0 +1,2318 @@
+{
+  "generated": "2026-12-22",
+  "state": "TX",
+  "excluded": [
+    {
+      "name": "Eldorado Country Club",
+      "city": "McKinney",
+      "holes": 18,
+      "reason": "duplicate of eldorado-country-club (same card and 0.26 mi apart, \"Eldorado Country Club\" ≈ \"Eldorado Country Club\")"
+    },
+    {
+      "name": "Great Hills Golf Club",
+      "city": "Austin",
+      "holes": 18,
+      "reason": "duplicate of great-hills-golf-club (same card and 0.38 mi apart, \"Great Hills Golf Club\" ≈ \"Great Hills Golf Club\")"
+    },
+    {
+      "name": "Heritage Ranch Golf & Country Club",
+      "city": "Fairview",
+      "holes": 18,
+      "reason": "duplicate of heritage-ranch-golf-country-club (same card and 0.60 mi apart, \"Heritage Ranch Golf & Country Club\" ≈ \"Heritage Ranch Golf & Country Club\")"
+    },
+    {
+      "name": "Heritage Ranch Golf & Country Club",
+      "city": "Fairview",
+      "holes": 18,
+      "reason": "duplicate of heritage-ranch-golf-country-club (same card and 0.66 mi apart, \"Heritage Ranch Golf & Country Club\" ≈ \"Heritage Ranch Golf & Country Club\")"
+    },
+    {
+      "name": "Plum Creek Golf Course",
+      "city": "Kyle",
+      "holes": 18,
+      "reason": "duplicate of plum-creek-golf-course-kyle (same card and 0.45 mi apart, \"Plum Creek Golf Course\" ≈ \"Plum Creek Golf Course\")"
+    },
+    {
+      "ogapiId": "7026ac06-641d-4470-b22b-96ec62386a10",
+      "name": "Blossom Golf Center",
+      "city": "San Antonio",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "d0f73e8d-78f6-4d76-8fcf-0e9f920897f1",
+      "name": "Bluebonnet Country Golf Course",
+      "city": "Navasota",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "2d1905ff-363a-4ea6-b0c3-44f5405ff84a",
+      "name": "Burger Estates - Disc Golf Course",
+      "city": "Houston",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "a9c1009a-b5e3-40c4-b99d-ec85983b8056",
+      "name": "Celanese Golf Course",
+      "city": "Kingsville",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "d986d3c8-2886-4a6b-8fcd-87306d9b6306",
+      "name": "Childress Country Club",
+      "city": "Childress",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "267dc902-070c-4449-be61-103e15ebe6b5",
+      "name": "Cirlce T Golf Course",
+      "city": "Westlake",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "cc671bb1-219b-46a0-a489-62ab12528f4f",
+      "name": "Cool Crest Miniature Golf Course",
+      "city": "San Antonio",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "b6f3d31e-50ec-43ef-b542-0873c5b4cf8a",
+      "name": "Dead Solid Perfect Golf",
+      "city": "San Antonio",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "f6189672-abeb-4d29-a2a3-cdb614edfe94",
+      "name": "Eldorado Golf Club",
+      "city": "Eldorado",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "6d54ccc2-563b-4829-a88c-f6963f1e352a",
+      "name": "FCR Golf Course",
+      "city": "Brookesmith",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "efcffc72-600e-4c8b-9988-bb26a9946441",
+      "name": "Hagstette Family Putting Green",
+      "city": "Houston",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "96d0dc6f-d6f6-496f-949c-d26797eea3ba",
+      "name": "Healing Springs Ranch",
+      "city": "Tioga",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "486c26ea-d82f-48ec-ae6f-8d9bbb9ae5ad",
+      "name": "LEHS Golfing",
+      "city": "Little Elm",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "b480d673-2b76-48b3-a8b1-b98e77b80fa7",
+      "name": "Leonard Golf Links",
+      "city": "Fort Worth",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "75274cf6-a93f-43dd-a55b-54cbeaaf0c09",
+      "name": "Northeast Golf Center",
+      "city": "San Antonio",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "cc89d025-7ca9-4d5d-8441-81be6d943577",
+      "name": "Paducah Golf Club",
+      "city": "Paducah",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "8778ccdf-313e-4ca7-bc55-4e23567f81ef",
+      "name": "Palacios Golf Course",
+      "city": "Palacios",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "b2eb2027-34ef-4251-82d0-846c2c88afb4",
+      "name": "Raymondville Golf Course",
+      "city": "Raymondville",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "ad4c566f-41f6-44ac-8f5c-ab3f1ec5ecca",
+      "name": "Rotan Golf Club",
+      "city": "Rotan",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "3a70498a-5919-473d-a002-fc8e0782d08b",
+      "name": "Tin Can Golf Instruction",
+      "city": "Sunnyvale",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "253b09e3-84a5-4d75-991b-64e0425eae69",
+      "name": "Tom Lehman Golf Course",
+      "city": "Willis",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "536826b1-ff10-464a-be21-81889e79b2c8",
+      "name": "Tom Lehman Golf Course",
+      "city": "Willis",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "dffe1cbb-d9f8-4f95-a862-aedc53716a39",
+      "name": "Tom Lehman Golf Course",
+      "city": "Willis",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "58e2c707-c1f2-49c5-ab34-b78ff23b1b04",
+      "name": "UTPB Golf Center",
+      "city": "Odessa",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "a38a8149-03e4-4656-830e-eb8a787c989c",
+      "name": "Willow Pond Golf Course",
+      "city": "Frisco",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "ea56ac1a-b064-46bb-bb95-aa014d45a407",
+      "name": "Hillcrest Golf & Country Club",
+      "city": "Lubbock",
+      "holes": 18,
+      "reason": "hole data has 1 holes"
+    },
+    {
+      "ogapiId": "bab2cd07-0693-42ab-a292-9e945b98b340",
+      "name": "Alpine Target Golf Center",
+      "city": "Longview",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "0d73f58f-55a4-4df6-aebc-03d375036e0f",
+      "name": "Archer City Country Club",
+      "city": "Archer City",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "cec01f4e-62c9-4363-9a5a-16589a8777fb",
+      "name": "Bentwood Country Club Golf Course",
+      "city": "San Angelo",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "bd78910b-c919-4012-ae12-70f4356491cd",
+      "name": "Butler Pitch & Putt",
+      "city": "Austin",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "52e196ec-de9c-405e-8191-7133865d8c3f",
+      "name": "Canyon Country Club",
+      "city": "Canyon",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "a5ed6370-7f71-4eb1-ad1a-da78f45870ce",
+      "name": "Clubhouse",
+      "city": "Tyler",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "355d2d2e-7c22-4037-8a87-d0f551a91c13",
+      "name": "Columbus Municipal Golf Course",
+      "city": "Columbus",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "c0fcc2a8-9c7e-4458-a508-d315cbecacbd",
+      "name": "Conroe Country Club",
+      "city": "Conroe",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "a4abd385-2f59-484b-89c7-5c3ff4380424",
+      "name": "Gilmer Country Club",
+      "city": "Gilmer",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "20a2cc96-41c9-4bd9-854a-984b91ea3a70",
+      "name": "Lake Park Golf Club Executive Course",
+      "city": "Lewisville",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "ed5dd163-4453-40f4-aeda-6dd4a60cd4ef",
+      "name": "Lamesa Municipal Golf Course",
+      "city": "Lamesa",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "9dc15034-8b9d-4e02-a9f1-cd747c887fd2",
+      "name": "Meadowbrook Golf & Event Center",
+      "city": "Kilgore",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "c2d70f36-bd7c-48e9-b260-0a81b2cfd3c5",
+      "name": "Pedernales Golf Club",
+      "city": "Briarcliff",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "9945810f-b8e5-4481-91b2-c914adac8249",
+      "name": "Rayner Ranch Golf Club",
+      "city": "Spring Branch",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "f8897bb8-1f91-4d81-8a60-8442050b2c45",
+      "name": "Sammy Baugh Golf Course",
+      "city": "Snyder",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "bb8fc367-1d31-46aa-a5c0-d9c91228a5af",
+      "name": "Shary Municipal Golf Course",
+      "city": "Mission",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "daca6a04-5ff3-4c51-9969-1b62e7c81314",
+      "name": "Lakeside Village Golf Course",
+      "city": "Rockwall",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "522e5895-9b9b-409d-8197-00db3b2bbc71",
+      "name": "Los Ebanos Golf Course",
+      "city": "Zapata",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "8f6fd153-9423-411e-939d-32057f31eef8",
+      "name": "Mineola Country Club",
+      "city": "Mineola",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "e923f651-0f17-4376-8a14-2bfa331ec083",
+      "name": "River Bend Country Club",
+      "city": "Brownsville",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "67f47cfd-d63a-4606-90f2-8031ccefab76",
+      "name": "Bay City Country Club",
+      "city": "Bay City",
+      "holes": 18,
+      "reason": "hole data has 12 holes"
+    },
+    {
+      "ogapiId": "3a3f44a1-bbf8-496a-ba68-4bcac58343c2",
+      "name": "Clubhouse",
+      "city": "Tyler",
+      "holes": 18,
+      "reason": "hole data has 12 holes"
+    },
+    {
+      "ogapiId": "3a5a95aa-62ed-4029-9206-9ca6679c99e3",
+      "name": "Indian Shores Golf Course",
+      "city": "Crosby",
+      "holes": 18,
+      "reason": "hole data has 12 holes"
+    },
+    {
+      "ogapiId": "e8bce245-cc46-4270-9f73-1fc7a90ba24c",
+      "name": "Lufkin Golf Club",
+      "city": "Lufkin",
+      "holes": 18,
+      "reason": "hole data has 12 holes"
+    },
+    {
+      "ogapiId": "2e8b3b8b-bf21-4560-a1ae-cb65e28cfb56",
+      "name": "Miller Course",
+      "city": "Montgomery",
+      "holes": 18,
+      "reason": "hole data has 12 holes"
+    },
+    {
+      "ogapiId": "dc199025-0c71-4ac6-b787-73c48b562781",
+      "name": "Cottonwood Valley Golf Course",
+      "city": "Irving",
+      "holes": 18,
+      "reason": "hole data has 13 holes"
+    },
+    {
+      "ogapiId": "4b012042-db33-449c-8c53-024b374dd764",
+      "name": "Pheasant Trails Golf Course",
+      "city": "Dumas",
+      "holes": 18,
+      "reason": "hole data has 13 holes"
+    },
+    {
+      "ogapiId": "538d5f67-a711-44d4-a873-d60ebbf0e08e",
+      "name": "Comanche Trace",
+      "city": "Kerrville",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "6ae4f0f8-1b48-41c7-8ffe-8c0acde28069",
+      "name": "Lakeview Course",
+      "city": "Conroe",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "4c7a03d2-af29-41a6-a834-a4164bf2e0a6",
+      "name": "Uvalde Country Club",
+      "city": "Uvalde",
+      "holes": 18,
+      "reason": "hole data has 16 holes"
+    },
+    {
+      "ogapiId": "dafb81ae-65e9-452b-90b4-813e756e1188",
+      "name": "Brownsville Memorial Golf Course",
+      "city": "Brownsville",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "f19a2913-d85b-4fe8-9d62-f4eecb3c980e",
+      "name": "Clubhouse",
+      "city": "San Antonio",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "135e7241-11e1-4fe0-bca1-941f6e2ffa35",
+      "name": "Brook Hollow Golf Club",
+      "city": "Dallas",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "c444d71a-af4c-4efa-8eeb-1abfc6a9ad34",
+      "name": "Corsicana Country Club",
+      "city": "Corsicana",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "af7f4b9d-e127-4d20-945d-dadf5519cfe1",
+      "name": "Country View Golf Club",
+      "city": "Lancaster",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "77e252f9-8593-4e23-91bb-4c743ab14d42",
+      "name": "Crossing Creeks Country Club",
+      "city": "Longview",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "4bc7678d-fa5e-4ab6-b3b3-d945bfed1e22",
+      "name": "Diamondback Golf Club",
+      "city": "Abilene",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "2024041d-b23d-4336-9975-f7124fab343e",
+      "name": "Forest Creek Golf Club",
+      "city": "Round Rock",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "d6d402b7-3a4b-4fc7-8270-de0b4720a893",
+      "name": "Holly Lake Ranch Golf Club",
+      "city": "Holly Lake Ranch",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "2af665b3-994a-49b3-b3f6-60768122ee72",
+      "name": "King's Creek Country Club",
+      "city": "Kemp",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "2c16861f-c280-44f9-8a2f-69ca095192ca",
+      "name": "Lakeridge Country Club",
+      "city": "Lubbock",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "32d6b937-104d-4414-81f7-361de1edcb9d",
+      "name": "Legends Golf Course",
+      "city": "Kingsland",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "fefd2950-627f-4403-85ed-b4faceef3a16",
+      "name": "Links at West Fork Golf Course",
+      "city": "Conroe",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "e2081895-37aa-4410-892f-e0cbef7ac1df",
+      "name": "Live Oak Golf Course",
+      "city": "Lakeway",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "4175a9ce-198c-43c7-ae0d-a6dd83ce9331",
+      "name": "Max Starcke Park Golf Course",
+      "city": "Seguin",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "6df27aa6-a10f-48b2-bc27-41ecbff28301",
+      "name": "Panorama Golf Club",
+      "city": "Panorama Village",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "3b8c118a-9a80-4ea7-89fa-59eca273a6ea",
+      "name": "Plantation Golf Club",
+      "city": "Frisco",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "91ebb2b5-c457-467b-bb61-b5e4f1846874",
+      "name": "Preston Club Golf Course",
+      "city": "Sherman",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "9b29a476-9bf7-42cb-8997-af93fb60cb33",
+      "name": "Ridgeview Ranch Golf Course",
+      "city": "Plano",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "94f13b4e-8771-4d9b-affd-b19afbd87d3d",
+      "name": "Ridglea Country Club - Championship Golf Course",
+      "city": "Benbrook",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "995576c9-2334-460a-a427-e17c5f54dedb",
+      "name": "River Crossing Club",
+      "city": "Spring Branch",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "7c72a95f-fbb4-4900-9518-5c064aa1e98f",
+      "name": "River Place Country Club",
+      "city": "Austin",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "d9209cac-ccb8-4c16-9bf6-5cfbbb663da1",
+      "name": "Shadow Glen Golf Club",
+      "city": "Manor",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "b7992d3d-3789-4b5d-ae9f-be6ccd0b2201",
+      "name": "Slick Rock Golf Course",
+      "city": "Horseshoe Bay",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "7aa84744-594a-4f0e-8333-488f854e0fe6",
+      "name": "The Tribute at The Colony Golf Club",
+      "city": "The Colony",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "cfc4c4a7-4d95-4cee-90bb-8ceb415dcfb6",
+      "name": "Wild Flower Country Club",
+      "city": "Temple",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "bfd4412a-f3d4-4865-9d5d-d533773dc8a6",
+      "name": "Tommy Hale Short Game Center",
+      "city": "Abilene",
+      "holes": 18,
+      "reason": "hole data has 2 holes"
+    },
+    {
+      "ogapiId": "39653aa2-f4d4-4910-b882-3393eee3230b",
+      "name": "Alpine Golf Course",
+      "city": "Longview",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "59d109ff-30df-48d6-93d8-02594b27256f",
+      "name": "Augusta Pines Golf Course",
+      "city": "Spring",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "790ad8fb-4054-42d7-896a-64e40c73dd62",
+      "name": "Barton Creek Lakeside Country Club",
+      "city": "Spicewood",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "3236a4cc-fb5f-4153-b46d-2baea8460b76",
+      "name": "Battle Lake Golf Club",
+      "city": "Hallsburg",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "047dcad6-e889-4a6c-a983-c21a8d236fd8",
+      "name": "Bay Forest Golf Club",
+      "city": "La Porte",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "64938970-5eb0-4b7f-a367-cdb9dac2c062",
+      "name": "Bluejack National Golf Club",
+      "city": "Plantersville",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "da6f50fe-c8db-46d6-82e5-64215c4418f5",
+      "name": "Casa Balnca Golf Course",
+      "city": "Laredo",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "ff57e408-ca42-41b1-b7c1-aac4919fe92b",
+      "name": "Hyatt Hill Country Golf Club",
+      "city": "San Antonio",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "5fc61b5f-5e32-4dfd-9dc3-001376956bc4",
+      "name": "Las Colinas Country Club",
+      "city": "Irving",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "f0bfc7e8-c82f-408a-9181-77c327a87c00",
+      "name": "Lost Creek Golf Club",
+      "city": "Fort Worth",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "8e8b78c7-f8c2-4e82-ac84-90942e4ea772",
+      "name": "Palmer Course at La Cantera",
+      "city": "San Antonio",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "9ceabad0-003d-4c71-9a90-b3ed5cc3d6f1",
+      "name": "Quarry Golf Club",
+      "city": "San Antonio",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "b5590549-f612-4c26-af35-284cd3bb9fc0",
+      "name": "Austin Golf Course",
+      "city": "Spicewood",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "e6ee129c-0802-4ae6-9a96-d9c9c8d1f94d",
+      "name": "Cedar Creek Golf Course",
+      "city": "San Antonio",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "7fb6c89f-c56f-49d4-aa6c-cb9aba2d2ce1",
+      "name": "Mesquite Municipal Golf Course",
+      "city": "Mesquite",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "7bf09e6c-e40e-4faf-a4f2-60b5c00b40a5",
+      "name": "Nueva Vista Golf Club",
+      "city": "Midland",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "876d2891-9c50-4591-ac06-b40fc0b7535c",
+      "name": "Olympia Hills Golf & Event Center",
+      "city": "Universal City",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "ff2fcc68-d2a6-4f0b-8c4c-111e6e1a377a",
+      "name": "Tom Fazio Championship Course at Carlton Woods",
+      "city": "The Woodlands",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "eca44006-548b-41f2-a80c-c0f1ab7b81bb",
+      "name": "White Stone Golf Course",
+      "city": "Fort Worth",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "0805a379-fc72-475d-b22e-cd3c68779302",
+      "name": "Bear Ridge Golf Course",
+      "city": "Woodway",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "6643f18b-3bb9-404a-94be-31642ed2255c",
+      "name": "Cedar Crest Golf Course",
+      "city": "Dallas",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "91036678-d635-432f-8a74-db5bcd820885",
+      "name": "Grover C. Keaton Golf Course",
+      "city": "Dallas",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "5c6d01f7-2a02-498c-bbe2-b56e7fe63b0e",
+      "name": "Maridoe Golf Club",
+      "city": "Carrollton",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "47642a1b-32fd-4b06-a58a-c1462ed4d788",
+      "name": "Pebble Creek Golf Course",
+      "city": "College Station",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "bc949f31-5f71-44a5-9728-9effaef2f64b",
+      "name": "Pine Forest Country Club",
+      "city": "Houston",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "ca3559b9-7dd0-46d2-adc1-ccc1fd6c769f",
+      "name": "Quicksand Golf Course",
+      "city": "San Angelo",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "9eb2b935-1d3c-4de2-8b35-13d5c67f6ea2",
+      "name": "The Club at Sonterra North Course",
+      "city": "San Antonio",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "f14e34ee-a0b5-4493-a774-5c8337d570eb",
+      "name": "Trails of Frisco Golf Course",
+      "city": "Frisco",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "ff9652bd-0fce-40e5-9ebb-d88eb87631af",
+      "name": "Oak Hills Country Club",
+      "city": "San Antonio",
+      "holes": 18,
+      "reason": "hole data has 23 holes"
+    },
+    {
+      "ogapiId": "cc515a23-2ef8-4dd3-b00f-e0a72be9c9a0",
+      "name": "Pecan Hollow Golf Course",
+      "city": "Plano",
+      "holes": 18,
+      "reason": "hole data has 24 holes"
+    },
+    {
+      "ogapiId": "9f489d05-00ac-49e0-a1fa-1d380e396f94",
+      "name": "The Clubs of Kingwood - Lake Course",
+      "city": "Houston",
+      "holes": 18,
+      "reason": "hole data has 24 holes"
+    },
+    {
+      "ogapiId": "40577867-9285-46cb-89f4-9d1af5b62c79",
+      "name": "The Hills Country Club",
+      "city": "The Hills",
+      "holes": 18,
+      "reason": "hole data has 24 holes"
+    },
+    {
+      "ogapiId": "650e50d2-d045-4499-89f4-d040c417768f",
+      "name": "Prestonwood Country Club - Creeks Course",
+      "city": "Dallas",
+      "holes": 18,
+      "reason": "hole data has 25 holes"
+    },
+    {
+      "ogapiId": "09ae389e-76df-44ed-b34a-18d2eb9e68f8",
+      "name": "TPC Four Seasons Las Colinas",
+      "city": "Irving",
+      "holes": 18,
+      "reason": "hole data has 25 holes"
+    },
+    {
+      "ogapiId": "5de6db1b-0acc-44a3-80c7-b91f657ec6a9",
+      "name": "Falconhead Golf Course",
+      "city": "Bee Cave",
+      "holes": 18,
+      "reason": "hole data has 26 holes"
+    },
+    {
+      "ogapiId": "15925d1d-a557-4763-99ed-a8a59c2f9e4a",
+      "name": "River Ridge Golf Club",
+      "city": "Brazos Country",
+      "holes": 18,
+      "reason": "hole data has 26 holes"
+    },
+    {
+      "ogapiId": "d9dc59cc-d1ff-475d-88ac-10e9ba3995f3",
+      "name": "Cowboys Golf Club and Grapevine Golf Course",
+      "city": "Grapevine",
+      "holes": 18,
+      "reason": "hole data has 27 holes"
+    },
+    {
+      "ogapiId": "0be6d550-1395-4037-8c53-5d63f1831b2c",
+      "name": "Trophy Club Country Club Golf Course",
+      "city": "Trophy Club",
+      "holes": 18,
+      "reason": "hole data has 27 holes"
+    },
+    {
+      "ogapiId": "f9c9a48e-aa1f-424e-b659-a1a007262f06",
+      "name": "Ridgelea Country Club North Golf Course",
+      "city": "Fort Worth",
+      "holes": 18,
+      "reason": "hole data has 28 holes"
+    },
+    {
+      "ogapiId": "3e683889-65ca-4373-bd1d-bc77f511e47a",
+      "name": "Riverside Golf Course",
+      "city": "San Antonio",
+      "holes": 18,
+      "reason": "hole data has 28 holes"
+    },
+    {
+      "ogapiId": "c65227d5-b30a-4a4c-bb22-544aaa971583",
+      "name": "Resort Course at La Cantera",
+      "city": "San Antonio",
+      "holes": 18,
+      "reason": "hole data has 31 holes"
+    },
+    {
+      "ogapiId": "4d1311d7-dab4-40e7-a3d6-d47b6549d6f1",
+      "name": "Woodforest Golf Club",
+      "city": "Montgomery",
+      "holes": 18,
+      "reason": "hole data has 32 holes"
+    },
+    {
+      "ogapiId": "a7651afb-997c-4865-ad23-fe036fe52c49",
+      "name": "Magnolia Creek Golf Club",
+      "city": "League City",
+      "holes": 18,
+      "reason": "hole data has 33 holes"
+    },
+    {
+      "ogapiId": "95f2b5ff-f6b9-492d-92db-f97411427581",
+      "name": "River Oaks Country Club",
+      "city": "Houston",
+      "holes": 18,
+      "reason": "hole data has 34 holes"
+    },
+    {
+      "ogapiId": "537d2605-5119-48b7-92be-720407579f2a",
+      "name": "The Courses at Watters Creek",
+      "city": "Plano",
+      "holes": 18,
+      "reason": "hole data has 36 holes"
+    },
+    {
+      "ogapiId": "98410fbe-3fa0-4c22-9e14-4826e351afc9",
+      "name": "Bear Creek Golf Course",
+      "city": "Dallas",
+      "holes": 18,
+      "reason": "hole data has 37 holes"
+    },
+    {
+      "ogapiId": "a1ba157e-3379-4674-bd14-7fd38df9e19b",
+      "name": "Meadowbrook Golf Course",
+      "city": "Lubbock",
+      "holes": 18,
+      "reason": "hole data has 37 holes"
+    },
+    {
+      "ogapiId": "0b4ae9e8-73fc-4ce6-a97f-5aeac3484221",
+      "name": "Humble Oil Patch Foot Golf Course",
+      "city": "Houston",
+      "holes": 18,
+      "reason": "hole data has 5 holes"
+    },
+    {
+      "ogapiId": "e1a3b9c6-5e9b-4971-a9d2-f0f4bf4e8962",
+      "name": "The Clubs of Kingwood - Forest Course",
+      "city": "Houston",
+      "holes": 18,
+      "reason": "hole data has 5 holes"
+    },
+    {
+      "ogapiId": "b5d5d686-a76b-475a-96b1-10ef0a150800",
+      "name": "Dallas Athletic Club",
+      "city": "Dallas",
+      "holes": 18,
+      "reason": "hole data has 52 holes"
+    },
+    {
+      "ogapiId": "a1b70f6c-362b-4c4f-992c-bce5a303a9c1",
+      "name": "Goodman Aggie Golf Complex",
+      "city": "Bryan",
+      "holes": 18,
+      "reason": "hole data has 7 holes"
+    },
+    {
+      "ogapiId": "d20c7660-c88e-4e2e-a36d-cc968b36a2c8",
+      "name": "Mountain Creek Golf Club",
+      "city": "Robert Lee",
+      "holes": 18,
+      "reason": "hole data has 8 holes"
+    },
+    {
+      "ogapiId": "5a46ec0d-9efa-4310-b91c-ae6ffb4cef7c",
+      "name": "Comanche Trail Golf Course",
+      "city": "Amarillo",
+      "holes": 18,
+      "reason": "hole data has 80 holes"
+    },
+    {
+      "ogapiId": "b87cf82d-2e5f-46d7-b057-120b6b56e0a7",
+      "name": "Albany Golf Club",
+      "city": "Albany",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "9ef662f4-9873-484d-adaf-648dc36d37f1",
+      "name": "Alpine Country Club",
+      "city": "Alpine",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "5db7d515-3815-4678-92f4-5e4a55e5ed13",
+      "name": "Austin Bayou Golf Course",
+      "city": "Danbury",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "860a6cf5-687b-4722-8aaf-26570b1c71b3",
+      "name": "Ballinger Country Club",
+      "city": "Ballinger",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "45bdc14e-ab70-4c00-901b-0df4431812f5",
+      "name": "Bay-Cel Golf Course",
+      "city": "Wadsworth",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "7f0b20ae-5a44-4008-8009-54f6806839bf",
+      "name": "Bosque Valley Golf Course",
+      "city": "Meridian",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "ee251396-c450-4427-abf5-ef55ad31ccf3",
+      "name": "Chaparral Golf Club",
+      "city": "Dickinson",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "da17f1f4-18a9-452e-aead-0315a002a486",
+      "name": "Cottonwood Creek Country Club",
+      "city": "Harlingen",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "601c03f0-0942-4864-b0f7-201f2800d71b",
+      "name": "Crane County Golf Course",
+      "city": "Crane",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "df19fa1d-7ff2-4f8a-8d4f-b3855a3dadad",
+      "name": "Decatur Golf Club",
+      "city": "Decatur",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "e258c77f-1d0c-410d-9920-aae0eb8c8156",
+      "name": "Desert Oaks Golf Course",
+      "city": "Laughlin Air Force Base",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "58e2dec9-31fb-4642-a57c-b8f2895e1074",
+      "name": "Eagle Pass Golf Course",
+      "city": "Eagle Pass",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "7190ea29-c73b-41e3-8635-c080bc249441",
+      "name": "Ebony Hills Public Golf Course",
+      "city": "Edinburg",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "505670ad-3617-42b2-b64c-9d448b94deed",
+      "name": "Ed Rachal Memorial Golf Course",
+      "city": "Falfurrias",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "ae0dd22d-5da0-404c-b4a4-90419d25a910",
+      "name": "El Campo Country Club",
+      "city": "El Campo",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "070f6af7-7c3d-4de1-8479-ea1be1addf22",
+      "name": "Floydada Country Club",
+      "city": "Floydada",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "20527d43-bae5-420f-80a3-4c78c6905a57",
+      "name": "Frisch Auf Valley Country Club",
+      "city": "La Grange",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "920fde72-11dd-449d-bdf3-b96667eacf31",
+      "name": "Gleannloch Golf Club",
+      "city": "Spring",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "0db7f88d-335f-46d0-a80f-35c7a49834ba",
+      "name": "Golf Ranch Richardson",
+      "city": "Richardson",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "dd4f842e-3b51-46b7-87a9-6a1883d611d2",
+      "name": "Goliad Golf Club",
+      "city": "Goliad",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "6d6f38c4-895a-4e42-ab24-3029954b99f8",
+      "name": "Hallettsville Municipal Golf Course",
+      "city": "Hallettsville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "b7c4452b-1421-44cc-950c-296197c1e616",
+      "name": "Hancock Golf Course",
+      "city": "Austin",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "4f9890b1-85cf-4c3c-94f2-9626f943ed7e",
+      "name": "Harvey Penick Golf Campus",
+      "city": "Austin",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "9f0bdd4a-0178-4f73-9acd-85d587bceb30",
+      "name": "Hearne Municipal Golf Course",
+      "city": "Hearne",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "8728d395-d8d5-4c01-9eb6-73fb1b564b48",
+      "name": "Hilltop Country Club",
+      "city": "Troup",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "97ac6bb6-40b4-49bc-b900-96668b024f76",
+      "name": "Hondo Golf Course",
+      "city": "Hondo",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "9d039943-9add-4a44-9791-9358038a44b7",
+      "name": "Jacksboro Country Club",
+      "city": "Jacksboro",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "37298e94-52db-4375-8508-f948c91cfee2",
+      "name": "Junction Golf Club",
+      "city": "Junction",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "5be13ae8-0fec-4132-b9f7-14ab85d08467",
+      "name": "Lake Creek Golf Course",
+      "city": "Munday",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "e974bfb7-882e-47da-96b2-2c08a4af4341",
+      "name": "Lamesa Country Club",
+      "city": "Lamesa",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "59aaa125-d9eb-45bc-80b5-3eb951cd2ecf",
+      "name": "Levelland Country Club",
+      "city": "Levelland",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "5725a209-1687-4f2f-8dda-cfa39a778e11",
+      "name": "Marfa Municipal Golf Course",
+      "city": "Marfa",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "256ec44c-2316-4906-b2ac-a2973246fbcc",
+      "name": "McLean Country Club",
+      "city": "McLean",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "39976f17-8c81-42f7-b572-6055515aaf04",
+      "name": "Mesquite Golf Course",
+      "city": "Three Rivers",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "cab18d0c-18bf-449f-a105-3252932b8057",
+      "name": "Mountain View Golf Course",
+      "city": "Van Horn",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "cbd93402-4e18-4d12-ad7d-1c8e0121b1f9",
+      "name": "Municipal Golf Course",
+      "city": "Yoakum",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "2a763b14-e321-48e2-9ab4-5a36c3558f06",
+      "name": "Olney Country Club",
+      "city": "Olney",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "67c73b76-feee-4521-9799-dc52cfb04e63",
+      "name": "Olton Country Club",
+      "city": "Olton",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "591ce8ad-0211-45c1-83f3-d3476d9e9801",
+      "name": "Overton Golf Course",
+      "city": "Overton",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "635bfb64-ff22-4807-9a3a-3e8b650e8fb4",
+      "name": "Ozone Country Club",
+      "city": "Ozona",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "9fb40bbe-487e-4ea4-b62d-5cd38db92573",
+      "name": "Palmer Course - Deacon nine",
+      "city": "The Woodlands",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "94012177-6be0-4ca4-ba4c-235711f4a3d4",
+      "name": "Palmer Course - General nine",
+      "city": "The Woodlands",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "c4eb0cf4-31b4-4739-88e2-1395a8481b7b",
+      "name": "Palmer Course - King nine",
+      "city": "The Woodlands",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "c0778f85-c5be-4965-9803-4e24b519b579",
+      "name": "Panhandle Country Club",
+      "city": "Panhandle",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "ead4b2b7-8948-4947-b5e2-d068df197df4",
+      "name": "Point Venture Golf Club",
+      "city": "Leander",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "9954c569-19bf-433d-89eb-947a68e6d0a9",
+      "name": "Prairie Lakes Golf Course",
+      "city": "Dallas",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "9ff33ac2-644e-470b-a87b-e9e20bc6dda6",
+      "name": "Princedale Country Club",
+      "city": "Pittsburg",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "aa083224-e328-47d3-8cd9-d8d0f22b9b72",
+      "name": "Quail Hollow Golf Course Short",
+      "city": "Missouri City",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "3dcf599c-d69f-4208-b943-f7fd29377b35",
+      "name": "San Felipe Springs Golf Course",
+      "city": "Del Rio",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "755e25d5-b5d5-4706-89da-83f9d8d2c91a",
+      "name": "Santa Fe Golf Course",
+      "city": "San Angelo",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "f154ac21-26c0-4c40-96ec-1fa2cd100084",
+      "name": "Santa Fe Golf Course",
+      "city": "San Angelo",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "6911de41-7f3d-40c6-b0f4-6a30336caa0a",
+      "name": "Santa Fe Golf Course",
+      "city": "San Angelo",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "61ca154b-8339-43ad-9d7a-a8e397d1cf6c",
+      "name": "Scurry County Golf Course",
+      "city": "Snyder",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "13ad1479-a9bd-41ef-bd20-f6e7679452e2",
+      "name": "Sonora Golf Club",
+      "city": "Sonora",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "3aa44b72-d70a-4c57-aa01-7f2500d38f4e",
+      "name": "Sterling City Golf Course",
+      "city": "Sterling City",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "26a1d27d-f6f1-4709-9645-43307b514d6d",
+      "name": "Stonebridge Ranch",
+      "city": "McKinney",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "cb89da8a-4dd8-4634-9af9-efb23c814688",
+      "name": "Sundown Municipal Golf Course",
+      "city": "Sundown",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "54e9b5ff-e888-4ac6-9597-b61248a9417c",
+      "name": "Swanson Golf Center",
+      "city": "Houston",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "2de8bd9d-2be2-4d30-9a8a-2b48fe1bdff0",
+      "name": "T-Bar Country Club",
+      "city": "Tahoka",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "fe9dedff-ac48-4074-b77e-3564a940aec4",
+      "name": "Tejas Golf Course",
+      "city": "Stephenville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "d9d560ae-bed1-40f7-b1c1-3fae07d93068",
+      "name": "Timber Creek Golf Club",
+      "city": "Friendswood",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "39170a3a-9980-447e-81a9-718c1730bf82",
+      "name": "Tom Lehman Golf Course",
+      "city": "Willis",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "619b9fee-b3ef-46d7-8f1a-fb440f523e65",
+      "name": "Tom Lehman Golf Course",
+      "city": "Willis",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "24f01055-c245-4b9c-ac03-064bcb406d90",
+      "name": "Waller Country Club",
+      "city": "Waller",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "fc14831d-5e97-40d6-a4e8-3159290e8d2c",
+      "name": "Wildcat Golf Course",
+      "city": "Palestine",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "ffb0b699-e71a-4bc4-8be4-d0891e31b493",
+      "name": "Windcrest Golf Club",
+      "city": "Windcrest",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "b1b849b0-ba93-4a0a-8206-38f878408c3f",
+      "name": "Wright Park Golf Course",
+      "city": "Greenville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "411a090c-ddb1-44f6-96bf-298de1699482",
+      "name": "Crooked Creek Country Club",
+      "city": "Electra",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "db94b9b4-3d6a-4191-b552-e34c507d166a",
+      "name": "Muleshoe Country Club",
+      "city": "Muleshoe",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "37376568-72ca-4b7f-ada7-9a3c45064e2e",
+      "name": "Canadian Golf Club",
+      "city": "Canadian",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "87dd34a6-7edf-4c1c-af11-12573d823c4b",
+      "name": "Center Country Club",
+      "city": "Center",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "a903a7ca-4002-4a4f-b0a2-28a9bd21b300",
+      "name": "Indian Hills Country Club",
+      "city": "Atlanta",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "6677c3a9-a4ab-4988-bc9b-7428f4ecbefb",
+      "name": "Marshall Lakeside Country Club",
+      "city": "Marshall",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "cfeab19d-cccc-48c7-905d-1b973e357b9e",
+      "name": "Winkler County Golf Course",
+      "city": "Kermit",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "fabe2f6b-1833-462f-b308-2db816376475",
+      "name": "Hansford Golf Course",
+      "city": "Spearman",
+      "holes": 9,
+      "reason": "implausible total par 44"
+    },
+    {
+      "ogapiId": "e5dc2763-7182-4937-a105-8483f4dba8b5",
+      "name": "Reese Golf Center",
+      "city": "Lubbock",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "e7eba971-2a9c-479a-9bd0-6e100c0991e9",
+      "name": "San Saba River Golf Course",
+      "city": "San Saba",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "e914d5b7-53fd-4638-a403-d646458d6d04",
+      "name": "River Crest Country Club",
+      "city": "Fort Worth",
+      "holes": 18,
+      "reason": "implausible total par 78"
+    },
+    {
+      "ogapiId": "f5ff0e60-b01b-49f2-b453-d95419da3774",
+      "name": "Heron Lakes Golf Course",
+      "city": "Houston",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "9d845536-dbe9-4bc4-aba6-edc469c10c45",
+      "name": "Horizon Golf Course",
+      "city": "Horizon City",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "aaf11322-a8ef-4b19-9272-9e469130aecb",
+      "name": "Pecos Golf Course",
+      "city": "Pecos",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "8a50ced8-1571-4668-8df7-4ca37dfc0d27",
+      "name": "Thorntree Golf Club",
+      "city": "DeSoto",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "29937735-61c5-43c4-9ea3-3afaf2efefa0",
+      "name": "Andrews County Golf Course",
+      "city": "Andrews",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "59e406f1-4ef6-4310-a930-4ee1d8dd2673",
+      "name": "Babe Zaharias Golf Course",
+      "city": "Port Arthur",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "ff9e084e-3cbd-4ec9-8f9b-c4d19c7a0c66",
+      "name": "Balcones Country Club",
+      "city": "Austin",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "bd924a4a-7b8d-4fea-9a15-457e44eba1f3",
+      "name": "Hidden Creek Golf Course",
+      "city": "Burleson",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "c5a03e97-2afd-48ed-ac01-d70604dab464",
+      "name": "Lake Tanglewood Golf Course",
+      "city": "Lake Tanglewood",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "3e2508ec-2ae5-4ffe-b50c-6ac9b05dc273",
+      "name": "Pecan Course",
+      "city": "Mansfield",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "4746b9f8-5175-496f-96aa-42123e710abb",
+      "name": "Quail Valley La Quinta Course",
+      "city": "Missouri City",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "64e6d2c5-8742-4023-a680-ff6f156c05a1",
+      "name": "Royal Oaks Country Club",
+      "city": "Houston",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "0ea7bf01-3e76-4fc0-8be2-31da879fef8a",
+      "name": "Sweetwater Country Club",
+      "city": "Sweetwater",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "caf8935d-1842-4b1a-84f6-01384e604330",
+      "name": "The Links Course at The Odessa Country Club",
+      "city": "Odessa",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "1497e4cb-f56d-494d-9aa1-f90fc177369f",
+      "name": "Woodlawn Country Club",
+      "city": "Sherman",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "48c525fa-f98b-4a52-913e-e925cec90606",
+      "name": "Ascarate At Ascarate Park Golf Course",
+      "city": "El Paso",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "2849c5b3-9446-4dc1-8f91-317cd841d841",
+      "name": "L.E. Ramey Golf Course",
+      "city": "Kingsville",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "5283c4b3-de56-4f37-beb2-027f4b4885ac",
+      "name": "Lake Arlington Golf Course",
+      "city": "Arlington",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "3c8c098c-0ef5-4638-9d18-3dfb53ee3ef2",
+      "name": "Lakecliff On Lake Travis Golf",
+      "city": "Spicewood",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "ac24f4be-5e49-4d66-8bd2-63252f30c6b5",
+      "name": "Slick Rock Golf Course",
+      "city": "Horseshoe Bay",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "628702ff-c614-4265-b8e2-9b3a810f61d3",
+      "name": "South Padre Island Golf Club",
+      "city": "Laguna Vista",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "4d2f3b3a-1007-40f3-95ee-6ba39e44aba5",
+      "name": "The Links Course at The Odessa Country Club",
+      "city": "Odessa",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "6fb47924-8676-42e9-ad95-a11229323c8a",
+      "name": "The Links Course at The Odessa Country Club",
+      "city": "Odessa",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "b3e21874-a008-446c-b31f-1c6d03c2bec3",
+      "name": "Tierra Del Sol Golf Club",
+      "city": "Pharr",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "5bd09ad5-af25-4805-96c5-7663946ccf23",
+      "name": "Treasure Hills Golf Club",
+      "city": "Harlingen",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "fe761717-3cee-42f7-ae8c-5ffd0f73c268",
+      "name": "Waxahachie Country Club",
+      "city": "Waxahachie",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "8a4a34c4-c08d-49d5-aad8-3ccfb1d229fe",
+      "name": "Bentwater",
+      "city": "Montgomery",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "8354822b-9455-4d0e-b655-048fd6d3a443",
+      "name": "Cleburne Golf Links",
+      "city": "Cleburne",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "46e7837a-f1c2-4643-b380-51fd1bbeb4de",
+      "name": "Desert Pines Golf Course",
+      "city": "Fort Stockton",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "b7ea4332-bfad-469d-8953-102d3eed4e5c",
+      "name": "John Pitman Golf Club",
+      "city": "Hereford",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "f26e1755-83d9-41be-8641-11cfe06a075c",
+      "name": "Northridge Country Club",
+      "city": "Texarkana",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "f9a146c8-47aa-4e21-a986-af386b18815a",
+      "name": "Oak Course",
+      "city": "Mansfield",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "a22d7120-c221-45ab-83f7-543f9db0c039",
+      "name": "Quail Valley El Dorado Course",
+      "city": "Missouri City",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "beb89404-ac9f-4a21-a695-35584134465b",
+      "name": "Rolling Hills Country Club",
+      "city": "Arlington",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "f34243e5-0be4-43b2-8d87-0a626c490c5d",
+      "name": "Stoney Ridge Golf Course",
+      "city": "Childress",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "9b596c5f-16c0-4877-a0d7-7be2f8c78285",
+      "name": "Summit Rock",
+      "city": "Horseshoe Bay",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "740d8520-2120-4aa1-99ab-e1fcae363487",
+      "name": "The Cascades Golf Club",
+      "city": "Tyler",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "3c28f973-6c71-4c77-a289-8fd6639d0ccf",
+      "name": "The Hideout",
+      "city": "Brownwood",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "056e8903-30a9-4dd4-9a69-b216c956f697",
+      "name": "Tierra Santa Golf Club",
+      "city": "Weslaco",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "5ebab0dc-f881-427b-b7f3-746a894b4b4b",
+      "name": "General George V Underwood Jr Golf Complex Sunset Course",
+      "city": "El Paso",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "3bb116b8-4b88-42a5-8557-3276c32269ea",
+      "name": "Hancock Golf Course",
+      "city": "Lampasas",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "908dbe3e-8402-448c-809b-3b56449c6880",
+      "name": "Llano Grande Golf Course",
+      "city": "Mercedes",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "94c69f27-3c7b-4be8-aae0-b613a6ce60a8",
+      "name": "Lone Star Golf Course",
+      "city": "El Paso",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "a34ef9bb-63a2-4a21-91f0-293ebf65206b",
+      "name": "Pleasanton Country Club",
+      "city": "Pleasanton",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "6be007a7-c06c-46a5-af9e-4c369b11f577",
+      "name": "Riverside Hills Golf Club",
+      "city": "San Angelo",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "cdb9b061-bcae-44d6-b78f-576e0b627627",
+      "name": "The Champions Course at Weeks Park",
+      "city": "Wichita Falls",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "af5d587b-829b-49a2-a70e-4f54d07ef2f2",
+      "name": "Brentwood Country Club",
+      "city": "Beaumont",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "9276ca81-df47-4aa3-be4c-7b321dcf63b0",
+      "name": "Chambers County Golf Course",
+      "city": "Hankamer",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "33c32465-327a-47d3-ba5d-f61ade5a3394",
+      "name": "Flintrock Falls Country Club",
+      "city": "Austin",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "26b2193f-73b3-4f66-bf3c-7d81fc4bd508",
+      "name": "General George V Underwood Jr Golf Complex Sunrise Course",
+      "city": "El Paso",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "edac3ce3-6cc9-4eb3-8f10-2814441bef3f",
+      "name": "Legends Country Club",
+      "city": "Stephenville",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "591fbe76-5160-44e1-901f-3688539b43da",
+      "name": "Stonetree Golf Club",
+      "city": "Killeen",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "01a31a82-e970-4ceb-9acc-36057e8e1abc",
+      "name": "Brownsville Golf Center",
+      "city": "Brownsville",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "b5abb60b-02e4-49d0-817a-53b6110e027d",
+      "name": "Clarendon Country Club",
+      "city": "Howardwick",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "367f396f-91f4-4004-850c-949cd5123722",
+      "name": "El Paso Country Club",
+      "city": "El Paso",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "3e68f915-e9ca-46da-a2ee-df883e4a2c8d",
+      "name": "Great Hills Golf Club",
+      "city": "Austin",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "77d2c4a2-6205-4fe0-a268-4d3c644bcd19",
+      "name": "Llano Grande Golf Course",
+      "city": "TX 78570",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "64c7b9f9-6327-428d-85f5-d7077aea3b89",
+      "name": "Palo Duro Creek Golf Course",
+      "city": "Canyon",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "63a0c0da-c1d7-4bac-97cc-09e86c8bf66d",
+      "name": "Perryton Golf Club",
+      "city": "Perryton",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "a8800e35-e195-4aa1-9ddf-7e1eef1d7ad7",
+      "name": "Tanglewood Resort Hotel And Conference Center",
+      "city": "Pottsboro",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "3d9c0afb-e05b-4555-84c9-854e6d941a59",
+      "name": "Weiskopf Course",
+      "city": "Montgomery",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "9cd65b76-272d-4c52-a5d7-60a601e2aa16",
+      "name": "Double J Ranch Golf Club",
+      "city": "Wimberley",
+      "holes": 18,
+      "reason": "implausible total par 87"
+    },
+    {
+      "ogapiId": "3c55d0f3-b66e-42ba-9d8e-33a39c846790",
+      "name": "Mansfield National Golf Club",
+      "city": "Mansfield",
+      "holes": 18,
+      "reason": "implausible total par 87"
+    },
+    {
+      "ogapiId": "edef6386-cf7c-4e54-9faf-f4f812b51cd8",
+      "name": "Squaw Creek",
+      "city": "Willow Park",
+      "holes": 18,
+      "reason": "implausible total par 87"
+    },
+    {
+      "ogapiId": "d7bbc983-55fb-424d-b254-d90dd5dae084",
+      "name": "Mulligans Par 3 Golf Course",
+      "city": "Abilene",
+      "holes": 18,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "33732bbf-748f-4189-b5d4-d6f8db044310",
+      "name": "Southern Oaks Golf Club",
+      "city": "Burleson",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "901f9846-9b4d-458d-95fd-7ed13e411623",
+      "name": "Oak Valley Golf Course",
+      "city": "Helotes",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "af4d630f-7008-4f2f-b5f2-416f6e508b07",
+      "name": "Abilene Country Club North Course",
+      "city": "Abilene",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "0ee09407-41a0-4840-b3d8-7dfe07605d45",
+      "name": "Abilene Country Club South Course (Fairway)",
+      "city": "Abilene",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "e4ee2e4e-d3d3-418e-9e0a-5b1db4c477ec",
+      "name": "Adobe Wells Golf Course",
+      "city": "McAllen",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "28da5875-ff1b-4544-b06c-1e60b30cac22",
+      "name": "Adobe Wells Golf Course",
+      "city": "McAllen",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "e6a5ea88-4a99-4e57-8538-2f6d2a6ed108",
+      "name": "Canyon West Golf Course",
+      "city": "Weatherford",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "fb1724d3-960f-46a1-9729-8bf4a9b77572",
+      "name": "Gabe Lozano Golf Course",
+      "city": "Corpus Christi",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "fd42ada7-b36b-4fab-9d16-4e103e4021a7",
+      "name": "Golf Club at Crown Valley",
+      "city": "Weatherford",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "2c85c7f6-e741-4251-ac0b-42e88163c5ac",
+      "name": "Grey Rock Golf Course",
+      "city": "Austin",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "b293ea48-99a2-4f5f-9c46-bafe571226b7",
+      "name": "Heritage Lakes Golf Course",
+      "city": "Frisco",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "c26bfe09-78dd-4223-842b-237788a3ae59",
+      "name": "Hills of Cove Golf Course",
+      "city": "Copperas Cove",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "ba1acfc4-9e3b-4fc4-972f-3a76a54bde23",
+      "name": "Houston Oaks Country Club - Family Nine",
+      "city": "Waller",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "f4631b61-1257-45df-abc0-9bb6589df7e9",
+      "name": "Howling Trails Golf Course",
+      "city": "Mission",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "c8f42402-8b85-4ea0-8c6e-2bff8769991e",
+      "name": "Island Golf Course",
+      "city": "Houston",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "856c05bc-6bf7-42e8-b492-966f23b8a7c2",
+      "name": "Marsh Golf Course",
+      "city": "Houston",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "0101a034-269f-4037-b3ea-f0dc882d3b8b",
+      "name": "Naval Air Station Golf Course",
+      "city": "Corpus Christi",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "d4ff8466-c611-44b8-838f-21f4dafec615",
+      "name": "River Hills Country Club",
+      "city": "Corpus Christi",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "21ae12ed-2ee9-4fed-8a81-fea318a62af3",
+      "name": "Sharpstown Country Club",
+      "city": "Houston",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "61ca77bd-7564-46a1-ab2c-1301891e4bf9",
+      "name": "Stewart Peninsula Golf Course",
+      "city": "The Colony",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "f0a1a1be-4a42-44fc-b578-c1e4fe7c21a5",
+      "name": "Sunset Country Club Golf Course",
+      "city": "Odessa",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "0fc3efc0-a5ac-4551-a56d-23694ec29ac2",
+      "name": "The Club at Colony Creek",
+      "city": "Victoria",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "b2598d55-9c47-4f89-8e66-7f13600ff53b",
+      "name": "The First Tee of Greater Houston at Houston Oaks",
+      "city": "Brookshire",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "17f95231-ce0d-4057-b5b4-a110f538fdd7",
+      "name": "The Golf Club of Seguin",
+      "city": "Seguin",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "805873ae-57b5-4e0b-afc3-2ca7402fe6a3",
+      "name": "The Oaks Country Club",
+      "city": "Greenville",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "4bef857b-6032-4e63-8f22-47afd61be3d4",
+      "name": "Tomball Country Club",
+      "city": "Tomball",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "f7f5bd84-874f-4b2d-a152-ab2d66361b1e",
+      "name": "Valley International Country Club",
+      "city": "Brownsville",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "e8c244a2-696d-4eea-9d05-35fe4fa5ba1e",
+      "name": "Vaquero Golf Course",
+      "city": "Westlake",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "72df9a7b-a171-4de1-b705-5185005bb858",
+      "name": "Wedgewood Golf Course",
+      "city": "Conroe",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "1b3affc0-f2b8-458e-9e01-317fd88a92ec",
+      "name": "Westwood Country Club",
+      "city": "Houston",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "7e17f473-88f7-4693-93a7-3c3d3dc4874d",
+      "name": "Wood Hollow Golf Course",
+      "city": "Longview",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "f631602d-2d28-4ddd-aaeb-b9f1abf702ba",
+      "name": "Mesquite Grove Golf Course",
+      "city": "Abilene",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "aa58c00c-e092-4e73-b4af-008f720918b5",
+      "name": "Randolph Oaks",
+      "city": "Randolph Air Force Base",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "26b39469-358f-4767-a0aa-82050ac69416",
+      "name": "Underwood Golf Complex",
+      "city": "El Paso",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "430d1c41-3c11-4045-abce-0e76e4bce9f2",
+      "name": "Fort Sam Houston Golf Course",
+      "city": "San Antonio",
+      "holes": 18,
+      "reason": "unknown access type \"Military/Public\""
+    },
+    {
+      "ogapiId": "493f505b-076e-4836-9712-6f6a174f0530",
+      "name": "Chaparral Ridge Golf Course",
+      "city": "Lubbock",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "7e170420-0240-401e-8ee4-99d6b8aa2340",
+      "name": "Quail Creek Golf Club",
+      "city": "San Marcos",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "5351eb97-0dcc-4140-a3e1-8e352d61600f",
+      "name": "Courses of Clear Creek",
+      "city": "Fort Hood",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Military\""
+    },
+    {
+      "ogapiId": "9ddacca0-c6b3-4925-8fe9-e917c40cd8e0",
+      "name": "Barton Creek Crenshaw Cliffside",
+      "city": "Austin",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "f79f586e-963c-4c07-a217-d7cae7aa5ddc",
+      "name": "Barton Creek Fazio Canyons",
+      "city": "Austin",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "1db822ef-62f1-41c7-a609-184b35c1dd38",
+      "name": "Barton Creek Fazio Foothills",
+      "city": "Austin",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "79abfa49-3546-441a-b22f-ffba771a2006",
+      "name": "Big Easy Ranch 9 Hole Course",
+      "city": "Columbus",
+      "holes": 9,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "cca60b9b-226e-453f-81eb-63816c8edd6c",
+      "name": "Rock Creek Golf Club",
+      "city": "Gordonville",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Private\""
+    },
+    {
+      "ogapiId": "bb2b30cc-5fb7-49b9-b0ba-f4a231ef40eb",
+      "name": "South Shore Harbour",
+      "city": "League City",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Private\""
+    },
+    {
+      "ogapiId": "b97d9df8-741a-4976-b515-555d0104106e",
+      "name": "White Bluff New Course",
+      "city": "Whitney",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "ogapiId": "4f49e6a4-7430-409f-b53b-2a9345390478",
+      "name": "White Bluff Old Course",
+      "city": "Whitney",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "ogapiId": "8cf93726-8b91-4f57-b9a9-7a8872c9c3d2",
+      "name": "Wildwood Golf Course",
+      "city": "Kountze",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    }
+  ]
+}

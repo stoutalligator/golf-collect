@@ -1,0 +1,726 @@
+{
+  "generated": "2026-12-22",
+  "state": "NE",
+  "excluded": [
+    {
+      "ogapiId": "bdc7c630-9056-4e24-b674-81abde14fa1b",
+      "name": "Bayside Golf Course",
+      "city": "Brule",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "9b2ac56d-1445-4f43-9e9a-76dec391a2cf",
+      "name": "Golf at Indian Creek - Gray Hawk Course",
+      "city": "Omaha",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "846f0ce0-7987-4ffa-85b2-4bb232e7c65e",
+      "name": "Miracle Hill Golf Course",
+      "city": "Omaha",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "9947d58d-54ab-41f4-8683-f57fa465ce4a",
+      "name": "Oak Hills Country Club",
+      "city": "Omaha",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "2911291a-2cc5-472d-9e69-6816f49bdbf9",
+      "name": "The Prairie Club Horse Course",
+      "city": "Valentine",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "name": "Eagle Hills Golf Course",
+      "city": "Papillion",
+      "holes": 18,
+      "reason": "duplicate of eagle-hills-academy-golf-course (same card and 0.32 mi apart, \"Eagle Hills Academy Golf Course\" ≈ \"Eagle Hills Golf Course\")"
+    },
+    {
+      "ogapiId": "30e2242d-058e-40e1-b195-f91c61d23248",
+      "name": "Arnold Golf Course",
+      "city": "Arnold",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "8c706cd9-c014-4e69-9474-52f37bc43c34",
+      "name": "Elk Creek Country Club",
+      "city": "NE 68961",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "3d5f8432-3280-4127-993e-5bd65186cca4",
+      "name": "Lawrence Country Club",
+      "city": "Rosemont",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "858a7f33-9d19-4b67-98a7-1e8b9c3fb907",
+      "name": "Loup City Public Golf Course",
+      "city": "Loup City",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "71126ec2-0f5c-4929-bd63-fbc9d2673043",
+      "name": "Prairie Pines Golf Course",
+      "city": "Potter",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "f10b5c07-8bd3-4023-92b0-287d93dda5f5",
+      "name": "The Pines Country Club",
+      "city": "Valley",
+      "holes": 18,
+      "reason": "hole data has 1 holes"
+    },
+    {
+      "ogapiId": "16682965-b468-4d8f-be6c-caf19f0ccc3a",
+      "name": "College Heights Country Club",
+      "city": "Wilber",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "b24cde27-70a8-476c-9e27-0abf602c7ca5",
+      "name": "Courthouse and Jail Rock Golf Course",
+      "city": "Bridgeport",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "d08b8dd5-e2e7-4bbe-a767-45c8b81df23d",
+      "name": "Elkhorn Acres Golf Course",
+      "city": "Stanton",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "2f328761-6349-4bd3-9459-47a227c1339d",
+      "name": "Seward Community Golf Course",
+      "city": "Seward",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "a28362c9-eb81-4dd8-a548-ee88467446b2",
+      "name": "Vanberg Golf Course",
+      "city": "Columbus",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "3c4eacc0-61ab-46fe-89fe-57637f38ad20",
+      "name": "Warren Swigart 9-Hole Golf Course",
+      "city": "Omaha",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "9765d446-fe24-40e0-a30d-80b0e9d4cd78",
+      "name": "Country Shadows Golf Course",
+      "city": "Columbus",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "33af025e-c3a5-479c-8008-8f24f780c5a1",
+      "name": "Players Club At Deer Creek Palmer Championship",
+      "city": "Omaha",
+      "holes": 18,
+      "reason": "hole data has 15 holes"
+    },
+    {
+      "ogapiId": "5a440f6a-8c3d-4332-a7ff-2130a0b1cfe9",
+      "name": "Champions Run Country Club",
+      "city": "Omaha",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "94c0c67f-1649-4423-9491-da253f041fc3",
+      "name": "Fair Play Golf Course",
+      "city": "Norfolk",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "31810c43-534e-42cf-b9ca-9247851478c7",
+      "name": "Southern Hills Golf Club",
+      "city": "Hastings",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "0209ab4b-9e86-403f-82ec-e2e74f33b74a",
+      "name": "Wayne Country Club",
+      "city": "Wayne",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "fb3c4077-2a79-4f8f-be70-a9dabddc3fc8",
+      "name": "West Nine At Firethorn",
+      "city": "Lincoln",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "ae7831a1-d755-40f3-b014-4e936e9a051e",
+      "name": "Caprock Ranch",
+      "city": "Valentine",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "4486b14d-5f56-4710-a4a8-d60f713393ad",
+      "name": "Highlands Golf Course",
+      "city": "Lincoln",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "f0701e5a-62a4-4ae5-8bb2-41d094189696",
+      "name": "The Knolls Golf Course",
+      "city": "Omaha",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "0b5ebca2-acce-40a4-997a-9caccee97c91",
+      "name": "Awarii Dunes Golf Course",
+      "city": "Axtell",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "e87ec006-1825-453d-8546-adfe1c798e4c",
+      "name": "Quarry Oaks Golf Course",
+      "city": "Ashland",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "6d0ab5a3-7384-42c7-8c99-2bcbea029d8d",
+      "name": "The Prairie Club",
+      "city": "Valentine",
+      "holes": 18,
+      "reason": "hole data has 23 holes"
+    },
+    {
+      "ogapiId": "b6ec5b25-0164-41ea-815b-f8c31402a78a",
+      "name": "Bay Hills Golf Club",
+      "city": "Plattsmouth",
+      "holes": 18,
+      "reason": "hole data has 25 holes"
+    },
+    {
+      "ogapiId": "04acc91a-22c1-41ab-b7ca-0b72fb2dc21e",
+      "name": "Players Club At Deer Creek Highlands 9",
+      "city": "Omaha",
+      "holes": 18,
+      "reason": "hole data has 25 holes"
+    },
+    {
+      "ogapiId": "24021b15-6958-4451-8c2a-cf200ba20c1f",
+      "name": "The Players Club",
+      "city": "Omaha",
+      "holes": 18,
+      "reason": "hole data has 27 holes"
+    },
+    {
+      "ogapiId": "9f6a7dc9-4a60-4322-8b23-c9e99dfe91fa",
+      "name": "Ainsworth Municipal Golf Course",
+      "city": "Ainsworth",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "c5adb53b-c753-45bf-940e-e7f8c8886a25",
+      "name": "Albion Country Club",
+      "city": "Albion",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "332b7fc7-395b-438f-aa42-b75d39a88dbe",
+      "name": "Arrowhead Meadows Golf Course",
+      "city": "Curtis",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "9c87c4d4-4c8c-4afa-84c2-ed22148848a2",
+      "name": "Ash Hollow Golf Course",
+      "city": "Blue Hill",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "a0ca3478-2252-4768-907c-20e35b9e1f25",
+      "name": "Atkinson-Stuart Country Club",
+      "city": "Atkinson",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "59fe7510-8bd8-4312-b3cb-8a8df5059047",
+      "name": "Bassett Country Club",
+      "city": "Bassett",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "7f5ecf0d-ad50-43e1-8435-b8dda890c20e",
+      "name": "Broken Bow Country Club",
+      "city": "Broken Bow",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "7bb95ffb-165d-48f8-bd4d-3a54e9ea201b",
+      "name": "Buffalo Ridge Golf Course",
+      "city": "Kearney",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "ea64890c-467a-4c3d-a298-a2d08bbe75e0",
+      "name": "Calamus Golf Course",
+      "city": "Burwell",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "94833137-3cea-43b4-a866-c671c72eaab6",
+      "name": "Cardinal Country Club",
+      "city": "Oxford",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "068f807e-b63c-4fa0-b5fc-9c65ca0bd2fe",
+      "name": "Charipar Golf Course",
+      "city": "Leigh",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "5d1a8601-d9a8-4a39-8d50-ab94216b3b64",
+      "name": "Chimney Rock Golf Course",
+      "city": "Bayard",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "b0bbb79d-75c1-4d3b-8ce0-be43345f04d3",
+      "name": "Elks Country Golf",
+      "city": "Kearney",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "63d3673c-585a-47e9-966d-1f4e391d9e5b",
+      "name": "Evergreen Hills",
+      "city": "Battle Creek",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "e0e3a666-0440-4404-a0d4-3202e774fe11",
+      "name": "Friend Country Club",
+      "city": "Friend",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "f5a8037b-5ee8-45ea-9636-2e3c485f76d6",
+      "name": "Galaway Creek Golf Course",
+      "city": "Henderson",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "71925380-0ba9-4b46-84cb-0c98c953c7cc",
+      "name": "Gibbon Valley View Golf Club",
+      "city": "Gibbon",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "625b99fd-2033-4ae5-a5f3-af80b4c9c5f5",
+      "name": "Hebron Country Club",
+      "city": "Hebron",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "34fa093e-24dd-4242-b51c-8dab7dd1d117",
+      "name": "Hidden Hills Country Club",
+      "city": "Geneva",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "978fd824-f5cf-4466-951d-ba1f3303a981",
+      "name": "Hiline Golf Course",
+      "city": "Bertrand",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "56dc6984-eb8b-403a-a08f-381a9c7067ca",
+      "name": "Hilltop Country Club",
+      "city": "Wahoo",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "824d0deb-d7cc-42f7-ba91-507405de0906",
+      "name": "Imperial Country Club",
+      "city": "Imperial",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "13148092-c9f8-4715-b352-7b2bc370c747",
+      "name": "Jim Ager Memorial Golf Course",
+      "city": "Lincoln",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "14256596-c590-4ff4-875c-6fbf1c0a8bd0",
+      "name": "Legend Buttes Golf Course",
+      "city": "Crawford",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "78ac7e74-7e72-40c7-8dda-ef50c41fef2a",
+      "name": "Minden Country Club",
+      "city": "Minden",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "84404c39-fb7f-42a6-8d92-42332dc80a8e",
+      "name": "O'Neill Golf Club",
+      "city": "O'Neill",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "d37e81b9-c44a-486f-b99a-7728c0260693",
+      "name": "Ord Golf Course",
+      "city": "Ord",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "89b303c1-a77e-409d-9a39-432764d03fae",
+      "name": "Ravenna Golf Club",
+      "city": "Ravenna",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "59c75d83-8922-458a-ba9c-eebe5845162e",
+      "name": "Ryan Hill Country Club",
+      "city": "Osceola",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "4cd14ac1-177e-43b7-825f-1cccf9336531",
+      "name": "Sand Ridge Golf Course",
+      "city": "Rushville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "44a1bb8b-d7d9-4a03-9ee5-ab8bdaab45b8",
+      "name": "Sandy Meadows Golf Course",
+      "city": "Waco",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "1fc6c6ed-cfdc-4099-a356-1564252354ad",
+      "name": "Sedgwick County Golf Association",
+      "city": "Chappell",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "0eeccba1-ca0e-4a48-b422-33777a6c8cd9",
+      "name": "Syracuse Country Club",
+      "city": "Syracuse",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "1e63fdc5-13b2-48fc-b84c-8e5e118e4475",
+      "name": "Thornridge Golf Course",
+      "city": "Milford",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "36871077-f848-4fee-9834-064bf5a9c6d8",
+      "name": "Tiburon Golf Course",
+      "city": "Springfield",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "990b1e7e-1259-4135-85f9-691bed848468",
+      "name": "Twin Creeks Golf Course",
+      "city": "Pender",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "593b27e4-f47e-4973-88ee-5ec978a47421",
+      "name": "Wildwood Golf Course",
+      "city": "Nebraska City",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "26fcb549-7e6d-443d-a02e-5cb5d95ea061",
+      "name": "Fairbury Country Club",
+      "city": "Fairbury",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "730a8a05-2bc2-4ad4-accd-a8d4a7cdb8a9",
+      "name": "Rolling Green Golf Course Country Club",
+      "city": "Morrill",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "be1931a8-e3a1-4745-a9ff-9ca5bf243cbb",
+      "name": "Spring Lake Golf Course",
+      "city": "Omaha",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "1ba405b5-e676-4528-a66a-a17b970a4a1a",
+      "name": "Fairways At Lincoln",
+      "city": "Lincoln",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "89194a58-dec1-4509-949e-e869ea3dceb0",
+      "name": "Chappell Golf Course",
+      "city": "Chappell",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "3cc44a93-6170-4f4a-a3d6-266e72a58382",
+      "name": "Franklin Golf Club",
+      "city": "NE 68939",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "b9ac4d3f-ad9b-4628-89ed-2b29cbd6bc0f",
+      "name": "Benkelman Golf Course",
+      "city": "Benkelman",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "cbfa466e-7c57-41a2-9481-64879d2fade0",
+      "name": "Wymore Country Club",
+      "city": "Wymore",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "3b196cae-6638-438e-8c64-0c7ed3b6bde5",
+      "name": "Fremont Golf Club",
+      "city": "Fremont",
+      "holes": 18,
+      "reason": "implausible total par 78"
+    },
+    {
+      "ogapiId": "397f866f-dc3b-4714-bd97-4eb7df6b8ad9",
+      "name": "Driving Range",
+      "city": "Omaha",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "c620d20d-164f-4a9f-a626-f0cf3d762ea3",
+      "name": "Pacific Springs Golf Course",
+      "city": "Omaha",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "7d000316-8873-4c4d-9b30-5e746842ee7c",
+      "name": "Prairie Hills Golf Course",
+      "city": "Pleasanton",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "db4da107-4443-42d2-bba0-7efa117e2fa8",
+      "name": "Covington Links Golf Course",
+      "city": "South Sioux City",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "193b09c2-055e-4500-ac3c-43c791de8759",
+      "name": "Cozad Country Club",
+      "city": "Cozad",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "749bd0ef-6ecd-44af-88f1-abcd08566522",
+      "name": "Cross Creek Golf Links",
+      "city": "Cambridge",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "d8963855-a0b3-429c-a70b-ed06beef2f22",
+      "name": "River Wilds Golf Club",
+      "city": "Blair",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "2871fd31-d810-4ab2-8c02-3b36ce4ba198",
+      "name": "The Golf Club at Table Creek",
+      "city": "Nebraska City",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "11bb5b70-8c5b-4db3-96c9-234ac222556f",
+      "name": "Valley View Golf Course",
+      "city": "Fremont",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "2b0d9abc-dd8d-4501-8c68-a5056ea56d84",
+      "name": "Beatrice Country Club",
+      "city": "Beatrice",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "545887da-fd5c-46f3-b3ea-3d9a6fb8283b",
+      "name": "Four Winds Golf Course",
+      "city": "Kimball",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "5e809847-432e-4210-8180-0b5c6cfbcee4",
+      "name": "Alma Municipal Golf Club",
+      "city": "Alma",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "1ccf5557-7e4b-485d-bf5d-0fe671695157",
+      "name": "Falls City Country Club",
+      "city": "Falls City",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "0e420839-1d12-47be-9c3d-a0c609d773c7",
+      "name": "Scenic Knolls Golf Course",
+      "city": "Mitchell",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "a420fbcf-f334-4c4c-afa4-673597f76fc3",
+      "name": "Overton Golf Club",
+      "city": "Overton",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "e0c436c8-027b-4475-94be-7e7b2be5f2fb",
+      "name": "David City Golf Club",
+      "city": "David City",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "31425604-5706-4343-a0d2-263ce54312ed",
+      "name": "Miracle Hill Driving Range",
+      "city": "Omaha",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "63917d32-d45f-4e0e-8f2a-fa1ea9d6be19",
+      "name": "NuMark Golf Course",
+      "city": "Lincoln",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "abac4def-26c2-4f4d-ab7d-84121ae2fb19",
+      "name": "Pelican Beach Golf Course",
+      "city": "Hyannis",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "ba0a3252-c8e1-4a29-b293-d1f767d61163",
+      "name": "Riverside Country Club",
+      "city": "Grand Island",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "1107123a-1ed8-4f99-8716-56715cb250a3",
+      "name": "Willow Lakes Golf Course",
+      "city": "Bellevue",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "0355ac93-7dad-4ea9-b7ea-af9323761162",
+      "name": "Short At Highland Oaks Golf Course",
+      "city": "Ponca",
+      "holes": 9,
+      "reason": "unknown access type \"parkland\""
+    },
+    {
+      "ogapiId": "a84d21ab-b17d-421f-a53d-d0c02f1d3ac0",
+      "name": "The Prairie Club Dunes Course",
+      "city": "Valentine",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    }
+  ]
+}

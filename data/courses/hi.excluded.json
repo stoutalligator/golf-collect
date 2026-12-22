@@ -1,0 +1,286 @@
+{
+  "generated": "2026-12-22",
+  "state": "HI",
+  "excluded": [
+    {
+      "ogapiId": "09260bb1-0c18-45fc-beef-4d61b4ffac53",
+      "name": "Bellows Golf Course",
+      "city": "East Honolulu",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "a94d3e7f-9423-44bf-9ddf-20ac8e274e79",
+      "name": "Kohala Golf Park",
+      "city": "Kapaau",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "2d2a2363-87b4-4a33-b85b-56a243b81c1a",
+      "name": "Makena North Course",
+      "city": "Wailea",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "187cdd1c-f91c-4ebd-96ae-82f0b8862af5",
+      "name": "Hualalai Golf Club Keolu Course",
+      "city": "Kailua-Kona",
+      "holes": 18,
+      "reason": "hole data has 13 holes"
+    },
+    {
+      "ogapiId": "47ff0c3c-ef41-473c-888f-87aab5b0b717",
+      "name": "The Club At Discovery Harbour",
+      "city": "Naalehu",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "386cc6d8-595e-4ea1-b676-5a527454641a",
+      "name": "Championship Course",
+      "city": "East Honolulu",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "ce35a393-bf2a-4cfb-860a-d499ee580ef3",
+      "name": "Ko'olau Golf Club",
+      "city": "East Honolulu",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "d6ea5807-f843-4622-bd6b-9c3d9a77f85f",
+      "name": "Turtle Bay Resort The Breaks Putting Course",
+      "city": "Kahuku",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "b5ee64d7-407e-48a2-b9ba-e611d3689d1f",
+      "name": "Princeville Golf Club - Prince Course",
+      "city": "Hanalei",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "8190997e-7460-4373-a75a-88dbeb798892",
+      "name": "Mauna Lani Resort Wikiwiki Course",
+      "city": "Waimea",
+      "holes": 18,
+      "reason": "hole data has 23 holes"
+    },
+    {
+      "ogapiId": "cd160f3e-bb3f-4b39-9e20-33d49c7f4dfa",
+      "name": "Hawaii Country Club",
+      "city": "Wahiawa",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "91a79d20-bf41-4deb-b585-6713641d0e17",
+      "name": "The Ocean Course At Hokuala",
+      "city": "Lihue",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "99cc6f0a-e07c-4f0f-af41-ae7d90301ee8",
+      "name": "Makena Beach Golf Resort",
+      "city": "Kihei",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "a669d7c0-44ff-4649-9c6a-abcf9bd0977b",
+      "name": "The Village Course At Waikoloa",
+      "city": "Waikoloa",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "1fc2fd0a-2dd3-475c-aab5-79f51f8f632d",
+      "name": "Hapuna Golf Course",
+      "city": "Waimea",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "3bc51cae-4e24-498d-80b4-12b9d01b4363",
+      "name": "Maui Nui Golf Club",
+      "city": "Kihei",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "50f08995-c99c-4fb6-8d4b-dfbc9093b881",
+      "name": "Pali Golf Course",
+      "city": "East Honolulu",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "7d920e61-8777-4b06-944b-993b2236dfca",
+      "name": "Hilo Municipal Golf Course",
+      "city": "Hilo",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "01c3614c-e4d8-4dab-9aa4-d904aa7a187d",
+      "name": "Waiehu Golf Course",
+      "city": "Wailuku",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "ccc8d1ae-9d39-420a-9de2-1b254a6ee70f",
+      "name": "Hamakua Country Club",
+      "city": "Honokaa",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "7c013e12-4021-4a2e-864d-0e08e1815161",
+      "name": "Kukio 10 Hole Course",
+      "city": "Kailua-Kona",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "1eeff5db-7034-4989-8a55-ea9a25fc2ce8",
+      "name": "Maui Country Club",
+      "city": "Paia",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "63aaf411-f078-4302-9c36-416cbfb6c57b",
+      "name": "Makena South Course",
+      "city": "Kihei",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "22317255-9745-46d7-93c0-bdb868b7ad15",
+      "name": "Makena South Course",
+      "city": "Makena",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "ee27db52-dfc5-4c6d-a325-6a64d74fa3f3",
+      "name": "Makena South Course",
+      "city": "Kihei",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "22d56b60-24b5-4538-87ab-15c004c3d7c5",
+      "name": "Kaneohe Klipper Golf Course",
+      "city": "HI 96734",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "cdf49986-71c0-43c2-8d06-0bb5f383346a",
+      "name": "Kealohi Par 3 Golf Course",
+      "city": "Joint Base Pearl Harbor Hickam",
+      "holes": 9,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "afe13267-659b-4a7a-b67d-43a4bea5b10c",
+      "name": "Leilehua Golf Course",
+      "city": "Wahiawa",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "0fdeb4bb-0526-4fa8-a8a0-8cdb634a3158",
+      "name": "Mamala Bay Golf Course",
+      "city": "Joint Base Pearl Harbor Hickam",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "add1bf14-984d-430e-879c-9c621c4745ea",
+      "name": "Naval Air Station Barbers Point Golf Course",
+      "city": "Kapolei",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "d6da97f0-b075-4a0c-aaf1-f65e1eb775a5",
+      "name": "Navy Marine Golf Course",
+      "city": "Honolulu",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "b02ce596-13eb-4c02-881c-86adde4702f7",
+      "name": "Walter J Nagorski Golf Course",
+      "city": "Fort Shafter",
+      "holes": 9,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "6a97924f-c4b0-4fef-8699-55be61612727",
+      "name": "Sea Mountain Golf Club",
+      "city": "Naalehu",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "585ef82e-0e1e-4da3-a118-f6e8338624c0",
+      "name": "Hoakalei Country Club",
+      "city": "Kapolei",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "8c1bf5b5-7b8e-4d45-8515-e45b22152c30",
+      "name": "Hoakalei Country Club At Ocean Pointe",
+      "city": "HI 96706",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "a9c1ff3d-cf29-48dc-9f16-e26dd7fed2c6",
+      "name": "Kukuiula Golf Course",
+      "city": "Koloa",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "9ce97004-c961-48d7-9e2a-b5e49a0546ba",
+      "name": "Hualalai Golf Club Nicklaus Course",
+      "city": "Kailua-Kona",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Private\""
+    },
+    {
+      "ogapiId": "8ccf9c98-780b-48ce-b699-f4d6b9124eab",
+      "name": "Hualalai Golf Course",
+      "city": "Kailua-Kona",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Private\""
+    },
+    {
+      "ogapiId": "e9a3bed3-9e33-4139-9707-f6d9d73a3853",
+      "name": "Ke Olu Course At Hualalai",
+      "city": "Kailua-Kona",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Private\""
+    },
+    {
+      "ogapiId": "92646fc3-dbd4-4e2c-ae59-637dc767b93e",
+      "name": "Kiahuna Golf Club",
+      "city": "Poipu",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Semi-Private\""
+    }
+  ]
+}

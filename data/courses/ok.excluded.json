@@ -1,0 +1,552 @@
+{
+  "generated": "2026-12-22",
+  "state": "OK",
+  "excluded": [
+    {
+      "ogapiId": "94c9b907-e701-46ae-9530-5a4bcf33768e",
+      "name": "Antlers Springs Golf Course",
+      "city": "Antlers",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "05454537-14c6-4f6a-a941-bf7691e98f3e",
+      "name": "Beaver Pioneer Park Golf Course",
+      "city": "Beaver",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "149471e8-2a94-4772-bb04-78c60f5c1b40",
+      "name": "Caldwell Golf Course",
+      "city": "Caldwell",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "2bac7b8a-e35a-4386-a756-e1a0b28f26dc",
+      "name": "Cedar Heights Golf Course",
+      "city": "Porter",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "c320fa70-f278-4e6e-956c-7b96822dad6a",
+      "name": "Cheyenne Golf Course",
+      "city": "Cheyenne",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "b0e46b80-83df-46ef-979a-f05cbc8b4278",
+      "name": "Comanche Nation Golf Course",
+      "city": "Cache ",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "731c5ad3-4d99-4aec-a887-8aa8b096814f",
+      "name": "Doby Springs Golf Course",
+      "city": "Buffalo",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "16295e03-933b-4825-bc18-b50c5ff71479",
+      "name": "Five-Hole Golf Course",
+      "city": "Oklahoma City",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "00e9877c-8357-44d5-adf4-4c76d9fb3ae4",
+      "name": "Hobart Municipal Golf Course",
+      "city": "Hobart",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "30bb0a07-a806-44b5-b88b-272662db6fc4",
+      "name": "Kah Wah C Country Club",
+      "city": "Fairfax",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "e4d50209-a576-4e1f-ad8b-36f3cd1d3380",
+      "name": "O'Brien Park Golf Course",
+      "city": "Tulsa",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "0fd355ab-039d-4133-af67-2b3c40944ac7",
+      "name": "OBU Frisbee Golf Course",
+      "city": "Shawnee",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "03385e1e-52f8-46a7-af7d-a0ea1a45e317",
+      "name": "Pawhuska Golf Country Club",
+      "city": "Pawhuska",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "535049fb-6b87-4bbe-bb9d-a3464d1ed490",
+      "name": "Seiling Golf Course",
+      "city": "Seiling",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "db571bf7-de60-42f4-a681-c45e87eb4669",
+      "name": "Wetumka Golf Club",
+      "city": "Wetumka",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "2d75877a-aa77-47ce-997b-4850cee8fcd1",
+      "name": "The Acre",
+      "city": "Tuttle",
+      "holes": 18,
+      "reason": "hole data has 1 holes"
+    },
+    {
+      "ogapiId": "1de9b3b1-1ef4-426d-88f1-6578afcc560f",
+      "name": "GC of Edmond",
+      "city": "Edmond",
+      "holes": 18,
+      "reason": "hole data has 14 holes"
+    },
+    {
+      "ogapiId": "b2796cea-b2be-47c3-9e9a-6c0670927574",
+      "name": "The Wolf At Tenkiller",
+      "city": "Vian",
+      "holes": 18,
+      "reason": "hole data has 14 holes"
+    },
+    {
+      "ogapiId": "a4272a61-98aa-4dab-9977-e3c9b3e5c62a",
+      "name": "Nine At Eagle Crest Golf Course",
+      "city": "Muskogee",
+      "holes": 18,
+      "reason": "hole data has 15 holes"
+    },
+    {
+      "ogapiId": "30308547-f888-4dbc-80d3-acd73965715c",
+      "name": "Cherokee Hills Golf Club",
+      "city": "Catoosa",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "fdac284e-0db8-4925-ae3c-977eb9ab72c9",
+      "name": "Coffee Creek Golf Course",
+      "city": "Edmond",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "da8534ae-abd6-4f0b-a10f-08488d006072",
+      "name": "Meadowbrook Country Club",
+      "city": "Tulsa",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "8e9596fa-8c27-4a46-807b-aeafce253bdf",
+      "name": "Pawhuska Golf Country Club",
+      "city": "Ponca City",
+      "holes": 18,
+      "reason": "hole data has 27 holes"
+    },
+    {
+      "ogapiId": "16527273-4e2d-4f79-b61a-65e1080daf0b",
+      "name": "Oak Tree Country Club East Course",
+      "city": "Edmond",
+      "holes": 18,
+      "reason": "hole data has 28 holes"
+    },
+    {
+      "ogapiId": "31795550-748f-4234-913f-644e72c32f8d",
+      "name": "Olde Page At Page Belcher Golf Course",
+      "city": "Tulsa",
+      "holes": 18,
+      "reason": "hole data has 31 holes"
+    },
+    {
+      "ogapiId": "c1419479-7e95-4ccd-88e8-d50732b9a9c2",
+      "name": "Cedar Valley Augusta Golf Course",
+      "city": "Cedar Valley",
+      "holes": 18,
+      "reason": "hole data has 38 holes"
+    },
+    {
+      "ogapiId": "9586c159-fbd0-4cc5-99c9-7dd9136cae83",
+      "name": "Earlywine Golf Club",
+      "city": "Oklahoma City",
+      "holes": 18,
+      "reason": "hole data has 42 holes"
+    },
+    {
+      "ogapiId": "082b28a5-15b7-4903-8b43-dca632616a76",
+      "name": "WinStar Golf Club & Academy",
+      "city": "Thackerville",
+      "holes": 18,
+      "reason": "hole data has 45 holes"
+    },
+    {
+      "ogapiId": "5f14e083-a771-4b23-aa8b-f76e08f9912c",
+      "name": "Cedar Crest Golf Course",
+      "city": "Skiatook",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "b8525670-ea7a-43a6-87e9-8a154d278eb8",
+      "name": "Golden Oaks Village Green Golf",
+      "city": "Enid",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "5d32c18d-38ab-4425-aaa6-b231698c0ea5",
+      "name": "Southern Hills Country Club",
+      "city": "Tulsa",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "59b7e37d-9abe-4d39-9b93-2ba5b96b3ed6",
+      "name": "White Barn Estates",
+      "city": "Stillwater",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "55459a5d-60c8-46e0-a9ec-724eb05851d9",
+      "name": "Brier Creek Golf Course",
+      "city": "Stigler",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "9dae2ccf-86f0-447d-9512-59e24024569b",
+      "name": "The Links At Mustang Creek Golf Country Club",
+      "city": "Oklahoma City",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "df39d6ca-c8e7-4d8e-a5c8-a0d3fc4d550f",
+      "name": "Laverne Golf Country Club",
+      "city": "Laverne",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "b92b1a9b-66ce-4484-8eee-187a2c19c582",
+      "name": "Quail Ridge Golf Course",
+      "city": "Grove",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "11ef0b7a-295b-4f7d-a26a-ecb78f472fd3",
+      "name": "Tishomingo Golf Course",
+      "city": "Tishomingo",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "1a343461-31a3-4bdc-a921-8826daa31076",
+      "name": "Choctaw Country Club",
+      "city": "Poteau",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "5efdec20-bb26-49b6-91ef-349c89f90fe9",
+      "name": "Frederick Golf Country Club",
+      "city": "Frederick",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "29b09af6-9b39-4c29-9628-95d57c5ddc4e",
+      "name": "Tahlequah City Golf Course",
+      "city": "Tahlequah",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "320699fa-6fa9-4f4a-ba7e-eac0f25d001f",
+      "name": "Buncombe Creek Golf Course",
+      "city": "Kingston",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "ee320551-8692-4c24-ad31-783f010ee0b6",
+      "name": "Chickasha Golf Country Club",
+      "city": "Chickasha",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "0ac4a807-b97c-4cb9-aa2a-abb200a4169a",
+      "name": "Pawnee Municipal Golf Course",
+      "city": "Pawnee",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "9a4b5225-f3b5-40ac-8cc6-3a1be81c3351",
+      "name": "Keystone Golf Course",
+      "city": "Cleveland",
+      "holes": 9,
+      "reason": "implausible total par 44"
+    },
+    {
+      "ogapiId": "a3a0f84a-bbcf-48bd-a74d-037e12b3efc6",
+      "name": "Muskogee Country Club",
+      "city": "Muskogee",
+      "holes": 18,
+      "reason": "implausible total par 78"
+    },
+    {
+      "ogapiId": "d1efd73c-6ce1-4a6a-82ef-2c832bb890b3",
+      "name": "Coves Golf Club",
+      "city": "Afton",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "12b55f17-fbce-4ebd-be61-ea256c3cde62",
+      "name": "Lawton Country Club",
+      "city": "Lawton",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "defdf951-f798-4d33-b860-15e1d11c04c5",
+      "name": "Sapulpa Municipal Golf Course",
+      "city": "Sapulpa",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "08fadd32-d120-4aea-b09f-c21664922d4b",
+      "name": "Westwood Park Golf Course",
+      "city": "Norman",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "163bcdac-a466-4172-917b-7406964737ac",
+      "name": "Broadmoore Golf Course",
+      "city": "Moore",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "a775c441-00cc-4a00-ad42-4843908ac06d",
+      "name": "Falconhead Resort Country Club",
+      "city": "Burneyville",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "ec99ad3b-59c0-4081-9d54-6d9f0a9e4db2",
+      "name": "Windy Trails Golf Course At Altus Afb",
+      "city": "Altus AFB",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "fd72cc5c-e15e-45d9-bdbb-6a5cd32f7421",
+      "name": "Cobblestone Golf Course",
+      "city": "Muskogee",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "cc743b4c-7cdd-41c5-894b-4049f6fc21d0",
+      "name": "Twin Oaks Golf Course",
+      "city": "Duncan",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "abe3a5df-73fd-4c3c-968f-7aec9ac71ca5",
+      "name": "Brent Bruehl Memorial Golf Course",
+      "city": "Purcell",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "de1e54d2-fa49-44ce-b1c2-3a53da4b247b",
+      "name": "Generations Golf Course",
+      "city": "Marlow",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "98aa9cb8-4d6d-421e-8795-6606bacfb68f",
+      "name": "Buffalo Rock Golf Venue",
+      "city": "Cushing",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "f067aa12-a610-4d5b-a904-4fbcef66cf0e",
+      "name": "Eighteen At Eagle Crest Golf Course",
+      "city": "Muskogee",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "6fd860ce-77e8-43dd-af04-cae3f10c4db0",
+      "name": "Jimmie Austin Golf Course",
+      "city": "Seminole",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "9cc8ce15-883e-45bc-b9f1-3227feb4f3a8",
+      "name": "Sequoyah State Park Golf Course",
+      "city": "Hulbert",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "a3062811-0b1f-4918-9bd1-32d2b1dda9f5",
+      "name": "Shawnee Golf Country Club",
+      "city": "Shawnee",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "420e9a17-d5f2-43d2-8c9c-2b00b49fea89",
+      "name": "Pryor Creek Municipal Golf Course",
+      "city": "Pryor",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "507bf13e-be81-43f4-bc1a-c117aa90ed75",
+      "name": "Lone Pine Golf Course",
+      "city": "Claremore",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "ce935bb8-d2c7-4c91-a5a3-76ecfa16aec3",
+      "name": "New Kirk Country Club",
+      "city": "Newkirk",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "4ee070b3-e7ff-4bb6-92c1-e493e9c051b1",
+      "name": "Okemah Golf Course",
+      "city": "Okemah",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "feb37fa2-1e63-4c28-bb95-dbf7087a134b",
+      "name": "Shattuck Golf Country Club",
+      "city": "Shattuck",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "faabd097-8f78-4b0f-8064-011261730796",
+      "name": "Wildhorse Golf Course",
+      "city": "Velma",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "a55dd3a2-e5d9-4e48-b57d-7a3113d446c2",
+      "name": "Cedar Links Country Club",
+      "city": "Broken Arrow",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "28906319-04fe-461d-9384-039506c2fc21",
+      "name": "Northern Hills Golf Course",
+      "city": "Enid",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "540f82fa-2a84-4e30-b60c-1181cee59ef7",
+      "name": "Oil Field Recreation Association Golf Course",
+      "city": "Healdton",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "a08fcd1c-44db-49ce-8776-674c141ba62e",
+      "name": "Westwood Golf Course",
+      "city": "Norman",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "12cee188-97c9-4391-929d-e7441c69df36",
+      "name": "Wolf Mountain Golf Club",
+      "city": "Wister",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "8eb81618-340f-43be-b238-7b48dbeb785c",
+      "name": "Fort Sill Golf Club",
+      "city": "Fort Sill",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "ab332d8f-ff12-4f28-8dc9-715a14038965",
+      "name": "Tinker Afb Golf Course",
+      "city": "Tinker AFB",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "174e465c-ed6f-4903-87aa-08619ba3dbaa",
+      "name": "Windy Trails",
+      "city": "Altus",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "52248c58-9287-49b7-a4b4-145192f1b3d1",
+      "name": "Patriot Golf Club",
+      "city": "Owasso",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "af6db1e3-f2b5-4ee1-b009-81209112bbc2",
+      "name": "Panhandle State University Golf Course",
+      "city": "Goodwell",
+      "holes": 9,
+      "reason": "unknown access type \"Public/University\""
+    },
+    {
+      "ogapiId": "2bf8dc8d-f777-4df2-8570-5341ee46b8ab",
+      "name": "Karsten Creek Golf Club",
+      "city": "Stillwater",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    }
+  ]
+}

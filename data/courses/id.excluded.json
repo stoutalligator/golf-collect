@@ -1,0 +1,341 @@
+{
+  "generated": "2026-12-22",
+  "state": "ID",
+  "excluded": [
+    {
+      "ogapiId": "1777b1c7-2467-41fb-abc7-3874a7353e94",
+      "name": "Galena Ridge At Silver Mountain Resort",
+      "city": "Kellogg",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "name": "Sage Lakes Municipal Golf Course",
+      "city": "Idaho Falls",
+      "holes": 18,
+      "reason": "duplicate of sage-lakes-golf-course (same card and 0.44 mi apart, \"Sage Lakes Golf Course\" ≈ \"Sage Lakes Municipal Golf Course\")"
+    },
+    {
+      "ogapiId": "4368753e-a9c3-49d9-9e85-f0f7ad902d64",
+      "name": "Caribou Highlands Golf And Rv",
+      "city": "Grace",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "7c01bdda-728e-4cbb-8a63-60bb26d5831f",
+      "name": "Yellow Pine Golf Course",
+      "city": "Yellow Pine",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "bc06cec7-3afd-45b0-8242-43a06c1008a3",
+      "name": "Rexburg Golf Club",
+      "city": "Rexburg",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "4f38bbd4-f30b-4135-b3a6-2b09e5137a1c",
+      "name": "The Club at Rock Creek",
+      "city": "Coeur d'Alene",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "0939ddc2-d516-4999-a52d-8fc3bfc50652",
+      "name": "Tributary",
+      "city": "Driggs",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "bb5f4759-1fbb-40b7-9397-f606311542f6",
+      "name": "University Golf Course",
+      "city": "Moscow",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "09794936-c3c0-4975-a8a1-d9e99d3d63c1",
+      "name": "Sand Creek Short Course",
+      "city": "Idaho Falls",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "8611b5ba-22bd-4670-bbe2-6a9a95083913",
+      "name": "Championship At Ridgecrest Golf Course",
+      "city": "Nampa",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "67c55d9f-dbf3-4543-8c08-49d4639d864d",
+      "name": "Headwaters Club At Teton Springs Par 3 Course",
+      "city": "Victor",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "3079936a-fe64-4dfd-9c0e-bdbaabcfa8ee",
+      "name": "The Club At Black Rock 18 Hole Putting Course",
+      "city": "Coeur d'Alene",
+      "holes": 18,
+      "reason": "hole data has 27 holes"
+    },
+    {
+      "ogapiId": "24388f3e-282f-49a8-a395-b5169383d4bd",
+      "name": "Island Park Golf Course",
+      "city": "Island Park",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "1e84ef3b-7370-45f6-8b5e-985dae0e07b7",
+      "name": "Ranch Club Golf Course",
+      "city": "Priest River",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "8d09dfdc-db62-492e-94ad-a0bae326e742",
+      "name": "Indian Lakes Golf Club",
+      "city": "Boise",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "45f2070c-41a3-4345-9298-9ec36b022c46",
+      "name": "Oregon Trail Country Club",
+      "city": "ID 83276",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "3af9ed49-54d4-4552-85d8-02230305e7d8",
+      "name": "Shoshone Golf Tennis Club",
+      "city": "Kellogg",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "f1744ccf-6c62-48fa-b9b7-d53d6ab2dafe",
+      "name": "Bigwood Golf Course",
+      "city": "Ketchum",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "bea6966c-5b72-4f28-911b-39c51939cc98",
+      "name": "Dempsey Ridge Golf Course",
+      "city": "Lava Hot Springs",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "ad5c9950-e4f5-4e0d-95d2-33645a50ff71",
+      "name": "Mirror Lake Golf Course",
+      "city": "Bonners Ferry",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "dae0dcef-1d54-449e-9781-88e9f1e81ff1",
+      "name": "The Elks Golf Course At Sandpoint",
+      "city": "Ponderay",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "b3146daa-2915-40b2-ad35-405cab52fc6a",
+      "name": "St Maries Golf Course",
+      "city": "Saint Maries",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "f653830c-f333-43ad-9d0e-17a33bd92b2c",
+      "name": "Salmon Valley Golf Course",
+      "city": "ID 83467",
+      "holes": 9,
+      "reason": "implausible total par 44"
+    },
+    {
+      "ogapiId": "29d9b6c9-7bb0-4b34-8091-36b57faa10f2",
+      "name": "Clear Lake Country Club",
+      "city": "Buhl",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "036b7a28-cc0c-4663-81d0-dc97c7b71cb6",
+      "name": "The Idaho Club",
+      "city": "Sandpoint",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "d52cf8d9-637d-42b1-9b4b-05c344511ac4",
+      "name": "The Links At Teton Peaks",
+      "city": "Driggs",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "7af8e113-66f8-440b-90c3-31ed343b6d8d",
+      "name": "Eagle Hills Golf Course",
+      "city": "Eagle",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "7eb1b1f7-3dd0-41c2-8276-5425d308a46a",
+      "name": "Meadowcreek Golf Resort",
+      "city": "New Meadows",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "4fa4d05c-ee98-4822-8865-6d04acf54ec9",
+      "name": "Teton Reserve",
+      "city": "Victor",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "26279c7a-fcb7-46ef-aaed-46aaf8c52c88",
+      "name": "Bryden Canyon Public Golf Course",
+      "city": "Lewiston",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "154e7b21-f626-47a0-b6eb-d96d59e6a5d8",
+      "name": "River Birch Golf Course",
+      "city": "Star",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "d62d8c0e-0c3d-4771-9f36-04bf354e69af",
+      "name": "Creston Golf Club",
+      "city": "Creston",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "d1168a88-a57d-4c30-a726-aaac1d500b63",
+      "name": "Lewiston Golf Country Club",
+      "city": "Lewiston",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "e307dda4-a526-4928-b538-bbb842613138",
+      "name": "Challis Golf Course",
+      "city": "Challis",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "113e63e2-cb07-4c95-8e67-7fef1a003d99",
+      "name": "Council Mountain Golf Course",
+      "city": "Council",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "2fca10c0-c8df-466b-98f8-caf2ffe477a5",
+      "name": "Emmett Golf Course And Event Facilities",
+      "city": "Emmett",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "1a6e9f77-cec4-4522-9461-a2909a9b729a",
+      "name": "Grangeville Country Club",
+      "city": "Grangeville",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "304e9b6c-e93d-4588-a0fb-26cdff6f5a9a",
+      "name": "Preston Golf Country Club",
+      "city": "Preston",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "9e41a0b6-8b13-4aeb-bd18-1cbe96599871",
+      "name": "Cedar Park Putting Course",
+      "city": "Rigby",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "53eb98c7-a51c-4c5e-b48f-891faf694673",
+      "name": "River Club",
+      "city": "Garden City",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "9de5cec3-628f-45ec-8b7d-fd09b359d4bc",
+      "name": "Silver Sage Golf Course",
+      "city": "Mountain Home AFB",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "af5c860a-d39e-44bb-85a2-43e9cdd4a34f",
+      "name": "Cda National Reserve",
+      "city": "Coeur d'Alene",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "49207b16-3138-48da-9d51-d78780bbe0e9",
+      "name": "Headwaters Club At Teton Springs",
+      "city": "Victor",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "0302cb74-5297-4add-b343-3e7c68e432f9",
+      "name": "Moscow Elks Golf Club",
+      "city": "Moscow",
+      "holes": 9,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "0f0e09bd-bf70-4e4d-a31d-e1424f92946e",
+      "name": "Rupert Country Club",
+      "city": "Rupert",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "fb818a89-5257-4b82-a7f5-289be90bf0d2",
+      "name": "The Hayden Lake Country Club",
+      "city": "Hayden Lake",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "a26df50e-8cc4-4b97-977b-83f90890a642",
+      "name": "Whitetail Golf Club",
+      "city": "McCall",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "8079cfd6-663f-4d69-9589-08cb2e0855ff",
+      "name": "Terrace Lakes Resort",
+      "city": "Garden Valley",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    }
+  ]
+}

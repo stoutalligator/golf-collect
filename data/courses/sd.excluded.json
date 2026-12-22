@@ -1,0 +1,293 @@
+{
+  "generated": "2026-12-22",
+  "state": "SD",
+  "excluded": [
+    {
+      "ogapiId": "b16ae322-97fd-4e2e-a3b1-34bdf351d349",
+      "name": "Bennett City Golf",
+      "city": "Martin",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "c4bd6e7a-30d2-454c-9c3b-9d924d88f339",
+      "name": "Forest Drive Disc Golf Course",
+      "city": "Richmond",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "b94f6d43-2dc8-4637-98b4-b870757bc316",
+      "name": "Gate City Golf Course",
+      "city": "Gary",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "c6209701-9757-49e8-be5a-90bc81c86734",
+      "name": "Kiwanis Disc Golf Course",
+      "city": "Mitchell",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "a5512e6a-3c4a-4cca-b4ee-28b78410f5ed",
+      "name": "Britton Country Club",
+      "city": "Britton",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "1e6513ba-b1e2-4807-a5df-ca9d83917374",
+      "name": "Chamberlain Country Club",
+      "city": "Oacoma",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "2889a107-1921-4e3e-af3c-c563cb2a3dcd",
+      "name": "Executive Golf Course",
+      "city": "Rapid City",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "57407e51-0dfa-409f-8b45-8940e9a5547a",
+      "name": "Gregory Golf Course",
+      "city": "Gregory",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "37aed83e-4fc3-4d20-82cb-aba53fb4efcf",
+      "name": "Kingsbury County Country Club",
+      "city": "De Smet",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "e97e04d0-3b0a-4978-b2d3-6c0a7e010507",
+      "name": "Oahe Hills Golf Course",
+      "city": "Mobridge",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "84e2b537-0e8a-4694-89ac-d17f6db954a8",
+      "name": "Olive Grove Golf Course",
+      "city": "Groton",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "262361d9-760c-42c8-bc20-cf7340855bb8",
+      "name": "Rocky Knolls Golf Course",
+      "city": "Custer",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "ce594e34-d69f-4f73-bbf9-293ba3921c9f",
+      "name": "Split Rock Country Club",
+      "city": "Ipswich",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "947f7be1-c6a0-4242-a86a-f9ef34df386c",
+      "name": "Springs Country Club",
+      "city": "Wessington Springs",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "f9804cbc-3a84-4fd7-bd95-cec9e8b22db7",
+      "name": "Wall Golf Course",
+      "city": "Wall",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "533c4bdb-4433-4099-94d2-8721d17a7dac",
+      "name": "Winner Country Club",
+      "city": "Winner",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "f1ee2a28-ac1c-49e0-bb1c-607fda36acac",
+      "name": "Prairie Ridge Golf Course",
+      "city": "Box Elder",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "28dd482f-984e-431c-b1a9-c71ace7b9289",
+      "name": "Valley View Golf Course",
+      "city": "Freeman",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "74dd8c1a-6afc-41c0-ae6d-21b78f8c81dc",
+      "name": "Dunes Golf Course",
+      "city": "Fort Pierre",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "07a49794-802c-435d-b280-6b6fe23aed11",
+      "name": "Elks Golf Course",
+      "city": "Rapid City",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "bf4620b1-597f-4f3c-9542-bb8691a54bae",
+      "name": "Fox Run Golf Course",
+      "city": "Yankton",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "cf1751db-88bc-484d-be05-41ca399e0b0a",
+      "name": "Lakeview Golf Course",
+      "city": "Mitchell",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "5df06311-667a-44f4-8c3b-3e1f96993982",
+      "name": "The Bluffs",
+      "city": "Vermillion",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "ed1fbbb6-13ed-45cb-8d3a-d6e44f91f187",
+      "name": "Lee Park Golf Course",
+      "city": "Aberdeen",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "0a1f7d3a-da48-493b-a34f-172a5d32a854",
+      "name": "Bakker Crossing Championship Golf Course",
+      "city": "Sioux Falls",
+      "holes": 18,
+      "reason": "hole data has 23 holes"
+    },
+    {
+      "ogapiId": "b6bae786-3ce7-493e-a0b3-3d87b2d28fa2",
+      "name": "9-Hole Short/Executive Course",
+      "city": "Brookings",
+      "holes": 18,
+      "reason": "hole data has 28 holes"
+    },
+    {
+      "ogapiId": "59e1f611-1808-45a9-857a-9c28ee1e8685",
+      "name": "Castlewood Golf Course",
+      "city": "Castlewood",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "a6eb1628-5649-4f99-901f-0f0cea0cb851",
+      "name": "Cattail Crossing Golf Course",
+      "city": "Watertown",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "3ae6180a-1eb9-4914-8219-e7e9d5a55d3b",
+      "name": "Clark Golf Course",
+      "city": "Clark",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "3273b66c-98fd-413b-a892-e7667b585e64",
+      "name": "Fisher Grove Country Club",
+      "city": "Frankfort",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "19685786-c06b-4fa6-8516-f48d5f45e45c",
+      "name": "Huron Country Club",
+      "city": "Huron",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "eab31a1c-ac00-47c7-80cb-fb50584f8d21",
+      "name": "Lenkota Country Club",
+      "city": "Lennox",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "1b66d3ad-7861-4a68-8f2b-c8ffc80e4791",
+      "name": "Scotland Dawson Creek Golf Course",
+      "city": "Scotland",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "3a69335d-b60c-4eca-a59c-6183da878429",
+      "name": "Springfield Golf Club",
+      "city": "Springfield",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "596d79c2-7101-426d-b5f3-53b80a55aa62",
+      "name": "Tomahawk Lake Country Club",
+      "city": "Brownsville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "b001c6ba-b33e-44bf-a17e-d618897bdde0",
+      "name": "Village Green Golf Course",
+      "city": "Howard",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "4b1f6c03-6e3e-4a3f-a4ce-4e50b2882cd5",
+      "name": "Meadow Creek Golf Course",
+      "city": "Volga",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "7670bcee-c907-446b-8ba2-a01c01d0ed4a",
+      "name": "Arrowhead Club",
+      "city": "Rapid City",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "0bf37395-5f66-42d1-aaf9-a9c42fa60438",
+      "name": "Dry Run Creek Park & Disc Golf Course",
+      "city": "Mitchell",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "0a3a9256-790b-46c3-89a8-206b2bc82286",
+      "name": "Sutton Bay Golf",
+      "city": "Agar",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "9720fd3c-c814-474e-99e6-d218b20b48c8",
+      "name": "Hillsview Golf Club",
+      "city": "Pierre",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Municipal\""
+    }
+  ]
+}

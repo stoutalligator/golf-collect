@@ -1,0 +1,173 @@
+{
+  "generated": "2026-12-22",
+  "state": "WY",
+  "excluded": [
+    {
+      "name": "Teton Pines Country Club Resort",
+      "city": "Jackson",
+      "holes": 18,
+      "reason": "duplicate of teton-pines (same card and 0.36 mi apart, \"Teton Pines\" ≈ \"Teton Pines Country Club Resort\")"
+    },
+    {
+      "ogapiId": "b5229e1e-fbfe-47f4-abce-45b5823a7061",
+      "name": "A Bar A Ranch Golf Course",
+      "city": "Encampment",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "3c173d90-ed1c-4403-8269-de34a78a4186",
+      "name": "Cedar Pines Golf Course",
+      "city": "Upton",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "3e452dd3-b25d-450e-988a-d51e6f65ee1d",
+      "name": "Leaning Rock Golf Course",
+      "city": "Pine Bluffs",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "c32b4205-a338-493a-9cf0-b6666f552198",
+      "name": "Sinclair Golf Club",
+      "city": "Sinclair",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "1ac3ad32-762c-4807-91b3-d838a4ea9bec",
+      "name": "Old Baldy Club",
+      "city": "Saratoga",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "2e3a5fca-6a66-4d2f-8064-1b81e47aed99",
+      "name": "Saratoga Inn Golf Course",
+      "city": "Saratoga",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "08707a03-eb53-45b6-b9d0-b324e0b0a079",
+      "name": "Targhee Village Golf Course",
+      "city": "Alta",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "e09baab8-7428-4f5b-8b72-d65b681c21e4",
+      "name": "Wheatland Golf Club",
+      "city": "Wheatland",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "ffee1b23-2be2-4680-8981-0afb6e3d5dd2",
+      "name": "Legion Town Country Club",
+      "city": "Thermopolis",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "3d76778e-a3af-4e46-968a-290043965f29",
+      "name": "Lusk Municipal Golf Course",
+      "city": "Lusk",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "93cc9a84-740e-443a-8660-f28f434fae6c",
+      "name": "Cottonwood At Torrington Golf Course",
+      "city": "Torrington",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "5ecab53c-02d1-4aa9-ba4a-06967ce35ce4",
+      "name": "Jackson Hole Golf Tennis Club",
+      "city": "Jackson",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "78f5dfcf-baae-4bf0-9e30-8906888a98e5",
+      "name": "Riverton Country Club",
+      "city": "Riverton",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "57a5a268-709c-4162-ba7f-4b9835b83bae",
+      "name": "Casper Golf Club Park Links Course",
+      "city": "Casper",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "b8efe414-ea24-4f16-84a1-096c7b98f4b2",
+      "name": "Casper Golf Club Highlands Park Course",
+      "city": "Casper",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "4eaa06c4-1b6c-4ca8-8b11-6ef870eb830d",
+      "name": "F E Warren Afb Golf Club",
+      "city": "FE Warren AFB",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "c78380fb-7de5-4502-9446-7ae650a82401",
+      "name": "Fossil Island Golf Club",
+      "city": "Fontenelle",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "4b4ef367-c21e-4eda-ad60-1d6d96b1af68",
+      "name": "Hidden Bridge Golf Club",
+      "city": "Sheridan",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "c0d5f1c7-71a3-4437-a89b-5464e304fd07",
+      "name": "Kingham Prairie View Golf Course",
+      "city": "Cheyenne",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "e7cd9e71-4cb8-44ff-bd74-19b39c86c588",
+      "name": "Andersons Creek Golf Club",
+      "city": "Stanley Bridge",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "4a2146b5-9204-4a87-97ae-a19fdddd4c6f",
+      "name": "Francis E. Warren Air Force Base Golf Course",
+      "city": "Francis E. Warren Air Force Base",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "00d2e5a5-49c3-41db-acd3-49227c582f10",
+      "name": "Shooting Star Of Jackson Hole",
+      "city": "Teton Village",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Community\""
+    },
+    {
+      "ogapiId": "13b2b785-c6d8-4da1-ab44-8d846286ae2b",
+      "name": "The Golf Club At Devils Tower",
+      "city": "Hulett",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    }
+  ]
+}

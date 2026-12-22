@@ -1,0 +1,600 @@
+{
+  "generated": "2026-12-22",
+  "state": "AR",
+  "excluded": [
+    {
+      "name": "Scotsdale Golf Course",
+      "city": "Bella Vista",
+      "holes": 18,
+      "reason": "duplicate of bella-vista-country-club-scotsdale-course (same card and 0.28 mi apart, \"Bella Vista Country Club Scotsdale Course\" ≈ \"Scotsdale Golf Course\")"
+    },
+    {
+      "ogapiId": "56333056-8037-484c-b452-758d5ba5e19d",
+      "name": "Batesville Country Club",
+      "city": "Batesville",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "c889090a-87a6-43d5-8b1f-00f914def46a",
+      "name": "Blytheville Municipal Golf Course",
+      "city": "Blytheville",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "880ddaa8-c0ec-4ec2-ad78-d1c913835a62",
+      "name": "Branchwood Disc Golf Course",
+      "city": "Bella Vista",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "42edc5c1-1b6a-41ae-a408-172c4e08d37c",
+      "name": "Crooked Creek Golf Course",
+      "city": "Gravesville",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "b6adc311-cd6e-4503-bd7b-25bbe7aa08ef",
+      "name": "Cypress Creek Country Club",
+      "city": "Augusta",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "e899d54f-3a5a-4afb-a7a0-28f117d96fbc",
+      "name": "England Country Club",
+      "city": "England",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "4bf6c8fd-d551-4b6f-8350-4764c785a481",
+      "name": "Fordyce Country Club",
+      "city": "Fordyce",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "18ec82e7-92db-4dd6-88e6-927be3f66aec",
+      "name": "Lake Village Country Club",
+      "city": "Lake Village",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "b1545de9-02cd-4ebe-8a33-d4772065aac4",
+      "name": "Oakridge Golf Course",
+      "city": "Huntsville",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "28b0b0a9-014f-4ec0-b22a-618170072bdb",
+      "name": "Pines Golf Club",
+      "city": "Clarendon",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "14833cb3-fc5f-4f80-af46-3d4fd44ef1e2",
+      "name": "Walnut Ridge Golf Country Club",
+      "city": "Walnut Ridge",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "1aa51dab-72b9-4e39-a577-40301ccb4bba",
+      "name": "Bunker Hill Golf Course",
+      "city": "Houston",
+      "holes": 18,
+      "reason": "hole data has 12 holes"
+    },
+    {
+      "ogapiId": "f8317574-538d-4c9b-aaeb-7eb2c1856232",
+      "name": "The First Tee Of Fort Smith The Jack Stephens Youth Golf Academy",
+      "city": "Fort Smith",
+      "holes": 18,
+      "reason": "hole data has 15 holes"
+    },
+    {
+      "ogapiId": "90fc0ab0-4234-4530-910c-b4d725029236",
+      "name": "Pine Valley Golf Course",
+      "city": "North Little Rock",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "11045799-37de-43cb-a694-9a74eee40b0e",
+      "name": "Dogwood Golf Course",
+      "city": "Bella Vista",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "f506e025-dea4-40b1-a654-f6a86bd6d991",
+      "name": "Searcy Country Club",
+      "city": "Searcy",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "544a9037-25e2-4567-9794-c03ad7895aca",
+      "name": "The Course At River Oaks",
+      "city": "Searcy",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "904022e6-2b83-4342-9f20-2f821ba0f13e",
+      "name": "Magnolia Silo At Ben Geren Regional Park Golf Course",
+      "city": "Fort Smith",
+      "holes": 18,
+      "reason": "hole data has 24 holes"
+    },
+    {
+      "ogapiId": "9fe5d9ca-2d08-48f0-933d-aefa9f8c8c43",
+      "name": "Magnolia Willow At Ben Geren Regional Park Golf Course",
+      "city": "Fort Smith",
+      "holes": 18,
+      "reason": "hole data has 25 holes"
+    },
+    {
+      "ogapiId": "b189b3fd-3436-400f-88cb-5a9145adf484",
+      "name": "Regulation At Pleasant Valley Country Club",
+      "city": "Little Rock",
+      "holes": 18,
+      "reason": "hole data has 28 holes"
+    },
+    {
+      "ogapiId": "d99e2d2d-855a-479c-a838-d0bfc577d8ba",
+      "name": "Willow Silo At Ben Geren Regional Park Golf Course",
+      "city": "Fort Smith",
+      "holes": 18,
+      "reason": "hole data has 30 holes"
+    },
+    {
+      "ogapiId": "6340517a-76fe-4aac-a2c6-983699cce592",
+      "name": "Ben Geren Golf Course",
+      "city": "Fort Smith",
+      "holes": 18,
+      "reason": "hole data has 31 holes"
+    },
+    {
+      "ogapiId": "d1c56319-352e-4cc0-aa4f-331f1e32bd77",
+      "name": "Eagle Hill Golf Athletic Club",
+      "city": "Little Rock",
+      "holes": 18,
+      "reason": "hole data has 32 holes"
+    },
+    {
+      "ogapiId": "b6789a3d-023f-4d02-a459-787dd5c1f666",
+      "name": "Third Nine At Pleasant Valley Country Club",
+      "city": "Little Rock",
+      "holes": 18,
+      "reason": "hole data has 32 holes"
+    },
+    {
+      "ogapiId": "82a7d03e-fb94-4087-8cde-c501812352c7",
+      "name": "Isabella Golf Course",
+      "city": "Hot Springs Village",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "076296cd-dff0-471b-bf5f-e8ab077c0ba5",
+      "name": "Marianna Country Club",
+      "city": "Marianna",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "353fe07d-cee0-4a24-857f-3e866c1db1ec",
+      "name": "Red Martin Country Club",
+      "city": "Gurdon",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "07ab04c1-e9ee-4f18-a538-f9946f344baf",
+      "name": "Red River Golf Club",
+      "city": "Clinton",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "ac9e11ec-addf-4671-a95a-7cb0602c3acc",
+      "name": "Delta Country Club",
+      "city": "McGehee",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "a0bb4d6c-58a4-4532-8a05-85474700a375",
+      "name": "Golf North Hills",
+      "city": "Jonesboro",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "cd7563ae-50c6-4659-bfae-904361ab9c14",
+      "name": "Pine Hills Country Club",
+      "city": "Smackover",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "e36e9b34-3e17-444e-9bbb-39b41cffeaad",
+      "name": "Big Lake Country Club",
+      "city": "Manila",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "2a54f18a-eee1-46ec-aeef-b82029f7d8d5",
+      "name": "Trumann Country Club",
+      "city": "Trumann",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "e05512a0-f2f5-4110-b324-052b7e96f39e",
+      "name": "Walnut Lake Country Club",
+      "city": "Pickens",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "091476b2-c6b3-4f7d-9e64-8fabc46a5355",
+      "name": "Warren Country Club",
+      "city": "Warren",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "fcb59bd0-17a5-42c4-bf3b-b0e38d0bd603",
+      "name": "Dequeen Country Club",
+      "city": "De Queen",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "4f221879-277d-4dc8-9584-aeb04e4cb8dc",
+      "name": "Ozark Recreation Association Club",
+      "city": "Ozark",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "eaffd6eb-13e3-429c-8381-7a377fae0c54",
+      "name": "Monticello Country Club",
+      "city": "Monticello",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "0133bd58-790d-4679-bc75-61e425aa267b",
+      "name": "Grand Prairie Country Club",
+      "city": "Hazen",
+      "holes": 9,
+      "reason": "implausible total par 44"
+    },
+    {
+      "ogapiId": "7a5306d3-7ffa-45af-a446-00cb5d529db0",
+      "name": "Sugar Creek Country Club",
+      "city": "Piggott",
+      "holes": 9,
+      "reason": "implausible total par 45"
+    },
+    {
+      "ogapiId": "da6da9a2-d300-4427-be6c-b11e567349dd",
+      "name": "Russellville Country Club",
+      "city": "Dover",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "ae970a5c-d5dc-44ce-a764-403dbd087465",
+      "name": "Village Creek Golf Club",
+      "city": "Newport",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "04afb618-d1f1-49c6-89fa-49df6485c68c",
+      "name": "Diamondhead Golf Club",
+      "city": "Hot Springs",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "1ca50f8d-f7ca-42a5-a71f-739217e7e422",
+      "name": "Foxwood Country Club",
+      "city": "Jacksonville",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "249e032f-cb45-4734-bf49-7a7d8f479e6a",
+      "name": "Malvern Country Club",
+      "city": "Malvern",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "79ea5dd2-cb7c-4763-99bc-c5bf22a9bf82",
+      "name": "Blytheville Country Club",
+      "city": "Blytheville",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "8730de5b-e97b-44b7-a6b5-0db0117d020d",
+      "name": "Galla Creek Golf Course",
+      "city": "Pottsville",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "a429a9bc-a3f5-428f-91cb-6373fbe766c5",
+      "name": "Red Apple Inn Country Club",
+      "city": "Heber Springs",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "ab978047-7a50-45ec-8727-bc630bc9dc93",
+      "name": "Glenwood Country Club",
+      "city": "Glenwood",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "752bccfa-ae4c-4ff8-bcca-302b6740d0c2",
+      "name": "Indian Hills Golf Resort",
+      "city": "Fairfield Bay",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "22969b3a-f60c-401a-81c3-63168e22affd",
+      "name": "Nashville Country Club",
+      "city": "Nashville",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "d2f743fc-6330-40f9-9e6d-033dd28d0661",
+      "name": "Cherokee Creek Golf Club",
+      "city": "Booneville",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "1187aa43-e1d8-48c7-a01e-47177dd8a5ec",
+      "name": "Helena Country Club",
+      "city": "West Helena",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "2d8956c5-bace-4178-8642-9bc0074f629d",
+      "name": "Lions Club Golf Course",
+      "city": "El Dorado",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "9bb9ee2d-6b7f-4bf4-911a-c83086cec15d",
+      "name": "Paragould Country Club",
+      "city": "Paragould",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "7f2885ca-470a-493d-a140-8ef0dadf171a",
+      "name": "Springdale Country Club",
+      "city": "Springdale",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "6304fb0c-9e64-4000-90e0-b1c9f6192dd4",
+      "name": "Vache Grasse Country Club",
+      "city": "Greenwood",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "83ac56ed-79df-4e3d-876a-7653afd26ffb",
+      "name": "Desoto Golf Course",
+      "city": "Hot Springs Village",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "c5aabb8f-cc74-4897-8ebb-59d53b7791ee",
+      "name": "North At Cherokee Village",
+      "city": "Cherokee Village",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "2d2baace-74ab-45f2-8e7b-1c50c90db06b",
+      "name": "Fianna Hills Country Club",
+      "city": "Fort Smith",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "5b8acf11-67d3-4712-a5ae-7457ac456b87",
+      "name": "Longhills Golf Course",
+      "city": "Benton",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "28303bc3-aec8-4d8a-bc31-f769d19c42cb",
+      "name": "Bald Knob Country Club",
+      "city": "Bald Knob",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "fabf6cc0-33c7-4449-a191-fb03324456c8",
+      "name": "Bella Vista Country Club Berksdale Course",
+      "city": "Bella Vista",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "f85e677d-17fe-4ded-b033-c98c8f7f0720",
+      "name": "Country Mark Golf Course",
+      "city": "Beirne",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "447eaffa-740c-4695-a17d-bd728c3c5141",
+      "name": "Fox Hills Country Club",
+      "city": "Paragould",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "a6ffc69f-dfa4-4d23-a44c-46d82ee144c8",
+      "name": "Jaycee Golf Course",
+      "city": "Pine Bluff",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "91cff36d-dd85-4489-90b0-05d4b2be67eb",
+      "name": "Little Creek Recreation Club",
+      "city": "Ratcliff",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "cc909dd7-fbe5-466e-b589-d42396128fef",
+      "name": "Osceola Golf Course",
+      "city": "Osceola",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "48943c33-cfa5-4cdd-a7a6-79c2d30d7bf2",
+      "name": "Ouachita Country Club",
+      "city": "Mena",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "3340b102-b301-4d34-9e63-756c5ac62fd3",
+      "name": "Prescott Country Club",
+      "city": "Prescott",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "094f9eda-af91-47d3-9046-beb36d7f3457",
+      "name": "Siloam Springs Country Club",
+      "city": "Siloam Springs",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "94d70434-4dd3-409e-8ba5-d7598c6a846c",
+      "name": "The Links At Fayetteville Golf Country Club",
+      "city": "Fayetteville",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "54104aaa-62a2-48f6-ae36-781190bb8dd1",
+      "name": "The Links At Jonesboro Golf Athletic Club",
+      "city": "Jonesboro",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "7478e012-2342-4c5a-9ed3-a3b4bbd3abe9",
+      "name": "Waldron Country Club",
+      "city": "Waldron",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "482a5baa-fd6b-40e9-a183-b98d490bef07",
+      "name": "Southern Fairways Golf Course",
+      "city": "Ashdown",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "8061a228-147c-4efc-a05a-be0cd61c5b6a",
+      "name": "Island At Holiday Island Country Club",
+      "city": "Holiday Island",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "7d13d9e2-2884-41e4-a2b5-175d8653f3af",
+      "name": "Millwood Landing Golf Rv Resort",
+      "city": "Ashdown",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "5caf1896-8cd7-46ff-ba14-dbeb7bc21e11",
+      "name": "Rivercliff Golf Course",
+      "city": "Bull Shoals",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "4eafad73-329b-4c2b-adda-c3a8aec41ede",
+      "name": "Deer Run Golf Course",
+      "city": "Jacksonville",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "4e4bcaa7-591c-41a0-a5c4-3c85a34a8dfe",
+      "name": "Deer Trails Golf Course",
+      "city": "Fort Smith",
+      "holes": 9,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "c1bff7c4-9308-49a5-b33e-bd6e96cb69cb",
+      "name": "Pine Hills Golf Course",
+      "city": "Mountain View",
+      "holes": 9,
+      "reason": "unknown access type \"Municipal/Public\""
+    },
+    {
+      "ogapiId": "2369b545-c37a-420b-963b-13b0c7112436",
+      "name": "Pine Bluff Country Club",
+      "city": "Pine Bluff",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Military\""
+    },
+    {
+      "ogapiId": "0182641d-9ff9-47e9-af80-d1acfbe30513",
+      "name": "Shadow Valley Country Club",
+      "city": "Rogers",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "fad37463-2d93-4d1c-99dd-80a911981a3f",
+      "name": "Tannenbaum Golf Club",
+      "city": "Drasco",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    }
+  ]
+}

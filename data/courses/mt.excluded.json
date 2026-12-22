@@ -1,0 +1,349 @@
+{
+  "generated": "2026-12-22",
+  "state": "MT",
+  "excluded": [
+    {
+      "ogapiId": "522d2e56-2370-47cb-a32a-c175f33aebb2",
+      "name": "Arrowhead Meadows Golf Association",
+      "city": "White Sulphur Springs",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "c64879b0-57cb-470f-9e17-46d8c7c1cbcd",
+      "name": "Overland Golf Course",
+      "city": "Big Timber",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "ecfe2cfc-9241-4ab8-902b-f6cb61b98bb1",
+      "name": "Cedar Creek Golf Course",
+      "city": "Superior",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "712387cf-7e63-4e08-86fa-1aa12e775a2c",
+      "name": "Frontier Road House Golf Course",
+      "city": "Kalispell",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "76a45e69-126c-4756-9ecc-edd7aa197df6",
+      "name": "Harlem Golf Course",
+      "city": "Harlem",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "c583d640-74df-433b-bde1-82b89a0b7f7e",
+      "name": "Heaven On Earth Par 3 Ranch Golf Course",
+      "city": "Ulm",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "ed16c5a4-7271-440f-ab07-d421e0419bcb",
+      "name": "Meadow Creek Golf Course",
+      "city": "Fortine",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "f5f2c6b6-ca1c-490e-8333-1c239b19dac2",
+      "name": "Red Rock Golf Course",
+      "city": "Dillon",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "0fae67e9-7ff4-4e14-8288-91642903fdea",
+      "name": "Sleepy Hollow Golf Course",
+      "city": "Dillon",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "2178f814-64a0-44ef-9da9-d7f842d73c63",
+      "name": "Spanish Peaks Mountain Club Toms 10 Golf Course",
+      "city": "Big Sky",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "8b9540cb-5053-40e2-87a1-f7e702f1a808",
+      "name": "Old Works Little Bear",
+      "city": "Anaconda",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "11ee073d-d307-4c6b-97cf-7695e3247ef5",
+      "name": "Crystal Lakes Golf Course",
+      "city": "Fortine",
+      "holes": 18,
+      "reason": "hole data has 13 holes"
+    },
+    {
+      "ogapiId": "9b200f6d-6783-47ca-8bb6-d383aaf34eb0",
+      "name": "Rock Creek Cattle Company",
+      "city": "Deer Lodge",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "16b9f119-a4c5-4a3c-ae72-34ed5def2bd9",
+      "name": "Huntley Golf Course",
+      "city": "Huntley",
+      "holes": 18,
+      "reason": "hole data has 31 holes"
+    },
+    {
+      "ogapiId": "2f6d7e3e-295f-4651-aa5f-39fda5f0a9ce",
+      "name": "Stillwater Golf Course",
+      "city": "Columbus",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "be6b0a4e-539a-4227-a9c5-915515830319",
+      "name": "Trestle Creek Golf Club",
+      "city": "Saint Regis",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "3934bddb-83dc-4f4d-9561-132fbe4bcadf",
+      "name": "Harvest Hills Golf Course",
+      "city": "Fairfield",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "96901e46-7d97-4380-ba7c-1df4cafff3ab",
+      "name": "Livingston Golf Country Club",
+      "city": "Livingston",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "e7346904-bea4-4e24-87a2-77b7c5310a54",
+      "name": "Old Baldy Golf Course",
+      "city": "Townsend",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "36017c3c-54bd-48d0-86c2-57b45564e4e4",
+      "name": "Fort Custer Golf Club",
+      "city": "Hardin",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "9673871f-3440-49b5-a01b-f57c5bc02950",
+      "name": "Headwaters Public Golf Course",
+      "city": "Three Forks",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "1ec7fb43-f195-4d54-a42c-fe9f967562f2",
+      "name": "Whitetail Golf Course",
+      "city": "Stevensville",
+      "holes": 9,
+      "reason": "implausible total par 44"
+    },
+    {
+      "ogapiId": "19ee1b26-eb06-4fef-b908-dc37f85d6bdc",
+      "name": "Fairmont Golf",
+      "city": "Butte",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "6b85353b-d810-4e69-89df-74f0b7701984",
+      "name": "Fairmont Hot Springs Resort",
+      "city": "Butte",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "81aba848-5793-4d28-98ad-488c8851fb8e",
+      "name": "Old Works",
+      "city": "Anaconda",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "558f9639-0410-4145-9181-e57f2db7b14b",
+      "name": "The Club At Spanish Peaks",
+      "city": "Big Sky",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "f5a4bed5-023f-4abe-98a3-73856ebd3815",
+      "name": "Champion At Fox Ridge Golf Course",
+      "city": "Helena",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "7f08b781-d476-4e46-834e-6cd4d2623da5",
+      "name": "Indian Springs Golf Course",
+      "city": "Eureka",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "8285d1ab-30ef-4b08-b70b-85b360500355",
+      "name": "Indian Springs Ranch",
+      "city": "Eureka",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "990df2d7-4946-45fa-852a-71b18e5cda8d",
+      "name": "Big Sky Resort Golf Course",
+      "city": "Big Sky",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "6396f905-3b9a-455d-80ad-4c60836b6d99",
+      "name": "Bridger Creek Golf Course",
+      "city": "Bozeman",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "ddc7d270-eeb3-446a-acc8-a915984697bc",
+      "name": "Meadow Lark Country Club",
+      "city": "Great Falls",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "873ac503-8b1e-453e-b55c-a192a5894688",
+      "name": "Northern Pines Golf Club",
+      "city": "Kalispell",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "cbc59bb3-5c0a-4ac1-b37d-075270497abb",
+      "name": "Polson Bay Golf Course Championship Course",
+      "city": "Polson",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "b59f085e-d232-4db7-9bf4-6dabb4e649ea",
+      "name": "Yellowstone Country Club",
+      "city": "Billings",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "d6f8c2e7-faf2-4c82-8534-1106eff3bb9b",
+      "name": "Eagle Bend Golf Club Eagle Osprey Course",
+      "city": "Bigfork",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "445bc061-a09b-4e9e-bb73-803898d999d3",
+      "name": "Mission Mountain Golf Club",
+      "city": "Ronan",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "8c308909-1dd2-4257-946b-98f2243f0428",
+      "name": "Double Arrow Golf Resort",
+      "city": "Seeley Lake",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "08629c02-105f-4aef-b43d-c07d8d8b70dc",
+      "name": "Marias Valley Golf Country Club",
+      "city": "Shelby",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "ee0aeebc-185c-4dce-8da5-70ee305c5e2b",
+      "name": "Meadow Lake Golf Resort",
+      "city": "Columbia Falls",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "a89ae1cc-db33-4cf1-99cf-13c48b28788a",
+      "name": "Meadow Lake Village And Golf Course",
+      "city": "Columbia Falls",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "f056ec80-7d89-45c4-b763-7bb1c83dbb8c",
+      "name": "North Course At Whitefish Lake Golf Club",
+      "city": "Whitefish",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "7e0eb798-843f-4ee7-a03f-6b919cff6c9b",
+      "name": "Beaverhead Country Club",
+      "city": "Dillon",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "f078e371-e98f-4f76-a686-d71f2d30fb97",
+      "name": "Forsyth Country Club",
+      "city": "Forsyth",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "57c01618-9bd7-4b6d-97ab-2571a3a3bacc",
+      "name": "Hilands Golf Club",
+      "city": "Billings",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "34b58e60-9783-40aa-8443-b2cc96dfc13b",
+      "name": "Ponderosa Butte Public Golf Course",
+      "city": "Colstrip",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "cc9fce9a-c448-425f-8e25-aef68c682a45",
+      "name": "University Of Montana Golf Course The",
+      "city": "Missoula",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "b20868a7-c06f-40c2-86b6-17858ae0752e",
+      "name": "Coronach Golf Club",
+      "city": "Coronach",
+      "holes": 9,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "d6040556-7c0d-4907-ba71-4755997c3a22",
+      "name": "The Reserve At Moonlight Basin Golf Club",
+      "city": "Big Sky",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    }
+  ]
+}

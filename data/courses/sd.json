@@ -1,0 +1,8848 @@
+{
+  "_attribution": "© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution",
+  "generated": "2026-12-22",
+  "state": "SD",
+  "courses": [
+    {
+      "id": "alexandria-golf-club",
+      "name": "Alexandria Golf Club",
+      "city": "Alexandria",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "semi-private",
+      "location": {
+        "lat": 45.3262554925926,
+        "lng": -97.3524071
+      },
+      "yearOpened": 1915,
+      "description": "Semi-private 18-hole course in Alexandria, par 71, playing up to 6,378 yards, dating to 1915.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 17
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 12,
+          "par": 5,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 8
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 10
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 72,
+          "totalYards": 6378,
+          "yardages": [
+            323,
+            332,
+            415,
+            418,
+            403,
+            540,
+            160,
+            370,
+            410,
+            330,
+            149,
+            470,
+            194,
+            555,
+            390,
+            416,
+            163,
+            340
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.8,
+              "slope": 127
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6074,
+          "yardages": [
+            312,
+            317,
+            402,
+            400,
+            395,
+            490,
+            138,
+            345,
+            400,
+            320,
+            149,
+            460,
+            176,
+            530,
+            380,
+            370,
+            155,
+            335
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.2,
+              "slope": 126
+            }
+          }
+        },
+        {
+          "id": "blue-white",
+          "name": "Blue/White",
+          "par": 73,
+          "totalYards": 5977,
+          "yardages": null,
+          "ratings": {
+            "women": {
+              "rating": 74.3,
+              "slope": 127
+            },
+            "men": {
+              "rating": 68.9,
+              "slope": 124
+            }
+          }
+        },
+        {
+          "id": "white-gold",
+          "name": "White/Gold",
+          "par": 73,
+          "totalYards": 5415,
+          "yardages": null,
+          "ratings": {
+            "women": {
+              "rating": 71.3,
+              "slope": 120
+            },
+            "men": {
+              "rating": 66.2,
+              "slope": 116
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 73,
+          "totalYards": 5369,
+          "yardages": [
+            280,
+            250,
+            370,
+            326,
+            305,
+            480,
+            123,
+            290,
+            330,
+            310,
+            131,
+            450,
+            163,
+            478,
+            325,
+            344,
+            150,
+            264
+          ],
+          "ratings": {
+            "women": {
+              "rating": 73,
+              "slope": 124
+            },
+            "men": {
+              "rating": 67.7,
+              "slope": 118
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 5049,
+          "yardages": [
+            260,
+            250,
+            384,
+            326,
+            305,
+            421,
+            100,
+            260,
+            330,
+            275,
+            121,
+            440,
+            106,
+            455,
+            287,
+            335,
+            130,
+            264
+          ],
+          "ratings": {
+            "men": {
+              "rating": 65.1,
+              "slope": 114
+            },
+            "women": {
+              "rating": 69.8,
+              "slope": 121
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/7d8344ac-0459-4a3b-8ca7-72dd6860420f",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Black: listed as 6570 yards; total taken from the hole yardages (6378).",
+          "Blue: listed as 6262 yards; total taken from the hole yardages (6074).",
+          "White: listed as 5716 yards; total taken from the hole yardages (5369).",
+          "Gold: listed as 5197 yards; total taken from the hole yardages (5049).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "belle-fourche-country-club",
+      "name": "Belle Fourche Country Club",
+      "city": "Belle Fourche",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "public",
+      "location": {
+        "lat": 44.6481939361,
+        "lng": -103.8618007832
+      },
+      "website": "http://www.bellefourchecountryclub.com",
+      "yearOpened": 1935,
+      "description": "Public 9-hole course in Belle Fourche, par 36, playing up to 3,055 yards (play it twice for 18), dating to 1935.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 15
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 13
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 5
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 36,
+          "totalYards": 3055,
+          "yardages": [
+            422,
+            228,
+            329,
+            406,
+            160,
+            303,
+            510,
+            349,
+            348
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 36,
+          "totalYards": 2367,
+          "yardages": [
+            356,
+            130,
+            285,
+            285,
+            133,
+            193,
+            392,
+            306,
+            287
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/bd28f781-4d88-45ce-89a8-bf11f1597611",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Source lists 10 hole entries; only the first 9 have data and were used.",
+          "White: listed as 3027 yards; total taken from the hole yardages (3055).",
+          "Red: listed as 2554 yards; total taken from the hole yardages (2367).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "beresford-the-bridges-course",
+      "name": "Beresford (The Bridges Course)",
+      "city": "Beresford",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "semi-private",
+      "location": {
+        "lat": 43.0758362535,
+        "lng": -96.7805647976
+      },
+      "website": "http://www.beresfordbridges.com",
+      "yearOpened": 2000,
+      "description": "Semi-private 9-hole course in Beresford, par 36, playing up to 3,369 yards (play it twice for 18), dating to 2000.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 17
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 15
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 11
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 36,
+          "totalYards": 3369,
+          "yardages": [
+            398,
+            547,
+            194,
+            413,
+            494,
+            372,
+            175,
+            400,
+            376
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 36,
+          "totalYards": 3113,
+          "yardages": [
+            380,
+            520,
+            165,
+            386,
+            460,
+            332,
+            142,
+            370,
+            358
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 36,
+          "totalYards": 2725,
+          "yardages": [
+            344,
+            479,
+            148,
+            354,
+            414,
+            269,
+            107,
+            333,
+            277
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 36,
+          "totalYards": 2462,
+          "yardages": [
+            294,
+            450,
+            112,
+            325,
+            402,
+            223,
+            84,
+            316,
+            256
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/fa673f37-bfa0-4354-bdc6-f999211658e9",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Source lists 10 hole entries; only the first 9 have data and were used.",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "bon-homme-country-club",
+      "name": "Bon Homme Country Club",
+      "city": "Tyndall",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "semi-private",
+      "location": {
+        "lat": 42.9952621,
+        "lng": -97.9171676
+      },
+      "website": "https://www.bhgolfcourse.com/",
+      "yearOpened": 1928,
+      "description": "Semi-private 9-hole course in Tyndall, par 36, playing up to 2,939 yards (play it twice for 18), dating to 1928.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 3
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 36,
+          "totalYards": 2939,
+          "yardages": [
+            480,
+            289,
+            450,
+            170,
+            300,
+            160,
+            410,
+            310,
+            370
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 36,
+          "totalYards": 2503,
+          "yardages": [
+            390,
+            230,
+            360,
+            165,
+            260,
+            155,
+            340,
+            300,
+            303
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/a474253c-c41d-4712-9b8e-093aac6faad6",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "White: listed as 2930 yards; total taken from the hole yardages (2939).",
+          "Red: listed as par 38; scored against the card (par 36).",
+          "Red: listed as 2660 yards; total taken from the hole yardages (2503).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "brandon-golf-course",
+      "name": "Brandon Golf Course",
+      "city": "Brandon",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "municipal",
+      "location": {
+        "lat": 43.4346860377359,
+        "lng": -96.754999340566
+      },
+      "website": "https://brandongc.com/",
+      "yearOpened": 1979,
+      "description": "Municipal 18-hole course in Brandon, par 71, playing up to 5,897 yards, dating to 1979.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 4
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 16,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 9
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 71,
+          "totalYards": 5897,
+          "yardages": [
+            511,
+            171,
+            340,
+            167,
+            314,
+            337,
+            366,
+            483,
+            327,
+            344,
+            360,
+            401,
+            149,
+            319,
+            325,
+            439,
+            155,
+            389
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.1,
+              "slope": 110
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 71,
+          "totalYards": 5204,
+          "yardages": [
+            464,
+            157,
+            296,
+            137,
+            260,
+            305,
+            341,
+            437,
+            326,
+            249,
+            331,
+            348,
+            128,
+            272,
+            280,
+            401,
+            145,
+            327
+          ],
+          "ratings": {
+            "men": {
+              "rating": 67.9,
+              "slope": 105
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 71,
+          "totalYards": 5067,
+          "yardages": [
+            457,
+            145,
+            290,
+            129,
+            252,
+            300,
+            331,
+            427,
+            318,
+            241,
+            323,
+            336,
+            121,
+            268,
+            276,
+            395,
+            137,
+            321
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.7,
+              "slope": 109
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/20e97101-ac3a-4a45-98ad-2c67401cb281",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: listed as 6332 yards; total taken from the hole yardages (5897).",
+          "White: listed as 5844 yards; total taken from the hole yardages (5204).",
+          "Red: listed as 5153 yards; total taken from the hole yardages (5067).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "broadland-creek-national-golf-course",
+      "name": "Broadland Creek National Golf Course",
+      "city": "Huron",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "public",
+      "location": {
+        "lat": 44.3941181,
+        "lng": -98.224529
+      },
+      "website": "http://broadlandcreekgolf.com/",
+      "description": "Public 18-hole course in Huron, par 72, playing up to 7,112 yards.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 13
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 11,
+          "par": 5,
+          "handicap": 14
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 16,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 4
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 7112,
+          "yardages": [
+            406,
+            400,
+            202,
+            409,
+            569,
+            592,
+            448,
+            191,
+            400,
+            405,
+            534,
+            193,
+            442,
+            394,
+            393,
+            542,
+            180,
+            412
+          ],
+          "ratings": {
+            "men": {
+              "rating": 74.7,
+              "slope": 127
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6597,
+          "yardages": [
+            381,
+            361,
+            168,
+            381,
+            522,
+            530,
+            425,
+            161,
+            377,
+            372,
+            514,
+            170,
+            409,
+            374,
+            373,
+            522,
+            165,
+            392
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.3,
+              "slope": 125
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 6099,
+          "yardages": [
+            361,
+            343,
+            143,
+            355,
+            505,
+            468,
+            408,
+            143,
+            360,
+            315,
+            494,
+            146,
+            387,
+            354,
+            342,
+            453,
+            149,
+            373
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.7,
+              "slope": 117
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5389,
+          "yardages": [
+            315,
+            290,
+            130,
+            345,
+            445,
+            387,
+            364,
+            117,
+            308,
+            284,
+            433,
+            131,
+            367,
+            311,
+            300,
+            422,
+            114,
+            326
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.6,
+              "slope": 118
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/83c17eb5-01d1-4213-ba9f-04bbee1df556",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: listed as 7053 yards; total taken from the hole yardages (7112).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "brookings-country-club",
+      "name": "Brookings Country Club",
+      "city": "Brookings",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "semi-private",
+      "location": {
+        "lat": 44.2137896757576,
+        "lng": -96.8364364015151
+      },
+      "website": "http://www.brookingscc.com",
+      "architect": "Earl Bartling and Ward Waltz",
+      "yearOpened": 1921,
+      "description": "Semi-private 18-hole course in Brookings, par 72, playing up to 6,770 yards, designed by Earl Bartling and Ward Waltz, dating to 1921.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 8
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "handicap": 14
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 2
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 72,
+          "totalYards": 6770,
+          "yardages": [
+            555,
+            324,
+            153,
+            345,
+            538,
+            435,
+            165,
+            363,
+            403,
+            386,
+            380,
+            399,
+            221,
+            567,
+            386,
+            406,
+            191,
+            553
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.8,
+              "slope": 129
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6255,
+          "yardages": [
+            516,
+            308,
+            141,
+            326,
+            482,
+            380,
+            155,
+            336,
+            372,
+            364,
+            347,
+            393,
+            212,
+            512,
+            351,
+            366,
+            169,
+            525
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.4,
+              "slope": 126
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 5809,
+          "yardages": [
+            485,
+            268,
+            132,
+            307,
+            475,
+            340,
+            145,
+            305,
+            320,
+            337,
+            332,
+            348,
+            188,
+            482,
+            343,
+            345,
+            156,
+            501
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.3,
+              "slope": 121
+            },
+            "women": {
+              "rating": 73.6,
+              "slope": 122
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 4955,
+          "yardages": [
+            375,
+            251,
+            114,
+            261,
+            415,
+            315,
+            126,
+            265,
+            268,
+            296,
+            274,
+            316,
+            170,
+            431,
+            287,
+            258,
+            116,
+            417
+          ],
+          "ratings": {
+            "women": {
+              "rating": 68.6,
+              "slope": 114
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/196578f5-93dd-4561-8499-5c03e4736baf",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "central-valley-golf-club",
+      "name": "Central Valley Golf Club",
+      "city": "Hartford",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "semi-private",
+      "location": {
+        "lat": 43.6303744459259,
+        "lng": -96.9351908562963
+      },
+      "website": "http://www.golfcentralvalley.com",
+      "yearOpened": 1969,
+      "description": "Semi-private 18-hole course in Hartford, par 72, playing up to 5,947 yards, dating to 1969.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 13
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 11,
+          "par": 5,
+          "handicap": 14
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 16,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 8
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 18
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 5947,
+          "yardages": [
+            470,
+            358,
+            323,
+            486,
+            313,
+            128,
+            345,
+            170,
+            302,
+            337,
+            478,
+            412,
+            363,
+            303,
+            159,
+            534,
+            162,
+            304
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.5,
+              "slope": 115
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5085,
+          "yardages": null,
+          "ratings": {
+            "women": {
+              "rating": 69.8,
+              "slope": 120
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 4983,
+          "yardages": [
+            378,
+            280,
+            269,
+            388,
+            278,
+            115,
+            248,
+            160,
+            284,
+            303,
+            468,
+            296,
+            279,
+            235,
+            136,
+            424,
+            154,
+            288
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.9,
+              "slope": 124
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/31077d0d-deed-453a-b7d2-a8447a3ca4a5",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: listed as 6326 yards; total taken from the hole yardages (4983).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "clear-lake-golf-club-clear-lake",
+      "name": "Clear Lake Golf Club",
+      "city": "Clear Lake",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "public",
+      "location": {
+        "lat": 44.7485413,
+        "lng": -96.6891691
+      },
+      "website": "http://www.golf.gotoclearlake.com",
+      "yearOpened": 1965,
+      "description": "Public 9-hole course in Clear Lake, par 35, playing up to 2,781 yards (play it twice for 18), dating to 1965.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 17
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 15
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 7
+        }
+      ],
+      "tees": [
+        {
+          "id": "men",
+          "name": "Men",
+          "par": 35,
+          "totalYards": 2781,
+          "yardages": [
+            405,
+            376,
+            196,
+            161,
+            408,
+            142,
+            381,
+            341,
+            371
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/a2704d8d-cc06-4585-9a44-0da05aa3e828",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Ladies: tee par 38 doesn't match the card (par 35); tee left out.",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "country-club-of-sioux-falls",
+      "name": "Country Club of Sioux Falls",
+      "city": "Sioux Falls",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "private",
+      "location": {
+        "lat": 43.5316682,
+        "lng": -96.7724905
+      },
+      "website": "http://ccsf.club",
+      "yearOpened": 1959,
+      "description": "Private 9-hole course in Sioux Falls, par 27, playing up to 1,315 yards (play it twice for 18), dating to 1959.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 9
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 27,
+          "totalYards": 1315,
+          "yardages": [
+            98,
+            168,
+            156,
+            123,
+            148,
+            175,
+            227,
+            112,
+            108
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 27,
+          "totalYards": 1166,
+          "yardages": [
+            80,
+            149,
+            146,
+            109,
+            137,
+            163,
+            219,
+            104,
+            59
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/29d0892e-a34e-4bd3-9135-20d00defd3cb",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Source lists 36 hole entries; only the first 9 have data and were used.",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "dakota-dunes-country-club",
+      "name": "Dakota Dunes Country Club",
+      "city": "Dakota Dunes",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "private",
+      "location": {
+        "lat": 42.4886956940476,
+        "lng": -96.4918730928571
+      },
+      "website": "https://www.dakotadunescountryclub.com/",
+      "architect": "Arnold Palmer",
+      "yearOpened": 1991,
+      "description": "Private 18-hole course in Dakota Dunes, par 72, playing up to 6,827 yards, designed by Arnold Palmer, dating to 1991.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 12,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 14,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 10
+        }
+      ],
+      "tees": [
+        {
+          "id": "palmer",
+          "name": "Palmer",
+          "par": 72,
+          "totalYards": 6827,
+          "yardages": [
+            516,
+            415,
+            362,
+            169,
+            395,
+            435,
+            465,
+            170,
+            463,
+            395,
+            401,
+            502,
+            432,
+            171,
+            425,
+            161,
+            400,
+            550
+          ],
+          "ratings": {
+            "men": {
+              "rating": 74.8,
+              "slope": 137
+            }
+          }
+        },
+        {
+          "id": "tournament",
+          "name": "Tournament",
+          "par": 72,
+          "totalYards": 6497,
+          "yardages": [
+            516,
+            365,
+            350,
+            156,
+            395,
+            370,
+            465,
+            170,
+            431,
+            360,
+            401,
+            471,
+            392,
+            150,
+            425,
+            161,
+            400,
+            519
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.1,
+              "slope": 130
+            }
+          }
+        },
+        {
+          "id": "member",
+          "name": "Member",
+          "par": 72,
+          "totalYards": 6010,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 70.1,
+              "slope": 122
+            }
+          }
+        },
+        {
+          "id": "forward",
+          "name": "Forward",
+          "par": 72,
+          "totalYards": 5036,
+          "yardages": [
+            422,
+            282,
+            256,
+            96,
+            303,
+            298,
+            407,
+            128,
+            320,
+            277,
+            325,
+            422,
+            281,
+            91,
+            380,
+            113,
+            259,
+            376
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.4,
+              "slope": 125
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/945179f2-77cf-4553-858f-1dca49c677ac",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Palmer: listed as 7165 yards; total taken from the hole yardages (6827).",
+          "Tournament: listed as 6501 yards; total taken from the hole yardages (6497).",
+          "Forward: listed as 5065 yards; total taken from the hole yardages (5036).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "dakota-trails-golf-course",
+      "name": "Dakota Trails Golf Course",
+      "city": "Armour",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "public",
+      "location": {
+        "lat": 43.4137458,
+        "lng": -98.2882385
+      },
+      "website": "http://www.dakotatrailsgolfcourse.com/",
+      "yearOpened": 1965,
+      "description": "Public 9-hole course in Armour, par 35, playing up to 2,782 yards (play it twice for 18), dating to 1965.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 13
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 35,
+          "totalYards": 2782,
+          "yardages": [
+            198,
+            539,
+            522,
+            155,
+            342,
+            295,
+            351,
+            100,
+            280
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 35,
+          "totalYards": 2598,
+          "yardages": [
+            172,
+            466,
+            468,
+            143,
+            323,
+            295,
+            351,
+            100,
+            280
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 35,
+          "totalYards": 2141,
+          "yardages": [
+            128,
+            394,
+            398,
+            83,
+            279,
+            242,
+            281,
+            91,
+            245
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/bffae855-d7ef-48ef-ae3c-9070ab78db0c",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "edgebrook-golf-course-brookings",
+      "name": "EdgeBrook Golf Course",
+      "city": "Brookings",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "municipal",
+      "location": {
+        "lat": 44.2861717,
+        "lng": -96.7635474
+      },
+      "website": "http://www.cityofbrookings.org/index.aspx?NID=312",
+      "yearOpened": 1972,
+      "description": "Municipal 18-hole course in Brookings, par 70, playing up to 6,164 yards, dating to 1972.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 15
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 12,
+          "par": 5,
+          "handicap": 12
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 14,
+          "par": 3,
+          "handicap": 10
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 6
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 4
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 70,
+          "totalYards": 6164,
+          "yardages": [
+            386,
+            140,
+            491,
+            350,
+            205,
+            415,
+            390,
+            410,
+            570,
+            360,
+            131,
+            500,
+            408,
+            179,
+            274,
+            372,
+            190,
+            393
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/746fce9f-1673-494b-8fed-2c37369cb298",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "White: listed as 6200 yards; total taken from the hole yardages (6164).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "elkhorn-ridge-golf-club",
+      "name": "Elkhorn Ridge Golf Club",
+      "city": "Spearfish",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "public",
+      "location": {
+        "lat": 44.4797344,
+        "lng": -103.7292882
+      },
+      "website": "http://www.golfelkhorn.com/",
+      "architect": "Patrick Wyss",
+      "description": "Public 18-hole course in Spearfish, par 72, playing up to 7,200 yards, designed by Patrick Wyss.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 17
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 12,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "handicap": 14
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 10
+        }
+      ],
+      "tees": [
+        {
+          "id": "elk",
+          "name": "Elk",
+          "par": 72,
+          "totalYards": 7200,
+          "yardages": [
+            402,
+            406,
+            220,
+            422,
+            536,
+            225,
+            418,
+            568,
+            458,
+            442,
+            441,
+            606,
+            182,
+            510,
+            403,
+            128,
+            368,
+            465
+          ],
+          "ratings": {
+            "men": {
+              "rating": 74.6,
+              "slope": 137
+            }
+          }
+        },
+        {
+          "id": "buffalo",
+          "name": "Buffalo",
+          "par": 72,
+          "totalYards": 6540,
+          "yardages": [
+            329,
+            359,
+            205,
+            390,
+            485,
+            205,
+            363,
+            505,
+            413,
+            420,
+            421,
+            555,
+            156,
+            500,
+            361,
+            110,
+            345,
+            418
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.6,
+              "slope": 130
+            }
+          }
+        },
+        {
+          "id": "gobbler",
+          "name": "Gobbler",
+          "par": 72,
+          "totalYards": 5968,
+          "yardages": [
+            300,
+            319,
+            167,
+            370,
+            435,
+            190,
+            340,
+            464,
+            375,
+            370,
+            392,
+            510,
+            156,
+            490,
+            330,
+            105,
+            330,
+            325
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.7,
+              "slope": 124
+            },
+            "women": {
+              "rating": 73.3,
+              "slope": 129
+            }
+          }
+        },
+        {
+          "id": "eagle",
+          "name": "Eagle",
+          "par": 72,
+          "totalYards": 5071,
+          "yardages": [
+            276,
+            293,
+            81,
+            251,
+            365,
+            130,
+            327,
+            451,
+            350,
+            350,
+            287,
+            440,
+            111,
+            423,
+            268,
+            70,
+            320,
+            278
+          ],
+          "ratings": {
+            "women": {
+              "rating": 65.3,
+              "slope": 116
+            }
+          }
+        },
+        {
+          "id": "antelope",
+          "name": "Antelope",
+          "par": 72,
+          "totalYards": 4658,
+          "yardages": [
+            243,
+            258,
+            81,
+            230,
+            350,
+            110,
+            277,
+            424,
+            303,
+            295,
+            283,
+            421,
+            106,
+            415,
+            265,
+            65,
+            259,
+            273
+          ],
+          "ratings": {
+            "women": {
+              "rating": 66.8,
+              "slope": 119
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/20e1b7ee-ad40-4386-998f-30482cdc79c9",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "elmwood-golf-course",
+      "name": "Elmwood Golf Course",
+      "city": "Sioux Falls",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "municipal",
+      "location": {
+        "lat": 43.5723439,
+        "lng": -96.7572219
+      },
+      "website": "http://siouxfallsgolf.com/elmwood_course",
+      "yearOpened": 1960,
+      "description": "Municipal 9-hole course in Sioux Falls, par 35, playing up to 3,204 yards (play it twice for 18), dating to 1960.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 11
+        }
+      ],
+      "tees": [
+        {
+          "id": "professional",
+          "name": "Professional",
+          "par": 35,
+          "totalYards": 3204,
+          "yardages": [
+            544,
+            414,
+            201,
+            523,
+            141,
+            411,
+            417,
+            191,
+            362
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "championship",
+          "name": "Championship",
+          "par": 35,
+          "totalYards": 3002,
+          "yardages": [
+            511,
+            394,
+            185,
+            498,
+            137,
+            372,
+            388,
+            171,
+            346
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "regular",
+          "name": "Regular",
+          "par": 35,
+          "totalYards": 2881,
+          "yardages": [
+            498,
+            380,
+            173,
+            485,
+            129,
+            358,
+            374,
+            151,
+            333
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "forward",
+          "name": "Forward",
+          "par": 35,
+          "totalYards": 2632,
+          "yardages": [
+            476,
+            344,
+            152,
+            454,
+            113,
+            330,
+            349,
+            119,
+            295
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "jr-senior",
+          "name": "Jr/Senior",
+          "par": 35,
+          "totalYards": 2315,
+          "yardages": [
+            424,
+            316,
+            128,
+            411,
+            91,
+            282,
+            306,
+            101,
+            256
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/1171d634-cb25-467b-b2e3-75ca4d6c3f9a",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Source lists 39 hole entries; only the first 9 have data and were used.",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "fish-lake-country-club",
+      "name": "Fish Lake Country Club",
+      "city": "Plankinton",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "semi-private",
+      "location": {
+        "lat": 43.7189679,
+        "lng": -98.3947987
+      },
+      "website": "http://fishlakecc.com/",
+      "yearOpened": 1914,
+      "description": "Semi-private 9-hole course in Plankinton, par 36, playing up to 2,744 yards (play it twice for 18), dating to 1914.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 17
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 9
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 36,
+          "totalYards": 2744,
+          "yardages": [
+            115,
+            300,
+            317,
+            400,
+            283,
+            200,
+            345,
+            465,
+            319
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/e37f3646-74b7-4305-b6e3-7634eae0a53e",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Source lists 10 hole entries; only the first 9 have data and were used.",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "gem-lake-hills-golf-course",
+      "name": "Gem Lake Hills Golf Course",
+      "city": "Gem Lake",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "public",
+      "location": {
+        "lat": 44.5037616391892,
+        "lng": -97.7751426662162
+      },
+      "website": "https://gemlakehillsgolf.com/",
+      "yearOpened": 1955,
+      "description": "Public 9-hole course in Gem Lake, par 27, playing up to 1,562 yards (play it twice for 18), dating to 1955.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 9
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 27,
+          "totalYards": 1562,
+          "yardages": [
+            182,
+            216,
+            144,
+            163,
+            189,
+            180,
+            154,
+            160,
+            174
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 27,
+          "totalYards": 1367,
+          "yardages": [
+            157,
+            182,
+            124,
+            157,
+            133,
+            170,
+            130,
+            155,
+            159
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/43ebc2db-b9ec-47a9-be69-6f4a43c93874",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Red: listed as par 28; scored against the card (par 27).",
+          "Red: listed as 1438 yards; total taken from the hole yardages (1367).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "gettysburg-golf-course",
+      "name": "Gettysburg Golf Course",
+      "city": "Gettysburg",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "public",
+      "location": {
+        "lat": 45.0185053,
+        "lng": -99.9477306
+      },
+      "website": "http://clicks.superpages.com/ct/clickThrough?FP=profile&SRC=&ALG=113&ACTION=log&OF=1&PN=1&target=SP&PGID=yp604.8081.1460701322719.1241256937983&TS=nbt",
+      "yearOpened": 1953,
+      "description": "Public 18-hole course in Gettysburg, par 72, playing up to 6,152 yards, dating to 1953.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 14
+        }
+      ],
+      "tees": [
+        {
+          "id": "back",
+          "name": "BACK",
+          "par": 72,
+          "totalYards": 6152,
+          "yardages": [
+            397,
+            376,
+            186,
+            481,
+            251,
+            412,
+            379,
+            305,
+            299,
+            397,
+            376,
+            186,
+            481,
+            251,
+            412,
+            379,
+            305,
+            279
+          ],
+          "ratings": {
+            "men": {
+              "rating": 66.6,
+              "slope": 100
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/bb8c7ded-ee50-4825-a062-a86dd5c8493d",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "BACK: hole yardages from the course website (they add up to its 6152 yards).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "hart-ranch-golf-club",
+      "name": "Hart Ranch Golf Club",
+      "city": "Rapid City",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "public",
+      "location": {
+        "lat": 43.975347,
+        "lng": -103.2379724
+      },
+      "website": "http://www.hartranch.com/",
+      "architect": "Patrick Wyss",
+      "description": "Public 18-hole course in Rapid City, par 72, playing up to 6,955 yards, designed by Patrick Wyss.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 10
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 12
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 11,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 3
+        }
+      ],
+      "tees": [
+        {
+          "id": "brown",
+          "name": "Brown",
+          "par": 72,
+          "totalYards": 6955,
+          "yardages": [
+            415,
+            433,
+            520,
+            176,
+            351,
+            430,
+            201,
+            395,
+            545,
+            426,
+            515,
+            486,
+            201,
+            436,
+            376,
+            141,
+            367,
+            541
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.8,
+              "slope": 129
+            }
+          }
+        },
+        {
+          "id": "orange",
+          "name": "Orange",
+          "par": 72,
+          "totalYards": 6367,
+          "yardages": [
+            387,
+            404,
+            495,
+            148,
+            295,
+            398,
+            165,
+            362,
+            505,
+            383,
+            498,
+            418,
+            170,
+            410,
+            357,
+            120,
+            336,
+            516
+          ],
+          "ratings": {
+            "men": {
+              "rating": 76.1,
+              "slope": 137
+            }
+          }
+        },
+        {
+          "id": "green",
+          "name": "Green",
+          "par": 72,
+          "totalYards": 5368,
+          "yardages": [
+            309,
+            374,
+            435,
+            119,
+            248,
+            340,
+            134,
+            322,
+            444,
+            336,
+            416,
+            320,
+            113,
+            338,
+            272,
+            87,
+            283,
+            478
+          ],
+          "ratings": {
+            "men": {
+              "rating": 66.7,
+              "slope": 111
+            },
+            "women": {
+              "rating": 70.7,
+              "slope": 126
+            }
+          }
+        },
+        {
+          "id": "hybrid",
+          "name": "Hybrid",
+          "par": 72,
+          "totalYards": 5314,
+          "yardages": null,
+          "ratings": {
+            "women": {
+              "rating": 72,
+              "slope": 129
+            },
+            "men": {
+              "rating": 67.8,
+              "slope": 114
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 4922,
+          "yardages": [
+            288,
+            340,
+            370,
+            93,
+            226,
+            303,
+            117,
+            255,
+            412,
+            310,
+            405,
+            306,
+            105,
+            306,
+            262,
+            87,
+            267,
+            470
+          ],
+          "ratings": {
+            "women": {
+              "rating": 69.2,
+              "slope": 122
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/1fd5f8da-ac01-4ad2-a2f7-0a902316e16a",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Brown: listed as 6833 yards; total taken from the hole yardages (6955).",
+          "Orange: listed as 6277 yards; total taken from the hole yardages (6367).",
+          "Green: listed as 5314 yards; total taken from the hole yardages (5368).",
+          "Blue: listed as 4991 yards; total taken from the hole yardages (4922).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "hiawatha-golf-club-canton",
+      "name": "Hiawatha Golf Club",
+      "city": "Canton",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "public",
+      "location": {
+        "lat": 43.3032102,
+        "lng": -96.5545832
+      },
+      "website": "https://hiawathagolfclub.com/",
+      "yearOpened": 1948,
+      "description": "Public 9-hole course in Canton, par 36, playing up to 2,967 yards (play it twice for 18), dating to 1948.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 17
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 36,
+          "totalYards": 2967,
+          "yardages": null,
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 36,
+          "totalYards": 2589,
+          "yardages": [
+            458,
+            300,
+            289,
+            297,
+            270,
+            316,
+            149,
+            395,
+            115
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/fee24ca2-38e6-4798-833b-7381097b8917",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Source lists 11 hole entries; only the first 9 have data and were used.",
+          "Red: listed as 2751 yards; total taken from the hole yardages (2589).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "hillcrest-golf-country-club-yankton",
+      "name": "Hillcrest Golf & Country Club",
+      "city": "Yankton",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "semi-private",
+      "location": {
+        "lat": 42.8971005,
+        "lng": -97.3822442
+      },
+      "architect": "Homer Fieldhouse",
+      "yearOpened": 1953,
+      "description": "Semi-private 18-hole course in Yankton, par 72, playing up to 6,874 yards, designed by Homer Fieldhouse, dating to 1953.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 10
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 15,
+          "par": 5,
+          "handicap": 15
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 17,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 17
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6874,
+          "yardages": [
+            464,
+            430,
+            370,
+            374,
+            365,
+            227,
+            380,
+            445,
+            385,
+            402,
+            160,
+            390,
+            400,
+            440,
+            530,
+            220,
+            580,
+            312
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.2,
+              "slope": 130
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6530,
+          "yardages": [
+            454,
+            423,
+            350,
+            354,
+            342,
+            191,
+            370,
+            430,
+            371,
+            387,
+            154,
+            388,
+            368,
+            419,
+            505,
+            185,
+            562,
+            277
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.6,
+              "slope": 127
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 5874,
+          "yardages": [
+            407,
+            378,
+            299,
+            323,
+            306,
+            185,
+            342,
+            374,
+            344,
+            386,
+            149,
+            332,
+            334,
+            338,
+            439,
+            175,
+            493,
+            270
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.9,
+              "slope": 111
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 73,
+          "totalYards": 5676,
+          "yardages": [
+            402,
+            338,
+            289,
+            315,
+            296,
+            175,
+            332,
+            370,
+            337,
+            381,
+            145,
+            328,
+            322,
+            321,
+            425,
+            165,
+            465,
+            270
+          ],
+          "ratings": {
+            "women": {
+              "rating": 72.2,
+              "slope": 126
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/a8fa3066-62fd-427d-9c50-7b790ff41c54",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "lake-platte-golf-club",
+      "name": "Lake Platte Golf Club",
+      "city": "Platte",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "public",
+      "location": {
+        "lat": 43.3881568,
+        "lng": -98.8921279
+      },
+      "website": "https://www.lakeplattegolfclub.com/",
+      "yearOpened": 1973,
+      "description": "Public 9-hole course in Platte, par 35, playing up to 2,666 yards (play it twice for 18), dating to 1973.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 13
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 35,
+          "totalYards": 2666,
+          "yardages": [
+            328,
+            111,
+            485,
+            254,
+            337,
+            355,
+            188,
+            458,
+            150
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/5633e47e-5f00-4ca1-8b16-64161919a936",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "lake-wissota-golf-events",
+      "name": "Lake Wissota Golf & Events",
+      "city": "Chippewa Falls",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "public",
+      "location": {
+        "lat": 43.2006391,
+        "lng": -96.8915345292036
+      },
+      "website": "https://www.lakewissotagolf.com/",
+      "architect": "Don Stepanik",
+      "yearOpened": 1997,
+      "description": "Public 18-hole course in Chippewa Falls, par 71, playing up to 6,024 yards, designed by Don Stepanik, dating to 1997.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 13,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 10
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 71,
+          "totalYards": 6024,
+          "yardages": [
+            308,
+            181,
+            545,
+            132,
+            342,
+            357,
+            513,
+            335,
+            305,
+            361,
+            186,
+            383,
+            477,
+            373,
+            370,
+            441,
+            109,
+            306
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.6,
+              "slope": 124
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/c977e4f6-a420-4878-9c41-dd52acb7f1dc",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: hole yardages from the course website (they add up to its 6024 yards).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "lakeview-municipal-golf-course",
+      "name": "Lakeview Municipal Golf Course",
+      "city": "Mitchell",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "municipal",
+      "location": {
+        "lat": 43.741823,
+        "lng": -98.044206
+      },
+      "website": "http://www.cityofmitchell.org/181/Lakeview-Golf-Course",
+      "yearOpened": 1928,
+      "description": "Municipal 18-hole course in Mitchell, par 72, playing up to 6,692 yards, dating to 1928.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 15,
+          "par": 5,
+          "handicap": 10
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 8
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 2
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6692,
+          "yardages": [
+            397,
+            415,
+            176,
+            559,
+            505,
+            462,
+            175,
+            142,
+            495,
+            581,
+            343,
+            173,
+            337,
+            337,
+            537,
+            388,
+            210,
+            460
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.7,
+              "slope": 124
+            },
+            "women": {
+              "rating": 77.4,
+              "slope": 134
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6303,
+          "yardages": [
+            363,
+            395,
+            146,
+            544,
+            490,
+            447,
+            165,
+            122,
+            465,
+            551,
+            333,
+            156,
+            330,
+            310,
+            507,
+            368,
+            186,
+            425
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.2,
+              "slope": 119
+            },
+            "women": {
+              "rating": 75.2,
+              "slope": 129
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5660,
+          "yardages": [
+            353,
+            370,
+            122,
+            425,
+            475,
+            365,
+            155,
+            112,
+            438,
+            444,
+            323,
+            146,
+            315,
+            293,
+            452,
+            349,
+            162,
+            361
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.3,
+              "slope": 115
+            },
+            "women": {
+              "rating": 73.3,
+              "slope": 124
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/abb7c55f-bc18-4921-aafd-cdc032fbe838",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: listed as 6710 yards; total taken from the hole yardages (6692).",
+          "White: listed as 6265 yards; total taken from the hole yardages (6303).",
+          "Red: listed as 5707 yards; total taken from the hole yardages (5660).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "lead-country-club",
+      "name": "Lead Country Club",
+      "city": "Lead",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "semi-private",
+      "location": {
+        "lat": 44.2709014188,
+        "lng": -103.8079799968
+      },
+      "website": "http://www.leadcountryclub.com",
+      "yearOpened": 1922,
+      "description": "Semi-private 9-hole course in Lead, par 36, playing up to 3,331 yards (play it twice for 18), dating to 1922.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 7
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 36,
+          "totalYards": 3331,
+          "yardages": null,
+          "ratings": {}
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 36,
+          "totalYards": 3220,
+          "yardages": [
+            465,
+            367,
+            421,
+            360,
+            180,
+            402,
+            156,
+            324,
+            545
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 36,
+          "totalYards": 2789,
+          "yardages": [
+            465,
+            273,
+            348,
+            317,
+            175,
+            285,
+            126,
+            324,
+            476
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/b72acc15-5280-4a94-ab20-57519013ff74",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "White: listed as 3202 yards; total taken from the hole yardages (3220).",
+          "Red: listed as par 37; scored against the card (par 36).",
+          "Red: listed as 2733 yards; total taken from the hole yardages (2789).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "lemmon-country-club",
+      "name": "Lemmon Country Club",
+      "city": "Lemmon",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "private",
+      "location": {
+        "lat": 45.9167467,
+        "lng": -102.1172957
+      },
+      "description": "Private 18-hole course in Lemmon, par 72, playing up to 5,836 yards.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "handicap": 4
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 15,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 10
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 5836,
+          "yardages": [
+            456,
+            354,
+            123,
+            286,
+            320,
+            471,
+            356,
+            189,
+            363,
+            456,
+            354,
+            123,
+            286,
+            320,
+            471,
+            356,
+            189,
+            363
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.2,
+              "slope": 116
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/6eee48b2-e468-4cd2-8f46-38cbbf32be83",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "White: hole yardages from the course website (they add up to its 5836 yards).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "madison-golf-country-club",
+      "name": "Madison Golf & Country Club",
+      "city": "Orland Township",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "semi-private",
+      "location": {
+        "lat": 44.0106941,
+        "lng": -97.1810481
+      },
+      "website": "https://madisongolfsd.com/",
+      "yearOpened": 1971,
+      "description": "Semi-private 9-hole course in Orland Township, par 35, playing up to 2,802 yards (play it twice for 18), dating to 1971.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 4
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 16
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 35,
+          "totalYards": 2802,
+          "yardages": [
+            340,
+            353,
+            317,
+            368,
+            284,
+            150,
+            344,
+            317,
+            329
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 35,
+          "totalYards": 2715,
+          "yardages": [
+            340,
+            343,
+            312,
+            318,
+            274,
+            150,
+            340,
+            313,
+            325
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/cb78ab0c-ef10-4a37-89e9-d1c7111f7821",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "meadowbrook-golf-course-rapid-city",
+      "name": "Meadowbrook Golf Course",
+      "city": "Rapid City",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "municipal",
+      "location": {
+        "lat": 44.0620631,
+        "lng": -103.2765471
+      },
+      "website": "http://www.golfatmeadowbrook.com/",
+      "architect": "David Gill",
+      "description": "Municipal 18-hole course in Rapid City, par 72, playing up to 6,935 yards, designed by David Gill.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 15,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 4
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6935,
+          "yardages": [
+            395,
+            535,
+            405,
+            180,
+            415,
+            560,
+            405,
+            170,
+            435,
+            390,
+            375,
+            205,
+            405,
+            375,
+            565,
+            390,
+            180,
+            550
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.4,
+              "slope": 128
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6430,
+          "yardages": [
+            370,
+            510,
+            380,
+            150,
+            390,
+            520,
+            380,
+            150,
+            410,
+            365,
+            350,
+            140,
+            380,
+            350,
+            540,
+            365,
+            160,
+            520
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.1,
+              "slope": 124
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 5810,
+          "yardages": [
+            340,
+            450,
+            350,
+            110,
+            365,
+            485,
+            355,
+            135,
+            365,
+            335,
+            335,
+            130,
+            345,
+            310,
+            470,
+            320,
+            140,
+            470
+          ],
+          "ratings": {
+            "women": {
+              "rating": 72.5,
+              "slope": 128
+            },
+            "men": {
+              "rating": 67.9,
+              "slope": 118
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5080,
+          "yardages": [
+            290,
+            410,
+            290,
+            95,
+            310,
+            440,
+            300,
+            125,
+            305,
+            320,
+            315,
+            125,
+            280,
+            220,
+            445,
+            280,
+            130,
+            400
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.6,
+              "slope": 119
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/a3628748-27ee-40eb-8d8a-f2958daf6300",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "minnehaha-country-club",
+      "name": "Minnehaha Country Club",
+      "city": "Sioux Falls",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "private",
+      "location": {
+        "lat": 43.5248134,
+        "lng": -96.7662089
+      },
+      "website": "http://www.minnehahacc.com",
+      "architect": "Robert M. Lohmann",
+      "yearOpened": 1917,
+      "description": "Private 18-hole course in Sioux Falls, par 71, playing up to 6,559 yards, designed by Robert M. Lohmann, dating to 1917.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 13
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 10,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 12,
+          "par": 5,
+          "handicap": 12
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 16,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 8
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 71,
+          "totalYards": 6559,
+          "yardages": [
+            348,
+            202,
+            439,
+            548,
+            434,
+            167,
+            472,
+            159,
+            396,
+            205,
+            364,
+            509,
+            440,
+            397,
+            351,
+            551,
+            186,
+            391
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.4,
+              "slope": 131
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 71,
+          "totalYards": 6022,
+          "yardages": [
+            332,
+            166,
+            427,
+            512,
+            392,
+            153,
+            444,
+            137,
+            356,
+            165,
+            354,
+            505,
+            337,
+            381,
+            314,
+            523,
+            168,
+            356
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.3,
+              "slope": 129
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 73,
+          "totalYards": 5189,
+          "yardages": [
+            307,
+            129,
+            381,
+            452,
+            382,
+            138,
+            416,
+            93,
+            273,
+            147,
+            301,
+            386,
+            299,
+            313,
+            256,
+            461,
+            154,
+            301
+          ],
+          "ratings": {
+            "women": {
+              "rating": 71.4,
+              "slope": 127
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/17387923-6185-4da4-89d5-9273bd8a6f9e",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: listed as 6424 yards; total taken from the hole yardages (6559).",
+          "White: listed as 5972 yards; total taken from the hole yardages (6022).",
+          "Red: listed as 5324 yards; total taken from the hole yardages (5189).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "moccasin-creek-country-club",
+      "name": "Moccasin Creek Country Club",
+      "city": "Aberdeen",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "private",
+      "location": {
+        "lat": 45.5096551,
+        "lng": -98.4181564
+      },
+      "website": "http://www.moccasincreekcc.com/",
+      "architect": "William Maddox, Bob Lohmann, Ron Farris",
+      "yearOpened": 1971,
+      "description": "Private 18-hole course in Aberdeen, par 72, playing up to 7,183 yards, designed by William Maddox, Bob Lohmann, Ron Farris, dating to 1971.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 6
+        }
+      ],
+      "tees": [
+        {
+          "id": "tournament-black",
+          "name": "Tournament/Black",
+          "par": 72,
+          "totalYards": 7183,
+          "yardages": [
+            446,
+            382,
+            409,
+            220,
+            429,
+            558,
+            447,
+            199,
+            530,
+            463,
+            399,
+            416,
+            207,
+            516,
+            390,
+            437,
+            190,
+            545
+          ],
+          "ratings": {
+            "men": {
+              "rating": 75,
+              "slope": 140
+            }
+          }
+        },
+        {
+          "id": "championship-blue",
+          "name": "Championship/Blue",
+          "par": 72,
+          "totalYards": 6711,
+          "yardages": [
+            422,
+            361,
+            387,
+            191,
+            405,
+            530,
+            411,
+            184,
+            500,
+            428,
+            377,
+            404,
+            179,
+            490,
+            328,
+            411,
+            173,
+            530
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.8,
+              "slope": 133
+            },
+            "women": {
+              "rating": 80,
+              "slope": 140
+            }
+          }
+        },
+        {
+          "id": "combo-blue-gold",
+          "name": "Combo/Blue-Gold",
+          "par": 72,
+          "totalYards": 6493,
+          "yardages": [
+            390,
+            361,
+            387,
+            191,
+            405,
+            481,
+            411,
+            162,
+            500,
+            399,
+            377,
+            404,
+            171,
+            490,
+            268,
+            411,
+            155,
+            530
+          ],
+          "ratings": {
+            "women": {
+              "rating": 78.9,
+              "slope": 137
+            },
+            "men": {
+              "rating": 71.9,
+              "slope": 133
+            }
+          }
+        },
+        {
+          "id": "member-gold",
+          "name": "Member/Gold",
+          "par": 72,
+          "totalYards": 6335,
+          "yardages": [
+            390,
+            355,
+            380,
+            180,
+            395,
+            481,
+            402,
+            162,
+            470,
+            399,
+            357,
+            392,
+            171,
+            469,
+            297,
+            400,
+            155,
+            480
+          ],
+          "ratings": {
+            "women": {
+              "rating": 77.9,
+              "slope": 135
+            },
+            "men": {
+              "rating": 71.1,
+              "slope": 131
+            }
+          }
+        },
+        {
+          "id": "combo-gold-white",
+          "name": "Combo/Gold-White",
+          "par": 72,
+          "totalYards": 6132,
+          "yardages": [
+            365,
+            355,
+            359,
+            180,
+            368,
+            448,
+            402,
+            162,
+            470,
+            376,
+            351,
+            379,
+            171,
+            469,
+            268,
+            389,
+            140,
+            480
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.2,
+              "slope": 129
+            },
+            "women": {
+              "rating": 76.8,
+              "slope": 133
+            }
+          }
+        },
+        {
+          "id": "recreational-white",
+          "name": "Recreational/White",
+          "par": 72,
+          "totalYards": 5895,
+          "yardages": [
+            365,
+            332,
+            359,
+            169,
+            368,
+            448,
+            371,
+            147,
+            435,
+            376,
+            351,
+            379,
+            148,
+            398,
+            268,
+            389,
+            140,
+            452
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69,
+              "slope": 127
+            },
+            "women": {
+              "rating": 75.3,
+              "slope": 130
+            }
+          }
+        },
+        {
+          "id": "combo-white-green",
+          "name": "Combo/White-Green",
+          "par": 72,
+          "totalYards": 5427,
+          "yardages": [
+            365,
+            247,
+            274,
+            169,
+            368,
+            448,
+            302,
+            147,
+            405,
+            337,
+            295,
+            325,
+            148,
+            398,
+            268,
+            339,
+            140,
+            452
+          ],
+          "ratings": {
+            "women": {
+              "rating": 72.7,
+              "slope": 125
+            },
+            "men": {
+              "rating": 66.9,
+              "slope": 123
+            }
+          }
+        },
+        {
+          "id": "forward-green",
+          "name": "Forward/Green",
+          "par": 72,
+          "totalYards": 4967,
+          "yardages": [
+            278,
+            247,
+            274,
+            158,
+            308,
+            395,
+            302,
+            117,
+            405,
+            337,
+            295,
+            325,
+            121,
+            356,
+            239,
+            339,
+            76,
+            395
+          ],
+          "ratings": {
+            "men": {
+              "rating": 64.8,
+              "slope": 117
+            },
+            "women": {
+              "rating": 70,
+              "slope": 119
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/29550f1e-b9a2-445a-8acd-53cc1913e5fa",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Combo/Blue-Gold: listed as 6517 yards; total taken from the hole yardages (6493).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "oxbow-country-club",
+      "name": "Oxbow Country Club",
+      "city": "Oxbow",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "private",
+      "location": {
+        "lat": 44.720293839196,
+        "lng": -96.9940505236181
+      },
+      "website": "http://www.oxbowcc.com",
+      "yearOpened": 1975,
+      "description": "Private 18-hole course in Oxbow, par 72, playing up to 7,323 yards, dating to 1975.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 14
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "handicap": 13
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 16,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 5
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 72,
+          "totalYards": 7323,
+          "yardages": [
+            407,
+            556,
+            464,
+            599,
+            426,
+            418,
+            181,
+            398,
+            170,
+            572,
+            431,
+            237,
+            413,
+            410,
+            437,
+            657,
+            176,
+            371
+          ],
+          "ratings": {
+            "men": {
+              "rating": 75.5,
+              "slope": 135
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6877,
+          "yardages": [
+            373,
+            545,
+            420,
+            572,
+            398,
+            392,
+            164,
+            371,
+            160,
+            541,
+            416,
+            211,
+            380,
+            384,
+            407,
+            626,
+            162,
+            355
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.4,
+              "slope": 131
+            }
+          }
+        },
+        {
+          "id": "blue-gold",
+          "name": "Blue/Gold",
+          "par": 72,
+          "totalYards": 6608,
+          "yardages": [
+            373,
+            510,
+            410,
+            526,
+            398,
+            359,
+            141,
+            371,
+            160,
+            514,
+            416,
+            181,
+            360,
+            384,
+            407,
+            592,
+            151,
+            355
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.1,
+              "slope": 129
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 6383,
+          "yardages": [
+            347,
+            510,
+            410,
+            526,
+            366,
+            359,
+            141,
+            344,
+            150,
+            514,
+            358,
+            181,
+            360,
+            347,
+            391,
+            592,
+            151,
+            336
+          ],
+          "ratings": {
+            "women": {
+              "rating": 77,
+              "slope": 130
+            },
+            "men": {
+              "rating": 71.1,
+              "slope": 127
+            }
+          }
+        },
+        {
+          "id": "gold-green",
+          "name": "Gold/Green",
+          "par": 72,
+          "totalYards": 6089,
+          "yardages": [
+            347,
+            492,
+            360,
+            496,
+            366,
+            292,
+            141,
+            344,
+            124,
+            514,
+            358,
+            163,
+            360,
+            347,
+            340,
+            576,
+            151,
+            318
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.8,
+              "slope": 124
+            },
+            "women": {
+              "rating": 75.4,
+              "slope": 127
+            }
+          }
+        },
+        {
+          "id": "green",
+          "name": "Green",
+          "par": 72,
+          "totalYards": 5854,
+          "yardages": [
+            316,
+            492,
+            360,
+            496,
+            322,
+            292,
+            111,
+            327,
+            124,
+            506,
+            354,
+            163,
+            330,
+            300,
+            340,
+            576,
+            127,
+            318
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.7,
+              "slope": 122
+            },
+            "women": {
+              "rating": 74,
+              "slope": 124
+            }
+          }
+        },
+        {
+          "id": "silver",
+          "name": "Silver",
+          "par": 72,
+          "totalYards": 5134,
+          "yardages": [
+            256,
+            442,
+            316,
+            457,
+            289,
+            256,
+            93,
+            291,
+            105,
+            427,
+            333,
+            131,
+            315,
+            259,
+            312,
+            481,
+            113,
+            258
+          ],
+          "ratings": {
+            "men": {
+              "rating": 65.5,
+              "slope": 115
+            },
+            "women": {
+              "rating": 70,
+              "slope": 116
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/8fc15f08-3eaa-4b8b-9a10-355c9c87553b",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Black: listed as 7400 yards; total taken from the hole yardages (7323).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "parkston-country-club",
+      "name": "Parkston Country Club",
+      "city": "Parkston",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "semi-private",
+      "location": {
+        "lat": 43.3681349,
+        "lng": -97.9591747
+      },
+      "website": "http://www.parkstoncountryclub.com/",
+      "yearOpened": 1929,
+      "description": "Semi-private 9-hole course in Parkston, par 35, playing up to 2,661 yards (play it twice for 18), dating to 1929.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 3
+        }
+      ],
+      "tees": [
+        {
+          "id": "men",
+          "name": "Men",
+          "par": 35,
+          "totalYards": 2661,
+          "yardages": [
+            184,
+            247,
+            424,
+            199,
+            369,
+            108,
+            353,
+            335,
+            442
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "women",
+          "name": "Women",
+          "par": 35,
+          "totalYards": 2261,
+          "yardages": [
+            184,
+            141,
+            359,
+            165,
+            295,
+            108,
+            303,
+            335,
+            371
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/caa7b210-717a-49b2-811c-82a2b2f272c5",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Source lists 11 hole entries; only the first 9 have data and were used.",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "prairie-green-golf-course",
+      "name": "Prairie Green Golf Course",
+      "city": "Sioux Falls",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "municipal",
+      "location": {
+        "lat": 43.4895795,
+        "lng": -96.72453
+      },
+      "website": "http://www.dakotagolf.com/",
+      "architect": "Dick Nugent",
+      "description": "Municipal 18-hole course in Sioux Falls, par 72, playing up to 7,179 yards, designed by Dick Nugent.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 13,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 15,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 6
+        }
+      ],
+      "tees": [
+        {
+          "id": "professional",
+          "name": "Professional",
+          "par": 72,
+          "totalYards": 7179,
+          "yardages": [
+            449,
+            175,
+            575,
+            419,
+            380,
+            547,
+            402,
+            204,
+            443,
+            457,
+            163,
+            417,
+            580,
+            364,
+            566,
+            193,
+            394,
+            451
+          ],
+          "ratings": {
+            "men": {
+              "rating": 75.3,
+              "slope": 131
+            }
+          }
+        },
+        {
+          "id": "championship",
+          "name": "Championship",
+          "par": 72,
+          "totalYards": 6667,
+          "yardages": [
+            415,
+            149,
+            540,
+            390,
+            344,
+            519,
+            375,
+            168,
+            417,
+            427,
+            157,
+            397,
+            545,
+            334,
+            533,
+            169,
+            366,
+            422
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.1,
+              "slope": 125
+            }
+          }
+        },
+        {
+          "id": "regular",
+          "name": "Regular",
+          "par": 72,
+          "totalYards": 6087,
+          "yardages": [
+            364,
+            135,
+            488,
+            350,
+            321,
+            501,
+            340,
+            144,
+            365,
+            402,
+            133,
+            380,
+            497,
+            306,
+            503,
+            138,
+            349,
+            371
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.4,
+              "slope": 124
+            }
+          }
+        },
+        {
+          "id": "forward",
+          "name": "Forward",
+          "par": 72,
+          "totalYards": 5245,
+          "yardages": [
+            317,
+            112,
+            436,
+            303,
+            289,
+            445,
+            285,
+            119,
+            315,
+            328,
+            101,
+            302,
+            440,
+            279,
+            431,
+            115,
+            300,
+            328
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.8,
+              "slope": 118
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/106d519a-c2c1-42ec-af2f-cc68e88c93a5",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "prairie-winds-golf-club",
+      "name": "Prairie Winds Golf Club",
+      "city": "Watertown",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "semi-private",
+      "location": {
+        "lat": 44.908808118421,
+        "lng": -97.2047731184211
+      },
+      "website": "http://www.longprairiecountryclub.com",
+      "yearOpened": 1927,
+      "description": "Semi-private 18-hole course in Watertown, par 72, playing up to 6,302 yards, dating to 1927.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 16
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 18
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 2
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 11,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 14,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 17,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 7
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6302,
+          "yardages": [
+            476,
+            344,
+            378,
+            364,
+            369,
+            170,
+            445,
+            216,
+            373,
+            277,
+            540,
+            181,
+            427,
+            145,
+            401,
+            343,
+            495,
+            358
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.8,
+              "slope": 124
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6024,
+          "yardages": [
+            464,
+            341,
+            358,
+            344,
+            363,
+            159,
+            434,
+            205,
+            363,
+            267,
+            514,
+            161,
+            404,
+            130,
+            382,
+            320,
+            474,
+            341
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.6,
+              "slope": 121
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 5693,
+          "yardages": [
+            455,
+            310,
+            344,
+            338,
+            333,
+            155,
+            427,
+            199,
+            310,
+            263,
+            503,
+            148,
+            305,
+            121,
+            372,
+            312,
+            464,
+            334
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.2,
+              "slope": 117
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5209,
+          "yardages": [
+            428,
+            307,
+            310,
+            286,
+            330,
+            150,
+            402,
+            197,
+            306,
+            251,
+            423,
+            127,
+            301,
+            87,
+            326,
+            255,
+            397,
+            326
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.5,
+              "slope": 118
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/bd4080b5-6787-4573-9b6b-3006db61c4c2",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Gold: listed as 5703 yards; total taken from the hole yardages (5693).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "randall-hills-country-club",
+      "name": "Randall Hills Country Club",
+      "city": "Pickstown",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "semi-private",
+      "location": {
+        "lat": 43.0671086,
+        "lng": -98.5270583
+      },
+      "website": "http://www.randallhillscc.com/",
+      "yearOpened": 1974,
+      "description": "Semi-private 9-hole course in Pickstown, par 36, playing up to 3,293 yards (play it twice for 18), dating to 1974.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 13
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 7
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 36,
+          "totalYards": 3293,
+          "yardages": [
+            378,
+            408,
+            166,
+            363,
+            404,
+            496,
+            172,
+            386,
+            520
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 36,
+          "totalYards": 2776,
+          "yardages": [
+            337,
+            325,
+            139,
+            326,
+            350,
+            388,
+            121,
+            331,
+            459
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/943c8d75-cb90-46f1-9b4a-f765f4ff038f",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Red: listed as 2829 yards; total taken from the hole yardages (2776).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "rocky-run-golf-course",
+      "name": "Rocky Run Golf Course",
+      "city": "Dell Rapids",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "semi-private",
+      "location": {
+        "lat": 43.7682253970588,
+        "lng": -96.5406008676471
+      },
+      "website": "http://www.rockyrungolf.com",
+      "yearOpened": 1940,
+      "description": "Semi-private 18-hole course in Dell Rapids, par 71, playing up to 6,506 yards, dating to 1940.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 10
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 14
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 16,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 5
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 72,
+          "totalYards": 6506,
+          "yardages": [
+            468,
+            405,
+            224,
+            355,
+            362,
+            118,
+            526,
+            377,
+            356,
+            466,
+            212,
+            411,
+            405,
+            320,
+            376,
+            501,
+            194,
+            430
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.8,
+              "slope": 122
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 5923,
+          "yardages": [
+            410,
+            369,
+            174,
+            329,
+            349,
+            99,
+            470,
+            345,
+            323,
+            458,
+            200,
+            364,
+            397,
+            291,
+            353,
+            463,
+            157,
+            372
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.5,
+              "slope": 119
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5057,
+          "yardages": [
+            375,
+            302,
+            118,
+            316,
+            336,
+            72,
+            420,
+            299,
+            249,
+            452,
+            157,
+            322,
+            335,
+            227,
+            288,
+            375,
+            136,
+            278
+          ],
+          "ratings": {
+            "women": {
+              "rating": 75.3,
+              "slope": 125
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/d6a280d1-2bd8-413d-98c0-84e0b39d6e80",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Black: listed as 6424 yards; total taken from the hole yardages (6506).",
+          "Blue: listed as 6040 yards; total taken from the hole yardages (5923).",
+          "Red: listed as 5232 yards; total taken from the hole yardages (5057).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "rolling-hills-aberdeen",
+      "name": "Rolling Hills",
+      "city": "Aberdeen",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "public",
+      "location": {
+        "lat": 45.4690699424,
+        "lng": -98.5084819794
+      },
+      "website": "http://rollinghillsaberdeen.com",
+      "yearOpened": 2004,
+      "description": "Public 9-hole course in Aberdeen, par 35, playing up to 3,173 yards (play it twice for 18), dating to 2004.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 17
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 35,
+          "totalYards": 3173,
+          "yardages": [
+            131,
+            392,
+            441,
+            366,
+            517,
+            392,
+            315,
+            208,
+            411
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 35,
+          "totalYards": 2922,
+          "yardages": [
+            123,
+            356,
+            417,
+            338,
+            492,
+            358,
+            299,
+            168,
+            371
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 35,
+          "totalYards": 2552,
+          "yardages": [
+            112,
+            318,
+            401,
+            288,
+            406,
+            305,
+            257,
+            139,
+            326
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/25af6111-8d38-40f6-b334-b45c7e2fa315",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Source lists 10 hole entries; only the first 9 have data and were used.",
+          "Blue: listed as 3178 yards; total taken from the hole yardages (3173).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "southern-hills-golf-course-hot-springs",
+      "name": "Southern Hills Golf Course",
+      "city": "Hot Springs",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "public",
+      "location": {
+        "lat": 43.422456,
+        "lng": -103.5026448
+      },
+      "website": "http://www.southernhillsmunicipalgolfcourse.com/",
+      "architect": "Dick Phelps",
+      "yearOpened": 1979,
+      "description": "Public 18-hole course in Hot Springs, par 70, playing up to 5,905 yards, designed by Dick Phelps, dating to 1979.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 10
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 10,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 13,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 14,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 17,
+          "par": 5,
+          "handicap": 13
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 15
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 70,
+          "totalYards": 5905,
+          "yardages": [
+            355,
+            335,
+            139,
+            450,
+            153,
+            557,
+            407,
+            164,
+            409,
+            147,
+            338,
+            224,
+            503,
+            165,
+            291,
+            448,
+            474,
+            346
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.4,
+              "slope": 132
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 70,
+          "totalYards": 5571,
+          "yardages": [
+            345,
+            321,
+            128,
+            438,
+            144,
+            547,
+            391,
+            139,
+            397,
+            141,
+            324,
+            194,
+            475,
+            142,
+            278,
+            407,
+            439,
+            321
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.9,
+              "slope": 130
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 70,
+          "totalYards": 4818,
+          "yardages": [
+            323,
+            306,
+            110,
+            395,
+            128,
+            445,
+            371,
+            137,
+            343,
+            135,
+            227,
+            119,
+            386,
+            122,
+            242,
+            372,
+            387,
+            270
+          ],
+          "ratings": {
+            "men": {
+              "rating": 64.2,
+              "slope": 125
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 70,
+          "totalYards": 4575,
+          "yardages": [
+            304,
+            305,
+            105,
+            391,
+            130,
+            441,
+            293,
+            132,
+            334,
+            87,
+            223,
+            116,
+            331,
+            120,
+            237,
+            364,
+            393,
+            269
+          ],
+          "ratings": {
+            "women": {
+              "rating": 69.1,
+              "slope": 121
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/84431a22-23b6-48ca-9af3-e72a3dca8931",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "spearfish-canyon-country-club",
+      "name": "Spearfish Canyon Country Club",
+      "city": "Spearfish",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "semi-private",
+      "location": {
+        "lat": 44.4814317961,
+        "lng": -103.843801533
+      },
+      "website": "http://spearfishcanyoncountryclub.com",
+      "yearOpened": 1988,
+      "description": "Semi-private 18-hole course in Spearfish, par 72, playing up to 6,744 yards, dating to 1988.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 12,
+          "par": 5,
+          "handicap": 14
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 10
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 71,
+          "totalYards": 6744,
+          "yardages": [
+            402,
+            187,
+            564,
+            431,
+            405,
+            498,
+            216,
+            400,
+            416,
+            531,
+            132,
+            483,
+            281,
+            455,
+            201,
+            398,
+            183,
+            561
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.4,
+              "slope": 128
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 71,
+          "totalYards": 6304,
+          "yardages": [
+            314,
+            170,
+            497,
+            412,
+            395,
+            488,
+            183,
+            381,
+            403,
+            518,
+            121,
+            456,
+            259,
+            433,
+            181,
+            387,
+            172,
+            534
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.2,
+              "slope": 119
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 71,
+          "totalYards": 5328,
+          "yardages": [
+            267,
+            167,
+            440,
+            351,
+            341,
+            388,
+            161,
+            328,
+            338,
+            454,
+            101,
+            354,
+            231,
+            332,
+            127,
+            365,
+            138,
+            445
+          ],
+          "ratings": {
+            "women": {
+              "rating": 72,
+              "slope": 124
+            },
+            "men": {
+              "rating": 68.3,
+              "slope": 116
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 4557,
+          "yardages": [
+            267,
+            163,
+            385,
+            280,
+            242,
+            388,
+            153,
+            260,
+            333,
+            364,
+            87,
+            335,
+            163,
+            257,
+            114,
+            290,
+            112,
+            364
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.1,
+              "slope": 120
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/5b23894b-18b1-49c7-9bb5-aba57e89c991",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: listed as 6667 yards; total taken from the hole yardages (6744).",
+          "White: listed as 6345 yards; total taken from the hole yardages (6304).",
+          "Gold: listed as 5540 yards; total taken from the hole yardages (5328).",
+          "Red: listed as 5292 yards; total taken from the hole yardages (4557).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "sunrise-ridge-golf-course",
+      "name": "Sunrise Ridge Golf Course",
+      "city": "Colman",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "municipal",
+      "location": {
+        "lat": 43.9750619,
+        "lng": -96.8118077
+      },
+      "website": "http://www.colmansd.com",
+      "yearOpened": 1969,
+      "description": "Municipal 9-hole course in Colman, par 36, playing up to 3,000 yards (play it twice for 18), dating to 1969.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 17
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 36,
+          "totalYards": 3000,
+          "yardages": [
+            340,
+            353,
+            505,
+            164,
+            481,
+            328,
+            339,
+            188,
+            302
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 36,
+          "totalYards": 2471,
+          "yardages": [
+            298,
+            295,
+            398,
+            146,
+            374,
+            305,
+            255,
+            129,
+            271
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/8f5b8039-5766-4dfe-9d60-88ab985d9e49",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Source lists 10 hole entries; only the first 9 have data and were used.",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "the-pointe-golf-event-center",
+      "name": "The Pointe Golf Event Center",
+      "city": "Elk Point",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "semi-private",
+      "location": {
+        "lat": 42.678819282,
+        "lng": -96.6744380899
+      },
+      "website": "http://www.thepointegolfandeventcenter.com",
+      "yearOpened": 1967,
+      "description": "Semi-private 9-hole course in Elk Point, par 36, playing up to 3,221 yards (play it twice for 18), dating to 1967.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 3
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 36,
+          "totalYards": 3221,
+          "yardages": [
+            341,
+            517,
+            147,
+            431,
+            186,
+            364,
+            353,
+            537,
+            345
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 36,
+          "totalYards": 2689,
+          "yardages": [
+            280,
+            414,
+            123,
+            375,
+            172,
+            287,
+            286,
+            460,
+            292
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/456bbac7-3544-435f-82f5-fc0003bf4d23",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Source lists 10 hole entries; only the first 9 have data and were used.",
+          "White: listed as 3240 yards; total taken from the hole yardages (3221).",
+          "Red: listed as par 39; scored against the card (par 36).",
+          "Red: listed as 3021 yards; total taken from the hole yardages (2689).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "two-rivers-golf-club-dakota-dunes",
+      "name": "Two Rivers Golf Club",
+      "city": "Dakota Dunes",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "public",
+      "location": {
+        "lat": 42.5018209,
+        "lng": -96.4802077
+      },
+      "website": "https://www.golftworivers.com/",
+      "architect": "Leonard Macomber",
+      "yearOpened": 1909,
+      "description": "Public 18-hole course in Dakota Dunes, par 70, playing up to 6,043 yards, designed by Leonard Macomber, dating to 1909.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "handicap": 12
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 10
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 2
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 70,
+          "totalYards": 6043,
+          "yardages": null,
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5722,
+          "yardages": [
+            340,
+            440,
+            320,
+            320,
+            335,
+            350,
+            140,
+            165,
+            335,
+            480,
+            390,
+            195,
+            390,
+            335,
+            144,
+            398,
+            145,
+            500
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/95333c7c-f972-410b-aa41-11dff7fb4e0f",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Red: listed as 5698 yards; total taken from the hole yardages (5722).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "webster-golf-club",
+      "name": "Webster Golf Club",
+      "city": "Webster",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "public",
+      "location": {
+        "lat": 45.3383154,
+        "lng": -97.5263985
+      },
+      "website": "https://webstersd.com/golf-course.html",
+      "description": "Public 18-hole course in Webster, par 72, playing up to 6,950 yards.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 8
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 15,
+          "par": 5,
+          "handicap": 13
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 9
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 71,
+          "totalYards": 6950,
+          "yardages": [
+            513,
+            187,
+            356,
+            453,
+            175,
+            483,
+            420,
+            448,
+            373,
+            595,
+            185,
+            460,
+            537,
+            432,
+            396,
+            345,
+            178,
+            414
+          ],
+          "ratings": {
+            "men": {
+              "rating": 74.3,
+              "slope": 136
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/c9856ebd-48ac-496b-9732-d0280b5268f7",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Black: hole yardages from the course website (they add up to its 6950 yards).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "wild-oak-golf-club",
+      "name": "Wild Oak Golf Club",
+      "city": "Mitchell",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "public",
+      "location": {
+        "lat": 43.7057075,
+        "lng": -97.9816131
+      },
+      "website": "https://www.wildoakgolfcourse.com/",
+      "yearOpened": 1917,
+      "description": "Public 18-hole course in Mitchell, par 72, playing up to 6,743 yards, dating to 1917.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 15,
+          "par": 5,
+          "handicap": 4
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 10
+        }
+      ],
+      "tees": [
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 6743,
+          "yardages": [
+            439,
+            371,
+            447,
+            440,
+            576,
+            174,
+            582,
+            229,
+            403,
+            380,
+            388,
+            156,
+            360,
+            300,
+            475,
+            121,
+            377,
+            525
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.1,
+              "slope": 123
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6442,
+          "yardages": [
+            402,
+            340,
+            425,
+            418,
+            545,
+            162,
+            544,
+            211,
+            383,
+            370,
+            388,
+            145,
+            360,
+            293,
+            465,
+            115,
+            365,
+            511
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.5,
+              "slope": 120
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 73,
+          "totalYards": 6083,
+          "yardages": [
+            378,
+            322,
+            397,
+            391,
+            526,
+            137,
+            501,
+            174,
+            353,
+            360,
+            378,
+            125,
+            350,
+            280,
+            423,
+            112,
+            365,
+            511
+          ],
+          "ratings": {
+            "women": {
+              "rating": 75,
+              "slope": 121
+            },
+            "men": {
+              "rating": 69.5,
+              "slope": 117
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5096,
+          "yardages": [
+            317,
+            300,
+            333,
+            316,
+            426,
+            110,
+            463,
+            148,
+            301,
+            251,
+            374,
+            115,
+            251,
+            277,
+            248,
+            100,
+            316,
+            450
+          ],
+          "ratings": {
+            "men": {
+              "rating": 65,
+              "slope": 111
+            },
+            "women": {
+              "rating": 69.5,
+              "slope": 110
+            }
+          }
+        },
+        {
+          "id": "orange",
+          "name": "Orange",
+          "par": 72,
+          "totalYards": 3250,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 65.1,
+              "slope": 103
+            },
+            "women": {
+              "rating": 66.1,
+              "slope": 105
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/71f5c16c-3ede-43f7-bf69-664724a96698",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "wild-oaks-golf-course-white-cedar-pin-oaks",
+      "name": "Wild Oaks Golf Course White Cedar Pin Oaks",
+      "city": "Mitchell",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "public",
+      "location": {
+        "lat": 43.7057075,
+        "lng": -97.9816131
+      },
+      "website": "https://www.wildoakgolfcourse.com/",
+      "yearOpened": 1972,
+      "description": "Public 18-hole course in Mitchell, par 72, playing up to 6,505 yards, dating to 1972.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 8
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 4
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 2
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 18
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 1
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6505,
+          "yardages": [
+            368,
+            206,
+            538,
+            368,
+            210,
+            328,
+            294,
+            418,
+            476,
+            543,
+            417,
+            381,
+            183,
+            375,
+            151,
+            396,
+            393,
+            460
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.4,
+              "slope": 125
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6267,
+          "yardages": [
+            359,
+            194,
+            523,
+            357,
+            201,
+            322,
+            284,
+            399,
+            465,
+            523,
+            400,
+            365,
+            168,
+            361,
+            144,
+            377,
+            380,
+            445
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.2,
+              "slope": 122
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5336,
+          "yardages": [
+            307,
+            151,
+            441,
+            302,
+            143,
+            304,
+            269,
+            348,
+            422,
+            452,
+            334,
+            297,
+            155,
+            253,
+            125,
+            328,
+            325,
+            380
+          ],
+          "ratings": {
+            "women": {
+              "rating": 71,
+              "slope": 119
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/a052eed4-c6ea-49a5-80a1-2eb2187f388b",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "willow-run-golf-course-sioux-falls",
+      "name": "Willow Run Golf Course",
+      "city": "Sioux Falls",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "public",
+      "location": {
+        "lat": 43.5348369,
+        "lng": -96.6205718
+      },
+      "website": "http://www.willowrungolfcourse.com",
+      "architect": "Joel Goldstrand",
+      "yearOpened": 1986,
+      "description": "Public 18-hole course in Sioux Falls, par 70, playing up to 6,520 yards, designed by Joel Goldstrand, dating to 1986.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "handicap": 10
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 6
+        }
+      ],
+      "tees": [
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 70,
+          "totalYards": 6520,
+          "yardages": [
+            455,
+            425,
+            370,
+            190,
+            390,
+            155,
+            500,
+            350,
+            185,
+            535,
+            205,
+            415,
+            460,
+            565,
+            385,
+            195,
+            340,
+            400
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.3,
+              "slope": 123
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 70,
+          "totalYards": 5595,
+          "yardages": [
+            385,
+            360,
+            310,
+            150,
+            320,
+            140,
+            475,
+            280,
+            130,
+            490,
+            170,
+            390,
+            410,
+            500,
+            310,
+            155,
+            295,
+            325
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.6,
+              "slope": 126
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 70,
+          "totalYards": 4680,
+          "yardages": [
+            285,
+            335,
+            245,
+            120,
+            265,
+            135,
+            400,
+            235,
+            100,
+            430,
+            125,
+            330,
+            340,
+            420,
+            270,
+            125,
+            245,
+            275
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70,
+              "slope": 127
+            },
+            "women": {
+              "rating": 75.4,
+              "slope": 134
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 70,
+          "totalYards": 4680,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 70.3,
+              "slope": 123
+            }
+          }
+        },
+        {
+          "id": "family",
+          "name": "Family",
+          "par": 70,
+          "totalYards": 2530,
+          "yardages": null,
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/74540919-05cb-4ec5-a2ba-09c3c2a70b5d",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: listed as 6120 yards; total taken from the hole yardages (5595).",
+          "White: listed as 5595 yards; total taken from the hole yardages (4680).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    }
+  ]
+}

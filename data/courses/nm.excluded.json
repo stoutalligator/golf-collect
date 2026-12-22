@@ -1,0 +1,278 @@
+{
+  "generated": "2026-12-22",
+  "state": "NM",
+  "excluded": [
+    {
+      "name": "University of New Mexico Championship Golf Course",
+      "city": "Albuquerque",
+      "holes": 18,
+      "reason": "duplicate of university-of-new-mexico-championship-golf-course (same card and 0.39 mi apart, \"University Of New Mexico (Championship Golf Course)\" ≈ \"University of New Mexico Championship Golf Course\")"
+    },
+    {
+      "ogapiId": "b3c9f8af-2ebd-464b-9175-e656cad5f619",
+      "name": "Enchanted Lands Disc Golf Course",
+      "city": "Roswell",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "fb710ba6-79b6-4405-ae36-9efa1a974f70",
+      "name": "Valle Del Sol Golf Course",
+      "city": "Carrizozo",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "f2fd5851-b1a8-4f68-9172-224cda037abc",
+      "name": "Zuni Mountain Golf Course",
+      "city": "Milan",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "219325bc-8fbd-412b-b76f-9e9629166c59",
+      "name": "Towa Golf Club",
+      "city": "Pojoaque",
+      "holes": 18,
+      "reason": "hole data has 15 holes"
+    },
+    {
+      "ogapiId": "7290cd72-7006-4756-b404-e534ed43ec32",
+      "name": "Lake Carlsbad Municipal Golf Course",
+      "city": "Carlsbad",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "b46a2315-c814-41d8-a72f-00de6d701cdb",
+      "name": "Canyon Club",
+      "city": "Albuquerque",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "0be939f5-b745-4753-bbea-d59327d54bb8",
+      "name": "Ponderosa Pines Golf Course",
+      "city": "Cloudcroft",
+      "holes": 18,
+      "reason": "hole data has 7 holes"
+    },
+    {
+      "ogapiId": "6209598b-81c6-4c14-984f-775b9999100d",
+      "name": "Jal Lake Practice Golf Course",
+      "city": "Jal",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "e0851ad3-a718-4d70-a6ed-575a9170fa90",
+      "name": "Paa-Ko Ridge Golf Club",
+      "city": "Sandia Park",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "1a72f807-17ac-49ab-ae2e-88ca4c41dff9",
+      "name": "Par 3 At Clovis Municipal Golf Course",
+      "city": "Clovis",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "b8ba38fa-b47b-47dd-9a6f-18031eccd608",
+      "name": "Anthony Country Club",
+      "city": "Anthony",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "753a30e5-e679-48c4-bfe6-93deb257984b",
+      "name": "Gene Torres Golf Course At Highlands University",
+      "city": "Las Vegas",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "f893824d-3c74-4218-b5aa-fb7464338589",
+      "name": "Jal Country Club",
+      "city": "Jal",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "fee79316-eb34-4c84-9cf3-e4492c00e346",
+      "name": "Portales Country Club",
+      "city": "Portales",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "2aa1c5dc-cef1-4a9d-8d98-9d241163b33c",
+      "name": "Silver City Golf Course",
+      "city": "Silver City",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "20536b7c-076a-47cf-8fff-b77ee6ef293b",
+      "name": "Cree Meadows Country Club",
+      "city": "Ruidoso",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "da6dac70-cd73-42b8-af47-ee2b2ee49906",
+      "name": "Whispering Winds Golf Club",
+      "city": "Cannon Afb",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "b7b9eee2-1fa1-4aef-9a58-02f4562bc746",
+      "name": "Desert Lakes Golf Course",
+      "city": "Alamogordo",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "71c894b6-0f5b-43f4-86b2-f3b71d5ae93e",
+      "name": "Kokopelli Club",
+      "city": "Alto",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "3715a064-aea8-454e-a200-186eb978c1f4",
+      "name": "Pendaries Golf Country Club",
+      "city": "Rociada",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "44967285-ef40-485b-953d-1053c9359659",
+      "name": "Alto Lakes Golf Country Club",
+      "city": "Alto",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "c6651105-b1f7-48a9-9f65-d96f8609c100",
+      "name": "Dos Lagos Golf Club",
+      "city": "Anthony",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "4408bc66-e7a4-413c-bbd1-a5c2bfc1278f",
+      "name": "Rio Mimbres Country Club",
+      "city": "Deming",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "9eaa5d67-9ac3-4807-91cb-898385c06b9a",
+      "name": "Riverside Country Club",
+      "city": "Carlsbad",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "92175de9-62b9-42aa-88da-07b1be45cbe9",
+      "name": "Fox Run Golf Course",
+      "city": "Gallup",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "a9a14543-3664-4b78-a03d-371e0b52f7ab",
+      "name": "Links At Sierra Blanca The",
+      "city": "Ruidoso",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "7a77298e-50c5-4422-99bf-da31cd2f6795",
+      "name": "New Mexico Military Institute Golf Course",
+      "city": "Roswell",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "a5e295d1-eaec-4efe-9459-12a59ee5e161",
+      "name": "Raton Country Club",
+      "city": "Raton",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "0d03e492-c4d6-4386-8dd6-4558b0f7e9cf",
+      "name": "The Golf Center At Balloon Fiesta Park",
+      "city": "Albuquerque",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "a8c3d767-929d-456b-bf22-70df423ea61a",
+      "name": "The Lodge Golf Course",
+      "city": "Cloudcroft",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "04d65ab4-717d-457c-ba94-c7eeea074087",
+      "name": "Whispering Winds Golf Course (Cannon AFB)",
+      "city": "Cannon Air Force Base",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "a8b49528-faa8-4348-b278-0930f46b5f57",
+      "name": "Apache Mesa Golf Course",
+      "city": "Holloman Afb",
+      "holes": 9,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "618fe4a6-d1bf-448b-bd19-f856158fa967",
+      "name": "Tijeras Arroyo Golf Course",
+      "city": "Kirtland Afb",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "50db22ad-4866-47e9-b963-78fcf427a3a3",
+      "name": "Angel Fire Country Club",
+      "city": "Angel Fire",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "0dd68829-c7b4-4ede-8844-feccd6f913f9",
+      "name": "Angel Fire Resort Country Club",
+      "city": "Angel Fire",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "056673fc-094e-4a37-bd40-34a350ec8820",
+      "name": "Innsbrook Village Country Club",
+      "city": "Ruidoso",
+      "holes": 9,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "9ee1a21a-a3a4-4a95-ba4a-e2719e670715",
+      "name": "Twelve Shores Golf Club",
+      "city": "Tucumcari",
+      "holes": 9,
+      "reason": "unknown access type \"Resort/Community\""
+    },
+    {
+      "ogapiId": "1ebb09c9-e665-4edf-bbc5-1f41649f3d62",
+      "name": "Twin Warriors Golf Club",
+      "city": "Santa Ana Pueblo",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Public\""
+    }
+  ]
+}

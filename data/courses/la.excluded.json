@@ -1,0 +1,489 @@
+{
+  "generated": "2026-12-22",
+  "state": "LA",
+  "excluded": [
+    {
+      "ogapiId": "68e050bf-b93a-4ad9-9782-88b3d567d439",
+      "name": "Bay Hills Recreation Park",
+      "city": "Bunkie",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "73caa823-d8cc-4b43-be0b-1d135d9269d3",
+      "name": "Valley Pines Golf Club",
+      "city": "Cairo",
+      "holes": 9,
+      "reason": "address is in GA, not LA"
+    },
+    {
+      "ogapiId": "012a6b19-4891-4890-838f-d44bf2a8c441",
+      "name": "Bayou Bend Golf",
+      "city": "Bastrop",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "6534b16c-d2fc-4ddd-b91e-089a22dd22a0",
+      "name": "Delhi Country Club",
+      "city": "Delhi",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "5fe63822-3da5-490a-8e00-2d3dd7c2903c",
+      "name": "Lake Providence Country Club",
+      "city": "Lake Providence",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "25e40e53-1035-44de-8705-3fef98e18af2",
+      "name": "Pine Hills Gold Course",
+      "city": "Minden",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "fd296e4b-8304-4e4c-8d1b-6ec67814bbe5",
+      "name": "Putt Putt Golf",
+      "city": "Lake Charles",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "f1c00f2a-3d8a-4fb6-a3a3-d82ec51e787c",
+      "name": "Stonebridge Golf Club of New Orleans",
+      "city": "Gretna",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "5e4a3ed5-df89-47e0-81d0-3ec7cf36b3a1",
+      "name": "Bayou Oaks City Park North Course",
+      "city": "New Orleans",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "61a19da0-044b-474a-99ca-6da3f3d0c3a4",
+      "name": "Shreveport Country Club",
+      "city": "Shreveport",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "75b93508-6ef3-463b-9f38-0f20b84add05",
+      "name": "Palmetto Country Club",
+      "city": "Benton",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "998fb895-cd05-425f-8396-a4f589647fc7",
+      "name": "Tchefuncta Country Club",
+      "city": "Covington",
+      "holes": 18,
+      "reason": "hole data has 26 holes"
+    },
+    {
+      "ogapiId": "8ed1cebe-4c8c-4085-85be-f2dfec292625",
+      "name": "David Toms Academy 265",
+      "city": "Shreveport",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "94594f9a-81f9-4552-9fc4-1d8b9504dec9",
+      "name": "Fashion Golf Course",
+      "city": "Hahnville",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "5d0cdd58-4a63-4f59-b7fe-ee7f911211f8",
+      "name": "Red Oaks Golf Club",
+      "city": "Opelousas",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "7a4585a0-848a-4574-ba05-ea865c56192b",
+      "name": "Stonebridge Golf Club Of New Orleans Harvey 9 Course",
+      "city": "Gretna",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "b3a5b1a0-4ac6-439f-a560-64a30fecc4c0",
+      "name": "Eunice Country Club",
+      "city": "Eunice",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "9a2c86f8-3880-4d72-b01a-39859c90ec48",
+      "name": "Lake Bruin Golf Country Club",
+      "city": "Newellton",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "b8c76888-64cb-427d-a4a2-3452fe8fb811",
+      "name": "The Pines At North Park",
+      "city": "Denham Springs",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "45a379f4-6cde-4c98-8815-3b793362b134",
+      "name": "Coushatta Country Club",
+      "city": "Coushatta",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "69a4c70e-fd7d-4c6a-8b5f-46223c324263",
+      "name": "Oak Lake Golf Course",
+      "city": "Clinton",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "043dfacb-fe35-43f5-b073-d81ca909ecee",
+      "name": "Oakland Plantation Golf Course At Lsu",
+      "city": "Alexandria",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "74e86443-a714-4327-be49-94128d93ad09",
+      "name": "Bayou Country Club",
+      "city": "Thibodaux",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "f9e51034-d853-405f-9299-6377d30e6688",
+      "name": "Jerry Tim Brooks Golf Course",
+      "city": "Shreveport",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "3976da6f-2871-44dc-9220-78559cd1ff64",
+      "name": "Twin Oaks Golf Country Club",
+      "city": "Winnsboro",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "5db15e1e-276a-4395-a7bd-1eb2db82be95",
+      "name": "Ville Platte Golf Country Club",
+      "city": "Ville Platte",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "5a7b868c-ffbc-456c-8136-34f173c2beb7",
+      "name": "Bogalusa Country Club",
+      "city": "Bogalusa",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "69c2b2d5-d07e-44dd-9fb3-f02f1a403131",
+      "name": "Haynesville Golf Course",
+      "city": "Haynesville",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "2c03c4ce-6636-45e2-99e0-84271de327e5",
+      "name": "Meadow Lake Golf Country Club",
+      "city": "Bernice",
+      "holes": 9,
+      "reason": "implausible total par 44"
+    },
+    {
+      "ogapiId": "2305a9b9-7d29-482a-950c-8bb2053c5b7e",
+      "name": "Oakwing Golf Club",
+      "city": "Alexandria",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "64aca54a-292f-4d2b-aa17-89c6fcb7ae86",
+      "name": "Lsu Golf Course",
+      "city": "Baton Rouge",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "bd6b28e4-4df2-4a3c-a176-97b089721da7",
+      "name": "Abita Springs Golf Country Club",
+      "city": "Abita Springs",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "50b8eb32-d104-4430-b094-decbe412b49b",
+      "name": "Chennault Park Golf Course",
+      "city": "Monroe",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "65db04da-1d9e-4885-8d39-b26ad97eb200",
+      "name": "Copper Mill Golf Club",
+      "city": "Zachary",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "c108b301-606a-4b08-ad70-5d739d0041ea",
+      "name": "Lake Charles Country Club",
+      "city": "Lake Charles",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "7d0a5a6b-bf99-45c9-b8f3-20176f3db921",
+      "name": "Mallard Golf Club",
+      "city": "Lake Charles",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "c847f0fa-1013-4fa2-bc81-b482016b925a",
+      "name": "Stonebridge Golf Club Of New Orleans Championship Course",
+      "city": "Gretna",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "a3918d5e-b9bf-41c2-a3ab-2d589dd2b152",
+      "name": "Timberlane Golf Recreation",
+      "city": "Gretna",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "a357289f-9687-4c66-b21b-4483f7df038b",
+      "name": "Cypress Bend Golf Resort",
+      "city": "Many",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "4df7283a-4c67-4aa1-b753-06ead13a9bf4",
+      "name": "New Orleans Country Club",
+      "city": "New Orleans",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "40861f01-d217-4a38-b97e-ce2d6cb745a7",
+      "name": "Pelican Point Golf Club Links Course",
+      "city": "Gonzales",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "df53d7ed-3138-4085-a714-9dc45a50fb15",
+      "name": "Pinewood Golf Club",
+      "city": "Slidell",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "359f2165-4b31-4f4b-9552-1c2f4b705b35",
+      "name": "Spanish Trail Golf Course",
+      "city": "Saint Martinville",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "85256df1-c9c3-498f-a0a9-413cf18ca1a9",
+      "name": "Sugar Oaks Golf Country Club",
+      "city": "New Iberia",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "04626555-7df2-4743-bf74-7f0b2dd60ec4",
+      "name": "The Bluffs On Thompson Creek",
+      "city": "St Francisville",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "81e617bf-bf88-40d3-8f8c-3ca6c71e7925",
+      "name": "Beauregard Country Club",
+      "city": "DeRidder",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "ac16952f-247b-4ab4-ad5c-445059b55e28",
+      "name": "Beaver Creek Golf Course",
+      "city": "Zachary",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "1ebfe89f-f9fa-4f9c-bdae-53a3566457b7",
+      "name": "Joseph M Bartholomew Golf Course",
+      "city": "New Orleans",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "ef39e7ea-951e-47ed-af5f-67ea035e7954",
+      "name": "Oakland Plantation Country Club",
+      "city": "Plain Dealing",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "3ae26966-09d0-4799-ae5e-b5942cdf6444",
+      "name": "Southern Oaks Country Club",
+      "city": "Abbeville",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "4b818eb6-721d-4711-aa6f-a1f441460d62",
+      "name": "Bayou Barriere Golf Course",
+      "city": "Belle Chasse",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "0f16599d-d2de-45b4-b2ce-48ef7b84514a",
+      "name": "Chateau Golf Country Club",
+      "city": "Kenner",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "ad8a6d7a-85f6-4b92-94f5-02cc1a50b715",
+      "name": "Jennings Golf Club",
+      "city": "Jennings",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "42c448c8-0998-421e-aa24-e8ad595952b6",
+      "name": "Trails End Golf Course",
+      "city": "Arcadia",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "c938251d-887a-4a2b-a546-7f13205e672f",
+      "name": "Calvert Crossing Golf Club",
+      "city": "Calhoun",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "9ba11d3a-9d79-4ab2-8607-7104c3abcf11",
+      "name": "East Ridge Country Club",
+      "city": "Shreveport",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "63027030-42ca-4507-acda-43b608053dd3",
+      "name": "Franklinton Country Club",
+      "city": "Franklinton",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "489e906e-6e38-4fed-a232-043803aa8de5",
+      "name": "Querbes Park Golf Course",
+      "city": "Shreveport",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "731af04d-21f7-44cd-9e0e-196db02cc128",
+      "name": "Royal Golf Club",
+      "city": "Slidell",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "87bbc1b2-66cc-41e7-be48-3c80a41166e8",
+      "name": "The Jay Lionel Hebert Municipal Golf Course",
+      "city": "Lafayette",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "e4601b45-16d9-4a4b-8ad9-fea909cd6386",
+      "name": "Cam2 Golf Club At Springview",
+      "city": "Roseland",
+      "holes": 18,
+      "reason": "implausible total par 87"
+    },
+    {
+      "ogapiId": "04e8782d-526e-43a8-9d93-4b6b42f909aa",
+      "name": "Warrior Hills Golf Course",
+      "city": "Fort Johnson South",
+      "holes": 18,
+      "reason": "implausible total par 88"
+    },
+    {
+      "ogapiId": "c32cc65b-2d5c-44ec-934e-5a44a3d674f5",
+      "name": "Bayouside Golf Club",
+      "city": "Napoleonville",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "52408661-e7f4-4923-8e86-6d0a9a546723",
+      "name": "Panola Woods Country Club",
+      "city": "Ferriday",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "bfd2d9ab-68c8-4563-8f9f-d6b9115eafa1",
+      "name": "St Mary Golf Country Club",
+      "city": "Berwick",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "e98afca4-8632-482a-8ac6-663eef72b7ad",
+      "name": "Bayou Bend Golf",
+      "city": "Crowley",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "bba8428e-da89-4bc1-b1a7-a79eb39b2cb8",
+      "name": "Bomber Bayou Golf Course",
+      "city": "Bossier City",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "4bcac477-e3d1-4fe0-a3d1-b3b936b0c07f",
+      "name": "Mallard Cove Golf Course",
+      "city": "Lake Charles",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "454d5330-3c9d-4653-9a95-7fdaa1842756",
+      "name": "Pelican Point Golf and Country Club",
+      "city": "Gonzales",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    }
+  ]
+}
