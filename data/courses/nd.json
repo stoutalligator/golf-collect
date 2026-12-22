@@ -5358,19 +5358,19 @@
       }
     },
     {
-      "id": "prairie-west-colf-course",
-      "name": "Prairie West Colf Course",
+      "id": "prairie-west-golf-course",
+      "name": "Prairie West Golf Course",
       "city": "Mandan",
       "state": "ND",
       "region": "great-plains",
-      "access": "municipal",
+      "access": "public",
       "location": {
-        "lat": 46.8137434381,
-        "lng": -100.8559788228
+        "lat": 46.8082574,
+        "lng": -100.8512152
       },
-      "website": "http://mandanparks.com",
+      "website": "http://www.mandanparks.com/",
       "yearOpened": 1992,
-      "description": "Municipal 18-hole course in Mandan, par 72, playing up to 6,714 yards, dating to 1992.",
+      "description": "Public 18-hole course in Mandan, par 72, playing up to 6,714 yards, dating to 1992.",
       "holes": [
         {
           "number": 1,
@@ -5566,7 +5566,7 @@
         "sources": [
           {
             "name": "OpenGolfAPI",
-            "url": "https://api.opengolfapi.org/api/v1/courses/44374f90-a54c-4b92-849e-bdbda9be6665",
+            "url": "https://api.opengolfapi.org/api/v1/courses/74783d58-ea41-49bf-af81-c661ee4eaffe",
             "checked": "2026-12-22",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }

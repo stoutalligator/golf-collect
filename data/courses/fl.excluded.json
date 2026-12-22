@@ -69,12 +69,6 @@
       "reason": "duplicate of esplanade-golf-and-country-club-of-naples (same card and 0.25 mi apart, \"Esplanade Golf\" ≈ \"Esplanade Golf And Country Club Of Naples\")"
     },
     {
-      "name": "Ocean Course",
-      "city": "Hammock Beach",
-      "holes": 18,
-      "reason": "duplicate of hammock-beach-resort-the-ocean-course (same card and 0.40 mi apart, \"Hammock Beach Resort The Ocean Course\" ≈ \"Ocean Course\")"
-    },
-    {
       "name": "Hammock Dunes Links Course",
       "city": "Palm Coast",
       "holes": 18,
@@ -103,6 +97,12 @@
       "city": "The Villages",
       "holes": 18,
       "reason": "duplicate of links-of-spruce-creek-south (same card and 0.16 mi apart, \"Links at Spruce Creek\" ≈ \"Links Of Spruce Creek South\")"
+    },
+    {
+      "name": "Hammock Beach Resort The Ocean Course",
+      "city": "Palm Coast",
+      "holes": 18,
+      "reason": "duplicate of ocean-course (kept ocean-course (it has a published hole map))"
     },
     {
       "name": "Little Sandy Short Course",

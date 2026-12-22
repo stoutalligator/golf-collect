@@ -1,0 +1,12 @@
+{
+  "_comment": "Duplicate pairs where the older id is kept (it already has a published hole map and a database row) instead of the better-verified listing. Format: \"<kept id>\": \"<other id>\". Applied in build-seed.mjs after dedupe.mjs.",
+  "ocean-course": "hammock-beach-resort-the-ocean-course",
+  "bald-mountain-golf-course": "rumbling-bald-resort-on-lake-lure-bald-mountain-golf-course",
+  "grey-fox": "foxfire-resort-golf-club-grey-fox-course",
+  "rocky-river-golf-club": "concord-rocky-river-golf-club-course",
+  "prairie-west-golf-course": "prairie-west-colf-course",
+  "kaluhyat-golf-course": "turning-stone-kaluhyat-golf-club-course",
+  "wissahickon": "philadelphia-cricket-club-wissahickon-golf-course",
+  "battlefield-golf-club": "centerville-battlefield-golf-club-course",
+  "stonewall-golf-club": "lake-manassas-stonewall-golf-club-course"
+}

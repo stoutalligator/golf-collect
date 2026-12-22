@@ -5551,7 +5551,7 @@
       }
     },
     {
-      "id": "battlefield-golf-club-ringgold",
+      "id": "battlefield-golf-club",
       "name": "Battlefield Golf Club",
       "city": "Ringgold",
       "state": "GA",
@@ -5716,7 +5716,7 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/21d29a51-0b70-40a7-a800-941e62029120",
-            "checked": "2026-12-05",
+            "checked": "2026-12-22",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],

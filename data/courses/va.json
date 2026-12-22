@@ -32640,298 +32640,6 @@
       }
     },
     {
-      "id": "lake-manassas-stonewall-golf-club-course",
-      "name": "Lake Manassas (Stonewall Golf Club Course)",
-      "city": "Gainesville",
-      "state": "VA",
-      "region": "southeast",
-      "access": "public",
-      "location": {
-        "lat": 38.7834027946,
-        "lng": -77.6483255625
-      },
-      "website": "https://www.stonewallgolfclub.com/",
-      "architect": "Tom Jackson",
-      "yearOpened": 2001,
-      "description": "Public 18-hole course in Gainesville, par 72, playing up to 7,002 yards, designed by Tom Jackson, dating to 2001.",
-      "holes": [
-        {
-          "number": 1,
-          "par": 4,
-          "handicap": 17
-        },
-        {
-          "number": 2,
-          "par": 4,
-          "handicap": 13
-        },
-        {
-          "number": 3,
-          "par": 5,
-          "handicap": 11
-        },
-        {
-          "number": 4,
-          "par": 3,
-          "handicap": 3
-        },
-        {
-          "number": 5,
-          "par": 4,
-          "handicap": 7
-        },
-        {
-          "number": 6,
-          "par": 5,
-          "handicap": 1
-        },
-        {
-          "number": 7,
-          "par": 3,
-          "handicap": 15
-        },
-        {
-          "number": 8,
-          "par": 4,
-          "handicap": 5
-        },
-        {
-          "number": 9,
-          "par": 4,
-          "handicap": 9
-        },
-        {
-          "number": 10,
-          "par": 4,
-          "handicap": 2
-        },
-        {
-          "number": 11,
-          "par": 4,
-          "handicap": 18
-        },
-        {
-          "number": 12,
-          "par": 3,
-          "handicap": 10
-        },
-        {
-          "number": 13,
-          "par": 5,
-          "handicap": 4
-        },
-        {
-          "number": 14,
-          "par": 4,
-          "handicap": 14
-        },
-        {
-          "number": 15,
-          "par": 4,
-          "handicap": 8
-        },
-        {
-          "number": 16,
-          "par": 4,
-          "handicap": 16
-        },
-        {
-          "number": 17,
-          "par": 3,
-          "handicap": 12
-        },
-        {
-          "number": 18,
-          "par": 5,
-          "handicap": 6
-        }
-      ],
-      "tees": [
-        {
-          "id": "black",
-          "name": "Black",
-          "par": 72,
-          "totalYards": 7002,
-          "yardages": [
-            383,
-            406,
-            554,
-            213,
-            395,
-            558,
-            169,
-            411,
-            437,
-            434,
-            375,
-            178,
-            555,
-            402,
-            420,
-            409,
-            186,
-            517
-          ],
-          "ratings": {
-            "men": {
-              "rating": 73.8,
-              "slope": 145
-            }
-          }
-        },
-        {
-          "id": "blue",
-          "name": "Blue",
-          "par": 72,
-          "totalYards": 6582,
-          "yardages": [
-            354,
-            382,
-            525,
-            193,
-            376,
-            541,
-            156,
-            398,
-            407,
-            406,
-            330,
-            170,
-            526,
-            369,
-            399,
-            378,
-            172,
-            500
-          ],
-          "ratings": {
-            "men": {
-              "rating": 72.1,
-              "slope": 141
-            }
-          }
-        },
-        {
-          "id": "white",
-          "name": "White",
-          "par": 72,
-          "totalYards": 6191,
-          "yardages": [
-            339,
-            359,
-            504,
-            182,
-            361,
-            496,
-            142,
-            372,
-            389,
-            393,
-            312,
-            153,
-            490,
-            358,
-            366,
-            344,
-            163,
-            468
-          ],
-          "ratings": {
-            "men": {
-              "rating": 70.3,
-              "slope": 137
-            }
-          }
-        },
-        {
-          "id": "red",
-          "name": "Red",
-          "par": 72,
-          "totalYards": 5681,
-          "yardages": [
-            310,
-            319,
-            474,
-            144,
-            354,
-            472,
-            121,
-            311,
-            363,
-            367,
-            298,
-            136,
-            472,
-            330,
-            334,
-            313,
-            140,
-            423
-          ],
-          "ratings": {
-            "men": {
-              "rating": 67.9,
-              "slope": 131
-            },
-            "women": {
-              "rating": 73.2,
-              "slope": 133
-            }
-          }
-        },
-        {
-          "id": "gold",
-          "name": "Gold",
-          "par": 72,
-          "totalYards": 4889,
-          "yardages": [
-            295,
-            291,
-            432,
-            109,
-            246,
-            459,
-            91,
-            267,
-            348,
-            273,
-            233,
-            126,
-            352,
-            298,
-            251,
-            304,
-            115,
-            399
-          ],
-          "ratings": {
-            "men": {
-              "rating": 64.2,
-              "slope": 122
-            },
-            "women": {
-              "rating": 68.5,
-              "slope": 124
-            }
-          }
-        }
-      ],
-      "verification": {
-        "status": "single-source",
-        "sources": [
-          {
-            "name": "OpenGolfAPI",
-            "url": "https://api.opengolfapi.org/api/v1/courses/f417d3b8-b028-40fc-9e75-c2b89d1690ae",
-            "checked": "2026-12-22",
-            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
-          }
-        ],
-        "notes": [
-          "Access type from the OpenGolfAPI listing; not yet confirmed."
-        ]
-      }
-    },
-    {
       "id": "lake-monticello-golf-course",
       "name": "Lake Monticello Golf Course",
       "city": "Palmyra",
@@ -57068,6 +56776,298 @@
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/89928afa-92ec-4113-819b-ce8253fce826",
             "checked": "2026-12-04",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "stonewall-golf-club",
+      "name": "Stonewall Golf Club",
+      "city": "Gainesville",
+      "state": "VA",
+      "region": "southeast",
+      "access": "public",
+      "location": {
+        "lat": 38.7781288,
+        "lng": -77.6485435
+      },
+      "website": "http://stonewallgolf.com/",
+      "architect": "Tom Jackson",
+      "yearOpened": 2001,
+      "description": "Public 18-hole course in Gainesville, par 72, playing up to 7,002 yards, designed by Tom Jackson, dating to 2001.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 10
+        },
+        {
+          "number": 13,
+          "par": 5,
+          "handicap": 4
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 6
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 72,
+          "totalYards": 7002,
+          "yardages": [
+            383,
+            406,
+            554,
+            213,
+            395,
+            558,
+            169,
+            411,
+            437,
+            434,
+            375,
+            178,
+            555,
+            402,
+            420,
+            409,
+            186,
+            517
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.8,
+              "slope": 145
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6582,
+          "yardages": [
+            354,
+            382,
+            525,
+            193,
+            376,
+            541,
+            156,
+            398,
+            407,
+            406,
+            330,
+            170,
+            526,
+            369,
+            399,
+            378,
+            172,
+            500
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.1,
+              "slope": 141
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6191,
+          "yardages": [
+            339,
+            359,
+            504,
+            182,
+            361,
+            496,
+            142,
+            372,
+            389,
+            393,
+            312,
+            153,
+            490,
+            358,
+            366,
+            344,
+            163,
+            468
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.3,
+              "slope": 137
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5681,
+          "yardages": [
+            310,
+            319,
+            474,
+            144,
+            354,
+            472,
+            121,
+            311,
+            363,
+            367,
+            298,
+            136,
+            472,
+            330,
+            334,
+            313,
+            140,
+            423
+          ],
+          "ratings": {
+            "women": {
+              "rating": 73.2,
+              "slope": 133
+            },
+            "men": {
+              "rating": 67.9,
+              "slope": 131
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 4889,
+          "yardages": [
+            295,
+            291,
+            432,
+            109,
+            246,
+            459,
+            91,
+            267,
+            348,
+            273,
+            233,
+            126,
+            352,
+            298,
+            251,
+            304,
+            115,
+            399
+          ],
+          "ratings": {
+            "women": {
+              "rating": 68.5,
+              "slope": 124
+            },
+            "men": {
+              "rating": 64.2,
+              "slope": 122
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/225c582e-c267-4b18-8857-4aa026fc4d71",
+            "checked": "2026-12-22",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],

@@ -17,10 +17,10 @@
       "reason": "9-hole course with extra, non-empty hole data"
     },
     {
-      "name": "Prairie West Golf Course",
+      "name": "Prairie West Colf Course",
       "city": "Mandan",
       "holes": 18,
-      "reason": "duplicate of prairie-west-colf-course (same card and 0.42 mi apart, \"Prairie West Colf Course\" ≈ \"Prairie West Golf Course\")"
+      "reason": "duplicate of prairie-west-golf-course (kept prairie-west-golf-course (it has a published hole map))"
     },
     {
       "ogapiId": "5b6e9f03-16fe-4f6f-b7c5-38ffee9de88c",

@@ -10,6 +10,12 @@
       "reason": "9-hole course with extra, non-empty hole data"
     },
     {
+      "name": "Rumbling Bald Resort On Lake Lure (Bald Mountain Golf Course)",
+      "city": "Lake Lure",
+      "holes": 18,
+      "reason": "duplicate of bald-mountain-golf-course (kept bald-mountain-golf-course (it has a published hole map))"
+    },
+    {
       "name": "Bradford Creek Public Golf Course",
       "city": "Greenville",
       "holes": 18,
@@ -22,22 +28,10 @@
       "reason": "duplicate of cleghorn-golf-sports-club (same card and 0.48 mi apart, \"Cleghorn Golf & Sports Club\" ≈ \"The Cleghorn Club\")"
     },
     {
-      "name": "Rocky River Golf Club",
-      "city": "Concord",
-      "holes": 18,
-      "reason": "duplicate of concord-rocky-river-golf-club-course (same card and 0.29 mi apart, \"Concord (Rocky River Golf Club Course)\" ≈ \"Rocky River Golf Club\")"
-    },
-    {
       "name": "North Course",
       "city": "Southern Pines",
       "holes": 18,
       "reason": "duplicate of forest-creek-golf-club-north-course (same card and 0.33 mi apart, \"Forest Creek Golf Club North Course\" ≈ \"North Course\")"
-    },
-    {
-      "name": "Grey Fox",
-      "city": "Foxfire",
-      "holes": 18,
-      "reason": "duplicate of foxfire-resort-golf-club-grey-fox-course (same card and 0.26 mi apart, \"Foxfire Resort Golf Club Grey Fox Course\" ≈ \"Grey Fox\")"
     },
     {
       "name": "Grandfather Golf Country Club (Grandfather Course)",
@@ -50,6 +44,12 @@
       "city": "Greensboro",
       "holes": 18,
       "reason": "duplicate of greensboro-country-club-farm-course (same card and 0.28 mi apart, \"Greensboro Country Club Farm Course\" ≈ \"The Farm\")"
+    },
+    {
+      "name": "Foxfire Resort Golf Club Grey Fox Course",
+      "city": "Jackson Springs",
+      "holes": 18,
+      "reason": "duplicate of grey-fox (kept grey-fox (it has a published hole map))"
     },
     {
       "name": "Pine Needles",
@@ -76,10 +76,10 @@
       "reason": "duplicate of pinehurst-no-2 (same card and 0.49 mi apart, \"Pinehurst No. 2\" ≈ \"Pinehurst Resort Country Club No 2\")"
     },
     {
-      "name": "Bald Mountain Golf Course",
-      "city": "Lake Lure",
+      "name": "Concord (Rocky River Golf Club Course)",
+      "city": "Concord",
       "holes": 18,
-      "reason": "duplicate of rumbling-bald-resort-on-lake-lure-bald-mountain-golf-course (same card and 0.51 mi apart, \"Bald Mountain Golf Course\" ≈ \"Rumbling Bald Resort On Lake Lure (Bald Mountain Golf Course)\")"
+      "reason": "duplicate of rocky-river-golf-club (kept rocky-river-golf-club (it has a published hole map))"
     },
     {
       "ogapiId": "12c407da-a51c-49f6-aef5-844e13036d76",

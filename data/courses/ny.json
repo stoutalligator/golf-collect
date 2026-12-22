@@ -60106,6 +60106,162 @@
       }
     },
     {
+      "id": "kaluhyat-golf-course",
+      "name": "Kaluhyat Golf Course",
+      "city": "Town of Verona",
+      "state": "NY",
+      "region": "mid-atlantic",
+      "access": "public",
+      "location": {
+        "lat": 43.1090058,
+        "lng": -75.5744667
+      },
+      "architect": "Robert Trent Jones Jr.",
+      "yearOpened": 2003,
+      "description": "Public 18-hole course in Town of Verona, par 72, playing up to 7,105 yards, designed by Robert Trent Jones Jr., dating to 2003.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 14
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 10
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 11,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 13,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 11
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 72,
+          "totalYards": 7105,
+          "yardages": [
+            530,
+            406,
+            420,
+            357,
+            155,
+            554,
+            449,
+            218,
+            451,
+            385,
+            621,
+            427,
+            558,
+            395,
+            172,
+            431,
+            175,
+            401
+          ],
+          "ratings": {
+            "men": {
+              "rating": 75.1,
+              "slope": 146
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/cb0fb388-98da-417c-9d6d-727f35e281fb",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Black: hole yardages from the course website (they add up to its 7105 yards).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "king-ferry-golf-club",
       "name": "King Ferry Golf Club",
       "city": "King Ferry",
@@ -122861,294 +123017,6 @@
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/8d3c6e8e-b5be-42b4-a674-c0893b5fa8b3",
             "checked": "2026-11-30",
-            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
-          }
-        ],
-        "notes": [
-          "Access type from the OpenGolfAPI listing; not yet confirmed."
-        ]
-      }
-    },
-    {
-      "id": "turning-stone-kaluhyat-golf-club-course",
-      "name": "Turning Stone (Kaluhyat Golf Club Course)",
-      "city": "Verona",
-      "state": "NY",
-      "region": "mid-atlantic",
-      "access": "public",
-      "location": {
-        "lat": 43.1076097986,
-        "lng": -75.5632781982
-      },
-      "website": "https://www.turningstone.com/",
-      "architect": "Robert Trent Jones Jr.",
-      "yearOpened": 2003,
-      "description": "Public 18-hole course in Verona, par 72, playing up to 7,105 yards, designed by Robert Trent Jones Jr., dating to 2003.",
-      "holes": [
-        {
-          "number": 1,
-          "par": 5,
-          "handicap": 14
-        },
-        {
-          "number": 2,
-          "par": 4,
-          "handicap": 8
-        },
-        {
-          "number": 3,
-          "par": 4,
-          "handicap": 12
-        },
-        {
-          "number": 4,
-          "par": 4,
-          "handicap": 16
-        },
-        {
-          "number": 5,
-          "par": 3,
-          "handicap": 18
-        },
-        {
-          "number": 6,
-          "par": 5,
-          "handicap": 2
-        },
-        {
-          "number": 7,
-          "par": 4,
-          "handicap": 6
-        },
-        {
-          "number": 8,
-          "par": 3,
-          "handicap": 10
-        },
-        {
-          "number": 9,
-          "par": 4,
-          "handicap": 4
-        },
-        {
-          "number": 10,
-          "par": 4,
-          "handicap": 17
-        },
-        {
-          "number": 11,
-          "par": 5,
-          "handicap": 1
-        },
-        {
-          "number": 12,
-          "par": 4,
-          "handicap": 5
-        },
-        {
-          "number": 13,
-          "par": 5,
-          "handicap": 7
-        },
-        {
-          "number": 14,
-          "par": 4,
-          "handicap": 9
-        },
-        {
-          "number": 15,
-          "par": 3,
-          "handicap": 15
-        },
-        {
-          "number": 16,
-          "par": 4,
-          "handicap": 3
-        },
-        {
-          "number": 17,
-          "par": 3,
-          "handicap": 13
-        },
-        {
-          "number": 18,
-          "par": 4,
-          "handicap": 11
-        }
-      ],
-      "tees": [
-        {
-          "id": "black",
-          "name": "Black",
-          "par": 72,
-          "totalYards": 7105,
-          "yardages": [
-            530,
-            406,
-            420,
-            357,
-            155,
-            554,
-            449,
-            218,
-            451,
-            385,
-            621,
-            427,
-            558,
-            395,
-            172,
-            431,
-            175,
-            401
-          ],
-          "ratings": {
-            "men": {
-              "rating": 75.2,
-              "slope": 145
-            }
-          }
-        },
-        {
-          "id": "blue",
-          "name": "Blue",
-          "par": 72,
-          "totalYards": 6724,
-          "yardages": [
-            512,
-            391,
-            394,
-            350,
-            138,
-            529,
-            423,
-            195,
-            427,
-            364,
-            593,
-            422,
-            524,
-            366,
-            151,
-            401,
-            167,
-            377
-          ],
-          "ratings": {
-            "men": {
-              "rating": 73.2,
-              "slope": 143
-            }
-          }
-        },
-        {
-          "id": "white",
-          "name": "White",
-          "par": 72,
-          "totalYards": 6183,
-          "yardages": [
-            476,
-            369,
-            367,
-            302,
-            111,
-            503,
-            391,
-            182,
-            403,
-            299,
-            563,
-            401,
-            500,
-            331,
-            128,
-            371,
-            141,
-            345
-          ],
-          "ratings": {
-            "men": {
-              "rating": 71,
-              "slope": 135
-            }
-          }
-        },
-        {
-          "id": "gold",
-          "name": "Gold",
-          "par": 72,
-          "totalYards": 5690,
-          "yardages": [
-            470,
-            343,
-            356,
-            280,
-            107,
-            408,
-            369,
-            161,
-            370,
-            263,
-            523,
-            385,
-            468,
-            306,
-            100,
-            345,
-            118,
-            318
-          ],
-          "ratings": {
-            "men": {
-              "rating": 69.4,
-              "slope": 125
-            },
-            "women": {
-              "rating": 74.3,
-              "slope": 136
-            }
-          }
-        },
-        {
-          "id": "red",
-          "name": "Red",
-          "par": 72,
-          "totalYards": 5293,
-          "yardages": [
-            417,
-            339,
-            327,
-            268,
-            89,
-            402,
-            348,
-            130,
-            334,
-            257,
-            393,
-            364,
-            462,
-            300,
-            105,
-            339,
-            108,
-            311
-          ],
-          "ratings": {
-            "women": {
-              "rating": 72.1,
-              "slope": 129
-            }
-          }
-        }
-      ],
-      "verification": {
-        "status": "single-source",
-        "sources": [
-          {
-            "name": "OpenGolfAPI",
-            "url": "https://api.opengolfapi.org/api/v1/courses/b6631c56-e694-4097-b7e0-eac221af65d3",
-            "checked": "2026-12-22",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],

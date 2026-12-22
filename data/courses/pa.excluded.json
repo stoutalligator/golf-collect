@@ -29,12 +29,6 @@
       "reason": "duplicate of merion-golf-club-west (same card and 0.26 mi apart, \"Merion Golf Club West\" ≈ \"Merion Golf Club (West Course)\")"
     },
     {
-      "name": "Wissahickon",
-      "city": "Philadelphia",
-      "holes": 18,
-      "reason": "duplicate of philadelphia-cricket-club-wissahickon-golf-course (same card and 0.29 mi apart, \"Philadelphia Cricket Club (Wissahickon Golf Course)\" ≈ \"Wissahickon\")"
-    },
-    {
       "name": "Shawnee Inn Golf Resort (White Blue Course)",
       "city": "Shawnee on Delaware",
       "holes": 18,
@@ -45,6 +39,12 @@
       "city": "Philadelphia",
       "holes": 18,
       "reason": "duplicate of torresdale-union-league-golf-club-course (same card and 0.41 mi apart, \"Torresdale (Union League Golf Club Course)\" ≈ \"Union League Golf Club\")"
+    },
+    {
+      "name": "Philadelphia Cricket Club (Wissahickon Golf Course)",
+      "city": "Flourtown",
+      "holes": 18,
+      "reason": "duplicate of wissahickon (kept wissahickon (it has a published hole map))"
     },
     {
       "ogapiId": "f86f9870-9fc6-4409-8b90-be6220f4b61c",

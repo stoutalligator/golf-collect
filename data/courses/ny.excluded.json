@@ -58,6 +58,12 @@
       "reason": "duplicate of hay-harbor-golf-club (same card and 0.17 mi apart, \"Hay Harbor Golf Club\" ≈ \"Hay Harbor Golf Club\")"
     },
     {
+      "name": "Turning Stone (Kaluhyat Golf Club Course)",
+      "city": "Verona",
+      "holes": 18,
+      "reason": "duplicate of kaluhyat-golf-course (kept kaluhyat-golf-course (it has a published hole map))"
+    },
+    {
       "name": "McCann Golf Course",
       "city": "City of Poughkeepsie",
       "holes": 18,
@@ -92,12 +98,6 @@
       "city": "Town of Sterling",
       "holes": 18,
       "reason": "duplicate of springbrook-greens-golf-course (same card and 0.52 mi apart, \"Springbrook Greens Golf Course\" ≈ \"Springbrook Greens State Golf Course\")"
-    },
-    {
-      "name": "Kaluhyat Golf Course",
-      "city": "Town of Verona",
-      "holes": 18,
-      "reason": "duplicate of turning-stone-kaluhyat-golf-club-course (same card and 0.46 mi apart, \"Kaluhyat Golf Course\" ≈ \"Turning Stone (Kaluhyat Golf Club Course)\")"
     },
     {
       "name": "Valley View Golf Course;Valley View",

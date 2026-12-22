@@ -162,7 +162,15 @@ async function buildState(state) {
   const built = [...curated, ...results.flatMap((r) => (r.course ? [keep(r.course)] : []))];
   // The same course listed twice (e.g. an OpenStreetMap entry and a resort entry): keep the best-verified one, leave the
   // rest out with the reason. Doubtful pairs are only reported (scripts/courses/dedupe.mjs says what counts as the same).
-  const { groups: dupeGroups, unclear: dupeUnclear } = findDuplicates(built);
+  const { groups: found, unclear: dupeUnclear } = findDuplicates(built);
+  // Overrides (scripts/courses/dedupe-keep.json): an older id with a published map is kept over the better-verified copy.
+  const keepOld = JSON.parse(readFileSync(join(root, 'scripts', 'courses', 'dedupe-keep.json'), 'utf8'));
+  const dupeGroups = found.map((g) => {
+    const members = [g.keep, ...g.drop.map((d) => d.id)];
+    const old = members.find((m) => keepOld[m] && members.includes(keepOld[m]));
+    if (!old) return g;
+    return { keep: old, drop: members.filter((m) => m !== old).map((id) => ({ id, reason: `kept ${old} (it has a published hole map)` })) };
+  });
   const dupes = new Map(dupeGroups.flatMap((g) => g.drop.map((d) => [d.id, `duplicate of ${g.keep} (${d.reason})`])));
   const courses = built.filter((c) => !dupes.has(c.id)).sort((a, b) => a.name.localeCompare(b.name));
   const excluded = [

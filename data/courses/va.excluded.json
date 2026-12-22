@@ -22,12 +22,6 @@
       "reason": "duplicate of golden-horseshoe-golf-club-green-course (same card and 0.49 mi apart, \"Golden Horseshoe Golf Club Green Course\" ≈ \"Golden Horseshoe Golf Club The (Green Course)\")"
     },
     {
-      "name": "Stonewall Golf Club",
-      "city": "Gainesville",
-      "holes": 18,
-      "reason": "duplicate of lake-manassas-stonewall-golf-club-course (same card and 0.36 mi apart, \"Lake Manassas (Stonewall Golf Club Course)\" ≈ \"Stonewall Golf Club\")"
-    },
-    {
       "name": "Massanutten Resort Golf Club",
       "city": "Massanutten",
       "holes": 18,
@@ -44,6 +38,12 @@
       "city": "Chantilly",
       "holes": 18,
       "reason": "duplicate of pleasant-valley-golfers-club (same card and 0.25 mi apart, \"Pleasant Valley Golf Club\" ≈ \"Pleasant Valley Golfers' Club\")"
+    },
+    {
+      "name": "Lake Manassas (Stonewall Golf Club Course)",
+      "city": "Gainesville",
+      "holes": 18,
+      "reason": "duplicate of stonewall-golf-club (kept stonewall-golf-club (it has a published hole map))"
     },
     {
       "ogapiId": "2eb4c362-e8e8-436b-8064-b4a48f7565a7",

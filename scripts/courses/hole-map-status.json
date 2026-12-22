@@ -2597,10 +2597,9 @@
   "checked": "2026-12-22"
  },
  "bald-mountain-golf-course": {
-  "name": "bald-mountain-golf-course",
-  "state": "?",
-  "reason": "not in our course data",
-  "detail": "not in our course data",
+  "name": "Bald Mountain Golf Course",
+  "state": "nc",
+  "map": true,
   "checked": "2026-12-22"
  },
  "bald-peak-colony-club": {
@@ -2986,10 +2985,9 @@
   "checked": "2026-12-08"
  },
  "battlefield-golf-club": {
-  "name": "battlefield-golf-club",
-  "state": "?",
-  "reason": "not in our course data",
-  "detail": "not in our course data",
+  "name": "Battlefield Golf Club",
+  "state": "ga",
+  "map": true,
   "checked": "2026-12-22"
  },
  "battlefield-golf-club-ringgold": {
@@ -24822,10 +24820,9 @@
   "checked": "2026-12-22"
  },
  "grey-fox": {
-  "name": "grey-fox",
-  "state": "?",
-  "reason": "not in our course data",
-  "detail": "not in our course data",
+  "name": "Grey Fox",
+  "state": "nc",
+  "map": true,
   "checked": "2026-12-22"
  },
  "grey-oaks-country-club": {
@@ -31220,10 +31217,9 @@
   "checked": "2026-12-22"
  },
  "kaluhyat-golf-course": {
-  "name": "kaluhyat-golf-course",
-  "state": "?",
-  "reason": "not in our course data",
-  "detail": "not in our course data",
+  "name": "Kaluhyat Golf Course",
+  "state": "ny",
+  "map": true,
   "checked": "2026-12-22"
  },
  "kampen-golf-course": {
@@ -43009,10 +43005,9 @@
   "checked": "2026-12-04"
  },
  "ocean-course": {
-  "name": "ocean-course",
-  "state": "?",
-  "reason": "not in our course data",
-  "detail": "not in our course data",
+  "name": "Ocean Course",
+  "state": "fl",
+  "map": true,
   "checked": "2026-12-22"
  },
  "ocean-forest-golf-club": {
@@ -48752,10 +48747,9 @@
   "checked": "2026-12-08"
  },
  "prairie-west-golf-course": {
-  "name": "prairie-west-golf-course",
-  "state": "?",
-  "reason": "not in our course data",
-  "detail": "not in our course data",
+  "name": "Prairie West Golf Course",
+  "state": "nd",
+  "map": true,
   "checked": "2026-12-22"
  },
  "prairie-winds-golf-club": {
@@ -52541,10 +52535,9 @@
   "checked": "2026-12-05"
  },
  "rocky-river-golf-club": {
-  "name": "rocky-river-golf-club",
-  "state": "?",
-  "reason": "not in our course data",
-  "detail": "not in our course data",
+  "name": "Rocky River Golf Club",
+  "state": "nc",
+  "map": true,
   "checked": "2026-12-22"
  },
  "rocky-run-golf-course": {
@@ -59583,10 +59576,9 @@
   "checked": "2026-12-22"
  },
  "stonewall-golf-club": {
-  "name": "stonewall-golf-club",
-  "state": "?",
-  "reason": "not in our course data",
-  "detail": "not in our course data",
+  "name": "Stonewall Golf Club",
+  "state": "va",
+  "map": true,
   "checked": "2026-12-22"
  },
  "stonewall-links-north-course-golf-course": {
@@ -72101,10 +72093,9 @@
   "checked": "2026-11-30"
  },
  "wissahickon": {
-  "name": "wissahickon",
-  "state": "?",
-  "reason": "not in our course data",
-  "detail": "not in our course data",
+  "name": "Wissahickon",
+  "state": "pa",
+  "map": true,
   "checked": "2026-12-22"
  },
  "witch-golf-club": {
