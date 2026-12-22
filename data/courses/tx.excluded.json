@@ -1458,525 +1458,525 @@
       "name": "Crooked Creek Country Club",
       "city": "Electra",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 36"
     },
     {
       "ogapiId": "db94b9b4-3d6a-4191-b552-e34c507d166a",
       "name": "Muleshoe Country Club",
       "city": "Muleshoe",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 36"
     },
     {
       "ogapiId": "37376568-72ca-4b7f-ada7-9a3c45064e2e",
       "name": "Canadian Golf Club",
       "city": "Canadian",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "87dd34a6-7edf-4c1c-af11-12573d823c4b",
       "name": "Center Country Club",
       "city": "Center",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "a903a7ca-4002-4a4f-b0a2-28a9bd21b300",
       "name": "Indian Hills Country Club",
       "city": "Atlanta",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "6677c3a9-a4ab-4988-bc9b-7428f4ecbefb",
       "name": "Marshall Lakeside Country Club",
       "city": "Marshall",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "cfeab19d-cccc-48c7-905d-1b973e357b9e",
       "name": "Winkler County Golf Course",
       "city": "Kermit",
       "holes": 9,
-      "reason": "implausible total par 41"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "fabe2f6b-1833-462f-b308-2db816376475",
       "name": "Hansford Golf Course",
       "city": "Spearman",
       "holes": 9,
-      "reason": "implausible total par 44"
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 36"
     },
     {
       "ogapiId": "e5dc2763-7182-4937-a105-8483f4dba8b5",
       "name": "Reese Golf Center",
       "city": "Lubbock",
       "holes": 18,
-      "reason": "implausible total par 77"
+      "reason": "implausible total par 77; hole pars add to 77 but the card lists par 72"
     },
     {
       "ogapiId": "e7eba971-2a9c-479a-9bd0-6e100c0991e9",
       "name": "San Saba River Golf Course",
       "city": "San Saba",
       "holes": 18,
-      "reason": "implausible total par 77"
+      "reason": "implausible total par 77; hole pars add to 77 but the card lists par 72"
     },
     {
       "ogapiId": "e914d5b7-53fd-4638-a403-d646458d6d04",
       "name": "River Crest Country Club",
       "city": "Fort Worth",
       "holes": 18,
-      "reason": "implausible total par 78"
+      "reason": "implausible total par 78; hole pars add to 78 but the card lists par 70"
     },
     {
       "ogapiId": "f5ff0e60-b01b-49f2-b453-d95419da3774",
       "name": "Heron Lakes Golf Course",
       "city": "Houston",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 65"
     },
     {
       "ogapiId": "9d845536-dbe9-4bc4-aba6-edc469c10c45",
       "name": "Horizon Golf Course",
       "city": "Horizon City",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
     },
     {
       "ogapiId": "aaf11322-a8ef-4b19-9272-9e469130aecb",
       "name": "Pecos Golf Course",
       "city": "Pecos",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "8a50ced8-1571-4668-8df7-4ca37dfc0d27",
       "name": "Thorntree Golf Club",
       "city": "DeSoto",
       "holes": 18,
-      "reason": "implausible total par 80"
-    },
-    {
-      "ogapiId": "29937735-61c5-43c4-9ea3-3afaf2efefa0",
-      "name": "Andrews County Golf Course",
-      "city": "Andrews",
-      "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "59e406f1-4ef6-4310-a930-4ee1d8dd2673",
-      "name": "Babe Zaharias Golf Course",
-      "city": "Port Arthur",
-      "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "ff9e084e-3cbd-4ec9-8f9b-c4d19c7a0c66",
-      "name": "Balcones Country Club",
-      "city": "Austin",
-      "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "bd924a4a-7b8d-4fea-9a15-457e44eba1f3",
-      "name": "Hidden Creek Golf Course",
-      "city": "Burleson",
-      "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "c5a03e97-2afd-48ed-ac01-d70604dab464",
       "name": "Lake Tanglewood Golf Course",
       "city": "Lake Tanglewood",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 66"
+    },
+    {
+      "ogapiId": "29937735-61c5-43c4-9ea3-3afaf2efefa0",
+      "name": "Andrews County Golf Course",
+      "city": "Andrews",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 70"
+    },
+    {
+      "ogapiId": "ff9e084e-3cbd-4ec9-8f9b-c4d19c7a0c66",
+      "name": "Balcones Country Club",
+      "city": "Austin",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 70"
     },
     {
       "ogapiId": "3e2508ec-2ae5-4ffe-b50c-6ac9b05dc273",
       "name": "Pecan Course",
       "city": "Mansfield",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 70"
     },
     {
       "ogapiId": "4746b9f8-5175-496f-96aa-42123e710abb",
       "name": "Quail Valley La Quinta Course",
       "city": "Missouri City",
       "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "64e6d2c5-8742-4023-a680-ff6f156c05a1",
-      "name": "Royal Oaks Country Club",
-      "city": "Houston",
-      "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 71"
     },
     {
       "ogapiId": "0ea7bf01-3e76-4fc0-8be2-31da879fef8a",
       "name": "Sweetwater Country Club",
       "city": "Sweetwater",
       "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "caf8935d-1842-4b1a-84f6-01384e604330",
-      "name": "The Links Course at The Odessa Country Club",
-      "city": "Odessa",
-      "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 71"
     },
     {
       "ogapiId": "1497e4cb-f56d-494d-9aa1-f90fc177369f",
       "name": "Woodlawn Country Club",
       "city": "Sherman",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 71"
     },
     {
-      "ogapiId": "48c525fa-f98b-4a52-913e-e925cec90606",
-      "name": "Ascarate At Ascarate Park Golf Course",
-      "city": "El Paso",
+      "ogapiId": "59e406f1-4ef6-4310-a930-4ee1d8dd2673",
+      "name": "Babe Zaharias Golf Course",
+      "city": "Port Arthur",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
-      "ogapiId": "2849c5b3-9446-4dc1-8f91-317cd841d841",
-      "name": "L.E. Ramey Golf Course",
-      "city": "Kingsville",
+      "ogapiId": "bd924a4a-7b8d-4fea-9a15-457e44eba1f3",
+      "name": "Hidden Creek Golf Course",
+      "city": "Burleson",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
-      "ogapiId": "5283c4b3-de56-4f37-beb2-027f4b4885ac",
-      "name": "Lake Arlington Golf Course",
-      "city": "Arlington",
+      "ogapiId": "64e6d2c5-8742-4023-a680-ff6f156c05a1",
+      "name": "Royal Oaks Country Club",
+      "city": "Houston",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
-      "ogapiId": "3c8c098c-0ef5-4638-9d18-3dfb53ee3ef2",
-      "name": "Lakecliff On Lake Travis Golf",
-      "city": "Spicewood",
-      "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "ac24f4be-5e49-4d66-8bd2-63252f30c6b5",
-      "name": "Slick Rock Golf Course",
-      "city": "Horseshoe Bay",
-      "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "628702ff-c614-4265-b8e2-9b3a810f61d3",
-      "name": "South Padre Island Golf Club",
-      "city": "Laguna Vista",
-      "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "4d2f3b3a-1007-40f3-95ee-6ba39e44aba5",
+      "ogapiId": "caf8935d-1842-4b1a-84f6-01384e604330",
       "name": "The Links Course at The Odessa Country Club",
       "city": "Odessa",
       "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "6fb47924-8676-42e9-ad95-a11229323c8a",
-      "name": "The Links Course at The Odessa Country Club",
-      "city": "Odessa",
-      "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "b3e21874-a008-446c-b31f-1c6d03c2bec3",
-      "name": "Tierra Del Sol Golf Club",
-      "city": "Pharr",
-      "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "5bd09ad5-af25-4805-96c5-7663946ccf23",
-      "name": "Treasure Hills Golf Club",
-      "city": "Harlingen",
-      "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "fe761717-3cee-42f7-ae8c-5ffd0f73c268",
       "name": "Waxahachie Country Club",
       "city": "Waxahachie",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 70"
     },
     {
-      "ogapiId": "8a4a34c4-c08d-49d5-aad8-3ccfb1d229fe",
-      "name": "Bentwater",
-      "city": "Montgomery",
+      "ogapiId": "48c525fa-f98b-4a52-913e-e925cec90606",
+      "name": "Ascarate At Ascarate Park Golf Course",
+      "city": "El Paso",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
-      "ogapiId": "8354822b-9455-4d0e-b655-048fd6d3a443",
-      "name": "Cleburne Golf Links",
-      "city": "Cleburne",
+      "ogapiId": "5283c4b3-de56-4f37-beb2-027f4b4885ac",
+      "name": "Lake Arlington Golf Course",
+      "city": "Arlington",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
-      "ogapiId": "46e7837a-f1c2-4643-b380-51fd1bbeb4de",
-      "name": "Desert Pines Golf Course",
-      "city": "Fort Stockton",
+      "ogapiId": "3c8c098c-0ef5-4638-9d18-3dfb53ee3ef2",
+      "name": "Lakecliff On Lake Travis Golf",
+      "city": "Spicewood",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
-      "ogapiId": "b7ea4332-bfad-469d-8953-102d3eed4e5c",
-      "name": "John Pitman Golf Club",
-      "city": "Hereford",
+      "ogapiId": "2849c5b3-9446-4dc1-8f91-317cd841d841",
+      "name": "L.E. Ramey Golf Course",
+      "city": "Kingsville",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
-      "ogapiId": "f26e1755-83d9-41be-8641-11cfe06a075c",
-      "name": "Northridge Country Club",
-      "city": "Texarkana",
+      "ogapiId": "ac24f4be-5e49-4d66-8bd2-63252f30c6b5",
+      "name": "Slick Rock Golf Course",
+      "city": "Horseshoe Bay",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "628702ff-c614-4265-b8e2-9b3a810f61d3",
+      "name": "South Padre Island Golf Club",
+      "city": "Laguna Vista",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "4d2f3b3a-1007-40f3-95ee-6ba39e44aba5",
+      "name": "The Links Course at The Odessa Country Club",
+      "city": "Odessa",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "6fb47924-8676-42e9-ad95-a11229323c8a",
+      "name": "The Links Course at The Odessa Country Club",
+      "city": "Odessa",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "b3e21874-a008-446c-b31f-1c6d03c2bec3",
+      "name": "Tierra Del Sol Golf Club",
+      "city": "Pharr",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "5bd09ad5-af25-4805-96c5-7663946ccf23",
+      "name": "Treasure Hills Golf Club",
+      "city": "Harlingen",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "f9a146c8-47aa-4e21-a986-af386b18815a",
       "name": "Oak Course",
       "city": "Mansfield",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
     },
     {
       "ogapiId": "a22d7120-c221-45ab-83f7-543f9db0c039",
       "name": "Quail Valley El Dorado Course",
       "city": "Missouri City",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
     },
     {
       "ogapiId": "beb89404-ac9f-4a21-a695-35584134465b",
       "name": "Rolling Hills Country Club",
       "city": "Arlington",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
     },
     {
       "ogapiId": "f34243e5-0be4-43b2-8d87-0a626c490c5d",
       "name": "Stoney Ridge Golf Course",
       "city": "Childress",
       "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "9b596c5f-16c0-4877-a0d7-7be2f8c78285",
-      "name": "Summit Rock",
-      "city": "Horseshoe Bay",
-      "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
     },
     {
       "ogapiId": "740d8520-2120-4aa1-99ab-e1fcae363487",
       "name": "The Cascades Golf Club",
       "city": "Tyler",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
+    },
+    {
+      "ogapiId": "8a4a34c4-c08d-49d5-aad8-3ccfb1d229fe",
+      "name": "Bentwater",
+      "city": "Montgomery",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
+    },
+    {
+      "ogapiId": "8354822b-9455-4d0e-b655-048fd6d3a443",
+      "name": "Cleburne Golf Links",
+      "city": "Cleburne",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
+    },
+    {
+      "ogapiId": "46e7837a-f1c2-4643-b380-51fd1bbeb4de",
+      "name": "Desert Pines Golf Course",
+      "city": "Fort Stockton",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
+    },
+    {
+      "ogapiId": "b7ea4332-bfad-469d-8953-102d3eed4e5c",
+      "name": "John Pitman Golf Club",
+      "city": "Hereford",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
+    },
+    {
+      "ogapiId": "f26e1755-83d9-41be-8641-11cfe06a075c",
+      "name": "Northridge Country Club",
+      "city": "Texarkana",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
+    },
+    {
+      "ogapiId": "9b596c5f-16c0-4877-a0d7-7be2f8c78285",
+      "name": "Summit Rock",
+      "city": "Horseshoe Bay",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "3c28f973-6c71-4c77-a289-8fd6639d0ccf",
       "name": "The Hideout",
       "city": "Brownwood",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "056e8903-30a9-4dd4-9a69-b216c956f697",
       "name": "Tierra Santa Golf Club",
       "city": "Weslaco",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "5ebab0dc-f881-427b-b7f3-746a894b4b4b",
       "name": "General George V Underwood Jr Golf Complex Sunset Course",
       "city": "El Paso",
       "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "3bb116b8-4b88-42a5-8557-3276c32269ea",
-      "name": "Hancock Golf Course",
-      "city": "Lampasas",
-      "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "908dbe3e-8402-448c-809b-3b56449c6880",
-      "name": "Llano Grande Golf Course",
-      "city": "Mercedes",
-      "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 71"
     },
     {
       "ogapiId": "94c69f27-3c7b-4be8-aae0-b613a6ce60a8",
       "name": "Lone Star Golf Course",
       "city": "El Paso",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 71"
+    },
+    {
+      "ogapiId": "3bb116b8-4b88-42a5-8557-3276c32269ea",
+      "name": "Hancock Golf Course",
+      "city": "Lampasas",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "908dbe3e-8402-448c-809b-3b56449c6880",
+      "name": "Llano Grande Golf Course",
+      "city": "Mercedes",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "a34ef9bb-63a2-4a21-91f0-293ebf65206b",
       "name": "Pleasanton Country Club",
       "city": "Pleasanton",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "6be007a7-c06c-46a5-af9e-4c369b11f577",
       "name": "Riverside Hills Golf Club",
       "city": "San Angelo",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "cdb9b061-bcae-44d6-b78f-576e0b627627",
       "name": "The Champions Course at Weeks Park",
       "city": "Wichita Falls",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "af5d587b-829b-49a2-a70e-4f54d07ef2f2",
       "name": "Brentwood Country Club",
       "city": "Beaumont",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "9276ca81-df47-4aa3-be4c-7b321dcf63b0",
       "name": "Chambers County Golf Course",
       "city": "Hankamer",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "33c32465-327a-47d3-ba5d-f61ade5a3394",
       "name": "Flintrock Falls Country Club",
       "city": "Austin",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "26b2193f-73b3-4f66-bf3c-7d81fc4bd508",
       "name": "General George V Underwood Jr Golf Complex Sunrise Course",
       "city": "El Paso",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "edac3ce3-6cc9-4eb3-8f10-2814441bef3f",
       "name": "Legends Country Club",
       "city": "Stephenville",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "591fbe76-5160-44e1-901f-3688539b43da",
       "name": "Stonetree Golf Club",
       "city": "Killeen",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "01a31a82-e970-4ceb-9acc-36057e8e1abc",
       "name": "Brownsville Golf Center",
       "city": "Brownsville",
       "holes": 18,
-      "reason": "implausible total par 86"
-    },
-    {
-      "ogapiId": "b5abb60b-02e4-49d0-817a-53b6110e027d",
-      "name": "Clarendon Country Club",
-      "city": "Howardwick",
-      "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 70"
     },
     {
       "ogapiId": "367f396f-91f4-4004-850c-949cd5123722",
       "name": "El Paso Country Club",
       "city": "El Paso",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 71"
     },
     {
       "ogapiId": "3e68f915-e9ca-46da-a2ee-df883e4a2c8d",
       "name": "Great Hills Golf Club",
       "city": "Austin",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 71"
+    },
+    {
+      "ogapiId": "b5abb60b-02e4-49d0-817a-53b6110e027d",
+      "name": "Clarendon Country Club",
+      "city": "Howardwick",
+      "holes": 18,
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "77d2c4a2-6205-4fe0-a268-4d3c644bcd19",
       "name": "Llano Grande Golf Course",
       "city": "TX 78570",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "64c7b9f9-6327-428d-85f5-d7077aea3b89",
       "name": "Palo Duro Creek Golf Course",
       "city": "Canyon",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "63a0c0da-c1d7-4bac-97cc-09e86c8bf66d",
       "name": "Perryton Golf Club",
       "city": "Perryton",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "a8800e35-e195-4aa1-9ddf-7e1eef1d7ad7",
       "name": "Tanglewood Resort Hotel And Conference Center",
       "city": "Pottsboro",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "3d9c0afb-e05b-4555-84c9-854e6d941a59",
       "name": "Weiskopf Course",
       "city": "Montgomery",
       "holes": 18,
-      "reason": "implausible total par 86"
-    },
-    {
-      "ogapiId": "9cd65b76-272d-4c52-a5d7-60a601e2aa16",
-      "name": "Double J Ranch Golf Club",
-      "city": "Wimberley",
-      "holes": 18,
-      "reason": "implausible total par 87"
-    },
-    {
-      "ogapiId": "3c55d0f3-b66e-42ba-9d8e-33a39c846790",
-      "name": "Mansfield National Golf Club",
-      "city": "Mansfield",
-      "holes": 18,
-      "reason": "implausible total par 87"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "edef6386-cf7c-4e54-9faf-f4f812b51cd8",
       "name": "Squaw Creek",
       "city": "Willow Park",
       "holes": 18,
-      "reason": "implausible total par 87"
+      "reason": "implausible total par 87; hole pars add to 87 but the card lists par 71"
+    },
+    {
+      "ogapiId": "9cd65b76-272d-4c52-a5d7-60a601e2aa16",
+      "name": "Double J Ranch Golf Club",
+      "city": "Wimberley",
+      "holes": 18,
+      "reason": "implausible total par 87; hole pars add to 87 but the card lists par 72"
+    },
+    {
+      "ogapiId": "3c55d0f3-b66e-42ba-9d8e-33a39c846790",
+      "name": "Mansfield National Golf Club",
+      "city": "Mansfield",
+      "holes": 18,
+      "reason": "implausible total par 87; hole pars add to 87 but the card lists par 72"
     },
     {
       "ogapiId": "d7bbc983-55fb-424d-b254-d90dd5dae084",
@@ -1998,13 +1998,6 @@
       "city": "Helotes",
       "holes": 9,
       "reason": "stroke index is not 9 distinct values in 1–18"
-    },
-    {
-      "ogapiId": "af4d630f-7008-4f2f-b5f2-416f6e508b07",
-      "name": "Abilene Country Club North Course",
-      "city": "Abilene",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
     },
     {
       "ogapiId": "0ee09407-41a0-4840-b3d8-7dfe07605d45",
@@ -2035,13 +2028,6 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
-      "ogapiId": "fb1724d3-960f-46a1-9729-8bf4a9b77572",
-      "name": "Gabe Lozano Golf Course",
-      "city": "Corpus Christi",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
       "ogapiId": "fd42ada7-b36b-4fab-9d16-4e103e4021a7",
       "name": "Golf Club at Crown Valley",
       "city": "Weatherford",
@@ -2063,27 +2049,6 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
-      "ogapiId": "c26bfe09-78dd-4223-842b-237788a3ae59",
-      "name": "Hills of Cove Golf Course",
-      "city": "Copperas Cove",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
-      "ogapiId": "ba1acfc4-9e3b-4fc4-972f-3a76a54bde23",
-      "name": "Houston Oaks Country Club - Family Nine",
-      "city": "Waller",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
-      "ogapiId": "f4631b61-1257-45df-abc0-9bb6589df7e9",
-      "name": "Howling Trails Golf Course",
-      "city": "Mission",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
       "ogapiId": "c8f42402-8b85-4ea0-8c6e-2bff8769991e",
       "name": "Island Golf Course",
       "city": "Houston",
@@ -2098,44 +2063,9 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
-      "ogapiId": "0101a034-269f-4037-b3ea-f0dc882d3b8b",
-      "name": "Naval Air Station Golf Course",
-      "city": "Corpus Christi",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
       "ogapiId": "d4ff8466-c611-44b8-838f-21f4dafec615",
       "name": "River Hills Country Club",
       "city": "Corpus Christi",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
-      "ogapiId": "21ae12ed-2ee9-4fed-8a81-fea318a62af3",
-      "name": "Sharpstown Country Club",
-      "city": "Houston",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
-      "ogapiId": "61ca77bd-7564-46a1-ab2c-1301891e4bf9",
-      "name": "Stewart Peninsula Golf Course",
-      "city": "The Colony",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
-      "ogapiId": "f0a1a1be-4a42-44fc-b578-c1e4fe7c21a5",
-      "name": "Sunset Country Club Golf Course",
-      "city": "Odessa",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
-      "ogapiId": "0fc3efc0-a5ac-4551-a56d-23694ec29ac2",
-      "name": "The Club at Colony Creek",
-      "city": "Victoria",
       "holes": 18,
       "reason": "stroke index is not exactly 1–18"
     },
@@ -2147,13 +2077,6 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
-      "ogapiId": "17f95231-ce0d-4057-b5b4-a110f538fdd7",
-      "name": "The Golf Club of Seguin",
-      "city": "Seguin",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
       "ogapiId": "805873ae-57b5-4e0b-afc3-2ca7402fe6a3",
       "name": "The Oaks Country Club",
       "city": "Greenville",
@@ -2161,30 +2084,9 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
-      "ogapiId": "4bef857b-6032-4e63-8f22-47afd61be3d4",
-      "name": "Tomball Country Club",
-      "city": "Tomball",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
-      "ogapiId": "f7f5bd84-874f-4b2d-a152-ab2d66361b1e",
-      "name": "Valley International Country Club",
-      "city": "Brownsville",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
       "ogapiId": "e8c244a2-696d-4eea-9d05-35fe4fa5ba1e",
       "name": "Vaquero Golf Course",
       "city": "Westlake",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
-      "ogapiId": "72df9a7b-a171-4de1-b705-5185005bb858",
-      "name": "Wedgewood Golf Course",
-      "city": "Conroe",
       "holes": 18,
       "reason": "stroke index is not exactly 1–18"
     },
@@ -2201,6 +2103,104 @@
       "city": "Longview",
       "holes": 18,
       "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "f0a1a1be-4a42-44fc-b578-c1e4fe7c21a5",
+      "name": "Sunset Country Club Golf Course",
+      "city": "Odessa",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 54 but the card lists par 27"
+    },
+    {
+      "ogapiId": "f7f5bd84-874f-4b2d-a152-ab2d66361b1e",
+      "name": "Valley International Country Club",
+      "city": "Brownsville",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 54 but the card lists par 27"
+    },
+    {
+      "ogapiId": "fb1724d3-960f-46a1-9729-8bf4a9b77572",
+      "name": "Gabe Lozano Golf Course",
+      "city": "Corpus Christi",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 54 but the card lists par 30"
+    },
+    {
+      "ogapiId": "f4631b61-1257-45df-abc0-9bb6589df7e9",
+      "name": "Howling Trails Golf Course",
+      "city": "Mission",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 54 but the card lists par 36"
+    },
+    {
+      "ogapiId": "ba1acfc4-9e3b-4fc4-972f-3a76a54bde23",
+      "name": "Houston Oaks Country Club - Family Nine",
+      "city": "Waller",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 65 but the card lists par 29"
+    },
+    {
+      "ogapiId": "61ca77bd-7564-46a1-ab2c-1301891e4bf9",
+      "name": "Stewart Peninsula Golf Course",
+      "city": "The Colony",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 66 but the card lists par 33"
+    },
+    {
+      "ogapiId": "21ae12ed-2ee9-4fed-8a81-fea318a62af3",
+      "name": "Sharpstown Country Club",
+      "city": "Houston",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 72 but the card lists par 70"
+    },
+    {
+      "ogapiId": "af4d630f-7008-4f2f-b5f2-416f6e508b07",
+      "name": "Abilene Country Club North Course",
+      "city": "Abilene",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 72 but the card lists par 71"
+    },
+    {
+      "ogapiId": "0fc3efc0-a5ac-4551-a56d-23694ec29ac2",
+      "name": "The Club at Colony Creek",
+      "city": "Victoria",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 72 but the card lists par 71"
+    },
+    {
+      "ogapiId": "4bef857b-6032-4e63-8f22-47afd61be3d4",
+      "name": "Tomball Country Club",
+      "city": "Tomball",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 72 but the card lists par 71"
+    },
+    {
+      "ogapiId": "0101a034-269f-4037-b3ea-f0dc882d3b8b",
+      "name": "Naval Air Station Golf Course",
+      "city": "Corpus Christi",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 79 but the card lists par 71"
+    },
+    {
+      "ogapiId": "17f95231-ce0d-4057-b5b4-a110f538fdd7",
+      "name": "The Golf Club of Seguin",
+      "city": "Seguin",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 81 but the card lists par 71"
+    },
+    {
+      "ogapiId": "c26bfe09-78dd-4223-842b-237788a3ae59",
+      "name": "Hills of Cove Golf Course",
+      "city": "Copperas Cove",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 82 but the card lists par 71"
+    },
+    {
+      "ogapiId": "72df9a7b-a171-4de1-b705-5185005bb858",
+      "name": "Wedgewood Golf Course",
+      "city": "Conroe",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "f631602d-2d28-4ddd-aaeb-b9f1abf702ba",
@@ -2250,69 +2250,6 @@
       "city": "Fort Hood",
       "holes": 18,
       "reason": "unknown access type \"Private/Military\""
-    },
-    {
-      "ogapiId": "9ddacca0-c6b3-4925-8fe9-e917c40cd8e0",
-      "name": "Barton Creek Crenshaw Cliffside",
-      "city": "Austin",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "f79f586e-963c-4c07-a217-d7cae7aa5ddc",
-      "name": "Barton Creek Fazio Canyons",
-      "city": "Austin",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "1db822ef-62f1-41c7-a609-184b35c1dd38",
-      "name": "Barton Creek Fazio Foothills",
-      "city": "Austin",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "79abfa49-3546-441a-b22f-ffba771a2006",
-      "name": "Big Easy Ranch 9 Hole Course",
-      "city": "Columbus",
-      "holes": 9,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "cca60b9b-226e-453f-81eb-63816c8edd6c",
-      "name": "Rock Creek Golf Club",
-      "city": "Gordonville",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Private\""
-    },
-    {
-      "ogapiId": "bb2b30cc-5fb7-49b9-b0ba-f4a231ef40eb",
-      "name": "South Shore Harbour",
-      "city": "League City",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Private\""
-    },
-    {
-      "ogapiId": "b97d9df8-741a-4976-b515-555d0104106e",
-      "name": "White Bluff New Course",
-      "city": "Whitney",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
-    },
-    {
-      "ogapiId": "4f49e6a4-7430-409f-b53b-2a9345390478",
-      "name": "White Bluff Old Course",
-      "city": "Whitney",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
-    },
-    {
-      "ogapiId": "8cf93726-8b91-4f57-b9a9-7a8872c9c3d2",
-      "name": "Wildwood Golf Course",
-      "city": "Kountze",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
     }
   ]
 }

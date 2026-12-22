@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08",
+  "generated": "2026-12-22",
   "state": "MO",
   "excluded": [
     {
@@ -482,105 +482,105 @@
       "name": "Twin Lakes Of Kahoka",
       "city": "Kahoka",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "c62eaf5d-eeba-41e3-87b9-df73842f00cd",
       "name": "Butler Country Club",
       "city": "Butler",
       "holes": 9,
-      "reason": "implausible total par 41"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "99037323-704c-4984-ad25-2fff09fbd4ec",
       "name": "Kira S Kingdom Golf Course",
       "city": "Drexel",
       "holes": 9,
-      "reason": "implausible total par 45"
+      "reason": "implausible total par 45; hole pars add to 45 but the card lists par 72"
     },
     {
       "ogapiId": "1c296036-76cd-4865-9cc1-f147fc22cd67",
       "name": "Clinton Country Club",
       "city": "Clinton",
       "holes": 18,
-      "reason": "implausible total par 77"
+      "reason": "implausible total par 77; hole pars add to 77 but the card lists par 72"
     },
     {
       "ogapiId": "c8be2d3b-16fd-4d85-a451-f09d4413c00b",
       "name": "Holiday Hills Resort And Golf Club",
       "city": "Branson",
       "holes": 18,
-      "reason": "implausible total par 78"
+      "reason": "implausible total par 78; hole pars add to 78 but the card lists par 68"
     },
     {
       "ogapiId": "75af0b5c-7f06-4fe0-a60c-ad9cbb8c39e9",
       "name": "Bent Oak Park",
       "city": "Oak Grove",
       "holes": 18,
-      "reason": "implausible total par 79"
-    },
-    {
-      "ogapiId": "05f63a3c-960e-403a-a73c-1555550d0e4a",
-      "name": "Indian Rock Golf Club",
-      "city": "Laurie",
-      "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 79; hole pars add to 79 but the card lists par 72"
     },
     {
       "ogapiId": "78eb2275-7eda-4238-b253-42b2f97e0290",
       "name": "The Pointe Golf Course",
       "city": "Branson",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 70"
     },
     {
-      "ogapiId": "7b05b789-8109-4273-a25c-5486a03e616f",
-      "name": "Shadow Lake Golf Course",
-      "city": "Wheatland",
+      "ogapiId": "05f63a3c-960e-403a-a73c-1555550d0e4a",
+      "name": "Indian Rock Golf Club",
+      "city": "Laurie",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "d3ff7371-9251-4daf-a72f-a554dc369651",
       "name": "Triple Creek Golf Course",
       "city": "Cole Camp",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 71"
     },
     {
-      "ogapiId": "6dbf2e79-3aaf-49e4-b1a5-8196955cb60b",
-      "name": "Greatlife Golf Fitness Lebanon",
-      "city": "Lebanon",
+      "ogapiId": "7b05b789-8109-4273-a25c-5486a03e616f",
+      "name": "Shadow Lake Golf Course",
+      "city": "Wheatland",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "7904cb16-04b6-405e-b5a8-0c0d783d8ef8",
       "name": "Warrenton Golf Course",
       "city": "Warrenton",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 70"
+    },
+    {
+      "ogapiId": "6dbf2e79-3aaf-49e4-b1a5-8196955cb60b",
+      "name": "Greatlife Golf Fitness Lebanon",
+      "city": "Lebanon",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "7e3b52b5-d73b-4ab3-8328-79cbe0f42b32",
       "name": "Country Creek Golf Club - Hoot's Hollow",
       "city": "Pleasant Hill",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "27b1ad1c-d208-4ba6-84ef-8735c887904b",
       "name": "Briarbrook Golf Course",
       "city": "Carl Junction",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "c2208233-e06d-44de-95ac-e0f66e966f56",
       "name": "Bald Eagle Course At Eagle Creek Golf Club",
       "city": "Loma Linda",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 71"
     },
     {
       "ogapiId": "36f612a2-c77f-4aa0-a27d-943380596356",
@@ -639,13 +639,6 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
-      "ogapiId": "3ba89565-347f-4c53-a368-9ea50cb4f41f",
-      "name": "Holiday Hills Golf Course",
-      "city": "Branson",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
       "ogapiId": "4395caf3-8c64-4e39-b02e-881eec52b826",
       "name": "Honey Creek Golf Club",
       "city": "Aurora",
@@ -660,23 +653,9 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
-      "ogapiId": "90e1ccb4-2485-4161-a14b-c4a5070fee3c",
-      "name": "Par 3 course",
-      "city": "Kansas City",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
       "ogapiId": "a202d9cc-77c1-4fdd-abba-9a317b04c3e6",
       "name": "Raintree Country Club",
       "city": "Hillsboro",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
-      "ogapiId": "60f89b84-3b92-4591-b125-4fe89bf12024",
-      "name": "Sycamore Creek Golf Club",
-      "city": "Osage Beach",
       "holes": 18,
       "reason": "stroke index is not exactly 1–18"
     },
@@ -686,6 +665,27 @@
       "city": "O'Fallon",
       "holes": 18,
       "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "90e1ccb4-2485-4161-a14b-c4a5070fee3c",
+      "name": "Par 3 course",
+      "city": "Kansas City",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 63 but the card lists par 27"
+    },
+    {
+      "ogapiId": "3ba89565-347f-4c53-a368-9ea50cb4f41f",
+      "name": "Holiday Hills Golf Course",
+      "city": "Branson",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 78 but the card lists par 70"
+    },
+    {
+      "ogapiId": "60f89b84-3b92-4591-b125-4fe89bf12024",
+      "name": "Sycamore Creek Golf Club",
+      "city": "Osage Beach",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 85 but the card lists par 71"
     },
     {
       "ogapiId": "9204b798-a68f-4531-93ea-953b66db48bc",
@@ -707,20 +707,6 @@
       "city": "Knob Noster",
       "holes": 18,
       "reason": "unknown access type \"Military\""
-    },
-    {
-      "ogapiId": "9368302f-0a6b-4bc8-847f-ac33b605ba5a",
-      "name": "Loch Lloyd Country Club",
-      "city": "Village of Loch Lloyd",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "833c3760-ba2f-48ee-b851-5c2cb5dc0d3d",
-      "name": "Thousand Hills Resort Golf Club",
-      "city": "Branson",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Public\""
     }
   ]
 }

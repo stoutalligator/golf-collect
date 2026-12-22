@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08",
+  "generated": "2026-12-22",
   "state": "WI",
   "excluded": [
     {
@@ -863,294 +863,294 @@
       "name": "Willowbrook Golf Course",
       "city": "Whitewater",
       "holes": 9,
-      "reason": "implausible total par 39"
-    },
-    {
-      "ogapiId": "0890e671-094f-47f9-b932-5c6886cd9750",
-      "name": "Coulee Golf Bowl",
-      "city": "Onalaska",
-      "holes": 9,
-      "reason": "implausible total par 40"
-    },
-    {
-      "ogapiId": "c9582a67-3321-414e-895f-0f1b9b18810c",
-      "name": "Quig's Maplewood Golf Course",
-      "city": "Pickerel",
-      "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "0c347742-6e4d-4df3-bd77-3e0e632bfe7e",
       "name": "Rib Mountain Golf Course",
       "city": "Mountain Lake",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 32"
+    },
+    {
+      "ogapiId": "0890e671-094f-47f9-b932-5c6886cd9750",
+      "name": "Coulee Golf Bowl",
+      "city": "Onalaska",
+      "holes": 9,
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
+    },
+    {
+      "ogapiId": "c9582a67-3321-414e-895f-0f1b9b18810c",
+      "name": "Quig's Maplewood Golf Course",
+      "city": "Pickerel",
+      "holes": 9,
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "57bad1fd-8c96-406e-9c34-8d918f0a473a",
       "name": "St. Croix Valley Golf Course",
       "city": "Saint Croix Falls",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "b8798217-ec1f-4a4e-a830-0acaca736bf3",
       "name": "Birchwood Golf Course",
       "city": "Town of Jamestown",
       "holes": 9,
-      "reason": "implausible total par 41"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "5406ef36-08a5-4403-80cd-860ae8281475",
       "name": "Pine Crest Golf Course",
       "city": "Sartell",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 35"
     },
     {
       "ogapiId": "832136d0-1dff-4392-ba7b-90f7b4fdbc9a",
       "name": "Shepherds Meadow Golf Course",
       "city": "Poynette",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 36"
     },
     {
       "ogapiId": "eae6aab2-c890-4f3e-8829-cad8f4a3360b",
       "name": "Bristol Ridge Golf Course",
       "city": "Somerset",
       "holes": 18,
-      "reason": "implausible total par 77"
+      "reason": "implausible total par 77; hole pars add to 77 but the card lists par 72"
     },
     {
       "ogapiId": "cfda0c5b-b84b-44cb-94b9-640e1ccba8f7",
       "name": "Oak Ridge Golf Course",
       "city": "Milton",
       "holes": 18,
-      "reason": "implausible total par 77"
+      "reason": "implausible total par 77; hole pars add to 77 but the card lists par 72"
     },
     {
       "ogapiId": "4d3eff55-ad41-4b91-855f-c9bfffb31b04",
       "name": "Scenic View Country Club",
       "city": "Slinger",
       "holes": 18,
-      "reason": "implausible total par 78"
-    },
-    {
-      "ogapiId": "edefbc96-da07-4a2a-93c4-ac201be2ddb8",
-      "name": "Countryside Golf Club",
-      "city": "Kaukauna",
-      "holes": 18,
-      "reason": "implausible total par 79"
-    },
-    {
-      "ogapiId": "921a47fd-20a8-414e-8d2a-f2dab61b5311",
-      "name": "Deertrak Golf Club",
-      "city": "Oconomowoc",
-      "holes": 18,
-      "reason": "implausible total par 79"
+      "reason": "implausible total par 78; hole pars add to 78 but the card lists par 71"
     },
     {
       "ogapiId": "b9b280d4-6214-4e75-a30e-a1754c4d1f61",
       "name": "Inshalla Country Club",
       "city": "Tomahawk",
       "holes": 18,
-      "reason": "implausible total par 79"
+      "reason": "implausible total par 79; hole pars add to 79 but the card lists par 70"
     },
     {
-      "ogapiId": "3a2678fd-18d9-49bf-a779-9c22c2a597a8",
-      "name": "Frederic Golf Course",
-      "city": "Frederic",
+      "ogapiId": "edefbc96-da07-4a2a-93c4-ac201be2ddb8",
+      "name": "Countryside Golf Club",
+      "city": "Kaukauna",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 79; hole pars add to 79 but the card lists par 71"
     },
     {
-      "ogapiId": "2f73ef06-5e5a-4a59-a36a-0dac3c26b0b0",
-      "name": "Irish Waters Golf Course",
-      "city": "Freedom",
+      "ogapiId": "921a47fd-20a8-414e-8d2a-f2dab61b5311",
+      "name": "Deertrak Golf Club",
+      "city": "Oconomowoc",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 79; hole pars add to 79 but the card lists par 72"
     },
     {
       "ogapiId": "0d0442db-2ce7-41d9-a2d2-da2e241b0912",
       "name": "Nicolet Country Club",
       "city": "Laona",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 67"
+    },
+    {
+      "ogapiId": "2f73ef06-5e5a-4a59-a36a-0dac3c26b0b0",
+      "name": "Irish Waters Golf Course",
+      "city": "Freedom",
+      "holes": 18,
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
+    },
+    {
+      "ogapiId": "3a2678fd-18d9-49bf-a779-9c22c2a597a8",
+      "name": "Frederic Golf Course",
+      "city": "Frederic",
+      "holes": 18,
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "c1f2d5e7-3fbe-49a6-bbcb-365b7f03bc02",
       "name": "Northwood Golf Club",
       "city": "Rhinelander",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "176069dd-963c-4ec9-9209-7be30505761f",
       "name": "Sandalwood Country Club",
       "city": "Abrams",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "99933deb-f3f5-43b1-9839-9e795de24940",
       "name": "South Hills Country Club",
       "city": "Franksville",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "02f327b0-6090-4874-9721-8cee90d9226a",
       "name": "The Orchards At Egg Harbor",
       "city": "Egg Harbor",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "0331e6e9-ab60-4640-b9ab-13d4d8bedfea",
       "name": "Prairie du Chien Country Club",
       "city": "Prairie du Chien",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "e0afac0a-59e6-48fc-be71-9ac1a7192171",
       "name": "Bass Lake Golf Course",
       "city": "Deerbrook",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
       "ogapiId": "48bd0bf7-a5d8-4a5d-9999-de78ebf4dbe3",
       "name": "Reedsburg Country Club",
       "city": "Reedsburg",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "3bb8a307-bd9e-4d89-86f5-4a8393a44d3d",
       "name": "Arrowhead Golf Course",
       "city": "Village of Richfield",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "74bc7a49-90db-456b-b6d7-23171bae0874",
       "name": "Goldeneye Club",
       "city": "Village of Bloomfield",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "6af1ed64-84cb-4f4b-8b6b-6a61283b1b80",
       "name": "Hartford Golf Club",
       "city": "Town of Hartford",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "5f4e468a-bbaa-4241-b086-09e09160e6bb",
       "name": "Hayward National Golf Club",
       "city": "Hayward",
       "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "85c32a99-dd3a-4c2e-b66b-b4b22b9cd42f",
-      "name": "Fox Hollow Golf Course",
-      "city": "La Crosse",
-      "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "141ee7f3-589b-4339-870d-9fd7bf4f48d2",
-      "name": "Greenwood Hills Country Club",
-      "city": "Wausau",
-      "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "e2f6d01e-6ae7-41a8-b528-34ea662d5ace",
-      "name": "Hidden Glen At Bentdale Farms",
-      "city": "Cedarburg",
-      "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "2feb60cc-c865-47c8-ab7c-a6f1dea58020",
-      "name": "Holiday Lodge Golf Resort",
-      "city": "Tomah",
-      "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "389eaf69-da13-4842-a09b-9bc8bb87df73",
-      "name": "Horseshoe Bay Golf Club",
-      "city": "Egg Harbor",
-      "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "80a61f84-1fdc-47e6-9f19-b6b016024440",
       "name": "Thal Acres Links Lanes",
       "city": "Westfield",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 70"
+    },
+    {
+      "ogapiId": "85c32a99-dd3a-4c2e-b66b-b4b22b9cd42f",
+      "name": "Fox Hollow Golf Course",
+      "city": "La Crosse",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "141ee7f3-589b-4339-870d-9fd7bf4f48d2",
+      "name": "Greenwood Hills Country Club",
+      "city": "Wausau",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "e2f6d01e-6ae7-41a8-b528-34ea662d5ace",
+      "name": "Hidden Glen At Bentdale Farms",
+      "city": "Cedarburg",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "2feb60cc-c865-47c8-ab7c-a6f1dea58020",
+      "name": "Holiday Lodge Golf Resort",
+      "city": "Tomah",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "389eaf69-da13-4842-a09b-9bc8bb87df73",
+      "name": "Horseshoe Bay Golf Club",
+      "city": "Egg Harbor",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "928eb185-0a80-49cf-8b0a-7f350265a9ea",
       "name": "Wisconsin Club",
       "city": "Milwaukee",
       "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "c6173b01-73b9-4cbd-b535-74c5172a6416",
-      "name": "Cherry Hill Golf Resort",
-      "city": "Sturgeon Bay",
-      "holes": 18,
-      "reason": "implausible total par 85"
-    },
-    {
-      "ogapiId": "1695ad62-4325-4681-a674-1763ccc8fff3",
-      "name": "Eagle Bluff Golf Club",
-      "city": "Hurley",
-      "holes": 18,
-      "reason": "implausible total par 85"
-    },
-    {
-      "ogapiId": "2baa02b8-8d45-4db4-ab33-b3163666fe84",
-      "name": "Lake Mills Golf Course",
-      "city": "Lake Mills",
-      "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "1d4b6283-0b1b-4f44-99ce-3961fd795e98",
       "name": "Pine Hills Golf Club",
       "city": "Gresham",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 70"
     },
     {
-      "ogapiId": "84f5ad8d-ddbe-4314-8c31-b7a7f9897b8e",
-      "name": "Jefferson Golf Club",
-      "city": "Jefferson",
+      "ogapiId": "c6173b01-73b9-4cbd-b535-74c5172a6416",
+      "name": "Cherry Hill Golf Resort",
+      "city": "Sturgeon Bay",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
+    },
+    {
+      "ogapiId": "1695ad62-4325-4681-a674-1763ccc8fff3",
+      "name": "Eagle Bluff Golf Club",
+      "city": "Hurley",
+      "holes": 18,
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
+    },
+    {
+      "ogapiId": "2baa02b8-8d45-4db4-ab33-b3163666fe84",
+      "name": "Lake Mills Golf Course",
+      "city": "Lake Mills",
+      "holes": 18,
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "7fb8acc9-c9e7-49e3-b6db-6b1d5c15438c",
       "name": "Mayville Golf Course",
       "city": "Mayville",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 71"
+    },
+    {
+      "ogapiId": "84f5ad8d-ddbe-4314-8c31-b7a7f9897b8e",
+      "name": "Jefferson Golf Club",
+      "city": "Jefferson",
+      "holes": 18,
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "86218553-4af7-4b4a-a94f-e1de02de6104",
       "name": "Utica Golf Club",
       "city": "Oshkosh",
       "holes": 18,
-      "reason": "implausible total par 87"
+      "reason": "implausible total par 87; hole pars add to 87 but the card lists par 72"
     },
     {
       "ogapiId": "01ba2694-af75-457a-8459-ed70f5beef8c",
@@ -1237,13 +1237,6 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
-      "ogapiId": "fd661dcf-4e60-4705-991d-06ad5153ead4",
-      "name": "Black Stone Creek Golf Club",
-      "city": "Germantown",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
       "ogapiId": "e068a302-b81e-4750-b980-412d53480bbc",
       "name": "The Woods Golf Club",
       "city": "Green Bay",
@@ -1279,39 +1272,11 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
-      "ogapiId": "85158356-c992-4d13-8fcf-483433d076ea",
-      "name": "Big Fish Golf Course",
-      "city": "Hayward",
-      "holes": 9,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "5a4a1cad-4a36-41b5-8365-20ec686991fe",
-      "name": "Big Foot Country Club",
-      "city": "Fontana",
-      "holes": 9,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "dd4543c9-f081-47c5-810c-50552e2c99f5",
-      "name": "Big Stone Golf Course",
-      "city": "Three Lakes",
-      "holes": 9,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "d871b1f7-6e18-43df-8384-1a58ac503429",
-      "name": "Lafayette Club",
-      "city": "Town of Freeman",
-      "holes": 9,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "26a71558-3425-462d-8faf-08830f83b7f2",
-      "name": "University Club Of Milwaukee",
-      "city": "Milwaukee",
+      "ogapiId": "fd661dcf-4e60-4705-991d-06ad5153ead4",
+      "name": "Black Stone Creek Golf Club",
+      "city": "Germantown",
       "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
+      "reason": "stroke index is not exactly 1–18; hole pars add to 72 but the card lists par 71"
     }
   ]
 }

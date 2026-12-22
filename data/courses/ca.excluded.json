@@ -17,6 +17,12 @@
       "reason": "9-hole course with extra, non-empty hole data"
     },
     {
+      "name": "Carmel Valley Ranch Golf Course",
+      "city": "Carmel",
+      "holes": 18,
+      "reason": "duplicate of carmel-valley-ranch-resort (same card and 0.30 mi apart, \"Carmel Valley Ranch Golf Course\" ≈ \"Carmel Valley Ranch Resort\")"
+    },
+    {
       "name": "Castlewood Country Club (Hill Course)",
       "city": "Pleasanton",
       "holes": 18,
@@ -940,550 +946,550 @@
       "reason": "hole data has 9 holes"
     },
     {
-      "ogapiId": "a8d776f9-3d5f-43fb-a55a-4930353f3cd6",
-      "name": "King City Golf Course",
-      "city": "King City",
-      "holes": 9,
-      "reason": "implausible total par 39"
-    },
-    {
       "ogapiId": "eaace8f9-2d63-444e-a13c-88218607c03e",
       "name": "River Tasalmi Golf Course",
       "city": "Redding",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 32"
+    },
+    {
+      "ogapiId": "a8d776f9-3d5f-43fb-a55a-4930353f3cd6",
+      "name": "King City Golf Course",
+      "city": "King City",
+      "holes": 9,
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "635bd4ee-bd3e-4f46-bce8-6b146eabb628",
       "name": "Petaluma Golf Country Club",
       "city": "Petaluma",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 35"
     },
     {
       "ogapiId": "05888e16-843d-488a-a895-cd79bf80eb81",
       "name": "Shadow Lakes Club",
       "city": "Brentwood",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "7e682dab-035e-46cc-bbb5-02a134763cd0",
       "name": "Oakmoore Golf Course",
       "city": "Stockton",
       "holes": 9,
-      "reason": "implausible total par 41"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "b99d8aae-0bd7-4a1c-baf8-6545d6fb513c",
       "name": "Rancho Sierra Golf Course",
       "city": "Lancaster",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 35"
     },
     {
       "ogapiId": "51950582-24a8-43ee-93af-7b3601302868",
       "name": "Roadrunner Dunes Golf Course",
       "city": "Twentynine Palms",
       "holes": 9,
-      "reason": "implausible total par 43"
-    },
-    {
-      "ogapiId": "cf5561dc-4b58-4940-9613-959b51f17e5b",
-      "name": "Arrowhead Golf Course",
-      "city": "Alturas",
-      "holes": 9,
-      "reason": "implausible total par 44"
-    },
-    {
-      "ogapiId": "373eb36d-52a5-4752-8dd2-f612f50c33c0",
-      "name": "Desert Aire Golf Course",
-      "city": "Palmdale",
-      "holes": 9,
-      "reason": "implausible total par 44"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
     },
     {
       "ogapiId": "6dd3d32c-6950-45c4-97d4-36d2c8cba6b7",
       "name": "Ivey Ranch Country Club",
       "city": "Thousand Palms",
       "holes": 9,
-      "reason": "implausible total par 44"
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 35"
     },
     {
       "ogapiId": "fc4bfc04-7bb9-4910-b82a-310d6f03bfe3",
       "name": "Porterville Municipal Golf Course",
       "city": "Porterville",
       "holes": 9,
-      "reason": "implausible total par 44"
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 35"
+    },
+    {
+      "ogapiId": "cf5561dc-4b58-4940-9613-959b51f17e5b",
+      "name": "Arrowhead Golf Course",
+      "city": "Alturas",
+      "holes": 9,
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 36"
+    },
+    {
+      "ogapiId": "373eb36d-52a5-4752-8dd2-f612f50c33c0",
+      "name": "Desert Aire Golf Course",
+      "city": "Palmdale",
+      "holes": 9,
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 36"
     },
     {
       "ogapiId": "ce0f8315-23b5-4f9c-92e5-64ef9ad03b57",
       "name": "Graeagle Meadows Golf Course",
       "city": "Graeagle",
       "holes": 18,
-      "reason": "implausible total par 77"
+      "reason": "implausible total par 77; hole pars add to 77 but the card lists par 72"
     },
     {
       "ogapiId": "2aba411e-0017-44ab-8847-acbc333732af",
       "name": "Ripon Golf Club",
       "city": "Ripon",
       "holes": 18,
-      "reason": "implausible total par 78"
+      "reason": "implausible total par 78; hole pars add to 78 but the card lists par 62"
     },
     {
       "ogapiId": "470878a1-78d3-428e-a01f-f1ff4848b09a",
       "name": "Kings Country Club",
       "city": "Hanford",
       "holes": 18,
-      "reason": "implausible total par 79"
-    },
-    {
-      "ogapiId": "b5e9cd8f-e6c8-4efd-a92c-83c9f51332c7",
-      "name": "Baywood Golf Country Club",
-      "city": "Arcata",
-      "holes": 18,
-      "reason": "implausible total par 80"
-    },
-    {
-      "ogapiId": "4eb9126d-4857-4f25-87b8-47f8e15a2eac",
-      "name": "Oakmont Country Club",
-      "city": "Glendale",
-      "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 79; hole pars add to 79 but the card lists par 72"
     },
     {
       "ogapiId": "a469cd28-6440-4bb3-bee0-37a8a3ae084f",
       "name": "Porter Valley Country Club",
       "city": "Northridge",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 70"
+    },
+    {
+      "ogapiId": "4eb9126d-4857-4f25-87b8-47f8e15a2eac",
+      "name": "Oakmont Country Club",
+      "city": "Glendale",
+      "holes": 18,
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
+    },
+    {
+      "ogapiId": "b5e9cd8f-e6c8-4efd-a92c-83c9f51332c7",
+      "name": "Baywood Golf Country Club",
+      "city": "Arcata",
+      "holes": 18,
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "a12dc470-59e9-4f8b-bc8d-23ea8547778c",
       "name": "Seven Oaks Country Club Islands Oaks Course",
       "city": "Bakersfield",
       "holes": 18,
-      "reason": "implausible total par 80"
-    },
-    {
-      "ogapiId": "19c90268-f47f-4fdd-bfe3-7dbe7b15d647",
-      "name": "Beau Pre Golf Club",
-      "city": "McKinleyville",
-      "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "539d3ae7-ea43-4ead-aaa1-c18c2796acee",
-      "name": "Blythe Golf Course",
-      "city": "Blythe",
-      "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "6f233f28-be42-4cf2-aeaa-cb04175d6ff9",
       "name": "California Oaks Golf Course",
       "city": "Murrieta",
       "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "30fece51-1c4c-400f-8195-774f68d490cf",
-      "name": "Castle Oaks Golf Club",
-      "city": "Ione",
-      "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "3b63c387-6512-40a9-880d-5d8efdaca42c",
-      "name": "Greenhorn Creek Golf Course",
-      "city": "Angels Camp",
-      "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 70"
     },
     {
       "ogapiId": "8e95d288-cd68-41f0-ba51-3c7b17a20097",
       "name": "Monarch Beach Golf Links",
       "city": "Dana Point",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 70"
+    },
+    {
+      "ogapiId": "19c90268-f47f-4fdd-bfe3-7dbe7b15d647",
+      "name": "Beau Pre Golf Club",
+      "city": "McKinleyville",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 71"
+    },
+    {
+      "ogapiId": "30fece51-1c4c-400f-8195-774f68d490cf",
+      "name": "Castle Oaks Golf Club",
+      "city": "Ione",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 71"
+    },
+    {
+      "ogapiId": "3b63c387-6512-40a9-880d-5d8efdaca42c",
+      "name": "Greenhorn Creek Golf Course",
+      "city": "Angels Camp",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "023b3d4b-5242-42bf-b652-734e58008bfd",
       "name": "Rooster Run Golf Club",
       "city": "Petaluma",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "1c6efca4-ed61-4d46-a784-2c7c11b46793",
       "name": "Seven Oaks Country Club Lakes Islands Course",
       "city": "Bakersfield",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "0817da45-7c9d-4137-86e2-bc001ef834f5",
       "name": "Seven Oaks Country Club Oaks Lakes Course",
       "city": "Bakersfield",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "d81376a5-12e6-41d8-a21e-89af7da2e615",
       "name": "The Oaks Club At Valencia",
       "city": "Valencia",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "3eed9fb0-d61b-4a46-a1fb-99de3f2209b3",
       "name": "Tulare Golf Course",
       "city": "Tulare",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
-      "ogapiId": "93d6cdc4-726d-4a36-83fc-8bda00de843e",
-      "name": "Dove Canyon Country Club",
-      "city": "Trabuco Canyon",
+      "ogapiId": "539d3ae7-ea43-4ead-aaa1-c18c2796acee",
+      "name": "Blythe Golf Course",
+      "city": "Blythe",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 73"
     },
     {
       "ogapiId": "2de52a38-6729-4a9d-8780-752fa320275c",
       "name": "Eureka Municipal Golf Course",
       "city": "Eureka",
       "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "052b501e-e43d-46b4-9caf-f4b72dce7c7e",
-      "name": "Fall River Valley Golf Country Club",
-      "city": "Fall River Mills",
-      "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "141fc110-d3e7-4e59-add9-fc8abb0567c7",
-      "name": "Indian Palms Golf Country Club Indian Mountain",
-      "city": "Indio",
-      "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 70"
     },
     {
       "ogapiId": "db75d00c-abc9-4c6b-b2a8-e7909695212c",
       "name": "Mount Shasta Resort",
       "city": "Mt Shasta",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 70"
     },
     {
-      "ogapiId": "c242879f-4a06-4e27-a129-e432aa8247d6",
-      "name": "Mountain Vista Golf Club Santa Rosa Course",
-      "city": "Desert Palms",
+      "ogapiId": "93d6cdc4-726d-4a36-83fc-8bda00de843e",
+      "name": "Dove Canyon Country Club",
+      "city": "Trabuco Canyon",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
+    },
+    {
+      "ogapiId": "141fc110-d3e7-4e59-add9-fc8abb0567c7",
+      "name": "Indian Palms Golf Country Club Indian Mountain",
+      "city": "Indio",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
       "ogapiId": "71078a08-cd79-4a06-bb5e-1d13f24d0874",
       "name": "Plumas Lake Golf Country Club",
       "city": "Olivehurst",
       "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "d48fdad2-84ce-4f65-aee4-9965c1709d07",
-      "name": "Plumas Pines Golf Resort",
-      "city": "Blairsden-Graeagle",
-      "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "bcedcff2-a146-466f-9f5b-055d773b9d80",
-      "name": "Regulation At Marine Memorial Golf Course",
-      "city": "Camp Pendleton North",
-      "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
       "ogapiId": "a8a90f68-d166-4403-bf98-cf32b0a91ca3",
       "name": "Rivers Edge Golf Course",
       "city": "Needles",
       "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "a312cafd-a769-4957-8c98-6d1a2cf06ba2",
-      "name": "Santa Maria Country Club",
-      "city": "Santa Maria",
-      "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
       "ogapiId": "d56efbfb-56ff-4b41-b655-ad4ef1f3f3c9",
       "name": "Stockdale Country Club",
       "city": "Bakersfield",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
+    },
+    {
+      "ogapiId": "052b501e-e43d-46b4-9caf-f4b72dce7c7e",
+      "name": "Fall River Valley Golf Country Club",
+      "city": "Fall River Mills",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "c242879f-4a06-4e27-a129-e432aa8247d6",
+      "name": "Mountain Vista Golf Club Santa Rosa Course",
+      "city": "Desert Palms",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "d48fdad2-84ce-4f65-aee4-9965c1709d07",
+      "name": "Plumas Pines Golf Resort",
+      "city": "Blairsden-Graeagle",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "bcedcff2-a146-466f-9f5b-055d773b9d80",
+      "name": "Regulation At Marine Memorial Golf Course",
+      "city": "Camp Pendleton North",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "a312cafd-a769-4957-8c98-6d1a2cf06ba2",
+      "name": "Santa Maria Country Club",
+      "city": "Santa Maria",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "e738ee1d-3c50-4157-a405-112456dfc1bc",
       "name": "Table Mountain Golf Club",
       "city": "Oroville",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "a4c51a42-637b-4e6a-86ea-139ec9ae50cd",
       "name": "Tamarisk Country Club",
       "city": "Rancho Mirage",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "ef0215ac-05fb-432a-a229-8c4128f4d57e",
       "name": "Teleli Golf Club",
       "city": "Sonora",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "dceacb1d-a68f-43aa-9d58-15ca2371d3db",
       "name": "The Mountains At Bighorn Golf Club",
       "city": "Palm Desert",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "4b20e59e-a011-447e-9861-df9d90a8fa4a",
       "name": "Tierra Del Sol Golf Club",
       "city": "California City",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "f50d42a0-9728-49d4-bab2-93d47b5a58e6",
       "name": "Eighteen At Tri Palm Country Club",
       "city": "Thousand Palms",
       "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "3165a05b-6f6c-4d9d-a8d8-aa91de8e82d5",
-      "name": "Foxtail Golf Club North Course",
-      "city": "Rohnert Park",
-      "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "ca0d4167-b463-4b30-9f2a-d9b4060814c0",
-      "name": "Foxtail Golf Club South Course",
-      "city": "Rohnert Park",
-      "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "4e098697-16d0-48d6-9390-020f93b8987f",
-      "name": "Las Posas Country Club",
-      "city": "Camarillo",
-      "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "aa48169e-6775-47bd-a860-1f87a54740d8",
-      "name": "Mountain Vista Golf Club San Gorgonio Course",
-      "city": "Desert Palms",
-      "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "f9ba6da8-8da2-4297-98ea-52999ed35896",
-      "name": "Ridge Creek Dinuba Golf Club",
-      "city": "Dinuba",
-      "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "ce803912-a1c2-4aa2-9deb-df6b372b16b3",
-      "name": "River Oaks Golf Club",
-      "city": "Nicolaus",
-      "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "2eab0f8d-bc06-422a-9afc-39636bddd2bc",
-      "name": "Santa Rosa Golf Country Club",
-      "city": "Santa Rosa",
-      "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 70"
     },
     {
       "ogapiId": "18662a65-f9df-4dff-881e-aca354c08118",
       "name": "Spring Valley Golf Course",
       "city": "Milpitas",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 70"
+    },
+    {
+      "ogapiId": "ca0d4167-b463-4b30-9f2a-d9b4060814c0",
+      "name": "Foxtail Golf Club South Course",
+      "city": "Rohnert Park",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
+    },
+    {
+      "ogapiId": "4e098697-16d0-48d6-9390-020f93b8987f",
+      "name": "Las Posas Country Club",
+      "city": "Camarillo",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
+    },
+    {
+      "ogapiId": "ce803912-a1c2-4aa2-9deb-df6b372b16b3",
+      "name": "River Oaks Golf Club",
+      "city": "Nicolaus",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
+    },
+    {
+      "ogapiId": "3165a05b-6f6c-4d9d-a8d8-aa91de8e82d5",
+      "name": "Foxtail Golf Club North Course",
+      "city": "Rohnert Park",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
+    },
+    {
+      "ogapiId": "aa48169e-6775-47bd-a860-1f87a54740d8",
+      "name": "Mountain Vista Golf Club San Gorgonio Course",
+      "city": "Desert Palms",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
+    },
+    {
+      "ogapiId": "f9ba6da8-8da2-4297-98ea-52999ed35896",
+      "name": "Ridge Creek Dinuba Golf Club",
+      "city": "Dinuba",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
+    },
+    {
+      "ogapiId": "2eab0f8d-bc06-422a-9afc-39636bddd2bc",
+      "name": "Santa Rosa Golf Country Club",
+      "city": "Santa Rosa",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "563d93a8-4a74-4ddf-a218-893c40f64e40",
       "name": "Western Hills Golf Country Club",
       "city": "Chino Hills",
       "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "98c8eb6e-b5fc-4f13-9ff6-7a2964487ab1",
-      "name": "Big Horn Golf Club - Canyons Course",
-      "city": "Palm Desert",
-      "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "8d14bcbb-0a8e-4927-bddb-9d5ebe02e97d",
-      "name": "Championship At Lake Shastina Golf Resort",
-      "city": "Weed",
-      "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "5fa29e83-5deb-4952-8827-efb2889f8d35",
-      "name": "El Cielo Los Lagos At Desert Princess Country Club",
-      "city": "Cathedral City",
-      "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "92d5f946-0817-496a-a77a-1e8a41754d68",
-      "name": "Indian Palms Golf Country Club Mountain Royal",
-      "city": "Indio",
-      "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "4486cce3-d20a-4e3d-9b46-45bedc9d3017",
-      "name": "Indian Palms Golf Country Club Royal Indian",
-      "city": "Indio",
-      "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "65a4ddac-b538-4b6d-bad2-9033b1a42b19",
-      "name": "Los Lagos La Vista At Desert Princess Country Club",
-      "city": "Cathedral City",
-      "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "8310346f-e2f3-4bd1-80f8-edc463a9583a",
-      "name": "Madera Municipal Golf Course",
-      "city": "Madera",
-      "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "1ed7c345-83c0-40b2-9325-3df9b3720ab5",
-      "name": "Mission Viejo Country Club",
-      "city": "Mission Viejo",
-      "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "1f0f34e0-ef70-4458-a266-1aea98673df1",
-      "name": "Rancho Vista Golf Course",
-      "city": "Palmdale",
-      "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "b15f0f07-f2e2-408d-a5d8-9ffd1a2acd65",
       "name": "San Jose Country Club",
       "city": "San Jose",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 70"
+    },
+    {
+      "ogapiId": "92d5f946-0817-496a-a77a-1e8a41754d68",
+      "name": "Indian Palms Golf Country Club Mountain Royal",
+      "city": "Indio",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 71"
+    },
+    {
+      "ogapiId": "98c8eb6e-b5fc-4f13-9ff6-7a2964487ab1",
+      "name": "Big Horn Golf Club - Canyons Course",
+      "city": "Palm Desert",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "8d14bcbb-0a8e-4927-bddb-9d5ebe02e97d",
+      "name": "Championship At Lake Shastina Golf Resort",
+      "city": "Weed",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "5fa29e83-5deb-4952-8827-efb2889f8d35",
+      "name": "El Cielo Los Lagos At Desert Princess Country Club",
+      "city": "Cathedral City",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "4486cce3-d20a-4e3d-9b46-45bedc9d3017",
+      "name": "Indian Palms Golf Country Club Royal Indian",
+      "city": "Indio",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "65a4ddac-b538-4b6d-bad2-9033b1a42b19",
+      "name": "Los Lagos La Vista At Desert Princess Country Club",
+      "city": "Cathedral City",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "8310346f-e2f3-4bd1-80f8-edc463a9583a",
+      "name": "Madera Municipal Golf Course",
+      "city": "Madera",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "1ed7c345-83c0-40b2-9325-3df9b3720ab5",
+      "name": "Mission Viejo Country Club",
+      "city": "Mission Viejo",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "1f0f34e0-ef70-4458-a266-1aea98673df1",
+      "name": "Rancho Vista Golf Course",
+      "city": "Palmdale",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "fd95dbfc-32ef-41da-a25c-e9ff15839384",
       "name": "Sundale Country Club",
       "city": "Bakersfield",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "9b3ab721-69b5-403d-8ec9-da115a28c73a",
       "name": "The Canyons At Bighorn Golf Club",
       "city": "Palm Desert",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "69690522-5cd1-4237-a44d-33f07e01b668",
       "name": "Wilcox Oaks Golf Club",
       "city": "Red Bluff",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "3c8f817e-0d6a-4f44-82bf-56d0bac1fd5e",
       "name": "Bidwell Park Golf Course",
       "city": "Chico",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 71"
     },
     {
       "ogapiId": "1b5c92fd-1aeb-43f5-ae0e-75456adb7019",
       "name": "Crystalaire Country Club",
       "city": "Llano",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "6395cb62-eb0f-445d-8717-7214f6073fba",
       "name": "Cypress Lakes Golf Course",
       "city": "Vacaville",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "abdbe716-d305-4b4f-aecd-2742986ca5bb",
       "name": "La Vista El Cielo At Desert Princess Country Club",
       "city": "Cathedral City",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "374888c1-5946-49ac-b03b-414fd0c46ead",
       "name": "Old River Golf Course",
       "city": "Tracy",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "24493520-9800-4dd0-ab18-fdd826bcda57",
       "name": "Lake Shastina Golf Resort",
       "city": "Weed",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "b4f55845-1903-47f8-b5b2-b22a62804d84",
       "name": "Mace Meadows Golf Course",
       "city": "Pioneer",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "26a59a3f-5bd5-4c7b-9a31-57cdfa7ab417",
       "name": "The Reserve Club",
       "city": "Indian Wells",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "1d9891b7-7433-4349-bda7-01167b16a39c",
       "name": "Escena Golf Club",
       "city": "Palm Springs",
       "holes": 18,
-      "reason": "implausible total par 87"
+      "reason": "implausible total par 87; hole pars add to 87 but the card lists par 72"
     },
     {
       "ogapiId": "a66a239e-cf5e-49d5-a97e-a2e48b11e3f7",
@@ -1920,13 +1926,6 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
-      "ogapiId": "be2a93a9-b06f-4a14-8f32-e211aa02c06f",
-      "name": "Borrego Springs Resort",
-      "city": "Borrego Springs",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
       "ogapiId": "be1e5a6f-bdeb-4c91-884e-b0b07d49a99a",
       "name": "Canyon Estates Golf Course",
       "city": "Palm Springs",
@@ -1955,20 +1954,6 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
-      "ogapiId": "3dd75d0f-3f41-4ca9-8830-be2f0bfc13bf",
-      "name": "Portola Country Club",
-      "city": "Palm Desert",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
-      "ogapiId": "9b0f65e2-767f-49fc-bccb-e0859fc7ab60",
-      "name": "Rivers Edge Golf Course (Needles Municipal)",
-      "city": "Needles",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
       "ogapiId": "95a95654-4a08-4d61-a4f3-a8185144c311",
       "name": "Sunnylands Golf Course",
       "city": "Rancho Mirage",
@@ -1976,11 +1961,32 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
+      "ogapiId": "be2a93a9-b06f-4a14-8f32-e211aa02c06f",
+      "name": "Borrego Springs Resort",
+      "city": "Borrego Springs",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 54 but the card lists par 36"
+    },
+    {
       "ogapiId": "4f1774c9-6f48-458b-a429-6b6db65cc731",
       "name": "Valley Gardens Golf Course",
       "city": "Scotts Valley",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 60 but the card lists par 64"
+    },
+    {
+      "ogapiId": "3dd75d0f-3f41-4ca9-8830-be2f0bfc13bf",
+      "name": "Portola Country Club",
+      "city": "Palm Desert",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 74 but the card lists par 54"
+    },
+    {
+      "ogapiId": "9b0f65e2-767f-49fc-bccb-e0859fc7ab60",
+      "name": "Rivers Edge Golf Course (Needles Municipal)",
+      "city": "Needles",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 83 but the card lists par 71"
     },
     {
       "ogapiId": "442aa51e-63ad-44a2-be2a-c2ac0900165b",
@@ -2065,20 +2071,6 @@
       "city": "San Diego",
       "holes": 18,
       "reason": "unknown access type \"Military\""
-    },
-    {
-      "ogapiId": "ba95f055-a8a7-4891-9628-f30b32bdd924",
-      "name": "Los Lagos At Costa Mesa Golf Country Club",
-      "city": "Costa Mesa",
-      "holes": 18,
-      "reason": "unknown access type \"Municipal/Public\""
-    },
-    {
-      "ogapiId": "464adcc6-322f-43ba-952e-7e7315c9c03a",
-      "name": "Mesa Linda At Costa Mesa Golf Country Club",
-      "city": "Costa Mesa",
-      "holes": 18,
-      "reason": "unknown access type \"Municipal/Public\""
     },
     {
       "ogapiId": "21a88100-8bc5-4ce2-8ed8-7dc07539d8c4",
@@ -2207,193 +2199,11 @@
       "reason": "unknown access type \"parkland\""
     },
     {
-      "ogapiId": "dc0fd2e5-b00e-4e7b-a6cf-9f134248c9a4",
-      "name": "Carmel Valley Ranch Golf Course",
-      "city": "Carmel",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "2ef33127-a4d5-4922-b126-0a8ffc16734e",
-      "name": "Carmel Valley Ranch Resort",
-      "city": "Carmel",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "8b90ad20-0c11-40c5-b5ac-00eb3e2e8522",
-      "name": "Cordevalle Golf Club",
-      "city": "San Martin",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "5e1a8d99-2f11-4179-9551-04c4dc5c4f80",
-      "name": "Desert Island Country Club",
-      "city": "Rancho Mirage",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "aaf3c120-ab21-4bc5-bc34-0a641c3ee9f8",
-      "name": "La Quinta Resort Citrus Course",
-      "city": "La Quinta",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "64a91a47-d78a-4b64-93fc-5484161d27f1",
-      "name": "Outdoor Resort Indio",
-      "city": "Indio",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "9834f3be-e527-495e-a41f-8c230ae1b601",
-      "name": "Ranch Course At Alisal",
-      "city": "Solvang",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "ee0ce8a4-6c60-44cc-b69b-9c52986e757d",
-      "name": "Rancho Casa Blanca Country Club",
-      "city": "Indio",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "41672f05-478e-470d-9175-38f638bb5754",
-      "name": "The Grand Golf Club",
-      "city": "San Diego",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "a130f375-5d85-4f21-9d4f-aec3ca0bcd6c",
-      "name": "The Olympic Club Lake Course",
-      "city": "San Francisco",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "76112786-ef64-43c4-9753-4a0eaf85de77",
-      "name": "The Olympic Club Ocean Course",
-      "city": "San Francisco",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
       "ogapiId": "d812f4cd-bc81-4bc2-86f4-04d87f303b44",
       "name": "Monterey Pines Golf Club",
       "city": "Monterey",
       "holes": 18,
       "reason": "unknown access type \"Public/Military\""
-    },
-    {
-      "ogapiId": "67e4604f-01d1-4f82-8453-01461d176f83",
-      "name": "Silverado Resort Spa North Course",
-      "city": "Napa",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Private\""
-    },
-    {
-      "ogapiId": "6d336cb4-f184-4dd6-a498-df9aba9cb842",
-      "name": "Silverado Resort Spa South Course",
-      "city": "Napa",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Private\""
-    },
-    {
-      "ogapiId": "eb5fd3a2-7797-4cce-8091-9ab09089066b",
-      "name": "Carlton Oaks Lodge Country Club",
-      "city": "Santee",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Public\""
-    },
-    {
-      "ogapiId": "12d4d408-aa25-47bb-a492-907c974b5d92",
-      "name": "Foxtail Golf Club",
-      "city": "Rohnert Park",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Public\""
-    },
-    {
-      "ogapiId": "43a59857-db65-4605-8fc9-0173a179b4c9",
-      "name": "Mission Hills Gary Player Course",
-      "city": "Rancho Mirage",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Public\""
-    },
-    {
-      "ogapiId": "40977ee8-33ee-4195-b6a2-99a4ca83c2bc",
-      "name": "Pebble Beach Golf Links",
-      "city": "Pebble Beach",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Public\""
-    },
-    {
-      "ogapiId": "475f1369-92d1-46b8-be3f-2b005646349b",
-      "name": "Silverrock Resort",
-      "city": "La Quinta",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Public\""
-    },
-    {
-      "ogapiId": "196a15f1-8b3b-4e0d-9c7a-d412e306a9bd",
-      "name": "The Haytm",
-      "city": "Pebble Beach",
-      "holes": 9,
-      "reason": "unknown access type \"Resort/Public\""
-    },
-    {
-      "ogapiId": "8bdbe431-d9c0-4f1a-9461-86cfa58d7b25",
-      "name": "Old Greenwood Golf Course",
-      "city": "Truckee",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Semi-Private\""
-    },
-    {
-      "ogapiId": "66d77a3c-9e02-4a76-ad4d-ce8532c77a1d",
-      "name": "Palm Desert Resort Country Club",
-      "city": "Palm Desert",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
-    },
-    {
-      "ogapiId": "e8e746ae-df9d-41c6-8fc8-e6b7c8d2293f",
-      "name": "Pga West Pete Dye Dunes Course",
-      "city": "La Quinta",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
-    },
-    {
-      "ogapiId": "a9309e6a-4b6a-4f0e-ac2b-4ad0f003961e",
-      "name": "Pga West Pete Dye Mountain Course",
-      "city": "La Quinta",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
-    },
-    {
-      "ogapiId": "b013aa66-ec26-4612-bfc9-6a42d6014c88",
-      "name": "Rams Hill Golf Club",
-      "city": "Borrego Springs",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
-    },
-    {
-      "ogapiId": "a18c0281-dc23-4aad-8c74-33765491cde6",
-      "name": "The Golf Club At Copper Valley",
-      "city": "Copperopolis",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
-    },
-    {
-      "ogapiId": "ff2d9d21-57c2-4994-8b0b-7ed40857cdc4",
-      "name": "The Links At Lakehouse",
-      "city": "San Marcos",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
     }
   ]
 }

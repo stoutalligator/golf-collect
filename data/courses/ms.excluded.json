@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05",
+  "generated": "2026-12-22",
   "state": "MS",
   "excluded": [
     {
@@ -147,385 +147,385 @@
       "name": "Gulf Hills Golf Club",
       "city": "Ocean Springs",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "8f659e96-d529-4cae-ae2f-02a3eab1b3fa",
       "name": "The Links Of Madison County Golf Country Club",
       "city": "Canton",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "61f98d97-d345-4739-82db-544b8f0d7dec",
       "name": "Indianola Country Club",
       "city": "Indianola",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "4c4ac728-838e-4d23-8b96-0fb83511e04a",
       "name": "Leflore County Country Club",
       "city": "Itta Bena",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "2962e566-8449-4dcc-964e-020108a308d5",
       "name": "The Columbia Golf And Country Club",
       "city": "Columbia",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "79bee109-ee62-4bc6-8a57-f2ed739d867f",
       "name": "The Links At Starkville Golf Country Club",
       "city": "Starkville",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "63c6398c-c3e5-4ccc-8878-2bc99f21c05d",
       "name": "Yazoo Country Club",
       "city": "Yazoo City",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "c6cd75a4-f411-49da-b372-825effd5813d",
       "name": "Simpson Country Club",
       "city": "Mendenhall",
       "holes": 9,
-      "reason": "implausible total par 41"
-    },
-    {
-      "ogapiId": "6cf83d2a-7c17-47ef-9b2c-c1e71922ea27",
-      "name": "Deer Creek Town Racquet Club",
-      "city": "Leland",
-      "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "3ed26f08-de7c-432c-b591-5c5c4f23a394",
       "name": "Lefleurss Bluff Golf Course",
       "city": "Jackson",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 35"
     },
     {
-      "ogapiId": "e45a5806-67ad-4cb8-86f5-d99f1441f445",
-      "name": "Benton Country Club",
-      "city": "Benton",
+      "ogapiId": "6cf83d2a-7c17-47ef-9b2c-c1e71922ea27",
+      "name": "Deer Creek Town Racquet Club",
+      "city": "Leland",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 36"
     },
     {
       "ogapiId": "ea13b8a8-6bc0-4344-b44b-404e6cd325fa",
       "name": "Fulton Country Club",
       "city": "Fulton",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 35"
     },
     {
       "ogapiId": "9e34d3d2-265c-4398-9750-0af773de2faf",
       "name": "Okolona Country Club",
       "city": "Okolona",
       "holes": 9,
-      "reason": "implausible total par 43"
-    },
-    {
-      "ogapiId": "468019b4-504b-4f3e-9359-a4fe8b8a74e7",
-      "name": "Tylertown Country Club",
-      "city": "Tylertown",
-      "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 35"
     },
     {
       "ogapiId": "7834213c-9e43-4d22-ba83-49c06b7d7d12",
       "name": "Waynesboro Country Club",
       "city": "Waynesboro",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 35"
+    },
+    {
+      "ogapiId": "e45a5806-67ad-4cb8-86f5-d99f1441f445",
+      "name": "Benton Country Club",
+      "city": "Benton",
+      "holes": 9,
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
+    },
+    {
+      "ogapiId": "468019b4-504b-4f3e-9359-a4fe8b8a74e7",
+      "name": "Tylertown Country Club",
+      "city": "Tylertown",
+      "holes": 9,
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
     },
     {
       "ogapiId": "f270800a-9f4d-41ff-8df1-03dfe8ccff02",
       "name": "Bay Springs Country Club",
       "city": "Louin",
       "holes": 9,
-      "reason": "implausible total par 44"
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 36"
     },
     {
       "ogapiId": "ae693071-82bc-4d90-a1f7-e482d64e6cf7",
       "name": "Pine Hills Country Club",
       "city": "Gloster",
       "holes": 9,
-      "reason": "implausible total par 44"
-    },
-    {
-      "ogapiId": "4677247c-d2b6-4db1-af9a-3fb1bc59142b",
-      "name": "Clear Creek Golf Club",
-      "city": "Vicksburg",
-      "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 36"
     },
     {
       "ogapiId": "e6a358c0-1567-4a93-969a-fd270db76c51",
       "name": "Olive Branch Country Club",
       "city": "Olive Branch",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
     },
     {
       "ogapiId": "23051b8e-6da9-4e6a-a208-bc1f541253dd",
       "name": "Panola Country Club",
       "city": "Batesville",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
     },
     {
-      "ogapiId": "213e0583-02be-4c57-9803-87ebee15a338",
-      "name": "Back Acres Country Club",
-      "city": "Senatobia",
+      "ogapiId": "4677247c-d2b6-4db1-af9a-3fb1bc59142b",
+      "name": "Clear Creek Golf Club",
+      "city": "Vicksburg",
       "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "f68a23a0-d06f-4c06-921f-7d41d3a32a58",
-      "name": "Beau Pre Country Club",
-      "city": "Natchez",
-      "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "0bbcb6c5-48e5-4d08-9659-e51beb113409",
-      "name": "Cherokee Valley Golf Club",
-      "city": "Olive Branch",
-      "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "e539ef7f-0bec-49a2-a6b9-3b38dc466263",
-      "name": "Dixie Golf Club",
-      "city": "Laurel",
-      "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "43f6bee5-185b-4f47-93c8-b500f04c3341",
       "name": "Duncan Park Golf Club",
       "city": "Natchez",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 71"
+    },
+    {
+      "ogapiId": "213e0583-02be-4c57-9803-87ebee15a338",
+      "name": "Back Acres Country Club",
+      "city": "Senatobia",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
+    },
+    {
+      "ogapiId": "f68a23a0-d06f-4c06-921f-7d41d3a32a58",
+      "name": "Beau Pre Country Club",
+      "city": "Natchez",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
+    },
+    {
+      "ogapiId": "0bbcb6c5-48e5-4d08-9659-e51beb113409",
+      "name": "Cherokee Valley Golf Club",
+      "city": "Olive Branch",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
+    },
+    {
+      "ogapiId": "e539ef7f-0bec-49a2-a6b9-3b38dc466263",
+      "name": "Dixie Golf Club",
+      "city": "Laurel",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "5fbd94ea-6e94-4496-85bf-52775a59efc5",
       "name": "Lion Hills Golf Course At East Mississippi Community College",
       "city": "Columbus",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "280b13c5-773a-4063-b802-149d4e63201f",
       "name": "Reunion Golf Country Club",
       "city": "Madison",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "137e8495-1840-49f0-9a63-ecbb97bafb82",
       "name": "River Bend Links",
       "city": "Robinsonville",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "b31b40c7-f441-4b34-8300-7b0d6be63a06",
       "name": "Saint Andrews Golf Club",
       "city": "Ocean Springs",
       "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "e04af0ca-a314-46f6-b478-7289db569d63",
-      "name": "Bay Pointe Country Club",
-      "city": "Brandon",
-      "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "4decb7a3-5fb9-43d8-a47d-9787925b2b4c",
       "name": "Brookhaven Country Club",
       "city": "Brookhaven",
       "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "6a08d0a3-6a45-4c1b-afa0-4d9937a259c1",
-      "name": "Cleveland Country Club",
-      "city": "Cleveland",
-      "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "0c537d4a-14f3-42ac-a6db-d6b9d7a3b317",
-      "name": "Forest Country Club",
-      "city": "Forest",
-      "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "72c451ce-4657-4f82-b9b2-b9c4b93a9af5",
-      "name": "Hills At Hernando Country Club",
-      "city": "Hernando",
-      "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "8c6de304-0f56-489b-8249-1be1582f803f",
-      "name": "Kirkwood National Golf Club",
-      "city": "Holly Springs",
-      "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 70"
     },
     {
       "ogapiId": "c6c316cc-8ff8-4368-8010-ec4048a91e50",
       "name": "Lakeview Golf Course",
       "city": "Meridian",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 70"
+    },
+    {
+      "ogapiId": "72c451ce-4657-4f82-b9b2-b9c4b93a9af5",
+      "name": "Hills At Hernando Country Club",
+      "city": "Hernando",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
       "ogapiId": "6a880ccf-76db-4206-92e9-58f22c41f0ea",
       "name": "Pearl Municipal Golf Course",
       "city": "Pearl",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
+    },
+    {
+      "ogapiId": "e04af0ca-a314-46f6-b478-7289db569d63",
+      "name": "Bay Pointe Country Club",
+      "city": "Brandon",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "6a08d0a3-6a45-4c1b-afa0-4d9937a259c1",
+      "name": "Cleveland Country Club",
+      "city": "Cleveland",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "0c537d4a-14f3-42ac-a6db-d6b9d7a3b317",
+      "name": "Forest Country Club",
+      "city": "Forest",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "8c6de304-0f56-489b-8249-1be1582f803f",
+      "name": "Kirkwood National Golf Club",
+      "city": "Holly Springs",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "7c63734f-9c39-4f6e-bd21-22fc223a9038",
       "name": "Elm Lake Golf Course",
       "city": "Columbus",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "ef45cdc1-e4a7-47da-8d91-5dc9ca709b90",
       "name": "Green Oaks Golf Club",
       "city": "Columbus",
       "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "be79123c-775d-4aab-9b8f-b9d0eb05782a",
-      "name": "Fernwood Country Club",
-      "city": "McComb",
-      "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "da4eebac-9f16-4cd8-a558-df6446510a58",
-      "name": "Patrick Farms Golf Course",
-      "city": "Jackson",
-      "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "03f8be72-3dae-4acf-bc56-a64d84e2fdfb",
-      "name": "River Birch Golf Club",
-      "city": "Amory",
-      "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "6cb66011-0316-4040-bef9-170c2bd886be",
-      "name": "The Dogwoods Golf Course At Hugh White State Park",
-      "city": "Grenada",
-      "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "1f95648f-6b80-45e1-bbda-5b79fe0479f4",
-      "name": "The Oaks Golf Club",
-      "city": "Pass Christian",
-      "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "139fb0ca-338f-4eb0-a89e-ea22e5547cce",
       "name": "Vicksburg Country Club",
       "city": "Vicksburg",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 70"
+    },
+    {
+      "ogapiId": "be79123c-775d-4aab-9b8f-b9d0eb05782a",
+      "name": "Fernwood Country Club",
+      "city": "McComb",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "da4eebac-9f16-4cd8-a558-df6446510a58",
+      "name": "Patrick Farms Golf Course",
+      "city": "Jackson",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "03f8be72-3dae-4acf-bc56-a64d84e2fdfb",
+      "name": "River Birch Golf Club",
+      "city": "Amory",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "6cb66011-0316-4040-bef9-170c2bd886be",
+      "name": "The Dogwoods Golf Course At Hugh White State Park",
+      "city": "Grenada",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "1f95648f-6b80-45e1-bbda-5b79fe0479f4",
+      "name": "The Oaks Golf Club",
+      "city": "Pass Christian",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "06c37a84-12ce-4e5e-843d-ba9def97831c",
       "name": "Windance Country Club",
       "city": "Gulfport",
       "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "6f499b99-d779-4732-80e0-9f71ee2fc96b",
-      "name": "Bayou Vista Golf Course",
-      "city": "Gulfport",
-      "holes": 18,
-      "reason": "implausible total par 85"
-    },
-    {
-      "ogapiId": "1ce9cd44-b1e1-435d-abda-dcce143a81b0",
-      "name": "Briarwood Country Club",
-      "city": "Meridian",
-      "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "5cd2e86e-16c1-4897-a1d8-0813063da121",
       "name": "Hillandale Country Club",
       "city": "Corinth",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 71"
+    },
+    {
+      "ogapiId": "6f499b99-d779-4732-80e0-9f71ee2fc96b",
+      "name": "Bayou Vista Golf Course",
+      "city": "Gulfport",
+      "holes": 18,
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
+    },
+    {
+      "ogapiId": "1ce9cd44-b1e1-435d-abda-dcce143a81b0",
+      "name": "Briarwood Country Club",
+      "city": "Meridian",
+      "holes": 18,
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "0e067ab2-ff5f-42aa-a8ec-f6dffcabc445",
       "name": "Louisville Country Club",
       "city": "Louisville",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "7a4b53ce-825c-4e41-b8aa-31ebad83d7ec",
       "name": "Timber Truss Golf Course",
       "city": "Olive Branch",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "743eb203-d244-4855-8353-83bb2eff7455",
       "name": "Eagle Ridge Golf Course",
       "city": "Raymond",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "33d6c266-7c60-4790-a7b7-e8c141677cc1",
       "name": "Greenville Country Club",
       "city": "Greenville",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "5d49eefc-a509-4ba5-bfd3-38ac96688716",
       "name": "Philadelphia Country Club",
       "city": "Philadelphia",
       "holes": 18,
-      "reason": "implausible total par 87"
+      "reason": "implausible total par 87; hole pars add to 87 but the card lists par 72"
     },
     {
       "ogapiId": "9be1b834-bb58-4275-b8db-27933ea59fc9",
       "name": "Sunkist Country Club",
       "city": "Biloxi",
       "holes": 18,
-      "reason": "implausible total par 88"
+      "reason": "implausible total par 88; hole pars add to 88 but the card lists par 72"
     },
     {
       "ogapiId": "3f7500e9-5158-431a-9df6-8394c6217c3b",
@@ -568,13 +568,6 @@
       "city": "Columbus",
       "holes": 9,
       "reason": "unknown access type \"Military\""
-    },
-    {
-      "ogapiId": "ddee8b71-52f4-4a51-a6f3-8ef4c52c0fed",
-      "name": "Fallen Oak Golf Course",
-      "city": "Saucier",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
     }
   ]
 }

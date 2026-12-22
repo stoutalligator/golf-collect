@@ -77,63 +77,63 @@
       "name": "Hawaii Country Club",
       "city": "Wahiawa",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
     },
     {
       "ogapiId": "91a79d20-bf41-4deb-b585-6713641d0e17",
       "name": "The Ocean Course At Hokuala",
       "city": "Lihue",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "99cc6f0a-e07c-4f0f-af41-ae7d90301ee8",
       "name": "Makena Beach Golf Resort",
       "city": "Kihei",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "a669d7c0-44ff-4649-9c6a-abcf9bd0977b",
       "name": "The Village Course At Waikoloa",
       "city": "Waikoloa",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "1fc2fd0a-2dd3-475c-aab5-79f51f8f632d",
       "name": "Hapuna Golf Course",
       "city": "Waimea",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "3bc51cae-4e24-498d-80b4-12b9d01b4363",
       "name": "Maui Nui Golf Club",
       "city": "Kihei",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 71"
     },
     {
       "ogapiId": "50f08995-c99c-4fb6-8d4b-dfbc9093b881",
       "name": "Pali Golf Course",
       "city": "East Honolulu",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 74"
     },
     {
       "ogapiId": "7d920e61-8777-4b06-944b-993b2236dfca",
       "name": "Hilo Municipal Golf Course",
       "city": "Hilo",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 71"
     },
     {
       "ogapiId": "01c3614c-e4d8-4dab-9aa4-d904aa7a187d",
       "name": "Waiehu Golf Course",
       "city": "Wailuku",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "ccc8d1ae-9d39-420a-9de2-1b254a6ee70f",
@@ -164,18 +164,18 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
-      "ogapiId": "22317255-9745-46d7-93c0-bdb868b7ad15",
-      "name": "Makena South Course",
-      "city": "Makena",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
       "ogapiId": "ee27db52-dfc5-4c6d-a325-6a64d74fa3f3",
       "name": "Makena South Course",
       "city": "Kihei",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "22317255-9745-46d7-93c0-bdb868b7ad15",
+      "name": "Makena South Course",
+      "city": "Makena",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "22d56b60-24b5-4538-87ab-15c004c3d7c5",
@@ -232,55 +232,6 @@
       "city": "Naalehu",
       "holes": 18,
       "reason": "unknown access type \"null\""
-    },
-    {
-      "ogapiId": "585ef82e-0e1e-4da3-a118-f6e8338624c0",
-      "name": "Hoakalei Country Club",
-      "city": "Kapolei",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "8c1bf5b5-7b8e-4d45-8515-e45b22152c30",
-      "name": "Hoakalei Country Club At Ocean Pointe",
-      "city": "HI 96706",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "a9c1ff3d-cf29-48dc-9f16-e26dd7fed2c6",
-      "name": "Kukuiula Golf Course",
-      "city": "Koloa",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "9ce97004-c961-48d7-9e2a-b5e49a0546ba",
-      "name": "Hualalai Golf Club Nicklaus Course",
-      "city": "Kailua-Kona",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Private\""
-    },
-    {
-      "ogapiId": "8ccf9c98-780b-48ce-b699-f4d6b9124eab",
-      "name": "Hualalai Golf Course",
-      "city": "Kailua-Kona",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Private\""
-    },
-    {
-      "ogapiId": "e9a3bed3-9e33-4139-9707-f6d9d73a3853",
-      "name": "Ke Olu Course At Hualalai",
-      "city": "Kailua-Kona",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Private\""
-    },
-    {
-      "ogapiId": "92646fc3-dbd4-4e2c-ae59-637dc767b93e",
-      "name": "Kiahuna Golf Club",
-      "city": "Poipu",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Semi-Private\""
     }
   ]
 }

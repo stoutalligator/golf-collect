@@ -104,133 +104,133 @@
       "name": "Indian Lakes Golf Club",
       "city": "Boise",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "45f2070c-41a3-4345-9298-9ec36b022c46",
       "name": "Oregon Trail Country Club",
       "city": "ID 83276",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "3af9ed49-54d4-4552-85d8-02230305e7d8",
       "name": "Shoshone Golf Tennis Club",
       "city": "Kellogg",
       "holes": 9,
-      "reason": "implausible total par 40"
-    },
-    {
-      "ogapiId": "f1744ccf-6c62-48fa-b9b7-d53d6ab2dafe",
-      "name": "Bigwood Golf Course",
-      "city": "Ketchum",
-      "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "bea6966c-5b72-4f28-911b-39c51939cc98",
       "name": "Dempsey Ridge Golf Course",
       "city": "Lava Hot Springs",
       "holes": 9,
-      "reason": "implausible total par 42"
-    },
-    {
-      "ogapiId": "ad5c9950-e4f5-4e0d-95d2-33645a50ff71",
-      "name": "Mirror Lake Golf Course",
-      "city": "Bonners Ferry",
-      "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 35"
     },
     {
       "ogapiId": "dae0dcef-1d54-449e-9781-88e9f1e81ff1",
       "name": "The Elks Golf Course At Sandpoint",
       "city": "Ponderay",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 35"
+    },
+    {
+      "ogapiId": "f1744ccf-6c62-48fa-b9b7-d53d6ab2dafe",
+      "name": "Bigwood Golf Course",
+      "city": "Ketchum",
+      "holes": 9,
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 36"
+    },
+    {
+      "ogapiId": "ad5c9950-e4f5-4e0d-95d2-33645a50ff71",
+      "name": "Mirror Lake Golf Course",
+      "city": "Bonners Ferry",
+      "holes": 9,
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 36"
     },
     {
       "ogapiId": "b3146daa-2915-40b2-ad35-405cab52fc6a",
       "name": "St Maries Golf Course",
       "city": "Saint Maries",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 35"
     },
     {
       "ogapiId": "f653830c-f333-43ad-9d0e-17a33bd92b2c",
       "name": "Salmon Valley Golf Course",
       "city": "ID 83467",
       "holes": 9,
-      "reason": "implausible total par 44"
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 36"
     },
     {
       "ogapiId": "29d9b6c9-7bb0-4b34-8091-36b57faa10f2",
       "name": "Clear Lake Country Club",
       "city": "Buhl",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "036b7a28-cc0c-4663-81d0-dc97c7b71cb6",
       "name": "The Idaho Club",
       "city": "Sandpoint",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 70"
     },
     {
       "ogapiId": "d52cf8d9-637d-42b1-9b4b-05c344511ac4",
       "name": "The Links At Teton Peaks",
       "city": "Driggs",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "7af8e113-66f8-440b-90c3-31ed343b6d8d",
       "name": "Eagle Hills Golf Course",
       "city": "Eagle",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "7eb1b1f7-3dd0-41c2-8276-5425d308a46a",
       "name": "Meadowcreek Golf Resort",
       "city": "New Meadows",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "4fa4d05c-ee98-4822-8865-6d04acf54ec9",
       "name": "Teton Reserve",
       "city": "Victor",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "26279c7a-fcb7-46ef-aaed-46aaf8c52c88",
       "name": "Bryden Canyon Public Golf Course",
       "city": "Lewiston",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 71"
     },
     {
       "ogapiId": "154e7b21-f626-47a0-b6eb-d96d59e6a5d8",
       "name": "River Birch Golf Course",
       "city": "Star",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "d62d8c0e-0c3d-4771-9f36-04bf354e69af",
       "name": "Creston Golf Club",
       "city": "Creston",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "d1168a88-a57d-4c30-a726-aaac1d500b63",
       "name": "Lewiston Golf Country Club",
       "city": "Lewiston",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "e307dda4-a526-4928-b538-bbb842613138",
@@ -287,55 +287,6 @@
       "city": "Mountain Home AFB",
       "holes": 18,
       "reason": "unknown access type \"Military\""
-    },
-    {
-      "ogapiId": "af5c860a-d39e-44bb-85a2-43e9cdd4a34f",
-      "name": "Cda National Reserve",
-      "city": "Coeur d'Alene",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "49207b16-3138-48da-9d51-d78780bbe0e9",
-      "name": "Headwaters Club At Teton Springs",
-      "city": "Victor",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "0302cb74-5297-4add-b343-3e7c68e432f9",
-      "name": "Moscow Elks Golf Club",
-      "city": "Moscow",
-      "holes": 9,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "0f0e09bd-bf70-4e4d-a31d-e1424f92946e",
-      "name": "Rupert Country Club",
-      "city": "Rupert",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "fb818a89-5257-4b82-a7f5-289be90bf0d2",
-      "name": "The Hayden Lake Country Club",
-      "city": "Hayden Lake",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "a26df50e-8cc4-4b97-977b-83f90890a642",
-      "name": "Whitetail Golf Club",
-      "city": "McCall",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "8079cfd6-663f-4d69-9589-08cb2e0855ff",
-      "name": "Terrace Lakes Resort",
-      "city": "Garden Valley",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
     }
   ]
 }

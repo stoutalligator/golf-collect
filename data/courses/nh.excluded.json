@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-22",
   "state": "NH",
   "excluded": [
     {
@@ -112,35 +112,35 @@
       "name": "Blackmount Country Club",
       "city": "North Haverhill",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "33d6b47c-c196-4dc4-993b-afac7ebffb6b",
       "name": "Colebrook Country Club",
       "city": "Colebrook",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "6c5cccd5-c413-4ddd-8d03-00f322cb9ac3",
       "name": "Kingston Fairways Golf Club",
       "city": "Kingston",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
     },
     {
       "ogapiId": "3b186fac-a554-49ed-b092-41663ae724dc",
       "name": "Jack Olantern Golf Resort",
       "city": "Woodstock",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 70"
     },
     {
       "ogapiId": "e9171cd8-a8f3-4362-a420-9b1f779e6e0a",
       "name": "Waumbek Golf Club",
       "city": "Jefferson",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
       "ogapiId": "af36f436-588f-44c0-9923-38b2dfb9cc84",
@@ -183,34 +183,6 @@
       "city": "Waterville",
       "holes": 9,
       "reason": "outside the US (Canadian address)"
-    },
-    {
-      "ogapiId": "e89ed848-c65a-4093-a548-39bd9f1914ca",
-      "name": "Granliden On Sunapee Golf Course",
-      "city": "Sunapee",
-      "holes": 9,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "db318e2e-b0d9-4b87-8536-c5845a83855c",
-      "name": "Lake Sunapee Country Club",
-      "city": "New London",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "e83cfca2-1822-4f35-ba09-3ceacf3d7efc",
-      "name": "Maplewood Golf Club",
-      "city": "Bethlehem",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
-    },
-    {
-      "ogapiId": "39fd012a-1877-456b-962f-7f034739bf8d",
-      "name": "Owls Nest Golf Club",
-      "city": "Campton",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
     }
   ]
 }

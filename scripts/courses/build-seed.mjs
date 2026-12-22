@@ -109,7 +109,7 @@ async function buildState(state) {
     const par = holes.map((h) => h.par);
     const handicap = holes.map((h) => h.handicap_index);
     const problem = nine ? nineProblem(par, handicap) : cardProblem(par, handicap);
-    if (problem) return skip(problem);
+    if (problem) return skip(problem + (d.par && sum(par) !== d.par ? `; hole pars add to ${sum(par)} but the card lists par ${d.par}` : ''));
     const notes = [];
     if (nine && raw.length > 9) notes.push(`Source lists ${raw.length} hole entries; only the first 9 have data and were used.`);
     const tees = teesFrom(d, notes, holeCount);

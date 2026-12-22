@@ -3,6 +3,12 @@
   "state": "NM",
   "excluded": [
     {
+      "name": "Angel Fire Resort Country Club",
+      "city": "Angel Fire",
+      "holes": 18,
+      "reason": "duplicate of angel-fire-country-club (same card and 0.25 mi apart, \"Angel Fire Country Club\" ≈ \"Angel Fire Resort Country Club\")"
+    },
+    {
       "name": "University of New Mexico Championship Golf Course",
       "city": "Albuquerque",
       "holes": 18,
@@ -83,119 +89,119 @@
       "name": "Anthony Country Club",
       "city": "Anthony",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "753a30e5-e679-48c4-bfe6-93deb257984b",
       "name": "Gene Torres Golf Course At Highlands University",
       "city": "Las Vegas",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 36"
     },
     {
       "ogapiId": "f893824d-3c74-4218-b5aa-fb7464338589",
       "name": "Jal Country Club",
       "city": "Jal",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
     },
     {
       "ogapiId": "fee79316-eb34-4c84-9cf3-e4492c00e346",
       "name": "Portales Country Club",
       "city": "Portales",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
     },
     {
       "ogapiId": "2aa1c5dc-cef1-4a9d-8d98-9d241163b33c",
       "name": "Silver City Golf Course",
       "city": "Silver City",
       "holes": 18,
-      "reason": "implausible total par 79"
-    },
-    {
-      "ogapiId": "20536b7c-076a-47cf-8fff-b77ee6ef293b",
-      "name": "Cree Meadows Country Club",
-      "city": "Ruidoso",
-      "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 79; hole pars add to 79 but the card lists par 72"
     },
     {
       "ogapiId": "da6dac70-cd73-42b8-af47-ee2b2ee49906",
       "name": "Whispering Winds Golf Club",
       "city": "Cannon Afb",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 70"
     },
     {
-      "ogapiId": "b7b9eee2-1fa1-4aef-9a58-02f4562bc746",
-      "name": "Desert Lakes Golf Course",
-      "city": "Alamogordo",
+      "ogapiId": "20536b7c-076a-47cf-8fff-b77ee6ef293b",
+      "name": "Cree Meadows Country Club",
+      "city": "Ruidoso",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
     },
     {
       "ogapiId": "71c894b6-0f5b-43f4-86b2-f3b71d5ae93e",
       "name": "Kokopelli Club",
       "city": "Alto",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 63"
+    },
+    {
+      "ogapiId": "b7b9eee2-1fa1-4aef-9a58-02f4562bc746",
+      "name": "Desert Lakes Golf Course",
+      "city": "Alamogordo",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "3715a064-aea8-454e-a200-186eb978c1f4",
       "name": "Pendaries Golf Country Club",
       "city": "Rociada",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "44967285-ef40-485b-953d-1053c9359659",
       "name": "Alto Lakes Golf Country Club",
       "city": "Alto",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
     },
     {
       "ogapiId": "c6651105-b1f7-48a9-9f65-d96f8609c100",
       "name": "Dos Lagos Golf Club",
       "city": "Anthony",
       "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "4408bc66-e7a4-413c-bbd1-a5c2bfc1278f",
-      "name": "Rio Mimbres Country Club",
-      "city": "Deming",
-      "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
     },
     {
       "ogapiId": "9eaa5d67-9ac3-4807-91cb-898385c06b9a",
       "name": "Riverside Country Club",
       "city": "Carlsbad",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
+    },
+    {
+      "ogapiId": "4408bc66-e7a4-413c-bbd1-a5c2bfc1278f",
+      "name": "Rio Mimbres Country Club",
+      "city": "Deming",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "92175de9-62b9-42aa-88da-07b1be45cbe9",
       "name": "Fox Run Golf Course",
       "city": "Gallup",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 70"
     },
     {
       "ogapiId": "a9a14543-3664-4b78-a03d-371e0b52f7ab",
       "name": "Links At Sierra Blanca The",
       "city": "Ruidoso",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "7a77298e-50c5-4422-99bf-da31cd2f6795",
       "name": "New Mexico Military Institute Golf Course",
       "city": "Roswell",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "a5e295d1-eaec-4efe-9459-12a59ee5e161",
@@ -223,7 +229,7 @@
       "name": "Whispering Winds Golf Course (Cannon AFB)",
       "city": "Cannon Air Force Base",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 85 but the card lists par 70"
     },
     {
       "ogapiId": "a8b49528-faa8-4348-b278-0930f46b5f57",
@@ -240,39 +246,11 @@
       "reason": "unknown access type \"Military\""
     },
     {
-      "ogapiId": "50db22ad-4866-47e9-b963-78fcf427a3a3",
-      "name": "Angel Fire Country Club",
-      "city": "Angel Fire",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "0dd68829-c7b4-4ede-8844-feccd6f913f9",
-      "name": "Angel Fire Resort Country Club",
-      "city": "Angel Fire",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "056673fc-094e-4a37-bd40-34a350ec8820",
-      "name": "Innsbrook Village Country Club",
-      "city": "Ruidoso",
-      "holes": 9,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
       "ogapiId": "9ee1a21a-a3a4-4a95-ba4a-e2719e670715",
       "name": "Twelve Shores Golf Club",
       "city": "Tucumcari",
       "holes": 9,
       "reason": "unknown access type \"Resort/Community\""
-    },
-    {
-      "ogapiId": "1ebb09c9-e665-4edf-bbc5-1f41649f3d62",
-      "name": "Twin Warriors Golf Club",
-      "city": "Santa Ana Pueblo",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Public\""
     }
   ]
 }

@@ -13343,6 +13343,201 @@
       }
     },
     {
+      "id": "karsten-creek-golf-club",
+      "name": "Karsten Creek Golf Club",
+      "city": "Stillwater",
+      "state": "OK",
+      "region": "south-central",
+      "access": "semi-private",
+      "location": {
+        "lat": 36.1018563353,
+        "lng": -97.1853160858
+      },
+      "website": "http://www.karstencreek.com",
+      "yearOpened": 1994,
+      "description": "Semi-private 18-hole course in Stillwater, par 72, playing up to 7,436 yards, dating to 1994.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 15
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 17
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 10
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "handicap": 12
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 14
+        }
+      ],
+      "tees": [
+        {
+          "id": "tournament",
+          "name": "Tournament",
+          "par": 72,
+          "totalYards": 7436,
+          "yardages": [
+            542,
+            458,
+            181,
+            349,
+            481,
+            350,
+            189,
+            503,
+            623,
+            477,
+            189,
+            350,
+            425,
+            570,
+            203,
+            471,
+            500,
+            575
+          ],
+          "ratings": {
+            "men": {
+              "rating": 77.2,
+              "slope": 152
+            }
+          }
+        },
+        {
+          "id": "championship",
+          "name": "Championship",
+          "par": 72,
+          "totalYards": 6597,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 73.3,
+              "slope": 141
+            }
+          }
+        },
+        {
+          "id": "fazio",
+          "name": "Fazio",
+          "par": 72,
+          "totalYards": 6039,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 71.1,
+              "slope": 134
+            }
+          }
+        },
+        {
+          "id": "louise",
+          "name": "Louise",
+          "par": 72,
+          "totalYards": 4906,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 73.2,
+              "slope": 134
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/2bf8dc8d-f777-4df2-8570-5341ee46b8ab",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Tournament: listed as 7449 yards; total taken from the hole yardages (7436).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "kickingbird-golf-club",
       "name": "Kickingbird Golf Club",
       "city": "Edmond",
@@ -22333,6 +22528,221 @@
         ],
         "notes": [
           "Blue: listed as 6482 yards; total taken from the hole yardages (6806).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "patriot-golf-club",
+      "name": "Patriot Golf Club",
+      "city": "Owasso",
+      "state": "OK",
+      "region": "south-central",
+      "access": "private",
+      "location": {
+        "lat": 36.2390466912,
+        "lng": -95.7720708847
+      },
+      "website": "http://thepatriotgolfclub.com",
+      "yearOpened": 2010,
+      "description": "Private 18-hole course in Owasso, par 72, playing up to 7,158 yards, dating to 2010.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 15,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 16,
+          "par": 5,
+          "handicap": 12
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 4
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 7158,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 73.4,
+              "slope": 135
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6721,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 70.4,
+              "slope": 130
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 6067,
+          "yardages": [
+            525,
+            379,
+            434,
+            422,
+            274,
+            110,
+            337,
+            381,
+            173,
+            521,
+            141,
+            378,
+            120,
+            408,
+            504,
+            443,
+            135,
+            382
+          ],
+          "ratings": {
+            "men": {
+              "rating": 66.5,
+              "slope": 118
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5680,
+          "yardages": [
+            525,
+            379,
+            321,
+            345,
+            265,
+            110,
+            337,
+            381,
+            140,
+            521,
+            87,
+            344,
+            120,
+            392,
+            504,
+            443,
+            111,
+            355
+          ],
+          "ratings": {
+            "women": {
+              "rating": 72.6,
+              "slope": 133
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/52248c58-9287-49b7-a4b4-145192f1b3d1",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Gold: listed as 6064 yards; total taken from the hole yardages (6067).",
+          "Red: listed as 5710 yards; total taken from the hole yardages (5680).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }

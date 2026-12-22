@@ -1,6 +1,6 @@
 {
   "_attribution": "© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution",
-  "generated": "2026-12-08",
+  "generated": "2026-12-22",
   "state": "MN",
   "courses": [
     {
@@ -20315,6 +20315,402 @@
         ],
         "notes": [
           "Black: listed as 6638 yards; total taken from the hole yardages (6667).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "hole-1",
+      "name": "Hole 1",
+      "city": "Stanton Township",
+      "state": "MN",
+      "region": "midwest",
+      "access": "private",
+      "location": {
+        "lat": 44.4640193,
+        "lng": -92.964212
+      },
+      "yearOpened": 2016,
+      "description": "Private 9-hole course in Stanton Township, par 27, playing up to 1,551 yards (play it twice for 18), dating to 2016.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 15
+        }
+      ],
+      "tees": [
+        {
+          "id": "back",
+          "name": "Back",
+          "par": 27,
+          "totalYards": 1551,
+          "yardages": [
+            137,
+            186,
+            173,
+            251,
+            218,
+            147,
+            138,
+            149,
+            152
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "middle",
+          "name": "Middle",
+          "par": 27,
+          "totalYards": 1327,
+          "yardages": [
+            118,
+            169,
+            155,
+            190,
+            167,
+            125,
+            127,
+            139,
+            137
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "front",
+          "name": "Front",
+          "par": 27,
+          "totalYards": 961,
+          "yardages": [
+            72,
+            69,
+            116,
+            150,
+            112,
+            100,
+            115,
+            102,
+            125
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/32daf941-ef5c-47b2-9243-019a8e72d021",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "hole-2",
+      "name": "Hole 2",
+      "city": "Stanton Township",
+      "state": "MN",
+      "region": "midwest",
+      "access": "private",
+      "location": {
+        "lat": 44.4639965,
+        "lng": -92.9596762
+      },
+      "yearOpened": 2016,
+      "description": "Private 9-hole course in Stanton Township, par 27, playing up to 1,551 yards (play it twice for 18), dating to 2016.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 15
+        }
+      ],
+      "tees": [
+        {
+          "id": "back",
+          "name": "Back",
+          "par": 27,
+          "totalYards": 1551,
+          "yardages": [
+            137,
+            186,
+            173,
+            251,
+            218,
+            147,
+            138,
+            149,
+            152
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "middle",
+          "name": "Middle",
+          "par": 27,
+          "totalYards": 1327,
+          "yardages": [
+            118,
+            169,
+            155,
+            190,
+            167,
+            125,
+            127,
+            139,
+            137
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "front",
+          "name": "Front",
+          "par": 27,
+          "totalYards": 961,
+          "yardages": [
+            72,
+            69,
+            116,
+            150,
+            112,
+            100,
+            115,
+            102,
+            125
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/6a483dae-b0e4-4858-bc80-3ac038865d32",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "hole-3",
+      "name": "Hole 3",
+      "city": "Stanton Township",
+      "state": "MN",
+      "region": "midwest",
+      "access": "private",
+      "location": {
+        "lat": 44.4629182,
+        "lng": -92.9624225
+      },
+      "yearOpened": 2016,
+      "description": "Private 9-hole course in Stanton Township, par 27, playing up to 1,551 yards (play it twice for 18), dating to 2016.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 15
+        }
+      ],
+      "tees": [
+        {
+          "id": "back",
+          "name": "Back",
+          "par": 27,
+          "totalYards": 1551,
+          "yardages": [
+            137,
+            186,
+            173,
+            251,
+            218,
+            147,
+            138,
+            149,
+            152
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "middle",
+          "name": "Middle",
+          "par": 27,
+          "totalYards": 1327,
+          "yardages": [
+            118,
+            169,
+            155,
+            190,
+            167,
+            125,
+            127,
+            139,
+            137
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "front",
+          "name": "Front",
+          "par": 27,
+          "totalYards": 961,
+          "yardages": [
+            72,
+            69,
+            116,
+            150,
+            112,
+            100,
+            115,
+            102,
+            125
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/8ebff11e-e871-44c2-bbca-f90896b6d351",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }

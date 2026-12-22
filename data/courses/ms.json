@@ -1,6 +1,6 @@
 {
   "_attribution": "© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution",
-  "generated": "2026-12-05",
+  "generated": "2026-12-22",
   "state": "MS",
   "courses": [
     {
@@ -5156,6 +5156,290 @@
         ],
         "notes": [
           "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "fallen-oak-golf-course",
+      "name": "Fallen Oak Golf Course",
+      "city": "Saucier",
+      "state": "MS",
+      "region": "southeast",
+      "access": "private",
+      "location": {
+        "lat": 30.6494318104,
+        "lng": -88.9005625248
+      },
+      "website": "http://www.fallenoak.com",
+      "architect": "Tom Fazio",
+      "yearOpened": 2006,
+      "description": "Private 18-hole course in Saucier, par 72, playing up to 7,487 yards, designed by Tom Fazio, dating to 2006.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 13,
+          "par": 5,
+          "handicap": 4
+        },
+        {
+          "number": 14,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 15,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 6
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 72,
+          "totalYards": 7487,
+          "yardages": [
+            596,
+            479,
+            224,
+            423,
+            488,
+            548,
+            330,
+            203,
+            459,
+            468,
+            396,
+            382,
+            575,
+            161,
+            604,
+            418,
+            240,
+            493
+          ],
+          "ratings": {
+            "men": {
+              "rating": 76.5,
+              "slope": 142
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6938,
+          "yardages": [
+            537,
+            455,
+            193,
+            395,
+            461,
+            520,
+            315,
+            176,
+            422,
+            416,
+            379,
+            353,
+            541,
+            150,
+            565,
+            384,
+            206,
+            470
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.7,
+              "slope": 141
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6549,
+          "yardages": [
+            516,
+            432,
+            168,
+            382,
+            426,
+            500,
+            305,
+            154,
+            405,
+            393,
+            352,
+            344,
+            510,
+            133,
+            532,
+            370,
+            198,
+            429
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.7,
+              "slope": 138
+            }
+          }
+        },
+        {
+          "id": "yellow",
+          "name": "Yellow",
+          "par": 72,
+          "totalYards": 6133,
+          "yardages": [
+            507,
+            425,
+            154,
+            355,
+            390,
+            480,
+            290,
+            135,
+            372,
+            363,
+            328,
+            300,
+            500,
+            114,
+            495,
+            335,
+            178,
+            412
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.4,
+              "slope": 133
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5362,
+          "yardages": [
+            456,
+            350,
+            125,
+            328,
+            360,
+            449,
+            263,
+            110,
+            332,
+            340,
+            300,
+            292,
+            400,
+            107,
+            447,
+            230,
+            98,
+            375
+          ],
+          "ratings": {
+            "women": {
+              "rating": 71.1,
+              "slope": 127
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/ddee8b71-52f4-4a51-a6f3-8ef4c52c0fed",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }

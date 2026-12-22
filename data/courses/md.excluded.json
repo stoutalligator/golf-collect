@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-22",
   "state": "MD",
   "excluded": [
     {
@@ -8,6 +8,12 @@
       "city": "Salisbury",
       "holes": 9,
       "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "name": "Bay Hills Golf Club",
+      "city": "Arnold",
+      "holes": 18,
+      "reason": "duplicate of bay-hills-golf-club (same card and 0.40 mi apart, \"Bay Hills Golf Club\" ≈ \"Bay Hills Golf Club\")"
     },
     {
       "ogapiId": "43d35848-5ad3-4911-9e49-fe5fbf27c77c",
@@ -245,91 +251,91 @@
       "name": "Winter Quarters Municipal Golf Course",
       "city": "Pocomoke City",
       "holes": 9,
-      "reason": "implausible total par 44"
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 35"
     },
     {
       "ogapiId": "388e596a-1308-4b8c-a7ca-f3dfb6dda1b1",
       "name": "Four Streams Golf Club",
       "city": "Beallsville",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
     },
     {
       "ogapiId": "8421db81-d81e-4c18-8d89-e6b84b41d46c",
       "name": "The Courses at Andrews",
       "city": "Camp Springs",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
     },
     {
       "ogapiId": "3f9fbb30-8622-4c8f-8f38-6d6c8e4120e0",
       "name": "Deer Run Golf Club",
       "city": "Berlin",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 70"
     },
     {
       "ogapiId": "4fd5e7c7-2e4b-4ee4-bc64-58a5784dc4a9",
       "name": "Holly Hills Country Club",
       "city": "Ijamsville",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "25e97e85-c4b8-40c8-a66d-4ec3be2fcca0",
       "name": "Ocean Pines Golf Club",
       "city": "Ocean Pines",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "e8e9bbca-4b4c-4aab-b655-1ae3190e10c0",
       "name": "Prospect Bay Country Club",
       "city": "Grasonville",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "720713ad-2ae8-4d19-a239-707b370ccff1",
       "name": "Cross Creek Golf Club",
       "city": "Beltsville",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 70"
     },
     {
       "ogapiId": "5cb2c5cc-ab83-4dd4-9d33-bb86811a95de",
       "name": "Nutters Crossing Golf Course",
       "city": "Salisbury",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "19af12bb-794b-4f12-8e20-73af756341d3",
       "name": "Compass Point Golf Course",
       "city": "Riviera Beach",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "49c912a2-212d-4bb0-8c9c-ff5133772a61",
       "name": "Hunt Valley Country Club",
       "city": "Phoenix",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "334f1673-14cb-4cc1-a732-b41e071cb755",
       "name": "Maplehurst Country Club",
       "city": "Grahamtown",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "1b6b7d95-25ee-43ad-8202-ce7a07a9eb57",
       "name": "Fairway Hills Golf Course",
       "city": "Columbia",
       "holes": 18,
-      "reason": "implausible total par 87"
+      "reason": "implausible total par 87; hole pars add to 87 but the card lists par 70"
     },
     {
       "ogapiId": "c3eca82b-3688-4b0e-91b6-549a629d40af",
@@ -337,13 +343,6 @@
       "city": "Westminster",
       "holes": 9,
       "reason": "no tee data"
-    },
-    {
-      "ogapiId": "003cff76-9e5b-4645-aad8-8176a76fb35b",
-      "name": "Hog Neck Golf Course",
-      "city": "Easton",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
     },
     {
       "ogapiId": "1a991ec8-424f-4b95-85b5-dbb0a8a1fdca",
@@ -360,11 +359,18 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
+      "ogapiId": "003cff76-9e5b-4645-aad8-8176a76fb35b",
+      "name": "Hog Neck Golf Course",
+      "city": "Easton",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 68 but the card lists par 32"
+    },
+    {
       "ogapiId": "8b46a7dd-df85-4dbe-8146-d396b8135e90",
       "name": "South River Golf Course",
       "city": "Edgewater",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 72 but the card lists par 71"
     },
     {
       "ogapiId": "183268bc-7499-4d0f-9723-9ca32430dd80",
@@ -400,19 +406,6 @@
       "city": "Berlin",
       "holes": 18,
       "reason": "unknown access type \"null\""
-    },
-    {
-      "ogapiId": "3c024e18-095d-43b6-93dd-70063af9285c",
-      "name": "River Marsh Golf Club Hyatt Chesapeake Bay",
-      "city": "Cambridge",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Public\""
-    },
-    {
-      "name": "Bay Hills Golf Club",
-      "city": "Arnold",
-      "holes": 18,
-      "reason": "duplicate of bay-hills-golf-club (same card and 0.40 mi apart, \"Bay Hills Golf Club\" ≈ \"Bay Hills Golf Club\")"
     }
   ]
 }

@@ -105,196 +105,196 @@
       "name": "Stillwater Golf Course",
       "city": "Columbus",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "be6b0a4e-539a-4227-a9c5-915515830319",
       "name": "Trestle Creek Golf Club",
       "city": "Saint Regis",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "3934bddb-83dc-4f4d-9561-132fbe4bcadf",
       "name": "Harvest Hills Golf Course",
       "city": "Fairfield",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 36"
     },
     {
       "ogapiId": "96901e46-7d97-4380-ba7c-1df4cafff3ab",
       "name": "Livingston Golf Country Club",
       "city": "Livingston",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 36"
     },
     {
       "ogapiId": "e7346904-bea4-4e24-87a2-77b7c5310a54",
       "name": "Old Baldy Golf Course",
       "city": "Townsend",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 36"
     },
     {
       "ogapiId": "36017c3c-54bd-48d0-86c2-57b45564e4e4",
       "name": "Fort Custer Golf Club",
       "city": "Hardin",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
     },
     {
       "ogapiId": "9673871f-3440-49b5-a01b-f57c5bc02950",
       "name": "Headwaters Public Golf Course",
       "city": "Three Forks",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
     },
     {
       "ogapiId": "1ec7fb43-f195-4d54-a42c-fe9f967562f2",
       "name": "Whitetail Golf Course",
       "city": "Stevensville",
       "holes": 9,
-      "reason": "implausible total par 44"
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 36"
     },
     {
       "ogapiId": "19ee1b26-eb06-4fef-b908-dc37f85d6bdc",
       "name": "Fairmont Golf",
       "city": "Butte",
       "holes": 18,
-      "reason": "implausible total par 80"
-    },
-    {
-      "ogapiId": "6b85353b-d810-4e69-89df-74f0b7701984",
-      "name": "Fairmont Hot Springs Resort",
-      "city": "Butte",
-      "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "81aba848-5793-4d28-98ad-488c8851fb8e",
-      "name": "Old Works",
-      "city": "Anaconda",
-      "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "558f9639-0410-4145-9181-e57f2db7b14b",
       "name": "The Club At Spanish Peaks",
       "city": "Big Sky",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 71"
     },
     {
-      "ogapiId": "f5a4bed5-023f-4abe-98a3-73856ebd3815",
-      "name": "Champion At Fox Ridge Golf Course",
-      "city": "Helena",
+      "ogapiId": "6b85353b-d810-4e69-89df-74f0b7701984",
+      "name": "Fairmont Hot Springs Resort",
+      "city": "Butte",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
+    },
+    {
+      "ogapiId": "81aba848-5793-4d28-98ad-488c8851fb8e",
+      "name": "Old Works",
+      "city": "Anaconda",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "7f08b781-d476-4e46-834e-6cd4d2623da5",
       "name": "Indian Springs Golf Course",
       "city": "Eureka",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
       "ogapiId": "8285d1ab-30ef-4b08-b70b-85b360500355",
       "name": "Indian Springs Ranch",
       "city": "Eureka",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
-      "ogapiId": "990df2d7-4946-45fa-852a-71b18e5cda8d",
-      "name": "Big Sky Resort Golf Course",
-      "city": "Big Sky",
+      "ogapiId": "f5a4bed5-023f-4abe-98a3-73856ebd3815",
+      "name": "Champion At Fox Ridge Golf Course",
+      "city": "Helena",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "6396f905-3b9a-455d-80ad-4c60836b6d99",
       "name": "Bridger Creek Golf Course",
       "city": "Bozeman",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
+    },
+    {
+      "ogapiId": "990df2d7-4946-45fa-852a-71b18e5cda8d",
+      "name": "Big Sky Resort Golf Course",
+      "city": "Big Sky",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "ddc7d270-eeb3-446a-acc8-a915984697bc",
       "name": "Meadow Lark Country Club",
       "city": "Great Falls",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "873ac503-8b1e-453e-b55c-a192a5894688",
       "name": "Northern Pines Golf Club",
       "city": "Kalispell",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "cbc59bb3-5c0a-4ac1-b37d-075270497abb",
       "name": "Polson Bay Golf Course Championship Course",
       "city": "Polson",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "b59f085e-d232-4db7-9bf4-6dabb4e649ea",
       "name": "Yellowstone Country Club",
       "city": "Billings",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "d6f8c2e7-faf2-4c82-8534-1106eff3bb9b",
       "name": "Eagle Bend Golf Club Eagle Osprey Course",
       "city": "Bigfork",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "445bc061-a09b-4e9e-bb73-803898d999d3",
       "name": "Mission Mountain Golf Club",
       "city": "Ronan",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "8c308909-1dd2-4257-946b-98f2243f0428",
       "name": "Double Arrow Golf Resort",
       "city": "Seeley Lake",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "08629c02-105f-4aef-b43d-c07d8d8b70dc",
       "name": "Marias Valley Golf Country Club",
       "city": "Shelby",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "ee0aeebc-185c-4dce-8da5-70ee305c5e2b",
       "name": "Meadow Lake Golf Resort",
       "city": "Columbia Falls",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "a89ae1cc-db33-4cf1-99cf-13c48b28788a",
       "name": "Meadow Lake Village And Golf Course",
       "city": "Columbia Falls",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "f056ec80-7d89-45c4-b763-7bb1c83dbb8c",
       "name": "North Course At Whitefish Lake Golf Club",
       "city": "Whitefish",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "7e0eb798-843f-4ee7-a03f-6b919cff6c9b",
@@ -337,13 +337,6 @@
       "city": "Coronach",
       "holes": 9,
       "reason": "outside the US (Canadian address)"
-    },
-    {
-      "ogapiId": "d6040556-7c0d-4907-ba71-4755997c3a22",
-      "name": "The Reserve At Moonlight Basin Golf Club",
-      "city": "Big Sky",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
     }
   ]
 }

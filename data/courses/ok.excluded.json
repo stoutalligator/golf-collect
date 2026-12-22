@@ -231,210 +231,210 @@
       "name": "Brier Creek Golf Course",
       "city": "Stigler",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "9dae2ccf-86f0-447d-9512-59e24024569b",
       "name": "The Links At Mustang Creek Golf Country Club",
       "city": "Oklahoma City",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "df39d6ca-c8e7-4d8e-a5c8-a0d3fc4d550f",
       "name": "Laverne Golf Country Club",
       "city": "Laverne",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "b92b1a9b-66ce-4484-8eee-187a2c19c582",
       "name": "Quail Ridge Golf Course",
       "city": "Grove",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "11ef0b7a-295b-4f7d-a26a-ecb78f472fd3",
       "name": "Tishomingo Golf Course",
       "city": "Tishomingo",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "1a343461-31a3-4bdc-a921-8826daa31076",
       "name": "Choctaw Country Club",
       "city": "Poteau",
       "holes": 9,
-      "reason": "implausible total par 41"
-    },
-    {
-      "ogapiId": "5efdec20-bb26-49b6-91ef-349c89f90fe9",
-      "name": "Frederick Golf Country Club",
-      "city": "Frederick",
-      "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "29b09af6-9b39-4c29-9628-95d57c5ddc4e",
       "name": "Tahlequah City Golf Course",
       "city": "Tahlequah",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 34"
     },
     {
-      "ogapiId": "320699fa-6fa9-4f4a-ba7e-eac0f25d001f",
-      "name": "Buncombe Creek Golf Course",
-      "city": "Kingston",
+      "ogapiId": "5efdec20-bb26-49b6-91ef-349c89f90fe9",
+      "name": "Frederick Golf Country Club",
+      "city": "Frederick",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 36"
     },
     {
       "ogapiId": "ee320551-8692-4c24-ad31-783f010ee0b6",
       "name": "Chickasha Golf Country Club",
       "city": "Chickasha",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 35"
     },
     {
       "ogapiId": "0ac4a807-b97c-4cb9-aa2a-abb200a4169a",
       "name": "Pawnee Municipal Golf Course",
       "city": "Pawnee",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 35"
+    },
+    {
+      "ogapiId": "320699fa-6fa9-4f4a-ba7e-eac0f25d001f",
+      "name": "Buncombe Creek Golf Course",
+      "city": "Kingston",
+      "holes": 9,
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
     },
     {
       "ogapiId": "9a4b5225-f3b5-40ac-8cc6-3a1be81c3351",
       "name": "Keystone Golf Course",
       "city": "Cleveland",
       "holes": 9,
-      "reason": "implausible total par 44"
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 36"
     },
     {
       "ogapiId": "a3a0f84a-bbcf-48bd-a74d-037e12b3efc6",
       "name": "Muskogee Country Club",
       "city": "Muskogee",
       "holes": 18,
-      "reason": "implausible total par 78"
-    },
-    {
-      "ogapiId": "d1efd73c-6ce1-4a6a-82ef-2c832bb890b3",
-      "name": "Coves Golf Club",
-      "city": "Afton",
-      "holes": 18,
-      "reason": "implausible total par 80"
-    },
-    {
-      "ogapiId": "12b55f17-fbce-4ebd-be61-ea256c3cde62",
-      "name": "Lawton Country Club",
-      "city": "Lawton",
-      "holes": 18,
-      "reason": "implausible total par 80"
-    },
-    {
-      "ogapiId": "defdf951-f798-4d33-b860-15e1d11c04c5",
-      "name": "Sapulpa Municipal Golf Course",
-      "city": "Sapulpa",
-      "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 78; hole pars add to 78 but the card lists par 71"
     },
     {
       "ogapiId": "08fadd32-d120-4aea-b09f-c21664922d4b",
       "name": "Westwood Park Golf Course",
       "city": "Norman",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 70"
+    },
+    {
+      "ogapiId": "12b55f17-fbce-4ebd-be61-ea256c3cde62",
+      "name": "Lawton Country Club",
+      "city": "Lawton",
+      "holes": 18,
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
+    },
+    {
+      "ogapiId": "defdf951-f798-4d33-b860-15e1d11c04c5",
+      "name": "Sapulpa Municipal Golf Course",
+      "city": "Sapulpa",
+      "holes": 18,
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
+    },
+    {
+      "ogapiId": "d1efd73c-6ce1-4a6a-82ef-2c832bb890b3",
+      "name": "Coves Golf Club",
+      "city": "Afton",
+      "holes": 18,
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "163bcdac-a466-4172-917b-7406964737ac",
       "name": "Broadmoore Golf Course",
       "city": "Moore",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 71"
     },
     {
       "ogapiId": "a775c441-00cc-4a00-ad42-4843908ac06d",
       "name": "Falconhead Resort Country Club",
       "city": "Burneyville",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "ec99ad3b-59c0-4081-9d54-6d9f0a9e4db2",
       "name": "Windy Trails Golf Course At Altus Afb",
       "city": "Altus AFB",
       "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "fd72cc5c-e15e-45d9-bdbb-6a5cd32f7421",
-      "name": "Cobblestone Golf Course",
-      "city": "Muskogee",
-      "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "cc743b4c-7cdd-41c5-894b-4049f6fc21d0",
       "name": "Twin Oaks Golf Course",
       "city": "Duncan",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
     },
     {
-      "ogapiId": "abe3a5df-73fd-4c3c-968f-7aec9ac71ca5",
-      "name": "Brent Bruehl Memorial Golf Course",
-      "city": "Purcell",
+      "ogapiId": "fd72cc5c-e15e-45d9-bdbb-6a5cd32f7421",
+      "name": "Cobblestone Golf Course",
+      "city": "Muskogee",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "de1e54d2-fa49-44ce-b1c2-3a53da4b247b",
       "name": "Generations Golf Course",
       "city": "Marlow",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 70"
+    },
+    {
+      "ogapiId": "abe3a5df-73fd-4c3c-968f-7aec9ac71ca5",
+      "name": "Brent Bruehl Memorial Golf Course",
+      "city": "Purcell",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 71"
     },
     {
       "ogapiId": "98aa9cb8-4d6d-421e-8795-6606bacfb68f",
       "name": "Buffalo Rock Golf Venue",
       "city": "Cushing",
       "holes": 18,
-      "reason": "implausible total par 85"
-    },
-    {
-      "ogapiId": "f067aa12-a610-4d5b-a904-4fbcef66cf0e",
-      "name": "Eighteen At Eagle Crest Golf Course",
-      "city": "Muskogee",
-      "holes": 18,
-      "reason": "implausible total par 85"
-    },
-    {
-      "ogapiId": "6fd860ce-77e8-43dd-af04-cae3f10c4db0",
-      "name": "Jimmie Austin Golf Course",
-      "city": "Seminole",
-      "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 70"
     },
     {
       "ogapiId": "9cc8ce15-883e-45bc-b9f1-3227feb4f3a8",
       "name": "Sequoyah State Park Golf Course",
       "city": "Hulbert",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 70"
+    },
+    {
+      "ogapiId": "6fd860ce-77e8-43dd-af04-cae3f10c4db0",
+      "name": "Jimmie Austin Golf Course",
+      "city": "Seminole",
+      "holes": 18,
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 71"
     },
     {
       "ogapiId": "a3062811-0b1f-4918-9bd1-32d2b1dda9f5",
       "name": "Shawnee Golf Country Club",
       "city": "Shawnee",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 71"
+    },
+    {
+      "ogapiId": "f067aa12-a610-4d5b-a904-4fbcef66cf0e",
+      "name": "Eighteen At Eagle Crest Golf Course",
+      "city": "Muskogee",
+      "holes": 18,
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "420e9a17-d5f2-43d2-8c9c-2b00b49fea89",
       "name": "Pryor Creek Municipal Golf Course",
       "city": "Pryor",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "507bf13e-be81-43f4-bc1a-c117aa90ed75",
@@ -479,13 +479,6 @@
       "reason": "stroke index is not 9 distinct values in 1–18"
     },
     {
-      "ogapiId": "28906319-04fe-461d-9384-039506c2fc21",
-      "name": "Northern Hills Golf Course",
-      "city": "Enid",
-      "holes": 9,
-      "reason": "stroke index is not 9 distinct values in 1–18"
-    },
-    {
       "ogapiId": "540f82fa-2a84-4e30-b60c-1181cee59ef7",
       "name": "Oil Field Recreation Association Golf Course",
       "city": "Healdton",
@@ -493,11 +486,11 @@
       "reason": "stroke index is not 9 distinct values in 1–18"
     },
     {
-      "ogapiId": "a08fcd1c-44db-49ce-8776-674c141ba62e",
-      "name": "Westwood Golf Course",
-      "city": "Norman",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "ogapiId": "28906319-04fe-461d-9384-039506c2fc21",
+      "name": "Northern Hills Golf Course",
+      "city": "Enid",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18; hole pars add to 43 but the card lists par 36"
     },
     {
       "ogapiId": "12cee188-97c9-4391-929d-e7441c69df36",
@@ -505,6 +498,13 @@
       "city": "Wister",
       "holes": 18,
       "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "a08fcd1c-44db-49ce-8776-674c141ba62e",
+      "name": "Westwood Golf Course",
+      "city": "Norman",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 74 but the card lists par 70"
     },
     {
       "ogapiId": "8eb81618-340f-43be-b238-7b48dbeb785c",
@@ -528,25 +528,11 @@
       "reason": "unknown access type \"Military\""
     },
     {
-      "ogapiId": "52248c58-9287-49b7-a4b4-145192f1b3d1",
-      "name": "Patriot Golf Club",
-      "city": "Owasso",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
       "ogapiId": "af6db1e3-f2b5-4ee1-b009-81209112bbc2",
       "name": "Panhandle State University Golf Course",
       "city": "Goodwell",
       "holes": 9,
       "reason": "unknown access type \"Public/University\""
-    },
-    {
-      "ogapiId": "2bf8dc8d-f777-4df2-8570-5341ee46b8ab",
-      "name": "Karsten Creek Golf Club",
-      "city": "Stillwater",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
     }
   ]
 }

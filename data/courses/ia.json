@@ -1,6 +1,6 @@
 {
   "_attribution": "© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution",
-  "generated": "2026-12-08",
+  "generated": "2026-12-22",
   "state": "IA",
   "courses": [
     {
@@ -23315,6 +23315,239 @@
       }
     },
     {
+      "id": "lake-panorama-national-golf-course",
+      "name": "Lake Panorama National Golf Course",
+      "city": "Panora",
+      "state": "IA",
+      "region": "midwest",
+      "access": "semi-private",
+      "location": {
+        "lat": 41.7151392307692,
+        "lng": -94.3896920320512
+      },
+      "website": "https://www.lakepanoramanational.com/lake-panorama-national-golf-course/",
+      "architect": "Richard Watson",
+      "yearOpened": 1971,
+      "description": "Semi-private 18-hole course in Panora, par 72, playing up to 7,024 yards, designed by Richard Watson, dating to 1971.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 18
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 4
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 12,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 1
+        }
+      ],
+      "tees": [
+        {
+          "id": "black-championship",
+          "name": "Black/Championship",
+          "par": 72,
+          "totalYards": 7024,
+          "yardages": [
+            375,
+            489,
+            161,
+            576,
+            394,
+            423,
+            191,
+            458,
+            365,
+            592,
+            414,
+            585,
+            185,
+            391,
+            389,
+            179,
+            386,
+            471
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.6,
+              "slope": 129
+            }
+          }
+        },
+        {
+          "id": "blue-tournament",
+          "name": "Blue/Tournament",
+          "par": 72,
+          "totalYards": 6729,
+          "yardages": [
+            352,
+            475,
+            152,
+            560,
+            386,
+            412,
+            186,
+            442,
+            355,
+            568,
+            380,
+            558,
+            156,
+            380,
+            367,
+            170,
+            372,
+            458
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.1,
+              "slope": 126
+            }
+          }
+        },
+        {
+          "id": "white-club",
+          "name": "White/Club",
+          "par": 72,
+          "totalYards": 6182,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 70.8,
+              "slope": 125
+            }
+          }
+        },
+        {
+          "id": "red-forward",
+          "name": "Red/Forward",
+          "par": 72,
+          "totalYards": 5265,
+          "yardages": [
+            280,
+            381,
+            140,
+            432,
+            298,
+            312,
+            120,
+            334,
+            337,
+            411,
+            309,
+            399,
+            117,
+            331,
+            300,
+            151,
+            293,
+            320
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.4,
+              "slope": 122
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/5837164c-de4a-401f-a648-85b9c9607840",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "lakeside-golf-course-grand-junction",
       "name": "Lakeside Golf Course",
       "city": "Grand Junction",
@@ -29360,6 +29593,124 @@
         "notes": [
           "White: listed as 5249 yards; total taken from the hole yardages (5206).",
           "Gray: listed as 4503 yards; total taken from the hole yardages (4434).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "panorama-west-golf-course",
+      "name": "Panorama West Golf Course",
+      "city": "Panora",
+      "state": "IA",
+      "region": "midwest",
+      "access": "semi-private",
+      "location": {
+        "lat": 41.7075464,
+        "lng": -94.4113193
+      },
+      "website": "https://www.lakepanoramanational.com/panorama-west-golf-course/",
+      "architect": "Richard Watson",
+      "yearOpened": 1971,
+      "description": "Semi-private 9-hole course in Panora, par 27, playing up to 1,378 yards (play it twice for 18), designed by Richard Watson, dating to 1971.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 4
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 2
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 8
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 6
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 1
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 27,
+          "totalYards": 1378,
+          "yardages": [
+            140,
+            170,
+            177,
+            150,
+            139,
+            120,
+            144,
+            126,
+            212
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 27,
+          "totalYards": 1237,
+          "yardages": [
+            130,
+            155,
+            155,
+            134,
+            124,
+            109,
+            132,
+            110,
+            188
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/26cf61eb-c24e-4d40-8427-5f398d814312",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Source lists 10 hole entries; only the first 9 have data and were used.",
+          "Blue: listed as 1381 yards; total taken from the hole yardages (1378).",
+          "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }

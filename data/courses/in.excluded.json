@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08",
+  "generated": "2026-12-22",
   "state": "IN",
   "excluded": [
     {
@@ -236,224 +236,224 @@
       "name": "Arlington Park Golf Course",
       "city": "Fort Wayne",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 31"
     },
     {
       "ogapiId": "e829a4a1-90c8-45ef-9763-02ea56ab57e3",
       "name": "Clifty Creek Golf Course",
       "city": "Hope",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "bb454e8f-e98b-4aa9-be1e-52d4339b5c44",
       "name": "Dakota Landing Golf Course",
       "city": "Indianapolis",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 35"
     },
     {
       "ogapiId": "729b679f-adab-4220-84a3-2952f6f17f4d",
       "name": "Westwood Golf Course",
       "city": "Scottsburg",
       "holes": 9,
-      "reason": "implausible total par 42"
-    },
-    {
-      "ogapiId": "3467c0ee-57f7-4c81-81f1-f3c8a10e66d3",
-      "name": "Crooked Lake Golf Club",
-      "city": "Columbia City",
-      "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 35"
     },
     {
       "ogapiId": "e8d00252-3fa0-4e8f-b81e-9f43a9083d64",
       "name": "Seymour Golf Course",
       "city": "Seymour",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 35"
+    },
+    {
+      "ogapiId": "3467c0ee-57f7-4c81-81f1-f3c8a10e66d3",
+      "name": "Crooked Lake Golf Club",
+      "city": "Columbia City",
+      "holes": 9,
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
     },
     {
       "ogapiId": "1f0e9fed-0074-47c2-96be-cb40c80ea791",
       "name": "Hickory Bend Golf Course",
       "city": "Zionsville",
       "holes": 9,
-      "reason": "implausible total par 44"
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 36"
     },
     {
       "ogapiId": "d3cb5e57-08d0-4cf5-b4d7-fb856b94c8fc",
       "name": "Valle Vista Golf Course",
       "city": "Greenwood",
       "holes": 18,
-      "reason": "implausible total par 77"
+      "reason": "implausible total par 77; hole pars add to 77 but the card lists par 70"
     },
     {
       "ogapiId": "3b980bc9-068e-440f-8bec-94e8efc002ed",
       "name": "South Gleason Park Course",
       "city": "Gary",
       "holes": 18,
-      "reason": "implausible total par 78"
+      "reason": "implausible total par 78; hole pars add to 78 but the card lists par 71"
     },
     {
       "ogapiId": "978e2173-4d94-44f4-a80f-8a0d94ddf48f",
       "name": "Greenfield Country Club",
       "city": "Greenfield",
       "holes": 18,
-      "reason": "implausible total par 79"
+      "reason": "implausible total par 79; hole pars add to 79 but the card lists par 72"
     },
     {
       "ogapiId": "54c16746-2e29-47ce-a885-edda7f98f6fc",
       "name": "Hawks Tail Of Greenfield",
       "city": "Greenfield",
       "holes": 18,
-      "reason": "implausible total par 79"
+      "reason": "implausible total par 79; hole pars add to 79 but the card lists par 72"
     },
     {
       "ogapiId": "6a1e88d1-3a86-4b89-8721-5052ab002c31",
       "name": "Chesapeake Run Golf Club",
       "city": "North Judson",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "5995b5ed-4076-4333-8f58-ce28fbe0924e",
       "name": "Fall Creek Golf Club",
       "city": "Pendleton",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "63844dc0-9d64-4742-a548-4dabfd2b9a7a",
       "name": "Whispering Pines Golf Course",
       "city": "Fish Lake",
       "holes": 18,
-      "reason": "implausible total par 80"
-    },
-    {
-      "ogapiId": "21fe7053-53c0-49c0-b53d-03ed95e178dc",
-      "name": "Elks Country Club",
-      "city": "Kendallville",
-      "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "30f65622-f945-43d9-9170-e080b85bc3f6",
       "name": "Grandview Golf Course",
       "city": "Anderson",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 70"
+    },
+    {
+      "ogapiId": "21fe7053-53c0-49c0-b53d-03ed95e178dc",
+      "name": "Elks Country Club",
+      "city": "Kendallville",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "3fb00602-3d3d-42aa-8a75-a3c749aad3ad",
       "name": "Hoosier Links Golf Club",
       "city": "Milan",
       "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "26a6397a-ceb3-4b8d-933b-e0fa94d10e45",
-      "name": "Blackford Golf Club",
-      "city": "Hartford City",
-      "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "39aa2791-400d-4173-b111-7c007afc8179",
       "name": "Meadowbrook Golf Course",
       "city": "Anderson",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
+    },
+    {
+      "ogapiId": "26a6397a-ceb3-4b8d-933b-e0fa94d10e45",
+      "name": "Blackford Golf Club",
+      "city": "Hartford City",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "5758e88f-d43a-4587-b494-aba242dd34fa",
       "name": "Elk Run Golf Club",
       "city": "Jeffersonville",
       "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "2dc20a8c-3b5e-4c58-9bb9-e4aab9cdebf0",
-      "name": "Clover Meadows Golf Course",
-      "city": "Cloverdale",
-      "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "10532e05-bbd7-4b9c-a6e6-d4cb7a704b59",
       "name": "Windy Hill Country Club",
       "city": "Greencastle",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 71"
+    },
+    {
+      "ogapiId": "2dc20a8c-3b5e-4c58-9bb9-e4aab9cdebf0",
+      "name": "Clover Meadows Golf Course",
+      "city": "Cloverdale",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "c60289d1-8305-41f3-b545-da8c91b5359c",
       "name": "Hidden Valley Golf Course",
       "city": "Metz",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 71"
     },
     {
       "ogapiId": "9365e1f0-233a-4484-a557-4ce967868a2e",
       "name": "Prestwick Country Club",
       "city": "Avon",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "69bc6f24-5db7-4e2f-a110-980784256ce6",
       "name": "Tameka Woods Golf Course",
       "city": "Samaria",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "d448b8a0-84a3-44a8-9577-bef0afe68fe1",
       "name": "The Ravines Golf Course",
       "city": "West Lafayette",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "544a333d-d55c-4fa4-9d31-08c07fc3b12c",
       "name": "Tri-County Golf Club",
       "city": "Sulphur Springs",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "dfd21ea9-4cdb-47c5-9b78-4a15f8dd2480",
       "name": "Victoria National Golf Club",
       "city": "Lamar",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "aafb5919-5d89-47be-9d32-cdae4b8b9897",
       "name": "Logansport Country Club",
       "city": "Anoka",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 71"
     },
     {
       "ogapiId": "2d5ef4dc-23bb-4709-8653-26888dfa310c",
       "name": "Winding Branch Golf Course",
       "city": "Pershing",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "38a85e74-880c-46db-b374-5e1f23cad12d",
       "name": "Heron Creek Golf Club",
       "city": "Lagrange",
       "holes": 18,
-      "reason": "implausible total par 87"
+      "reason": "implausible total par 87; hole pars add to 87 but the card lists par 71"
     },
     {
       "ogapiId": "60bbcf2f-6cde-4a17-8303-6d5bf6fb5275",
       "name": "Crawfordsville Golf Course",
       "city": "Crawfordsville",
       "holes": 18,
-      "reason": "implausible total par 88"
+      "reason": "implausible total par 88; hole pars add to 88 but the card lists par 72"
     },
     {
       "ogapiId": "54e7c157-244d-427b-b9d9-e10e49da3f6b",
@@ -526,18 +526,18 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
-      "ogapiId": "bd6bbb63-d1e5-4726-bd17-e7c08edf6a46",
-      "name": "Mad Anthony III's Short Course",
-      "city": "Fort Wayne",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
       "ogapiId": "dac39c4d-daf0-4d07-800c-b54fa6fd71e1",
       "name": "River Glen Country Club",
       "city": "Fishers",
       "holes": 18,
       "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "bd6bbb63-d1e5-4726-bd17-e7c08edf6a46",
+      "name": "Mad Anthony III's Short Course",
+      "city": "Fort Wayne",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 54 but the card lists par 27"
     },
     {
       "ogapiId": "cbcd6d5c-b43c-40ae-b0a2-f78d370a00f8",
@@ -552,27 +552,6 @@
       "city": "Notre Dame",
       "holes": 18,
       "reason": "unknown access type \"Public/University\""
-    },
-    {
-      "ogapiId": "2e3ba955-1951-4d9c-8065-32c352f36b59",
-      "name": "Brickyard Crossing Golf Course",
-      "city": "Indianapolis",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Public\""
-    },
-    {
-      "ogapiId": "a083d501-c7db-4ed5-96a7-510a3a0517e1",
-      "name": "Holliday Farms",
-      "city": "Zionsville",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
-    },
-    {
-      "ogapiId": "9795eda1-c80a-4992-b21b-7c6f39872d9e",
-      "name": "Pete Dye Course",
-      "city": "West Baden Springs",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
     }
   ]
 }

@@ -503,140 +503,140 @@
       "name": "Fairbury Country Club",
       "city": "Fairbury",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "730a8a05-2bc2-4ad4-accd-a8d4a7cdb8a9",
       "name": "Rolling Green Golf Course Country Club",
       "city": "Morrill",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 36"
     },
     {
       "ogapiId": "be1931a8-e3a1-4745-a9ff-9ca5bf243cbb",
       "name": "Spring Lake Golf Course",
       "city": "Omaha",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 33"
     },
     {
       "ogapiId": "1ba405b5-e676-4528-a66a-a17b970a4a1a",
       "name": "Fairways At Lincoln",
       "city": "Lincoln",
       "holes": 9,
-      "reason": "implausible total par 41"
-    },
-    {
-      "ogapiId": "89194a58-dec1-4509-949e-e869ea3dceb0",
-      "name": "Chappell Golf Course",
-      "city": "Chappell",
-      "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "3cc44a93-6170-4f4a-a3d6-266e72a58382",
       "name": "Franklin Golf Club",
       "city": "NE 68939",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 35"
     },
     {
-      "ogapiId": "b9ac4d3f-ad9b-4628-89ed-2b29cbd6bc0f",
-      "name": "Benkelman Golf Course",
-      "city": "Benkelman",
+      "ogapiId": "89194a58-dec1-4509-949e-e869ea3dceb0",
+      "name": "Chappell Golf Course",
+      "city": "Chappell",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 36"
     },
     {
       "ogapiId": "cbfa466e-7c57-41a2-9481-64879d2fade0",
       "name": "Wymore Country Club",
       "city": "Wymore",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 35"
+    },
+    {
+      "ogapiId": "b9ac4d3f-ad9b-4628-89ed-2b29cbd6bc0f",
+      "name": "Benkelman Golf Course",
+      "city": "Benkelman",
+      "holes": 9,
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
     },
     {
       "ogapiId": "3b196cae-6638-438e-8c64-0c7ed3b6bde5",
       "name": "Fremont Golf Club",
       "city": "Fremont",
       "holes": 18,
-      "reason": "implausible total par 78"
+      "reason": "implausible total par 78; hole pars add to 78 but the card lists par 71"
     },
     {
       "ogapiId": "397f866f-dc3b-4714-bd97-4eb7df6b8ad9",
       "name": "Driving Range",
       "city": "Omaha",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 68"
     },
     {
       "ogapiId": "c620d20d-164f-4a9f-a626-f0cf3d762ea3",
       "name": "Pacific Springs Golf Course",
       "city": "Omaha",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 70"
     },
     {
       "ogapiId": "7d000316-8873-4c4d-9b30-5e746842ee7c",
       "name": "Prairie Hills Golf Course",
       "city": "Pleasanton",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 71"
     },
     {
       "ogapiId": "db4da107-4443-42d2-bba0-7efa117e2fa8",
       "name": "Covington Links Golf Course",
       "city": "South Sioux City",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
       "ogapiId": "193b09c2-055e-4500-ac3c-43c791de8759",
       "name": "Cozad Country Club",
       "city": "Cozad",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
       "ogapiId": "749bd0ef-6ecd-44af-88f1-abcd08566522",
       "name": "Cross Creek Golf Links",
       "city": "Cambridge",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "d8963855-a0b3-429c-a70b-ed06beef2f22",
       "name": "River Wilds Golf Club",
       "city": "Blair",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "2871fd31-d810-4ab2-8c02-3b36ce4ba198",
       "name": "The Golf Club at Table Creek",
       "city": "Nebraska City",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 71"
     },
     {
       "ogapiId": "11bb5b70-8c5b-4db3-96c9-234ac222556f",
       "name": "Valley View Golf Course",
       "city": "Fremont",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 71"
     },
     {
       "ogapiId": "2b0d9abc-dd8d-4501-8c68-a5056ea56d84",
       "name": "Beatrice Country Club",
       "city": "Beatrice",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "545887da-fd5c-46f3-b3ea-3d9a6fb8283b",
       "name": "Four Winds Golf Course",
       "city": "Kimball",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "5e809847-432e-4210-8180-0b5c6cfbcee4",
@@ -664,7 +664,7 @@
       "name": "Overton Golf Club",
       "city": "Overton",
       "holes": 9,
-      "reason": "stroke index is not 9 distinct values in 1–18"
+      "reason": "stroke index is not 9 distinct values in 1–18; hole pars add to 38 but the card lists par 35"
     },
     {
       "ogapiId": "e0c436c8-027b-4475-94be-7e7b2be5f2fb",
@@ -677,13 +677,6 @@
       "ogapiId": "31425604-5706-4343-a0d2-263ce54312ed",
       "name": "Miracle Hill Driving Range",
       "city": "Omaha",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
-      "ogapiId": "63917d32-d45f-4e0e-8f2a-fa1ea9d6be19",
-      "name": "NuMark Golf Course",
-      "city": "Lincoln",
       "holes": 18,
       "reason": "stroke index is not exactly 1–18"
     },
@@ -702,6 +695,13 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
+      "ogapiId": "63917d32-d45f-4e0e-8f2a-fa1ea9d6be19",
+      "name": "NuMark Golf Course",
+      "city": "Lincoln",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 72 but the card lists par 36"
+    },
+    {
       "ogapiId": "1107123a-1ed8-4f99-8716-56715cb250a3",
       "name": "Willow Lakes Golf Course",
       "city": "Bellevue",
@@ -714,13 +714,6 @@
       "city": "Ponca",
       "holes": 9,
       "reason": "unknown access type \"parkland\""
-    },
-    {
-      "ogapiId": "a84d21ab-b17d-421f-a53d-d0c02f1d3ac0",
-      "name": "The Prairie Club Dunes Course",
-      "city": "Valentine",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
     }
   ]
 }

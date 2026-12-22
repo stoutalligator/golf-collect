@@ -1,6 +1,6 @@
 {
   "_attribution": "© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution",
-  "generated": "2026-12-01",
+  "generated": "2026-12-22",
   "state": "PA",
   "courses": [
     {
@@ -15228,6 +15228,511 @@
           "White: listed as 6225 yards; total taken from the hole yardages (6230).",
           "Green: listed as 6002 yards; total taken from the hole yardages (5886).",
           "Gold: listed as 5588 yards; total taken from the hole yardages (5544).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "chestnut-ridge-golf-resort-conference-center",
+      "name": "Chestnut Ridge Golf Resort Conference Center",
+      "city": "Blairsville",
+      "state": "PA",
+      "region": "mid-atlantic",
+      "access": "semi-private",
+      "location": {
+        "lat": 40.4352868292,
+        "lng": -79.2265534401
+      },
+      "website": "http://www.chestnutridgeresort.com",
+      "architect": "James G. Harrison, ASGCA/Ferdinand Garbin, ASGCA",
+      "yearOpened": 1964,
+      "description": "Semi-private 18-hole course in Blairsville, par 71, playing up to 6,242 yards, designed by James G. Harrison, ASGCA/Ferdinand Garbin, ASGCA, dating to 1964.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 4
+        },
+        {
+          "number": 16,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 10
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 71,
+          "totalYards": 6242,
+          "yardages": [
+            505,
+            334,
+            149,
+            418,
+            389,
+            344,
+            356,
+            456,
+            187,
+            389,
+            347,
+            158,
+            358,
+            539,
+            220,
+            513,
+            170,
+            410
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.2,
+              "slope": 127
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 71,
+          "totalYards": 5929,
+          "yardages": [
+            478,
+            329,
+            135,
+            410,
+            304,
+            338,
+            350,
+            451,
+            181,
+            365,
+            339,
+            144,
+            352,
+            531,
+            187,
+            487,
+            161,
+            387
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.3,
+              "slope": 126
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 71,
+          "totalYards": 5637,
+          "yardages": [
+            462,
+            318,
+            112,
+            401,
+            292,
+            333,
+            341,
+            430,
+            173,
+            335,
+            329,
+            133,
+            348,
+            507,
+            160,
+            472,
+            131,
+            360
+          ],
+          "ratings": {
+            "men": {
+              "rating": 67.5,
+              "slope": 122
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 71,
+          "totalYards": 5080,
+          "yardages": [
+            401,
+            307,
+            97,
+            325,
+            280,
+            323,
+            283,
+            351,
+            166,
+            327,
+            289,
+            120,
+            345,
+            483,
+            133,
+            400,
+            102,
+            348
+          ],
+          "ratings": {
+            "women": {
+              "rating": 69.7,
+              "slope": 119
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/d411c6bd-4899-4478-b532-f0c1eb00e7f3",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Gold: listed as 5737 yards; total taken from the hole yardages (5637).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "chestnut-ridge-golf-resort-conference-center-toms-run-course",
+      "name": "Chestnut Ridge Golf Resort Conference Center (Toms Run Course)",
+      "city": "Blairsville",
+      "state": "PA",
+      "region": "mid-atlantic",
+      "access": "semi-private",
+      "location": {
+        "lat": 40.4409538885,
+        "lng": -79.2144298553
+      },
+      "website": "http://www.chestnutridgeresort.com",
+      "architect": "James G. Harrison, ASGCA/Ferdinand Garbin, ASGCA",
+      "yearOpened": 1994,
+      "description": "Semi-private 18-hole course in Blairsville, par 72, playing up to 6,812 yards, designed by James G. Harrison, ASGCA/Ferdinand Garbin, ASGCA, dating to 1994.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 6
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 12
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6812,
+          "yardages": [
+            427,
+            152,
+            359,
+            492,
+            326,
+            408,
+            367,
+            182,
+            619,
+            402,
+            232,
+            314,
+            554,
+            439,
+            469,
+            178,
+            371,
+            521
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73,
+              "slope": 135
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6293,
+          "yardages": [
+            407,
+            140,
+            314,
+            442,
+            305,
+            379,
+            351,
+            167,
+            558,
+            382,
+            201,
+            293,
+            525,
+            415,
+            436,
+            160,
+            330,
+            488
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.8,
+              "slope": 128
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 5913,
+          "yardages": [
+            363,
+            128,
+            310,
+            413,
+            279,
+            374,
+            344,
+            138,
+            528,
+            362,
+            190,
+            245,
+            513,
+            385,
+            409,
+            154,
+            308,
+            470
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.3,
+              "slope": 127
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5363,
+          "yardages": [
+            300,
+            103,
+            305,
+            389,
+            255,
+            342,
+            335,
+            125,
+            459,
+            345,
+            149,
+            275,
+            454,
+            346,
+            369,
+            133,
+            251,
+            428
+          ],
+          "ratings": {
+            "women": {
+              "rating": 71,
+              "slope": 126
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/0afea522-dab6-4aa9-b05a-8a909026e3b5",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -73253,6 +73758,819 @@
       }
     },
     {
+      "id": "penn-national-golf-club-inn-founders-course",
+      "name": "Penn National Golf Club Inn (Founders Course)",
+      "city": "Fayetteville",
+      "state": "PA",
+      "region": "mid-atlantic",
+      "access": "semi-private",
+      "location": {
+        "lat": 39.8667970906,
+        "lng": -77.5540351868
+      },
+      "website": "http://www.penngolf.com",
+      "yearOpened": 1968,
+      "description": "Semi-private 18-hole course in Fayetteville, par 72, playing up to 6,465 yards, dating to 1968.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "handicap": 14
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 8
+        }
+      ],
+      "tees": [
+        {
+          "id": "dark-green",
+          "name": "Dark Green",
+          "par": 72,
+          "totalYards": 6465,
+          "yardages": [
+            332,
+            518,
+            163,
+            344,
+            405,
+            357,
+            548,
+            402,
+            174,
+            505,
+            376,
+            385,
+            143,
+            513,
+            354,
+            419,
+            146,
+            381
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71,
+              "slope": 131
+            }
+          }
+        },
+        {
+          "id": "grey",
+          "name": "Grey",
+          "par": 72,
+          "totalYards": 5802,
+          "yardages": [
+            314,
+            506,
+            136,
+            296,
+            329,
+            341,
+            498,
+            369,
+            148,
+            435,
+            342,
+            337,
+            128,
+            458,
+            337,
+            343,
+            119,
+            366
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.2,
+              "slope": 124
+            },
+            "women": {
+              "rating": 73.5,
+              "slope": 126
+            }
+          }
+        },
+        {
+          "id": "light-green",
+          "name": "Light Green",
+          "par": 72,
+          "totalYards": 5352,
+          "yardages": [
+            311,
+            418,
+            118,
+            282,
+            326,
+            289,
+            488,
+            295,
+            128,
+            425,
+            331,
+            325,
+            117,
+            450,
+            285,
+            339,
+            110,
+            315
+          ],
+          "ratings": {
+            "men": {
+              "rating": 66.1,
+              "slope": 120
+            },
+            "women": {
+              "rating": 71.1,
+              "slope": 120
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 3102,
+          "yardages": [
+            178,
+            251,
+            71,
+            165,
+            171,
+            157,
+            316,
+            185,
+            72,
+            281,
+            174,
+            150,
+            67,
+            266,
+            160,
+            192,
+            62,
+            184
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.8,
+              "slope": 137
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/403193d9-3340-4340-9c9d-aaa65a189f28",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: listed as 6972 yards; total taken from the hole yardages (3102).",
+          "Grey: listed as 5791 yards; total taken from the hole yardages (5802).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "penn-national-golf-club-inn-iron-forge-course",
+      "name": "Penn National Golf Club Inn (Iron Forge Course)",
+      "city": "Fayetteville",
+      "state": "PA",
+      "region": "mid-atlantic",
+      "access": "semi-private",
+      "location": {
+        "lat": 39.8550697676,
+        "lng": -77.5512886047
+      },
+      "website": "http://www.penngolf.com",
+      "yearOpened": 1997,
+      "description": "Semi-private 18-hole course in Fayetteville, par 72, playing up to 7,009 yards, dating to 1997.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 13
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 17
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 11,
+          "par": 5,
+          "handicap": 16
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 2
+        },
+        {
+          "number": 17,
+          "par": 5,
+          "handicap": 10
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 8
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 72,
+          "totalYards": 7009,
+          "yardages": [
+            527,
+            458,
+            216,
+            419,
+            384,
+            187,
+            541,
+            415,
+            405,
+            422,
+            539,
+            334,
+            183,
+            365,
+            404,
+            198,
+            603,
+            409
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.5,
+              "slope": 133
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6300,
+          "yardages": [
+            505,
+            429,
+            194,
+            387,
+            318,
+            144,
+            505,
+            376,
+            360,
+            374,
+            480,
+            286,
+            169,
+            327,
+            347,
+            182,
+            555,
+            362
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.3,
+              "slope": 128
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 6001,
+          "yardages": [
+            489,
+            408,
+            181,
+            357,
+            301,
+            140,
+            497,
+            341,
+            332,
+            351,
+            476,
+            275,
+            156,
+            318,
+            330,
+            168,
+            541,
+            340
+          ],
+          "ratings": {
+            "women": {
+              "rating": 73.9,
+              "slope": 131
+            },
+            "men": {
+              "rating": 68.8,
+              "slope": 124
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5246,
+          "yardages": [
+            441,
+            363,
+            149,
+            347,
+            267,
+            97,
+            435,
+            299,
+            310,
+            315,
+            422,
+            222,
+            140,
+            287,
+            278,
+            108,
+            475,
+            291
+          ],
+          "ratings": {
+            "men": {
+              "rating": 65.3,
+              "slope": 117
+            },
+            "women": {
+              "rating": 69.9,
+              "slope": 121
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 3064,
+          "yardages": [
+            274,
+            192,
+            78,
+            180,
+            150,
+            56,
+            275,
+            165,
+            167,
+            188,
+            279,
+            155,
+            68,
+            153,
+            174,
+            77,
+            272,
+            161
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.6,
+              "slope": 130
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/1e037cb0-7d86-4185-96d2-2e895ad3e4db",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: listed as 6602 yards; total taken from the hole yardages (3064).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "penn-national-golf-course",
+      "name": "Penn National Golf Course",
+      "city": "Mont Alto",
+      "state": "PA",
+      "region": "mid-atlantic",
+      "access": "semi-private",
+      "location": {
+        "lat": 39.8536632,
+        "lng": -77.5439924
+      },
+      "architect": "Ed Ault, Bill Love",
+      "description": "Semi-private 18-hole course in Mont Alto, par 72, playing up to 6,465 yards, designed by Ed Ault, Bill Love.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "handicap": 14
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 8
+        }
+      ],
+      "tees": [
+        {
+          "id": "dark-green",
+          "name": "Dark Green",
+          "par": 72,
+          "totalYards": 6465,
+          "yardages": [
+            332,
+            518,
+            163,
+            344,
+            405,
+            357,
+            548,
+            402,
+            174,
+            505,
+            376,
+            385,
+            143,
+            513,
+            354,
+            419,
+            146,
+            381
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71,
+              "slope": 131
+            }
+          }
+        },
+        {
+          "id": "grey",
+          "name": "Grey",
+          "par": 72,
+          "totalYards": 5802,
+          "yardages": [
+            314,
+            506,
+            136,
+            296,
+            329,
+            341,
+            498,
+            369,
+            148,
+            435,
+            342,
+            337,
+            128,
+            458,
+            337,
+            343,
+            119,
+            366
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.2,
+              "slope": 124
+            },
+            "women": {
+              "rating": 73.5,
+              "slope": 126
+            }
+          }
+        },
+        {
+          "id": "light-green",
+          "name": "Light Green",
+          "par": 72,
+          "totalYards": 5352,
+          "yardages": [
+            311,
+            418,
+            118,
+            282,
+            326,
+            289,
+            488,
+            295,
+            128,
+            425,
+            331,
+            325,
+            117,
+            450,
+            285,
+            339,
+            110,
+            315
+          ],
+          "ratings": {
+            "men": {
+              "rating": 66.1,
+              "slope": 120
+            },
+            "women": {
+              "rating": 71.1,
+              "slope": 120
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 3102,
+          "yardages": [
+            178,
+            251,
+            71,
+            165,
+            171,
+            157,
+            316,
+            185,
+            72,
+            281,
+            174,
+            150,
+            67,
+            266,
+            160,
+            192,
+            62,
+            184
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.8,
+              "slope": 137
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/6681e6d8-7119-48f2-9b1d-c0ac0f6d95c3",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: listed as 6972 yards; total taken from the hole yardages (3102).",
+          "Grey: listed as 5791 yards; total taken from the hole yardages (5802).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "penn-oaks-country-club",
       "name": "Penn Oaks Country Club",
       "city": "West Chester",
@@ -75576,6 +76894,371 @@
         "notes": [
           "I: listed as 2617 yards; total taken from the hole yardages (2662).",
           "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "philadelphia-cricket-club-wissahickon-golf-course",
+      "name": "Philadelphia Cricket Club (Wissahickon Golf Course)",
+      "city": "Flourtown",
+      "state": "PA",
+      "region": "mid-atlantic",
+      "access": "private",
+      "location": {
+        "lat": 40.1082756745,
+        "lng": -75.2233559815
+      },
+      "website": "http://www.philacricket.com",
+      "yearOpened": 2002,
+      "description": "Private 18-hole course in Flourtown, par 70, playing up to 7,131 yards, dating to 2002.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 15
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 10,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 12,
+          "par": 5,
+          "handicap": 16
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 4
+        }
+      ],
+      "tees": [
+        {
+          "id": "i",
+          "name": "I",
+          "par": 70,
+          "totalYards": 7131,
+          "yardages": [
+            424,
+            423,
+            122,
+            517,
+            215,
+            498,
+            553,
+            377,
+            373,
+            172,
+            427,
+            546,
+            447,
+            435,
+            240,
+            426,
+            449,
+            487
+          ],
+          "ratings": {
+            "men": {
+              "rating": 74.8,
+              "slope": 140
+            }
+          }
+        },
+        {
+          "id": "i-ii",
+          "name": "I/II",
+          "par": 70,
+          "totalYards": 6919,
+          "yardages": [
+            424,
+            423,
+            122,
+            487,
+            197,
+            475,
+            553,
+            357,
+            373,
+            172,
+            427,
+            546,
+            409,
+            411,
+            217,
+            408,
+            449,
+            469
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.8,
+              "slope": 135
+            }
+          }
+        },
+        {
+          "id": "ii",
+          "name": "II",
+          "par": 70,
+          "totalYards": 6690,
+          "yardages": [
+            395,
+            396,
+            115,
+            487,
+            197,
+            475,
+            514,
+            357,
+            350,
+            147,
+            386,
+            538,
+            409,
+            411,
+            217,
+            408,
+            419,
+            469
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.8,
+              "slope": 134
+            }
+          }
+        },
+        {
+          "id": "ii-iii",
+          "name": "II/III",
+          "par": 70,
+          "totalYards": 6428,
+          "yardages": [
+            395,
+            396,
+            115,
+            464,
+            160,
+            432,
+            514,
+            335,
+            350,
+            147,
+            386,
+            538,
+            393,
+            369,
+            181,
+            388,
+            419,
+            446
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.5,
+              "slope": 131
+            }
+          }
+        },
+        {
+          "id": "iii",
+          "name": "III",
+          "par": 70,
+          "totalYards": 6190,
+          "yardages": [
+            388,
+            368,
+            107,
+            464,
+            160,
+            432,
+            492,
+            335,
+            336,
+            120,
+            338,
+            491,
+            393,
+            369,
+            181,
+            388,
+            382,
+            446
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.4,
+              "slope": 130
+            },
+            "women": {
+              "rating": 76.5,
+              "slope": 140
+            }
+          }
+        },
+        {
+          "id": "iii-iv",
+          "name": "III/IV",
+          "par": 70,
+          "totalYards": 5797,
+          "yardages": [
+            388,
+            368,
+            107,
+            410,
+            134,
+            391,
+            492,
+            301,
+            336,
+            120,
+            338,
+            491,
+            341,
+            287,
+            153,
+            341,
+            382,
+            417
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.3,
+              "slope": 129
+            },
+            "women": {
+              "rating": 74.1,
+              "slope": 135
+            }
+          }
+        },
+        {
+          "id": "iv",
+          "name": "IV",
+          "par": 74,
+          "totalYards": 5509,
+          "yardages": [
+            368,
+            325,
+            97,
+            410,
+            134,
+            391,
+            440,
+            301,
+            297,
+            114,
+            324,
+            421,
+            341,
+            287,
+            153,
+            341,
+            348,
+            417
+          ],
+          "ratings": {
+            "women": {
+              "rating": 72.3,
+              "slope": 132
+            },
+            "men": {
+              "rating": 67,
+              "slope": 129
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/6e73ea0e-5c1d-4301-b7e1-d0991ff4bcb4",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "I: listed as 7119 yards; total taken from the hole yardages (7131).",
+          "I/II: listed as 6906 yards; total taken from the hole yardages (6919).",
+          "II: listed as 6680 yards; total taken from the hole yardages (6690).",
+          "II/III: listed as 6373 yards; total taken from the hole yardages (6428).",
+          "III: listed as 6178 yards; total taken from the hole yardages (6190).",
+          "III/IV: listed as 5692 yards; total taken from the hole yardages (5797).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -81249,6 +82932,327 @@
           "White: listed as 5726 yards; total taken from the hole yardages (5920).",
           "Gold: listed as 5223 yards; total taken from the hole yardages (5153).",
           "Red: listed as 4871 yards; total taken from the hole yardages (4695).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "reading-country-club",
+      "name": "Reading Country Club",
+      "city": "Reading",
+      "state": "PA",
+      "region": "mid-atlantic",
+      "access": "municipal",
+      "location": {
+        "lat": 40.3041295693,
+        "lng": -75.8496024688
+      },
+      "website": "https://readingcountryclub.com/",
+      "architect": "Alexander Findlay",
+      "yearOpened": 1923,
+      "description": "Municipal 18-hole course in Reading, par 70, playing up to 6,162 yards, designed by Alexander Findlay, dating to 1923.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 10,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "handicap": 14
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 8
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 17,
+          "par": 5,
+          "handicap": 12
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 16
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 70,
+          "totalYards": 6162,
+          "yardages": [
+            371,
+            386,
+            365,
+            203,
+            523,
+            159,
+            426,
+            183,
+            328,
+            169,
+            391,
+            360,
+            407,
+            510,
+            220,
+            304,
+            512,
+            345
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70,
+              "slope": 133
+            },
+            "women": {
+              "rating": 76.6,
+              "slope": 139
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 70,
+          "totalYards": 5762,
+          "yardages": [
+            360,
+            335,
+            345,
+            184,
+            515,
+            146,
+            405,
+            158,
+            287,
+            154,
+            380,
+            349,
+            367,
+            481,
+            178,
+            290,
+            495,
+            333
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.4,
+              "slope": 130
+            },
+            "women": {
+              "rating": 74.4,
+              "slope": 135
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 70,
+          "totalYards": 5117,
+          "yardages": [
+            345,
+            278,
+            329,
+            170,
+            440,
+            139,
+            353,
+            128,
+            262,
+            141,
+            330,
+            331,
+            315,
+            430,
+            162,
+            283,
+            400,
+            281
+          ],
+          "ratings": {
+            "men": {
+              "rating": 65.4,
+              "slope": 125
+            },
+            "women": {
+              "rating": 70.1,
+              "slope": 125
+            }
+          }
+        },
+        {
+          "id": "hybrid-1",
+          "name": "Hybrid 1",
+          "par": 70,
+          "totalYards": 4847,
+          "yardages": [
+            345,
+            278,
+            329,
+            170,
+            326,
+            139,
+            280,
+            100,
+            262,
+            141,
+            275,
+            331,
+            315,
+            430,
+            162,
+            283,
+            400,
+            281
+          ],
+          "ratings": {
+            "women": {
+              "rating": 68.7,
+              "slope": 122
+            },
+            "men": {
+              "rating": 64.4,
+              "slope": 123
+            }
+          }
+        },
+        {
+          "id": "hybrid-2",
+          "name": "Hybrid 2",
+          "par": 70,
+          "totalYards": 4564,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 63.6,
+              "slope": 122
+            },
+            "women": {
+              "rating": 67.5,
+              "slope": 119
+            }
+          }
+        },
+        {
+          "id": "silver",
+          "name": "Silver",
+          "par": 70,
+          "totalYards": 3974,
+          "yardages": [
+            288,
+            205,
+            240,
+            110,
+            326,
+            90,
+            280,
+            100,
+            185,
+            141,
+            275,
+            260,
+            245,
+            380,
+            90,
+            205,
+            349,
+            205
+          ],
+          "ratings": {
+            "men": {
+              "rating": 61.5,
+              "slope": 118
+            },
+            "women": {
+              "rating": 63,
+              "slope": 110
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/e07efd72-de6d-450e-bcdd-6d0b2f92da10",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -90407,6 +92411,257 @@
         ],
         "notes": [
           "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "scottish-heights-golf-club",
+      "name": "Scottish Heights Golf Club",
+      "city": "Brockport",
+      "state": "PA",
+      "region": "mid-atlantic",
+      "access": "semi-private",
+      "location": {
+        "lat": 41.2152790163,
+        "lng": -78.7450201053
+      },
+      "website": "http://www.scottishheights.com",
+      "yearOpened": 1995,
+      "description": "Semi-private 18-hole course in Brockport, par 71, playing up to 5,889 yards, dating to 1995.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 10,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 8
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 71,
+          "totalYards": 5889,
+          "yardages": [
+            341,
+            457,
+            560,
+            124,
+            349,
+            338,
+            499,
+            199,
+            284,
+            195,
+            331,
+            368,
+            165,
+            317,
+            291,
+            341,
+            249,
+            481
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.2,
+              "slope": 124
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 71,
+          "totalYards": 5554,
+          "yardages": [
+            314,
+            423,
+            524,
+            107,
+            335,
+            315,
+            479,
+            169,
+            256,
+            185,
+            318,
+            367,
+            153,
+            284,
+            285,
+            333,
+            235,
+            472
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.1,
+              "slope": 121
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 71,
+          "totalYards": 4312,
+          "yardages": [
+            258,
+            340,
+            453,
+            74,
+            257,
+            192,
+            310,
+            112,
+            200,
+            182,
+            288,
+            255,
+            114,
+            232,
+            229,
+            226,
+            202,
+            388
+          ],
+          "ratings": {
+            "men": {
+              "rating": 62.4,
+              "slope": 101
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 71,
+          "totalYards": 4224,
+          "yardages": [
+            258,
+            333,
+            453,
+            74,
+            257,
+            192,
+            310,
+            112,
+            200,
+            172,
+            224,
+            255,
+            114,
+            232,
+            229,
+            226,
+            202,
+            381
+          ],
+          "ratings": {
+            "women": {
+              "rating": 65.1,
+              "slope": 112
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/53a6fb28-6ac1-4c2d-b4ad-d26844df7868",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -105584,6 +107839,261 @@
       }
     },
     {
+      "id": "three-ponds-golf-club",
+      "name": "Three Ponds Golf Club",
+      "city": "Elysburg",
+      "state": "PA",
+      "region": "mid-atlantic",
+      "access": "semi-private",
+      "location": {
+        "lat": 40.8722717062,
+        "lng": -76.5182626247
+      },
+      "website": "http://knoebels.com/golf",
+      "yearOpened": 1967,
+      "description": "Semi-private 18-hole course in Elysburg, par 71, playing up to 6,034 yards, dating to 1967.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 17
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 10,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 11,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 10
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 6
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 71,
+          "totalYards": 6034,
+          "yardages": [
+            354,
+            387,
+            396,
+            272,
+            183,
+            196,
+            571,
+            492,
+            389,
+            161,
+            444,
+            314,
+            298,
+            381,
+            277,
+            370,
+            154,
+            395
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.1,
+              "slope": 127
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 71,
+          "totalYards": 5642,
+          "yardages": [
+            324,
+            361,
+            342,
+            263,
+            180,
+            167,
+            532,
+            482,
+            377,
+            138,
+            435,
+            300,
+            274,
+            367,
+            266,
+            339,
+            145,
+            350
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.1,
+              "slope": 121
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 71,
+          "totalYards": 5024,
+          "yardages": [
+            301,
+            311,
+            309,
+            251,
+            164,
+            129,
+            457,
+            445,
+            348,
+            129,
+            399,
+            254,
+            259,
+            301,
+            211,
+            320,
+            100,
+            336
+          ],
+          "ratings": {
+            "men": {
+              "rating": 67.3,
+              "slope": 117
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 71,
+          "totalYards": 4478,
+          "yardages": [
+            253,
+            256,
+            291,
+            207,
+            158,
+            118,
+            392,
+            383,
+            306,
+            111,
+            399,
+            254,
+            246,
+            267,
+            211,
+            258,
+            100,
+            268
+          ],
+          "ratings": {
+            "men": {
+              "rating": 66.8,
+              "slope": 114
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/5458ba7c-564a-46bc-a272-cfd12fd9dfc3",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: listed as 6247 yards; total taken from the hole yardages (6034).",
+          "White: listed as 5723 yards; total taken from the hole yardages (5642).",
+          "Gold: listed as 5422 yards; total taken from the hole yardages (5024).",
+          "Red: listed as 4744 yards; total taken from the hole yardages (4478).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "toftrees-resort",
       "name": "Toftrees Resort",
       "city": "State College",
@@ -119456,19 +121966,20 @@
       }
     },
     {
-      "id": "wissahickon",
-      "name": "Wissahickon",
-      "city": "Philadelphia",
+      "id": "woodloch-springs-country-club",
+      "name": "Woodloch Springs Country Club",
+      "city": "Hawley",
       "state": "PA",
       "region": "mid-atlantic",
-      "access": "private",
+      "access": "semi-private",
       "location": {
-        "lat": 40.110547,
-        "lng": -75.2291611
+        "lat": 41.4969841149,
+        "lng": -75.1047783334
       },
-      "website": "http://www.philacricket.com/",
-      "architect": "A. W. Tillinghast, Keith Foster, William S. Flynn, Kevin Hargrave, Robert Cupp Jr.",
-      "description": "Private 18-hole course in Philadelphia, par 70, playing up to 7,131 yards, designed by A. W. Tillinghast, Keith Foster, William S. Flynn, Kevin Hargrave, Robert Cupp Jr..",
+      "website": "http://woodloch.com",
+      "architect": "Rocky Roquemore",
+      "yearOpened": 1992,
+      "description": "Semi-private 18-hole course in Hawley, par 72, playing up to 6,579 yards, designed by Rocky Roquemore, dating to 1992.",
       "holes": [
         {
           "number": 1,
@@ -119478,17 +121989,289 @@
         {
           "number": 2,
           "par": 4,
-          "handicap": 9
+          "handicap": 11
         },
         {
           "number": 3,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 4,
           "par": 3,
           "handicap": 17
         },
         {
-          "number": 4,
+          "number": 5,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 6,
           "par": 4,
           "handicap": 7
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 6
+        }
+      ],
+      "tees": [
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 6579,
+          "yardages": [
+            400,
+            380,
+            558,
+            167,
+            316,
+            408,
+            499,
+            162,
+            396,
+            524,
+            354,
+            346,
+            357,
+            577,
+            160,
+            386,
+            154,
+            435
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72,
+              "slope": 139
+            }
+          }
+        },
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 72,
+          "totalYards": 6073,
+          "yardages": [
+            384,
+            346,
+            514,
+            149,
+            311,
+            386,
+            492,
+            150,
+            380,
+            483,
+            329,
+            322,
+            331,
+            507,
+            145,
+            348,
+            137,
+            359
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70,
+              "slope": 130
+            }
+          }
+        },
+        {
+          "id": "green",
+          "name": "Green",
+          "par": 72,
+          "totalYards": 5570,
+          "yardages": [
+            320,
+            336,
+            502,
+            143,
+            287,
+            374,
+            439,
+            126,
+            308,
+            439,
+            322,
+            314,
+            326,
+            501,
+            85,
+            341,
+            107,
+            300
+          ],
+          "ratings": {
+            "men": {
+              "rating": 66.9,
+              "slope": 125
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 4773,
+          "yardages": [
+            304,
+            298,
+            479,
+            131,
+            277,
+            332,
+            359,
+            116,
+            210,
+            414,
+            269,
+            239,
+            285,
+            424,
+            84,
+            245,
+            92,
+            215
+          ],
+          "ratings": {
+            "women": {
+              "rating": 68.2,
+              "slope": 124
+            },
+            "men": {
+              "rating": 63.3,
+              "slope": 110
+            }
+          }
+        },
+        {
+          "id": "pga-family-gold",
+          "name": "PGA Family-Gold",
+          "par": 73,
+          "totalYards": 3524,
+          "yardages": null,
+          "ratings": {}
+        },
+        {
+          "id": "pga-family-blue",
+          "name": "PGA Family-Blue",
+          "par": 73,
+          "totalYards": 2106,
+          "yardages": null,
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/3811802f-1071-4751-a361-ac5f6326f42a",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Green: listed as 5723 yards; total taken from the hole yardages (5570).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "woodstone-country-club",
+      "name": "Woodstone Country Club",
+      "city": "Danielsville",
+      "state": "PA",
+      "region": "mid-atlantic",
+      "access": "private",
+      "location": {
+        "lat": 40.7797190824,
+        "lng": -75.5059795383
+      },
+      "website": "http://www.woodstonegolf.com",
+      "yearOpened": 2000,
+      "description": "Private 18-hole course in Danielsville, par 72, playing up to 6,928 yards, dating to 2000.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 5
         },
         {
           "number": 5,
@@ -119498,305 +122281,228 @@
         {
           "number": 6,
           "par": 4,
-          "handicap": 1
-        },
-        {
-          "number": 7,
-          "par": 5,
           "handicap": 15
         },
         {
-          "number": 8,
+          "number": 7,
           "par": 4,
-          "handicap": 5
+          "handicap": 1
         },
         {
-          "number": 9,
-          "par": 4,
+          "number": 8,
+          "par": 3,
           "handicap": 11
         },
         {
+          "number": 9,
+          "par": 5,
+          "handicap": 17
+        },
+        {
           "number": 10,
-          "par": 3,
-          "handicap": 18
+          "par": 4,
+          "handicap": 4
         },
         {
           "number": 11,
           "par": 4,
-          "handicap": 6
+          "handicap": 10
         },
         {
           "number": 12,
-          "par": 5,
-          "handicap": 16
+          "par": 4,
+          "handicap": 6
         },
         {
           "number": 13,
-          "par": 4,
-          "handicap": 2
+          "par": 3,
+          "handicap": 18
         },
         {
           "number": 14,
-          "par": 4,
-          "handicap": 12
+          "par": 5,
+          "handicap": 2
         },
         {
           "number": 15,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 16,
           "par": 3,
           "handicap": 14
         },
         {
-          "number": 16,
-          "par": 4,
-          "handicap": 10
-        },
-        {
           "number": 17,
-          "par": 4,
-          "handicap": 8
+          "par": 5,
+          "handicap": 12
         },
         {
           "number": 18,
           "par": 4,
-          "handicap": 4
+          "handicap": 8
         }
       ],
       "tees": [
         {
-          "id": "i",
-          "name": "I",
-          "par": 70,
-          "totalYards": 7131,
+          "id": "ash",
+          "name": "Ash",
+          "par": 72,
+          "totalYards": 6928,
           "yardages": [
-            424,
-            423,
-            122,
-            517,
+            422,
+            398,
+            559,
+            396,
             215,
-            498,
-            553,
-            377,
-            373,
-            172,
-            427,
-            546,
-            447,
-            435,
-            240,
+            303,
+            431,
+            197,
+            483,
+            410,
+            414,
             426,
-            449,
-            487
+            180,
+            608,
+            330,
+            185,
+            541,
+            430
           ],
           "ratings": {
             "men": {
-              "rating": 74.8,
-              "slope": 140
+              "rating": 75.3,
+              "slope": 141
             }
           }
         },
         {
-          "id": "i-ii",
-          "name": "I/II",
-          "par": 70,
-          "totalYards": 6919,
+          "id": "oak",
+          "name": "Oak",
+          "par": 72,
+          "totalYards": 6366,
           "yardages": [
-            424,
-            423,
-            122,
-            487,
-            197,
-            475,
-            553,
-            357,
+            394,
+            352,
+            510,
+            371,
+            179,
+            290,
+            391,
+            186,
+            458,
+            392,
             373,
-            172,
-            427,
-            546,
-            409,
-            411,
-            217,
-            408,
-            449,
-            469
+            389,
+            149,
+            577,
+            288,
+            164,
+            503,
+            400
           ],
           "ratings": {
             "men": {
-              "rating": 73.8,
-              "slope": 135
+              "rating": 72.1,
+              "slope": 138
             }
           }
         },
         {
-          "id": "ii",
-          "name": "II",
-          "par": 70,
-          "totalYards": 6690,
+          "id": "maple",
+          "name": "Maple",
+          "par": 72,
+          "totalYards": 5855,
           "yardages": [
-            395,
-            396,
-            115,
-            487,
-            197,
-            475,
-            514,
-            357,
-            350,
-            147,
-            386,
-            538,
-            409,
-            411,
-            217,
-            408,
-            419,
-            469
-          ],
-          "ratings": {
-            "men": {
-              "rating": 72.8,
-              "slope": 134
-            }
-          }
-        },
-        {
-          "id": "ii-iii",
-          "name": "II/III",
-          "par": 70,
-          "totalYards": 6428,
-          "yardages": [
-            395,
-            396,
-            115,
-            464,
-            160,
-            432,
-            514,
-            335,
-            350,
-            147,
-            386,
-            538,
-            393,
-            369,
-            181,
-            388,
-            419,
-            446
-          ],
-          "ratings": {
-            "men": {
-              "rating": 71.5,
-              "slope": 131
-            }
-          }
-        },
-        {
-          "id": "iii",
-          "name": "III",
-          "par": 70,
-          "totalYards": 6190,
-          "yardages": [
-            388,
-            368,
-            107,
-            464,
-            160,
-            432,
-            492,
-            335,
-            336,
-            120,
-            338,
-            491,
-            393,
-            369,
-            181,
-            388,
-            382,
-            446
-          ],
-          "ratings": {
-            "men": {
-              "rating": 70.4,
-              "slope": 130
-            },
-            "women": {
-              "rating": 76.5,
-              "slope": 140
-            }
-          }
-        },
-        {
-          "id": "iii-iv",
-          "name": "III/IV",
-          "par": 74,
-          "totalYards": 5797,
-          "yardages": [
-            388,
-            368,
-            107,
-            410,
-            134,
-            391,
-            492,
-            301,
-            336,
-            120,
-            338,
-            491,
-            341,
-            287,
-            153,
-            341,
-            382,
-            417
-          ],
-          "ratings": {
-            "women": {
-              "rating": 74.1,
-              "slope": 135
-            },
-            "men": {
-              "rating": 68.3,
-              "slope": 129
-            }
-          }
-        },
-        {
-          "id": "iv",
-          "name": "IV",
-          "par": 70,
-          "totalYards": 5509,
-          "yardages": [
-            368,
-            325,
-            97,
-            410,
-            134,
-            391,
-            440,
-            301,
-            297,
-            114,
-            324,
-            421,
-            341,
-            287,
-            153,
-            341,
+            366,
+            320,
+            470,
             348,
-            417
+            162,
+            270,
+            365,
+            165,
+            437,
+            377,
+            356,
+            353,
+            121,
+            537,
+            257,
+            155,
+            452,
+            344
           ],
           "ratings": {
             "men": {
-              "rating": 67,
-              "slope": 129
+              "rating": 69.7,
+              "slope": 134
             },
             "women": {
-              "rating": 72.3,
-              "slope": 132
+              "rating": 75.3,
+              "slope": 135
             }
           }
+        },
+        {
+          "id": "pine",
+          "name": "Pine",
+          "par": 72,
+          "totalYards": 5212,
+          "yardages": [
+            300,
+            286,
+            455,
+            305,
+            119,
+            204,
+            342,
+            154,
+            413,
+            333,
+            302,
+            310,
+            110,
+            465,
+            251,
+            138,
+            408,
+            317
+          ],
+          "ratings": {
+            "women": {
+              "rating": 69.1,
+              "slope": 128
+            }
+          }
+        },
+        {
+          "id": "cedar",
+          "name": "Cedar",
+          "par": 36,
+          "totalYards": 4911,
+          "yardages": [
+            300,
+            286,
+            436,
+            280,
+            119,
+            204,
+            302,
+            109,
+            381,
+            298,
+            302,
+            310,
+            75,
+            465,
+            221,
+            138,
+            408,
+            277
+          ],
+          "ratings": {}
         }
       ],
       "verification": {
@@ -119804,18 +122510,17 @@
         "sources": [
           {
             "name": "OpenGolfAPI",
-            "url": "https://api.opengolfapi.org/api/v1/courses/e493c85a-033a-44f1-8825-c66a4faf39ff",
-            "checked": "2026-12-01",
+            "url": "https://api.opengolfapi.org/api/v1/courses/8d7673ed-a964-41cc-ad59-824b6ef59ae6",
+            "checked": "2026-12-22",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
         "notes": [
-          "I: listed as 7119 yards; total taken from the hole yardages (7131).",
-          "I/II: listed as 6906 yards; total taken from the hole yardages (6919).",
-          "II: listed as 6680 yards; total taken from the hole yardages (6690).",
-          "II/III: listed as 6373 yards; total taken from the hole yardages (6428).",
-          "III: listed as 6178 yards; total taken from the hole yardages (6190).",
-          "III/IV: listed as 5692 yards; total taken from the hole yardages (5797).",
+          "Ash: listed as 7061 yards; total taken from the hole yardages (6928).",
+          "Oak: listed as 6437 yards; total taken from the hole yardages (6366).",
+          "Maple: listed as 5904 yards; total taken from the hole yardages (5855).",
+          "Pine: listed as 5216 yards; total taken from the hole yardages (5212).",
+          "Cedar: listed as 1764 yards; total taken from the hole yardages (4911).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }

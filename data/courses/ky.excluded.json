@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05",
+  "generated": "2026-12-22",
   "state": "KY",
   "excluded": [
     {
@@ -273,105 +273,105 @@
       "name": "Kenton Station Golf Course",
       "city": "Maysville",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 35"
     },
     {
       "ogapiId": "2cad1afc-1f8c-4eab-9903-b4d8e96d4f25",
       "name": "Meadowbrook Golf Course",
       "city": "Lexington",
       "holes": 18,
-      "reason": "implausible total par 77"
+      "reason": "implausible total par 77; hole pars add to 77 but the card lists par 55"
     },
     {
       "ogapiId": "51da5938-e991-4acc-b464-ca23765c3dd0",
       "name": "Lincoln Homestead State Park",
       "city": "Springfield",
       "holes": 18,
-      "reason": "implausible total par 78"
-    },
-    {
-      "ogapiId": "bccf3514-ef30-4e42-be13-0f281907759f",
-      "name": "Benton Golf & Country Club",
-      "city": "Benton",
-      "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 78; hole pars add to 78 but the card lists par 71"
     },
     {
       "ogapiId": "024e1f38-3fd2-473c-94d1-e2163bcff4d4",
       "name": "General Burnside State Park",
       "city": "Burnside",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
+    },
+    {
+      "ogapiId": "bccf3514-ef30-4e42-be13-0f281907759f",
+      "name": "Benton Golf & Country Club",
+      "city": "Benton",
+      "holes": 18,
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "1316f825-8d6a-471f-96e2-5085ff957ae1",
       "name": "Wayne county country club",
       "city": "Monticello",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "935d2957-af08-4c0e-ab10-b89c9947a878",
       "name": "Connemara Golf Course",
       "city": "Nicholasville",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
       "ogapiId": "cff39b36-b3b1-4d45-b46f-bd1a02434f68",
       "name": "The Brook Golf Club",
       "city": "Versailles",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "6492e095-c0b4-47c1-ac99-e1832e17c18d",
       "name": "The Pines At Lindsey Wilson",
       "city": "Columbia",
       "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "2fa46ae9-92ef-4382-ae8c-a216fb698dda",
-      "name": "Crooked Creek Golf Club",
-      "city": "London",
-      "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
     },
     {
       "ogapiId": "cbadf5fd-eb54-4af8-b3e5-c390f29e0f32",
       "name": "Fox Hollow Golf Club",
       "city": "Glasgow",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 70"
+    },
+    {
+      "ogapiId": "2fa46ae9-92ef-4382-ae8c-a216fb698dda",
+      "name": "Crooked Creek Golf Club",
+      "city": "London",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "a8a89268-dc9d-4842-a04c-fe3cc0221a6e",
       "name": "Hidden Hills Golf and Country Club",
       "city": "Tompkinsville",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "5ce225fe-49e0-4477-ab97-80e908603aef",
       "name": "Lakeshore Country Club",
       "city": "Madisonville",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "45196121-3c69-4820-9846-3cbac610a072",
       "name": "Olde Stone Golf Course",
       "city": "Bowling Green",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "b35de359-ed7e-4174-b82f-99d69852eb64",
       "name": "Thoroughbred Golf Club",
       "city": "Nicholasville",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "a44f819e-bfa1-4d86-ac7d-e512f1253d7c",
@@ -427,14 +427,14 @@
       "name": "Glenmary Country Club",
       "city": "Louisville",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 77 but the card lists par 70"
     },
     {
       "ogapiId": "4d152714-7d82-44c2-a223-810999164a71",
       "name": "Legacy Golf Course (Closed)",
       "city": "Leitchfield",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "bf6d6267-8b43-44e7-945b-20266e87a398",
@@ -449,27 +449,6 @@
       "city": "Russell Springs",
       "holes": 18,
       "reason": "unknown access type \"null\""
-    },
-    {
-      "ogapiId": "bf864576-1dd3-4db9-aa2e-4a8301ad2385",
-      "name": "Peninsula Golf Resort",
-      "city": "Lancaster",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Public\""
-    },
-    {
-      "ogapiId": "093fde6b-9994-41ae-8961-1522abdf0a36",
-      "name": "Dan Hall Mountain Resort",
-      "city": "Pineville",
-      "holes": 9,
-      "reason": "unknown access type \"Semi-Private/Resort\""
-    },
-    {
-      "ogapiId": "99e67c86-ea1d-4c76-8b99-56585c02ba55",
-      "name": "Longview Golf Club",
-      "city": "Georgetown",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
     }
   ]
 }

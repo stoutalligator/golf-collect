@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05",
+  "generated": "2026-12-22",
   "state": "WV",
   "excluded": [
     {
@@ -280,126 +280,126 @@
       "name": "Sistersville Country Club Golf Course",
       "city": "Sistersville",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "ca2bef12-2bbc-44ce-be1d-9ae2caae223d",
       "name": "North Bend Golf Course",
       "city": "Harrisville",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "7e1daa0a-4c63-4d57-8269-f0b130d95637",
       "name": "Willow Wood Country Club",
       "city": "Wiggins",
       "holes": 9,
-      "reason": "implausible total par 41"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 37"
     },
     {
       "ogapiId": "f8e14bbd-8e46-4728-9e60-bd88e6151717",
       "name": "Wheeling Park Minature Golf",
       "city": "Wheeling",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 34"
     },
     {
       "ogapiId": "01d13086-f50d-457f-98dc-4cae3471ed0e",
       "name": "Historic Black Knight Municipal Park",
       "city": "Beckley",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
     },
     {
       "ogapiId": "657133e3-663c-4216-9cfe-3d9adf33bcdd",
       "name": "Pocahontas Country Club",
       "city": "Marlinton",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
     },
     {
       "ogapiId": "f65ef6a8-86dc-4fc3-aa3d-d267cd3696c6",
       "name": "Princeton Elks Golf Course",
       "city": "Princeton",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
     },
     {
       "ogapiId": "13c7796b-5afa-4d62-ac53-5b81980600e8",
       "name": "Bluefield Elks Country Club",
       "city": "Bluefield",
       "holes": 9,
-      "reason": "implausible total par 44"
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 35"
     },
     {
       "ogapiId": "af9d6991-fa9f-4ac1-b772-2600cddab8ab",
       "name": "Mountaineer Woodview Golf Course",
       "city": "New Cumberland",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "5b2f74db-9f2c-40c5-97ef-537dc4bfb857",
       "name": "Riverview Country Club",
       "city": "Madison",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 70"
     },
     {
       "ogapiId": "87acacc6-9827-4c93-8299-23192bd58687",
       "name": "Mountaineer Golf Country Club",
       "city": "Morgantown",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "2172fbf4-c57a-4cec-8fad-ea0fe038d85a",
       "name": "Alpine Lake Resort",
       "city": "Terra Alta",
       "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "2b579823-b27b-4386-bb0a-d4c13fb0f4d5",
-      "name": "Bel Meadow Country Club",
-      "city": "Craigmoor",
-      "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "fff3a650-48df-47bb-ba53-8ae3bce60954",
       "name": "Oglebay Resort Speidel Golf Club Par 3 Course",
       "city": "Wheeling",
       "holes": 18,
-      "reason": "implausible total par 85"
-    },
-    {
-      "ogapiId": "3d308f82-1444-449f-aa41-2d0d0c06ea08",
-      "name": "Rocky Gap Casino Resort",
-      "city": "Flintstone",
-      "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 71"
     },
     {
       "ogapiId": "bee82e48-d657-4852-b48f-15bb7f545827",
       "name": "Saddlebrook Resort Oak Cypress",
       "city": "Wesley Chapel",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 71"
+    },
+    {
+      "ogapiId": "2b579823-b27b-4386-bb0a-d4c13fb0f4d5",
+      "name": "Bel Meadow Country Club",
+      "city": "Craigmoor",
+      "holes": 18,
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
+    },
+    {
+      "ogapiId": "3d308f82-1444-449f-aa41-2d0d0c06ea08",
+      "name": "Rocky Gap Casino Resort",
+      "city": "Flintstone",
+      "holes": 18,
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "38145569-5599-4d13-b48f-5f5c53d7266e",
       "name": "The Frog At The Georgian",
       "city": "Villa Rica",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "4ffaf342-c5c5-4b41-8abc-7092f5d3dafe",
       "name": "Lewisburg Elks Country Club",
       "city": "Lewisburg",
       "holes": 18,
-      "reason": "implausible total par 88"
+      "reason": "implausible total par 88; hole pars add to 88 but the card lists par 70"
     },
     {
       "ogapiId": "2893023b-5889-4ac2-9c97-6aca3b965680",
@@ -448,7 +448,7 @@
       "name": "Grandview Country Club Golf Course",
       "city": "Daniels",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "ab42cd97-2048-411d-8eab-28badeec29c3",

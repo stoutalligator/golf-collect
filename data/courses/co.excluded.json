@@ -249,63 +249,63 @@
       "name": "Rocky Ford Golf Course",
       "city": "Rocky Ford",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "77299331-5f81-4de1-9560-a395425a8255",
       "name": "Walsenburg Golf Course",
       "city": "Walsenburg",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "7c352233-315c-44ec-89b1-c04c172435c3",
       "name": "Stratton Golf Club",
       "city": "Stratton",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 34"
     },
     {
       "ogapiId": "eb0eef07-f436-49f5-9dd9-f4334c185477",
       "name": "Bella Rosa Golf Course",
       "city": "Longmont",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 35"
     },
     {
       "ogapiId": "98c7fdac-95a7-44ed-b46d-f46d367a89a5",
       "name": "Twin Peaks Golf Course",
       "city": "Longmont",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 70"
     },
     {
       "ogapiId": "2be42955-6029-415c-8658-50011bba853a",
       "name": "Hollydot Golf Course",
       "city": "Colorado City",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 71"
     },
     {
       "ogapiId": "88045812-6824-42fc-8c83-76c8f099442d",
       "name": "Park Hill Golf Club",
       "city": "Denver",
       "holes": 18,
-      "reason": "implausible total par 85"
-    },
-    {
-      "ogapiId": "d2c8ec24-2297-433b-ab11-4154f6948275",
-      "name": "Glenmoor Country Club",
-      "city": "Englewood",
-      "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 70"
     },
     {
       "ogapiId": "4fad4a10-7442-481d-8ce7-646e1e08b972",
       "name": "Hiwan Golf Club",
       "city": "Evergreen",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 70"
+    },
+    {
+      "ogapiId": "d2c8ec24-2297-433b-ab11-4154f6948275",
+      "name": "Glenmoor Country Club",
+      "city": "Englewood",
+      "holes": 18,
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 71"
     },
     {
       "ogapiId": "4ccdad04-56d0-4460-bd81-fd442a4027b5",
@@ -474,132 +474,6 @@
       "city": "Fort Carson",
       "holes": 18,
       "reason": "unknown access type \"Military/Public\""
-    },
-    {
-      "ogapiId": "952812e4-5ca7-4c27-9ebb-2ce788231c35",
-      "name": "Saddle Rock Golf Course",
-      "city": "Aurora",
-      "holes": 18,
-      "reason": "unknown access type \"Municipal/Public\""
-    },
-    {
-      "ogapiId": "2871f103-7a4c-4278-a7a6-6df0e41881b9",
-      "name": "Springhill Golf Course",
-      "city": "Aurora",
-      "holes": 18,
-      "reason": "unknown access type \"Municipal/Public\""
-    },
-    {
-      "ogapiId": "06660cc7-4f1d-49ab-a32b-e5d6e3ccc0c8",
-      "name": "Ballyneal Golf Hunt Club",
-      "city": "Holyoke",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "c8daaf5a-a33b-49c9-853e-e57e999f8be8",
-      "name": "Frost Creek",
-      "city": "Eagle",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "d12e5e20-38cd-4ef8-bd02-5533a2fccd25",
-      "name": "Garden Of The Gods Club North Course",
-      "city": "Colorado Springs",
-      "holes": 9,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "64d61cd0-12e0-448f-bce9-79b6dc6950cf",
-      "name": "Garden Of The Gods Club South Course",
-      "city": "Colorado Springs",
-      "holes": 9,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "5fe355c9-159d-424c-a149-a02f7677f0c6",
-      "name": "Garden Of The Gods Club West Course",
-      "city": "Colorado Springs",
-      "holes": 9,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "a88cf7b8-8f6e-45ab-a83a-273062efbff8",
-      "name": "Summit At Cordillera Summit Course",
-      "city": "Edwards",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "9c7154cf-fd96-45d8-8ce0-b1b22c9051f8",
-      "name": "The Club At Flying Horse",
-      "city": "Colorado Springs",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "39c46a3c-4666-49e3-916f-21a58f5727a2",
-      "name": "The Club At Flying Horse North Course",
-      "city": "Colorado Springs",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "9bbebc08-0ecd-4d2a-a07f-ff44eaed7793",
-      "name": "The Country Club Of Colorado At Cheyenne Mountain Resort",
-      "city": "Colorado Springs",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "f065ace0-d0ba-41a8-990f-6a91ce70cb71",
-      "name": "The Ranch Country Club",
-      "city": "Westminster",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "3359c0fb-f67f-4797-9087-e86c33a365a9",
-      "name": "Valley Country Club",
-      "city": "Aurora",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "347406b3-d597-49a9-b1e1-50c4c0b4df08",
-      "name": "East At Broadmoor Golf Club",
-      "city": "Colorado Springs",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Private\""
-    },
-    {
-      "ogapiId": "ecc8cfdf-daca-4721-bfc1-83e474b2416e",
-      "name": "West At Broadmoor Golf Club",
-      "city": "Colorado Springs",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Private\""
-    },
-    {
-      "ogapiId": "d66186d9-f5b2-41f0-a12e-ce8bf6be6a96",
-      "name": "Short At Cordillera Golf Course",
-      "city": "Edwards",
-      "holes": 9,
-      "reason": "unknown access type \"Resort/Public\""
-    },
-    {
-      "ogapiId": "fc05b140-ceaf-4825-9420-9d96a2aef86b",
-      "name": "Mountain At Cordillera Golf Course",
-      "city": "Edwards",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
-    },
-    {
-      "ogapiId": "292ab069-af75-439d-a3e8-bd1311defeb6",
-      "name": "Rifle Creek Golf Course",
-      "city": "Rifle",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
     }
   ]
 }

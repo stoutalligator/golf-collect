@@ -259,7 +259,7 @@
       "name": "Meadow Creek Golf Course",
       "city": "Volga",
       "holes": 9,
-      "reason": "stroke index is not 9 distinct values in 1–18"
+      "reason": "stroke index is not 9 distinct values in 1–18; hole pars add to 36 but the card lists par 35"
     },
     {
       "ogapiId": "7670bcee-c907-446b-8ba2-a01c01d0ed4a",
@@ -274,13 +274,6 @@
       "city": "Mitchell",
       "holes": 18,
       "reason": "stroke index is not exactly 1–18"
-    },
-    {
-      "ogapiId": "0a3a9256-790b-46c3-89a8-206b2bc82286",
-      "name": "Sutton Bay Golf",
-      "city": "Agar",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
     },
     {
       "ogapiId": "9720fd3c-c814-474e-99e6-d218b20b48c8",

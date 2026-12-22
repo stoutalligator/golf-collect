@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08",
+  "generated": "2026-12-22",
   "state": "MN",
   "excluded": [
     {
@@ -335,196 +335,196 @@
       "name": "Blooming Prairie Country Club",
       "city": "Blooming Prairie",
       "holes": 9,
-      "reason": "implausible total par 39"
-    },
-    {
-      "ogapiId": "28ebe10e-b53f-4a32-ba8a-d9a0581852ab",
-      "name": "Pheasant Links",
-      "city": "Emmons",
-      "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "3d014cd2-5c57-4718-a084-cc3e74468dad",
       "name": "Pine Ridge Golf Course",
       "city": "Sartell",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
+    },
+    {
+      "ogapiId": "28ebe10e-b53f-4a32-ba8a-d9a0581852ab",
+      "name": "Pheasant Links",
+      "city": "Emmons",
+      "holes": 9,
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 36"
     },
     {
       "ogapiId": "5ea6d4aa-60c1-4630-95ba-426689aa747d",
       "name": "Cottonwood Country Club",
       "city": "Cottonwood",
       "holes": 9,
-      "reason": "implausible total par 41"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "bd858f3b-1535-4676-b775-49d18acbdf12",
       "name": "Heart of the Valley Golf Club",
       "city": "Ada",
       "holes": 9,
-      "reason": "implausible total par 41"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "79c2b4ea-9d91-4d31-a627-eb152945ceac",
       "name": "Old Course Sauk Centre",
       "city": "Sauk Centre",
       "holes": 9,
-      "reason": "implausible total par 41"
-    },
-    {
-      "ogapiId": "ccfed867-507c-4b0f-9105-386be3f7c92e",
-      "name": "Dawson Golf Course",
-      "city": "Dawson",
-      "holes": 9,
-      "reason": "implausible total par 42"
-    },
-    {
-      "ogapiId": "94828a65-ed07-462d-8450-2657f28c8e9b",
-      "name": "Grandy Nine Golf & Camp",
-      "city": "Cambridge Township",
-      "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 37"
     },
     {
       "ogapiId": "a9597096-caea-45b0-a87d-0432c9513fa0",
       "name": "Sandstone Area Golf Course",
       "city": "Sandstone",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 34"
+    },
+    {
+      "ogapiId": "ccfed867-507c-4b0f-9105-386be3f7c92e",
+      "name": "Dawson Golf Course",
+      "city": "Dawson",
+      "holes": 9,
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 35"
+    },
+    {
+      "ogapiId": "94828a65-ed07-462d-8450-2657f28c8e9b",
+      "name": "Grandy Nine Golf & Camp",
+      "city": "Cambridge Township",
+      "holes": 9,
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 35"
     },
     {
       "ogapiId": "5c11e7f1-281e-434d-8e7a-6b0c0a00421b",
       "name": "Grand National Golf Course",
       "city": "Hinckley",
       "holes": 18,
-      "reason": "implausible total par 77"
+      "reason": "implausible total par 77; hole pars add to 77 but the card lists par 72"
     },
     {
       "ogapiId": "b6b288a7-32e6-484d-a155-4472a1ff2912",
       "name": "Long Bow Golf Club",
       "city": "Walker",
       "holes": 18,
-      "reason": "implausible total par 77"
+      "reason": "implausible total par 77; hole pars add to 77 but the card lists par 72"
     },
     {
       "ogapiId": "b668092f-14ab-44b6-96fd-c5d7d97a24e3",
       "name": "Redwood Falls Golf Club",
       "city": "Redwood Falls",
       "holes": 18,
-      "reason": "implausible total par 78"
+      "reason": "implausible total par 78; hole pars add to 78 but the card lists par 70"
     },
     {
       "ogapiId": "045a6a39-3a91-4795-8ed4-8cdcfe547d41",
       "name": "Stones Throw Golf Course",
       "city": "Milaca Township",
       "holes": 18,
-      "reason": "implausible total par 78"
-    },
-    {
-      "ogapiId": "e2baa2cf-5db2-45ee-9881-75bddc763336",
-      "name": "Chomonix Golf Course",
-      "city": "Lino Lakes",
-      "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 78; hole pars add to 78 but the card lists par 70"
     },
     {
       "ogapiId": "9de6541c-c5ab-4306-be3e-0786693ea01c",
       "name": "Mount Frontenac Golf Course",
       "city": "Frontenac",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
+    },
+    {
+      "ogapiId": "e2baa2cf-5db2-45ee-9881-75bddc763336",
+      "name": "Chomonix Golf Course",
+      "city": "Lino Lakes",
+      "holes": 18,
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "80c31144-927b-453d-bf13-403f2c6482aa",
       "name": "Eagle View Golf Course",
       "city": "Arago",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 64"
     },
     {
       "ogapiId": "b9db0fba-d592-4ed0-991e-657b2e3fa2c6",
       "name": "St. Charles Disc Golf Course",
       "city": "Saint Charles",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 70"
     },
     {
       "ogapiId": "f5d04a47-539a-4ec7-9f34-2bae7d1f0e3b",
       "name": "Coffee Mill Country Club",
       "city": "Wabasha",
       "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "e90666a2-e2fe-4e0c-b6d7-c0ad49ed546b",
-      "name": "Bearpath",
-      "city": "Eden Prairie",
-      "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "d9e7a9b8-a76a-4c2c-8d9d-a3b76187617b",
       "name": "Lake City Golf",
       "city": "Lake City",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 71"
     },
     {
-      "ogapiId": "b1a80b83-9ff9-4447-b28f-b80ae3568ed3",
-      "name": "Lakeside Country Club",
-      "city": "Woodville Township",
+      "ogapiId": "e90666a2-e2fe-4e0c-b6d7-c0ad49ed546b",
+      "name": "Bearpath",
+      "city": "Eden Prairie",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "56b3b3e8-2b8a-41ee-af9a-232b939dd5f5",
       "name": "Oak Marsh Golf Course",
       "city": "Oakdale",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 70"
     },
     {
       "ogapiId": "a64eeb1b-a117-4d10-89b7-212153db8bfd",
       "name": "Red Wing Golf Club",
       "city": "Red Wing",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 71"
+    },
+    {
+      "ogapiId": "b1a80b83-9ff9-4447-b28f-b80ae3568ed3",
+      "name": "Lakeside Country Club",
+      "city": "Woodville Township",
+      "holes": 18,
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "39e3c8ea-5318-4185-a203-713c8a7a2bb9",
       "name": "The Crossings At Montevideo",
       "city": "Montevideo",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "8d8cef4a-2bbb-4f2d-85f5-5a6a9d66d05c",
       "name": "Legacy Golf Course",
       "city": "Faribault",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "1ea8d439-ea6e-4ba5-8698-5a449f32e982",
       "name": "Oakdale Golf Course",
       "city": "Buffalo Lake",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "1a7c67f1-f1f9-41a1-8122-250f979c1621",
       "name": "The Bluffs At Coffee Mill",
       "city": "Wabasha",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "a0456917-c9c6-4428-ade6-1228f233c0f7",
       "name": "Wapicada Golf Club",
       "city": "Sank Rapids",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "3dfaee69-8338-4b18-9599-51c9c95408a8",
@@ -629,42 +629,21 @@
       "name": "Forest Hills Golf Course",
       "city": "Detroit Lakes",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
-      "ogapiId": "a0d5b575-0cdf-4a34-b710-0eb7ee5fea30",
-      "name": "Halla Greens",
-      "city": "Chanhassen",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 72 but the card lists par 71"
     },
     {
       "ogapiId": "9ae258f1-a8a6-4d3e-9c6f-b70ba511effe",
       "name": "River Oaks Golf Club",
       "city": "Austin",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 72 but the card lists par 71"
     },
     {
-      "ogapiId": "32daf941-ef5c-47b2-9243-019a8e72d021",
-      "name": "Hole 1",
-      "city": "Stanton Township",
-      "holes": 9,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "6a483dae-b0e4-4858-bc80-3ac038865d32",
-      "name": "Hole 2",
-      "city": "Stanton Township",
-      "holes": 9,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "8ebff11e-e871-44c2-bbca-f90896b6d351",
-      "name": "Hole 3",
-      "city": "Stanton Township",
-      "holes": 9,
-      "reason": "unknown access type \"Private/Resort\""
+      "ogapiId": "a0d5b575-0cdf-4a34-b710-0eb7ee5fea30",
+      "name": "Halla Greens",
+      "city": "Chanhassen",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 74 but the card lists par 70"
     }
   ]
 }

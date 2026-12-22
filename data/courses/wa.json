@@ -43822,6 +43822,279 @@
       }
     },
     {
+      "id": "suncadia-tumble-creek-course",
+      "name": "Suncadia (Tumble Creek Course)",
+      "city": "Roslyn",
+      "state": "WA",
+      "region": "pacific-northwest",
+      "access": "private",
+      "location": {
+        "lat": 47.2165324252,
+        "lng": -121.0482411164
+      },
+      "website": "http://tumblecreek.com",
+      "architect": "Tom Doak",
+      "yearOpened": 2005,
+      "description": "Private 18-hole course in Roslyn, par 72, playing up to 7,039 yards, designed by Tom Doak, dating to 2005.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "handicap": 4
+        },
+        {
+          "number": 15,
+          "par": 5,
+          "handicap": 12
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 10
+        }
+      ],
+      "tees": [
+        {
+          "id": "championship",
+          "name": "Championship",
+          "par": 71,
+          "totalYards": 7039,
+          "yardages": [
+            399,
+            200,
+            359,
+            607,
+            395,
+            425,
+            222,
+            506,
+            457,
+            432,
+            185,
+            447,
+            184,
+            604,
+            516,
+            402,
+            221,
+            478
+          ],
+          "ratings": {
+            "men": {
+              "rating": 75.4,
+              "slope": 138
+            }
+          }
+        },
+        {
+          "id": "swiftwater",
+          "name": "Swiftwater",
+          "par": 71,
+          "totalYards": 6964,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 74.7,
+              "slope": 137
+            }
+          }
+        },
+        {
+          "id": "challenge",
+          "name": "Challenge",
+          "par": 71,
+          "totalYards": 6900,
+          "yardages": [
+            399,
+            200,
+            359,
+            587,
+            395,
+            404,
+            222,
+            506,
+            457,
+            432,
+            168,
+            447,
+            184,
+            604,
+            488,
+            379,
+            221,
+            448
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.7,
+              "slope": 132
+            }
+          }
+        },
+        {
+          "id": "middle",
+          "name": "Middle",
+          "par": 71,
+          "totalYards": 5982,
+          "yardages": [
+            370,
+            185,
+            313,
+            528,
+            381,
+            365,
+            205,
+            459,
+            399,
+            369,
+            147,
+            366,
+            146,
+            459,
+            440,
+            300,
+            165,
+            385
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.5,
+              "slope": 127
+            },
+            "women": {
+              "rating": 75.3,
+              "slope": 136
+            }
+          }
+        },
+        {
+          "id": "forward",
+          "name": "Forward",
+          "par": 71,
+          "totalYards": 5426,
+          "yardages": [
+            312,
+            172,
+            276,
+            464,
+            330,
+            340,
+            159,
+            437,
+            399,
+            267,
+            85,
+            308,
+            146,
+            459,
+            440,
+            300,
+            147,
+            385
+          ],
+          "ratings": {
+            "women": {
+              "rating": 70.4,
+              "slope": 126
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/e5f86e1a-8e28-4df3-81b0-1566a4966d93",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Championship: listed as 7122 yards; total taken from the hole yardages (7039).",
+          "Challenge: listed as 6587 yards; total taken from the hole yardages (6900).",
+          "Middle: listed as 5979 yards; total taken from the hole yardages (5982).",
+          "Forward: listed as 5096 yards; total taken from the hole yardages (5426).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "suncadia-resort-prospector-course",
       "name": "Suncadia Resort Prospector Course",
       "city": "Cle Elum",

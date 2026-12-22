@@ -1,6 +1,6 @@
 {
   "_attribution": "© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution",
-  "generated": "2026-12-05",
+  "generated": "2026-12-22",
   "state": "KY",
   "courses": [
     {
@@ -4885,6 +4885,104 @@
         ],
         "notes": [
           "Black: hole yardages from the course website (they add up to its 6524 yards).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "dan-hall-mountain-resort",
+      "name": "Dan Hall Mountain Resort",
+      "city": "Pineville",
+      "state": "KY",
+      "region": "southeast",
+      "access": "semi-private",
+      "location": {
+        "lat": 36.7360569,
+        "lng": -83.7378927
+      },
+      "website": "https://parks.ky.gov/pineville/parks/resort/pine-mountain-state-resort-park",
+      "architect": "Dr. Michael Hurdzan",
+      "yearOpened": 1965,
+      "description": "Semi-private 9-hole course in Pineville, par 33, playing up to 2,505 yards (play it twice for 18), designed by Dr. Michael Hurdzan, dating to 1965.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 8
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 6
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 33,
+          "totalYards": 2505,
+          "yardages": [
+            310,
+            285,
+            305,
+            150,
+            225,
+            385,
+            335,
+            200,
+            310
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/093fde6b-9994-41ae-8961-1522abdf0a36",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -13383,6 +13481,202 @@
       }
     },
     {
+      "id": "longview-golf-club",
+      "name": "Longview Golf Club",
+      "city": "Georgetown",
+      "state": "KY",
+      "region": "southeast",
+      "access": "semi-private",
+      "location": {
+        "lat": 38.2145654,
+        "lng": -84.6584297
+      },
+      "website": "http://www.longviewgolfclub.com/",
+      "architect": "Buck Blankenship",
+      "yearOpened": 1968,
+      "description": "Semi-private 18-hole course in Georgetown, par 72, playing up to 6,537 yards, designed by Buck Blankenship, dating to 1968.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 17
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 11,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 12,
+          "par": 5,
+          "handicap": 14
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 6
+        },
+        {
+          "number": 16,
+          "par": 5,
+          "handicap": 16
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 4
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 12
+        }
+      ],
+      "tees": [
+        {
+          "id": "championship",
+          "name": "Championship",
+          "par": 72,
+          "totalYards": 6537,
+          "yardages": [
+            376,
+            429,
+            372,
+            198,
+            491,
+            363,
+            366,
+            216,
+            386,
+            363,
+            486,
+            514,
+            309,
+            397,
+            205,
+            477,
+            200,
+            389
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.7,
+              "slope": 120
+            }
+          }
+        },
+        {
+          "id": "middle",
+          "name": "Middle",
+          "par": 72,
+          "totalYards": 6047,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 69,
+              "slope": 116
+            }
+          }
+        },
+        {
+          "id": "other",
+          "name": "Other",
+          "par": 72,
+          "totalYards": 5307,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 68.2,
+              "slope": 112
+            }
+          }
+        },
+        {
+          "id": "forward",
+          "name": "Forward",
+          "par": 73,
+          "totalYards": 4898,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 65.7,
+              "slope": 110
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/99e67c86-ea1d-4c76-8b99-56585c02ba55",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Championship: listed as 6559 yards; total taken from the hole yardages (6537).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "louisville-country-club",
       "name": "Louisville Country Club",
       "city": "Louisville",
@@ -16866,6 +17160,183 @@
           "Gold: listed as 6582 yards; total taken from the hole yardages (6657).",
           "Blue: listed as 6262 yards; total taken from the hole yardages (6169).",
           "Red: listed as 5276 yards; total taken from the hole yardages (5005).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "peninsula-golf-resort",
+      "name": "Peninsula Golf Resort",
+      "city": "Lancaster",
+      "state": "KY",
+      "region": "southeast",
+      "access": "public",
+      "location": {
+        "lat": 37.773042,
+        "lng": -84.7044815
+      },
+      "website": "http://peninsulagolfky.com/",
+      "architect": "Pete Dye",
+      "yearOpened": 1997,
+      "description": "Public 18-hole course in Lancaster, par 76, playing up to 6,647 yards, designed by Pete Dye, dating to 1997.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 17
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 15
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 13
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 14,
+          "par": 3,
+          "handicap": 10
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 4
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 6
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 2
+        }
+      ],
+      "tees": [
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 6647,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 71.5,
+              "slope": 124
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6082,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 68.9,
+              "slope": 119
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 5519,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 68.7,
+              "slope": 117
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5049,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 68.5,
+              "slope": 115
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/bf864576-1dd3-4db9-aa2e-4a8301ad2385",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Hole pars sum to 76; source lists 72.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }

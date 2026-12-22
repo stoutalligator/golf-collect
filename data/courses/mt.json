@@ -9735,6 +9735,369 @@
       }
     },
     {
+      "id": "moonlight-basin-golf-club-the-reserve-course",
+      "name": "Moonlight Basin Golf Club (The Reserve Course)",
+      "city": "Big Sky",
+      "state": "MT",
+      "region": "mountain-west",
+      "access": "private",
+      "location": {
+        "lat": 45.3188141978,
+        "lng": -111.4605347487
+      },
+      "website": "http://www.moonlightbasin.com",
+      "yearOpened": 2010,
+      "description": "Private 18-hole course in Big Sky, par 72, playing up to 8,000 yards, dating to 2010.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 13,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 14,
+          "par": 3,
+          "handicap": 6
+        },
+        {
+          "number": 15,
+          "par": 5,
+          "handicap": 12
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 17,
+          "par": 5,
+          "handicap": 10
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 14
+        }
+      ],
+      "tees": [
+        {
+          "id": "mill-creek",
+          "name": "Mill Creek",
+          "par": 72,
+          "totalYards": 8000,
+          "yardages": [
+            463,
+            447,
+            206,
+            470,
+            443,
+            633,
+            180,
+            500,
+            651,
+            493,
+            211,
+            445,
+            628,
+            286,
+            590,
+            223,
+            777,
+            354
+          ],
+          "ratings": {
+            "men": {
+              "rating": 76.8,
+              "slope": 148
+            }
+          }
+        },
+        {
+          "id": "wilson",
+          "name": "Wilson",
+          "par": 72,
+          "totalYards": 7614,
+          "yardages": [
+            427,
+            447,
+            190,
+            434,
+            443,
+            595,
+            180,
+            500,
+            616,
+            443,
+            211,
+            445,
+            568,
+            248,
+            590,
+            184,
+            739,
+            354
+          ],
+          "ratings": {
+            "men": {
+              "rating": 75.4,
+              "slope": 148
+            }
+          }
+        },
+        {
+          "id": "jack-creek",
+          "name": "Jack Creek",
+          "par": 72,
+          "totalYards": 7387,
+          "yardages": [
+            427,
+            425,
+            190,
+            434,
+            393,
+            595,
+            165,
+            477,
+            616,
+            443,
+            194,
+            392,
+            568,
+            248,
+            572,
+            184,
+            739,
+            325
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.3,
+              "slope": 147
+            }
+          }
+        },
+        {
+          "id": "cedar",
+          "name": "Cedar",
+          "par": 72,
+          "totalYards": 7064,
+          "yardages": [
+            427,
+            425,
+            167,
+            403,
+            393,
+            556,
+            150,
+            425,
+            592,
+            396,
+            194,
+            392,
+            557,
+            230,
+            572,
+            184,
+            676,
+            325
+          ],
+          "ratings": {
+            "women": {
+              "rating": 79.9,
+              "slope": 155
+            },
+            "men": {
+              "rating": 72.4,
+              "slope": 141
+            }
+          }
+        },
+        {
+          "id": "lone-creek",
+          "name": "Lone Creek",
+          "par": 72,
+          "totalYards": 6861,
+          "yardages": [
+            391,
+            402,
+            167,
+            403,
+            384,
+            556,
+            150,
+            425,
+            592,
+            396,
+            172,
+            372,
+            557,
+            230,
+            559,
+            147,
+            676,
+            282
+          ],
+          "ratings": {
+            "women": {
+              "rating": 78.1,
+              "slope": 151
+            },
+            "men": {
+              "rating": 71.4,
+              "slope": 137
+            }
+          }
+        },
+        {
+          "id": "beehive",
+          "name": "Beehive",
+          "par": 72,
+          "totalYards": 6231,
+          "yardages": [
+            391,
+            402,
+            167,
+            312,
+            384,
+            556,
+            150,
+            328,
+            516,
+            325,
+            172,
+            315,
+            499,
+            152,
+            559,
+            147,
+            574,
+            282
+          ],
+          "ratings": {
+            "women": {
+              "rating": 74.9,
+              "slope": 151
+            },
+            "men": {
+              "rating": 69.2,
+              "slope": 136
+            }
+          }
+        },
+        {
+          "id": "hammond",
+          "name": "Hammond",
+          "par": 72,
+          "totalYards": 5414,
+          "yardages": [
+            345,
+            325,
+            98,
+            312,
+            288,
+            470,
+            78,
+            328,
+            516,
+            325,
+            112,
+            315,
+            499,
+            152,
+            398,
+            77,
+            574,
+            202
+          ],
+          "ratings": {
+            "men": {
+              "rating": 65.5,
+              "slope": 125
+            },
+            "women": {
+              "rating": 69.6,
+              "slope": 137
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/d6040556-7c0d-4907-ba71-4755997c3a22",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "mountain-sky-guest-ranch-rising-sun-golf-course",
       "name": "Mountain Sky Guest Ranch (Rising Sun Golf Course)",
       "city": "Emigrant",

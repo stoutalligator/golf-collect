@@ -523,6 +523,566 @@
       }
     },
     {
+      "id": "angel-park-golf-club-mountain-course",
+      "name": "Angel Park Golf Club (Mountain Course)",
+      "city": "Las Vegas",
+      "state": "NV",
+      "region": "southwest",
+      "access": "public",
+      "location": {
+        "lat": 36.1723869319,
+        "lng": -115.2958488464
+      },
+      "website": "http://angelpark.com",
+      "architect": "Arnold Palmer",
+      "yearOpened": 1990,
+      "description": "Public 18-hole course in Las Vegas, par 71, playing up to 6,596 yards, designed by Arnold Palmer, dating to 1990.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 13,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 17,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 8
+        }
+      ],
+      "tees": [
+        {
+          "id": "professional",
+          "name": "Professional",
+          "par": 71,
+          "totalYards": 6596,
+          "yardages": [
+            416,
+            501,
+            318,
+            161,
+            392,
+            208,
+            381,
+            436,
+            402,
+            431,
+            141,
+            393,
+            514,
+            400,
+            174,
+            365,
+            548,
+            415
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.6,
+              "slope": 132
+            }
+          }
+        },
+        {
+          "id": "championship",
+          "name": "Championship",
+          "par": 71,
+          "totalYards": 6172,
+          "yardages": [
+            391,
+            481,
+            309,
+            131,
+            374,
+            186,
+            357,
+            402,
+            383,
+            356,
+            133,
+            383,
+            493,
+            387,
+            153,
+            348,
+            521,
+            384
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.2,
+              "slope": 130
+            }
+          }
+        },
+        {
+          "id": "resort",
+          "name": "Resort",
+          "par": 71,
+          "totalYards": 5652,
+          "yardages": [
+            381,
+            461,
+            246,
+            118,
+            316,
+            151,
+            329,
+            390,
+            375,
+            341,
+            100,
+            341,
+            452,
+            327,
+            139,
+            331,
+            509,
+            345
+          ],
+          "ratings": {
+            "men": {
+              "rating": 67,
+              "slope": 115
+            },
+            "women": {
+              "rating": 72.9,
+              "slope": 131
+            }
+          }
+        },
+        {
+          "id": "forward",
+          "name": "Forward",
+          "par": 72,
+          "totalYards": 5015,
+          "yardages": [
+            353,
+            410,
+            220,
+            89,
+            277,
+            123,
+            294,
+            326,
+            338,
+            316,
+            77,
+            317,
+            405,
+            287,
+            124,
+            273,
+            480,
+            306
+          ],
+          "ratings": {
+            "women": {
+              "rating": 69,
+              "slope": 121
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/85cbe5fa-4a28-439e-bbac-b755f1b8651f",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Professional: listed as 6722 yards; total taken from the hole yardages (6596).",
+          "Championship: listed as 6223 yards; total taken from the hole yardages (6172).",
+          "Resort: listed as 5718 yards; total taken from the hole yardages (5652).",
+          "Forward: listed as 5150 yards; total taken from the hole yardages (5015).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "angel-park-golf-club-palm-course",
+      "name": "Angel Park Golf Club (Palm Course)",
+      "city": "Las Vegas",
+      "state": "NV",
+      "region": "southwest",
+      "access": "public",
+      "location": {
+        "lat": 36.1837490746,
+        "lng": -115.2852916718
+      },
+      "website": "http://angelpark.com",
+      "architect": "Arnold Palmer",
+      "yearOpened": 1989,
+      "description": "Public 18-hole course in Las Vegas, par 70, playing up to 6,432 yards, designed by Arnold Palmer, dating to 1989.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 11,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "handicap": 4
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 14
+        }
+      ],
+      "tees": [
+        {
+          "id": "professional",
+          "name": "Professional",
+          "par": 70,
+          "totalYards": 6432,
+          "yardages": [
+            425,
+            198,
+            372,
+            364,
+            180,
+            523,
+            404,
+            177,
+            338,
+            456,
+            502,
+            214,
+            415,
+            529,
+            367,
+            393,
+            202,
+            373
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.8,
+              "slope": 125
+            }
+          }
+        },
+        {
+          "id": "champions",
+          "name": "Champions",
+          "par": 70,
+          "totalYards": 5741,
+          "yardages": [
+            388,
+            183,
+            325,
+            333,
+            142,
+            469,
+            385,
+            147,
+            316,
+            406,
+            444,
+            154,
+            375,
+            476,
+            331,
+            343,
+            178,
+            346
+          ],
+          "ratings": {
+            "women": {
+              "rating": 72.3,
+              "slope": 131
+            },
+            "men": {
+              "rating": 66.8,
+              "slope": 114
+            }
+          }
+        },
+        {
+          "id": "resort",
+          "name": "Resort",
+          "par": 70,
+          "totalYards": 5378,
+          "yardages": [
+            371,
+            167,
+            313,
+            321,
+            123,
+            424,
+            367,
+            137,
+            302,
+            396,
+            391,
+            102,
+            360,
+            465,
+            314,
+            327,
+            165,
+            333
+          ],
+          "ratings": {
+            "men": {
+              "rating": 64.9,
+              "slope": 110
+            },
+            "women": {
+              "rating": 70,
+              "slope": 126
+            }
+          }
+        },
+        {
+          "id": "white-red",
+          "name": "White/Red",
+          "par": 70,
+          "totalYards": 5049,
+          "yardages": [
+            303,
+            135,
+            313,
+            321,
+            123,
+            424,
+            280,
+            137,
+            302,
+            352,
+            391,
+            102,
+            360,
+            465,
+            314,
+            293,
+            101,
+            333
+          ],
+          "ratings": {
+            "women": {
+              "rating": 68.2,
+              "slope": 120
+            },
+            "men": {
+              "rating": 63.5,
+              "slope": 105
+            }
+          }
+        },
+        {
+          "id": "forward",
+          "name": "Forward",
+          "par": 70,
+          "totalYards": 4488,
+          "yardages": [
+            303,
+            135,
+            293,
+            168,
+            93,
+            389,
+            280,
+            122,
+            222,
+            352,
+            348,
+            99,
+            270,
+            430,
+            287,
+            293,
+            101,
+            303
+          ],
+          "ratings": {
+            "men": {
+              "rating": 61.2,
+              "slope": 100
+            },
+            "women": {
+              "rating": 64.9,
+              "slope": 109
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/89a71d1c-a87a-4ce3-9c22-74df1d83cf38",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "arrowcreek-challenge-course-the-club-course",
       "name": "Arrowcreek Challenge Course (The Club Course)",
       "city": "Reno",
@@ -3959,6 +4519,241 @@
           }
         ],
         "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "clear-creek-the-club-course",
+      "name": "Clear Creek (The Club Course)",
+      "city": "Carson City",
+      "state": "NV",
+      "region": "southwest",
+      "access": "private",
+      "location": {
+        "lat": 39.1098603,
+        "lng": -119.8421075
+      },
+      "website": "https://clearcreektahoe.com/the-clubhouse/",
+      "architect": "Coore and Crenshaw",
+      "yearOpened": 2009,
+      "description": "Private 18-hole course in Carson City, par 71, playing up to 7,005 yards, designed by Coore and Crenshaw, dating to 2009.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 13,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 12
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 71,
+          "totalYards": 7005,
+          "yardages": [
+            515,
+            178,
+            508,
+            200,
+            337,
+            515,
+            459,
+            172,
+            443,
+            470,
+            424,
+            237,
+            635,
+            320,
+            448,
+            464,
+            148,
+            532
+          ],
+          "ratings": {
+            "men": {
+              "rating": 74,
+              "slope": 142
+            }
+          }
+        },
+        {
+          "id": "silver",
+          "name": "Silver",
+          "par": 71,
+          "totalYards": 6460,
+          "yardages": [
+            454,
+            160,
+            466,
+            169,
+            303,
+            500,
+            410,
+            157,
+            413,
+            424,
+            402,
+            222,
+            573,
+            309,
+            424,
+            444,
+            131,
+            499
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.5,
+              "slope": 136
+            }
+          }
+        },
+        {
+          "id": "green",
+          "name": "Green",
+          "par": 71,
+          "totalYards": 5694,
+          "yardages": [
+            405,
+            141,
+            382,
+            140,
+            288,
+            455,
+            325,
+            143,
+            336,
+            360,
+            334,
+            204,
+            536,
+            295,
+            340,
+            404,
+            129,
+            477
+          ],
+          "ratings": {
+            "men": {
+              "rating": 67.1,
+              "slope": 131
+            }
+          }
+        },
+        {
+          "id": "copper",
+          "name": "Copper",
+          "par": 71,
+          "totalYards": 4770,
+          "yardages": null,
+          "ratings": {
+            "women": {
+              "rating": 67.9,
+              "slope": 131
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/00016479-88e7-4c17-8e56-b3adf42c63a5",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Silver: listed as 6482 yards; total taken from the hole yardages (6460).",
+          "Green: listed as 5664 yards; total taken from the hole yardages (5694).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -16093,6 +16888,226 @@
         ],
         "notes": [
           "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "shadow-creek-golf-course",
+      "name": "Shadow Creek Golf Course",
+      "city": "North Las Vegas",
+      "state": "NV",
+      "region": "southwest",
+      "access": "private",
+      "location": {
+        "lat": 36.2581828442,
+        "lng": -115.1062381268
+      },
+      "website": "http://www.shadowcreek.com",
+      "architect": "Tom Fazio",
+      "yearOpened": 1990,
+      "description": "Private 18-hole course in North Las Vegas, par 72, playing up to 7,560 yards, designed by Tom Fazio, dating to 1990.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 8
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 16,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 10
+        }
+      ],
+      "tees": [
+        {
+          "id": "championship",
+          "name": "Championship",
+          "par": 72,
+          "totalYards": 7560,
+          "yardages": [
+            415,
+            435,
+            486,
+            581,
+            202,
+            507,
+            571,
+            200,
+            460,
+            437,
+            324,
+            405,
+            257,
+            493,
+            482,
+            622,
+            154,
+            529
+          ],
+          "ratings": {
+            "men": {
+              "rating": 74.5,
+              "slope": 145
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 7102,
+          "yardages": [
+            393,
+            402,
+            471,
+            558,
+            158,
+            470,
+            528,
+            183,
+            423,
+            419,
+            303,
+            381,
+            224,
+            463,
+            459,
+            600,
+            151,
+            516
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.2,
+              "slope": 138
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6626,
+          "yardages": [
+            344,
+            381,
+            449,
+            512,
+            140,
+            442,
+            490,
+            162,
+            391,
+            394,
+            284,
+            355,
+            203,
+            442,
+            433,
+            561,
+            140,
+            503
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72,
+              "slope": 125
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/3e6e71d8-70f0-41c8-8839-81f83f1e95a8",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }

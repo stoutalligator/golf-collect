@@ -371,378 +371,378 @@
       "name": "Hayden Golf Club",
       "city": "Hayden",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 35"
     },
     {
       "ogapiId": "0dfe9567-1cf2-47dd-8de1-d02e773009b5",
       "name": "Foothills Executive Golf Course",
       "city": "Fortuna Foothills",
       "holes": 9,
-      "reason": "implausible total par 44"
-    },
-    {
-      "ogapiId": "b03a264d-2781-4520-a98f-5fc1bcee6638",
-      "name": "Desert Sands Golf Course",
-      "city": "Mesa",
-      "holes": 18,
-      "reason": "implausible total par 77"
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 36"
     },
     {
       "ogapiId": "8e578462-5d66-4813-8e7a-34b886098090",
       "name": "Sunland Village Golf Course",
       "city": "Mesa",
       "holes": 18,
-      "reason": "implausible total par 77"
+      "reason": "implausible total par 77; hole pars add to 77 but the card lists par 63"
+    },
+    {
+      "ogapiId": "b03a264d-2781-4520-a98f-5fc1bcee6638",
+      "name": "Desert Sands Golf Course",
+      "city": "Mesa",
+      "holes": 18,
+      "reason": "implausible total par 77; hole pars add to 77 but the card lists par 65"
     },
     {
       "ogapiId": "b0bebdb1-c376-40e4-9245-973d633c4e7e",
       "name": "Tubac Golf Resort Otero Anza",
       "city": "Tubac",
       "holes": 18,
-      "reason": "implausible total par 78"
+      "reason": "implausible total par 78; hole pars add to 78 but the card lists par 71"
     },
     {
       "ogapiId": "ea0be7b8-e96b-4e26-990e-4d9ede38d2ea",
       "name": "Westbrook Golf Club Lakes Course",
       "city": "Peoria",
       "holes": 18,
-      "reason": "implausible total par 79"
-    },
-    {
-      "ogapiId": "478f09f6-1fb7-461a-8b1b-b38e4517914c",
-      "name": "Birdie Ranch At Silver Creek",
-      "city": "Show Low",
-      "holes": 18,
-      "reason": "implausible total par 80"
-    },
-    {
-      "ogapiId": "738e3ad2-b920-400b-b918-e227336fdd52",
-      "name": "Cochise Course At Desert Mountain Golf Club",
-      "city": "Scottsdale",
-      "holes": 18,
-      "reason": "implausible total par 80"
-    },
-    {
-      "ogapiId": "b7ce04e2-37e4-4101-beb5-7da9215f1e1f",
-      "name": "Mission Royale Golf Club",
-      "city": "Casa Grande",
-      "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 79; hole pars add to 79 but the card lists par 71"
     },
     {
       "ogapiId": "28ad79b1-c608-4812-aa7e-79203131f3b7",
       "name": "Pinetop Lakes Golf Country Club",
       "city": "Pinetop",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 63"
+    },
+    {
+      "ogapiId": "478f09f6-1fb7-461a-8b1b-b38e4517914c",
+      "name": "Birdie Ranch At Silver Creek",
+      "city": "Show Low",
+      "holes": 18,
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
+    },
+    {
+      "ogapiId": "738e3ad2-b920-400b-b918-e227336fdd52",
+      "name": "Cochise Course At Desert Mountain Golf Club",
+      "city": "Scottsdale",
+      "holes": 18,
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
+    },
+    {
+      "ogapiId": "b7ce04e2-37e4-4101-beb5-7da9215f1e1f",
+      "name": "Mission Royale Golf Club",
+      "city": "Casa Grande",
+      "holes": 18,
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "d6922a0b-1913-454a-9a13-0b45280cf154",
       "name": "Snowflake Municipal Golf Course 18 Hole Course",
       "city": "Snowflake",
       "holes": 18,
-      "reason": "implausible total par 80"
-    },
-    {
-      "ogapiId": "b3676e93-cf5c-430f-92fb-ed4c8adc9d05",
-      "name": "Arroyo Lakes At Gainey Ranch Golf Club",
-      "city": "Scottsdale",
-      "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "b4e22368-8a12-4835-8604-57868c63298d",
-      "name": "Catalina Saddlebrooke At Saddlebrooke Country Club",
-      "city": "Tucson",
-      "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "7114fd81-173f-4d73-891d-c34cd9e4e067",
-      "name": "Desert Mountain Chiricahua Golf Course",
-      "city": "Scottsdale",
-      "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "661e4924-e6dc-4a8e-9e0e-28576cc1cbdb",
-      "name": "Dove Valley Ranch Golf Club",
-      "city": "Cave Creek",
-      "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "3f8fbd0c-378a-4b04-8842-48f93ef96aff",
       "name": "Fountain Of The Sun Country Club",
       "city": "Mesa",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 63"
+    },
+    {
+      "ogapiId": "b4e22368-8a12-4835-8604-57868c63298d",
+      "name": "Catalina Saddlebrooke At Saddlebrooke Country Club",
+      "city": "Tucson",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 71"
     },
     {
       "ogapiId": "bfe10bdd-4768-4015-946f-10f3245f85ae",
       "name": "Junior National Golf Club",
       "city": "Goodyear",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 71"
+    },
+    {
+      "ogapiId": "b3676e93-cf5c-430f-92fb-ed4c8adc9d05",
+      "name": "Arroyo Lakes At Gainey Ranch Golf Club",
+      "city": "Scottsdale",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
+    },
+    {
+      "ogapiId": "7114fd81-173f-4d73-891d-c34cd9e4e067",
+      "name": "Desert Mountain Chiricahua Golf Course",
+      "city": "Scottsdale",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
+    },
+    {
+      "ogapiId": "661e4924-e6dc-4a8e-9e0e-28576cc1cbdb",
+      "name": "Dove Valley Ranch Golf Club",
+      "city": "Cave Creek",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "4e4f5c91-b173-452b-88d9-e0eafd7a61dc",
       "name": "Laughlin Ranch Golf Club",
       "city": "Bullhead City",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "1646e500-149f-46bc-a62d-0e9c48cbf029",
       "name": "Legend Trail Golf Club",
       "city": "Scottsdale",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "a61c7518-dcdb-4818-82d6-9f55d909b20d",
       "name": "Palmbrook Golf Club",
       "city": "Sun City",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "e0052fd9-41af-41ba-9f05-e845b95cd81f",
       "name": "The Duke At Rancho El Dorado",
       "city": "Maricopa",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "740905fc-941a-4d1e-a461-8777ba3b202d",
       "name": "The Legend at Arrowhead Golf Club",
       "city": "Glendale",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "e3fff08e-95d3-4ac5-bbab-09be068cab33",
       "name": "Troon Country Club",
       "city": "Scottsdale",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "e0a598e0-1d99-44de-9a49-c8cb89698ce2",
       "name": "Union Hills Golf Country Club",
       "city": "Sun City",
       "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "8e22bd7f-4dc0-4e86-b542-a203a39d3c67",
-      "name": "Ahwatukee Country Club",
-      "city": "Phoenix",
-      "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "7c4a5b91-1594-4d3e-b499-828346b2127a",
-      "name": "Desert Forest Golf Club",
-      "city": "Carefree",
-      "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "1c6ee1da-5d86-47a1-8e35-8b3ad8d7a9e3",
-      "name": "Dunes Arroyo At Gainey Ranch Golf Club",
-      "city": "Scottsdale",
-      "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "77216484-4982-48e1-84bd-01c1b13d9ecb",
       "name": "Faldo At Wildfire Golf Club At Desert Ridge Resort",
       "city": "Phoenix",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
+    },
+    {
+      "ogapiId": "8e22bd7f-4dc0-4e86-b542-a203a39d3c67",
+      "name": "Ahwatukee Country Club",
+      "city": "Phoenix",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "7c4a5b91-1594-4d3e-b499-828346b2127a",
+      "name": "Desert Forest Golf Club",
+      "city": "Carefree",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "1c6ee1da-5d86-47a1-8e35-8b3ad8d7a9e3",
+      "name": "Dunes Arroyo At Gainey Ranch Golf Club",
+      "city": "Scottsdale",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "a0221047-1aad-4a74-96e7-7c0408584864",
       "name": "Mountain View Golf Course",
       "city": "Fort Huachuca",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "1bb486c9-87a6-43ed-96c1-efabe6f44ab1",
       "name": "Villa de Paz Golf Course",
       "city": "Phoenix",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "6db03d44-ccdc-4839-a2fc-b168dbbd58b6",
       "name": "Western Skies Golf Club",
       "city": "Gilbert",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "446eda2c-0a12-4e93-8ae2-b9479815cc56",
       "name": "Cocopah Bend Rv Golf Resort",
       "city": "Yuma",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "60b59898-d552-4fd8-99d3-c2098649b443",
       "name": "El Rio Golf Club",
       "city": "Mohave Valley",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "3c53c098-486b-4af1-aaac-b8492b8f92ec",
       "name": "Francisco Grande Hotel and Golf Resort",
       "city": "Casa Grande",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "77a2c24f-29c1-4427-b05d-ac7a590eb28a",
       "name": "Geronimo Course At Desert Mountain Golf Club",
       "city": "Scottsdale",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "4cb7354e-ca3b-4126-9f20-d95d7b829c9f",
       "name": "Huukan Golf Club",
       "city": "Fort Mohave",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "0f999c89-5335-4e4e-b8d7-accacd119d45",
       "name": "Kokopelli Golf Course",
       "city": "Gilbert",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "06030f8b-806b-42f9-8371-d45ef74751c5",
       "name": "Los Lagos Golf Club",
       "city": "Fort Mohave",
       "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "607ab237-db8e-4459-b13c-b318541fbe6a",
-      "name": "Desert Hills Golf Course",
-      "city": "Yuma",
-      "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "005e222b-aeb7-47b9-b486-3dce1366a476",
       "name": "Payson Golf Club",
       "city": "Payson",
       "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "ed054951-f786-4559-a9e5-2dc41d652212",
-      "name": "San Miguel Golf (ex Grande Valley)",
-      "city": "Eloy",
-      "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 71"
     },
     {
       "ogapiId": "0f3ddf77-f812-4a60-833e-4541b927aa50",
       "name": "Tubac Golf Resort Anza Rancho",
       "city": "Tubac",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 71"
+    },
+    {
+      "ogapiId": "607ab237-db8e-4459-b13c-b318541fbe6a",
+      "name": "Desert Hills Golf Course",
+      "city": "Yuma",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "ed054951-f786-4559-a9e5-2dc41d652212",
+      "name": "San Miguel Golf (ex Grande Valley)",
+      "city": "Eloy",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "8c381830-f219-4949-87be-32f3ca6599fe",
       "name": "City Of Douglas Municipal Golf Course",
       "city": "Douglas",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 71"
     },
     {
       "ogapiId": "c5ac04b0-4e71-49d1-b6b3-1a310e0a02e7",
       "name": "Desert Canyon Golf Club",
       "city": "Fountain Hills",
       "holes": 18,
-      "reason": "implausible total par 85"
-    },
-    {
-      "ogapiId": "ef18d74a-c3ac-4f1c-8cf8-f79dae10de7e",
-      "name": "Leisure World Golf Coyote Run Course",
-      "city": "Mesa",
-      "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 71"
     },
     {
       "ogapiId": "2c908b1c-8623-4152-8ee1-a77f93253390",
       "name": "Preserve Golf Course",
       "city": "Saddlebrooke",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "695cb5b7-777e-43df-bbcd-2e6a50cfd320",
       "name": "Tubac Golf Resort Rancho Otero",
       "city": "Tubac",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "ed079121-7eae-4302-9ad9-3c61237d8daa",
       "name": "Valle Vista Golf Course",
       "city": "Kingman",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "c2ca4fc5-9062-46b6-a9ac-6bea1aadae39",
       "name": "Westbrook Golf Club Vistas Course",
       "city": "Peoria",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
-      "ogapiId": "c0394413-1bf7-47e1-b1a6-55012512b826",
-      "name": "Continental Country Club",
-      "city": "Flagstaff",
+      "ogapiId": "ef18d74a-c3ac-4f1c-8cf8-f79dae10de7e",
+      "name": "Leisure World Golf Coyote Run Course",
+      "city": "Mesa",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 73"
     },
     {
       "ogapiId": "2454b4f5-39ee-4e82-88d3-25cddd0140c5",
       "name": "Falcon Dunes Golf Course",
       "city": "Waddell",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 71"
+    },
+    {
+      "ogapiId": "c0394413-1bf7-47e1-b1a6-55012512b826",
+      "name": "Continental Country Club",
+      "city": "Flagstaff",
+      "holes": 18,
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "4223d63c-8a25-4434-9338-536a3888e180",
       "name": "Red Mountain Ranch Country Club",
       "city": "Mesa",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "d6ce7be4-61f4-4977-b782-14d17b7c21a3",
       "name": "Tatum Ranch Golf Club",
       "city": "Cave Creek",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "b56ba307-5b54-4d0b-a75e-05cf57e18a78",
       "name": "White Mountain Country Club",
       "city": "Pinetop",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "6228bb3e-af0b-46ab-9660-fb5d1e5d8a49",
@@ -822,13 +822,6 @@
       "reason": "unknown access type \"Military\""
     },
     {
-      "ogapiId": "4b98dcaf-5133-4a09-9727-62f1bace64fd",
-      "name": "Grand Canyon University Golf Course",
-      "city": "Phoenix",
-      "holes": 18,
-      "reason": "unknown access type \"Municipal/Public\""
-    },
-    {
       "ogapiId": "9bb38cc9-aa35-4ee2-b346-6fc9d0af752c",
       "name": "Quail Canyon Golf Course",
       "city": "Tucson",
@@ -843,123 +836,11 @@
       "reason": "unknown access type \"null\""
     },
     {
-      "ogapiId": "11966fb8-0e49-4964-b0ff-42fdbd722184",
-      "name": "Roadhaven Golf Course",
-      "city": "Apache Junction",
-      "holes": 9,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "aad33b1c-4513-4367-bb40-3fc12becddb1",
-      "name": "Seville Golf Country Club",
-      "city": "Gilbert",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "c8ebbc71-4ce0-4852-afcb-85493917a1e5",
-      "name": "The Golf Club At Dove Mountain Saguaro Tortolita",
-      "city": "Marana",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "3f03861a-764b-436d-ad50-dbc147c557b3",
-      "name": "The Golf Club At Dove Mountain Tortolita Wild Burro",
-      "city": "Marana",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "18187dee-edd7-4f0c-b691-664c30c1a049",
-      "name": "The Golf Club At Dove Mountain Wild Burro Saguaro",
-      "city": "Marana",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "b9257887-67ff-4fca-a63e-2dd39793a42b",
-      "name": "Torreon Golf Club Cabin Course",
-      "city": "Show Low",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "d86e213c-4226-4b7f-bf6e-1ea416bc84a7",
-      "name": "Torreon Golf Club Tower Course",
-      "city": "Show Low",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "e7208295-15a9-41fe-a837-0fb1861d5177",
-      "name": "Lakes Dunes At Gainey Ranch Golf Club",
-      "city": "Scottsdale",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Private\""
-    },
-    {
-      "ogapiId": "ab72df02-36aa-43e5-aa06-d5c0b7ce183e",
-      "name": "North At Boulders Golf Club Resort",
-      "city": "Carefree",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Private\""
-    },
-    {
-      "ogapiId": "af463758-7ffe-4599-9220-d787bffaa753",
-      "name": "The Club At Seven Canyons",
-      "city": "Sedona",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Private\""
-    },
-    {
-      "ogapiId": "98adce79-395a-4887-bf31-52c558fd4f9e",
-      "name": "South At Boulders Golf Club Resort",
-      "city": "Carefree",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Public\""
-    },
-    {
-      "ogapiId": "8213cf54-0c7f-48a6-b9a8-90410fbd6265",
-      "name": "The Boulders Golf Club",
-      "city": "Scottsdale",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Public\""
-    },
-    {
-      "ogapiId": "30f96f4e-28b2-4662-b816-86c6edfb3ea7",
-      "name": "Los Caballeros Golf Club",
-      "city": "Wickenburg",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Semi-Private\""
-    },
-    {
       "ogapiId": "91b95bb7-d54f-41c5-a44d-c64cd2967d8f",
       "name": "Saddlebrooke Ranch Golf Club",
       "city": "Oracle",
       "holes": 18,
       "reason": "unknown access type \"Semi-Private/Community\""
-    },
-    {
-      "ogapiId": "ee8df8b8-6141-4a4f-bd6c-c31ea220e727",
-      "name": "Great Eagle Golf Club",
-      "city": "Surprise",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
-    },
-    {
-      "ogapiId": "f6322805-0120-43b4-9804-c125b307586f",
-      "name": "Kino Springs Golf Course",
-      "city": "Nogales",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
-    },
-    {
-      "ogapiId": "464393b5-0f87-4cd0-a01c-a7d6f2b8a744",
-      "name": "Sunbird Golf Resort",
-      "city": "Chandler",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
     }
   ]
 }

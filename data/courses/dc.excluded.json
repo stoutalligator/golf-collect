@@ -1,13 +1,19 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-22",
   "state": "DC",
   "excluded": [
+    {
+      "name": "East Potomac Blue Course",
+      "city": "Washington",
+      "holes": 18,
+      "reason": "duplicate of east-potomac-golf-links-blue-course (same card and 0.48 mi apart, \"East Potomac Blue Course\" ≈ \"East Potomac Golf Links Blue Course\")"
+    },
     {
       "ogapiId": "4d94b22c-30cc-45d7-ab47-41639840f922",
       "name": "Langston Golf Course",
       "city": "Washington",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "91a374f7-28ff-4fc9-afa9-f5936242d87e",
@@ -29,12 +35,6 @@
       "city": "Washington",
       "holes": 9,
       "reason": "unknown access type \"Military\""
-    },
-    {
-      "name": "East Potomac Blue Course",
-      "city": "Washington",
-      "holes": 18,
-      "reason": "duplicate of east-potomac-golf-links-blue-course (same card and 0.48 mi apart, \"East Potomac Blue Course\" ≈ \"East Potomac Golf Links Blue Course\")"
     }
   ]
 }

@@ -2182,6 +2182,289 @@
       }
     },
     {
+      "id": "devils-tower-the-golf-club-course",
+      "name": "Devils Tower (The Golf Club Course)",
+      "city": "Hulett",
+      "state": "WY",
+      "region": "mountain-west",
+      "access": "private",
+      "location": {
+        "lat": 44.6800359809,
+        "lng": -104.5936310291
+      },
+      "website": "http://www.devilstowergolf.com",
+      "yearOpened": 1997,
+      "description": "Private 18-hole course in Hulett, par 72, playing up to 7,111 yards, dating to 1997.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 17
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 13,
+          "par": 5,
+          "handicap": 14
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 15,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 18
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 72,
+          "totalYards": 7111,
+          "yardages": [
+            537,
+            425,
+            455,
+            525,
+            225,
+            402,
+            143,
+            469,
+            313,
+            405,
+            400,
+            171,
+            546,
+            433,
+            603,
+            198,
+            457,
+            404
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.1,
+              "slope": 129
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6628,
+          "yardages": [
+            509,
+            374,
+            404,
+            495,
+            207,
+            385,
+            125,
+            417,
+            292,
+            390,
+            385,
+            145,
+            515,
+            406,
+            582,
+            181,
+            433,
+            383
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71,
+              "slope": 125
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6164,
+          "yardages": [
+            463,
+            351,
+            377,
+            465,
+            181,
+            364,
+            118,
+            387,
+            255,
+            373,
+            351,
+            128,
+            491,
+            384,
+            570,
+            139,
+            408,
+            359
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.6,
+              "slope": 117
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 5361,
+          "yardages": [
+            445,
+            328,
+            345,
+            400,
+            91,
+            348,
+            91,
+            363,
+            222,
+            320,
+            309,
+            111,
+            392,
+            324,
+            546,
+            120,
+            336,
+            270
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.6,
+              "slope": 112
+            }
+          }
+        },
+        {
+          "id": "brown",
+          "name": "Brown",
+          "par": 72,
+          "totalYards": 4675,
+          "yardages": [
+            345,
+            308,
+            306,
+            370,
+            91,
+            248,
+            91,
+            285,
+            202,
+            280,
+            267,
+            82,
+            374,
+            291,
+            531,
+            82,
+            281,
+            241
+          ],
+          "ratings": {
+            "men": {
+              "rating": 65.8,
+              "slope": 112
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/13b2b785-c6d8-4da1-ab44-8d846286ae2b",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "douglas-golf-club",
       "name": "Douglas Golf Club",
       "city": "Douglas",
@@ -6603,6 +6886,286 @@
         "notes": [
           "Blue: listed as 3580 yards; total taken from the hole yardages (3480).",
           "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "shooting-star-of-jackson-hole",
+      "name": "Shooting Star Of Jackson Hole",
+      "city": "Teton Village",
+      "state": "WY",
+      "region": "mountain-west",
+      "access": "private",
+      "location": {
+        "lat": 43.5787856536,
+        "lng": -110.8277335152
+      },
+      "website": "http://shootingstarjh.com",
+      "yearOpened": 2009,
+      "description": "Private 18-hole course in Teton Village, par 72, playing up to 7,648 yards, dating to 2009.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 10,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 11,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 15,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 8
+        }
+      ],
+      "tees": [
+        {
+          "id": "championship",
+          "name": "Championship",
+          "par": 72,
+          "totalYards": 7648,
+          "yardages": [
+            392,
+            199,
+            594,
+            371,
+            532,
+            256,
+            337,
+            450,
+            545,
+            186,
+            548,
+            481,
+            335,
+            523,
+            644,
+            470,
+            266,
+            519
+          ],
+          "ratings": {
+            "men": {
+              "rating": 75,
+              "slope": 137
+            }
+          }
+        },
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 72,
+          "totalYards": 7225,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 73.7,
+              "slope": 134
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 7162,
+          "yardages": [
+            392,
+            177,
+            553,
+            371,
+            514,
+            209,
+            337,
+            418,
+            545,
+            186,
+            548,
+            424,
+            314,
+            496,
+            594,
+            372,
+            218,
+            494
+          ],
+          "ratings": {
+            "men": {
+              "rating": 67.2,
+              "slope": 116
+            },
+            "women": {
+              "rating": 70.6,
+              "slope": 124
+            }
+          }
+        },
+        {
+          "id": "silver",
+          "name": "Silver",
+          "par": 72,
+          "totalYards": 6580,
+          "yardages": [
+            365,
+            162,
+            521,
+            339,
+            461,
+            180,
+            300,
+            383,
+            511,
+            165,
+            508,
+            389,
+            284,
+            449,
+            579,
+            353,
+            189,
+            442
+          ],
+          "ratings": {
+            "men": {
+              "rating": 62.6,
+              "slope": 102
+            },
+            "women": {
+              "rating": 67,
+              "slope": 113
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 5719,
+          "yardages": [
+            317,
+            134,
+            452,
+            298,
+            418,
+            121,
+            266,
+            337,
+            436,
+            122,
+            467,
+            349,
+            251,
+            384,
+            502,
+            335,
+            150,
+            380
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71,
+              "slope": 129
+            },
+            "women": {
+              "rating": 75.7,
+              "slope": 137
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/00d2e5a5-49c3-41db-acd3-49227c582f10",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Championship: listed as 7550 yards; total taken from the hole yardages (7648).",
+          "Gold: listed as 6672 yards; total taken from the hole yardages (5719).",
+          "Blue: listed as 5844 yards; total taken from the hole yardages (7162).",
+          "Silver: listed as 5033 yards; total taken from the hole yardages (6580).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }

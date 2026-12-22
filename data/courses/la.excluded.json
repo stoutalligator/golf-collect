@@ -119,322 +119,322 @@
       "name": "Eunice Country Club",
       "city": "Eunice",
       "holes": 9,
-      "reason": "implausible total par 39"
-    },
-    {
-      "ogapiId": "9a2c86f8-3880-4d72-b01a-39859c90ec48",
-      "name": "Lake Bruin Golf Country Club",
-      "city": "Newellton",
-      "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "b8c76888-64cb-427d-a4a2-3452fe8fb811",
       "name": "The Pines At North Park",
       "city": "Denham Springs",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
-      "ogapiId": "45a379f4-6cde-4c98-8815-3b793362b134",
-      "name": "Coushatta Country Club",
-      "city": "Coushatta",
+      "ogapiId": "9a2c86f8-3880-4d72-b01a-39859c90ec48",
+      "name": "Lake Bruin Golf Country Club",
+      "city": "Newellton",
       "holes": 9,
-      "reason": "implausible total par 40"
-    },
-    {
-      "ogapiId": "69a4c70e-fd7d-4c6a-8b5f-46223c324263",
-      "name": "Oak Lake Golf Course",
-      "city": "Clinton",
-      "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 36"
     },
     {
       "ogapiId": "043dfacb-fe35-43f5-b073-d81ca909ecee",
       "name": "Oakland Plantation Golf Course At Lsu",
       "city": "Alexandria",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 35"
     },
     {
-      "ogapiId": "74e86443-a714-4327-be49-94128d93ad09",
-      "name": "Bayou Country Club",
-      "city": "Thibodaux",
+      "ogapiId": "45a379f4-6cde-4c98-8815-3b793362b134",
+      "name": "Coushatta Country Club",
+      "city": "Coushatta",
       "holes": 9,
-      "reason": "implausible total par 41"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
+    },
+    {
+      "ogapiId": "69a4c70e-fd7d-4c6a-8b5f-46223c324263",
+      "name": "Oak Lake Golf Course",
+      "city": "Clinton",
+      "holes": 9,
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "f9e51034-d853-405f-9299-6377d30e6688",
       "name": "Jerry Tim Brooks Golf Course",
       "city": "Shreveport",
       "holes": 9,
-      "reason": "implausible total par 41"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 33"
+    },
+    {
+      "ogapiId": "74e86443-a714-4327-be49-94128d93ad09",
+      "name": "Bayou Country Club",
+      "city": "Thibodaux",
+      "holes": 9,
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 34"
     },
     {
       "ogapiId": "3976da6f-2871-44dc-9220-78559cd1ff64",
       "name": "Twin Oaks Golf Country Club",
       "city": "Winnsboro",
       "holes": 9,
-      "reason": "implausible total par 41"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "5db15e1e-276a-4395-a7bd-1eb2db82be95",
       "name": "Ville Platte Golf Country Club",
       "city": "Ville Platte",
       "holes": 9,
-      "reason": "implausible total par 41"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "5a7b868c-ffbc-456c-8136-34f173c2beb7",
       "name": "Bogalusa Country Club",
       "city": "Bogalusa",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 35"
     },
     {
       "ogapiId": "69c2b2d5-d07e-44dd-9fb3-f02f1a403131",
       "name": "Haynesville Golf Course",
       "city": "Haynesville",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
     },
     {
       "ogapiId": "2c03c4ce-6636-45e2-99e0-84271de327e5",
       "name": "Meadow Lake Golf Country Club",
       "city": "Bernice",
       "holes": 9,
-      "reason": "implausible total par 44"
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 36"
     },
     {
       "ogapiId": "2305a9b9-7d29-482a-950c-8bb2053c5b7e",
       "name": "Oakwing Golf Club",
       "city": "Alexandria",
       "holes": 18,
-      "reason": "implausible total par 79"
+      "reason": "implausible total par 79; hole pars add to 79 but the card lists par 72"
     },
     {
       "ogapiId": "64aca54a-292f-4d2b-aa17-89c6fcb7ae86",
       "name": "Lsu Golf Course",
       "city": "Baton Rouge",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "bd6b28e4-4df2-4a3c-a176-97b089721da7",
       "name": "Abita Springs Golf Country Club",
       "city": "Abita Springs",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "50b8eb32-d104-4430-b094-decbe412b49b",
       "name": "Chennault Park Golf Course",
       "city": "Monroe",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "65db04da-1d9e-4885-8d39-b26ad97eb200",
       "name": "Copper Mill Golf Club",
       "city": "Zachary",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "c108b301-606a-4b08-ad70-5d739d0041ea",
       "name": "Lake Charles Country Club",
       "city": "Lake Charles",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "7d0a5a6b-bf99-45c9-b8f3-20176f3db921",
       "name": "Mallard Golf Club",
       "city": "Lake Charles",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "c847f0fa-1013-4fa2-bc81-b482016b925a",
       "name": "Stonebridge Golf Club Of New Orleans Championship Course",
       "city": "Gretna",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "a3918d5e-b9bf-41c2-a3ab-2d589dd2b152",
       "name": "Timberlane Golf Recreation",
       "city": "Gretna",
       "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "a357289f-9687-4c66-b21b-4483f7df038b",
-      "name": "Cypress Bend Golf Resort",
-      "city": "Many",
-      "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "4df7283a-4c67-4aa1-b753-06ead13a9bf4",
       "name": "New Orleans Country Club",
       "city": "New Orleans",
       "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "40861f01-d217-4a38-b97e-ce2d6cb745a7",
-      "name": "Pelican Point Golf Club Links Course",
-      "city": "Gonzales",
-      "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "df53d7ed-3138-4085-a714-9dc45a50fb15",
-      "name": "Pinewood Golf Club",
-      "city": "Slidell",
-      "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
       "ogapiId": "359f2165-4b31-4f4b-9552-1c2f4b705b35",
       "name": "Spanish Trail Golf Course",
       "city": "Saint Martinville",
       "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "85256df1-c9c3-498f-a0a9-413cf18ca1a9",
-      "name": "Sugar Oaks Golf Country Club",
-      "city": "New Iberia",
-      "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
       "ogapiId": "04626555-7df2-4743-bf74-7f0b2dd60ec4",
       "name": "The Bluffs On Thompson Creek",
       "city": "St Francisville",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
+    },
+    {
+      "ogapiId": "a357289f-9687-4c66-b21b-4483f7df038b",
+      "name": "Cypress Bend Golf Resort",
+      "city": "Many",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "40861f01-d217-4a38-b97e-ce2d6cb745a7",
+      "name": "Pelican Point Golf Club Links Course",
+      "city": "Gonzales",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "df53d7ed-3138-4085-a714-9dc45a50fb15",
+      "name": "Pinewood Golf Club",
+      "city": "Slidell",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "85256df1-c9c3-498f-a0a9-413cf18ca1a9",
+      "name": "Sugar Oaks Golf Country Club",
+      "city": "New Iberia",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "81e617bf-bf88-40d3-8f8c-3ca6c71e7925",
       "name": "Beauregard Country Club",
       "city": "DeRidder",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "ac16952f-247b-4ab4-ad5c-445059b55e28",
       "name": "Beaver Creek Golf Course",
       "city": "Zachary",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "1ebfe89f-f9fa-4f9c-bdae-53a3566457b7",
       "name": "Joseph M Bartholomew Golf Course",
       "city": "New Orleans",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "ef39e7ea-951e-47ed-af5f-67ea035e7954",
       "name": "Oakland Plantation Country Club",
       "city": "Plain Dealing",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 70"
     },
     {
       "ogapiId": "3ae26966-09d0-4799-ae5e-b5942cdf6444",
       "name": "Southern Oaks Country Club",
       "city": "Abbeville",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "4b818eb6-721d-4711-aa6f-a1f441460d62",
       "name": "Bayou Barriere Golf Course",
       "city": "Belle Chasse",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 71"
     },
     {
       "ogapiId": "0f16599d-d2de-45b4-b2ce-48ef7b84514a",
       "name": "Chateau Golf Country Club",
       "city": "Kenner",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "ad8a6d7a-85f6-4b92-94f5-02cc1a50b715",
       "name": "Jennings Golf Club",
       "city": "Jennings",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "42c448c8-0998-421e-aa24-e8ad595952b6",
       "name": "Trails End Golf Course",
       "city": "Arcadia",
       "holes": 18,
-      "reason": "implausible total par 85"
-    },
-    {
-      "ogapiId": "c938251d-887a-4a2b-a546-7f13205e672f",
-      "name": "Calvert Crossing Golf Club",
-      "city": "Calhoun",
-      "holes": 18,
-      "reason": "implausible total par 86"
-    },
-    {
-      "ogapiId": "9ba11d3a-9d79-4ab2-8607-7104c3abcf11",
-      "name": "East Ridge Country Club",
-      "city": "Shreveport",
-      "holes": 18,
-      "reason": "implausible total par 86"
-    },
-    {
-      "ogapiId": "63027030-42ca-4507-acda-43b608053dd3",
-      "name": "Franklinton Country Club",
-      "city": "Franklinton",
-      "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "489e906e-6e38-4fed-a232-043803aa8de5",
       "name": "Querbes Park Golf Course",
       "city": "Shreveport",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 71"
+    },
+    {
+      "ogapiId": "c938251d-887a-4a2b-a546-7f13205e672f",
+      "name": "Calvert Crossing Golf Club",
+      "city": "Calhoun",
+      "holes": 18,
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
+    },
+    {
+      "ogapiId": "9ba11d3a-9d79-4ab2-8607-7104c3abcf11",
+      "name": "East Ridge Country Club",
+      "city": "Shreveport",
+      "holes": 18,
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
+    },
+    {
+      "ogapiId": "63027030-42ca-4507-acda-43b608053dd3",
+      "name": "Franklinton Country Club",
+      "city": "Franklinton",
+      "holes": 18,
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "731af04d-21f7-44cd-9e0e-196db02cc128",
       "name": "Royal Golf Club",
       "city": "Slidell",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "87bbc1b2-66cc-41e7-be48-3c80a41166e8",
       "name": "The Jay Lionel Hebert Municipal Golf Course",
       "city": "Lafayette",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "e4601b45-16d9-4a4b-8ad9-fea909cd6386",
       "name": "Cam2 Golf Club At Springview",
       "city": "Roseland",
       "holes": 18,
-      "reason": "implausible total par 87"
+      "reason": "implausible total par 87; hole pars add to 87 but the card lists par 72"
     },
     {
       "ogapiId": "04e8782d-526e-43a8-9d93-4b6b42f909aa",
       "name": "Warrior Hills Golf Course",
       "city": "Fort Johnson South",
       "holes": 18,
-      "reason": "implausible total par 88"
+      "reason": "implausible total par 88; hole pars add to 88 but the card lists par 72"
     },
     {
       "ogapiId": "c32cc65b-2d5c-44ec-934e-5a44a3d674f5",
@@ -476,14 +476,14 @@
       "name": "Mallard Cove Golf Course",
       "city": "Lake Charles",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "454d5330-3c9d-4653-9a95-7fdaa1842756",
       "name": "Pelican Point Golf and Country Club",
       "city": "Gonzales",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 84 but the card lists par 72"
     }
   ]
 }

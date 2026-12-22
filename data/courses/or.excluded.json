@@ -482,119 +482,119 @@
       "name": "Vernonia Golf Club",
       "city": "Vernonia",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "05fe651c-7e0c-4eb6-9cb6-2c0aaffd5ac1",
       "name": "Seaside Golf Club",
       "city": "Seaside",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 35"
     },
     {
       "ogapiId": "db121e3e-68d1-4f04-b50f-2abc2ca9ec1d",
       "name": "The Dalles Golf Country Club",
       "city": "The Dalles",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 35"
     },
     {
       "ogapiId": "a2c23c06-b9b8-46bf-84d6-f1b368d0e0a9",
       "name": "Michelbook Country Club",
       "city": "McMinnville",
       "holes": 18,
-      "reason": "implausible total par 77"
-    },
-    {
-      "ogapiId": "0bc0e81e-dc5f-4449-95c4-289e980e297c",
-      "name": "Buffalo Peak Golf Course",
-      "city": "Union",
-      "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 77; hole pars add to 77 but the card lists par 72"
     },
     {
       "ogapiId": "a076522c-0785-44a9-ba01-2559be4867a4",
       "name": "Oregon City Golf Club",
       "city": "Oregon City",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
+    },
+    {
+      "ogapiId": "0bc0e81e-dc5f-4449-95c4-289e980e297c",
+      "name": "Buffalo Peak Golf Course",
+      "city": "Union",
+      "holes": 18,
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "ea9929ff-d876-408b-9ec8-44db3f1a92d3",
       "name": "Woodburn Golf Course",
       "city": "Woodburn",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "172aad79-6248-4b09-b900-50cd0710894f",
       "name": "Bayou Golf Club",
       "city": "McMinnville",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "1201c4e2-2442-4051-86a3-b7815bbb006c",
       "name": "Reames Golf and Country Club",
       "city": "Klamath Falls",
       "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "9a8bff5c-50e8-41e3-8270-05d5b842373d",
-      "name": "Bay Breeze Golf Course",
-      "city": "Tillamook",
-      "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "a873f135-f1fa-4c7e-b8e3-5bc3ec54bebf",
-      "name": "Langdon Farms Golf Course",
-      "city": "Wilsonville",
-      "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "6234ca15-6863-404e-b2c8-288a7f4e0c89",
       "name": "Middlefield Golf Course",
       "city": "Cottage Grove",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 67"
+    },
+    {
+      "ogapiId": "9a8bff5c-50e8-41e3-8270-05d5b842373d",
+      "name": "Bay Breeze Golf Course",
+      "city": "Tillamook",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
+    },
+    {
+      "ogapiId": "a873f135-f1fa-4c7e-b8e3-5bc3ec54bebf",
+      "name": "Langdon Farms Golf Course",
+      "city": "Wilsonville",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
     },
     {
       "ogapiId": "e29e789d-1dab-4a3a-8568-13e72e044661",
       "name": "OGA Golf Course",
       "city": "Woodburn",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "6003defa-3aba-4041-9d88-eb71e6f20146",
       "name": "Langdon Farms Golf Course",
       "city": "Wilsonville",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 71"
     },
     {
       "ogapiId": "2383ebd9-cd57-4526-bf53-fca639af82ba",
       "name": "Ocean Dunes Golf Links",
       "city": "Florence",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 71"
     },
     {
       "ogapiId": "43f18b83-b63f-4a2f-86b9-a7e0a315061c",
       "name": "Pinecone Thistle At Resort At The Mountain The",
       "city": "Welches",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 70"
     },
     {
       "ogapiId": "430b9648-086e-492c-acf9-e27d0c41b5a0",
       "name": "River's Edge Golf Course",
       "city": "Bend",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "d6d769a2-f866-4838-ba44-5d197f6bedf3",
@@ -615,7 +615,7 @@
       "name": "Forest Hills Country Club",
       "city": "Reedsport",
       "holes": 9,
-      "reason": "stroke index is not 9 distinct values in 1–18"
+      "reason": "stroke index is not 9 distinct values in 1–18; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "b32c2af9-db80-4cca-8b17-0371431d8f9a",
@@ -637,20 +637,6 @@
       "city": "Milwaukie",
       "holes": 18,
       "reason": "stroke index is not exactly 1–18"
-    },
-    {
-      "ogapiId": "35c12b68-bc57-41df-9ac9-84e591f03542",
-      "name": "Chinook Winds Golf Resort",
-      "city": "Lincoln City",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
-    },
-    {
-      "ogapiId": "65c1a26b-94cb-4ce0-ab42-a03b5dceafe4",
-      "name": "Emerald Valley Golf Course",
-      "city": "Creswell",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
     }
   ]
 }

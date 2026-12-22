@@ -2489,6 +2489,169 @@
       }
     },
     {
+      "id": "hoakalei-country-club",
+      "name": "Hoakalei Country Club",
+      "city": "Kapolei",
+      "state": "HI",
+      "region": "hawaii",
+      "access": "private",
+      "location": {
+        "lat": 21.31477,
+        "lng": -158.0346594
+      },
+      "architect": "Ernie Els, Greg Letsche",
+      "description": "Private 18-hole course in Kapolei, par 72, playing up to 7,413 yards, designed by Ernie Els, Greg Letsche.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 13
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 17
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 6
+        },
+        {
+          "number": 14,
+          "par": 3,
+          "handicap": 2
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 8
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 4
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 18,
+          "par": 3,
+          "handicap": 14
+        }
+      ],
+      "tees": [
+        {
+          "id": "championship",
+          "name": "Championship",
+          "par": 72,
+          "totalYards": 7413,
+          "yardages": null,
+          "ratings": {}
+        },
+        {
+          "id": "players",
+          "name": "Players",
+          "par": 72,
+          "totalYards": 6732,
+          "yardages": null,
+          "ratings": {}
+        },
+        {
+          "id": "member",
+          "name": "Member",
+          "par": 72,
+          "totalYards": 6226,
+          "yardages": null,
+          "ratings": {}
+        },
+        {
+          "id": "middle",
+          "name": "Middle",
+          "par": 72,
+          "totalYards": 5673,
+          "yardages": null,
+          "ratings": {}
+        },
+        {
+          "id": "forward",
+          "name": "Forward",
+          "par": 72,
+          "totalYards": 5035,
+          "yardages": null,
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/585ef82e-0e1e-4da3-a118-f6e8338624c0",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "hokulia-the-club-course",
       "name": "Hokulia (The Club Course)",
       "city": "Kealakekua",
@@ -3045,6 +3208,794 @@
         "notes": [
           "Black: listed as 6552 yards; total taken from the hole yardages (6564).",
           "White: listed as 6040 yards; total taken from the hole yardages (6000).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "hualalai-ke-olu-course",
+      "name": "Hualalai (Ke Olu Course)",
+      "city": "Kailua-Kona",
+      "state": "HI",
+      "region": "hawaii",
+      "access": "private",
+      "location": {
+        "lat": 19.8277883,
+        "lng": -155.9916653
+      },
+      "website": "https://www.fourseasons.com/hualalai/golf/",
+      "architect": "Jack Nicklaus",
+      "yearOpened": 2002,
+      "description": "Private 18-hole course in Kailua-Kona, par 72, playing up to 7,190 yards, designed by Jack Nicklaus, dating to 2002.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 2
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 5,
+          "handicap": 12
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 6
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 10
+        }
+      ],
+      "tees": [
+        {
+          "id": "pohaku",
+          "name": "Pohaku",
+          "par": 72,
+          "totalYards": 7190,
+          "yardages": [
+            441,
+            582,
+            186,
+            409,
+            528,
+            343,
+            161,
+            465,
+            397,
+            451,
+            219,
+            417,
+            545,
+            441,
+            197,
+            347,
+            449,
+            612
+          ],
+          "ratings": {
+            "men": {
+              "rating": 75.3,
+              "slope": 132
+            }
+          }
+        },
+        {
+          "id": "championship",
+          "name": "Championship",
+          "par": 72,
+          "totalYards": 6898,
+          "yardages": [
+            441,
+            558,
+            179,
+            386,
+            495,
+            334,
+            147,
+            465,
+            351,
+            426,
+            194,
+            389,
+            545,
+            419,
+            183,
+            325,
+            449,
+            612
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.3,
+              "slope": 127
+            }
+          }
+        },
+        {
+          "id": "regular",
+          "name": "Regular",
+          "par": 72,
+          "totalYards": 6150,
+          "yardages": [
+            395,
+            540,
+            166,
+            348,
+            480,
+            307,
+            134,
+            377,
+            315,
+            389,
+            150,
+            339,
+            486,
+            395,
+            152,
+            325,
+            354,
+            498
+          ],
+          "ratings": {
+            "women": {
+              "rating": 76,
+              "slope": 132
+            },
+            "men": {
+              "rating": 70.2,
+              "slope": 123
+            }
+          }
+        },
+        {
+          "id": "mua",
+          "name": "Mua",
+          "par": 72,
+          "totalYards": 5168,
+          "yardages": [
+            314,
+            442,
+            127,
+            283,
+            427,
+            246,
+            112,
+            305,
+            287,
+            314,
+            114,
+            297,
+            437,
+            309,
+            128,
+            270,
+            311,
+            445
+          ],
+          "ratings": {
+            "men": {
+              "rating": 65.2,
+              "slope": 113
+            },
+            "women": {
+              "rating": 70.5,
+              "slope": 117
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/e9a3bed3-9e33-4139-9707-f6d9d73a3853",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Championship: listed as 6734 yards; total taken from the hole yardages (6898).",
+          "Mua: listed as 5374 yards; total taken from the hole yardages (5168).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "hualalai-golf-club-nicklaus-course",
+      "name": "Hualalai Golf Club Nicklaus Course",
+      "city": "Kailua-Kona",
+      "state": "HI",
+      "region": "hawaii",
+      "access": "private",
+      "location": {
+        "lat": 19.8232971,
+        "lng": -155.9892799
+      },
+      "architect": "Nicklaus",
+      "description": "Private 18-hole course in Kailua-Kona, par 72, playing up to 7,117 yards, designed by Nicklaus.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 15
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "handicap": 16
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 10
+        }
+      ],
+      "tees": [
+        {
+          "id": "mahope",
+          "name": "Mahope",
+          "par": 72,
+          "totalYards": 7117,
+          "yardages": [
+            397,
+            434,
+            422,
+            526,
+            205,
+            392,
+            556,
+            227,
+            461,
+            566,
+            416,
+            167,
+            387,
+            519,
+            428,
+            440,
+            164,
+            410
+          ],
+          "ratings": {
+            "men": {
+              "rating": 74.7,
+              "slope": 129
+            }
+          }
+        },
+        {
+          "id": "championship",
+          "name": "Championship",
+          "par": 72,
+          "totalYards": 6632,
+          "yardages": [
+            363,
+            394,
+            396,
+            505,
+            174,
+            359,
+            538,
+            217,
+            425,
+            547,
+            389,
+            145,
+            359,
+            502,
+            384,
+            408,
+            161,
+            366
+          ],
+          "ratings": {
+            "women": {
+              "rating": 78.3,
+              "slope": 137
+            },
+            "men": {
+              "rating": 71.5,
+              "slope": 126
+            }
+          }
+        },
+        {
+          "id": "regular",
+          "name": "Regular",
+          "par": 72,
+          "totalYards": 6032,
+          "yardages": [
+            328,
+            357,
+            362,
+            463,
+            151,
+            319,
+            492,
+            203,
+            382,
+            517,
+            345,
+            131,
+            330,
+            493,
+            322,
+            369,
+            143,
+            325
+          ],
+          "ratings": {
+            "women": {
+              "rating": 74.9,
+              "slope": 130
+            },
+            "men": {
+              "rating": 68.5,
+              "slope": 123
+            }
+          }
+        },
+        {
+          "id": "mua",
+          "name": "Mua",
+          "par": 72,
+          "totalYards": 5374,
+          "yardages": [
+            303,
+            323,
+            327,
+            409,
+            126,
+            288,
+            422,
+            166,
+            348,
+            473,
+            323,
+            97,
+            303,
+            435,
+            294,
+            316,
+            126,
+            295
+          ],
+          "ratings": {
+            "women": {
+              "rating": 71.2,
+              "slope": 117
+            },
+            "men": {
+              "rating": 65.4,
+              "slope": 113
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/9ce97004-c961-48d7-9e2a-b5e49a0546ba",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "hualalai-golf-course",
+      "name": "Hualalai Golf Course",
+      "city": "Kailua-Kona",
+      "state": "HI",
+      "region": "hawaii",
+      "access": "private",
+      "location": {
+        "lat": 19.8277883,
+        "lng": -155.9916653
+      },
+      "website": "https://www.fourseasons.com/hualalai/golf/",
+      "architect": "Jack Nicklaus",
+      "yearOpened": 1996,
+      "description": "Private 18-hole course in Kailua-Kona, par 72, playing up to 7,117 yards, designed by Jack Nicklaus, dating to 1996.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 15
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "handicap": 16
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 10
+        }
+      ],
+      "tees": [
+        {
+          "id": "mahope",
+          "name": "Mahope",
+          "par": 72,
+          "totalYards": 7117,
+          "yardages": [
+            397,
+            434,
+            422,
+            526,
+            205,
+            392,
+            556,
+            227,
+            461,
+            566,
+            416,
+            167,
+            387,
+            519,
+            428,
+            440,
+            164,
+            410
+          ],
+          "ratings": {
+            "men": {
+              "rating": 74.7,
+              "slope": 129
+            }
+          }
+        },
+        {
+          "id": "championship",
+          "name": "Championship",
+          "par": 72,
+          "totalYards": 6632,
+          "yardages": [
+            363,
+            394,
+            396,
+            505,
+            174,
+            359,
+            538,
+            217,
+            425,
+            547,
+            389,
+            145,
+            359,
+            502,
+            384,
+            408,
+            161,
+            366
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.5,
+              "slope": 126
+            },
+            "women": {
+              "rating": 78.3,
+              "slope": 137
+            }
+          }
+        },
+        {
+          "id": "regular",
+          "name": "Regular",
+          "par": 72,
+          "totalYards": 6032,
+          "yardages": [
+            328,
+            357,
+            362,
+            463,
+            151,
+            319,
+            492,
+            203,
+            382,
+            517,
+            345,
+            131,
+            330,
+            493,
+            322,
+            369,
+            143,
+            325
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.5,
+              "slope": 123
+            },
+            "women": {
+              "rating": 74.9,
+              "slope": 130
+            }
+          }
+        },
+        {
+          "id": "mua",
+          "name": "Mua",
+          "par": 72,
+          "totalYards": 5374,
+          "yardages": [
+            303,
+            323,
+            327,
+            409,
+            126,
+            288,
+            422,
+            166,
+            348,
+            473,
+            323,
+            97,
+            303,
+            435,
+            294,
+            316,
+            126,
+            295
+          ],
+          "ratings": {
+            "women": {
+              "rating": 71.2,
+              "slope": 117
+            },
+            "men": {
+              "rating": 65.4,
+              "slope": 113
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/8ccf9c98-780b-48ce-b699-f4d6b9124eab",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -4911,6 +5862,218 @@
       }
     },
     {
+      "id": "kiahuna-golf-club",
+      "name": "Kiahuna Golf Club",
+      "city": "Poipu",
+      "state": "HI",
+      "region": "hawaii",
+      "access": "semi-private",
+      "location": {
+        "lat": 21.882507,
+        "lng": -159.458778
+      },
+      "website": "https://www.kiahunagolf.com/",
+      "architect": "Robert Trent Jones II",
+      "yearOpened": 1984,
+      "description": "Semi-private 18-hole course in Poipu, par 70, playing up to 6,925 yards, designed by Robert Trent Jones II, dating to 1984.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 15,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 4
+        }
+      ],
+      "tees": [
+        {
+          "id": "lima",
+          "name": "Lima",
+          "par": 70,
+          "totalYards": 6925,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 73.5,
+              "slope": 134
+            }
+          }
+        },
+        {
+          "id": "blue-ginger",
+          "name": "Blue Ginger",
+          "par": 70,
+          "totalYards": 6214,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 70.3,
+              "slope": 126
+            }
+          }
+        },
+        {
+          "id": "white-hibiscus",
+          "name": "White Hibiscus",
+          "par": 70,
+          "totalYards": 5560,
+          "yardages": null,
+          "ratings": {
+            "women": {
+              "rating": 72,
+              "slope": 121
+            },
+            "men": {
+              "rating": 67.4,
+              "slope": 120
+            }
+          }
+        },
+        {
+          "id": "ohi-a-lehua",
+          "name": "Ohi'A Lehua",
+          "par": 70,
+          "totalYards": 4887,
+          "yardages": null,
+          "ratings": {
+            "women": {
+              "rating": 68.3,
+              "slope": 114
+            },
+            "men": {
+              "rating": 64.4,
+              "slope": 114
+            }
+          }
+        },
+        {
+          "id": "bird-of-paradise",
+          "name": "Bird Of Paradise",
+          "par": 70,
+          "totalYards": 2630,
+          "yardages": [
+            119,
+            203,
+            89,
+            109,
+            187,
+            142,
+            66,
+            120,
+            187,
+            178,
+            139,
+            108,
+            193,
+            110,
+            262,
+            69,
+            162,
+            187
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/92646fc3-dbd4-4e2c-ae59-637dc767b93e",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Bird Of Paradise: listed as 2633 yards; total taken from the hole yardages (2630).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "king-kamehameha-golf-club",
       "name": "King Kamehameha Golf Club",
       "city": "Wailuku",
@@ -6429,6 +7592,307 @@
           "White: listed as 2981 yards; total taken from the hole yardages (2892).",
           "Red: listed as par 37; scored against the card (par 36).",
           "Red: listed as 2708 yards; total taken from the hole yardages (2662).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "kukuiula-golf-course",
+      "name": "Kukuiula Golf Course",
+      "city": "Koloa",
+      "state": "HI",
+      "region": "hawaii",
+      "access": "private",
+      "location": {
+        "lat": 21.8863685,
+        "lng": -159.4850331
+      },
+      "website": "https://kukuiula.com/destination/golf/",
+      "architect": "Tom Weiskopf",
+      "yearOpened": 2011,
+      "description": "Private 18-hole course in Koloa, par 72, playing up to 7,013 yards, designed by Tom Weiskopf, dating to 2011.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 5,
+          "handicap": 14
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 10
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 8
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 72,
+          "totalYards": 7013,
+          "yardages": [
+            420,
+            388,
+            176,
+            513,
+            452,
+            493,
+            563,
+            223,
+            450,
+            439,
+            314,
+            155,
+            506,
+            320,
+            473,
+            433,
+            191,
+            504
+          ],
+          "ratings": {
+            "men": {
+              "rating": 74.4,
+              "slope": 133
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 6707,
+          "yardages": [
+            395,
+            365,
+            159,
+            510,
+            437,
+            467,
+            539,
+            198,
+            428,
+            414,
+            290,
+            155,
+            506,
+            315,
+            450,
+            423,
+            172,
+            484
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73,
+              "slope": 126
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6243,
+          "yardages": [
+            374,
+            335,
+            138,
+            472,
+            405,
+            427,
+            487,
+            178,
+            404,
+            393,
+            278,
+            141,
+            477,
+            291,
+            430,
+            388,
+            167,
+            458
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71,
+              "slope": 121
+            },
+            "women": {
+              "rating": 76.9,
+              "slope": 134
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 5795,
+          "yardages": [
+            333,
+            310,
+            126,
+            451,
+            359,
+            373,
+            483,
+            173,
+            364,
+            355,
+            254,
+            121,
+            467,
+            286,
+            386,
+            351,
+            153,
+            450
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.5,
+              "slope": 119
+            },
+            "women": {
+              "rating": 74.6,
+              "slope": 129
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 4966,
+          "yardages": [
+            301,
+            251,
+            114,
+            399,
+            317,
+            331,
+            402,
+            131,
+            314,
+            278,
+            224,
+            98,
+            390,
+            236,
+            356,
+            314,
+            125,
+            385
+          ],
+          "ratings": {
+            "men": {
+              "rating": 64.3,
+              "slope": 106
+            },
+            "women": {
+              "rating": 69.9,
+              "slope": 119
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/a9c1ff3d-cf29-48dc-9f16-e26dd7fed2c6",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Black: listed as 7028 yards; total taken from the hole yardages (7013).",
+          "Gold: listed as 6658 yards; total taken from the hole yardages (6707).",
+          "Blue: listed as 6239 yards; total taken from the hole yardages (6243).",
+          "White: listed as 5758 yards; total taken from the hole yardages (5795).",
+          "Red: listed as 4986 yards; total taken from the hole yardages (4966).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -9917,6 +11381,264 @@
           }
         ],
         "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "ocean-pointe-hoakalei-country-club-course",
+      "name": "Ocean Pointe (Hoakalei Country Club Course)",
+      "city": "Ocean Pointe",
+      "state": "HI",
+      "region": "hawaii",
+      "access": "private",
+      "location": {
+        "lat": 21.3156872,
+        "lng": -158.0249023
+      },
+      "yearOpened": 2009,
+      "description": "Private 18-hole course in Ocean Pointe, par 72, playing up to 7,413 yards, dating to 2009.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 15
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 10
+        },
+        {
+          "number": 13,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 14
+        }
+      ],
+      "tees": [
+        {
+          "id": "championship",
+          "name": "Championship",
+          "par": 72,
+          "totalYards": 7413,
+          "yardages": [
+            492,
+            532,
+            247,
+            406,
+            426,
+            190,
+            383,
+            496,
+            537,
+            370,
+            340,
+            195,
+            591,
+            423,
+            490,
+            450,
+            237,
+            608
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "players",
+          "name": "Players",
+          "par": 72,
+          "totalYards": 6732,
+          "yardages": [
+            456,
+            508,
+            201,
+            351,
+            380,
+            159,
+            334,
+            454,
+            492,
+            348,
+            286,
+            171,
+            555,
+            394,
+            447,
+            414,
+            203,
+            579
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "member",
+          "name": "Member",
+          "par": 72,
+          "totalYards": 6226,
+          "yardages": [
+            388,
+            472,
+            164,
+            339,
+            365,
+            129,
+            333,
+            414,
+            455,
+            312,
+            271,
+            149,
+            535,
+            394,
+            413,
+            376,
+            187,
+            530
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "middle",
+          "name": "Middle",
+          "par": 72,
+          "totalYards": 5673,
+          "yardages": [
+            388,
+            462,
+            124,
+            339,
+            270,
+            119,
+            323,
+            371,
+            445,
+            312,
+            271,
+            139,
+            460,
+            331,
+            306,
+            326,
+            177,
+            510
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "forward",
+          "name": "Forward",
+          "par": 72,
+          "totalYards": 5035,
+          "yardages": [
+            306,
+            415,
+            116,
+            296,
+            260,
+            88,
+            263,
+            341,
+            370,
+            260,
+            220,
+            126,
+            460,
+            321,
+            306,
+            313,
+            147,
+            427
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/8c1bf5b5-7b8e-4d45-8515-e45b22152c30",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }

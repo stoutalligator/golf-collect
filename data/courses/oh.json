@@ -1,6 +1,6 @@
 {
   "_attribution": "© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution",
-  "generated": "2026-12-05",
+  "generated": "2026-12-22",
   "state": "OH",
   "courses": [
     {
@@ -81587,6 +81587,306 @@
         ],
         "notes": [
           "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "westfield-country-club",
+      "name": "Westfield Country Club",
+      "city": "Westfield Center",
+      "state": "OH",
+      "region": "midwest",
+      "access": "private",
+      "location": {
+        "lat": 41.027429,
+        "lng": -81.9241826
+      },
+      "website": "http://www.westfieldgroupcountryclub.com",
+      "yearOpened": 1937,
+      "description": "Private 18-hole course in Westfield Center, par 71, playing up to 6,774 yards, dating to 1937.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 15,
+          "par": 5,
+          "handicap": 16
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 10
+        }
+      ],
+      "tees": [
+        {
+          "id": "one",
+          "name": "One",
+          "par": 71,
+          "totalYards": 6774,
+          "yardages": [
+            419,
+            465,
+            358,
+            439,
+            186,
+            526,
+            215,
+            573,
+            447,
+            361,
+            363,
+            401,
+            151,
+            399,
+            472,
+            391,
+            221,
+            387
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.6,
+              "slope": 128
+            }
+          }
+        },
+        {
+          "id": "two",
+          "name": "Two",
+          "par": 71,
+          "totalYards": 6280,
+          "yardages": [
+            390,
+            405,
+            354,
+            386,
+            180,
+            506,
+            183,
+            542,
+            420,
+            341,
+            335,
+            360,
+            141,
+            384,
+            443,
+            386,
+            172,
+            352
+          ],
+          "ratings": {
+            "women": {
+              "rating": 76.5,
+              "slope": 134
+            },
+            "men": {
+              "rating": 69.9,
+              "slope": 126
+            }
+          }
+        },
+        {
+          "id": "three",
+          "name": "Three",
+          "par": 71,
+          "totalYards": 5712,
+          "yardages": [
+            370,
+            374,
+            292,
+            370,
+            158,
+            461,
+            165,
+            506,
+            392,
+            314,
+            299,
+            315,
+            121,
+            327,
+            415,
+            323,
+            162,
+            348
+          ],
+          "ratings": {
+            "women": {
+              "rating": 73.3,
+              "slope": 130
+            },
+            "men": {
+              "rating": 67.2,
+              "slope": 120
+            }
+          }
+        },
+        {
+          "id": "four",
+          "name": "Four",
+          "par": 71,
+          "totalYards": 5066,
+          "yardages": [
+            332,
+            320,
+            244,
+            337,
+            112,
+            406,
+            145,
+            455,
+            337,
+            284,
+            264,
+            309,
+            112,
+            300,
+            372,
+            283,
+            132,
+            322
+          ],
+          "ratings": {
+            "men": {
+              "rating": 64.8,
+              "slope": 108
+            },
+            "women": {
+              "rating": 68.7,
+              "slope": 113
+            }
+          }
+        },
+        {
+          "id": "five",
+          "name": "Five",
+          "par": 71,
+          "totalYards": 4541,
+          "yardages": [
+            317,
+            294,
+            236,
+            300,
+            107,
+            370,
+            102,
+            408,
+            289,
+            247,
+            261,
+            262,
+            91,
+            266,
+            345,
+            256,
+            103,
+            287
+          ],
+          "ratings": {
+            "men": {
+              "rating": 62.5,
+              "slope": 104
+            },
+            "women": {
+              "rating": 65.8,
+              "slope": 106
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/1f1114c8-a728-46e2-960b-18ac06ada301",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Two: listed as 6241 yards; total taken from the hole yardages (6280).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }

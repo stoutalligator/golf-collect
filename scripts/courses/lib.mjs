@@ -102,6 +102,11 @@ export async function mapLimit(items, limit, fn) {
 export const ACCESS = {
   'public': 'public', 'public/municipal': 'municipal', 'municipal': 'municipal',
   'semi-private': 'semi-private', 'private': 'private', 'resort': 'public', 'public/resort': 'public',
+  // Combined types from OpenGolfAPI: the more restrictive access wins when a course is both (private/resort is private).
+  'resort/public': 'public', 'municipal/public': 'municipal', 'public/municipal': 'municipal',
+  'semi-private/resort': 'semi-private', 'resort/semi-private': 'semi-private',
+  'private/resort': 'private', 'resort/private': 'private', 'private/community': 'private',
+  // Not mapped on purpose (stay excluded): 'military', null/unknown, 'parkland' (a style, not an access type).
 };
 
 export const slug = (s) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');

@@ -7668,6 +7668,270 @@
       }
     },
     {
+      "id": "sutton-bay-golf",
+      "name": "Sutton Bay Golf",
+      "city": "Agar",
+      "state": "SD",
+      "region": "great-plains",
+      "access": "private",
+      "location": {
+        "lat": 44.8962094124,
+        "lng": -100.3700262308
+      },
+      "website": "http://www.suttonbay.com",
+      "architect": "Graham Marsh",
+      "yearOpened": 2003,
+      "description": "Private 18-hole course in Agar, par 72, playing up to 7,226 yards, designed by Graham Marsh, dating to 2003.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 10
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "handicap": 14
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 12
+        }
+      ],
+      "tees": [
+        {
+          "id": "skulls",
+          "name": "Skulls",
+          "par": 72,
+          "totalYards": 7226,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 74.9,
+              "slope": 147
+            }
+          }
+        },
+        {
+          "id": "rattlesnake",
+          "name": "Rattlesnake",
+          "par": 72,
+          "totalYards": 6689,
+          "yardages": [
+            376,
+            354,
+            543,
+            293,
+            128,
+            425,
+            215,
+            573,
+            398,
+            406,
+            339,
+            375,
+            200,
+            484,
+            442,
+            403,
+            176,
+            559
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.9,
+              "slope": 140
+            }
+          }
+        },
+        {
+          "id": "sutton",
+          "name": "Sutton",
+          "par": 72,
+          "totalYards": 6128,
+          "yardages": [
+            337,
+            318,
+            504,
+            269,
+            120,
+            386,
+            176,
+            542,
+            365,
+            384,
+            318,
+            342,
+            165,
+            451,
+            409,
+            377,
+            148,
+            517
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.8,
+              "slope": 136
+            }
+          }
+        },
+        {
+          "id": "arrow",
+          "name": "Arrow",
+          "par": 72,
+          "totalYards": 5492,
+          "yardages": [
+            312,
+            268,
+            477,
+            243,
+            103,
+            361,
+            157,
+            503,
+            303,
+            359,
+            291,
+            294,
+            129,
+            389,
+            352,
+            348,
+            124,
+            479
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.3,
+              "slope": 123
+            }
+          }
+        },
+        {
+          "id": "forward",
+          "name": "Forward",
+          "par": 72,
+          "totalYards": 5322,
+          "yardages": [
+            312,
+            268,
+            420,
+            243,
+            103,
+            361,
+            157,
+            503,
+            303,
+            330,
+            291,
+            294,
+            129,
+            389,
+            352,
+            320,
+            124,
+            423
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/0a3a9256-790b-46c3-89a8-206b2bc82286",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Rattlesnake: listed as 6623 yards; total taken from the hole yardages (6689).",
+          "Sutton: listed as 6363 yards; total taken from the hole yardages (6128).",
+          "Arrow: listed as 5951 yards; total taken from the hole yardages (5492).",
+          "Forward: listed as 5268 yards; total taken from the hole yardages (5322).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "the-pointe-golf-event-center",
       "name": "The Pointe Golf Event Center",
       "city": "Elk Point",

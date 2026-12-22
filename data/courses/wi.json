@@ -1,6 +1,6 @@
 {
   "_attribution": "© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution",
-  "generated": "2026-12-08",
+  "generated": "2026-12-22",
   "state": "WI",
   "courses": [
     {
@@ -2375,6 +2375,274 @@
       }
     },
     {
+      "id": "big-fish-golf-course",
+      "name": "Big Fish Golf Course",
+      "city": "Hayward",
+      "state": "WI",
+      "region": "midwest",
+      "access": "private",
+      "location": {
+        "lat": 45.9917226,
+        "lng": -91.3943893
+      },
+      "website": "https://golfbigfish.com/",
+      "architect": "Pete Dye",
+      "yearOpened": 2016,
+      "description": "Private 9-hole course in Hayward, par 27, playing up to 1,551 yards (play it twice for 18), designed by Pete Dye, dating to 2016.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 15
+        }
+      ],
+      "tees": [
+        {
+          "id": "back",
+          "name": "Back",
+          "par": 27,
+          "totalYards": 1551,
+          "yardages": [
+            137,
+            186,
+            173,
+            251,
+            218,
+            147,
+            138,
+            149,
+            152
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "middle",
+          "name": "Middle",
+          "par": 27,
+          "totalYards": 1327,
+          "yardages": [
+            118,
+            169,
+            155,
+            190,
+            167,
+            125,
+            127,
+            139,
+            137
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "front",
+          "name": "Front",
+          "par": 27,
+          "totalYards": 961,
+          "yardages": [
+            72,
+            69,
+            116,
+            150,
+            112,
+            100,
+            115,
+            102,
+            125
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/85158356-c992-4d13-8fcf-483433d076ea",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "big-foot-country-club",
+      "name": "Big Foot Country Club",
+      "city": "Fontana",
+      "state": "WI",
+      "region": "midwest",
+      "access": "private",
+      "location": {
+        "lat": 42.5384984,
+        "lng": -88.581744
+      },
+      "website": "https://www.bigfootcc.org/",
+      "yearOpened": 2016,
+      "description": "Private 9-hole course in Fontana, par 27, playing up to 1,551 yards (play it twice for 18), dating to 2016.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 15
+        }
+      ],
+      "tees": [
+        {
+          "id": "back",
+          "name": "Back",
+          "par": 27,
+          "totalYards": 1551,
+          "yardages": [
+            137,
+            186,
+            173,
+            251,
+            218,
+            147,
+            138,
+            149,
+            152
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "middle",
+          "name": "Middle",
+          "par": 27,
+          "totalYards": 1327,
+          "yardages": [
+            118,
+            169,
+            155,
+            190,
+            167,
+            125,
+            127,
+            139,
+            137
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "front",
+          "name": "Front",
+          "par": 27,
+          "totalYards": 961,
+          "yardages": [
+            72,
+            69,
+            116,
+            150,
+            112,
+            100,
+            115,
+            102,
+            125
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/5a4a1cad-4a36-41b5-8365-20ec686991fe",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Source lists 24 hole entries; only the first 9 have data and were used.",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "big-oaks-golf-course-pleasant-prairie",
       "name": "Big Oaks Golf Course",
       "city": "Pleasant Prairie",
@@ -2563,6 +2831,139 @@
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/ea9f8391-b601-42bf-9252-fad4828a1a02",
             "checked": "2026-12-08",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "big-stone-golf-course",
+      "name": "Big Stone Golf Course",
+      "city": "Three Lakes",
+      "state": "WI",
+      "region": "midwest",
+      "access": "private",
+      "location": {
+        "lat": 44.49530091875,
+        "lng": -88.4848937395833
+      },
+      "website": "https://bigstonegolfcourse.com/",
+      "yearOpened": 2016,
+      "description": "Private 9-hole course in Three Lakes, par 27, playing up to 1,551 yards (play it twice for 18), dating to 2016.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 15
+        }
+      ],
+      "tees": [
+        {
+          "id": "back",
+          "name": "Back",
+          "par": 27,
+          "totalYards": 1551,
+          "yardages": [
+            137,
+            186,
+            173,
+            251,
+            218,
+            147,
+            138,
+            149,
+            152
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "middle",
+          "name": "Middle",
+          "par": 27,
+          "totalYards": 1327,
+          "yardages": [
+            118,
+            169,
+            155,
+            190,
+            167,
+            125,
+            127,
+            139,
+            137
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "front",
+          "name": "Front",
+          "par": 27,
+          "totalYards": 961,
+          "yardages": [
+            72,
+            69,
+            116,
+            150,
+            112,
+            100,
+            115,
+            102,
+            125
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/dd4543c9-f081-47c5-810c-50552e2c99f5",
+            "checked": "2026-12-22",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],
@@ -22712,6 +23113,121 @@
           "White: listed as 6191 yards; total taken from the hole yardages (6142).",
           "Red: listed as 5479 yards; total taken from the hole yardages (5329).",
           "Gold: listed as 4568 yards; total taken from the hole yardages (4495).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "lafayette-club",
+      "name": "Lafayette Club",
+      "city": "Town of Freeman",
+      "state": "WI",
+      "region": "midwest",
+      "access": "private",
+      "location": {
+        "lat": 43.4189636181818,
+        "lng": -91.1156064363636
+      },
+      "yearOpened": 1915,
+      "description": "Private 9-hole course in Town of Freeman, par 31, playing up to 2,148 yards (play it twice for 18), dating to 1915.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 4
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 2
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 16
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 31,
+          "totalYards": 2148,
+          "yardages": [
+            181,
+            308,
+            360,
+            237,
+            160,
+            180,
+            210,
+            170,
+            342
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 31,
+          "totalYards": 1992,
+          "yardages": [
+            166,
+            293,
+            325,
+            226,
+            122,
+            168,
+            199,
+            166,
+            327
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/d871b1f7-6e18-43df-8384-1a58ac503429",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "White: listed as par 32; scored against the card (par 31).",
+          "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -52488,6 +53004,237 @@
           "White: listed as 6046 yards; total taken from the hole yardages (6065).",
           "Gold: listed as 5429 yards; total taken from the hole yardages (5471).",
           "Red: listed as 4962 yards; total taken from the hole yardages (4986).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "university-club-of-milwaukee",
+      "name": "University Club Of Milwaukee",
+      "city": "Milwaukee",
+      "state": "WI",
+      "region": "midwest",
+      "access": "private",
+      "location": {
+        "lat": 43.1528884185,
+        "lng": -87.9659253359
+      },
+      "website": "http://www.uclubmke.com/golf",
+      "architect": "Tom Bendelow",
+      "yearOpened": 1921,
+      "description": "Private 18-hole course in Milwaukee, par 71, playing up to 6,269 yards, designed by Tom Bendelow, dating to 1921.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 13
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 11,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 14,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 8
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 70,
+          "totalYards": 6269,
+          "yardages": [
+            373,
+            475,
+            166,
+            336,
+            397,
+            390,
+            137,
+            469,
+            366,
+            371,
+            515,
+            197,
+            406,
+            134,
+            395,
+            423,
+            358,
+            361
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.9,
+              "slope": 132
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 5578,
+          "yardages": [
+            364,
+            450,
+            148,
+            303,
+            345,
+            325,
+            130,
+            410,
+            360,
+            329,
+            475,
+            152,
+            340,
+            130,
+            333,
+            331,
+            343,
+            310
+          ],
+          "ratings": {
+            "women": {
+              "rating": 77.2,
+              "slope": 136
+            },
+            "men": {
+              "rating": 71.5,
+              "slope": 129
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5330,
+          "yardages": [
+            364,
+            410,
+            142,
+            303,
+            345,
+            320,
+            108,
+            406,
+            326,
+            329,
+            421,
+            119,
+            335,
+            102,
+            333,
+            326,
+            336,
+            305
+          ],
+          "ratings": {
+            "women": {
+              "rating": 73.3,
+              "slope": 128
+            },
+            "men": {
+              "rating": 68.3,
+              "slope": 123
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/26a71558-3425-462d-8faf-08830f83b7f2",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: listed as 6553 yards; total taken from the hole yardages (6269).",
+          "White: listed as 6250 yards; total taken from the hole yardages (5578).",
+          "Red: listed as 5557 yards; total taken from the hole yardages (5330).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }

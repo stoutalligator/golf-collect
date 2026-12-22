@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05",
+  "generated": "2026-12-22",
   "state": "AL",
   "excluded": [
     {
@@ -293,301 +293,301 @@
       "name": "Knolls Country Club",
       "city": "Reform",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 36"
     },
     {
       "ogapiId": "945dfdf9-37e5-4b22-b09e-0f236b84f20f",
       "name": "Sumter Country Club",
       "city": "York",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "a365552a-f856-4084-a0cb-ac8c15a08dd5",
       "name": "Oak Hill Country Club",
       "city": "Sulligent",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
     },
     {
       "ogapiId": "72183d80-0c08-4242-89d3-e34ce078f7cd",
       "name": "Arrowhead Country Club",
       "city": "Montgomery",
       "holes": 18,
-      "reason": "implausible total par 77"
+      "reason": "implausible total par 77; hole pars add to 77 but the card lists par 72"
     },
     {
       "ogapiId": "78e23fc1-2c15-4897-a172-e2e284eb8422",
       "name": "Lakewood Golf Course",
       "city": "Phenix City",
       "holes": 18,
-      "reason": "implausible total par 77"
-    },
-    {
-      "ogapiId": "bed07908-d238-4123-935b-f2631b088131",
-      "name": "Anniston Country Club",
-      "city": "Anniston",
-      "holes": 18,
-      "reason": "implausible total par 79"
-    },
-    {
-      "ogapiId": "ccd46d2c-4fb2-4f55-9f28-d2d54d53bd67",
-      "name": "Enterprise Country Club",
-      "city": "Enterprise",
-      "holes": 18,
-      "reason": "implausible total par 79"
+      "reason": "implausible total par 77; hole pars add to 77 but the card lists par 72"
     },
     {
       "ogapiId": "5c23d4ff-d28b-4682-8a82-1b8f2912fc82",
       "name": "Magnolia Meadows Golf Course",
       "city": "Columbiana",
       "holes": 18,
-      "reason": "implausible total par 79"
+      "reason": "implausible total par 79; hole pars add to 79 but the card lists par 68"
     },
     {
       "ogapiId": "5f8fa840-182a-427e-a1c7-b2c76006d13d",
       "name": "Selma Valley Golf Course",
       "city": "Valley Grande",
       "holes": 18,
-      "reason": "implausible total par 79"
+      "reason": "implausible total par 79; hole pars add to 79 but the card lists par 69"
+    },
+    {
+      "ogapiId": "bed07908-d238-4123-935b-f2631b088131",
+      "name": "Anniston Country Club",
+      "city": "Anniston",
+      "holes": 18,
+      "reason": "implausible total par 79; hole pars add to 79 but the card lists par 70"
+    },
+    {
+      "ogapiId": "ccd46d2c-4fb2-4f55-9f28-d2d54d53bd67",
+      "name": "Enterprise Country Club",
+      "city": "Enterprise",
+      "holes": 18,
+      "reason": "implausible total par 79; hole pars add to 79 but the card lists par 72"
     },
     {
       "ogapiId": "ec695d24-9b8d-4f71-bdce-18af6eef1087",
       "name": "The Pines Of Chatom Golf Course",
       "city": "Chatom",
       "holes": 18,
-      "reason": "implausible total par 79"
+      "reason": "implausible total par 79; hole pars add to 79 but the card lists par 72"
     },
     {
       "ogapiId": "4e7da5f0-b172-4225-96b1-3d27ea12ba94",
       "name": "Mill Creek Golf Course",
       "city": "Citronelle",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
     },
     {
       "ogapiId": "1eb297f6-c091-4e53-a66e-927e2fb3571c",
       "name": "Pine Tree Country Club",
       "city": "Irondale",
       "holes": 18,
-      "reason": "implausible total par 80"
-    },
-    {
-      "ogapiId": "5bc66d5e-c298-49ee-97f1-252441348497",
-      "name": "Dothan National Golf Club",
-      "city": "Dothan",
-      "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "a8b68475-4a51-4807-b326-48fcae8e8449",
       "name": "Gulf Links Golf Course",
       "city": "Foley",
       "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "ba9bcf70-59b9-4d6a-8f0f-d0f6f524de34",
-      "name": "Lakepoint State Park Resort Golf Course",
-      "city": "Eufaula",
-      "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "079f890e-82d5-4e43-b671-28c94956c7ef",
-      "name": "Moores Mill Golf Club",
-      "city": "Auburn",
-      "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 64"
     },
     {
       "ogapiId": "1a42b3a7-f75c-422e-93ca-c9e653ca7ba2",
       "name": "Old Overton Club",
       "city": "Vestavia Hills",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 71"
+    },
+    {
+      "ogapiId": "5bc66d5e-c298-49ee-97f1-252441348497",
+      "name": "Dothan National Golf Club",
+      "city": "Dothan",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
+    },
+    {
+      "ogapiId": "ba9bcf70-59b9-4d6a-8f0f-d0f6f524de34",
+      "name": "Lakepoint State Park Resort Golf Course",
+      "city": "Eufaula",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
+    },
+    {
+      "ogapiId": "079f890e-82d5-4e43-b671-28c94956c7ef",
+      "name": "Moores Mill Golf Club",
+      "city": "Auburn",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "fda48650-f989-4626-af25-510e7bbffe9f",
       "name": "Pikeville Country Club",
       "city": "Guin",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "2097aa9f-1eea-44ea-b351-3b1069418e5a",
       "name": "Saugahatchee Country Club",
       "city": "Opelika",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "62b9ff10-cdd6-425e-b481-96db4133e1fe",
       "name": "Decatur Golf and Country Club",
       "city": "Decatur",
       "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "66c24f46-fa6b-4d94-be41-b0328d680632",
-      "name": "Fox Run",
-      "city": "Meridianville",
-      "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
       "ogapiId": "f9d653b1-b2d2-4fef-8174-973628722dd4",
       "name": "Terrapin Hills Country Club",
       "city": "Fort Payne",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
       "ogapiId": "0c03b701-5a8d-40d6-a9dc-b8f725d5c4af",
       "name": "Trussville Country Club",
       "city": "Trussville",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
-      "ogapiId": "a50cd8d6-f0ee-4237-9f43-ea364322e47a",
-      "name": "Eufaula Country Club",
-      "city": "Eufaula",
+      "ogapiId": "66c24f46-fa6b-4d94-be41-b0328d680632",
+      "name": "Fox Run",
+      "city": "Meridianville",
       "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "cbb608ea-0126-4c79-b18b-b85834c10545",
-      "name": "Goosepond Plantation Golf Course",
-      "city": "Scottsboro",
-      "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "218fc265-efdf-4fb1-a28d-57ab4a20122e",
-      "name": "Indian Oaks Golf Club",
-      "city": "Anniston",
-      "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "2f89c1ac-90b5-4b85-9874-debe8b991849",
       "name": "Lilmole Run Golf Course",
       "city": "Mentone",
       "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "ffb6d128-f283-433e-bf31-6c99b3201dcf",
-      "name": "Quail Walk Golf Course",
-      "city": "Wetumpka",
-      "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "263fd591-dc8d-4bfa-be48-e63ad2483b3c",
-      "name": "Redmont Country Club",
-      "city": "Red Bay",
-      "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 69"
     },
     {
       "ogapiId": "32d55312-2516-4ac9-ada3-bfea4f24b537",
       "name": "Troy Country Club",
       "city": "Troy",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
     },
     {
-      "ogapiId": "68db696a-37bd-4571-b6ab-62764315df08",
-      "name": "Auburn University Club",
-      "city": "Auburn",
-      "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "f2108d73-8e56-4cc7-8683-3e3c13756c2c",
-      "name": "Country Club Of Alabama",
+      "ogapiId": "a50cd8d6-f0ee-4237-9f43-ea364322e47a",
+      "name": "Eufaula Country Club",
       "city": "Eufaula",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
+    },
+    {
+      "ogapiId": "cbb608ea-0126-4c79-b18b-b85834c10545",
+      "name": "Goosepond Plantation Golf Course",
+      "city": "Scottsboro",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
+    },
+    {
+      "ogapiId": "218fc265-efdf-4fb1-a28d-57ab4a20122e",
+      "name": "Indian Oaks Golf Club",
+      "city": "Anniston",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
+    },
+    {
+      "ogapiId": "ffb6d128-f283-433e-bf31-6c99b3201dcf",
+      "name": "Quail Walk Golf Course",
+      "city": "Wetumpka",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
+    },
+    {
+      "ogapiId": "263fd591-dc8d-4bfa-be48-e63ad2483b3c",
+      "name": "Redmont Country Club",
+      "city": "Red Bay",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "db547673-b47b-494b-afe6-b51f1238efc4",
       "name": "Old Overton Club",
       "city": "Vestavia Hills",
       "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "3583e0f9-893b-4698-9e86-5fd461a14784",
-      "name": "Sunset Landing Golf Course",
-      "city": "Huntsville",
-      "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 71"
     },
     {
       "ogapiId": "c8b65271-7854-4e53-885f-d7d408ab5e3b",
       "name": "The Golf Club of the Wharf",
       "city": "Gulf Shores",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 71"
+    },
+    {
+      "ogapiId": "68db696a-37bd-4571-b6ab-62764315df08",
+      "name": "Auburn University Club",
+      "city": "Auburn",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "f2108d73-8e56-4cc7-8683-3e3c13756c2c",
+      "name": "Country Club Of Alabama",
+      "city": "Eufaula",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "3583e0f9-893b-4698-9e86-5fd461a14784",
+      "name": "Sunset Landing Golf Course",
+      "city": "Huntsville",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "eb5e24b5-3efe-489f-8ccb-83103cf01bed",
       "name": "Hidden Meadows Golf Course",
       "city": "Northport",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "166e7f1b-9d45-457a-b8a1-019d066b7da8",
       "name": "Kilgore's Roundabout Plantation Golf Course",
       "city": "Dothan",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "0f7a852a-5f1e-44c8-8336-7e3796a356fe",
       "name": "Steelwood Country Club",
       "city": "Loxley",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "6479bded-e9a4-4abe-ac80-751989478872",
       "name": "Tartan Pines Golf Club",
       "city": "Enterprise",
       "holes": 18,
-      "reason": "implausible total par 85"
-    },
-    {
-      "ogapiId": "1a26c357-e18a-4c09-9457-f76c41280776",
-      "name": "Auburn Links",
-      "city": "Auburn",
-      "holes": 18,
-      "reason": "implausible total par 86"
-    },
-    {
-      "ogapiId": "3a2b6b3c-bfca-4399-9e6b-102f7b39ee3a",
-      "name": "Cottonwood Golf Club",
-      "city": "Montgomery",
-      "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "907906de-7c32-4ac3-a68c-94e31ddf4bd7",
       "name": "Gulf Shores Gulf Club",
       "city": "Gulf Shores",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 71"
     },
     {
       "ogapiId": "7ec89d66-35f4-4358-9a68-a1b4c66d97bc",
       "name": "The Links",
       "city": "Tuscaloosa",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 71"
+    },
+    {
+      "ogapiId": "1a26c357-e18a-4c09-9457-f76c41280776",
+      "name": "Auburn Links",
+      "city": "Auburn",
+      "holes": 18,
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
+    },
+    {
+      "ogapiId": "3a2b6b3c-bfca-4399-9e6b-102f7b39ee3a",
+      "name": "Cottonwood Golf Club",
+      "city": "Montgomery",
+      "holes": 18,
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "14df9878-bf0a-4c2e-9762-36bb7f89572a",
@@ -618,20 +618,6 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
-      "ogapiId": "1469fd75-3795-4819-8e12-26321c5e44d4",
-      "name": "Briarmeade Golf Club",
-      "city": "Glencoe",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
-      "ogapiId": "3daf5a53-7445-4a4e-b610-73d4db7211e5",
-      "name": "Castle Pines Golf Course",
-      "city": "Gardendale",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
       "ogapiId": "07a89c79-b2eb-40c9-9e7e-2f45cbfa77bd",
       "name": "Cullman Golf Course",
       "city": "Hanceville",
@@ -653,32 +639,46 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
+      "ogapiId": "2c89aa94-15c8-4c12-9e6e-7aae5201e89d",
+      "name": "Timber Creek Golf Club",
+      "city": "Daphne",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 72 but the card lists par 36"
+    },
+    {
       "ogapiId": "bc420ca9-daa7-4e5b-9108-4400d2efb457",
       "name": "River Run",
       "city": "Redland",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 80 but the card lists par 72"
     },
     {
-      "ogapiId": "11e74294-5f08-41b9-9798-d615938bd4c7",
-      "name": "Tall Pines Golf Club",
-      "city": "Tuscaloosa",
+      "ogapiId": "3daf5a53-7445-4a4e-b610-73d4db7211e5",
+      "name": "Castle Pines Golf Course",
+      "city": "Gardendale",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "352bc95c-e2f6-4634-8d73-835ee5916465",
       "name": "The Golf Club",
       "city": "Anderson",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 82 but the card lists par 72"
     },
     {
-      "ogapiId": "2c89aa94-15c8-4c12-9e6e-7aae5201e89d",
-      "name": "Timber Creek Golf Club",
-      "city": "Daphne",
+      "ogapiId": "1469fd75-3795-4819-8e12-26321c5e44d4",
+      "name": "Briarmeade Golf Club",
+      "city": "Glencoe",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 86 but the card lists par 71"
+    },
+    {
+      "ogapiId": "11e74294-5f08-41b9-9798-d615938bd4c7",
+      "name": "Tall Pines Golf Club",
+      "city": "Tuscaloosa",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 86 but the card lists par 71"
     },
     {
       "ogapiId": "b30a2807-56c2-4fc9-8513-3114321908be",
@@ -700,13 +700,6 @@
       "city": "Glencoe",
       "holes": 18,
       "reason": "unknown access type \"null\""
-    },
-    {
-      "ogapiId": "fde3d8f2-2e16-4da8-9f48-35ef2fee3a10",
-      "name": "Willow Point Golf & Country Club",
-      "city": "Alexander City",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
     }
   ]
 }

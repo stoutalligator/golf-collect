@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-22",
   "state": "MA",
   "excluded": [
     {
@@ -36,6 +36,18 @@
       "city": "Billerica",
       "holes": 9,
       "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "name": "Ocean Edge Resort and Golf Club",
+      "city": "Brewster",
+      "holes": 18,
+      "reason": "duplicate of ocean-edge-resort-club-on-cape-cod (same card and 0.94 mi apart, \"Ocean Edge Resort and Golf Club\" ≈ \"Ocean Edge Resort Club On Cape Cod\")"
+    },
+    {
+      "name": "Tyngsboro Country Club",
+      "city": "Tyngsborough",
+      "holes": 9,
+      "reason": "duplicate of tyngsboro-country-club (same card and 0.14 mi apart, \"Tyngsboro Country Club\" ≈ \"Tyngsboro Country Club\")"
     },
     {
       "ogapiId": "cc6ab790-0d86-4e86-970f-acf463e1a9ee",
@@ -203,28 +215,28 @@
       "name": "Donnybrook Country Club",
       "city": "Lanesborough",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "6cb3d592-1f25-45ae-9a71-b369ee336c0f",
       "name": "Rehoboth Country Club",
       "city": "Rehoboth",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "eb47bf0f-e5db-426a-a389-79f58a8432ea",
       "name": "Townsend Ridge Country Club",
       "city": "Townsend",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 70"
     },
     {
       "ogapiId": "f6078795-4f62-4201-8857-fd55886d221f",
       "name": "Edge Hill Golf Course",
       "city": "Ashfield",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 71"
     },
     {
       "ogapiId": "cbe672e6-474a-46ef-aaef-9e6e0ffffd92",
@@ -400,89 +412,6 @@
       "city": "Bedford",
       "holes": 9,
       "reason": "unknown access type \"Military\""
-    },
-    {
-      "ogapiId": "06204b96-4457-4a75-9c52-b520419c6f7e",
-      "name": "Renaissance Golf Club",
-      "city": "Haverhill",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Community\""
-    },
-    {
-      "ogapiId": "dae49e8e-340e-4c04-a370-f8cc4462098b",
-      "name": "Round Hill Community Golf Club",
-      "city": "Dartmouth",
-      "holes": 9,
-      "reason": "unknown access type \"Private/Community\""
-    },
-    {
-      "ogapiId": "2aae174d-332e-4bbb-9b86-a0d51a64fc36",
-      "name": "The Bay Club At Mattapoisett",
-      "city": "Mattapoisett",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Community\""
-    },
-    {
-      "ogapiId": "46a6493f-9014-45c5-8306-6688c8d887da",
-      "name": "The Golf Club At Southport",
-      "city": "Mashpee",
-      "holes": 9,
-      "reason": "unknown access type \"Private/Community\""
-    },
-    {
-      "ogapiId": "46030732-f1f2-430a-8d31-a98fd3fccb01",
-      "name": "Andover Country Club",
-      "city": "Andover",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "c47d03b6-09f4-4172-9274-9f22e0474d77",
-      "name": "Old Sandwich Golf Club",
-      "city": "Plymouth",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "9cedbd77-0bf7-4a7c-a2b6-e5be9b11d143",
-      "name": "Ocean Edge Resort and Golf Club",
-      "city": "Brewster",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Private\""
-    },
-    {
-      "ogapiId": "a5be2f7e-dbde-4a93-aa7d-9a2d93770498",
-      "name": "Ocean Edge Resort Club On Cape Cod",
-      "city": "Brewster",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Private\""
-    },
-    {
-      "ogapiId": "1d57d408-579c-4c41-801d-6c9f8ca0b2cb",
-      "name": "The Club At New Seabury Dunes Course",
-      "city": "Mashpee",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Private\""
-    },
-    {
-      "ogapiId": "ce3dbb2a-7dc0-43e1-ae5b-2d00014ebfa6",
-      "name": "The Club At New Seabury Ocean Course",
-      "city": "Mashpee",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Private\""
-    },
-    {
-      "ogapiId": "01e14bc5-a837-4521-94f2-7735521dda90",
-      "name": "Blue Rock Golf Course",
-      "city": "South Yarmouth",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
-    },
-    {
-      "name": "Tyngsboro Country Club",
-      "city": "Tyngsborough",
-      "holes": 9,
-      "reason": "duplicate of tyngsboro-country-club (same card and 0.14 mi apart, \"Tyngsboro Country Club\" ≈ \"Tyngsboro Country Club\")"
     }
   ]
 }

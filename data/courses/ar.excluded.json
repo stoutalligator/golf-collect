@@ -205,235 +205,235 @@
       "reason": "hole data has 9 holes"
     },
     {
-      "ogapiId": "ac9e11ec-addf-4671-a95a-7cb0602c3acc",
-      "name": "Delta Country Club",
-      "city": "McGehee",
-      "holes": 9,
-      "reason": "implausible total par 39"
-    },
-    {
       "ogapiId": "a0bb4d6c-58a4-4532-8a05-85474700a375",
       "name": "Golf North Hills",
       "city": "Jonesboro",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "cd7563ae-50c6-4659-bfae-904361ab9c14",
       "name": "Pine Hills Country Club",
       "city": "Smackover",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
-      "ogapiId": "e36e9b34-3e17-444e-9bbb-39b41cffeaad",
-      "name": "Big Lake Country Club",
-      "city": "Manila",
+      "ogapiId": "ac9e11ec-addf-4671-a95a-7cb0602c3acc",
+      "name": "Delta Country Club",
+      "city": "McGehee",
       "holes": 9,
-      "reason": "implausible total par 40"
-    },
-    {
-      "ogapiId": "2a54f18a-eee1-46ec-aeef-b82029f7d8d5",
-      "name": "Trumann Country Club",
-      "city": "Trumann",
-      "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 36"
     },
     {
       "ogapiId": "e05512a0-f2f5-4110-b324-052b7e96f39e",
       "name": "Walnut Lake Country Club",
       "city": "Pickens",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 35"
+    },
+    {
+      "ogapiId": "e36e9b34-3e17-444e-9bbb-39b41cffeaad",
+      "name": "Big Lake Country Club",
+      "city": "Manila",
+      "holes": 9,
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
+    },
+    {
+      "ogapiId": "2a54f18a-eee1-46ec-aeef-b82029f7d8d5",
+      "name": "Trumann Country Club",
+      "city": "Trumann",
+      "holes": 9,
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "091476b2-c6b3-4f7d-9e64-8fabc46a5355",
       "name": "Warren Country Club",
       "city": "Warren",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "fcb59bd0-17a5-42c4-bf3b-b0e38d0bd603",
       "name": "Dequeen Country Club",
       "city": "De Queen",
       "holes": 9,
-      "reason": "implausible total par 41"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "4f221879-277d-4dc8-9584-aeb04e4cb8dc",
       "name": "Ozark Recreation Association Club",
       "city": "Ozark",
       "holes": 9,
-      "reason": "implausible total par 41"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "eaffd6eb-13e3-429c-8381-7a377fae0c54",
       "name": "Monticello Country Club",
       "city": "Monticello",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 35"
     },
     {
       "ogapiId": "0133bd58-790d-4679-bc75-61e425aa267b",
       "name": "Grand Prairie Country Club",
       "city": "Hazen",
       "holes": 9,
-      "reason": "implausible total par 44"
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 35"
     },
     {
       "ogapiId": "7a5306d3-7ffa-45af-a446-00cb5d529db0",
       "name": "Sugar Creek Country Club",
       "city": "Piggott",
       "holes": 9,
-      "reason": "implausible total par 45"
+      "reason": "implausible total par 45; hole pars add to 45 but the card lists par 36"
     },
     {
       "ogapiId": "da6da9a2-d300-4427-be6c-b11e567349dd",
       "name": "Russellville Country Club",
       "city": "Dover",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
     },
     {
       "ogapiId": "ae970a5c-d5dc-44ce-a764-403dbd087465",
       "name": "Village Creek Golf Club",
       "city": "Newport",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
     },
     {
       "ogapiId": "04afb618-d1f1-49c6-89fa-49df6485c68c",
       "name": "Diamondhead Golf Club",
       "city": "Hot Springs",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "1ca50f8d-f7ca-42a5-a71f-739217e7e422",
       "name": "Foxwood Country Club",
       "city": "Jacksonville",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "249e032f-cb45-4734-bf49-7a7d8f479e6a",
       "name": "Malvern Country Club",
       "city": "Malvern",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "79ea5dd2-cb7c-4763-99bc-c5bf22a9bf82",
       "name": "Blytheville Country Club",
       "city": "Blytheville",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
       "ogapiId": "8730de5b-e97b-44b7-a6b5-0db0117d020d",
       "name": "Galla Creek Golf Course",
       "city": "Pottsville",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
       "ogapiId": "a429a9bc-a3f5-428f-91cb-6373fbe766c5",
       "name": "Red Apple Inn Country Club",
       "city": "Heber Springs",
       "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "ab978047-7a50-45ec-8727-bc630bc9dc93",
-      "name": "Glenwood Country Club",
-      "city": "Glenwood",
-      "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "752bccfa-ae4c-4ff8-bcca-302b6740d0c2",
-      "name": "Indian Hills Golf Resort",
-      "city": "Fairfield Bay",
-      "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
       "ogapiId": "22969b3a-f60c-401a-81c3-63168e22affd",
       "name": "Nashville Country Club",
       "city": "Nashville",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
     },
     {
-      "ogapiId": "d2f743fc-6330-40f9-9e6d-033dd28d0661",
-      "name": "Cherokee Creek Golf Club",
-      "city": "Booneville",
+      "ogapiId": "ab978047-7a50-45ec-8727-bc630bc9dc93",
+      "name": "Glenwood Country Club",
+      "city": "Glenwood",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
+    },
+    {
+      "ogapiId": "752bccfa-ae4c-4ff8-bcca-302b6740d0c2",
+      "name": "Indian Hills Golf Resort",
+      "city": "Fairfield Bay",
+      "holes": 18,
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "1187aa43-e1d8-48c7-a01e-47177dd8a5ec",
       "name": "Helena Country Club",
       "city": "West Helena",
       "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "2d8956c5-bace-4178-8642-9bc0074f629d",
-      "name": "Lions Club Golf Course",
-      "city": "El Dorado",
-      "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 70"
     },
     {
       "ogapiId": "9bb9ee2d-6b7f-4bf4-911a-c83086cec15d",
       "name": "Paragould Country Club",
       "city": "Paragould",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 70"
+    },
+    {
+      "ogapiId": "d2f743fc-6330-40f9-9e6d-033dd28d0661",
+      "name": "Cherokee Creek Golf Club",
+      "city": "Booneville",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
+    },
+    {
+      "ogapiId": "2d8956c5-bace-4178-8642-9bc0074f629d",
+      "name": "Lions Club Golf Course",
+      "city": "El Dorado",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "7f2885ca-470a-493d-a140-8ef0dadf171a",
       "name": "Springdale Country Club",
       "city": "Springdale",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "6304fb0c-9e64-4000-90e0-b1c9f6192dd4",
       "name": "Vache Grasse Country Club",
       "city": "Greenwood",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "83ac56ed-79df-4e3d-876a-7653afd26ffb",
       "name": "Desoto Golf Course",
       "city": "Hot Springs Village",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "c5aabb8f-cc74-4897-8ebb-59d53b7791ee",
       "name": "North At Cherokee Village",
       "city": "Cherokee Village",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "2d2baace-74ab-45f2-8e7b-1c50c90db06b",
       "name": "Fianna Hills Country Club",
       "city": "Fort Smith",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "5b8acf11-67d3-4712-a5ae-7457ac456b87",
       "name": "Longhills Golf Course",
       "city": "Benton",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "28303bc3-aec8-4d8a-bc31-f769d19c42cb",
@@ -531,7 +531,7 @@
       "name": "Southern Fairways Golf Course",
       "city": "Ashdown",
       "holes": 9,
-      "reason": "stroke index is not 9 distinct values in 1–18"
+      "reason": "stroke index is not 9 distinct values in 1–18; hole pars add to 43 but the card lists par 36"
     },
     {
       "ogapiId": "8061a228-147c-4efc-a05a-be0cd61c5b6a",
@@ -569,32 +569,11 @@
       "reason": "unknown access type \"Military\""
     },
     {
-      "ogapiId": "c1bff7c4-9308-49a5-b33e-bd6e96cb69cb",
-      "name": "Pine Hills Golf Course",
-      "city": "Mountain View",
-      "holes": 9,
-      "reason": "unknown access type \"Municipal/Public\""
-    },
-    {
       "ogapiId": "2369b545-c37a-420b-963b-13b0c7112436",
       "name": "Pine Bluff Country Club",
       "city": "Pine Bluff",
       "holes": 18,
       "reason": "unknown access type \"Private/Military\""
-    },
-    {
-      "ogapiId": "0182641d-9ff9-47e9-af80-d1acfbe30513",
-      "name": "Shadow Valley Country Club",
-      "city": "Rogers",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "fad37463-2d93-4d1c-99dd-80a911981a3f",
-      "name": "Tannenbaum Golf Club",
-      "city": "Drasco",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
     }
   ]
 }

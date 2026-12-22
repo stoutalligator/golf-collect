@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-22",
   "state": "ME",
   "excluded": [
     {
@@ -8,6 +8,12 @@
       "city": "Scarborough",
       "holes": 9,
       "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "name": "Sugarloaf Golf Club Resort",
+      "city": "Carrabassett Valley",
+      "holes": 18,
+      "reason": "duplicate of sugarloaf-golf-club (same card and 0.39 mi apart, \"Sugarloaf Golf Club\" ≈ \"Sugarloaf Golf Club Resort\")"
     },
     {
       "ogapiId": "2848e774-9ad1-425f-960e-27f5f7d87eeb",
@@ -112,14 +118,14 @@
       "name": "Turner Highlands Country Club",
       "city": "Turner",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 70"
     },
     {
       "ogapiId": "20ee0e88-90cb-40ea-89c5-1bcabff7edd5",
       "name": "Bridgton Highlands Country Club",
       "city": "Bridgton",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "ad3495be-0cc8-4ae2-a624-df43d7349936",
@@ -234,13 +240,6 @@
       "reason": "outside the US (Canadian address)"
     },
     {
-      "ogapiId": "3df69fb1-4c8d-441e-aa84-afbe76faece9",
-      "name": "Meadows Golf Club",
-      "city": "Litchfield",
-      "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
       "ogapiId": "c582bd74-99b4-4efb-af79-7c77209b7a09",
       "name": "Pleasant Hill Disc Golf",
       "city": "Scarborough",
@@ -255,24 +254,18 @@
       "reason": "stroke index is not exactly 1–18"
     },
     {
+      "ogapiId": "3df69fb1-4c8d-441e-aa84-afbe76faece9",
+      "name": "Meadows Golf Club",
+      "city": "Litchfield",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18; hole pars add to 72 but the card lists par 70"
+    },
+    {
       "ogapiId": "653f5e39-9d10-49b9-b5f9-f350afebf92a",
       "name": "Mere Creek Golf Course",
       "city": "Brunswick",
       "holes": 9,
       "reason": "unknown access type \"Public/Military\""
-    },
-    {
-      "ogapiId": "91bf19e2-7eb8-4049-9a9f-a6f470eb5a09",
-      "name": "Dunegrass Country Club",
-      "city": "Old Orchard Beach",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Public\""
-    },
-    {
-      "name": "Sugarloaf Golf Club Resort",
-      "city": "Carrabassett Valley",
-      "holes": 18,
-      "reason": "duplicate of sugarloaf-golf-club (same card and 0.39 mi apart, \"Sugarloaf Golf Club\" ≈ \"Sugarloaf Golf Club Resort\")"
     }
   ]
 }

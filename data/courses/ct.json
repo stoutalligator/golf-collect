@@ -1,6 +1,6 @@
 {
   "_attribution": "© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution",
-  "generated": "2026-12-01",
+  "generated": "2026-12-22",
   "state": "CT",
   "courses": [
     {
@@ -13684,6 +13684,262 @@
         "notes": [
           "Forward: listed as 2557 yards; total taken from the hole yardages (2553).",
           "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "greenwich-country-club",
+      "name": "Greenwich Country Club",
+      "city": "Greenwich",
+      "state": "CT",
+      "region": "new-england",
+      "access": "private",
+      "location": {
+        "lat": 41.0567747,
+        "lng": -73.6111538
+      },
+      "website": "http://www.greenwichcountryclub.org/",
+      "architect": "Seth Raynor",
+      "yearOpened": 1892,
+      "description": "Private 18-hole course in Greenwich, par 71, playing up to 6,768 yards, designed by Seth Raynor, dating to 1892.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "handicap": 12
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 8
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 71,
+          "totalYards": 6768,
+          "yardages": [
+            318,
+            187,
+            417,
+            565,
+            430,
+            420,
+            418,
+            417,
+            434,
+            360,
+            389,
+            135,
+            363,
+            513,
+            199,
+            413,
+            382,
+            408
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.1,
+              "slope": 135
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 71,
+          "totalYards": 6383,
+          "yardages": [
+            311,
+            180,
+            374,
+            559,
+            374,
+            380,
+            405,
+            399,
+            391,
+            345,
+            323,
+            128,
+            356,
+            505,
+            187,
+            399,
+            369,
+            398
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.6,
+              "slope": 130
+            }
+          }
+        },
+        {
+          "id": "green",
+          "name": "Green",
+          "par": 71,
+          "totalYards": 5816,
+          "yardages": [
+            289,
+            161,
+            342,
+            463,
+            365,
+            320,
+            399,
+            323,
+            334,
+            322,
+            311,
+            121,
+            343,
+            492,
+            118,
+            377,
+            354,
+            382
+          ],
+          "ratings": {
+            "women": {
+              "rating": 74.5,
+              "slope": 133
+            }
+          }
+        },
+        {
+          "id": "silver",
+          "name": "Silver",
+          "par": 71,
+          "totalYards": 5613,
+          "yardages": [
+            289,
+            161,
+            342,
+            463,
+            365,
+            320,
+            295,
+            323,
+            334,
+            322,
+            311,
+            121,
+            343,
+            492,
+            118,
+            332,
+            354,
+            328
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.7,
+              "slope": 126
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/1c6ac0fd-b2f9-4ff3-91f2-f9ce5a0a07ea",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Black: listed as 6706 yards; total taken from the hole yardages (6768).",
+          "White: listed as 6385 yards; total taken from the hole yardages (6383).",
+          "Green: listed as 5851 yards; total taken from the hole yardages (5816).",
+          "Silver: listed as 5851 yards; total taken from the hole yardages (5613).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }

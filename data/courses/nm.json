@@ -500,6 +500,275 @@
       }
     },
     {
+      "id": "angel-fire-country-club",
+      "name": "Angel Fire Country Club",
+      "city": "Angel Fire",
+      "state": "NM",
+      "region": "southwest",
+      "access": "private",
+      "location": {
+        "lat": 36.3724978,
+        "lng": -105.2938338
+      },
+      "website": "https://www.angelfireresort.com/country-club",
+      "architect": "Paul Ortiz",
+      "yearOpened": 1972,
+      "description": "Private 18-hole course in Angel Fire, par 72, playing up to 6,670 yards, designed by Paul Ortiz, dating to 1972.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 2
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6670,
+          "yardages": [
+            430,
+            374,
+            498,
+            426,
+            336,
+            238,
+            559,
+            183,
+            377,
+            316,
+            383,
+            167,
+            398,
+            385,
+            371,
+            368,
+            358,
+            503
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.1,
+              "slope": 138
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6292,
+          "yardages": [
+            397,
+            336,
+            475,
+            401,
+            306,
+            216,
+            534,
+            160,
+            341,
+            312,
+            373,
+            145,
+            394,
+            372,
+            357,
+            352,
+            337,
+            484
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.6,
+              "slope": 131
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 5608,
+          "yardages": [
+            331,
+            336,
+            405,
+            351,
+            260,
+            157,
+            517,
+            134,
+            341,
+            299,
+            316,
+            133,
+            352,
+            310,
+            357,
+            265,
+            313,
+            431
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.1,
+              "slope": 131
+            }
+          }
+        },
+        {
+          "id": "green",
+          "name": "Green",
+          "par": 72,
+          "totalYards": 4868,
+          "yardages": null,
+          "ratings": {
+            "women": {
+              "rating": 68.2,
+              "slope": 130
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 4823,
+          "yardages": [
+            298,
+            267,
+            398,
+            286,
+            205,
+            152,
+            438,
+            134,
+            298,
+            219,
+            277,
+            112,
+            304,
+            306,
+            251,
+            261,
+            237,
+            380
+          ],
+          "ratings": {
+            "women": {
+              "rating": 70.3,
+              "slope": 135
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/50db22ad-4866-47e9-b963-78fcf427a3a3",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: listed as 6645 yards; total taken from the hole yardages (6670).",
+          "White: listed as 6304 yards; total taken from the hole yardages (6292).",
+          "Red: listed as 5430 yards; total taken from the hole yardages (4823).",
+          "Gold: listed as 5233 yards; total taken from the hole yardages (5608).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "arroyo-del-oso-golf-course-championship-course",
       "name": "Arroyo Del Oso Golf Course Championship Course",
       "city": "Albuquerque",
@@ -3364,6 +3633,103 @@
           }
         ],
         "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "innsbrook-village-country-club",
+      "name": "Innsbrook Village Country Club",
+      "city": "Ruidoso",
+      "state": "NM",
+      "region": "southwest",
+      "access": "private",
+      "location": {
+        "lat": 33.3514837947,
+        "lng": -105.6728446484
+      },
+      "website": "http://www.innsbrookcondos.com",
+      "yearOpened": 1975,
+      "description": "Private 9-hole course in Ruidoso, par 27, playing up to 715 yards (play it twice for 18), dating to 1975.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 8
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 2
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 4
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 6
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 27,
+          "totalYards": 715,
+          "yardages": [
+            80,
+            55,
+            75,
+            95,
+            90,
+            105,
+            70,
+            70,
+            75
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/056673fc-094e-4a37-bd40-34a350ec8820",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -15255,6 +15621,329 @@
           {
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/05318f6e-a4b6-4b62-82f0-32b034a40d95",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "twin-warriors-golf-club",
+      "name": "Twin Warriors Golf Club",
+      "city": "Santa Ana Pueblo",
+      "state": "NM",
+      "region": "southwest",
+      "access": "public",
+      "location": {
+        "lat": 35.3512297259,
+        "lng": -106.5479314327
+      },
+      "website": "http://www.mynewmexicogolf.com",
+      "yearOpened": 2001,
+      "description": "Public 18-hole course in Santa Ana Pueblo, par 72, playing up to 7,736 yards, dating to 2001.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 12,
+          "par": 5,
+          "handicap": 4
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 16,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 6
+        }
+      ],
+      "tees": [
+        {
+          "id": "tour",
+          "name": "Tour",
+          "par": 72,
+          "totalYards": 7736,
+          "yardages": [
+            563,
+            479,
+            502,
+            197,
+            460,
+            449,
+            489,
+            586,
+            208,
+            483,
+            349,
+            584,
+            186,
+            420,
+            244,
+            648,
+            401,
+            488
+          ],
+          "ratings": {
+            "men": {
+              "rating": 75.4,
+              "slope": 140
+            }
+          }
+        },
+        {
+          "id": "championship",
+          "name": "Championship",
+          "par": 72,
+          "totalYards": 7284,
+          "yardages": [
+            538,
+            453,
+            477,
+            183,
+            433,
+            426,
+            471,
+            565,
+            195,
+            462,
+            332,
+            556,
+            171,
+            383,
+            221,
+            584,
+            368,
+            466
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.5,
+              "slope": 140
+            }
+          }
+        },
+        {
+          "id": "back",
+          "name": "Back",
+          "par": 72,
+          "totalYards": 6715,
+          "yardages": [
+            495,
+            396,
+            434,
+            160,
+            392,
+            399,
+            453,
+            549,
+            180,
+            426,
+            305,
+            529,
+            153,
+            362,
+            184,
+            542,
+            347,
+            409
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.1,
+              "slope": 136
+            }
+          }
+        },
+        {
+          "id": "back-resort",
+          "name": "Back/Resort",
+          "par": 72,
+          "totalYards": 6448,
+          "yardages": [
+            495,
+            343,
+            406,
+            145,
+            392,
+            399,
+            427,
+            549,
+            180,
+            377,
+            305,
+            500,
+            153,
+            362,
+            161,
+            542,
+            324,
+            388
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.9,
+              "slope": 133
+            }
+          }
+        },
+        {
+          "id": "resort",
+          "name": "Resort",
+          "par": 72,
+          "totalYards": 6131,
+          "yardages": [
+            430,
+            343,
+            406,
+            145,
+            348,
+            377,
+            427,
+            497,
+            162,
+            377,
+            286,
+            500,
+            141,
+            337,
+            161,
+            482,
+            324,
+            388
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.9,
+              "slope": 126
+            },
+            "women": {
+              "rating": 74.1,
+              "slope": 133
+            }
+          }
+        },
+        {
+          "id": "forward",
+          "name": "Forward",
+          "par": 72,
+          "totalYards": 5100,
+          "yardages": [
+            400,
+            250,
+            320,
+            100,
+            288,
+            331,
+            421,
+            418,
+            135,
+            130,
+            236,
+            449,
+            135,
+            302,
+            151,
+            408,
+            296,
+            330
+          ],
+          "ratings": {
+            "men": {
+              "rating": 63.5,
+              "slope": 112
+            },
+            "women": {
+              "rating": 67,
+              "slope": 116
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/1ebb09c9-e665-4edf-bbc5-1f41649f3d62",
             "checked": "2026-12-22",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }

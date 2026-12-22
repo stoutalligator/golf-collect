@@ -1,6 +1,6 @@
 {
   "_attribution": "© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution",
-  "generated": "2026-11-30",
+  "generated": "2026-12-22",
   "state": "NY",
   "courses": [
     {
@@ -11702,6 +11702,207 @@
           "Red: listed as par 30; scored against the card (par 31).",
           "Red: listed as 1453 yards; total taken from the hole yardages (1445).",
           "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "bluff-point-golf-club-resort",
+      "name": "Bluff Point Golf Club Resort",
+      "city": "Plattsburgh",
+      "state": "NY",
+      "region": "mid-atlantic",
+      "access": "semi-private",
+      "location": {
+        "lat": 44.6424724594,
+        "lng": -73.4403513816
+      },
+      "website": "http://www.bluffpoint.com",
+      "architect": "A.W. Tillinghast",
+      "yearOpened": 1890,
+      "description": "Semi-private 18-hole course in Plattsburgh, par 72, playing up to 6,309 yards, designed by A.W. Tillinghast, dating to 1890.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 10,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 12,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 10
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 17,
+          "par": 5,
+          "handicap": 4
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 12
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6309,
+          "yardages": [
+            304,
+            344,
+            419,
+            561,
+            166,
+            365,
+            331,
+            512,
+            127,
+            186,
+            390,
+            524,
+            204,
+            262,
+            400,
+            178,
+            541,
+            495
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.5,
+              "slope": 126
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 74,
+          "totalYards": 5295,
+          "yardages": [
+            269,
+            323,
+            406,
+            405,
+            154,
+            331,
+            286,
+            450,
+            104,
+            126,
+            340,
+            442,
+            164,
+            215,
+            359,
+            128,
+            423,
+            370
+          ],
+          "ratings": {
+            "women": {
+              "rating": 70.6,
+              "slope": 118
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 5295,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 70.6,
+              "slope": 118
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/7a63716f-b707-4962-9b67-02d33f82b8ca",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -31476,6 +31677,273 @@
           "White: listed as 2997 yards; total taken from the hole yardages (3102).",
           "Yellow: listed as 2729 yards; total taken from the hole yardages (2643).",
           "Red: listed as 2541 yards; total taken from the hole yardages (2526).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "deerwood-golf-course-doe-course",
+      "name": "Deerwood Golf Course Doe Course",
+      "city": "North Tonawanda",
+      "state": "NY",
+      "region": "mid-atlantic",
+      "access": "municipal",
+      "location": {
+        "lat": 43.0435822283,
+        "lng": -78.8440704346
+      },
+      "website": "http://www.deerwoodgc.com",
+      "yearOpened": 1976,
+      "description": "Municipal 9-hole course in North Tonawanda, par 36, playing up to 3,356 yards (play it twice for 18), dating to 1976.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 3
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 36,
+          "totalYards": 3356,
+          "yardages": null,
+          "ratings": {}
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 36,
+          "totalYards": 3217,
+          "yardages": null,
+          "ratings": {}
+        },
+        {
+          "id": "yellow",
+          "name": "Yellow",
+          "par": 36,
+          "totalYards": 2972,
+          "yardages": null,
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 36,
+          "totalYards": 2622,
+          "yardages": null,
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/7de14a22-c05a-47d0-901e-36e0ca624aa4",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "deerwood-golf-course-fawn-course",
+      "name": "Deerwood Golf Course Fawn Course",
+      "city": "North Tonawanda",
+      "state": "NY",
+      "region": "mid-atlantic",
+      "access": "municipal",
+      "location": {
+        "lat": 43.0412298814,
+        "lng": -78.8310241699
+      },
+      "website": "http://www.deerwoodgc.com",
+      "architect": "Dave Hearn",
+      "yearOpened": 2000,
+      "description": "Municipal 9-hole course in North Tonawanda, par 36, playing up to 3,385 yards (play it twice for 18), designed by Dave Hearn, dating to 2000.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 4
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 8
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 10
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 36,
+          "totalYards": 3385,
+          "yardages": [
+            581,
+            191,
+            412,
+            358,
+            357,
+            375,
+            551,
+            168,
+            392
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 36,
+          "totalYards": 3268,
+          "yardages": [
+            561,
+            183,
+            398,
+            343,
+            344,
+            360,
+            538,
+            162,
+            379
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "yellow",
+          "name": "Yellow",
+          "par": 36,
+          "totalYards": 2992,
+          "yardages": [
+            480,
+            135,
+            380,
+            303,
+            342,
+            357,
+            496,
+            130,
+            369
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 36,
+          "totalYards": 2629,
+          "yardages": [
+            436,
+            128,
+            314,
+            263,
+            286,
+            310,
+            427,
+            130,
+            335
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/b1ece695-1b6e-4278-b1c5-42a6ed3a7526",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: listed as 3079 yards; total taken from the hole yardages (3385).",
+          "White: listed as 2937 yards; total taken from the hole yardages (3268).",
+          "Yellow: listed as 2937 yards; total taken from the hole yardages (2992).",
+          "Red: listed as 2535 yards; total taken from the hole yardages (2629).",
           "No course rating or slope published for any tee.",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
@@ -59638,162 +60106,6 @@
       }
     },
     {
-      "id": "kaluhyat-golf-course",
-      "name": "Kaluhyat Golf Course",
-      "city": "Town of Verona",
-      "state": "NY",
-      "region": "mid-atlantic",
-      "access": "public",
-      "location": {
-        "lat": 43.1090058,
-        "lng": -75.5744667
-      },
-      "architect": "Robert Trent Jones Jr.",
-      "yearOpened": 2003,
-      "description": "Public 18-hole course in Town of Verona, par 72, playing up to 7,105 yards, designed by Robert Trent Jones Jr., dating to 2003.",
-      "holes": [
-        {
-          "number": 1,
-          "par": 5,
-          "handicap": 14
-        },
-        {
-          "number": 2,
-          "par": 4,
-          "handicap": 8
-        },
-        {
-          "number": 3,
-          "par": 4,
-          "handicap": 12
-        },
-        {
-          "number": 4,
-          "par": 4,
-          "handicap": 16
-        },
-        {
-          "number": 5,
-          "par": 3,
-          "handicap": 18
-        },
-        {
-          "number": 6,
-          "par": 5,
-          "handicap": 2
-        },
-        {
-          "number": 7,
-          "par": 4,
-          "handicap": 6
-        },
-        {
-          "number": 8,
-          "par": 3,
-          "handicap": 10
-        },
-        {
-          "number": 9,
-          "par": 4,
-          "handicap": 4
-        },
-        {
-          "number": 10,
-          "par": 4,
-          "handicap": 17
-        },
-        {
-          "number": 11,
-          "par": 5,
-          "handicap": 1
-        },
-        {
-          "number": 12,
-          "par": 4,
-          "handicap": 5
-        },
-        {
-          "number": 13,
-          "par": 5,
-          "handicap": 7
-        },
-        {
-          "number": 14,
-          "par": 4,
-          "handicap": 9
-        },
-        {
-          "number": 15,
-          "par": 3,
-          "handicap": 15
-        },
-        {
-          "number": 16,
-          "par": 4,
-          "handicap": 3
-        },
-        {
-          "number": 17,
-          "par": 3,
-          "handicap": 13
-        },
-        {
-          "number": 18,
-          "par": 4,
-          "handicap": 11
-        }
-      ],
-      "tees": [
-        {
-          "id": "black",
-          "name": "Black",
-          "par": 72,
-          "totalYards": 7105,
-          "yardages": [
-            530,
-            406,
-            420,
-            357,
-            155,
-            554,
-            449,
-            218,
-            451,
-            385,
-            621,
-            427,
-            558,
-            395,
-            172,
-            431,
-            175,
-            401
-          ],
-          "ratings": {
-            "men": {
-              "rating": 75.1,
-              "slope": 146
-            }
-          }
-        }
-      ],
-      "verification": {
-        "status": "single-source",
-        "sources": [
-          {
-            "name": "OpenGolfAPI",
-            "url": "https://api.opengolfapi.org/api/v1/courses/cb0fb388-98da-417c-9d6d-727f35e281fb",
-            "checked": "2026-11-30",
-            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
-          }
-        ],
-        "notes": [
-          "Black: hole yardages from the course website (they add up to its 7105 yards).",
-          "Access type from the OpenGolfAPI listing; not yet confirmed."
-        ]
-      }
-    },
-    {
       "id": "king-ferry-golf-club",
       "name": "King Ferry Golf Club",
       "city": "King Ferry",
@@ -78716,6 +79028,259 @@
         "notes": [
           "Championship: listed as 6472 yards; total taken from the hole yardages (6502).",
           "Forward: listed as 5663 yards; total taken from the hole yardages (5626).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "north-shore-country-club-glen-head",
+      "name": "North Shore Country Club",
+      "city": "Glen Head",
+      "state": "NY",
+      "region": "mid-atlantic",
+      "access": "private",
+      "location": {
+        "lat": 40.8357376875,
+        "lng": -73.6471402645
+      },
+      "website": "http://nsccli.com",
+      "architect": "Tom Doak",
+      "yearOpened": 1916,
+      "description": "Private 18-hole course in Glen Head, par 71, playing up to 6,603 yards, designed by Tom Doak, dating to 1916.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 10,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 16,
+          "par": 5,
+          "handicap": 12
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 4
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 71,
+          "totalYards": 6603,
+          "yardages": [
+            359,
+            351,
+            483,
+            482,
+            236,
+            434,
+            325,
+            385,
+            178,
+            154,
+            391,
+            349,
+            403,
+            419,
+            378,
+            512,
+            125,
+            639
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.8,
+              "slope": 136
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 71,
+          "totalYards": 6287,
+          "yardages": [
+            348,
+            304,
+            429,
+            482,
+            212,
+            399,
+            311,
+            380,
+            175,
+            150,
+            372,
+            346,
+            376,
+            419,
+            378,
+            504,
+            118,
+            584
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.8,
+              "slope": 129
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 71,
+          "totalYards": 5884,
+          "yardages": [
+            323,
+            288,
+            412,
+            463,
+            191,
+            346,
+            294,
+            336,
+            165,
+            136,
+            345,
+            299,
+            355,
+            411,
+            367,
+            480,
+            104,
+            569
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.9,
+              "slope": 127
+            }
+          }
+        },
+        {
+          "id": "green",
+          "name": "Green",
+          "par": 71,
+          "totalYards": 5054,
+          "yardages": [
+            282,
+            252,
+            340,
+            393,
+            172,
+            273,
+            217,
+            318,
+            127,
+            123,
+            235,
+            286,
+            346,
+            407,
+            336,
+            391,
+            91,
+            465
+          ],
+          "ratings": {
+            "men": {
+              "rating": 64.8,
+              "slope": 118
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/97a0b3c4-9b39-4893-8fc1-a9f850ff582a",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Black: listed as 6543 yards; total taken from the hole yardages (6603).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
@@ -118376,6 +118941,139 @@
       }
     },
     {
+      "id": "thousand-acres-golf-club",
+      "name": "Thousand Acres Golf Club",
+      "city": "Stony Creek",
+      "state": "NY",
+      "region": "mid-atlantic",
+      "access": "private",
+      "location": {
+        "lat": 43.447817239,
+        "lng": -73.8633745996
+      },
+      "website": "http://www.1000acres.com",
+      "yearOpened": 1941,
+      "description": "Private 9-hole course in Stony Creek, par 35, playing up to 2,901 yards (play it twice for 18), dating to 1941.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 2
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 5,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 8
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 35,
+          "totalYards": 2901,
+          "yardages": [
+            300,
+            311,
+            222,
+            353,
+            475,
+            382,
+            284,
+            387,
+            187
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 35,
+          "totalYards": 2720,
+          "yardages": [
+            285,
+            294,
+            208,
+            333,
+            455,
+            347,
+            264,
+            367,
+            167
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 35,
+          "totalYards": 2296,
+          "yardages": [
+            250,
+            271,
+            178,
+            273,
+            400,
+            260,
+            237,
+            312,
+            115
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/9eb971b8-3ec6-4e2b-bf00-c972b721e278",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "thousand-islands-country-club-the-lake-course",
       "name": "Thousand Islands Country Club The Lake Course",
       "city": "Wellesley Island",
@@ -122163,6 +122861,294 @@
             "name": "OpenGolfAPI",
             "url": "https://api.opengolfapi.org/api/v1/courses/8d3c6e8e-b5be-42b4-a674-c0893b5fa8b3",
             "checked": "2026-11-30",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "turning-stone-kaluhyat-golf-club-course",
+      "name": "Turning Stone (Kaluhyat Golf Club Course)",
+      "city": "Verona",
+      "state": "NY",
+      "region": "mid-atlantic",
+      "access": "public",
+      "location": {
+        "lat": 43.1076097986,
+        "lng": -75.5632781982
+      },
+      "website": "https://www.turningstone.com/",
+      "architect": "Robert Trent Jones Jr.",
+      "yearOpened": 2003,
+      "description": "Public 18-hole course in Verona, par 72, playing up to 7,105 yards, designed by Robert Trent Jones Jr., dating to 2003.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 14
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 10
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 11,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 13,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 11
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 72,
+          "totalYards": 7105,
+          "yardages": [
+            530,
+            406,
+            420,
+            357,
+            155,
+            554,
+            449,
+            218,
+            451,
+            385,
+            621,
+            427,
+            558,
+            395,
+            172,
+            431,
+            175,
+            401
+          ],
+          "ratings": {
+            "men": {
+              "rating": 75.2,
+              "slope": 145
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6724,
+          "yardages": [
+            512,
+            391,
+            394,
+            350,
+            138,
+            529,
+            423,
+            195,
+            427,
+            364,
+            593,
+            422,
+            524,
+            366,
+            151,
+            401,
+            167,
+            377
+          ],
+          "ratings": {
+            "men": {
+              "rating": 73.2,
+              "slope": 143
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6183,
+          "yardages": [
+            476,
+            369,
+            367,
+            302,
+            111,
+            503,
+            391,
+            182,
+            403,
+            299,
+            563,
+            401,
+            500,
+            331,
+            128,
+            371,
+            141,
+            345
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71,
+              "slope": 135
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 5690,
+          "yardages": [
+            470,
+            343,
+            356,
+            280,
+            107,
+            408,
+            369,
+            161,
+            370,
+            263,
+            523,
+            385,
+            468,
+            306,
+            100,
+            345,
+            118,
+            318
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.4,
+              "slope": 125
+            },
+            "women": {
+              "rating": 74.3,
+              "slope": 136
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5293,
+          "yardages": [
+            417,
+            339,
+            327,
+            268,
+            89,
+            402,
+            348,
+            130,
+            334,
+            257,
+            393,
+            364,
+            462,
+            300,
+            105,
+            339,
+            108,
+            311
+          ],
+          "ratings": {
+            "women": {
+              "rating": 72.1,
+              "slope": 129
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/b6631c56-e694-4097-b7e0-eac221af65d3",
+            "checked": "2026-12-22",
             "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
           }
         ],

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05",
+  "generated": "2026-12-22",
   "state": "TN",
   "excluded": [
     {
@@ -353,259 +353,259 @@
       "name": "Hardeman County Golf Country Club",
       "city": "Bolivar",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 36"
     },
     {
       "ogapiId": "e42e7c16-f4cf-45b5-b7a6-a5385a33d25f",
       "name": "Bays Mountain Golf Club",
       "city": "Church Hill",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "4487f572-baea-4386-8dc6-86b9e14fd365",
       "name": "Lafollette Country Club",
       "city": "LaFollette",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "9bc6914a-79c1-4d3e-8b08-0f7c609fbec8",
       "name": "Selmer Golf Country Club",
       "city": "Selmer",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "bfa48cc8-0d34-45e3-af69-da7c6f7246fa",
       "name": "Fox Chase Golf Course At Carroll Farms",
       "city": "Counce",
       "holes": 9,
-      "reason": "implausible total par 41"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "a884de0f-c47c-44cc-bf51-9ccda2e2ab9a",
       "name": "Greymere Country Club",
       "city": "Columbia",
       "holes": 18,
-      "reason": "implausible total par 77"
+      "reason": "implausible total par 77; hole pars add to 77 but the card lists par 72"
     },
     {
       "ogapiId": "03e1826b-0c57-45ce-aa84-946272083c77",
       "name": "Woods Pines At Tri Cities Golf Course",
       "city": "Blountville",
       "holes": 18,
-      "reason": "implausible total par 78"
+      "reason": "implausible total par 78; hole pars add to 78 but the card lists par 71"
     },
     {
       "ogapiId": "48074322-0f8f-47f2-868c-30efc6c10c0d",
       "name": "Old Hickory Country Club",
       "city": "Nashville",
       "holes": 18,
-      "reason": "implausible total par 79"
+      "reason": "implausible total par 79; hole pars add to 79 but the card lists par 71"
     },
     {
       "ogapiId": "2da25f17-3ae1-41e9-8482-b85ceb61c1f3",
       "name": "Ridgefields Golf & Athletic Club",
       "city": "Kingsport",
       "holes": 18,
-      "reason": "implausible total par 79"
+      "reason": "implausible total par 79; hole pars add to 79 but the card lists par 72"
     },
     {
       "ogapiId": "a0d40a77-ee71-4a96-9b31-85a55061eeac",
       "name": "Nolichucky View Golf Club",
       "city": "Greeneville",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 70"
     },
     {
       "ogapiId": "105547d7-695b-488a-89a0-41fa0e20d5e9",
       "name": "Southern Hills Golf Course",
       "city": "Baxter",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "c454ab3b-76f3-498f-927f-173f827bd15c",
       "name": "Springbrook Golf and Country Club",
       "city": "Niota",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "d8f89917-7b04-452e-a23f-698073ff8e27",
       "name": "Cattails At Meadowview Golf Course",
       "city": "Kingsport",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 71"
     },
     {
       "ogapiId": "972c9ee3-0dab-492b-930a-cf016f95a560",
       "name": "Smoky Mountain Golf Club",
       "city": "Newport",
       "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "f1f6bb80-fe82-46dd-8011-1a2869a00d0d",
-      "name": "Gettysvue Golf & Country Club",
-      "city": "Knoxville",
-      "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "fb6b3bf1-5624-425d-bfcd-c542fb940729",
-      "name": "Mcdonald Hills Golf Club",
-      "city": "Rogersville",
-      "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "dd25be38-5535-4df6-994e-3caf12ab1b23",
-      "name": "Patriot Hills Golf Club",
-      "city": "Jefferson City",
-      "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "d2682a81-7041-446a-8230-6beb186723c9",
-      "name": "Tennessee National Golf Club",
-      "city": "Loudon",
-      "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "063be262-702f-4fa9-83ab-5ded767a190d",
       "name": "Wild Laurel Golf Course",
       "city": "Townsend",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 70"
+    },
+    {
+      "ogapiId": "fb6b3bf1-5624-425d-bfcd-c542fb940729",
+      "name": "Mcdonald Hills Golf Club",
+      "city": "Rogersville",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
+    },
+    {
+      "ogapiId": "f1f6bb80-fe82-46dd-8011-1a2869a00d0d",
+      "name": "Gettysvue Golf & Country Club",
+      "city": "Knoxville",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "dd25be38-5535-4df6-994e-3caf12ab1b23",
+      "name": "Patriot Hills Golf Club",
+      "city": "Jefferson City",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "d2682a81-7041-446a-8230-6beb186723c9",
+      "name": "Tennessee National Golf Club",
+      "city": "Loudon",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "f942ae2a-aa8c-42fb-bc87-be93410e8413",
       "name": "Baileyton Golf Club",
       "city": "Greeneville",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 71"
     },
     {
       "ogapiId": "6c774423-0037-4c58-8a0a-356dbe3dda14",
       "name": "Buffalo Valley Golf Course",
       "city": "Unicoi",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "86e6b54c-1183-457e-9658-0612fba61129",
       "name": "Redtail Mountain",
       "city": "Mountain City",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "c1a4617c-70ec-42a3-893b-8a7cb4d3c711",
       "name": "The Farms Golf Club",
       "city": "Dyersburg",
       "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "d8444cba-8e65-40f1-b4dc-047dba22da2d",
-      "name": "Irene Golf And Country Club",
-      "city": "Memphis",
-      "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "750bff87-5347-42b6-860d-aea35e3ebcb4",
       "name": "Pines Lake At Tri Cities Golf Course",
       "city": "Blountville",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 70"
+    },
+    {
+      "ogapiId": "d8444cba-8e65-40f1-b4dc-047dba22da2d",
+      "name": "Irene Golf And Country Club",
+      "city": "Memphis",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "3ff37ec1-3267-4ecd-a602-e583f2ab229a",
       "name": "The Crossings Golf Club",
       "city": "Jonesborough",
       "holes": 18,
-      "reason": "implausible total par 84"
-    },
-    {
-      "ogapiId": "87fdd123-4c5b-4312-9c20-6d5f77ef0b9f",
-      "name": "Avalon Golf & Country Club",
-      "city": "Lenoir City",
-      "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "380185e3-8ca8-4a11-bf46-840fffcf3346",
       "name": "Whittle Springs Golf Course",
       "city": "Knoxville",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 70"
+    },
+    {
+      "ogapiId": "87fdd123-4c5b-4312-9c20-6d5f77ef0b9f",
+      "name": "Avalon Golf & Country Club",
+      "city": "Lenoir City",
+      "holes": 18,
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "a50e1c16-be08-4450-a488-0d1480ccbf91",
       "name": "Bristol Golf Club At The Cedars",
       "city": "Bristol",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 71"
     },
     {
       "ogapiId": "9992cbe3-28fb-4814-9a34-81c3e04b74bd",
       "name": "Carroll Lake Golf Course",
       "city": "McKenzie",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 71"
     },
     {
       "ogapiId": "8ff6f0af-67b3-4f26-954d-2db159300fa2",
       "name": "Crockett Ridge Golf Course",
       "city": "Kingsport",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "0426166a-2de5-44c5-8c94-704dea9d95b8",
       "name": "Fox Den Country Club",
       "city": "Farragut",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "a45a1f1d-d8df-45ed-beed-99d9c61e5bbb",
       "name": "Germantown Country Club",
       "city": "Germantown",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "a431b577-c001-4537-bd81-0da2372ffb80",
       "name": "Ridgefields Country Club",
       "city": "Kingsport",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "1d457993-cd78-4eae-ac1f-d31af5955a1e",
       "name": "Shelby Golf Course",
       "city": "Nashville",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "42d70c18-d33b-437b-a200-5f3fc2f90871",
       "name": "The Governors Club",
       "city": "Brentwood",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "93b3e2c2-21c2-4c70-a5a1-07840ddc9700",
       "name": "Dead Horse Lake",
       "city": "Knoxville",
       "holes": 18,
-      "reason": "implausible total par 87"
+      "reason": "implausible total par 87; hole pars add to 87 but the card lists par 72"
     },
     {
       "ogapiId": "646b3d57-1716-4816-981f-ffaa2088c540",
@@ -615,18 +615,18 @@
       "reason": "no tee data"
     },
     {
-      "ogapiId": "d1cc9905-b2e0-4819-8595-8824115eddd0",
-      "name": "Creekside Golf Course",
-      "city": "Seymour",
-      "holes": 9,
-      "reason": "stroke index is not 9 distinct values in 1–18"
-    },
-    {
       "ogapiId": "313daf55-f93f-46fd-bfe1-888d99ec88f9",
       "name": "Riverside Golf Course",
       "city": "Nashville",
       "holes": 9,
       "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "d1cc9905-b2e0-4819-8595-8824115eddd0",
+      "name": "Creekside Golf Course",
+      "city": "Seymour",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18; hole pars add to 40 but the card lists par 35"
     },
     {
       "ogapiId": "f943e00f-940d-482b-8c60-8d09796d3a00",
@@ -647,7 +647,7 @@
       "name": "Pine Oaks Golf Club",
       "city": "Johnson City",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 85 but the card lists par 71"
     },
     {
       "ogapiId": "c2d5c28d-8be5-42c3-9395-c541d260c5d9",
@@ -655,27 +655,6 @@
       "city": "Millington",
       "holes": 18,
       "reason": "unknown access type \"Military\""
-    },
-    {
-      "ogapiId": "07b577ae-644e-4dd0-be18-1d062f424ec6",
-      "name": "Elks Lodge Par 3 Golf Course",
-      "city": "Erwin",
-      "holes": 9,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "1dba4681-e0e2-47c2-afc3-cae04db882c0",
-      "name": "Gaylord Springs Golf Links",
-      "city": "Nashville",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Public\""
-    },
-    {
-      "ogapiId": "199f37bf-db94-4978-88a2-c0414041dc6f",
-      "name": "Woodlake Golf Club",
-      "city": "Tazewell",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
     }
   ]
 }

@@ -10,6 +10,12 @@
       "reason": "9-hole course with extra, non-empty hole data"
     },
     {
+      "name": "Tuhaye Golf Course (Talisker Golf Course)",
+      "city": "Kamas",
+      "holes": 18,
+      "reason": "duplicate of tuhaye-golf-course-talisker-club (same card and 0.31 mi apart, \"Tuhaye Golf Course (Talisker Club)\" ≈ \"Tuhaye Golf Course (Talisker Golf Course)\")"
+    },
+    {
       "ogapiId": "ccd08ed6-9677-4fa8-b6e0-9c0609a21675",
       "name": "Cherokee Springs Golf & RV Resort",
       "city": "Hatch",
@@ -91,63 +97,63 @@
       "name": "Green River Golf Course",
       "city": "Green River",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 36"
     },
     {
       "ogapiId": "4662a669-da50-4f58-b728-4e60083f74eb",
       "name": "Schneiter's Pebblebrook Golf Course",
       "city": "Sandy",
       "holes": 18,
-      "reason": "implausible total par 78"
+      "reason": "implausible total par 78; hole pars add to 78 but the card lists par 68"
     },
     {
       "ogapiId": "b1a84d5e-565c-4bf2-adcf-0a03f344f1d7",
       "name": "Cove View Golf Course",
       "city": "Richfield",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "400a03c0-0055-492a-aeb3-3e59a417c954",
       "name": "Rose Park Golf Course",
       "city": "Salt Lake City",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 72"
     },
     {
       "ogapiId": "eb744dba-1103-4a1a-a492-1e686e2dfbb0",
       "name": "Moab Golf Club",
       "city": "Moab",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "06ed7568-ec6e-421b-a46e-f6d3e62d214a",
       "name": "The Links At Overlake",
       "city": "Tooele",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "42839adb-46be-4936-aefb-880a4113feff",
       "name": "Eagle Mountain Golf Course",
       "city": "Brigham City",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
     },
     {
       "ogapiId": "b70160f5-290e-462e-a97e-a81a5ec8bb8d",
       "name": "Glenwild Golf Club And Spa",
       "city": "Park City",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 71"
     },
     {
       "ogapiId": "9e7dfbad-41a3-43b8-a47b-1740c11cf3db",
       "name": "Oquirrh Hills Golf Course",
       "city": "Tooele",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "1ebe1693-54fb-47c5-bc67-47cd2a8a46a6",
@@ -197,34 +203,6 @@
       "city": "Park City",
       "holes": 18,
       "reason": "unknown access type \"Municipal/Resort\""
-    },
-    {
-      "ogapiId": "92bc9f57-6716-4eea-843a-586560ee154b",
-      "name": "Jeremy Ranch Golf Country Club",
-      "city": "Park City",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "aa5b337d-fc1a-4cfe-9c91-20f7e938a40d",
-      "name": "Talisker Golf At Tuhaye Golf Course",
-      "city": "Kamas",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
-    },
-    {
-      "ogapiId": "a3648458-dda7-4bd4-8ea0-1a56af36af1f",
-      "name": "Bear Lake Golf Course",
-      "city": "Garden City",
-      "holes": 9,
-      "reason": "unknown access type \"Resort/Public\""
-    },
-    {
-      "ogapiId": "45df6c64-cc96-4b1b-b6e8-7c81060d1862",
-      "name": "Canyons Golf Course",
-      "city": "Park City",
-      "holes": 18,
-      "reason": "unknown access type \"Resort/Public\""
     }
   ]
 }

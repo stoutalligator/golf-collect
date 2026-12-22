@@ -17,6 +17,12 @@
       "reason": "9-hole course with extra, non-empty hole data"
     },
     {
+      "name": "Prairie West Golf Course",
+      "city": "Mandan",
+      "holes": 18,
+      "reason": "duplicate of prairie-west-colf-course (same card and 0.42 mi apart, \"Prairie West Colf Course\" ≈ \"Prairie West Golf Course\")"
+    },
+    {
       "ogapiId": "5b6e9f03-16fe-4f6f-b7c5-38ffee9de88c",
       "name": "Berthold Golf Club",
       "city": "Berthold",
@@ -245,14 +251,14 @@
       "name": "Northwood Golf Club",
       "city": "Northwood",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "80685625-8572-4c55-ad17-233a25ea735e",
       "name": "Apple Creek Country Club",
       "city": "Bismarck",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "010564d5-97ab-433d-8e3d-323c4ebcf66d",
@@ -309,13 +315,6 @@
       "city": "Valley City",
       "holes": 9,
       "reason": "stroke index is not 9 distinct values in 1–18"
-    },
-    {
-      "ogapiId": "44374f90-a54c-4b92-849e-bdbda9be6665",
-      "name": "Prairie West Colf Course",
-      "city": "Mandan",
-      "holes": 18,
-      "reason": "unknown access type \"Municipal/Public\""
     }
   ]
 }

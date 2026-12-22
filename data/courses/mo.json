@@ -1,6 +1,6 @@
 {
   "_attribution": "© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution",
-  "generated": "2026-12-08",
+  "generated": "2026-12-22",
   "state": "MO",
   "courses": [
     {
@@ -18239,6 +18239,367 @@
       }
     },
     {
+      "id": "loch-lloyd-country-club",
+      "name": "Loch Lloyd Country Club",
+      "city": "Village of Loch Lloyd",
+      "state": "MO",
+      "region": "midwest",
+      "access": "private",
+      "location": {
+        "lat": 38.828762,
+        "lng": -94.5895065
+      },
+      "website": "http://www.lochlloyd.com/",
+      "architect": "Tom Watson",
+      "yearOpened": 1990,
+      "description": "Private 18-hole course in Village of Loch Lloyd, par 72, playing up to 6,976 yards, designed by Tom Watson, dating to 1990.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 12,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 12
+        }
+      ],
+      "tees": [
+        {
+          "id": "watson",
+          "name": "Watson",
+          "par": 72,
+          "totalYards": 6976,
+          "yardages": [
+            361,
+            171,
+            388,
+            529,
+            177,
+            589,
+            398,
+            338,
+            442,
+            530,
+            220,
+            566,
+            192,
+            429,
+            399,
+            431,
+            441,
+            375
+          ],
+          "ratings": {
+            "men": {
+              "rating": 74.2,
+              "slope": 136
+            }
+          }
+        },
+        {
+          "id": "watson-member-combo",
+          "name": "Watson/Member Combo",
+          "par": 72,
+          "totalYards": 6700,
+          "yardages": [
+            361,
+            171,
+            353,
+            505,
+            142,
+            549,
+            398,
+            338,
+            415,
+            530,
+            195,
+            535,
+            192,
+            412,
+            399,
+            413,
+            417,
+            375
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.6,
+              "slope": 134
+            }
+          }
+        },
+        {
+          "id": "member",
+          "name": "Member",
+          "par": 72,
+          "totalYards": 6411,
+          "yardages": [
+            339,
+            131,
+            353,
+            505,
+            142,
+            549,
+            369,
+            324,
+            415,
+            473,
+            195,
+            535,
+            164,
+            412,
+            329,
+            413,
+            417,
+            346
+          ],
+          "ratings": {
+            "women": {
+              "rating": 77.5,
+              "slope": 140
+            },
+            "men": {
+              "rating": 71.4,
+              "slope": 133
+            }
+          }
+        },
+        {
+          "id": "member-white-combo",
+          "name": "Member/White Combo",
+          "par": 72,
+          "totalYards": 6087,
+          "yardages": [
+            339,
+            131,
+            314,
+            472,
+            142,
+            501,
+            327,
+            324,
+            387,
+            473,
+            178,
+            535,
+            145,
+            388,
+            329,
+            383,
+            373,
+            346
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.8,
+              "slope": 126
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 71,
+          "totalYards": 5870,
+          "yardages": [
+            305,
+            102,
+            314,
+            472,
+            119,
+            501,
+            327,
+            299,
+            387,
+            453,
+            178,
+            504,
+            145,
+            388,
+            293,
+            383,
+            373,
+            327
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.7,
+              "slope": 123
+            },
+            "women": {
+              "rating": 74.5,
+              "slope": 134
+            }
+          }
+        },
+        {
+          "id": "gold-white-combo",
+          "name": "Gold/White Combo",
+          "par": 72,
+          "totalYards": 5492,
+          "yardages": [
+            305,
+            102,
+            272,
+            472,
+            119,
+            435,
+            327,
+            299,
+            387,
+            409,
+            178,
+            444,
+            145,
+            307,
+            293,
+            358,
+            313,
+            327
+          ],
+          "ratings": {
+            "women": {
+              "rating": 72.8,
+              "slope": 126
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 5088,
+          "yardages": [
+            232,
+            80,
+            272,
+            441,
+            94,
+            435,
+            295,
+            275,
+            334,
+            409,
+            127,
+            444,
+            123,
+            307,
+            241,
+            358,
+            313,
+            308
+          ],
+          "ratings": {
+            "men": {
+              "rating": 65,
+              "slope": 117
+            },
+            "women": {
+              "rating": 70.4,
+              "slope": 119
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/9368302f-0a6b-4bc8-847f-ac33b605ba5a",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Gold: listed as 5093 yards; total taken from the hole yardages (5088).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "lodge-of-four-seasons-cove-course",
       "name": "Lodge Of Four Seasons Cove Course",
       "city": "Lake Ozark",
@@ -34130,6 +34491,228 @@
         ],
         "notes": [
           "Hole pars sum to 70; source lists 71.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "thousand-hills-resort-golf-club",
+      "name": "Thousand Hills Resort Golf Club",
+      "city": "Branson",
+      "state": "MO",
+      "region": "midwest",
+      "access": "public",
+      "location": {
+        "lat": 36.6326453869,
+        "lng": -93.263666116
+      },
+      "website": "http://www.thousandhillsgolf.com",
+      "architect": "Michael Riley",
+      "yearOpened": 1996,
+      "description": "Public 18-hole course in Branson, par 66, playing up to 5,111 yards, designed by Michael Riley, dating to 1996.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 10
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 10,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 12,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 16,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 8
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 6
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 64,
+          "totalYards": 5111,
+          "yardages": [
+            385,
+            124,
+            367,
+            164,
+            350,
+            388,
+            162,
+            174,
+            460,
+            203,
+            162,
+            135,
+            386,
+            307,
+            181,
+            425,
+            205,
+            533
+          ],
+          "ratings": {
+            "men": {
+              "rating": 66.5,
+              "slope": 125
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 64,
+          "totalYards": 4644,
+          "yardages": [
+            352,
+            107,
+            316,
+            129,
+            340,
+            352,
+            142,
+            154,
+            417,
+            187,
+            132,
+            130,
+            356,
+            297,
+            164,
+            415,
+            181,
+            473
+          ],
+          "ratings": {
+            "men": {
+              "rating": 64.7,
+              "slope": 116
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 64,
+          "totalYards": 3601,
+          "yardages": [
+            273,
+            71,
+            247,
+            95,
+            245,
+            303,
+            101,
+            128,
+            350,
+            143,
+            102,
+            101,
+            259,
+            223,
+            127,
+            315,
+            117,
+            401
+          ],
+          "ratings": {
+            "men": {
+              "rating": 64.1,
+              "slope": 113
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/833c3760-ba2f-48ee-b851-5c2cb5dc0d3d",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "White: listed as 4439 yards; total taken from the hole yardages (4644).",
+          "Red: listed as 3616 yards; total taken from the hole yardages (3601).",
           "Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }

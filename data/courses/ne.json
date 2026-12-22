@@ -14155,6 +14155,323 @@
       }
     },
     {
+      "id": "the-prairie-club-dunes-course",
+      "name": "The Prairie Club Dunes Course",
+      "city": "Valentine",
+      "state": "NE",
+      "region": "great-plains",
+      "access": "semi-private",
+      "location": {
+        "lat": 42.72381263,
+        "lng": -100.8036804199
+      },
+      "website": "http://www.theprairieclub.com",
+      "architect": "Tom Lehman and Chris Brands",
+      "yearOpened": 2010,
+      "description": "Semi-private 18-hole course in Valentine, par 73, playing up to 7,562 yards, designed by Tom Lehman and Chris Brands, dating to 2010.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "handicap": 4
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 12,
+          "par": 5,
+          "handicap": 10
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 14,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 15,
+          "par": 5,
+          "handicap": 12
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 2
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 73,
+          "totalYards": 7562,
+          "yardages": [
+            458,
+            478,
+            590,
+            145,
+            371,
+            542,
+            171,
+            481,
+            492,
+            609,
+            364,
+            548,
+            429,
+            164,
+            581,
+            201,
+            457,
+            481
+          ],
+          "ratings": {
+            "men": {
+              "rating": 75.5,
+              "slope": 133
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 73,
+          "totalYards": 6981,
+          "yardages": [
+            426,
+            444,
+            525,
+            138,
+            326,
+            525,
+            161,
+            461,
+            473,
+            532,
+            310,
+            518,
+            394,
+            158,
+            556,
+            173,
+            420,
+            441
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.6,
+              "slope": 127
+            }
+          }
+        },
+        {
+          "id": "blue-white",
+          "name": "Blue/White",
+          "par": 73,
+          "totalYards": 6663,
+          "yardages": [
+            426,
+            342,
+            525,
+            138,
+            326,
+            525,
+            146,
+            423,
+            407,
+            532,
+            310,
+            518,
+            343,
+            131,
+            556,
+            173,
+            401,
+            441
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71,
+              "slope": 123
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 73,
+          "totalYards": 6184,
+          "yardages": [
+            359,
+            342,
+            498,
+            131,
+            287,
+            433,
+            146,
+            423,
+            407,
+            506,
+            266,
+            500,
+            343,
+            131,
+            519,
+            143,
+            401,
+            349
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.9,
+              "slope": 116
+            }
+          }
+        },
+        {
+          "id": "white-green",
+          "name": "White/Green",
+          "par": 73,
+          "totalYards": 5905,
+          "yardages": [
+            359,
+            320,
+            498,
+            113,
+            287,
+            433,
+            139,
+            351,
+            316,
+            506,
+            266,
+            500,
+            343,
+            129,
+            519,
+            118,
+            359,
+            349
+          ],
+          "ratings": {
+            "men": {
+              "rating": 67.7,
+              "slope": 113
+            }
+          }
+        },
+        {
+          "id": "green",
+          "name": "Green",
+          "par": 73,
+          "totalYards": 5230,
+          "yardages": [
+            306,
+            320,
+            433,
+            113,
+            255,
+            377,
+            139,
+            351,
+            316,
+            423,
+            190,
+            371,
+            277,
+            129,
+            433,
+            118,
+            359,
+            320
+          ],
+          "ratings": {
+            "women": {
+              "rating": 69.3,
+              "slope": 116
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/a84d21ab-b17d-421f-a53d-d0c02f1d3ac0",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Green: listed as 5260 yards; total taken from the hole yardages (5230).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
       "id": "tregaron-golf-course",
       "name": "Tregaron Golf Course",
       "city": "Bellevue",

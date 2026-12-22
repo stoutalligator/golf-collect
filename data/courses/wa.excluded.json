@@ -278,203 +278,203 @@
       "name": "San Juan Golf Country Club",
       "city": "Friday Harbor",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "ed0f145f-f91f-41da-a32b-934bfd9fb8ea",
       "name": "Skyridge Golf Course",
       "city": "Sequim",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "40a3ccb9-3c76-47c3-b3db-1cfe689b309d",
       "name": "Raspberry Ridge Golf Course",
       "city": "Everson",
       "holes": 9,
-      "reason": "implausible total par 41"
-    },
-    {
-      "ogapiId": "625d21ed-d237-40f9-8b3b-2bc2115c71ec",
-      "name": "Goldendale Golf Club",
-      "city": "Goldendale",
-      "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 34"
     },
     {
       "ogapiId": "8040f25e-1fab-48cf-9f51-1e2fdc54f2a9",
       "name": "Tekoa Golf Course",
       "city": "Tekoa",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 35"
+    },
+    {
+      "ogapiId": "625d21ed-d237-40f9-8b3b-2bc2115c71ec",
+      "name": "Goldendale Golf Club",
+      "city": "Goldendale",
+      "holes": 9,
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 37"
     },
     {
       "ogapiId": "9617abc6-93ea-4b2b-a242-d05eb3598d25",
       "name": "Oroville Golf Club",
       "city": "Oroville",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
     },
     {
       "ogapiId": "edd44b87-1c4e-4f86-b6cf-eb87995f595b",
       "name": "Osoyoos Golf And Country Club Desert Gold",
       "city": "Osoyoos",
       "holes": 18,
-      "reason": "implausible total par 79"
+      "reason": "implausible total par 79; hole pars add to 79 but the card lists par 71"
     },
     {
       "ogapiId": "848d6a9d-1681-4e90-bb7e-407e7861d700",
       "name": "Kahler Mountain Club",
       "city": "Leavenworth",
       "holes": 18,
-      "reason": "implausible total par 80"
-    },
-    {
-      "ogapiId": "fc7f380a-ce80-46f3-96de-e2ffe57ec75f",
-      "name": "Alta Lake Golf Resort",
-      "city": "Pateros",
-      "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 70"
     },
     {
       "ogapiId": "d5b49f26-5d15-4e78-aa31-6879ad0925c3",
       "name": "Blue Heron Golf Course",
       "city": "Carnation",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 71"
+    },
+    {
+      "ogapiId": "fc7f380a-ce80-46f3-96de-e2ffe57ec75f",
+      "name": "Alta Lake Golf Resort",
+      "city": "Pateros",
+      "holes": 18,
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "1d73d805-5b74-4523-b0d1-9bc4658a204b",
       "name": "Chewelah Golf Country Club",
       "city": "Chewelah",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "1009f05f-7dbe-4e5f-ad74-e70a3fa80455",
       "name": "The Golf Club At Hawks Prairie The Woodlands",
       "city": "Lacey",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "4be35d85-ee80-46c2-a131-1685484c40b2",
       "name": "Whidbey Golf Club",
       "city": "Oak Harbor",
       "holes": 18,
-      "reason": "implausible total par 81"
-    },
-    {
-      "ogapiId": "8733a0a0-1311-4f44-aac0-b7254b1b12a5",
-      "name": "Red Wolf Golf Club",
-      "city": "Clarkston",
-      "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "462d60cd-a00e-4ef6-9dc3-fc0e9828fba4",
-      "name": "Skagit Golf Country Club",
-      "city": "Burlington",
-      "holes": 18,
-      "reason": "implausible total par 82"
-    },
-    {
-      "ogapiId": "f877b9f3-b737-4cfe-9fd5-5cebf744023d",
-      "name": "Sun Willows Golf Course",
-      "city": "Pasco",
-      "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "a9233d7c-f21b-4e63-ac4d-b3e1e8e22083",
       "name": "Sundance Golf Course",
       "city": "Nine Mile Falls",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 70"
+    },
+    {
+      "ogapiId": "462d60cd-a00e-4ef6-9dc3-fc0e9828fba4",
+      "name": "Skagit Golf Country Club",
+      "city": "Burlington",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 71"
+    },
+    {
+      "ogapiId": "8733a0a0-1311-4f44-aac0-b7254b1b12a5",
+      "name": "Red Wolf Golf Club",
+      "city": "Clarkston",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
+    },
+    {
+      "ogapiId": "f877b9f3-b737-4cfe-9fd5-5cebf744023d",
+      "name": "Sun Willows Golf Course",
+      "city": "Pasco",
+      "holes": 18,
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "d98c7d87-3b72-44a1-922e-43f129e58216",
       "name": "Sunland Golf Country Club",
       "city": "Sequim",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "d4d995a1-934a-41d3-92c4-7d7741cb357a",
       "name": "Longview Country Club",
       "city": "Longview",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 70"
     },
     {
       "ogapiId": "e9f42e1b-5fed-4dc7-bb34-54aa3f7a415c",
       "name": "Mount Adams Country Club",
       "city": "Toppenish",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "ce03fe10-2d97-402b-b941-e8b42a7b3924",
       "name": "Port Ludlow Golf Resort",
       "city": "Port Ludlow",
       "holes": 18,
-      "reason": "implausible total par 83"
-    },
-    {
-      "ogapiId": "96afbc62-326d-495d-9e61-ee8d673c2a79",
-      "name": "Grandview Golf Course",
-      "city": "Custer",
-      "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "f55d655f-89ff-4f7d-a30d-0cedd4dececd",
       "name": "Quail Ridge Golf Course",
       "city": "Clarkston",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 71"
+    },
+    {
+      "ogapiId": "96afbc62-326d-495d-9e61-ee8d673c2a79",
+      "name": "Grandview Golf Course",
+      "city": "Custer",
+      "holes": 18,
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "6b920af5-82e2-4c8c-9755-e8b49e9607a3",
       "name": "Tacoma Country Golf Club",
       "city": "Tacoma",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "2fbfa3fa-3c2c-42ee-b2a2-3501b8f0ee3a",
       "name": "Sage Hills Golf Resort",
       "city": "Warden",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 71"
     },
     {
       "ogapiId": "3e566625-bc69-4a34-8188-8c5f782b0876",
       "name": "The Golf Club At Hawks Prairie The Links",
       "city": "Lacey",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "f2e707bb-f61d-457f-a055-e0e5df83d7e6",
       "name": "Osoyoos Golf And Country Club Park Meadows",
       "city": "Osoyoos",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "8f1661e9-b166-46e8-b160-f43d120186c2",
       "name": "Veterans Memorial Golf Course",
       "city": "Walla Walla",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 72"
     },
     {
       "ogapiId": "c8adeec2-e1dd-4cbf-91ff-4064e071ad74",
       "name": "West Richland Municipal Golf",
       "city": "Richland",
       "holes": 18,
-      "reason": "implausible total par 88"
+      "reason": "implausible total par 88; hole pars add to 88 but the card lists par 70"
     },
     {
       "ogapiId": "8a868337-44e4-4240-a8aa-f2f1a06c8efe",
@@ -831,7 +831,7 @@
       "name": "Eaglemont Golf Club",
       "city": "Mount Vernon",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "6244a10f-f311-40b0-9f0a-536e70ac66ea",
@@ -853,13 +853,6 @@
       "city": "Olympia",
       "holes": 18,
       "reason": "unknown access type \"null\""
-    },
-    {
-      "ogapiId": "e5f86e1a-8e28-4df3-81b0-1566a4966d93",
-      "name": "Tumble Creek At Suncadia",
-      "city": "Roslyn",
-      "holes": 18,
-      "reason": "unknown access type \"Private/Resort\""
     },
     {
       "ogapiId": "967a8fb2-a044-4bd4-8f9e-c26df21fea0b",

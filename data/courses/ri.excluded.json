@@ -1,7 +1,13 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-22",
   "state": "RI",
   "excluded": [
+    {
+      "name": "Newport National Golf Club",
+      "city": "Middletown",
+      "holes": 18,
+      "reason": "duplicate of newport-national-golf-club-orchard-course (same card and 0.30 mi apart, \"Newport National Golf Club\" ≈ \"Newport National Golf Club Orchard Course\")"
+    },
     {
       "ogapiId": "938d0b34-dc3d-4c94-963d-fc8066b80c5b",
       "name": "Yawgoo Valley Golf Course",
@@ -28,7 +34,7 @@
       "name": "Pinecrest Golf Course",
       "city": "Carolina",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "3137bfa3-7ad9-4a52-ba9d-9b1b94efe9fb",
@@ -70,13 +76,7 @@
       "name": "The Preserve Golf Course",
       "city": "Richmond",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
-    },
-    {
-      "name": "Newport National Golf Club",
-      "city": "Middletown",
-      "holes": 18,
-      "reason": "duplicate of newport-national-golf-club-orchard-course (same card and 0.30 mi apart, \"Newport National Golf Club\" ≈ \"Newport National Golf Club Orchard Course\")"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 70 but the card lists par 54"
     }
   ]
 }

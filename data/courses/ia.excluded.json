@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08",
+  "generated": "2026-12-22",
   "state": "IA",
   "excluded": [
     {
@@ -259,378 +259,378 @@
       "name": "Breda Golf Club",
       "city": "Breda",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "33191959-e10d-4516-9835-63d638deccb3",
       "name": "La Porte City Golf Club",
       "city": "La Porte City",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "bc531a83-3c67-4b02-bedb-ae9557d4f4f5",
       "name": "Lakeshore Golf and Country Club",
       "city": "Afton",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "aca192ff-c4a5-4e82-8838-aab9a7085ea9",
       "name": "Schleswig Community Golf Club",
       "city": "Schleswig",
       "holes": 9,
-      "reason": "implausible total par 39"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "598e82f3-155c-4f9b-ab7c-e9957546658d",
       "name": "Tama Toledo Country Club",
       "city": "Tama",
       "holes": 9,
-      "reason": "implausible total par 39"
-    },
-    {
-      "ogapiId": "8d5b3b57-aa88-4162-9bac-2d38e57bd088",
-      "name": "3 30 Club",
-      "city": "Lowden",
-      "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 39; hole pars add to 39 but the card lists par 35"
     },
     {
       "ogapiId": "9d2ec005-03c5-465e-b845-b5616b190fd1",
       "name": "Acorn Park Golf Course",
       "city": "Saint Ansgar",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 35"
+    },
+    {
+      "ogapiId": "8d5b3b57-aa88-4162-9bac-2d38e57bd088",
+      "name": "3 30 Club",
+      "city": "Lowden",
+      "holes": 9,
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "ad34381d-c31f-47ab-acc2-0a4910e9f754",
       "name": "Akron Golf Club",
       "city": "Akron",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "45b46785-ab84-469e-a683-c429df6202b2",
       "name": "Crestmoor Golf Club",
       "city": "Creston",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "9f569da4-e8a5-4d7e-ba2c-d511e2e180b3",
       "name": "Gateway Recreation Golf Course",
       "city": "Monroe",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "200381c6-2100-41de-8cab-f3457245ea80",
       "name": "Gruis Golf Course",
       "city": "Buffalo Center",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "e215f39e-fd49-478a-9afe-ce0bb67b2717",
       "name": "Harlan Golf and Country Club",
       "city": "Harlan",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "934f5aa1-a288-4246-ab0a-0e97be52efe7",
       "name": "Hickory Grove Golf Course",
       "city": "Oelwein",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "df527b5b-d74e-48d8-bfb6-af65d8a775ee",
       "name": "Jesup Golf & Country Club",
       "city": "Jesup",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "e5072763-d7ab-4ac7-bbfd-60fe21ba17b9",
       "name": "Monticello Golf Club",
       "city": "Monticello",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "0d11204b-9c12-4879-af8d-4b42b836f837",
       "name": "Tara Hills Country Club",
       "city": "Van Horne",
       "holes": 9,
-      "reason": "implausible total par 40"
+      "reason": "implausible total par 40; hole pars add to 40 but the card lists par 36"
     },
     {
       "ogapiId": "173bf720-5d0b-4de3-b5d7-af393eedae4f",
       "name": "Brookside Golf Club",
       "city": "Kingsley",
       "holes": 9,
-      "reason": "implausible total par 41"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "a85ededd-c19d-4697-838f-21158cfcb082",
       "name": "Fremont County Golf Course",
       "city": "Sidney",
       "holes": 9,
-      "reason": "implausible total par 41"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "f632b5d5-3add-4740-9a42-311c295fac83",
       "name": "Quimby Golf Course",
       "city": "Quimby",
       "holes": 9,
-      "reason": "implausible total par 41"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "7e96824f-a352-4a5c-b660-e6843ee79c06",
       "name": "Silver Springs Golf Club",
       "city": "Ossian",
       "holes": 9,
-      "reason": "implausible total par 41"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "13a85881-f502-4170-9f50-fff06d1cf4ce",
       "name": "Wildwood Golf Course",
       "city": "Charles City",
       "holes": 9,
-      "reason": "implausible total par 41"
-    },
-    {
-      "ogapiId": "bf416990-1a93-41b2-9297-fe4fb977d837",
-      "name": "Deerwood Golf Club",
-      "city": "New London",
-      "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 41; hole pars add to 41 but the card lists par 36"
     },
     {
       "ogapiId": "1ad55f3b-a723-4091-85a6-0293555090fd",
       "name": "Hubbard Golf and Recreation Club",
       "city": "Hubbard",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 35"
     },
     {
       "ogapiId": "cf81a01f-2204-42eb-b63e-b7012f6840f2",
       "name": "Lone Pine Golf Course",
       "city": "Colesburg",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 35"
+    },
+    {
+      "ogapiId": "bf416990-1a93-41b2-9297-fe4fb977d837",
+      "name": "Deerwood Golf Club",
+      "city": "New London",
+      "holes": 9,
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 36"
     },
     {
       "ogapiId": "ace438bd-af72-41f7-a76b-ad22fbe580b1",
       "name": "River Ridge Golf Club",
       "city": "Independence",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 36"
     },
     {
       "ogapiId": "50e431f6-7efa-44f3-b553-30a40793c100",
       "name": "Webster City Country Club",
       "city": "Webster City",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 36"
     },
     {
       "ogapiId": "e08ee233-7c21-4f42-9239-55ecc978ce7d",
       "name": "West Bend Golf and Country Club",
       "city": "West Bend",
       "holes": 9,
-      "reason": "implausible total par 42"
+      "reason": "implausible total par 42; hole pars add to 42 but the card lists par 36"
     },
     {
       "ogapiId": "7c23fb7c-7e5a-45e7-90ea-1439b8bb43ff",
       "name": "Hawarden Golf Course",
       "city": "Hawarden",
       "holes": 9,
-      "reason": "implausible total par 43"
-    },
-    {
-      "ogapiId": "2a3830f6-6cda-44da-8e24-c7e7c453f306",
-      "name": "Hillside Golf Club",
-      "city": "Hutchins",
-      "holes": 9,
-      "reason": "implausible total par 43"
-    },
-    {
-      "ogapiId": "c4101345-21a8-4f2e-b809-4a55c3e2c569",
-      "name": "Plum River Golf Course",
-      "city": "Preston",
-      "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 35"
     },
     {
       "ogapiId": "4c32572d-e5d1-4424-8e7b-739e2aff8739",
       "name": "Riceville Country Club",
       "city": "Riceville",
       "holes": 9,
-      "reason": "implausible total par 43"
-    },
-    {
-      "ogapiId": "404505a4-ab53-4257-b7bd-9598207e1ef3",
-      "name": "Silvercrest Golf Club",
-      "city": "Decorah",
-      "holes": 9,
-      "reason": "implausible total par 43"
-    },
-    {
-      "ogapiId": "f89a6e01-5625-414e-aaef-9fddb0199500",
-      "name": "Sloan Golf Course",
-      "city": "Sloan",
-      "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 35"
     },
     {
       "ogapiId": "aeebc84b-0c90-4734-bcd1-01922a04a2c7",
       "name": "Traer Golf Club",
       "city": "Traer",
       "holes": 9,
-      "reason": "implausible total par 43"
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 35"
+    },
+    {
+      "ogapiId": "2a3830f6-6cda-44da-8e24-c7e7c453f306",
+      "name": "Hillside Golf Club",
+      "city": "Hutchins",
+      "holes": 9,
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
+    },
+    {
+      "ogapiId": "c4101345-21a8-4f2e-b809-4a55c3e2c569",
+      "name": "Plum River Golf Course",
+      "city": "Preston",
+      "holes": 9,
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
+    },
+    {
+      "ogapiId": "404505a4-ab53-4257-b7bd-9598207e1ef3",
+      "name": "Silvercrest Golf Club",
+      "city": "Decorah",
+      "holes": 9,
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
+    },
+    {
+      "ogapiId": "f89a6e01-5625-414e-aaef-9fddb0199500",
+      "name": "Sloan Golf Course",
+      "city": "Sloan",
+      "holes": 9,
+      "reason": "implausible total par 43; hole pars add to 43 but the card lists par 36"
     },
     {
       "ogapiId": "f68c93f5-5756-4b1a-9d64-f19836ff947f",
       "name": "Laurens Golf and Country Club",
       "city": "Laurens",
       "holes": 9,
-      "reason": "implausible total par 44"
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 35"
     },
     {
       "ogapiId": "2bc15f25-27eb-4893-9742-efb00a4156fd",
       "name": "Legend Trail Golf Course",
       "city": "Parkersburg",
       "holes": 9,
-      "reason": "implausible total par 44"
-    },
-    {
-      "ogapiId": "cf0253ba-a00f-433b-80d1-eaeaaae149fd",
-      "name": "Maple Heights Golf and Country Club",
-      "city": "Elma",
-      "holes": 9,
-      "reason": "implausible total par 44"
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 36"
     },
     {
       "ogapiId": "80f0b5fd-7a4b-47f1-b691-da46e3093f0b",
       "name": "Pleasant Valley Sports Club",
       "city": "Clermont",
       "holes": 9,
-      "reason": "implausible total par 44"
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 36"
+    },
+    {
+      "ogapiId": "cf0253ba-a00f-433b-80d1-eaeaaae149fd",
+      "name": "Maple Heights Golf and Country Club",
+      "city": "Elma",
+      "holes": 9,
+      "reason": "implausible total par 44; hole pars add to 44 but the card lists par 37"
     },
     {
       "ogapiId": "2096166b-5afb-44a2-823d-e1eb35322171",
       "name": "Muscatine Municipal Golf Course",
       "city": "Muscatine",
       "holes": 18,
-      "reason": "implausible total par 77"
+      "reason": "implausible total par 77; hole pars add to 77 but the card lists par 72"
     },
     {
       "ogapiId": "4f33f7a2-6e4a-4780-bd0c-4ce3e16caa2d",
       "name": "Rice Lake Golf and Country Club",
       "city": "Lake Mills",
       "holes": 18,
-      "reason": "implausible total par 80"
+      "reason": "implausible total par 80; hole pars add to 80 but the card lists par 71"
     },
     {
       "ogapiId": "afb5b3b0-b267-4ce2-b3b8-52e71929fea0",
       "name": "Jones Golf Course",
       "city": "Cedar Rapids",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 70"
     },
     {
       "ogapiId": "ffa9e0ca-cde1-418f-ae1f-0cf770d00531",
       "name": "Oakland Acres Golf Club",
       "city": "Grinnell",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 70"
     },
     {
       "ogapiId": "ee993106-1f47-471f-891d-6bb82041f64e",
       "name": "Sheaffer Memorial Golf Park",
       "city": "Fort Madison",
       "holes": 18,
-      "reason": "implausible total par 81"
+      "reason": "implausible total par 81; hole pars add to 81 but the card lists par 72"
     },
     {
       "ogapiId": "add4f967-6d47-48a9-b660-9134b54c8b65",
       "name": "Jester Park Learning and Practice Facility",
       "city": "Granger",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "68a253fc-5e58-4a4d-9eaf-ff783cfe95f6",
       "name": "Sioux City Country Club",
       "city": "Sioux City",
       "holes": 18,
-      "reason": "implausible total par 82"
+      "reason": "implausible total par 82; hole pars add to 82 but the card lists par 72"
     },
     {
       "ogapiId": "949061db-cfb6-45a5-be09-2dd42c083f80",
       "name": "Fox Ridge Golf Course",
       "city": "Dike",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "37441997-6571-4842-abc3-e51672627bd2",
       "name": "Highland Park Golf Course",
       "city": "Mason City",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "b43cb4a2-dd2f-4138-b77a-adc740c973a2",
       "name": "Oskaloosa Golf",
       "city": "Oskaloosa",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "994b8226-3a56-4ccd-bd7e-8a0e7599d848",
       "name": "Prairie Links Golf Course & Event Center",
       "city": "Waverly",
       "holes": 18,
-      "reason": "implausible total par 83"
+      "reason": "implausible total par 83; hole pars add to 83 but the card lists par 72"
     },
     {
       "ogapiId": "a15234da-da13-40e7-b9b4-373b3dda0b99",
       "name": "Bear Creek Golf Course",
       "city": "Forest City",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 71"
     },
     {
       "ogapiId": "0a01dfd7-7f07-4499-a8b5-bf0f9a25dd35",
       "name": "Manchester Golf and Country Club",
       "city": "Manchester",
       "holes": 18,
-      "reason": "implausible total par 84"
+      "reason": "implausible total par 84; hole pars add to 84 but the card lists par 72"
     },
     {
       "ogapiId": "39ec9e69-f140-49ea-8233-ec71c78c3ee6",
       "name": "Council Bluffs Country Club",
       "city": "Council Bluffs",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 71"
     },
     {
       "ogapiId": "302ebcc4-6187-44ec-9ab0-636ce828d572",
       "name": "South Hills Golf Course",
       "city": "Waterloo",
       "holes": 18,
-      "reason": "implausible total par 85"
+      "reason": "implausible total par 85; hole pars add to 85 but the card lists par 72"
     },
     {
       "ogapiId": "c0a1d04b-1a4c-4959-9b12-78fc72f1e07f",
       "name": "Shady Oaks Golf Course",
       "city": "Ackworth",
       "holes": 18,
-      "reason": "implausible total par 86"
+      "reason": "implausible total par 86; hole pars add to 86 but the card lists par 71"
     },
     {
       "ogapiId": "451f57ee-1ccb-4351-a724-0686128d74a7",
@@ -710,13 +710,6 @@
       "reason": "stroke index is not 9 distinct values in 1–18"
     },
     {
-      "ogapiId": "c8ad822d-b20e-4f55-b7a6-66e82d105dcf",
-      "name": "Oak Ridge Golf Course",
-      "city": "Goldfield",
-      "holes": 9,
-      "reason": "stroke index is not 9 distinct values in 1–18"
-    },
-    {
       "ogapiId": "ff60d6ef-c514-414e-99ff-aaac8a2a04a7",
       "name": "Pocahontas Golf Club",
       "city": "Pocahontas",
@@ -724,18 +717,25 @@
       "reason": "stroke index is not 9 distinct values in 1–18"
     },
     {
+      "ogapiId": "c8ad822d-b20e-4f55-b7a6-66e82d105dcf",
+      "name": "Oak Ridge Golf Course",
+      "city": "Goldfield",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18; hole pars add to 42 but the card lists par 36"
+    },
+    {
       "ogapiId": "32dba50f-c09f-4ff2-9c61-b1e66ca80c85",
       "name": "Hart Ridge Golf Course",
       "city": "Manchester",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 70 but the card lists par 35"
     },
     {
       "ogapiId": "046e4751-e493-43c9-8e7b-97fb1415b34a",
       "name": "Lincoln Valley Golf Course / City of State Center",
       "city": "state center",
       "holes": 18,
-      "reason": "stroke index is not exactly 1–18"
+      "reason": "stroke index is not exactly 1–18; hole pars add to 75 but the card lists par 72"
     },
     {
       "ogapiId": "4cbe61e7-dc23-4680-87f2-4e4b9ce19b41",
@@ -743,20 +743,6 @@
       "city": "Hudson",
       "holes": 18,
       "reason": "unknown access type \"null\""
-    },
-    {
-      "ogapiId": "5837164c-de4a-401f-a648-85b9c9607840",
-      "name": "Lake Panorama National Golf Course",
-      "city": "Panora",
-      "holes": 18,
-      "reason": "unknown access type \"Semi-Private/Resort\""
-    },
-    {
-      "ogapiId": "26cf61eb-c24e-4d40-8427-5f398d814312",
-      "name": "Panorama West Golf Course",
-      "city": "Panora",
-      "holes": 9,
-      "reason": "unknown access type \"Semi-Private/Resort\""
     }
   ]
 }
