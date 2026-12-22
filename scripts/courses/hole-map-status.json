@@ -275,7 +275,7 @@
   "name": "Adrian Country Club",
   "state": "mn",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "advance-country-club": {
   "name": "Advance Country Club",
@@ -288,7 +288,7 @@
   "name": "Aero Club Short Course",
   "state": "sc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "agave-highlands": {
   "name": "Agave Highlands",
@@ -1230,7 +1230,8 @@
  "apache-wells-country-club": {
   "name": "Apache Wells Country Club",
   "state": "az",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
   "checked": "2026-12-22"
  },
  "aplington-recreation-complex": {
@@ -1376,8 +1377,9 @@
  "applecross-country-club": {
   "name": "Applecross Country Club",
   "state": "pa",
-  "map": true,
-  "checked": "2026-12-01"
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-22"
  },
  "applehill-golf-club": {
   "name": "Applehill Golf Club",
@@ -1855,7 +1857,8 @@
  "artesia-country-club": {
   "name": "Artesia Country Club",
   "state": "nm",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 17 of 18 (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
   "checked": "2026-12-22"
  },
  "arthur-hills": {
@@ -2138,7 +2141,7 @@
   "name": "Atlantic Country Club",
   "state": "ma",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "atlantic-golf-club": {
   "name": "Atlantic Golf Club",
@@ -2468,8 +2471,9 @@
  "babcock-national": {
   "name": "Babcock National",
   "state": "fl",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "back-bay-golf-course-the": {
   "name": "Back Bay Golf Course The",
@@ -2593,10 +2597,11 @@
   "checked": "2026-12-22"
  },
  "bald-mountain-golf-course": {
-  "name": "Bald Mountain Golf Course",
-  "state": "nc",
-  "map": true,
-  "checked": "2026-12-05"
+  "name": "bald-mountain-golf-course",
+  "state": "?",
+  "reason": "not in our course data",
+  "detail": "not in our course data",
+  "checked": "2026-12-22"
  },
  "bald-peak-colony-club": {
   "name": "Bald Peak Colony Club",
@@ -2981,10 +2986,11 @@
   "checked": "2026-12-08"
  },
  "battlefield-golf-club": {
-  "name": "Battlefield Golf Club",
-  "state": "va",
-  "map": true,
-  "checked": "2026-12-04"
+  "name": "battlefield-golf-club",
+  "state": "?",
+  "reason": "not in our course data",
+  "detail": "not in our course data",
+  "checked": "2026-12-22"
  },
  "battlefield-golf-club-ringgold": {
   "name": "Battlefield Golf Club",
@@ -4058,7 +4064,7 @@
   "name": "Bellevue Golf Club",
   "state": "ia",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "bellevue-municipal-golf-course": {
   "name": "Bellevue Municipal Golf Course",
@@ -4273,8 +4279,9 @@
  "bent-tree-country-club": {
   "name": "Bent Tree Country Club",
   "state": "ga",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "bent-tree-country-club-dallas": {
   "name": "Bent Tree Country Club",
@@ -4415,7 +4422,8 @@
  "bermuda-creek-golf-club": {
   "name": "Bermuda Creek Golf Club",
   "state": "ok",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 9 of 9 (1, 2, 3, 4, 5, 6, 7, 8, 9)",
   "checked": "2026-12-22"
  },
  "bermuda-dunes-country-club-first-nine-second-nine-course": {
@@ -4604,7 +4612,7 @@
   "name": "Bidermann Golf Club",
   "state": "de",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "big-al-s-greens-grille": {
   "name": "Big Al's Greens & Grille",
@@ -4710,7 +4718,8 @@
  "big-river-golf-course": {
   "name": "Big River Golf Course",
   "state": "or",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
   "checked": "2026-12-22"
  },
  "big-rock-country-club": {
@@ -4724,7 +4733,7 @@
   "name": "Big Run Golf Club",
   "state": "il",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "big-sand-lake-club-golf-course": {
   "name": "Big Sand Lake Club Golf Course",
@@ -4866,7 +4875,7 @@
   "name": "Birch Run Golf Course",
   "state": "ny",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "birch-tree-golf-course": {
   "name": "Birch Tree Golf Course",
@@ -5757,7 +5766,7 @@
   "name": "Blueberry Pines Golf Club",
   "state": "mn",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "blueberry-plantation-country-club": {
   "name": "Blueberry Plantation Country Club",
@@ -5776,7 +5785,7 @@
   "name": "Bluestone Country Club",
   "state": "pa",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "bluff-creek-golf-course": {
   "name": "Bluff Creek Golf Course",
@@ -6266,8 +6275,9 @@
  "boulder-creek-golf-club-belmont": {
   "name": "Boulder Creek Golf Club",
   "state": "mi",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 15 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)",
+  "checked": "2026-12-22"
  },
  "boulder-creek-golf-club-coyote-run-eldorado-valley": {
   "name": "Boulder Creek Golf Club Coyote Run Eldorado Valley",
@@ -6415,7 +6425,7 @@
   "name": "Bradenton Country Club",
   "state": "fl",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "bradford-country-club": {
   "name": "Bradford Country Club",
@@ -6860,7 +6870,7 @@
   "name": "Bridge Golf Course",
   "state": "ny",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "bridge-haven-golf-club": {
   "name": "Bridge Haven Golf Club",
@@ -6877,8 +6887,9 @@
  "bridgeport-country-club": {
   "name": "Bridgeport Country Club",
   "state": "wv",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 12 of 18 (2, 3, 4, 6, 7, 8, 11, 12, 13, 14, 15, 18)",
+  "checked": "2026-12-22"
  },
  "bridger-mountain-golf-course": {
   "name": "Bridger Mountain Golf Course",
@@ -6927,7 +6938,7 @@
   "name": "Brier Creek Country Club",
   "state": "nc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "brierwood-country-club": {
   "name": "Brierwood Country Club",
@@ -7553,7 +7564,7 @@
   "name": "Buckhannon Country Club Golf Course",
   "state": "wv",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "buckhorn-springs-golf-country-club": {
   "name": "Buckhorn Springs Golf Country Club",
@@ -7689,13 +7700,14 @@
   "name": "Buffer Park Golf Course",
   "state": "in",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "buhl-farm-golf-course-driving-range": {
   "name": "Buhl Farm Golf Course Driving Range",
   "state": "pa",
-  "map": true,
-  "checked": "2026-12-04"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 9 of 9 (1, 2, 3, 4, 5, 6, 7, 8, 9)",
+  "checked": "2026-12-22"
  },
  "buhl-park-golf-course-avalon-course": {
   "name": "Buhl Park Golf Course (Avalon Course)",
@@ -7806,7 +7818,7 @@
   "name": "Bunn Golf Course",
   "state": "il",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "bur-mil-park-golf-course": {
   "name": "Bur Mil Park Golf Course",
@@ -8793,8 +8805,9 @@
  "capital-city-club-brookhaven-country-club": {
   "name": "Capital City Club - Brookhaven Country Club",
   "state": "ga",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "capital-city-club-crabapple": {
   "name": "Capital City Club Crabapple",
@@ -8949,7 +8962,7 @@
   "name": "Carlisle Country Club",
   "state": "pa",
   "map": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-22"
  },
  "carlsbad-the-crossings-course": {
   "name": "Carlsbad (The Crossings Course)",
@@ -9563,8 +9576,9 @@
  "cedar-creek-golf-club": {
   "name": "Cedar Creek Golf Club",
   "state": "sc",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "cedar-creek-golf-course": {
   "name": "Cedar Creek Golf Course",
@@ -9924,8 +9938,9 @@
  "celina-lynx-golf-club": {
   "name": "Celina Lynx Golf Club",
   "state": "oh",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 14 of 18 (4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "centennial-farm-golf-club": {
   "name": "Centennial Farm Golf Club",
@@ -10013,6 +10028,13 @@
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "centerville-battlefield-golf-club-course": {
+  "name": "Centerville (Battlefield Golf Club Course)",
+  "state": "va",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-22"
  },
  "central-valley-golf-club": {
   "name": "Central Valley Golf Club",
@@ -10371,7 +10393,7 @@
   "name": "Charlotte National Golf Course",
   "state": "nc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "charter-oak-country-club": {
   "name": "Charter Oak Country Club",
@@ -10401,7 +10423,7 @@
   "name": "Chase Hammond Golf Club",
   "state": "mi",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "chaska-golf-course": {
   "name": "Chaska Golf Course",
@@ -10630,8 +10652,9 @@
  "cheraw-state-park-golf-course": {
   "name": "Cheraw State Park Golf Course",
   "state": "sc",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 11 of 18 (3, 4, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "cherokee-country-club": {
   "name": "Cherokee Country Club",
@@ -10907,7 +10930,7 @@
   "name": "Chestnut Hill Golf Course",
   "state": "ny",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "chestnut-valley-golf-course": {
   "name": "Chestnut Valley Golf Course",
@@ -11307,7 +11330,7 @@
   "name": "Cinder Ridge Golf Course",
   "state": "il",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "cinnabar-hills-golf-club-canyon-mountain": {
   "name": "Cinnabar Hills Golf Club Canyon Mountain",
@@ -11381,8 +11404,9 @@
  "city-of-lauderhill-golf-course": {
   "name": "City Of Lauderhill Golf Course",
   "state": "fl",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 9 of 9 (1, 2, 3, 4, 5, 6, 7, 8, 9)",
+  "checked": "2026-12-22"
  },
  "city-of-portsmouth-bide-a-wee-golf-course": {
   "name": "City Of Portsmouth Bide A Wee Golf Course",
@@ -11642,7 +11666,7 @@
   "name": "Clermont National Golf Course",
   "state": "fl",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "cleveland-country-club": {
   "name": "Cleveland Country Club",
@@ -11995,7 +12019,7 @@
   "name": "Cobleskill Golf Country Club",
   "state": "ny",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "cobre-valle-country-club": {
   "name": "Cobre Valle Country Club",
@@ -12263,7 +12287,7 @@
   "name": "Colonial Country Club",
   "state": "nc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "colonial-country-club-fort-myers": {
   "name": "Colonial Country Club",
@@ -12315,7 +12339,7 @@
   "name": "Colonial Golfers Club",
   "state": "oh",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "colonial-heritage-9-course": {
   "name": "Colonial Heritage 9 Course",
@@ -12387,8 +12411,9 @@
  "colony-west-golf-club-championship-course": {
   "name": "Colony West Golf Club - Championship Course",
   "state": "fl",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "colony-west-golf-club-glades-course": {
   "name": "Colony West Golf Club - Glades Course",
@@ -12488,7 +12513,7 @@
   "name": "Columbia Hills Golf and Swim Club",
   "state": "oh",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "columbia-park-golf-links": {
   "name": "Columbia Park Golf Links",
@@ -12625,6 +12650,13 @@
   "detail": "holes with more than one line: 16",
   "checked": "2026-12-05"
  },
+ "concord-rocky-river-golf-club-course": {
+  "name": "Concord (Rocky River Golf Club Course)",
+  "state": "nc",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-22"
+ },
  "concordia-golf-club": {
   "name": "Concordia Golf Club",
   "state": "nj",
@@ -12635,7 +12667,7 @@
   "name": "Conestoga Country Club",
   "state": "pa",
   "map": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-22"
  },
  "conestoga-golf-club": {
   "name": "Conestoga Golf Club",
@@ -12869,7 +12901,7 @@
   "name": "Copper Creek Golf Course",
   "state": "ia",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "copper-golf-club": {
   "name": "Copper Golf Club",
@@ -12954,8 +12986,9 @@
  "coral-ridge-country-club-rees-9": {
   "name": "Coral Ridge Country Club Rees 9",
   "state": "fl",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 9 of 9 (1, 2, 3, 4, 5, 6, 7, 8, 9)",
+  "checked": "2026-12-22"
  },
  "corbin-hills-golf-course": {
   "name": "Corbin Hills Golf Course",
@@ -13015,7 +13048,7 @@
   "name": "Corning Country Club",
   "state": "ny",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "corolla-adventure-part": {
   "name": "Corolla Adventure Part",
@@ -13321,7 +13354,7 @@
   "name": "Country Club Of Charleston",
   "state": "sc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "country-club-of-coral-springs": {
   "name": "Country Club Of Coral Springs",
@@ -13359,7 +13392,7 @@
   "name": "Country Club Of Farmington",
   "state": "ct",
   "map": true,
-  "checked": "2026-12-03"
+  "checked": "2026-12-22"
  },
  "country-club-of-florida": {
   "name": "Country Club Of Florida",
@@ -13476,8 +13509,9 @@
  "country-club-of-maryland": {
   "name": "Country Club of Maryland",
   "state": "md",
-  "map": true,
-  "checked": "2026-12-04"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "country-club-of-miami-east": {
   "name": "Country Club Of Miami East",
@@ -13598,7 +13632,7 @@
   "name": "Country Club Of Scranton The (Old Course)",
   "state": "pa",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "country-club-of-scranton-the-south-course": {
   "name": "Country Club Of Scranton The (South Course)",
@@ -13631,7 +13665,7 @@
   "name": "Country Club of the North",
   "state": "oh",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "country-club-of-the-rockies": {
   "name": "Country Club Of The Rockies",
@@ -14107,8 +14141,9 @@
  "crane-s-landing-golf-club-at-marriott-lincolnshire-resort": {
   "name": "Crane's Landing Golf Club at Marriott Lincolnshire Resort",
   "state": "il",
-  "map": true,
-  "checked": "2026-12-08"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 17 of 18 (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "crane-watch-club": {
   "name": "Crane Watch Club",
@@ -14346,7 +14381,7 @@
   "name": "Crestwood Golf Club",
   "state": "ny",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "crestwood-golf-club-anita": {
   "name": "Crestwood Golf Club",
@@ -14481,7 +14516,7 @@
   "name": "Cross Creek Golf Club",
   "state": "ga",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "cross-creek-golf-club-decatur": {
   "name": "Cross Creek Golf Club",
@@ -14541,8 +14576,9 @@
  "crossings-golf-club": {
   "name": "Crossings Golf Club",
   "state": "va",
-  "map": true,
-  "checked": "2026-12-04"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "crossroads-par-3-golf-course": {
   "name": "Crossroads Par 3 Golf Course",
@@ -14628,8 +14664,9 @@
  "crow-valley-golf-club": {
   "name": "Crow Valley Golf Club",
   "state": "ia",
-  "map": true,
-  "checked": "2026-12-08"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 14 of 18 (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "crowleys-ridge-country-club": {
   "name": "Crowleys Ridge Country Club",
@@ -14673,7 +14710,7 @@
   "name": "Crystal Coast Country Club",
   "state": "nc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "crystal-downs-country-club": {
   "name": "Crystal Downs Country Club",
@@ -14814,7 +14851,7 @@
   "name": "Cumberland Golf Club",
   "state": "pa",
   "map": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-22"
  },
  "cumberland-golf-club-cumberland": {
   "name": "Cumberland Golf Club",
@@ -15036,7 +15073,7 @@
   "name": "Cypresswood Golf Country Club",
   "state": "fl",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "cyprian-keyes-golf-club": {
   "name": "Cyprian Keyes Golf Club",
@@ -15212,7 +15249,7 @@
   "name": "Darby Creek Golf Course",
   "state": "oh",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "dardenne-the-links-course": {
   "name": "Dardenne (The Links Course)",
@@ -15232,7 +15269,7 @@
   "name": "Darlington Golf Course",
   "state": "nj",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "dataw-island-golf-course-cotton-dike-course": {
   "name": "Dataw Island Golf Course (Cotton Dike Course)",
@@ -16070,7 +16107,8 @@
  "desert-highlands-golf-club": {
   "name": "Desert Highlands Golf Club",
   "state": "az",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 14 of 18 (5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
   "checked": "2026-12-22"
  },
  "desert-hills-golf-club": {
@@ -16869,7 +16907,7 @@
   "name": "Druid Hills Golf Club",
   "state": "ga",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "druid-hills-golf-club-fairfield-glade": {
   "name": "Druid Hills Golf Club",
@@ -17065,8 +17103,9 @@
  "dunes-west-golf-club": {
   "name": "Dunes West Golf Club",
   "state": "sc",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "dungeness-the-cedars-course": {
   "name": "Dungeness (The Cedars Course)",
@@ -17078,7 +17117,7 @@
   "name": "Dunham Hills Golf Club",
   "state": "mi",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "dunmaglas-golf-club": {
   "name": "Dunmaglas Golf Club",
@@ -17422,7 +17461,7 @@
   "name": "Eagle Links Golf Club",
   "state": "wi",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "eagle-mountain-golf-club": {
   "name": "Eagle Mountain Golf Club",
@@ -17794,7 +17833,7 @@
   "name": "Eaglewood Resort Spa",
   "state": "il",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "earlywine-golf-course-north-course": {
   "name": "Earlywine Golf Course (North Course)",
@@ -17948,7 +17987,7 @@
   "name": "Easton Country Club",
   "state": "ma",
   "map": true,
-  "checked": "2026-12-03"
+  "checked": "2026-12-22"
  },
  "eastpointe-country-club-west-course": {
   "name": "Eastpointe Country Club West Course",
@@ -18126,7 +18165,7 @@
   "name": "Edgewater Golf Club",
   "state": "sc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "edgewater-golf-course": {
   "name": "Edgewater Golf Course",
@@ -18159,7 +18198,7 @@
   "name": "Edgewood Country Club",
   "state": "mi",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "edgewood-country-club-red-blue-course": {
   "name": "Edgewood Country Club (Red Blue Course)",
@@ -18337,7 +18376,7 @@
   "name": "Eisenhower Park Golf Course (Red Course)",
   "state": "ny",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "eisenhower-park-golf-course-white-course": {
   "name": "Eisenhower Park Golf Course (White Course)",
@@ -18388,7 +18427,8 @@
  "el-conquistador-golf-tennis-pusch-x9-course": {
   "name": "El Conquistador Golf Tennis Pusch X9 Course",
   "state": "az",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 7 of 9 (1, 2, 3, 4, 5, 6, 9)",
   "checked": "2026-12-22"
  },
  "el-dorado-golf-country-club": {
@@ -18434,7 +18474,7 @@
   "name": "El Paso Golf Club",
   "state": "il",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "el-prado-golf-courses-butterfield-stage": {
   "name": "El Prado Golf Courses Butterfield Stage",
@@ -18454,7 +18494,7 @@
   "name": "El Rio Golf Club",
   "state": "fl",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "el-rio-golf-course": {
   "name": "El Rio Golf Course",
@@ -19307,7 +19347,7 @@
   "name": "Eveleth Municipal Golf Course",
   "state": "mn",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "everett-golf-country-club": {
   "name": "Everett Golf Country Club",
@@ -19374,13 +19414,14 @@
   "name": "Evergreen Hills Golf Course",
   "state": "ny",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "evergreen-hills-golf-course-southfield": {
   "name": "Evergreen Hills Golf Course",
   "state": "mi",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 8 of 9 (1, 2, 3, 4, 5, 6, 7, 8)",
+  "checked": "2026-12-22"
  },
  "evergreen-resort": {
   "name": "Evergreen Resort",
@@ -20098,7 +20139,7 @@
   "name": "Fenwick Golf Club",
   "state": "ct",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "fern-hill-golf-club": {
   "name": "Fern Hill Golf Club",
@@ -20526,7 +20567,7 @@
   "name": "Fonda Golf Course",
   "state": "ia",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "foothill-golf-course": {
   "name": "Foothill Golf Course",
@@ -20697,8 +20738,9 @@
  "forest-creek-golf-club-south-course": {
   "name": "Forest Creek Golf Club South Course",
   "state": "nc",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 11 of 18 (2, 3, 4, 8, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "forest-dale-golf-course": {
   "name": "Forest Dale Golf Course",
@@ -20723,7 +20765,7 @@
   "name": "Forest Heights Country Club",
   "state": "ga",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "forest-highlands-golf-club-canyon-course": {
   "name": "Forest Highlands Golf Club (Canyon Course)",
@@ -20900,8 +20942,9 @@
  "fort-cherry-golf-club": {
   "name": "Fort Cherry Golf Club",
   "state": "pa",
-  "map": true,
-  "checked": "2026-12-01"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "fort-clark-springs-golf-course": {
   "name": "Fort Clark Springs Golf Course",
@@ -21090,7 +21133,7 @@
   "name": "Founders Club Of Pawleys Island",
   "state": "sc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "foundry-golf-club": {
   "name": "Foundry Golf Club",
@@ -21229,8 +21272,9 @@
  "four-seasons-golf-course": {
   "name": "Four Seasons Golf Course",
   "state": "pa",
-  "map": true,
-  "checked": "2026-12-01"
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-22"
  },
  "four-seasons-resort-orlando-tranquilo-golf-club-course": {
   "name": "Four Seasons Resort Orlando (Tranquilo Golf Club Course)",
@@ -21375,8 +21419,9 @@
  "fox-hollow-golf-club-trinity": {
   "name": "Fox Hollow Golf Club",
   "state": "fl",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 16 of 18 (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "fox-hollow-golf-course": {
   "name": "Fox Hollow Golf Course",
@@ -21610,6 +21655,13 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-08"
  },
+ "foxfire-resort-golf-club-grey-fox-course": {
+  "name": "Foxfire Resort Golf Club Grey Fox Course",
+  "state": "nc",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-22"
+ },
  "foxfire-resort-golf-club-red-fox-course": {
   "name": "Foxfire Resort Golf Club Red Fox Course",
   "state": "nc",
@@ -21772,7 +21824,7 @@
   "name": "Fredericksburg Country Club",
   "state": "va",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "freeport-mills-golf-course": {
   "name": "Freeport Mills Golf Course",
@@ -22193,7 +22245,7 @@
   "name": "Garden City Country Club",
   "state": "ny",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "garden-city-golf-club": {
   "name": "Garden City Golf Club",
@@ -22787,7 +22839,7 @@
   "name": "Glen Lake Golf & Practice Center",
   "state": "mn",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "glen-mills-golf-course": {
   "name": "Glen Mills Golf Course",
@@ -23053,8 +23105,9 @@
  "glenrochie-country-club": {
   "name": "Glenrochie Country Club",
   "state": "va",
-  "map": true,
-  "checked": "2026-12-04"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 16 of 18 (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "glenrock-golf-course": {
   "name": "Glenrock Golf Course",
@@ -23214,7 +23267,7 @@
   "name": "Golden Eagle Golf Club",
   "state": "mn",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "golden-era-golf-course": {
   "name": "Golden Era Golf Course",
@@ -24232,8 +24285,9 @@
  "green-crest-golf-course": {
   "name": "Green Crest Golf Course",
   "state": "oh",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "green-gables-golf-course": {
   "name": "Green Gables Golf Course",
@@ -24427,7 +24481,7 @@
   "name": "Green Tree Golf Course",
   "state": "nj",
   "map": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-22"
  },
  "green-tree-golf-course-victorville": {
   "name": "Green Tree Golf Course",
@@ -24768,10 +24822,11 @@
   "checked": "2026-12-22"
  },
  "grey-fox": {
-  "name": "Grey Fox",
-  "state": "nc",
-  "map": true,
-  "checked": "2026-12-05"
+  "name": "grey-fox",
+  "state": "?",
+  "reason": "not in our course data",
+  "detail": "not in our course data",
+  "checked": "2026-12-22"
  },
  "grey-oaks-country-club": {
   "name": "Grey Oaks Country Club",
@@ -24933,7 +24988,7 @@
   "name": "Grosse Ile Golf & Country Club",
   "state": "mi",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "grossinger-country-club": {
   "name": "Grossinger Country Club",
@@ -24972,7 +25027,7 @@
   "name": "Grover Cleveland Golf Course",
   "state": "ny",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "gruis-recreation-area-the-barn": {
   "name": "Gruis Recreation Area The Barn",
@@ -24996,8 +25051,9 @@
  "gulf-stream-golf-course": {
   "name": "Gulf Stream Golf Course",
   "state": "fl",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "gull-haven-golf-club": {
   "name": "Gull Haven Golf Club",
@@ -25047,7 +25103,7 @@
   "name": "Gunpowder Golf Course",
   "state": "md",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "gus-wortham-golf-course": {
   "name": "Gus Wortham Golf Course",
@@ -25350,7 +25406,7 @@
   "name": "Hampshire Greens Golf Course",
   "state": "md",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "hampton-country-club": {
   "name": "Hampton Country Club",
@@ -25407,8 +25463,9 @@
  "hancock-golf-country-club": {
   "name": "Hancock Golf Country Club",
   "state": "ny",
-  "map": true,
-  "checked": "2026-11-30"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 9 of 9 (1, 2, 3, 4, 5, 6, 7, 8, 9)",
+  "checked": "2026-12-22"
  },
  "hanging-rock-golf-club": {
   "name": "Hanging Rock Golf Club",
@@ -25658,8 +25715,9 @@
  "harmon-golf-fitness-club": {
   "name": "Harmon Golf Fitness Club",
   "state": "ma",
-  "map": true,
-  "checked": "2026-11-30"
+  "reason": "more than one line per hole",
+  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9",
+  "checked": "2026-12-22"
  },
  "harmony-golf-club": {
   "name": "Harmony Golf Club",
@@ -26011,7 +26069,7 @@
   "name": "Hawk Meadows",
   "state": "mi",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "hawk-pointe-golf-course": {
   "name": "Hawk Pointe Golf Course",
@@ -26454,13 +26512,13 @@
   "name": "Heritage Bluffs Public Golf Club",
   "state": "il",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "heritage-club": {
   "name": "Heritage Club",
   "state": "oh",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "heritage-country-club": {
   "name": "Heritage Country Club",
@@ -26535,7 +26593,8 @@
  "heritage-hills-golf-course-claremore": {
   "name": "Heritage Hills Golf Course",
   "state": "ok",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 11 of 18 (8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
   "checked": "2026-12-22"
  },
  "heritage-hills-golf-resort": {
@@ -26727,8 +26786,9 @@
  "heron-lakes-country-club": {
   "name": "Heron Lakes Country Club",
   "state": "al",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "heron-lakes-golf-club-great-blue-course": {
   "name": "Heron Lakes Golf Club Great Blue Course",
@@ -26991,7 +27051,7 @@
   "name": "Hickory Ridge Golf Country Club",
   "state": "ny",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "hickory-ridge-golf-course": {
   "name": "Hickory Ridge Golf Course",
@@ -27155,7 +27215,7 @@
   "name": "Hidden Hollow Country Club",
   "state": "ma",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "hidden-lake-country-club": {
   "name": "Hidden Lake Country Club",
@@ -27437,8 +27497,9 @@
  "high-hampton": {
   "name": "High Hampton",
   "state": "nc",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 17 of 18 (1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "high-meadow-ranch-golf-club": {
   "name": "High Meadow Ranch Golf Club",
@@ -27605,8 +27666,9 @@
  "highland-lake-golf-course": {
   "name": "Highland Lake Golf Course",
   "state": "in",
-  "map": true,
-  "checked": "2026-12-08"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "highland-lakes-golf-course": {
   "name": "Highland Lakes Golf Course",
@@ -27653,7 +27715,7 @@
   "name": "Highland Meadows Golf Country Club",
   "state": "ny",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "highland-meadows-golf-course": {
   "name": "Highland Meadows Golf Course",
@@ -27665,7 +27727,7 @@
   "name": "Highland National Golf Course",
   "state": "mn",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "highland-oaks-golf-course-highlands-marshwood-course": {
   "name": "Highland Oaks Golf Course (Highlands Marshwood Course)",
@@ -28007,7 +28069,7 @@
   "name": "Hilliard Lakes Golf Club",
   "state": "oh",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "hills-heart-of-the-lakes-golf-course": {
   "name": "Hills Heart of the Lakes Golf Course",
@@ -28073,7 +28135,7 @@
   "name": "Hillwood Country Club",
   "state": "tn",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "hilly-haven-golf-course": {
   "name": "Hilly Haven Golf Course",
@@ -28158,7 +28220,7 @@
   "name": "Holden Hills Country Club",
   "state": "ma",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "holdrege-country-club": {
   "name": "Holdrege Country Club",
@@ -28196,7 +28258,7 @@
   "name": "Holiday Meadows Golf Course",
   "state": "mi",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "holiday-valley-resort-double-black-diamond-course": {
   "name": "Holiday Valley Resort (Double Black Diamond Course)",
@@ -28248,8 +28310,9 @@
  "holly-ridge-golf-club": {
   "name": "Holly Ridge Golf Club",
   "state": "ma",
-  "map": true,
-  "checked": "2026-12-03"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 13 of 18 (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15, 16, 17)",
+  "checked": "2026-12-22"
  },
  "holly-tree-country-club": {
   "name": "Holly Tree Country Club",
@@ -28424,7 +28487,7 @@
   "name": "Honeywell Golf Course",
   "state": "in",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "honolulu-country-club": {
   "name": "Honolulu Country Club",
@@ -28661,7 +28724,7 @@
   "name": "Howell Park Golf Course",
   "state": "nj",
   "map": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-22"
  },
  "huckleberry-creek-golf-course": {
   "name": "Huckleberry Creek Golf Course",
@@ -28743,7 +28806,7 @@
   "name": "Hunter's Creek Golf Club",
   "state": "fl",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "hunters-creek-plantation-maple-willow-course": {
   "name": "Hunters Creek Plantation (Maple Willow Course)",
@@ -29103,8 +29166,9 @@
  "idlewild-golf-club": {
   "name": "IdleWild Golf Club",
   "state": "wi",
-  "map": true,
-  "checked": "2026-12-08"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 14 of 18 (1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16)",
+  "checked": "2026-12-22"
  },
  "idlewild-the-atchafalaya-course": {
   "name": "Idlewild (The Atchafalaya Course)",
@@ -29128,7 +29192,8 @@
  "illahe-hills-country-club": {
   "name": "Illahe Hills Country Club",
   "state": "or",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
   "checked": "2026-12-22"
  },
  "illini-golf-course": {
@@ -29251,7 +29316,8 @@
  "indian-canyons-golf-resort-north-course": {
   "name": "Indian Canyons Golf Resort North Course",
   "state": "ca",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
   "checked": "2026-12-22"
  },
  "indian-canyons-golf-resort-south-course": {
@@ -29263,8 +29329,9 @@
  "indian-creek-country-club": {
   "name": "Indian Creek Country Club",
   "state": "va",
-  "map": true,
-  "checked": "2026-12-04"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "indian-creek-country-club-indian-creek": {
   "name": "Indian Creek Country Club",
@@ -29481,7 +29548,7 @@
   "name": "Indian Ridge Country Club",
   "state": "ma",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "indian-ridge-country-club-arroyo-course": {
   "name": "Indian Ridge Country Club Arroyo Course",
@@ -29528,7 +29595,7 @@
   "name": "Indian River Preserve Golf Club",
   "state": "fl",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "indian-run-golf-club": {
   "name": "Indian Run Golf Club",
@@ -29561,8 +29628,9 @@
  "indian-spring-golf-club": {
   "name": "Indian Spring Golf Club",
   "state": "nj",
-  "map": true,
-  "checked": "2026-12-04"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 14 of 18 (1, 2, 3, 4, 5, 8, 10, 11, 12, 13, 14, 15, 17, 18)",
+  "checked": "2026-12-22"
  },
  "indian-springs-country-club": {
   "name": "Indian Springs Country Club",
@@ -30246,14 +30314,15 @@
  "irving-golf-club": {
   "name": "Irving Golf Club",
   "state": "tx",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
   "checked": "2026-12-22"
  },
  "irwin-country-club": {
   "name": "Irwin Country Club",
   "state": "pa",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "isabella-golf-course-nina": {
   "name": "Isabella Golf Course Nina",
@@ -30782,7 +30851,7 @@
   "name": "Jester Park Golf Course",
   "state": "ia",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "jewell-golf-and-country-club": {
   "name": "Jewell Golf and Country Club",
@@ -31146,14 +31215,16 @@
  "kalona-golf-club": {
   "name": "Kalona Golf Club",
   "state": "ia",
-  "map": true,
-  "checked": "2026-12-08"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 8 of 9 (2, 3, 4, 5, 6, 7, 8, 9)",
+  "checked": "2026-12-22"
  },
  "kaluhyat-golf-course": {
-  "name": "Kaluhyat Golf Course",
-  "state": "ny",
-  "map": true,
-  "checked": "2026-12-04"
+  "name": "kaluhyat-golf-course",
+  "state": "?",
+  "reason": "not in our course data",
+  "detail": "not in our course data",
+  "checked": "2026-12-22"
  },
  "kampen-golf-course": {
   "name": "Kampen Golf Course",
@@ -31165,7 +31236,8 @@
  "kansas-city-country-club": {
   "name": "Kansas City Country Club",
   "state": "ks",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 10 of 18 (3, 5, 6, 7, 10, 11, 14, 15, 17, 18)",
   "checked": "2026-12-22"
  },
  "kapalua-resort-the-bay-course": {
@@ -31265,8 +31337,9 @@
  "keith-hills-golf-club-black-course": {
   "name": "Keith Hills Golf Club Black Course",
   "state": "nc",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 9 of 9 (1, 2, 3, 4, 5, 6, 7, 8, 9)",
+  "checked": "2026-12-22"
  },
  "keith-hills-golf-club-orange-course": {
   "name": "Keith Hills Golf Club Orange Course",
@@ -31496,7 +31569,7 @@
   "name": "Kernwood Country Club",
   "state": "ma",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "kerr-lake-country-club": {
   "name": "Kerr Lake Country Club",
@@ -31944,7 +32017,7 @@
   "name": "Kinsale Golf and Fitness Club",
   "state": "oh",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "kinsale-golf-club": {
   "name": "Kinsale Golf Club",
@@ -31997,13 +32070,13 @@
   "name": "Kishwaukee Country Club",
   "state": "il",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "kiskiack-golf-club": {
   "name": "Kiskiack Golf Club",
   "state": "va",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "kissena-park-golf-course": {
   "name": "Kissena Park Golf Course",
@@ -32015,7 +32088,7 @@
   "name": "Kissimmee Bay Country Club",
   "state": "fl",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "kissing-tree-golf-club": {
   "name": "Kissing Tree Golf Club",
@@ -32088,7 +32161,7 @@
   "name": "Knollwood Country Club - East Course",
   "state": "in",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "knollwood-country-club-west-bloomfield": {
   "name": "Knollwood Country Club",
@@ -32504,7 +32577,7 @@
   "name": "Lago Mar Country Club",
   "state": "fl",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "lago-vista-golf-course": {
   "name": "Lago Vista Golf Course",
@@ -32522,8 +32595,9 @@
  "lagos-acres-golf-country-club": {
   "name": "Lagos Acres Golf & Country Club",
   "state": "ia",
-  "map": true,
-  "checked": "2026-12-08"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 9 of 9 (1, 2, 3, 4, 5, 6, 7, 8, 9)",
+  "checked": "2026-12-22"
  },
  "laguna-beach-the-ranch-course": {
   "name": "Laguna Beach (The Ranch Course)",
@@ -32634,7 +32708,7 @@
   "name": "Lake Arrowhead Yacht Country Club Highlands Course",
   "state": "ga",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "lake-arthur-country-club": {
   "name": "Lake Arthur Country Club",
@@ -32992,6 +33066,13 @@
   "detail": "no hole lines in OpenStreetMap",
   "checked": "2026-12-22"
  },
+ "lake-manassas-stonewall-golf-club-course": {
+  "name": "Lake Manassas (Stonewall Golf Club Course)",
+  "state": "va",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-22"
+ },
  "lake-marion-golf-course": {
   "name": "Lake Marion Golf Course",
   "state": "sc",
@@ -33273,7 +33354,8 @@
  "lake-valley-golf-club": {
   "name": "Lake Valley Golf Club",
   "state": "mo",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
   "checked": "2026-12-22"
  },
  "lake-valley-golf-club-longmont": {
@@ -33326,7 +33408,7 @@
   "name": "Lake View National Golf Course",
   "state": "mn",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "lake-waco-golf-club": {
   "name": "Lake Waco Golf Club",
@@ -33739,7 +33821,7 @@
   "name": "Lakeville Country Club",
   "state": "ma",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "lakevue-north-golf-course": {
   "name": "Lakevue North Golf Course",
@@ -33757,8 +33839,9 @@
  "lakewood-country-club": {
   "name": "Lakewood Country Club",
   "state": "nj",
-  "map": true,
-  "checked": "2026-12-01"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 15 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 17, 18)",
+  "checked": "2026-12-22"
  },
  "lakewood-country-club-golf-course": {
   "name": "Lakewood Country Club golf course",
@@ -33991,7 +34074,7 @@
   "name": "Lane Tree Golf Club",
   "state": "nc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "lang-farm-the-links-course": {
   "name": "Lang Farm (The Links Course)",
@@ -34141,7 +34224,8 @@
  "las-vegas-national-golf-course": {
   "name": "Las Vegas National Golf Course",
   "state": "nv",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
   "checked": "2026-12-22"
  },
  "las-vegas-paiute-golf-resort-snow-mountain-course": {
@@ -34256,7 +34340,8 @@
  "laurel-golf-club": {
   "name": "Laurel Golf Club",
   "state": "mt",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
   "checked": "2026-12-22"
  },
  "laurel-hill-golf-club": {
@@ -34917,7 +35002,7 @@
   "name": "Lincoln Greens Golf Course",
   "state": "il",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "lincoln-hills-golf-club": {
   "name": "Lincoln Hills Golf Club",
@@ -35059,7 +35144,7 @@
   "name": "Links at Northfork",
   "state": "mn",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "links-at-perry-cabin": {
   "name": "Links at Perry Cabin",
@@ -35437,7 +35522,7 @@
   "name": "Locust Hill Country Club",
   "state": "ny",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "locust-hills-golf-course": {
   "name": "Locust Hills Golf Course",
@@ -35574,7 +35659,7 @@
   "name": "Long Bridge Golf Course",
   "state": "il",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "long-cove-club": {
   "name": "Long Cove Club",
@@ -35676,8 +35761,9 @@
  "longue-vue-club": {
   "name": "Longue Vue Club",
   "state": "pa",
-  "map": true,
-  "checked": "2026-12-04"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 12 of 18 (2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14)",
+  "checked": "2026-12-22"
  },
  "longview-country-club": {
   "name": "Longview Country Club",
@@ -35937,7 +36023,7 @@
   "name": "Lost Marsh Golf Course",
   "state": "in",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "lost-nation-golf-course": {
   "name": "Lost Nation Golf Course",
@@ -36164,8 +36250,9 @@
  "lynx-golf-course-grill": {
   "name": "LYNX Golf Course & Grill",
   "state": "mi",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 17 of 18 (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "lyon-oaks-golf-course": {
   "name": "Lyon Oaks Golf Course",
@@ -36254,7 +36341,8 @@
  "madera-golf-country-club": {
   "name": "Madera Golf Country Club",
   "state": "ca",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 16 of 18 (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
   "checked": "2026-12-22"
  },
  "maderas-golf-club": {
@@ -36553,7 +36641,7 @@
   "name": "Mallard Head Country Club",
   "state": "nc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "mallard-pointe-golf-course": {
   "name": "Mallard Pointe Golf Course",
@@ -36585,8 +36673,9 @@
  "malone-golf-club-west-course": {
   "name": "Malone Golf Club (West Course)",
   "state": "ny",
-  "map": true,
-  "checked": "2026-12-04"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "mamantapett-mga-links-course": {
   "name": "Mamantapett (Mga Links Course)",
@@ -36624,7 +36713,7 @@
   "name": "Manchester Country Club",
   "state": "ct",
   "map": true,
-  "checked": "2026-12-03"
+  "checked": "2026-12-22"
  },
  "manchester-country-club-bedford": {
   "name": "Manchester Country Club",
@@ -36680,7 +36769,8 @@
  "manito-golf-country-club": {
   "name": "Manito Golf Country Club",
   "state": "wa",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
   "checked": "2026-12-22"
  },
  "manitou-passage-golf-club": {
@@ -37215,8 +37305,9 @@
  "marsh-ridge-golf-course-and-resort": {
   "name": "Marsh Ridge Golf Course and Resort",
   "state": "mi",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 14 of 18 (5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "marsh-view-pitch-putt": {
   "name": "Marsh View Pitch Putt",
@@ -37318,8 +37409,9 @@
  "massanutten-resort-mountain-greens-course": {
   "name": "Massanutten Resort Mountain Greens Course",
   "state": "va",
-  "map": true,
-  "checked": "2026-12-04"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 10 of 18 (2, 4, 10, 11, 12, 13, 14, 15, 16, 17)",
+  "checked": "2026-12-22"
  },
  "massanutten-resort-woodstone-meadows-course": {
   "name": "Massanutten Resort Woodstone Meadows Course",
@@ -37447,8 +37539,9 @@
  "mayfair-country-club": {
   "name": "Mayfair Country Club",
   "state": "fl",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 17 of 18 (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "mayfair-country-club-uniontown": {
   "name": "Mayfair Country Club",
@@ -37538,8 +37631,9 @@
  "mcconnellsville-golf-club": {
   "name": "Mcconnellsville Golf Club",
   "state": "ny",
-  "map": true,
-  "checked": "2026-11-30"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "mccormick-country-club": {
   "name": "Mccormick Country Club",
@@ -37671,7 +37765,7 @@
   "name": "Meadow Brook Golf Club",
   "state": "ri",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "meadow-brook-golf-course": {
   "name": "Meadow Brook Golf Course",
@@ -37955,7 +38049,7 @@
   "name": "Meadowlands Golf Course",
   "state": "nc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "meadowlark-golf-course": {
   "name": "Meadowlark Golf Course",
@@ -38271,7 +38365,7 @@
   "name": "Mentel Memorial Golf Course",
   "state": "oh",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "merced-golf-country-club": {
   "name": "Merced Golf Country Club",
@@ -38282,8 +38376,9 @@
  "mercer-county-elks-golf-club": {
   "name": "Mercer County Elks Golf Club",
   "state": "oh",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 12 of 18 (2, 3, 4, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "mercer-oaks-golf-course-east-course": {
   "name": "Mercer Oaks Golf Course East Course",
@@ -38468,8 +38563,9 @@
  "metrowest-golf-club": {
   "name": "Metrowest Golf Club",
   "state": "fl",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 15 of 18 (2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "metuchen-golf-country-club": {
   "name": "Metuchen Golf Country Club",
@@ -38500,7 +38596,7 @@
   "name": "Miami Shores Golf Course",
   "state": "oh",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "miami-springs-golf-country-club": {
   "name": "Miami Springs Golf Country Club",
@@ -38910,7 +39006,7 @@
   "name": "Millbrook Country Club",
   "state": "ms",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "millbrook-golf-tennis-club": {
   "name": "Millbrook Golf Tennis Club",
@@ -39350,7 +39446,7 @@
   "name": "Mohansic Golf Course",
   "state": "ny",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "mohawk-glen-golf-course": {
   "name": "Mohawk Glen Golf Course",
@@ -39456,7 +39552,7 @@
   "name": "Monarch Country Club",
   "state": "fl",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "monarch-ridge-golf-course": {
   "name": "Monarch Ridge Golf Course",
@@ -39664,7 +39760,7 @@
   "name": "Montgomery Country Club",
   "state": "al",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "monticello-golf-club": {
   "name": "Monticello Golf Club",
@@ -39852,7 +39948,7 @@
   "name": "Morgan S Crossing",
   "state": "ny",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "moriah-country-club": {
   "name": "Moriah Country Club",
@@ -40067,8 +40163,9 @@
  "mount-lebanon-golf-course": {
   "name": "Mount Lebanon Golf Course",
   "state": "pa",
-  "map": true,
-  "checked": "2026-12-01"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 9 of 9 (1, 2, 3, 4, 5, 6, 7, 8, 9)",
+  "checked": "2026-12-22"
  },
  "mount-ogden-golf-course": {
   "name": "Mount Ogden Golf Course",
@@ -40289,12 +40386,13 @@
   "name": "Mountain Ridge Country Club",
   "state": "nj",
   "map": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-22"
  },
  "mountain-shadows-golf-course": {
   "name": "Mountain Shadows Golf Course",
   "state": "az",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 15 of 18 (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16)",
   "checked": "2026-12-22"
  },
  "mountain-sky-guest-ranch-rising-sun-golf-course": {
@@ -40557,7 +40655,7 @@
   "name": "Munoscong Golf Club",
   "state": "mi",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "muny-the-links-course": {
   "name": "Muny (The Links Course)",
@@ -40795,7 +40893,7 @@
   "name": "Naperville Country Club",
   "state": "il",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "naples-beach-hotel-golf-club": {
   "name": "Naples Beach Hotel Golf Club",
@@ -40950,7 +41048,7 @@
   "name": "Needham Golf Club",
   "state": "ma",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "needles-eye-golf-club": {
   "name": "Needles Eye Golf Club",
@@ -41374,7 +41472,7 @@
   "name": "Newtown Country Club",
   "state": "ct",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "niagara-falls-country-club": {
   "name": "Niagara Falls Country Club",
@@ -41425,7 +41523,7 @@
   "name": "Nissequogue Golf Course",
   "state": "ny",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "nittany-country-club": {
   "name": "Nittany Country Club",
@@ -41608,7 +41706,7 @@
   "name": "North Fork Country Club",
   "state": "ny",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "north-fork-golf-tennis-club": {
   "name": "North Fork Golf Tennis Club",
@@ -41640,7 +41738,7 @@
   "name": "North Hempstead Country Club",
   "state": "ny",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "north-hills-country-club": {
   "name": "North Hills Country Club",
@@ -41876,8 +41974,9 @@
  "northampton-country-club-easton": {
   "name": "Northampton Country Club",
   "state": "pa",
-  "map": true,
-  "checked": "2026-12-04"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "northampton-valley-country-club": {
   "name": "Northampton Valley Country Club",
@@ -41983,7 +42082,7 @@
   "name": "Northmoor Golf Course",
   "state": "oh",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "northport-creek": {
   "name": "Northport Creek",
@@ -42150,7 +42249,8 @@
  "nowata-country-club": {
   "name": "Nowata Country Club",
   "state": "ok",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 9 of 9 (1, 2, 3, 4, 5, 6, 7, 8, 9)",
   "checked": "2026-12-22"
  },
  "noyac-golf-club": {
@@ -42308,7 +42408,7 @@
   "name": "Oak Hills Golf Club",
   "state": "sc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "oak-hills-golf-club-palos-heights": {
   "name": "Oak Hills Golf Club",
@@ -42399,7 +42499,7 @@
   "name": "Oak Knolls Golf Course",
   "state": "mn",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "oak-lane-tradition-golf-club-course": {
   "name": "Oak Lane (Tradition Golf Club Course)",
@@ -42613,8 +42713,9 @@
  "oakland-beach-golf-club": {
   "name": "Oakland Beach Golf Club",
   "state": "pa",
-  "map": true,
-  "checked": "2026-12-01"
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-22"
  },
  "oakland-country-club": {
   "name": "Oakland Country Club",
@@ -42747,8 +42848,9 @@
  "oakwood-country-club": {
   "name": "Oakwood Country Club",
   "state": "il",
-  "map": true,
-  "checked": "2026-12-08"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 9 of 9 (1, 2, 3, 4, 5, 6, 7, 8, 9)",
+  "checked": "2026-12-22"
  },
  "oakwood-country-club-enid": {
   "name": "Oakwood Country Club",
@@ -42907,10 +43009,11 @@
   "checked": "2026-12-04"
  },
  "ocean-course": {
-  "name": "Ocean Course",
-  "state": "fl",
-  "map": true,
-  "checked": "2026-12-05"
+  "name": "ocean-course",
+  "state": "?",
+  "reason": "not in our course data",
+  "detail": "not in our course data",
+  "checked": "2026-12-22"
  },
  "ocean-forest-golf-club": {
   "name": "Ocean Forest Golf Club",
@@ -42976,7 +43079,7 @@
   "name": "Ocean View Municipal Golf Course",
   "state": "va",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "ocean-village-golf-course": {
   "name": "Ocean Village Golf Course",
@@ -43225,7 +43328,7 @@
   "name": "Ol' Colony Golf Complex",
   "state": "al",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "old-american-golf-club": {
   "name": "Old American Golf Club",
@@ -43264,7 +43367,7 @@
   "name": "Old Capital Golf Club",
   "state": "in",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "old-channel-trail": {
   "name": "Old Channel Trail",
@@ -43370,7 +43473,7 @@
   "name": "Old Oak Country Club",
   "state": "il",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "old-oakland-golf-club": {
   "name": "Old Oakland Golf Club",
@@ -43598,7 +43701,7 @@
   "name": "Olde Liberty Golf Country Club",
   "state": "nc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "olde-mill-golf-club": {
   "name": "Olde Mill Golf Club",
@@ -44017,7 +44120,7 @@
   "name": "Orchard Park Country Club",
   "state": "ny",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "orchard-ponds-golf-club": {
   "name": "Orchard Ponds Golf Club",
@@ -44152,8 +44255,9 @@
  "oshkosh-country-club": {
   "name": "Oshkosh Country Club",
   "state": "wi",
-  "map": true,
-  "checked": "2026-12-08"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "oso-beach-municipal-golf-course": {
   "name": "Oso Beach Municipal Golf Course",
@@ -44277,7 +44381,7 @@
   "name": "Outlook (The Links Course)",
   "state": "me",
   "map": true,
-  "checked": "2026-12-03"
+  "checked": "2026-12-22"
  },
  "over-lake-golf-course": {
   "name": "Over Lake Golf Course",
@@ -44289,7 +44393,7 @@
   "name": "Overbrook Golf Club",
   "state": "pa",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "overlake-golf-country-club": {
   "name": "Overlake Golf Country Club",
@@ -45119,8 +45223,9 @@
  "paradise-valley-par-3": {
   "name": "Paradise Valley Par 3",
   "state": "nc",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "paramount-country-club": {
   "name": "Paramount Country Club",
@@ -45545,7 +45650,7 @@
   "name": "Pebble Creek Golf Club",
   "state": "nj",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "pebble-creek-golf-course": {
   "name": "Pebble Creek Golf Course",
@@ -45975,7 +46080,7 @@
   "name": "Pennyrile Forest State Park Resort",
   "state": "ky",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "penobscot-valley-country-club": {
   "name": "Penobscot Valley Country Club",
@@ -46191,7 +46296,7 @@
   "name": "Pga National Resort Palmer Course",
   "state": "fl",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "pga-national-resort-the-match": {
   "name": "Pga National Resort The Match",
@@ -46330,6 +46435,13 @@
   "map": true,
   "checked": "2026-12-01"
  },
+ "philadelphia-cricket-club-wissahickon-golf-course": {
+  "name": "Philadelphia Cricket Club (Wissahickon Golf Course)",
+  "state": "pa",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-22"
+ },
  "philipsburg-elks-lodge-country-club": {
   "name": "Philipsburg Elks Lodge Country Club",
   "state": "pa",
@@ -46420,7 +46532,7 @@
   "name": "Pickering Valley Golf Club",
   "state": "pa",
   "map": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-22"
  },
  "pickwick-landing-state-park-golf-course": {
   "name": "Pickwick Landing State Park Golf Course",
@@ -47411,7 +47523,7 @@
   "name": "Piney Branch Golf Club",
   "state": "md",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "pinnacle-country-club": {
   "name": "Pinnacle Country Club",
@@ -47843,7 +47955,7 @@
   "name": "Pleasant Valley Golfers' Club",
   "state": "va",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "pleasant-view-golf-club": {
   "name": "Pleasant View Golf Club",
@@ -47953,8 +48065,9 @@
  "pocono-farms-golf-course": {
   "name": "Pocono Farms Golf Course",
   "state": "pa",
-  "map": true,
-  "checked": "2026-12-01"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 13 of 18 (3, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "pocono-manor-east-course-the-inn-course": {
   "name": "Pocono Manor East Course (The Inn Course)",
@@ -47966,8 +48079,9 @@
  "pohick-bay-golf-course": {
   "name": "Pohick Bay Golf Course",
   "state": "va",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 14 of 18 (1, 2, 3, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "pohlcat": {
   "name": "Pohlcat",
@@ -48147,7 +48261,7 @@
   "name": "Ponderosa Country Club",
   "state": "sc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "ponderosa-golf-club": {
   "name": "Ponderosa Golf Club",
@@ -48439,8 +48553,9 @@
  "pound-ridge-golf-club": {
   "name": "Pound Ridge Golf Club",
   "state": "ny",
-  "map": true,
-  "checked": "2026-11-30"
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-22"
  },
  "powell-country-club": {
   "name": "Powell Country Club",
@@ -48637,9 +48752,10 @@
   "checked": "2026-12-08"
  },
  "prairie-west-golf-course": {
-  "name": "Prairie West Golf Course",
-  "state": "nd",
-  "map": true,
+  "name": "prairie-west-golf-course",
+  "state": "?",
+  "reason": "not in our course data",
+  "detail": "not in our course data",
   "checked": "2026-12-22"
  },
  "prairie-winds-golf-club": {
@@ -48838,7 +48954,7 @@
   "name": "Prince George Golf Course",
   "state": "va",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "prince-william-golf-club": {
   "name": "Prince William Golf Club",
@@ -48849,8 +48965,9 @@
  "princess-anne-country-club": {
   "name": "Princess Anne Country Club",
   "state": "va",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 17 of 18 (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "princeton-valley-golf-course": {
   "name": "Princeton Valley Golf Course",
@@ -49549,7 +49666,7 @@
   "name": "Quiet Times Golf Course",
   "state": "ny",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "quincy-country-club": {
   "name": "Quincy Country Club",
@@ -49714,7 +49831,8 @@
  "railwood-golf-club": {
   "name": "Railwood Golf Club",
   "state": "mo",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 16 of 18 (2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
   "checked": "2026-12-22"
  },
  "rainbow-curve-golf-country-club-the-links-course": {
@@ -50415,7 +50533,7 @@
   "name": "Red Wing Lake Golf Course",
   "state": "va",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "redding-country-club": {
   "name": "Redding Country Club",
@@ -50445,8 +50563,9 @@
  "redland-golf-country-club": {
   "name": "Redland Golf Country Club",
   "state": "fl",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "redlands-country-club": {
   "name": "Redlands Country Club",
@@ -50676,8 +50795,9 @@
  "reynolds-lake-oconee-richland-course": {
   "name": "Reynolds Lake Oconee Richland Course",
   "state": "ga",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 12 of 18 (2, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17)",
+  "checked": "2026-12-22"
  },
  "reynolds-lake-oconee-the-creek-club": {
   "name": "Reynolds Lake Oconee The Creek Club",
@@ -50688,20 +50808,22 @@
  "reynolds-lake-oconee-the-national": {
   "name": "Reynolds Lake Oconee The National",
   "state": "ga",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 10 of 18 (1, 3, 10, 11, 12, 13, 14, 15, 16, 18)",
+  "checked": "2026-12-22"
  },
  "reynolds-lake-oconee-the-oconee": {
   "name": "Reynolds Lake Oconee The Oconee",
   "state": "ga",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "reynolds-lake-oconee-the-preserve-course": {
   "name": "Reynolds Lake Oconee The Preserve Course",
   "state": "ga",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 17 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18)",
+  "checked": "2026-12-22"
  },
  "rhode-island-country-club": {
   "name": "Rhode Island Country Club",
@@ -50737,8 +50859,9 @@
  "richland": {
   "name": "Richland",
   "state": "ga",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 12 of 18 (2, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17)",
+  "checked": "2026-12-22"
  },
  "richland-country-club": {
   "name": "Richland Country Club",
@@ -50790,7 +50913,7 @@
   "name": "Richmond County Country Club",
   "state": "ny",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "richmond-hill-golf-club": {
   "name": "Richmond Hill Golf Club",
@@ -50925,7 +51048,7 @@
   "name": "Ridgeway Country Club",
   "state": "wi",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "ridgewood-country-club": {
   "name": "Ridgewood Country Club",
@@ -51125,7 +51248,7 @@
   "name": "River Bend Municipal Golf Course",
   "state": "ia",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "river-bend-ymca-golf-course": {
   "name": "River Bend Ymca Golf Course",
@@ -51752,7 +51875,8 @@
  "riverside-golf-country-club": {
   "name": "Riverside Golf Country Club",
   "state": "or",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 11 of 18 (6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17)",
   "checked": "2026-12-22"
  },
  "riverside-golf-course": {
@@ -52395,7 +52519,7 @@
   "name": "Rocky Ford Par 3",
   "state": "in",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "rocky-knoll-country-club": {
   "name": "Rocky Knoll Country Club",
@@ -52417,10 +52541,11 @@
   "checked": "2026-12-05"
  },
  "rocky-river-golf-club": {
-  "name": "Rocky River Golf Club",
-  "state": "nc",
-  "map": true,
-  "checked": "2026-12-05"
+  "name": "rocky-river-golf-club",
+  "state": "?",
+  "reason": "not in our course data",
+  "detail": "not in our course data",
+  "checked": "2026-12-22"
  },
  "rocky-run-golf-course": {
   "name": "Rocky Run Golf Course",
@@ -52860,7 +52985,7 @@
   "name": "Roscoe Mountain Club",
   "state": "ny",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "rose-city-golf-course": {
   "name": "Rose City Golf Course",
@@ -53259,7 +53384,7 @@
   "name": "Royal Saint Patrick's Golf Links",
   "state": "wi",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "royal-st-augustine-golf-and-country-club": {
   "name": "Royal St Augustine Golf And Country Club",
@@ -53371,11 +53496,19 @@
   "detail": "no course outline in OpenStreetMap",
   "checked": "2026-12-05"
  },
+ "rumbling-bald-resort-on-lake-lure-bald-mountain-golf-course": {
+  "name": "Rumbling Bald Resort On Lake Lure (Bald Mountain Golf Course)",
+  "state": "nc",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-22"
+ },
  "rumson-golf-club": {
   "name": "Rumson Golf Club",
   "state": "nj",
-  "map": true,
-  "checked": "2026-12-04"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 13 of 18 (6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "running-deer-golf-club": {
   "name": "Running Deer Golf Club",
@@ -53445,7 +53578,7 @@
   "name": "Ruth Lake Country Club",
   "state": "il",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "rutherfordton-golf-club": {
   "name": "Rutherfordton Golf Club",
@@ -53503,8 +53636,9 @@
  "sadaquada-golf-club": {
   "name": "Sadaquada Golf Club",
   "state": "ny",
-  "map": true,
-  "checked": "2026-11-30"
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-22"
  },
  "saddle-ridge": {
   "name": "Saddle Ridge",
@@ -53698,8 +53832,9 @@
  "saint-clair-country-club-championship-course": {
   "name": "Saint Clair Country Club (Championship Course)",
   "state": "pa",
-  "map": true,
-  "checked": "2026-12-01"
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-22"
  },
  "saint-clair-shores-golf-club": {
   "name": "Saint Clair Shores Golf Club",
@@ -53772,7 +53907,7 @@
   "name": "Salem Country Club",
   "state": "ma",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "salem-country-club-salem": {
   "name": "Salem Country Club",
@@ -53843,7 +53978,7 @@
   "name": "Saline County Golf Club",
   "state": "il",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "salisbury-country-club-buckingham-course": {
   "name": "Salisbury Country Club Buckingham Course",
@@ -53928,7 +54063,7 @@
   "name": "Samoset Resort",
   "state": "me",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "san-angelo-country-club": {
   "name": "San Angelo Country Club",
@@ -54160,7 +54295,7 @@
   "name": "Sand Springs Golf Course",
   "state": "pa",
   "map": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-22"
  },
  "sandelie-golf-course": {
   "name": "Sandelie Golf Course",
@@ -54322,7 +54457,7 @@
   "name": "Sandy Run Country Club",
   "state": "pa",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "sanford-golf-club": {
   "name": "Sanford Golf Club",
@@ -54554,8 +54689,9 @@
  "saukie-golf-course": {
   "name": "Saukie Golf Course",
   "state": "il",
-  "map": true,
-  "checked": "2026-12-08"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "sault-sainte-marie-country-club": {
   "name": "Sault Sainte Marie Country Club",
@@ -54776,7 +54912,7 @@
   "name": "Scherwood Golf",
   "state": "in",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "schifferdecker-golf-course": {
   "name": "Schifferdecker Golf Course",
@@ -54859,7 +54995,7 @@
   "name": "Scotland Run Golf Club",
   "state": "nj",
   "map": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-22"
  },
  "scott-city-country-club": {
   "name": "Scott City Country Club",
@@ -55108,7 +55244,7 @@
   "name": "Sebastian Municipal Golf Course",
   "state": "fl",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "sebring-golf-club": {
   "name": "Sebring Golf Club",
@@ -55414,8 +55550,9 @@
  "sewickley-heights-golf-club": {
   "name": "Sewickley Heights Golf Club",
   "state": "pa",
-  "map": true,
-  "checked": "2026-12-04"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 16 of 18 (2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "shackamaxon-golf-country-club": {
   "name": "Shackamaxon Golf Country Club",
@@ -55610,7 +55747,8 @@
  "shady-oaks-golf-course": {
   "name": "Shady Oaks Golf Course",
   "state": "tx",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
   "checked": "2026-12-22"
  },
  "shady-valley-country-club": {
@@ -55731,8 +55869,9 @@
  "shannopin-country-club": {
   "name": "Shannopin Country Club",
   "state": "pa",
-  "map": true,
-  "checked": "2026-12-01"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 13 of 18 (6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "shanty-creek-hawk-s-eye-course": {
   "name": "Shanty Creek (Hawk S Eye Course)",
@@ -56288,7 +56427,7 @@
   "name": "Short Hills Country Club",
   "state": "il",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "shuksan-golf-club": {
   "name": "Shuksan Golf Club",
@@ -56301,7 +56440,7 @@
   "name": "Shula's Golf Club",
   "state": "fl",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "shuttle-meadow-country-club": {
   "name": "Shuttle Meadow Country Club",
@@ -56408,8 +56547,9 @@
  "sigourney-golf-club": {
   "name": "Sigourney Golf Club",
   "state": "ia",
-  "map": true,
-  "checked": "2026-12-08"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 9 of 9 (1, 2, 3, 4, 5, 6, 7, 8, 9)",
+  "checked": "2026-12-22"
  },
  "silo-point-country-club": {
   "name": "Silo Point Country Club",
@@ -56513,7 +56653,7 @@
   "name": "Silver Lake Country Club",
   "state": "oh",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "silver-lake-country-club-lake-park": {
   "name": "Silver Lake Country Club",
@@ -57117,7 +57257,7 @@
   "name": "Soaring Eagles Golf Course",
   "state": "ny",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "soboba-springs-the-country-club-course": {
   "name": "Soboba Springs (The Country Club Course)",
@@ -57217,7 +57357,7 @@
   "name": "Somerset Farms Golf Course",
   "state": "va",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "somerset-golf-course": {
   "name": "Somerset Golf Course",
@@ -57376,8 +57516,9 @@
  "south-hills-country-club-pittsburgh": {
   "name": "South Hills Country Club",
   "state": "pa",
-  "map": true,
-  "checked": "2026-12-01"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "south-hills-country-club-west-covina": {
   "name": "South Hills Country Club",
@@ -58303,7 +58444,7 @@
   "name": "Springfield Oaks Golf Course",
   "state": "mi",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "springhaven-club": {
   "name": "Springhaven Club",
@@ -58417,7 +58558,7 @@
   "name": "St Alban's Golf Course",
   "state": "oh",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "st-andrews-golf-club": {
   "name": "St Andrews Golf Club",
@@ -58498,14 +58639,15 @@
  "st-croix-country-club": {
   "name": "St Croix Country Club",
   "state": "me",
-  "map": true,
-  "checked": "2026-11-30"
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-22"
  },
  "st-davids-golf-club": {
   "name": "St Davids Golf Club",
   "state": "pa",
   "map": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-22"
  },
  "st-denis-golf-course": {
   "name": "St. Denis Golf Course",
@@ -58757,8 +58899,9 @@
  "stanton-ridge-golf-country-club": {
   "name": "Stanton Ridge Golf Country Club",
   "state": "nj",
-  "map": true,
-  "checked": "2026-12-01"
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-22"
  },
  "stanwich-club": {
   "name": "Stanwich Club",
@@ -59440,10 +59583,11 @@
   "checked": "2026-12-22"
  },
  "stonewall-golf-club": {
-  "name": "Stonewall Golf Club",
-  "state": "va",
-  "map": true,
-  "checked": "2026-12-05"
+  "name": "stonewall-golf-club",
+  "state": "?",
+  "reason": "not in our course data",
+  "detail": "not in our course data",
+  "checked": "2026-12-22"
  },
  "stonewall-links-north-course-golf-course": {
   "name": "Stonewall Links (North Course Golf Course)",
@@ -59538,7 +59682,7 @@
   "name": "Stony Creek Metropark Golf Course",
   "state": "mi",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "stony-ford-golf-course": {
   "name": "Stony Ford Golf Course",
@@ -59814,7 +59958,7 @@
   "name": "Sugarbush Golf Club",
   "state": "mi",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "sugarbush-golf-course": {
   "name": "Sugarbush Golf Course",
@@ -60224,7 +60368,7 @@
   "name": "Suneagles Golf Club",
   "state": "nj",
   "map": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-22"
  },
  "sunflower-hills-golf-course": {
   "name": "Sunflower Hills Golf Course",
@@ -60284,7 +60428,7 @@
   "name": "Sunny Brae Golf & Country Club",
   "state": "ia",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "sunny-hill-golf-course": {
   "name": "Sunny Hill Golf Course",
@@ -60504,7 +60648,7 @@
   "name": "Sunset Hills Golf Course Old Course",
   "state": "nc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "sunset-par-3": {
   "name": "Sunset Par 3",
@@ -60820,8 +60964,9 @@
  "sycamore-country-club": {
   "name": "Sycamore Country Club",
   "state": "ny",
-  "map": true,
-  "checked": "2026-12-04"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "sycamore-creek-county-club": {
   "name": "Sycamore Creek County Club",
@@ -61307,7 +61452,7 @@
   "name": "Tarratine Golf Club",
   "state": "me",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "tarry-brae-golf-course": {
   "name": "Tarry Brae Golf Course",
@@ -61664,7 +61809,7 @@
   "name": "Territory Golf Club",
   "state": "mn",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "terry-hills-golf-course-east-course": {
   "name": "Terry Hills Golf Course (East Course)",
@@ -61951,7 +62096,7 @@
   "name": "The Brassie Golf Club",
   "state": "in",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "the-breakers-rees-jones-course": {
   "name": "The Breakers Rees Jones Course",
@@ -62196,7 +62341,7 @@
   "name": "The Country Club at Muirfield Village",
   "state": "oh",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "the-country-club-of-arkansas": {
   "name": "The Country Club Of Arkansas",
@@ -62282,7 +62427,7 @@
   "name": "The Country Club of Scranton",
   "state": "pa",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "the-country-club-of-spartanburg": {
   "name": "The Country Club Of Spartanburg",
@@ -62395,7 +62540,7 @@
   "name": "The Divide Golf Club",
   "state": "nc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "the-dominion-club": {
   "name": "The Dominion Club",
@@ -62432,7 +62577,7 @@
   "name": "The Dye Preserve Golf Club",
   "state": "fl",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "the-eagles-golf-club-forest": {
   "name": "The Eagles Golf Club Forest",
@@ -62671,7 +62816,7 @@
   "name": "The Golf Club at Cedar Creek",
   "state": "wi",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "the-golf-club-at-cinco-ranch": {
   "name": "The Golf Club at Cinco Ranch",
@@ -63030,8 +63175,9 @@
  "the-highlands-the-golf-club-course": {
   "name": "The Highlands (The Golf Club Course)",
   "state": "va",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "the-hills-golf-club-at-mckendree-university": {
   "name": "The Hills Golf Club at McKendree University",
@@ -63407,7 +63553,7 @@
   "name": "The Links at Crystal Lake",
   "state": "mi",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "the-links-at-ireland-grove": {
   "name": "The Links at Ireland Grove",
@@ -63671,7 +63817,7 @@
   "name": "The Oconee",
   "state": "ga",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "the-old-course-at-odessa-country-club": {
   "name": "The Old Course at Odessa Country Club",
@@ -63689,14 +63835,15 @@
  "the-olde-farm-golf-club": {
   "name": "The Olde Farm Golf Club",
   "state": "va",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 11 of 18 (6, 7, 8, 9, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "the-omni-grove-park-inn": {
   "name": "The Omni Grove Park Inn",
   "state": "nc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "the-omni-homestead-resort-spa-cascades-course": {
   "name": "The Omni Homestead Resort Spa Cascades Course",
@@ -64053,8 +64200,9 @@
  "the-refuge-golf-course": {
   "name": "The Refuge Golf Course",
   "state": "ms",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 11 of 18 (8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "the-refuge-golf-course-oak-grove": {
   "name": "The Refuge Golf Course",
@@ -64066,7 +64214,7 @@
   "name": "The Reserve Golf Club",
   "state": "sc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "the-resort-at-glade-springs-cobb-course": {
   "name": "The Resort at Glade Springs Cobb Course",
@@ -64169,7 +64317,7 @@
   "name": "The Rookery South",
   "state": "de",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "the-rose-golf-course": {
   "name": "The Rose Golf Course",
@@ -64587,7 +64735,7 @@
   "name": "The Villages Executive Golf Trail (Mangrove Course)",
   "state": "fl",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "the-villages-executive-golf-trail-mickylee-pitch-putt-course": {
   "name": "The Villages Executive Golf Trail (Mickylee Pitch Putt Course)",
@@ -64966,7 +65114,7 @@
   "name": "Three Ridges Golf Course",
   "state": "tn",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "three-rivers-country-club": {
   "name": "Three Rivers Country Club",
@@ -65285,7 +65433,7 @@
   "name": "Timber Ridge Golf Club",
   "state": "mi",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "timber-ridge-golf-club-minocqua": {
   "name": "Timber Ridge Golf Club",
@@ -65388,8 +65536,9 @@
  "timberton-golf-club": {
   "name": "Timberton Golf Club",
   "state": "ms",
-  "map": true,
-  "checked": "2026-12-05"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "timberview-golf-club": {
   "name": "Timberview Golf Club",
@@ -65826,7 +65975,7 @@
   "name": "Tpc Jasna Polana",
   "state": "nj",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "tpc-las-vegas": {
   "name": "Tpc Las Vegas",
@@ -66495,7 +66644,7 @@
   "name": "Tullymore",
   "state": "mi",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "tulsa-country-club": {
   "name": "Tulsa Country Club",
@@ -66681,6 +66830,13 @@
   "state": "ny",
   "map": true,
   "checked": "2026-11-30"
+ },
+ "turning-stone-kaluhyat-golf-club-course": {
+  "name": "Turning Stone (Kaluhyat Golf Club Course)",
+  "state": "ny",
+  "reason": "no course outline in OpenStreetMap",
+  "detail": "no course outline in OpenStreetMap",
+  "checked": "2026-12-22"
  },
  "turning-stone-pleasant-knolls-golf-course": {
   "name": "Turning Stone (Pleasant Knolls Golf Course)",
@@ -67143,7 +67299,8 @@
  "two-rivers-golf-club-dakota-dunes": {
   "name": "Two Rivers Golf Club",
   "state": "sd",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 11 of 18 (2, 3, 4, 5, 6, 7, 8, 11, 12, 14, 15)",
   "checked": "2026-12-22"
  },
  "two-rivers-golf-course": {
@@ -67156,7 +67313,7 @@
   "name": "Tygart Lake Golf Course",
   "state": "wv",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "tyngsboro-country-club": {
   "name": "Tyngsboro Country Club",
@@ -67721,7 +67878,7 @@
   "name": "Van Cortlandt Golf Course",
   "state": "ny",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "van-nuys-golf-course-eighteen-hole-course": {
   "name": "Van Nuys Golf Course (Eighteen Hole Course)",
@@ -67848,7 +68005,7 @@
   "name": "Verdict Ridge Golf Country Club",
   "state": "nc",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "vermilion-golf-course": {
   "name": "Vermilion Golf Course",
@@ -68203,7 +68360,7 @@
   "name": "Vineyard Golf at Renault Winery",
   "state": "nj",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "vineyard-golf-club": {
   "name": "Vineyard Golf Club",
@@ -68380,7 +68537,7 @@
   "name": "Wachusett Country Club",
   "state": "ma",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "wade-hampton-golf-course": {
   "name": "Wade Hampton Golf Course",
@@ -68644,7 +68801,7 @@
   "name": "Wampanoag Country Club",
   "state": "ct",
   "map": true,
-  "checked": "2026-12-03"
+  "checked": "2026-12-22"
  },
  "wampanoag-golf-course": {
   "name": "Wampanoag Golf Course",
@@ -69071,7 +69228,7 @@
   "name": "Waverly Municipal Golf Course",
   "state": "ia",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "waverly-oaks-golf-club": {
   "name": "Waverly Oaks Golf Club",
@@ -69367,7 +69524,7 @@
   "name": "Wellington (The Wanderers Club Course)",
   "state": "fl",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "wellman-golf-course": {
   "name": "Wellman Golf Course",
@@ -69794,7 +69951,7 @@
   "name": "Western Hills Golf Course",
   "state": "ct",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "western-turnpike-golf-course-blue-red-course": {
   "name": "Western Turnpike Golf Course (Blue Red Course)",
@@ -69860,7 +70017,8 @@
  "westin-mission-hills-resort-pete-dye-course": {
   "name": "Westin Mission Hills Resort - Pete Dye Course",
   "state": "ca",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 18 of 18 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
   "checked": "2026-12-22"
  },
  "westin-rancho-mirage-golf-resort-spa-pete-dye-resort-course": {
@@ -70424,13 +70582,15 @@
  "white-mountain-golf-course-desert-nine": {
   "name": "White Mountain Golf Course Desert Nine",
   "state": "wy",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 7 of 9 (2, 3, 4, 5, 6, 7, 8)",
   "checked": "2026-12-22"
  },
  "white-mountain-golf-course-lakes-nine": {
   "name": "White Mountain Golf Course Lakes Nine",
   "state": "wy",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 7 of 9 (2, 3, 4, 5, 6, 7, 8)",
   "checked": "2026-12-22"
  },
  "white-mountain-golf-course-sands-nine": {
@@ -70450,7 +70610,7 @@
   "name": "White Oak Plantation",
   "state": "fl",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "white-oaks-country-club": {
   "name": "White Oaks Country Club",
@@ -70605,7 +70765,7 @@
   "name": "Whitemarsh Valley Country Club",
   "state": "pa",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "whitetail-golf-club": {
   "name": "Whitetail Golf Club",
@@ -70625,7 +70785,7 @@
   "name": "Whitetail Ridge Golf Course",
   "state": "il",
   "map": true,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
  "whitetail-run-golf-course": {
   "name": "Whitetail Run Golf Course",
@@ -71113,7 +71273,7 @@
   "name": "Wilkshire Golf Course",
   "state": "oh",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "willamette-valley-country-club": {
   "name": "Willamette Valley Country Club",
@@ -71203,7 +71363,7 @@
   "name": "Williston Golf Club",
   "state": "vt",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "willow-brook-country-club": {
   "name": "Willow Brook Country Club",
@@ -71432,7 +71592,8 @@
  "willowbend-golf-club": {
   "name": "Willowbend Golf Club",
   "state": "ks",
-  "map": true,
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 10 of 18 (9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
   "checked": "2026-12-22"
  },
  "willowbrook-country-club": {
@@ -71459,8 +71620,9 @@
  "willowbrook-golf-course": {
   "name": "Willowbrook Golf Course",
   "state": "pa",
-  "map": true,
-  "checked": "2026-12-01"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 9 of 9 (1, 2, 3, 4, 5, 6, 7, 8, 9)",
+  "checked": "2026-12-22"
  },
  "willowbrook-golf-course-the-north-course": {
   "name": "Willowbrook Golf Course The North Course",
@@ -71642,7 +71804,7 @@
   "name": "Windham Golf Course",
   "state": "ct",
   "map": true,
-  "checked": "2026-11-30"
+  "checked": "2026-12-22"
  },
  "winding-creek-golf-club": {
   "name": "Winding Creek Golf Club",
@@ -71722,7 +71884,7 @@
   "name": "Windwood Hollow Golf Course",
   "state": "oh",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "windwood-of-watertown": {
   "name": "Windwood of Watertown",
@@ -71822,7 +71984,7 @@
   "name": "Winnapaug Country Club",
   "state": "ri",
   "map": true,
-  "checked": "2026-12-03"
+  "checked": "2026-12-22"
  },
  "winnemucca-municipal-golf-course": {
   "name": "Winnemucca Municipal Golf Course",
@@ -71939,10 +72101,11 @@
   "checked": "2026-11-30"
  },
  "wissahickon": {
-  "name": "Wissahickon",
-  "state": "pa",
-  "map": true,
-  "checked": "2026-12-04"
+  "name": "wissahickon",
+  "state": "?",
+  "reason": "not in our course data",
+  "detail": "not in our course data",
+  "checked": "2026-12-22"
  },
  "witch-golf-club": {
   "name": "Witch Golf Club",
@@ -72224,7 +72387,7 @@
   "name": "Woodholme Country Club",
   "state": "md",
   "map": true,
-  "checked": "2026-12-04"
+  "checked": "2026-12-22"
  },
  "woodland-country-club": {
   "name": "Woodland Country Club",
@@ -72236,7 +72399,7 @@
   "name": "Woodland Golf Club",
   "state": "ma",
   "map": true,
-  "checked": "2026-12-03"
+  "checked": "2026-12-22"
  },
  "woodland-golf-course": {
   "name": "Woodland Golf Course",
@@ -72569,7 +72732,7 @@
   "name": "Worthington Hills Country Club",
   "state": "oh",
   "map": true,
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "worthington-manor-golf-club": {
   "name": "Worthington Manor Golf Club",
@@ -72751,7 +72914,7 @@
   "name": "Yardley Country Club",
   "state": "pa",
   "map": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-22"
  },
  "yaupon-golf-course": {
   "name": "Yaupon Golf Course",
@@ -72855,8 +73018,9 @@
  "youghiogheny-country-club": {
   "name": "Youghiogheny Country Club",
   "state": "pa",
-  "map": true,
-  "checked": "2026-12-01"
+  "reason": "holes without a green outline",
+  "detail": "holes without a green outline: 17 of 18 (1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)",
+  "checked": "2026-12-22"
  },
  "youngstown-country-club": {
   "name": "Youngstown Country Club",
