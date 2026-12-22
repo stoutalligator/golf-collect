@@ -100,6 +100,17 @@ Some courses number their nines the other way round in OpenStreetMap: its hole 1
 
 If the course's card is the one that's wrong, we fix the card (rank 1 or 2) and don't touch the map.
 
+## Our approach (decided 2026-12-22)
+
+We are building our own course database, not relying on one provider. Checked against the free options we could find (OpenGolfAPI, Teeradar, Golf Intelligence / Stracka, Zylalabs, SportsFirst, Data Golf), none gives hole-by-hole yardages and tees under clear free terms:
+
+- **Starting point:** OpenGolfAPI for the card and the course list (rank 3). It is community-maintained, partly built from OpenStreetMap, and its update history isn't published, so we treat its card as a starting point to check, not as fact.
+- **Maps:** OpenStreetMap, read directly from the local extract (never card data).
+- **Validation and improvement:** the course's own website first, then GolfPass, checked one course at a time when there's a reason. Public golf sites are used to check facts, not copied in bulk.
+- **Gaps:** where a course has no usable map, we report why (see the coverage page) and fix OpenStreetMap or the card at the source.
+
+Any change to this approach goes in this section with its date.
+
 ## Licensing
 
 OpenGolfAPI data is © OpenStreetMap contributors, ODbL 1.0: keep the attribution and source entries. Reading a public scorecard to check facts is fine. Bulk-copying another provider's database, or scraping a site whose terms forbid it, is not.
