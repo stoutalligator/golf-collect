@@ -93,6 +93,16 @@ async function build(courseId) {
   const lines = new Map([...lineFeatures].map(([n, f]) => [n, f.geometry.coordinates]));
   // A site with several courses or nines can have two lines for the same hole number: we can't tell which is ours.
   if (duplicated.length) return { skipped: `holes with more than one line: ${duplicated.join(', ')}` };
+  // Stray hole lines (lib-local-osm): outside every golf outline, numbered for a hole this course has no line for, and as
+  // long as that hole's card (within 15%). They only fill those holes; the checks below still apply to every hole.
+  const lenOf = (coords) => { const k = Math.cos((coords[0][1] * Math.PI) / 180) * YARDS_PER_DEG_LNG_EQUATOR; return coords.slice(1).reduce((a, p, i) => a + yards(coords[i], p, k), 0); };
+  const strayFilled = [];
+  for (let n = 1; n <= c.holes; n++) {
+    if (lines.has(n)) continue;
+    const cd = Math.max(0, ...c.tees.map((t) => t.yardages?.[n - 1] ?? 0));
+    const best = (found.strays ?? []).filter((s) => s.hole_number === n).map((s) => ({ ...s, L: lenOf(s.coords) })).filter((s) => !cd || Math.abs(s.L - cd) / cd <= 0.15).sort((a, b) => a.distYd - b.distYd)[0];
+    if (best) { lines.set(n, best.coords); strayFilled.push(n); }
+  }
   const missing = Array.from({ length: c.holes }, (_, i) => i + 1).filter((n) => !lines.has(n));
   const outsideLine = (n) => found.outside?.some((o) => o.hole_number === n);
   if (missing.length === c.holes && !missing.every(outsideLine)) return { skipped: 'no hole lines in OpenStreetMap' };
@@ -150,6 +160,7 @@ async function build(courseId) {
   }
   return {
     holes,
+    strays: strayFilled,
     file: {
       _attribution: '© OpenStreetMap contributors (ODbL 1.0)',
       courseId,
@@ -297,7 +308,7 @@ for (const [i, id] of todo.entries()) {
     writeFileSync(join(outDir, `${id}.json`), json);
     if (upload) await publish(id, json, r.holes.length);
     tally.built++;
-    if (upload) record(id, { map: true });
+    if (upload) record(id, { map: true, ...(r.strays?.length ? { strays: r.strays } : {}) });
     console.log(`✓ ${id}: ${r.holes.length} holes, ${r.holes.filter((h) => h.green).length} with a green outline, ${(json.length / 1024).toFixed(0)} KB${upload ? ' · published' : ''}`);
   } catch (e) {
     tally.failed++;

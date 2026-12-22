@@ -79,6 +79,8 @@ export function chunkState(courses, { pbf, cacheDir, refresh }) {
  */
 /** How far outside the outline a hole line can sit and still be reported as "just outside" (yards). */
 const OUTSIDE_YARDS = 150;
+/** A stray hole line: numbered, outside every golf outline in the box, and within this distance of the course's outline. */
+const STRAY_YARDS = 300;
 
 /** Shortest distance in yards from a hole line's points to the outline's edges (small-area approximation). */
 function distanceToOutlineYards(line, rings) {
@@ -110,6 +112,8 @@ export function localCourseFeatures(course, opts) {
   const features = [];
   // Hole lines drawn just outside the outline (not kept as features): recorded so the status can say so.
   const outside = [];
+  const strays = [];
+  const outlineRings = outlines.map((o) => o.rings);
   for (const r of rows) {
     if (r.type === 'outline') continue;
     const osmId = Number(r.osm.slice(1));
@@ -120,6 +124,7 @@ export function localCourseFeatures(course, opts) {
       if (!inside([r.coords])) {
         const distYd = Math.round(distanceToOutlineYards(r.coords, outline.rings));
         if (distYd <= OUTSIDE_YARDS) outside.push({ hole_number: n, distYd });
+        if (distYd <= STRAY_YARDS && !outlineRings.some((rings) => r.coords.some((p) => inRings(p, rings)))) strays.push({ hole_number: n, distYd, coords: r.coords });
         continue;
       }
       features.push({ type: 'hole_line', osmId, hole_number: n, geometry: { type: 'LineString', coordinates: r.coords } });
@@ -132,5 +137,5 @@ export function localCourseFeatures(course, opts) {
       features.push({ type, osmId, geometry: { type: 'Polygon', coordinates: [ring] } });
     }
   }
-  return { via: 'course outline (local extract)', outline: { type: outline.type, id: outline.id, name: outline.name }, features, outside };
+  return { via: 'course outline (local extract)', outline: { type: outline.type, id: outline.id, name: outline.name }, features, outside, strays };
 }
