@@ -49,20 +49,52 @@ export async function downloadExtract(state, { maxAgeDays = 14, log = console.lo
   if (!md5Res.ok) throw new Error(`${url}.md5: HTTP ${md5Res.status}`);
   const expectedMd5 = (await md5Res.text()).trim().split(/\s+/)[0];
 
-  const res = await fetch(url);
-  if (!res.ok || !res.body) throw new Error(`${url}: HTTP ${res.status}`);
-  const expectedSize = Number(res.headers.get('content-length'));
-  const part = `${file}.part`;
-  rmSync(part, { force: true });
-  await pipeline(Readable.fromWeb(res.body), createWriteStream(part));
-
-  const size = statSync(part).size;
-  if (expectedSize && size !== expectedSize) { rmSync(part, { force: true }); throw new Error(`${url}: got ${size} of ${expectedSize} bytes`); }
-  const md5 = await md5Of(part);
-  if (md5 !== expectedMd5) { rmSync(part, { force: true }); throw new Error(`${url}: MD5 ${md5} ≠ ${expectedMd5}`); }
-  renameSync(part, file);
+  const size = await downloadWithResume(url, file, { log, md5: expectedMd5 });
   log(`Downloaded ${url} (${(size / 1048576).toFixed(0)} MB, MD5 ok)`);
   return file;
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Downloads `url` to `file`. A dropped connection doesn't restart a large file: the partial `${file}.part` is kept and
+ * the next attempt asks the server for the rest (HTTP Range). The part is checked (size, and MD5 if given) before it
+ * replaces `file`, so a bad download never overwrites a good one. Throws after `attempts` failed tries. Returns the size.
+ */
+export async function downloadWithResume(url, file, { log = console.log, md5 = null, attempts = 6, backoffMs = 5000 } = {}) {
+  const part = `${file}.part`;
+  const partSize = () => (existsSync(part) ? statSync(part).size : 0);
+  let total = 0;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const have = partSize();
+      const res = await fetch(url, { headers: have ? { Range: `bytes=${have}-` } : {} });
+      // 416 after a resume means the part already holds the whole file (the cut came at the very end).
+      if (res.status === 416 && have) { total = have; break; }
+      if (!res.ok || !res.body) throw new Error(`${url}: HTTP ${res.status}`);
+      const resumed = res.status === 206;
+      total = resumed
+        ? Number(res.headers.get('content-range')?.split('/')[1])
+        : Number(res.headers.get('content-length'));
+      await pipeline(Readable.fromWeb(res.body), createWriteStream(part, { flags: resumed ? 'a' : 'w' }));
+      break;
+    } catch (e) {
+      if (attempt >= attempts) throw e;
+      const cause = e.cause ? ` (${e.cause.code ?? e.cause.message ?? e.cause})` : '';
+      const wait = Math.min(60000, backoffMs * 2 ** (attempt - 1));
+      log(`Download cut off at ${partSize()} bytes: ${e.message}${cause}; resuming in ${wait / 1000}s`);
+      await sleep(wait);
+    }
+  }
+
+  const size = partSize();
+  if (total && size !== total) { rmSync(part, { force: true }); throw new Error(`${url}: got ${size} of ${total} bytes`); }
+  if (md5) {
+    const actual = await md5Of(part);
+    if (actual !== md5) { rmSync(part, { force: true }); throw new Error(`${url}: MD5 ${actual} ≠ ${md5}`); }
+  }
+  renameSync(part, file);
+  return size;
 }
 
 // CLI: node scripts/courses/extracts.mjs VA [MD …]
