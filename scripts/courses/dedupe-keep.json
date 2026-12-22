@@ -1,12 +1,39 @@
 {
-  "_comment": "Duplicate pairs where the older id is kept (it already has a published hole map and a database row) instead of the better-verified listing. Format: \"<kept id>\": \"<other id>\". Applied in build-seed.mjs after dedupe.mjs.",
-  "ocean-course": "hammock-beach-resort-the-ocean-course",
-  "bald-mountain-golf-course": "rumbling-bald-resort-on-lake-lure-bald-mountain-golf-course",
-  "grey-fox": "foxfire-resort-golf-club-grey-fox-course",
-  "rocky-river-golf-club": "concord-rocky-river-golf-club-course",
-  "prairie-west-golf-course": "prairie-west-colf-course",
-  "kaluhyat-golf-course": "turning-stone-kaluhyat-golf-club-course",
-  "wissahickon": "philadelphia-cricket-club-wissahickon-golf-course",
-  "battlefield-golf-club": "centerville-battlefield-golf-club-course",
-  "stonewall-golf-club": "lake-manassas-stonewall-golf-club-course"
+  "_comment": "Duplicate pairs where the older id is kept (it already has a published hole map and a database row) instead of the better-verified listing. Format: \"<kept id>\": { \"other\": \"<duplicate id>\", \"state\": \"<state the kept id belongs to>\" }. The kept id is reserved for that state only (no other course may take it). Applied in build-seed.mjs after dedupe.mjs.",
+  "ocean-course": {
+    "other": "hammock-beach-resort-the-ocean-course",
+    "state": "fl"
+  },
+  "bald-mountain-golf-course": {
+    "other": "rumbling-bald-resort-on-lake-lure-bald-mountain-golf-course",
+    "state": "nc"
+  },
+  "grey-fox": {
+    "other": "foxfire-resort-golf-club-grey-fox-course",
+    "state": "nc"
+  },
+  "rocky-river-golf-club": {
+    "other": "concord-rocky-river-golf-club-course",
+    "state": "nc"
+  },
+  "prairie-west-golf-course": {
+    "other": "prairie-west-colf-course",
+    "state": "nd"
+  },
+  "kaluhyat-golf-course": {
+    "other": "turning-stone-kaluhyat-golf-club-course",
+    "state": "ny"
+  },
+  "wissahickon": {
+    "other": "philadelphia-cricket-club-wissahickon-golf-course",
+    "state": "pa"
+  },
+  "battlefield-golf-club": {
+    "other": "centerville-battlefield-golf-club-course",
+    "state": "va"
+  },
+  "stonewall-golf-club": {
+    "other": "lake-manassas-stonewall-golf-club-course",
+    "state": "va"
+  }
 }

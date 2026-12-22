@@ -2986,7 +2986,7 @@
  },
  "battlefield-golf-club": {
   "name": "Battlefield Golf Club",
-  "state": "ga",
+  "state": "va",
   "map": true,
   "checked": "2026-12-22"
  },
@@ -2995,7 +2995,7 @@
   "state": "ga",
   "reason": "no hole lines in OpenStreetMap",
   "detail": "no hole lines in OpenStreetMap",
-  "checked": "2026-12-05"
+  "checked": "2026-12-22"
  },
  "battleground-country-club": {
   "name": "Battleground Country Club",

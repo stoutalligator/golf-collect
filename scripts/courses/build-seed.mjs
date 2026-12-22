@@ -36,9 +36,14 @@ mkdirSync(outDir, { recursive: true });
 const today = new Date().toISOString().slice(0, 10);
 
 // Ids already used by other states' output, so ids stay unique across the whole database.
-const takenElsewhere = (state) => new Set(readdirSync(outDir)
-  .filter((f) => /^[a-z]{2}\.json$/.test(f) && f !== `${state.toLowerCase()}.json`)
-  .flatMap((f) => JSON.parse(readFileSync(join(outDir, f), 'utf8')).courses.map((c) => c.id)));
+// Kept ids (dedupe-keep.json) belong to one state; no other state may take them, even when their duplicate is out.
+const keepOld = JSON.parse(readFileSync(join(root, 'scripts', 'courses', 'dedupe-keep.json'), 'utf8'));
+const takenElsewhere = (state) => new Set([
+  ...readdirSync(outDir)
+    .filter((f) => /^[a-z]{2}\.json$/.test(f) && f !== `${state.toLowerCase()}.json`)
+    .flatMap((f) => JSON.parse(readFileSync(join(outDir, f), 'utf8')).courses.map((c) => c.id)),
+  ...Object.entries(keepOld).filter(([, v]) => v.state !== state.toLowerCase()).map(([id]) => id),
+]);
 
 const finished = [];
 for (const state of states) {
@@ -164,10 +169,9 @@ async function buildState(state) {
   // rest out with the reason. Doubtful pairs are only reported (scripts/courses/dedupe.mjs says what counts as the same).
   const { groups: found, unclear: dupeUnclear } = findDuplicates(built);
   // Overrides (scripts/courses/dedupe-keep.json): an older id with a published map is kept over the better-verified copy.
-  const keepOld = JSON.parse(readFileSync(join(root, 'scripts', 'courses', 'dedupe-keep.json'), 'utf8'));
   const dupeGroups = found.map((g) => {
     const members = [g.keep, ...g.drop.map((d) => d.id)];
-    const old = members.find((m) => keepOld[m] && members.includes(keepOld[m]));
+    const old = members.find((m) => keepOld[m] && members.includes(keepOld[m].other));
     if (!old) return g;
     return { keep: old, drop: members.filter((m) => m !== old).map((id) => ({ id, reason: `kept ${old} (it has a published hole map)` })) };
   });

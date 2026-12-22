@@ -10,10 +10,10 @@
       "reason": "9-hole course with extra, non-empty hole data"
     },
     {
-      "name": "Battlefield Golf Club",
+      "name": "Centerville (Battlefield Golf Club Course)",
       "city": "Chesapeake",
       "holes": 18,
-      "reason": "duplicate of centerville-battlefield-golf-club-course (same card and 0.38 mi apart, \"Battlefield Golf Club\" ≈ \"Centerville (Battlefield Golf Club Course)\")"
+      "reason": "duplicate of battlefield-golf-club (kept battlefield-golf-club (it has a published hole map))"
     },
     {
       "name": "Golden Horseshoe Golf Club The (Green Course)",
