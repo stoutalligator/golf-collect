@@ -9576,9 +9576,11 @@
  "cedar-creek-golf-course-albertville": {
   "name": "Cedar Creek Golf Course",
   "state": "mn",
-  "reason": "some holes missing",
-  "detail": "holes without a line: 4",
-  "checked": "2026-12-08"
+  "map": true,
+  "strays": [
+   4
+  ],
+  "checked": "2026-12-22"
  },
  "cedar-creek-golf-course-battle-creek": {
   "name": "Cedar Creek Golf Course",
@@ -12504,8 +12506,10 @@
  "columbine-country-club": {
   "name": "Columbine Country Club",
   "state": "co",
-  "reason": "some holes missing",
-  "detail": "holes without a line: 15",
+  "map": true,
+  "strays": [
+   15
+  ],
   "checked": "2026-12-22"
  },
  "columbine-country-club-par-3-golf-course": {
@@ -12845,8 +12849,13 @@
  "copper-creek-golf-club": {
   "name": "Copper Creek Golf Club",
   "state": "co",
-  "reason": "some holes missing",
-  "detail": "holes without a line: 4, 5, 6, 7",
+  "map": true,
+  "strays": [
+   4,
+   5,
+   6,
+   7
+  ],
   "checked": "2026-12-22"
  },
  "copper-creek-golf-course": {
@@ -17574,8 +17583,10 @@
  "eagle-springs-golf-country-club": {
   "name": "Eagle Springs Golf Country Club",
   "state": "ca",
-  "reason": "some holes missing",
-  "detail": "holes without a line: 18",
+  "map": true,
+  "strays": [
+   18
+  ],
   "checked": "2026-12-22"
  },
  "eagle-springs-golf-course": {
@@ -50381,9 +50392,11 @@
  "red-tail-golf-club-avon": {
   "name": "Red Tail Golf Club",
   "state": "oh",
-  "reason": "some holes missing",
-  "detail": "holes without a line: 17",
-  "checked": "2026-12-05"
+  "map": true,
+  "strays": [
+   17
+  ],
+  "checked": "2026-12-22"
  },
  "red-tail-run-golf-club": {
   "name": "Red Tail Run Golf Club",
@@ -51163,9 +51176,11 @@
  "river-downs-golf-club": {
   "name": "River Downs Golf Club",
   "state": "md",
-  "reason": "some holes missing",
-  "detail": "holes without a line: 7",
-  "checked": "2026-12-04"
+  "map": true,
+  "strays": [
+   7
+  ],
+  "checked": "2026-12-22"
  },
  "river-forest-country-club": {
   "name": "River Forest Country Club",
@@ -51804,8 +51819,10 @@
  "riverside-municipal-golf-course": {
   "name": "Riverside Municipal Golf Course",
   "state": "ok",
-  "reason": "some holes missing",
-  "detail": "holes without a line: 10",
+  "map": true,
+  "strays": [
+   10
+  ],
   "checked": "2026-12-22"
  },
  "riverside-of-fresno-golf-course": {
@@ -59068,8 +59085,10 @@
  "stone-canyon-club": {
   "name": "Stone Canyon Club",
   "state": "az",
-  "reason": "some holes missing",
-  "detail": "holes without a line: 1",
+  "map": true,
+  "strays": [
+   1
+  ],
   "checked": "2026-12-22"
  },
  "stone-canyon-golf-club": {
@@ -64936,8 +64955,11 @@
  "three-peaks-the-raven-golf-club-course": {
   "name": "Three Peaks (The Raven Golf Club Course)",
   "state": "co",
-  "reason": "some holes missing",
-  "detail": "holes without a line: 12, 13",
+  "map": true,
+  "strays": [
+   12,
+   13
+  ],
   "checked": "2026-12-22"
  },
  "three-ridges-golf-course": {
@@ -65570,9 +65592,12 @@
  "topstone-golf-course": {
   "name": "Topstone Golf Course",
   "state": "ct",
-  "reason": "some holes missing",
-  "detail": "holes without a line: 3, 4",
-  "checked": "2026-12-03"
+  "map": true,
+  "strays": [
+   3,
+   4
+  ],
+  "checked": "2026-12-22"
  },
  "torch": {
   "name": "Torch",
