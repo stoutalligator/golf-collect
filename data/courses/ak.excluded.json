@@ -1,0 +1,132 @@
+{
+  "generated": "2026-12-22",
+  "state": "AK",
+  "excluded": [
+    {
+      "ogapiId": "87918acf-d902-4142-bf6d-ac12c86cb93e",
+      "name": "Cold Bay Golf Course",
+      "city": "Cold Bay",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "5d8130ad-ba3d-46df-90de-1c0a7d8b03ce",
+      "name": "Cottonwood Country Club",
+      "city": "Nikiski",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "e51e5806-9462-4b6e-bd94-717274ca0ebd",
+      "name": "Valley Of The Eagles Golf Links",
+      "city": "Haines",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "b98c2666-3cc2-4e39-888f-a1d40802b217",
+      "name": "Weeping Trout Sports Resort",
+      "city": "Haines",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "dec20128-2da9-43c7-b41c-56ef9355a468",
+      "name": "Palmer Municipal Golf Course",
+      "city": "Palmer",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "6d88419a-cace-4682-aff1-8baef46160bd",
+      "name": "Eagleglen Golf Course Elmendorf Air Force Base",
+      "city": "Anchorage",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "6459d9d2-800f-427e-9d9e-20152f168f19",
+      "name": "Bird Homestead Golf Course",
+      "city": "Soldotna",
+      "holes": 18,
+      "reason": "hole data has 7 holes"
+    },
+    {
+      "ogapiId": "7252d6a3-8122-4dd2-9b0c-4e1183f38fec",
+      "name": "Russian Jack Springs Golf Course",
+      "city": "Anchorage",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "816dc9fe-0edb-4a07-b5aa-d6d24fa09df6",
+      "name": "Sleepy Hollow Golf Course",
+      "city": "Wasilla",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "344966cd-d53d-439e-bc20-a774023955e6",
+      "name": "Fireweed Meadows Golf Course",
+      "city": "Anchor Point",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "f6f1a93b-00ca-4928-afe9-c9a25dc085bf",
+      "name": "Muskeg Meadows Golf Course",
+      "city": "Wrangell",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "57d48faf-93e4-4119-8f1d-fa9ce04b9d82",
+      "name": "Sea Mountain Golf Course",
+      "city": "Sitka",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "0040dd79-0fa3-4492-be1a-dd779ca02d6e",
+      "name": "North Star Golf Course",
+      "city": "Steele Creek",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "6031ae1f-81e5-45ec-9b96-4b90767b667c",
+      "name": "Bear Valley Golf Course",
+      "city": "Kodiak",
+      "holes": 9,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "80c5536a-2c39-4cca-80c3-8a36ff5339dc",
+      "name": "Chena Bend Golf Course",
+      "city": "Fairbanks",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "dbb2b58e-e26c-4a22-af3b-31e12efcd2d7",
+      "name": "Moose Run Golf Course",
+      "city": "Anchorage",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "1b408a5e-b696-4235-b4db-91ac8d22a011",
+      "name": "Moose Run Golf Course Creek Course",
+      "city": "Anchorage",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "f11473ff-092a-403f-9c61-6af4856ed49b",
+      "name": "Moose Run Golf Course Hill Course",
+      "city": "Anchorage",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    }
+  ]
+}

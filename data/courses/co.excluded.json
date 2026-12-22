@@ -1,0 +1,605 @@
+{
+  "generated": "2026-12-22",
+  "state": "CO",
+  "excluded": [
+    {
+      "ogapiId": "9a3ad58c-bb22-4fbd-906e-ce27f76573c3",
+      "name": "Meeker Golf Course",
+      "city": "Meeker",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "name": "Cherry Hills Country Club",
+      "city": "Cherry Hills Village",
+      "holes": 18,
+      "reason": "duplicate of cherry-hills-country-club-eighteen-hole-course (same card and 0.23 mi apart, \"Cherry Hills Country Club\" ≈ \"Cherry Hills Country Club (Eighteen Hole Course)\")"
+    },
+    {
+      "name": "Highlands Ranch Golf Club",
+      "city": "Highlands Ranch",
+      "holes": 18,
+      "reason": "duplicate of highlands-ranch-university-of-denver-golf-club-course (same card and 0.35 mi apart, \"Highlands Ranch Golf Club\" ≈ \"Highlands Ranch (University Of Denver Golf Club Course)\")"
+    },
+    {
+      "name": "Keystone (The River Course)",
+      "city": "Keystone",
+      "holes": 18,
+      "reason": "duplicate of keystone-river-course (same card and 0.35 mi apart, \"Keystone River Course\" ≈ \"Keystone (The River Course)\")"
+    },
+    {
+      "ogapiId": "039a3f8e-a98f-4fdb-a70a-a2146e0aedc9",
+      "name": "Colorado Journey Mini Golf",
+      "city": "Englewood",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "9431c05e-2633-4fd2-8eca-df4df4f5e7ea",
+      "name": "Flagler Golf Club",
+      "city": "Flagler",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "f22ccf7d-0a86-4227-a807-16f9e3588f82",
+      "name": "Golf Zone Parker",
+      "city": "Parker",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "72e760f3-f5f3-496f-9c57-1902b7a0b7e3",
+      "name": "Hunters Run Golf Course",
+      "city": "Ignacio",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "d4608fb6-f63e-4326-bf6f-106d893cf918",
+      "name": "Plainsman Golf Club",
+      "city": "Kirk",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "fd1d5e7a-a760-4edd-a4f8-488b16f15b95",
+      "name": "Putter's Pride Mini Golf",
+      "city": "Lakewood",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "30ff382e-70b4-4dac-a018-b39ed1826500",
+      "name": "Quint Valley Golf Club",
+      "city": "Byers",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "d6354ec0-7cc2-4a37-8c79-b0be49af03cd",
+      "name": "South Forty Golf Course Driving Range",
+      "city": "Cortez",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "8b7ba608-c4db-4ea1-9e2b-53dc7595e6b6",
+      "name": "Springfield Golf Course",
+      "city": "Springfield",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "d22bea55-5e0c-4b88-b341-bff5fce04706",
+      "name": "Brightwater Club",
+      "city": "Edwards",
+      "holes": 18,
+      "reason": "hole data has 1 holes"
+    },
+    {
+      "ogapiId": "18148f9a-1228-4e24-8208-c305ec839075",
+      "name": "Sitzmark Lodge",
+      "city": "Vail",
+      "holes": 18,
+      "reason": "hole data has 1 holes"
+    },
+    {
+      "ogapiId": "dc8762eb-15f0-4ec6-bd7d-b08d183fe5b7",
+      "name": "Haystack Mountain Golf Course",
+      "city": "Longmont",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "b318d6d5-6f20-41ad-a481-3388ea4f7afb",
+      "name": "Expo Park Disc Golf Course",
+      "city": "Aurora",
+      "holes": 18,
+      "reason": "hole data has 13 holes"
+    },
+    {
+      "ogapiId": "762aa9f7-3693-4762-beda-1becc62d95fa",
+      "name": "Lincoln Park Golf Course",
+      "city": "Grand Junction",
+      "holes": 18,
+      "reason": "hole data has 13 holes"
+    },
+    {
+      "ogapiId": "8900788f-491d-4a03-8560-bee9da819ac2",
+      "name": "World Golf & Sand Creek G.C.",
+      "city": "Colorado Springs",
+      "holes": 18,
+      "reason": "hole data has 13 holes"
+    },
+    {
+      "ogapiId": "751367c1-2031-4615-936d-8536e6eaeeed",
+      "name": "Broadmoor Cheyenne",
+      "city": "Colorado Springs",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "8e9c2f22-6fee-4a69-abb9-8139bba13f86",
+      "name": "Inverness Golf Course",
+      "city": "Englewood",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "d5a4a213-7d6e-4e60-912d-62b68ce3f9fe",
+      "name": "Rip Arnold At Cherry Hills Country Club",
+      "city": "Cherry Hills Village",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "f569ab4b-c115-4b86-a0d7-cc17cdf54590",
+      "name": "The Links At Cobble Creek",
+      "city": "Montrose",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "b7af904c-e1fb-4322-ba06-9c4e8db87c21",
+      "name": "Desert Hawk Golf Course",
+      "city": "Pueblo West",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "9d8d5aae-f097-4751-a256-bbb673bd6a5e",
+      "name": "Riverview Golf Course",
+      "city": "Sterling",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "22dd028c-4f55-4baa-b914-9e0adbd47a9f",
+      "name": "Shadow Hills Golf & Events Center",
+      "city": "Cañon City",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "89d2a9b1-1b11-4c8e-8d31-7e06fe18d452",
+      "name": "Bookcliff Country Club",
+      "city": "Grand Junction",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "9659c89d-4754-484d-a319-c3bf25ab2d1d",
+      "name": "Red Rocks Country Club",
+      "city": "Morrison",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "788da5b9-0013-4d07-8a2b-94515bc1e20e",
+      "name": "Ballyneal Golf Hunt Club The Mulligan Course",
+      "city": "Holyoke",
+      "holes": 18,
+      "reason": "hole data has 23 holes"
+    },
+    {
+      "ogapiId": "2fd38ec6-09eb-4a09-a623-138357983def",
+      "name": "Red Sky Ranch Golf Club- Greg Norman Course",
+      "city": "Wolcott",
+      "holes": 18,
+      "reason": "hole data has 29 holes"
+    },
+    {
+      "ogapiId": "aacc33b9-aebf-4715-a3c0-e8b7ff8cb08e",
+      "name": "Riverdale Knolls",
+      "city": "Brighton",
+      "holes": 18,
+      "reason": "hole data has 31 holes"
+    },
+    {
+      "ogapiId": "f7ae312e-a761-4f84-b388-a6d971ae3f2a",
+      "name": "Kissing Camels at Garden of the Gods Club",
+      "city": "Colorado Springs",
+      "holes": 18,
+      "reason": "hole data has 32 holes"
+    },
+    {
+      "ogapiId": "abbc65c5-55a6-4bb0-84c7-c50f8e1933e7",
+      "name": "The Broadmoor Golf Courses",
+      "city": "Colorado Springs",
+      "holes": 18,
+      "reason": "hole data has 46 holes"
+    },
+    {
+      "ogapiId": "a83f7d0c-5332-4b1e-bf03-a535fd6437c0",
+      "name": "Green Way Golf Course",
+      "city": "Broomfield",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "0ced9f19-2dd0-4cea-a5fc-db5d6f85e198",
+      "name": "Tamarack Golf Course",
+      "city": "Limon",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "af711184-2754-4b1f-aff9-fc5c68f6dfec",
+      "name": "Rocky Ford Golf Course",
+      "city": "Rocky Ford",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "77299331-5f81-4de1-9560-a395425a8255",
+      "name": "Walsenburg Golf Course",
+      "city": "Walsenburg",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "7c352233-315c-44ec-89b1-c04c172435c3",
+      "name": "Stratton Golf Club",
+      "city": "Stratton",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "eb0eef07-f436-49f5-9dd9-f4334c185477",
+      "name": "Bella Rosa Golf Course",
+      "city": "Longmont",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "98c7fdac-95a7-44ed-b46d-f46d367a89a5",
+      "name": "Twin Peaks Golf Course",
+      "city": "Longmont",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "2be42955-6029-415c-8658-50011bba853a",
+      "name": "Hollydot Golf Course",
+      "city": "Colorado City",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "88045812-6824-42fc-8c83-76c8f099442d",
+      "name": "Park Hill Golf Club",
+      "city": "Denver",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "d2c8ec24-2297-433b-ab11-4154f6948275",
+      "name": "Glenmoor Country Club",
+      "city": "Englewood",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "4fad4a10-7442-481d-8ce7-646e1e08b972",
+      "name": "Hiwan Golf Club",
+      "city": "Evergreen",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "4ccdad04-56d0-4460-bd81-fd442a4027b5",
+      "name": "J F Kennedy Golf Center Babe Lind Creek Course",
+      "city": null,
+      "holes": 18,
+      "reason": "missing town"
+    },
+    {
+      "ogapiId": "9c3c147d-8226-4668-a85b-b06087e0b7ee",
+      "name": "J F Kennedy Golf Center West Babe Lind Course",
+      "city": null,
+      "holes": 18,
+      "reason": "missing town"
+    },
+    {
+      "ogapiId": "9b7d0709-b006-431a-8f88-1c63e7be93df",
+      "name": "Maxwell 18 At Pinehurst Country Club",
+      "city": null,
+      "holes": 18,
+      "reason": "missing town"
+    },
+    {
+      "ogapiId": "5a61647e-0524-4d83-b883-2c393dc4b14c",
+      "name": "Pfluger 9 At Pinehurst Country Club",
+      "city": null,
+      "holes": 9,
+      "reason": "missing town"
+    },
+    {
+      "ogapiId": "36c45ab9-974a-46f9-b662-203fdcf4cef6",
+      "name": "Collegiate Peaks Golf Course",
+      "city": "Buena Vista",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "57376846-08b2-43a7-8a63-d4082d3aa1c3",
+      "name": "Cottonwood Links",
+      "city": "Fowler",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "37dea466-f5b4-4864-9ed0-948fb52d3476",
+      "name": "Eads Golf Course",
+      "city": "Eads",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "ec147fb1-6938-4e66-8fb0-1f396bee9a97",
+      "name": "Glenwood Springs Golf Club",
+      "city": "Glenwood Springs",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "f5700022-6a95-48fe-a2e9-cb56582b9711",
+      "name": "Greg Mastriona Golf Courses At Hyland Hills Blue Course",
+      "city": "Westminster",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "8213f80d-c41b-469b-97f0-458b9c37815d",
+      "name": "Holyoke Golf Club",
+      "city": "Holyoke",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "698f4861-060d-46ac-aea7-193b22cc7586",
+      "name": "La Junta Golf Course",
+      "city": "La Junta",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "634769b9-5d33-429a-ae9f-d595f0278b26",
+      "name": "Las Animas Golf Course",
+      "city": "Las Animas",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "0e60d7ba-5c5c-4dac-abeb-0947b5864ea2",
+      "name": "Mossland Memorial Golf Course",
+      "city": "Flagler",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "67a6a5e3-f4d5-45c7-bff7-c166c80f0774",
+      "name": "Mount Massive Golf Course",
+      "city": "Leadville",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "538cc823-ad43-499c-91f0-4f8911679893",
+      "name": "Regulation Nine At Cherokee Ridge Golf Course",
+      "city": "Colorado Springs",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "2eba88c5-727b-4bbd-a198-9a206fd27e27",
+      "name": "Smoky River Golf Course",
+      "city": "CO 80810",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "dd3d480c-2b1d-4cca-acc5-ebd79c4c55b2",
+      "name": "Spreading Antlers Golf Course",
+      "city": "Lamar",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "60fd9c1b-e0f3-4637-93ed-24c72b92cf14",
+      "name": "The Course At Petteys Park",
+      "city": "Brush",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "6adbb84e-5f90-4b01-a428-233b5168de93",
+      "name": "Trinidad Golf Course",
+      "city": "Trinidad",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "2651612a-a3f6-461e-a765-146c3582d389",
+      "name": "F H Golf Course",
+      "city": "Westminster",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "b0223713-510b-4f6e-b127-f4dd4911057b",
+      "name": "Silver Spruce Golf Course",
+      "city": "Colorado Springs",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "77575158-c647-49ea-90f4-83434c47b736",
+      "name": "Blue At Eisenhower Golf Course",
+      "city": "Air Force Academy",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "72f443c4-7865-409f-a702-88b48606f791",
+      "name": "Silver At Eisenhower Golf Course",
+      "city": "Air Force Academy",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "b9bf3bdb-0af0-4390-9fac-04ffb34188fa",
+      "name": "Cheyenne Shadows Golf Course",
+      "city": "Fort Carson",
+      "holes": 18,
+      "reason": "unknown access type \"Military/Public\""
+    },
+    {
+      "ogapiId": "952812e4-5ca7-4c27-9ebb-2ce788231c35",
+      "name": "Saddle Rock Golf Course",
+      "city": "Aurora",
+      "holes": 18,
+      "reason": "unknown access type \"Municipal/Public\""
+    },
+    {
+      "ogapiId": "2871f103-7a4c-4278-a7a6-6df0e41881b9",
+      "name": "Springhill Golf Course",
+      "city": "Aurora",
+      "holes": 18,
+      "reason": "unknown access type \"Municipal/Public\""
+    },
+    {
+      "ogapiId": "06660cc7-4f1d-49ab-a32b-e5d6e3ccc0c8",
+      "name": "Ballyneal Golf Hunt Club",
+      "city": "Holyoke",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "c8daaf5a-a33b-49c9-853e-e57e999f8be8",
+      "name": "Frost Creek",
+      "city": "Eagle",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "d12e5e20-38cd-4ef8-bd02-5533a2fccd25",
+      "name": "Garden Of The Gods Club North Course",
+      "city": "Colorado Springs",
+      "holes": 9,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "64d61cd0-12e0-448f-bce9-79b6dc6950cf",
+      "name": "Garden Of The Gods Club South Course",
+      "city": "Colorado Springs",
+      "holes": 9,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "5fe355c9-159d-424c-a149-a02f7677f0c6",
+      "name": "Garden Of The Gods Club West Course",
+      "city": "Colorado Springs",
+      "holes": 9,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "a88cf7b8-8f6e-45ab-a83a-273062efbff8",
+      "name": "Summit At Cordillera Summit Course",
+      "city": "Edwards",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "9c7154cf-fd96-45d8-8ce0-b1b22c9051f8",
+      "name": "The Club At Flying Horse",
+      "city": "Colorado Springs",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "39c46a3c-4666-49e3-916f-21a58f5727a2",
+      "name": "The Club At Flying Horse North Course",
+      "city": "Colorado Springs",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "9bbebc08-0ecd-4d2a-a07f-ff44eaed7793",
+      "name": "The Country Club Of Colorado At Cheyenne Mountain Resort",
+      "city": "Colorado Springs",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "f065ace0-d0ba-41a8-990f-6a91ce70cb71",
+      "name": "The Ranch Country Club",
+      "city": "Westminster",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "3359c0fb-f67f-4797-9087-e86c33a365a9",
+      "name": "Valley Country Club",
+      "city": "Aurora",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "347406b3-d597-49a9-b1e1-50c4c0b4df08",
+      "name": "East At Broadmoor Golf Club",
+      "city": "Colorado Springs",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Private\""
+    },
+    {
+      "ogapiId": "ecc8cfdf-daca-4721-bfc1-83e474b2416e",
+      "name": "West At Broadmoor Golf Club",
+      "city": "Colorado Springs",
+      "holes": 18,
+      "reason": "unknown access type \"Resort/Private\""
+    },
+    {
+      "ogapiId": "d66186d9-f5b2-41f0-a12e-ce8bf6be6a96",
+      "name": "Short At Cordillera Golf Course",
+      "city": "Edwards",
+      "holes": 9,
+      "reason": "unknown access type \"Resort/Public\""
+    },
+    {
+      "ogapiId": "fc05b140-ceaf-4825-9420-9d96a2aef86b",
+      "name": "Mountain At Cordillera Golf Course",
+      "city": "Edwards",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "ogapiId": "292ab069-af75-439d-a3e8-bd1311defeb6",
+      "name": "Rifle Creek Golf Course",
+      "city": "Rifle",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    }
+  ]
+}

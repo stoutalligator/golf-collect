@@ -1,0 +1,2197 @@
+{
+  "_attribution": "© OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI — https://opengolfapi.org/attribution",
+  "generated": "2026-12-22",
+  "state": "AK",
+  "courses": [
+    {
+      "id": "anchorage-golf-course",
+      "name": "Anchorage Golf Course",
+      "city": "Anchorage",
+      "state": "AK",
+      "region": "alaska",
+      "access": "public",
+      "location": {
+        "lat": 61.1267299495,
+        "lng": -149.8155389022
+      },
+      "website": "http://www.anchoragegolfcourse.com",
+      "architect": "Bill Newcomb",
+      "yearOpened": 1987,
+      "description": "Public 18-hole course in Anchorage, par 72, playing up to 6,601 yards, designed by Bill Newcomb, dating to 1987.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 4
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 14,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 17,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 7
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 72,
+          "totalYards": 6601,
+          "yardages": [
+            347,
+            348,
+            177,
+            460,
+            334,
+            484,
+            388,
+            149,
+            493,
+            412,
+            389,
+            380,
+            217,
+            586,
+            331,
+            184,
+            535,
+            387
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.6,
+              "slope": 134
+            },
+            "women": {
+              "rating": 78.9,
+              "slope": 139
+            }
+          }
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6267,
+          "yardages": [
+            340,
+            338,
+            166,
+            432,
+            325,
+            468,
+            371,
+            140,
+            478,
+            376,
+            367,
+            358,
+            197,
+            531,
+            322,
+            170,
+            518,
+            370
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71,
+              "slope": 131
+            },
+            "women": {
+              "rating": 77,
+              "slope": 135
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6002,
+          "yardages": [
+            333,
+            325,
+            156,
+            415,
+            302,
+            458,
+            361,
+            129,
+            467,
+            346,
+            349,
+            335,
+            173,
+            514,
+            316,
+            157,
+            506,
+            360
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.4,
+              "slope": 128
+            },
+            "women": {
+              "rating": 75.4,
+              "slope": 134
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 5466,
+          "yardages": [
+            308,
+            296,
+            131,
+            390,
+            278,
+            431,
+            338,
+            114,
+            424,
+            313,
+            331,
+            317,
+            160,
+            457,
+            280,
+            136,
+            421,
+            341
+          ],
+          "ratings": {
+            "men": {
+              "rating": 67.5,
+              "slope": 116
+            },
+            "women": {
+              "rating": 72.1,
+              "slope": 127
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 4773,
+          "yardages": [
+            294,
+            257,
+            124,
+            305,
+            241,
+            391,
+            270,
+            102,
+            378,
+            251,
+            270,
+            281,
+            144,
+            402,
+            254,
+            126,
+            395,
+            288
+          ],
+          "ratings": {
+            "men": {
+              "rating": 63.8,
+              "slope": 108
+            },
+            "women": {
+              "rating": 68,
+              "slope": 117
+            }
+          }
+        },
+        {
+          "id": "green",
+          "name": "Green",
+          "par": 55,
+          "totalYards": 2580,
+          "yardages": null,
+          "ratings": {
+            "men": {
+              "rating": 56.6,
+              "slope": 88
+            },
+            "women": {
+              "rating": 58.4,
+              "slope": 92
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/adcbe48b-9c2f-474a-b17d-7b0c628d0410",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "birch-ridge-golf-course",
+      "name": "Birch Ridge Golf Course",
+      "city": "Soldotna",
+      "state": "AK",
+      "region": "alaska",
+      "access": "public",
+      "location": {
+        "lat": 60.4983653644,
+        "lng": -151.0047904775
+      },
+      "website": "http://www.birchridgegolf.com",
+      "architect": "Tom Smith",
+      "yearOpened": 1972,
+      "description": "Public 9-hole course in Soldotna, par 36, playing up to 2,405 yards (play it twice for 18), designed by Tom Smith, dating to 1972.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 4,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 14
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 12
+        }
+      ],
+      "tees": [
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 36,
+          "totalYards": 2405,
+          "yardages": [
+            295,
+            340,
+            400,
+            430,
+            180,
+            140,
+            270,
+            135,
+            215
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/ff655940-c58e-462f-bef7-97312fd95176",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: tee par 35 doesn't match the card (par 36); tee left out.",
+          "White: tee par 35 doesn't match the card (par 36); tee left out.",
+          "Green: tee par 35 doesn't match the card (par 36); tee left out.",
+          "Gold: tee par 35 doesn't match the card (par 36); tee left out.",
+          "Pink: tee par 35 doesn't match the card (par 36); tee left out.",
+          "Red: listed as par 35; scored against the card (par 36).",
+          "Red: listed as 2400 yards; total taken from the hole yardages (2405).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "black-diamond-golf-course",
+      "name": "Black Diamond Golf Course",
+      "city": "Healy",
+      "state": "AK",
+      "region": "alaska",
+      "access": "public",
+      "location": {
+        "lat": 63.8485382332,
+        "lng": -149.0403125767
+      },
+      "website": "http://www.blackdiamondtourco.com",
+      "yearOpened": 1995,
+      "description": "Public 9-hole course in Healy, par 36, playing up to 3,318 yards (play it twice for 18), dating to 1995.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 13
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 11
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 36,
+          "totalYards": 3318,
+          "yardages": [
+            523,
+            342,
+            424,
+            363,
+            156,
+            313,
+            650,
+            192,
+            355
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/a2087e32-3904-4042-9740-660d2f0bf67e",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: listed as par 34; scored against the card (par 36).",
+          "Blue: listed as 2732 yards; total taken from the hole yardages (3318).",
+          "White: tee par 34 doesn't match the card (par 36); tee left out.",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "fairbanks-golf-country-club",
+      "name": "Fairbanks Golf Country Club",
+      "city": "Fairbanks",
+      "state": "AK",
+      "region": "alaska",
+      "access": "semi-private",
+      "location": {
+        "lat": 64.8770193928,
+        "lng": -147.8176974749
+      },
+      "website": "http://www.fairbanksgolfcourse.com",
+      "yearOpened": 1946,
+      "description": "Semi-private 9-hole course in Fairbanks, par 36, playing up to 3,132 yards (play it twice for 18), dating to 1946.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 13
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 36,
+          "totalYards": 3132,
+          "yardages": [
+            523,
+            152,
+            505,
+            350,
+            360,
+            182,
+            496,
+            392,
+            172
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 36,
+          "totalYards": 2583,
+          "yardages": [
+            405,
+            114,
+            423,
+            293,
+            290,
+            172,
+            425,
+            325,
+            136
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/1421a673-a43a-4c72-b505-9e17656e0c0e",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Source lists 10 hole entries; only the first 9 have data and were used.",
+          "Red: listed as 2593 yards; total taken from the hole yardages (2583).",
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "fishhook-golf-course",
+      "name": "Fishhook Golf Course",
+      "city": "Palmer",
+      "state": "AK",
+      "region": "alaska",
+      "access": "public",
+      "location": {
+        "lat": 61.6269996708,
+        "lng": -149.1254436086
+      },
+      "website": "http://facebook.com/fishhookgolfcourse",
+      "yearOpened": 1997,
+      "description": "Public 9-hole course in Palmer, par 36, playing up to 3,649 yards (play it twice for 18), dating to 1997.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 5,
+          "handicap": 18
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 16
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 10
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 14
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 36,
+          "totalYards": 3649,
+          "yardages": [
+            509,
+            367,
+            150,
+            410,
+            431,
+            606,
+            504,
+            235,
+            437
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 36,
+          "totalYards": 3393,
+          "yardages": [
+            505,
+            356,
+            126,
+            393,
+            411,
+            565,
+            421,
+            211,
+            405
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 36,
+          "totalYards": 2659,
+          "yardages": [
+            449,
+            306,
+            97,
+            321,
+            288,
+            395,
+            329,
+            191,
+            283
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/43f0e932-c0ae-4682-9de6-d9f235e396d6",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "fox-hollow-golf-course-anchorage",
+      "name": "Fox Hollow Golf Course",
+      "city": "Anchorage",
+      "state": "AK",
+      "region": "alaska",
+      "access": "public",
+      "location": {
+        "lat": 61.1137085692,
+        "lng": -149.8527514021
+      },
+      "website": "http://foxhollowak.com",
+      "yearOpened": 1996,
+      "description": "Public 9-hole course in Anchorage, par 27, playing up to 1,288 yards (play it twice for 18), dating to 1996.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 17
+        }
+      ],
+      "tees": [
+        {
+          "id": "black",
+          "name": "Black",
+          "par": 27,
+          "totalYards": 1288,
+          "yardages": [
+            125,
+            143,
+            185,
+            158,
+            104,
+            154,
+            151,
+            143,
+            125
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 27,
+          "totalYards": 1237,
+          "yardages": [
+            121,
+            135,
+            178,
+            151,
+            99,
+            149,
+            145,
+            138,
+            121
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 27,
+          "totalYards": 1142,
+          "yardages": [
+            115,
+            110,
+            169,
+            140,
+            94,
+            124,
+            141,
+            133,
+            116
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/266769eb-8f97-4f87-be9f-f4b9a94f4a30",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "homer-golf-course-kachemak-city",
+      "name": "Homer Golf Course",
+      "city": "Kachemak City",
+      "state": "AK",
+      "region": "alaska",
+      "access": "public",
+      "location": {
+        "lat": 59.6944542128,
+        "lng": -151.3722175066
+      },
+      "website": "http://www.homergolf.com",
+      "architect": "Dave Schoar",
+      "yearOpened": 1982,
+      "description": "Public 9-hole course in Kachemak City, par 27, playing up to 994 yards (play it twice for 18), designed by Dave Schoar, dating to 1982.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 4
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 6
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 1
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 2
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 8
+        }
+      ],
+      "tees": [
+        {
+          "id": "mens",
+          "name": "Mens",
+          "par": 27,
+          "totalYards": 994,
+          "yardages": [
+            124,
+            112,
+            111,
+            115,
+            130,
+            59,
+            121,
+            100,
+            122
+          ],
+          "ratings": {}
+        },
+        {
+          "id": "ladies",
+          "name": "Ladies",
+          "par": 27,
+          "totalYards": 994,
+          "yardages": [
+            124,
+            112,
+            111,
+            115,
+            130,
+            59,
+            121,
+            100,
+            122
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/648c6cce-f85c-4c3a-a287-acff0ba3eb1f",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "kenai-golf-course",
+      "name": "Kenai Golf Course",
+      "city": "Kenai",
+      "state": "AK",
+      "region": "alaska",
+      "access": "public",
+      "location": {
+        "lat": 60.5596357839,
+        "lng": -151.1849184285
+      },
+      "website": "http://www.kenaigolfcourse.com",
+      "yearOpened": 1986,
+      "description": "Public 18-hole course in Kenai, par 72, playing up to 6,553 yards, dating to 1986.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 3,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 10
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 10,
+          "par": 3,
+          "handicap": 17
+        },
+        {
+          "number": 11,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 13
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 14,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 16,
+          "par": 5,
+          "handicap": 9
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 11
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6553,
+          "yardages": [
+            371,
+            551,
+            307,
+            329,
+            192,
+            400,
+            366,
+            466,
+            208,
+            136,
+            534,
+            437,
+            404,
+            154,
+            382,
+            504,
+            469,
+            343
+          ],
+          "ratings": {
+            "men": {
+              "rating": 71.8,
+              "slope": 130
+            },
+            "women": {
+              "rating": 77.6,
+              "slope": 132
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6290,
+          "yardages": [
+            352,
+            543,
+            291,
+            316,
+            184,
+            384,
+            358,
+            454,
+            204,
+            126,
+            521,
+            425,
+            397,
+            134,
+            357,
+            487,
+            424,
+            333
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.8,
+              "slope": 126
+            },
+            "women": {
+              "rating": 76.4,
+              "slope": 132
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 5388,
+          "yardages": [
+            324,
+            411,
+            254,
+            303,
+            176,
+            371,
+            350,
+            351,
+            189,
+            116,
+            405,
+            389,
+            242,
+            119,
+            345,
+            387,
+            366,
+            290
+          ],
+          "ratings": {
+            "women": {
+              "rating": 70.2,
+              "slope": 119
+            },
+            "men": {
+              "rating": 65.6,
+              "slope": 115
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 4528,
+          "yardages": [
+            267,
+            379,
+            206,
+            217,
+            144,
+            295,
+            223,
+            344,
+            165,
+            107,
+            392,
+            337,
+            202,
+            110,
+            250,
+            387,
+            213,
+            290
+          ],
+          "ratings": {
+            "women": {
+              "rating": 66.1,
+              "slope": 113
+            },
+            "men": {
+              "rating": 62.9,
+              "slope": 106
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/920191a5-9231-401c-81f8-b5edd3f1cc7a",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "mendenhall-golf-course",
+      "name": "Mendenhall Golf Course",
+      "city": "Juneau",
+      "state": "AK",
+      "region": "alaska",
+      "access": "public",
+      "location": {
+        "lat": 58.3616146681,
+        "lng": -134.6103182183
+      },
+      "website": "http://facebook.com/mendenhallgolfcourse",
+      "architect": "Tom File",
+      "yearOpened": 1986,
+      "description": "Public 9-hole course in Juneau, par 27, playing up to 1,400 yards (play it twice for 18), designed by Tom File, dating to 1986.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 3,
+          "handicap": 9
+        },
+        {
+          "number": 2,
+          "par": 3,
+          "handicap": 8
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 5
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 6
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 4
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 3
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 2
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 1
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 27,
+          "totalYards": 1400,
+          "yardages": null,
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/c94b1fae-3c3d-4982-9a94-fb645307f2a9",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "midnight-sun-golf-course",
+      "name": "Midnight Sun Golf Course",
+      "city": "Steele Creek",
+      "state": "AK",
+      "region": "alaska",
+      "access": "public",
+      "location": {
+        "lat": 64.8961381238,
+        "lng": -147.6186355873
+      },
+      "website": "http://midnightsungolfak.com",
+      "architect": "Jack Stallings/H.Roger Evans",
+      "yearOpened": 1993,
+      "description": "Public 18-hole course in Steele Creek, par 72, playing up to 6,346 yards, designed by Jack Stallings/H.Roger Evans, dating to 1993.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 2,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 6,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 7
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 11
+        },
+        {
+          "number": 10,
+          "par": 3,
+          "handicap": 12
+        },
+        {
+          "number": 11,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 16
+        },
+        {
+          "number": 16,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 17,
+          "par": 3,
+          "handicap": 10
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 4
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 6346,
+          "yardages": [
+            397,
+            542,
+            152,
+            403,
+            375,
+            173,
+            515,
+            389,
+            316,
+            145,
+            383,
+            314,
+            442,
+            351,
+            296,
+            620,
+            169,
+            364
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.4,
+              "slope": 113
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 5887,
+          "yardages": [
+            384,
+            514,
+            139,
+            364,
+            340,
+            150,
+            472,
+            372,
+            275,
+            135,
+            373,
+            280,
+            435,
+            311,
+            258,
+            577,
+            159,
+            349
+          ],
+          "ratings": {
+            "women": {
+              "rating": 73,
+              "slope": 113
+            },
+            "men": {
+              "rating": 68,
+              "slope": 113
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5062,
+          "yardages": [
+            336,
+            439,
+            121,
+            314,
+            311,
+            118,
+            375,
+            315,
+            239,
+            119,
+            295,
+            239,
+            408,
+            272,
+            222,
+            484,
+            130,
+            325
+          ],
+          "ratings": {
+            "women": {
+              "rating": 68.3,
+              "slope": 113
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/679611e3-5dad-401b-811e-db9a0965b962",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: listed as 6337 yards; total taken from the hole yardages (6346).",
+          "White: listed as 5820 yards; total taken from the hole yardages (5887).",
+          "Red: listed as 5000 yards; total taken from the hole yardages (5062).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "mount-fairweather-golf-course",
+      "name": "Mount Fairweather Golf Course",
+      "city": "Gustavus",
+      "state": "AK",
+      "region": "alaska",
+      "access": "public",
+      "location": {
+        "lat": 58.4004917507,
+        "lng": -135.7218935798
+      },
+      "yearOpened": 1998,
+      "description": "Public 9-hole course in Gustavus, par 36, playing up to 2,780 yards (play it twice for 18), dating to 1998.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 3
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 2
+        },
+        {
+          "number": 4,
+          "par": 3,
+          "handicap": 4
+        },
+        {
+          "number": 5,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 7,
+          "par": 3,
+          "handicap": 7
+        },
+        {
+          "number": 8,
+          "par": 4,
+          "handicap": 8
+        },
+        {
+          "number": 9,
+          "par": 5,
+          "handicap": 1
+        }
+      ],
+      "tees": [
+        {
+          "id": "white",
+          "name": "White",
+          "par": 36,
+          "totalYards": 2780,
+          "yardages": [
+            330,
+            270,
+            450,
+            140,
+            295,
+            320,
+            165,
+            350,
+            460
+          ],
+          "ratings": {}
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/df71d1d0-9162-4838-8499-a4abc535335b",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "No course rating or slope published for any tee.",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "palmer-golf-course",
+      "name": "Palmer Golf Course",
+      "city": "Palmer",
+      "state": "AK",
+      "region": "alaska",
+      "access": "public",
+      "location": {
+        "lat": 61.5846762822,
+        "lng": -149.0844908656
+      },
+      "website": "http://www.palmergolfcourse.com",
+      "architect": "William Overdorf",
+      "yearOpened": 1990,
+      "description": "Public 18-hole course in Palmer, par 72, playing up to 7,125 yards, designed by William Overdorf, dating to 1990.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 15
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 3,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 6,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 7,
+          "par": 4,
+          "handicap": 1
+        },
+        {
+          "number": 8,
+          "par": 5,
+          "handicap": 5
+        },
+        {
+          "number": 9,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 10,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 11,
+          "par": 5,
+          "handicap": 6
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 18
+        },
+        {
+          "number": 13,
+          "par": 3,
+          "handicap": 16
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 15,
+          "par": 3,
+          "handicap": 8
+        },
+        {
+          "number": 16,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 17,
+          "par": 4,
+          "handicap": 2
+        },
+        {
+          "number": 18,
+          "par": 5,
+          "handicap": 10
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 72,
+          "totalYards": 7125,
+          "yardages": [
+            380,
+            395,
+            600,
+            420,
+            230,
+            350,
+            460,
+            545,
+            180,
+            385,
+            560,
+            380,
+            185,
+            390,
+            220,
+            440,
+            470,
+            535
+          ],
+          "ratings": {
+            "men": {
+              "rating": 72.5,
+              "slope": 126
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 72,
+          "totalYards": 6585,
+          "yardages": [
+            350,
+            370,
+            570,
+            390,
+            200,
+            320,
+            430,
+            515,
+            150,
+            355,
+            530,
+            340,
+            160,
+            360,
+            190,
+            410,
+            440,
+            505
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.3,
+              "slope": 116
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "par": 72,
+          "totalYards": 6265,
+          "yardages": [
+            330,
+            355,
+            550,
+            375,
+            185,
+            305,
+            410,
+            490,
+            130,
+            345,
+            510,
+            315,
+            150,
+            340,
+            175,
+            385,
+            425,
+            490
+          ],
+          "ratings": {
+            "men": {
+              "rating": 69.7,
+              "slope": 108
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5753,
+          "yardages": [
+            320,
+            340,
+            480,
+            350,
+            160,
+            290,
+            370,
+            458,
+            115,
+            325,
+            490,
+            310,
+            125,
+            330,
+            150,
+            330,
+            350,
+            460
+          ],
+          "ratings": {
+            "women": {
+              "rating": 72.4,
+              "slope": 121
+            }
+          }
+        },
+        {
+          "id": "green",
+          "name": "Green",
+          "par": 72,
+          "totalYards": 4701,
+          "yardages": [
+            238,
+            313,
+            379,
+            245,
+            145,
+            212,
+            325,
+            361,
+            115,
+            262,
+            398,
+            235,
+            125,
+            280,
+            140,
+            280,
+            283,
+            365
+          ],
+          "ratings": {
+            "women": {
+              "rating": 66.7,
+              "slope": 109
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/323e0ead-7eb9-411e-9189-770676d773f2",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    },
+    {
+      "id": "settlers-bay",
+      "name": "Settlers Bay",
+      "city": "Wasilla",
+      "state": "AK",
+      "region": "alaska",
+      "access": "public",
+      "location": {
+        "lat": 61.5050310745,
+        "lng": -149.6139001349
+      },
+      "website": "http://www.settlersbay.com",
+      "architect": "Ted Locke",
+      "yearOpened": 1975,
+      "description": "Public 18-hole course in Wasilla, par 71, playing up to 5,972 yards, designed by Ted Locke, dating to 1975.",
+      "holes": [
+        {
+          "number": 1,
+          "par": 4,
+          "handicap": 9
+        },
+        {
+          "number": 2,
+          "par": 4,
+          "handicap": 7
+        },
+        {
+          "number": 3,
+          "par": 3,
+          "handicap": 15
+        },
+        {
+          "number": 4,
+          "par": 4,
+          "handicap": 17
+        },
+        {
+          "number": 5,
+          "par": 3,
+          "handicap": 13
+        },
+        {
+          "number": 6,
+          "par": 5,
+          "handicap": 3
+        },
+        {
+          "number": 7,
+          "par": 5,
+          "handicap": 1
+        },
+        {
+          "number": 8,
+          "par": 3,
+          "handicap": 11
+        },
+        {
+          "number": 9,
+          "par": 4,
+          "handicap": 5
+        },
+        {
+          "number": 10,
+          "par": 5,
+          "handicap": 8
+        },
+        {
+          "number": 11,
+          "par": 3,
+          "handicap": 10
+        },
+        {
+          "number": 12,
+          "par": 4,
+          "handicap": 6
+        },
+        {
+          "number": 13,
+          "par": 4,
+          "handicap": 4
+        },
+        {
+          "number": 14,
+          "par": 4,
+          "handicap": 12
+        },
+        {
+          "number": 15,
+          "par": 4,
+          "handicap": 14
+        },
+        {
+          "number": 16,
+          "par": 3,
+          "handicap": 18
+        },
+        {
+          "number": 17,
+          "par": 5,
+          "handicap": 16
+        },
+        {
+          "number": 18,
+          "par": 4,
+          "handicap": 2
+        }
+      ],
+      "tees": [
+        {
+          "id": "blue",
+          "name": "Blue",
+          "par": 71,
+          "totalYards": 5972,
+          "yardages": [
+            421,
+            392,
+            128,
+            280,
+            172,
+            514,
+            561,
+            170,
+            363,
+            490,
+            159,
+            315,
+            396,
+            280,
+            312,
+            148,
+            449,
+            422
+          ],
+          "ratings": {
+            "men": {
+              "rating": 70.3,
+              "slope": 127
+            }
+          }
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "par": 71,
+          "totalYards": 5511,
+          "yardages": [
+            359,
+            354,
+            115,
+            270,
+            140,
+            479,
+            523,
+            133,
+            324,
+            469,
+            129,
+            296,
+            382,
+            273,
+            296,
+            125,
+            434,
+            410
+          ],
+          "ratings": {
+            "men": {
+              "rating": 68.5,
+              "slope": 123
+            }
+          }
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "par": 72,
+          "totalYards": 5110,
+          "yardages": null,
+          "ratings": {
+            "women": {
+              "rating": 69.7,
+              "slope": 122
+            }
+          }
+        }
+      ],
+      "verification": {
+        "status": "single-source",
+        "sources": [
+          {
+            "name": "OpenGolfAPI",
+            "url": "https://api.opengolfapi.org/api/v1/courses/1464123a-7be2-4e72-9d74-5a0e14f4bd84",
+            "checked": "2026-12-22",
+            "license": "ODbL-1.0 — © OpenStreetMap contributors via OpenGolfAPI"
+          }
+        ],
+        "notes": [
+          "Blue: listed as 6450 yards; total taken from the hole yardages (5972).",
+          "White: listed as 5967 yards; total taken from the hole yardages (5511).",
+          "Access type from the OpenGolfAPI listing; not yet confirmed."
+        ]
+      }
+    }
+  ]
+}

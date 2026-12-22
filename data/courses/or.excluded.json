@@ -1,0 +1,656 @@
+{
+  "generated": "2026-12-22",
+  "state": "OR",
+  "excluded": [
+    {
+      "name": "Chehalem Glenn Golf Course",
+      "city": "Newberg",
+      "holes": 18,
+      "reason": "duplicate of chehalem-glenn-golf-course (same card and 0.62 mi apart, \"Chehalem Glenn Golf Course\" ≈ \"Chehalem Glenn Golf Course\")"
+    },
+    {
+      "ogapiId": "930afebf-d489-45cb-a5bc-bb849411c89b",
+      "name": "Amaze Zing Golf",
+      "city": "Myrtle Point",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "f6f705c5-20f4-4351-990a-fa5d8011fa7c",
+      "name": "Eagle Landing Golf Course",
+      "city": "Happy Valley",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "fa358bc5-c08f-4725-bedf-5b6ef0944335",
+      "name": "Echo City Golf Course",
+      "city": "Echo",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "8aedfc36-309a-4952-9ff8-66325f319c95",
+      "name": "Highway 58 Golf",
+      "city": "Eugene",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "fed44846-fc7c-4df5-9a63-11342c319e8b",
+      "name": "Lewis & Clark Golf Course",
+      "city": "Astoria",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "828eadab-a7d8-44fb-8c16-87709e571c9b",
+      "name": "Lewis Clark Public Golf Course",
+      "city": "Astoria",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "614b3603-9124-46ae-9393-efc9d1d199e3",
+      "name": "Mark Clark Golf Course",
+      "city": "Five Corners",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "5e1a4f5d-2ea3-429d-8d95-a3ca1269d150",
+      "name": "Rivergreens Golf Club",
+      "city": "Gladstone",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "a77a9c59-1f5f-46e0-a6fa-2fa88a0c247d",
+      "name": "The Shed",
+      "city": "Powell Butte",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "003c2f45-5f82-4f61-8acb-c775667fc95f",
+      "name": "Trails End Golf Center",
+      "city": "Oregon City",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "ecf92d70-1103-4114-b719-8a837fbff7e1",
+      "name": "Valley Golf Club",
+      "city": "Hines",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "0fb8895d-669e-487d-b546-4eff129aeda5",
+      "name": "Charbonneau Golf Course",
+      "city": "Wilsonville",
+      "holes": 18,
+      "reason": "hole data has 1 holes"
+    },
+    {
+      "ogapiId": "139bcfda-9621-4039-b916-20e453790017",
+      "name": "Colwood Golf Center",
+      "city": "Portland",
+      "holes": 18,
+      "reason": "hole data has 1 holes"
+    },
+    {
+      "ogapiId": "84f05cc5-3e9a-4711-b902-aaad1d64c6f8",
+      "name": "Caldera Links Golf Course",
+      "city": "Sunriver",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "723acfe1-5ef0-4d46-be57-8fe2f78d6ba4",
+      "name": "Christmas Valley Golf Course",
+      "city": "Christmas Valley",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "4935a18c-068f-4c2b-9abd-1862de26f792",
+      "name": "The Courses",
+      "city": "Welches",
+      "holes": 18,
+      "reason": "hole data has 11 holes"
+    },
+    {
+      "ogapiId": "e51ed461-6797-472b-98d4-ce52c2903fcd",
+      "name": "Laurelwood Golf Course",
+      "city": "Eugene",
+      "holes": 18,
+      "reason": "hole data has 13 holes"
+    },
+    {
+      "ogapiId": "8ab7a9fa-4c71-4286-8783-627fdf53b096",
+      "name": "Old Back Nine Golf Club",
+      "city": "Bend",
+      "holes": 18,
+      "reason": "hole data has 13 holes"
+    },
+    {
+      "ogapiId": "0492c3ea-5ef1-47be-b1eb-7d4b7d24d618",
+      "name": "Pendleton Country Club",
+      "city": "Tutuilla",
+      "holes": 18,
+      "reason": "hole data has 15 holes"
+    },
+    {
+      "ogapiId": "28112da4-57b5-44b8-a407-6c6f3595853d",
+      "name": "Alderbrook Golf Course",
+      "city": "Idaville",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "2d5bdb7c-bab2-47dc-b7cc-3bbe56dceae1",
+      "name": "Coos Golf Club",
+      "city": "Coos Bay",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "6ba49e13-6008-4bfe-bce7-86ae3ecb1877",
+      "name": "Fiddler's Green Golf Center",
+      "city": "Eugene",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "0905c56a-5743-4ee1-b60f-2d1c9d23b6ef",
+      "name": "Hood River Golf Country Club",
+      "city": "Hood River",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "71c14e94-8f49-4293-8b94-7519c7a98b65",
+      "name": "Meadow Lakes Golf Course",
+      "city": "Prineville",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "43ba30ee-6296-4615-ab2c-d183b37402a8",
+      "name": "Widgi Creek Golf Course",
+      "city": "Bend",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "e40b4765-0819-418e-a65c-712eb2cafd56",
+      "name": "Woodlands Golf Course",
+      "city": "Sunriver",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "e10ca6fc-9bbb-4641-ad1f-cc24ef77a3b3",
+      "name": "Baker City Golf Club",
+      "city": "Baker City",
+      "holes": 18,
+      "reason": "hole data has 2 holes"
+    },
+    {
+      "ogapiId": "8aefdae4-7ff7-4684-87ee-f170f23f1361",
+      "name": "Sah-hah-lee Golf Course",
+      "city": "Happy Valley",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "f04d59cf-2249-4c77-9bb8-7064324d7ef2",
+      "name": "Salmon Run Golf Course",
+      "city": "Brookings",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "0bddd773-5409-4b6a-9eff-af058f20ed9b",
+      "name": "Cougar Canyon Golf Course",
+      "city": "Myrtle Creek",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "8549840e-2100-43f0-9245-16295b0c9ed0",
+      "name": "Forest Hills Golf Course",
+      "city": "Cornelius",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "a5042d6b-c6cf-495a-80e1-6c8863b3c18a",
+      "name": "Sandpines Golf Link",
+      "city": "Florence",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "6f6e2019-aa53-4f6a-8ad6-7078989a19e9",
+      "name": "Stone Creek Golf Club",
+      "city": "Oregon City",
+      "holes": 18,
+      "reason": "hole data has 21 holes"
+    },
+    {
+      "ogapiId": "7c4d8394-d617-4da7-97e9-5002bca970c0",
+      "name": "RedTail Golf Course",
+      "city": "Beaverton",
+      "holes": 18,
+      "reason": "hole data has 22 holes"
+    },
+    {
+      "ogapiId": "7aa158c4-9a13-4923-a3ec-8ec58188e97d",
+      "name": "Bend Golf & Country Club",
+      "city": "Bend",
+      "holes": 18,
+      "reason": "hole data has 24 holes"
+    },
+    {
+      "ogapiId": "5af8c3d4-09ac-4703-bbe7-c0d4eaf21a0c",
+      "name": "Lost Tracks Golf Course",
+      "city": "Bend",
+      "holes": 18,
+      "reason": "hole data has 25 holes"
+    },
+    {
+      "ogapiId": "31667279-ff1e-4d55-b4bc-059a0411a7cf",
+      "name": "Portland Golf Club",
+      "city": "Portland",
+      "holes": 18,
+      "reason": "hole data has 25 holes"
+    },
+    {
+      "ogapiId": "adf6cc2c-41d7-4e10-a3d9-44b700fef766",
+      "name": "Meadows Golf Course",
+      "city": "Sunriver",
+      "holes": 18,
+      "reason": "hole data has 27 holes"
+    },
+    {
+      "ogapiId": "90490d28-3fb4-4e2f-b83c-6bc551309434",
+      "name": "Columbia Edgewater Country Club Par 3 Mason Course",
+      "city": "Portland",
+      "holes": 18,
+      "reason": "hole data has 30 holes"
+    },
+    {
+      "ogapiId": "f521c8ae-ce88-480d-92bb-bbe7c200f9b0",
+      "name": "Pub Course At Mcmenamins Edgefield East 12",
+      "city": "Troutdale",
+      "holes": 18,
+      "reason": "hole data has 32 holes"
+    },
+    {
+      "ogapiId": "fc6327e9-57dc-45ee-a188-45d08c35a8f7",
+      "name": "Pub Course At Mcmenamins Edgefield West 20",
+      "city": "Troutdale",
+      "holes": 18,
+      "reason": "hole data has 32 holes"
+    },
+    {
+      "ogapiId": "ef68e9a2-c626-4946-8049-6f8d8e806128",
+      "name": "The Reserve",
+      "city": "Hillsboro",
+      "holes": 18,
+      "reason": "hole data has 40 holes"
+    },
+    {
+      "ogapiId": "97ba7605-1945-46eb-a6c9-124792c26a11",
+      "name": "Agate Beach Golf Course",
+      "city": "Newport",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "bc048868-6f82-4910-a60e-e44acab53de0",
+      "name": "Bear Creek Golf Course",
+      "city": "Medford",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "22d1e4d8-73ba-4bbb-aeaa-ad31c06f3969",
+      "name": "China Creek Golf Course",
+      "city": "Arlington",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "395a736a-bfe0-4c7d-9611-a14fbc8f56a0",
+      "name": "Claremont Golf Club",
+      "city": "Portland",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "c001526d-4d10-4ac0-85f3-bab8704c153e",
+      "name": "Crestview Golf Club",
+      "city": "Waldport",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "8665099c-f8c3-48eb-9130-43ba8b3f6b89",
+      "name": "Desert Peaks Golf Course",
+      "city": "Madras",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "492a2970-6e93-432c-a50a-1df6bd081811",
+      "name": "Hidden Valley Golf Course",
+      "city": "Cottage Grove",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "e2cf2376-e930-4b86-96cc-50707758b6fb",
+      "name": "John Day Golf Club",
+      "city": "John Day",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "5ca9eeef-de92-41fb-93d0-9a869ec6fa55",
+      "name": "Killarney West Golf Course",
+      "city": "Hillsboro",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "180bc29f-8845-4b52-8ede-f563fb8d2db1",
+      "name": "King City Golf Course",
+      "city": "Tigard",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "92d2f46c-2cc7-4f5f-bb36-fb09a25fadaa",
+      "name": "La Grande Country Club",
+      "city": "Island City",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "584dcc90-618e-4daa-84b9-4995fcbd0f85",
+      "name": "Lake Oswego Golf Course",
+      "city": "Lake Oswego",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "02077c4d-e370-4ec0-ba52-d74ed815109b",
+      "name": "Manzanita Golf Course",
+      "city": "Manzanita",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "72506cd9-e5f0-4a31-a78f-ca7a23e3a153",
+      "name": "McKay Creek Golf Course",
+      "city": "Hillsboro",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "5069a058-e5b2-4aa7-94b4-722135bffbc4",
+      "name": "Meadowlawn Golf Course",
+      "city": "Salem",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "066a90b7-713f-4cb6-9b9c-3fafb013aaee",
+      "name": "Neskowin Beach Golf Course",
+      "city": "Neskowin",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "40e795c9-0e41-46b4-a326-3f3cc13721ea",
+      "name": "Quail Point Golf Course",
+      "city": "Medford",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "9d20e29f-168d-4093-9e2c-9d96cfc4e77b",
+      "name": "Red Mountain Golf Course",
+      "city": "Grants Pass",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "e9653059-e02e-450d-8c67-4e3091425310",
+      "name": "Round Lake Golf Course",
+      "city": "Klamath Falls",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "a9495f7c-e7a1-4a92-8792-9488950f1ffb",
+      "name": "Springwater Golf Course",
+      "city": "Estacada",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "197cde59-3d78-47e1-b8fb-5ec5a87db53e",
+      "name": "Stewart Meadows Golf Course",
+      "city": "Medford",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "5cad8138-f296-4080-9a2c-bc2e344ad4a9",
+      "name": "Stewart Park Golf Course",
+      "city": "Roseburg",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "3392b837-9dad-4b82-8a55-a83d00d6a34a",
+      "name": "Summerfield Golf Course",
+      "city": "Tigard",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "2ad8840d-b0d0-4d99-975b-7f6c1cee835a",
+      "name": "Sunset Grove Golf Club",
+      "city": "Forest Grove",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "0fb8c509-0198-417e-aaf8-5b5da0512727",
+      "name": "Willow Creek Country Club",
+      "city": "Heppner",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "359da88e-d553-48b3-8a29-0a45b7c7499f",
+      "name": "Vernonia Golf Club",
+      "city": "Vernonia",
+      "holes": 9,
+      "reason": "implausible total par 39"
+    },
+    {
+      "ogapiId": "05fe651c-7e0c-4eb6-9cb6-2c0aaffd5ac1",
+      "name": "Seaside Golf Club",
+      "city": "Seaside",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "db121e3e-68d1-4f04-b50f-2abc2ca9ec1d",
+      "name": "The Dalles Golf Country Club",
+      "city": "The Dalles",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "a2c23c06-b9b8-46bf-84d6-f1b368d0e0a9",
+      "name": "Michelbook Country Club",
+      "city": "McMinnville",
+      "holes": 18,
+      "reason": "implausible total par 77"
+    },
+    {
+      "ogapiId": "0bc0e81e-dc5f-4449-95c4-289e980e297c",
+      "name": "Buffalo Peak Golf Course",
+      "city": "Union",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "a076522c-0785-44a9-ba01-2559be4867a4",
+      "name": "Oregon City Golf Club",
+      "city": "Oregon City",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "ea9929ff-d876-408b-9ec8-44db3f1a92d3",
+      "name": "Woodburn Golf Course",
+      "city": "Woodburn",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "172aad79-6248-4b09-b900-50cd0710894f",
+      "name": "Bayou Golf Club",
+      "city": "McMinnville",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "1201c4e2-2442-4051-86a3-b7815bbb006c",
+      "name": "Reames Golf and Country Club",
+      "city": "Klamath Falls",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "9a8bff5c-50e8-41e3-8270-05d5b842373d",
+      "name": "Bay Breeze Golf Course",
+      "city": "Tillamook",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "a873f135-f1fa-4c7e-b8e3-5bc3ec54bebf",
+      "name": "Langdon Farms Golf Course",
+      "city": "Wilsonville",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "6234ca15-6863-404e-b2c8-288a7f4e0c89",
+      "name": "Middlefield Golf Course",
+      "city": "Cottage Grove",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "e29e789d-1dab-4a3a-8568-13e72e044661",
+      "name": "OGA Golf Course",
+      "city": "Woodburn",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "6003defa-3aba-4041-9d88-eb71e6f20146",
+      "name": "Langdon Farms Golf Course",
+      "city": "Wilsonville",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "2383ebd9-cd57-4526-bf53-fca639af82ba",
+      "name": "Ocean Dunes Golf Links",
+      "city": "Florence",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "43f18b83-b63f-4a2f-86b9-a7e0a315061c",
+      "name": "Pinecone Thistle At Resort At The Mountain The",
+      "city": "Welches",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "430b9648-086e-492c-acf9-e27d0c41b5a0",
+      "name": "River's Edge Golf Course",
+      "city": "Bend",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "d6d769a2-f866-4838-ba44-5d197f6bedf3",
+      "name": "Wilsons Willow Run Executive Golf Course",
+      "city": "Boardman",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "fe27830d-f72c-475d-b32f-174d60cb58f9",
+      "name": "Claremont Greens",
+      "city": "Portland",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "e63d2d10-d3b5-40b0-a25b-e6142905a308",
+      "name": "Forest Hills Country Club",
+      "city": "Reedsport",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "b32c2af9-db80-4cca-8b17-0371431d8f9a",
+      "name": "Albany Golf Course",
+      "city": "Albany",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "5db95d27-4448-4f12-81ff-ee3ccdd903e3",
+      "name": "Harbor Links Golf Course",
+      "city": "Klamath Falls",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "6b28d8a4-85a5-4744-98fb-4d7e5104b72e",
+      "name": "Waverly Country Club",
+      "city": "Milwaukie",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "35c12b68-bc57-41df-9ac9-84e591f03542",
+      "name": "Chinook Winds Golf Resort",
+      "city": "Lincoln City",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    },
+    {
+      "ogapiId": "65c1a26b-94cb-4ce0-ab42-a03b5dceafe4",
+      "name": "Emerald Valley Golf Course",
+      "city": "Creswell",
+      "holes": 18,
+      "reason": "unknown access type \"Semi-Private/Resort\""
+    }
+  ]
+}

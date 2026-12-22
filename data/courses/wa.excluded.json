@@ -1,0 +1,872 @@
+{
+  "generated": "2026-12-22",
+  "state": "WA",
+  "excluded": [
+    {
+      "ogapiId": "539d06b2-074e-4574-b37c-59d6c80ad6f4",
+      "name": "Buckskin Golf Club",
+      "city": "Richland",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "fb864294-0b7a-476c-9fdd-e71557c17d9a",
+      "name": "Ironwood Green Golf Course",
+      "city": "Glenoma",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "3de039ee-23e1-4158-98f0-8267a506b224",
+      "name": "Lakeview Par 3 Golf Challenge",
+      "city": "Vancouver",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "ogapiId": "6719f891-1c27-495d-b0b9-9306e0e5cf3c",
+      "name": "Tapps Island Golf Course",
+      "city": "Sumner",
+      "holes": 9,
+      "reason": "9-hole course with extra, non-empty hole data"
+    },
+    {
+      "name": "The Legacy Golf Course",
+      "city": "Marine View",
+      "holes": 18,
+      "reason": "duplicate of frenchman-hills-the-legacy-resort-course (same card and 0.47 mi apart, \"Frenchman Hills (The Legacy Resort Course)\" ≈ \"The Legacy Golf Course\")"
+    },
+    {
+      "name": "Rope Rider Golf Course",
+      "city": "Cle Elum",
+      "holes": 18,
+      "reason": "duplicate of suncadia-resort-rope-rider-course (same card and 0.43 mi apart, \"Rope Rider Golf Course\" ≈ \"Suncadia Resort Rope Rider Course\")"
+    },
+    {
+      "ogapiId": "09f0baa4-8663-454b-a439-fb02a69315ed",
+      "name": "Airway Hills Golf Center",
+      "city": "Pullman",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "5b66bfe4-eba2-4ad7-918d-ec7d11197a89",
+      "name": "Belmor Park Golf Country Club",
+      "city": "Federal Way",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "b9bab4c4-53ea-4d24-b088-82d82835afcb",
+      "name": "Flowing Lake Golf Course",
+      "city": "Three Lakes",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "3f19c74d-573a-43eb-aa86-2453833e6a46",
+      "name": "Four Seasons Ranch Golf Course",
+      "city": "Port Angeles",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "c9401504-fc38-425b-8140-5117c586340c",
+      "name": "M A 8 Golf",
+      "city": "Manson",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "6f8a0e3d-1d50-4183-8bbb-b5b33888276e",
+      "name": "Pend Oreille Golf Country Club",
+      "city": "Metaline Falls",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "060aab06-43af-4f5f-950e-2618cb7e43f4",
+      "name": "Pheasant Creek Golf Course",
+      "city": "Touchet",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "ee23d2c3-f3fb-4a22-a48a-5e3f45568666",
+      "name": "Putting Green",
+      "city": "Mount Vernon",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "1367ba61-df4e-4e2f-aab5-6753fb85eb47",
+      "name": "Shelter Bay Golf Course",
+      "city": "La Conner",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "e31f35ed-2d19-40b7-ac19-adea501f4aa3",
+      "name": "Shenandoah Forest Park Golf Course",
+      "city": "Mead",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "e398dd4e-7d50-4bc5-b064-21ada1f12a44",
+      "name": "Tom's Golf Center",
+      "city": "Kellys Korner",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "8b3d3d3b-149d-438e-bacd-770430b7c483",
+      "name": "Victoria Golf Centre",
+      "city": "Victoria",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "6e7808c5-4d30-44cd-b41c-900c52345455",
+      "name": "Woodland Creek Disc Golf Course",
+      "city": "Lacey",
+      "holes": 18,
+      "reason": "hole data has 0 holes"
+    },
+    {
+      "ogapiId": "00ed9b91-2725-4ca0-a694-52ec962a982e",
+      "name": "Kahler Glen Golf Course",
+      "city": "Leavenworth",
+      "holes": 18,
+      "reason": "hole data has 10 holes"
+    },
+    {
+      "ogapiId": "1f72caf1-4fed-40d0-bc14-4582ebdd8c7c",
+      "name": "Apple Tree Golf Course & Resort",
+      "city": "Yakima",
+      "holes": 18,
+      "reason": "hole data has 17 holes"
+    },
+    {
+      "ogapiId": "4bd07a7a-bf97-4976-b63b-3f60aacf9382",
+      "name": "Banks Lake Golf Club",
+      "city": "Electric City",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "21093954-f5ff-485e-ab0c-f4136582fa85",
+      "name": "Country Meadows Golf Course",
+      "city": "Richmond",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "99132c47-a856-4685-a2eb-49f46bedf561",
+      "name": "Kinkora Golf Course",
+      "city": "Sardis",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "8692cf96-d673-4729-8dee-92d357926b10",
+      "name": "Oaksridge Golf Course",
+      "city": "Elma",
+      "holes": 18,
+      "reason": "hole data has 19 holes"
+    },
+    {
+      "ogapiId": "b2560dfd-dd42-4f37-8509-8db6e1641218",
+      "name": "Kayak Point Golf Course",
+      "city": "Stanwood",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "2d744059-7a1b-40f1-b8a7-e0b76d67790c",
+      "name": "Riverbend 18-Hole Golf Course",
+      "city": "Kent",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "c11224e5-a4e4-43ce-b64e-ab77306cbd97",
+      "name": "Village Greens Golf Course",
+      "city": "Port Orchard",
+      "holes": 18,
+      "reason": "hole data has 20 holes"
+    },
+    {
+      "ogapiId": "7886ff81-81c9-4bdf-9bc8-da062c54df8c",
+      "name": "Moses Lake Golf Club",
+      "city": "Moses Lake",
+      "holes": 18,
+      "reason": "hole data has 25 holes"
+    },
+    {
+      "ogapiId": "07428e7a-dc83-4f44-83fc-21107e644d3d",
+      "name": "Mint Valley Golf Course Executive Course",
+      "city": "Longview",
+      "holes": 18,
+      "reason": "hole data has 26 holes"
+    },
+    {
+      "ogapiId": "0bb26e6f-a76b-40bd-98a5-2a9271bb9fa0",
+      "name": "Lake Land Village Golf Course Generation I Ii Course",
+      "city": "Allyn",
+      "holes": 18,
+      "reason": "hole data has 27 holes"
+    },
+    {
+      "ogapiId": "c80586e1-26b4-4a1c-820d-2f56db922de4",
+      "name": "Prospector Golf Course",
+      "city": "Cle Elum",
+      "holes": 18,
+      "reason": "hole data has 28 holes"
+    },
+    {
+      "ogapiId": "4e174344-0b24-4b00-959d-514c59afbac1",
+      "name": "Willows Run Golf Club Discovery Trails",
+      "city": "Redmond",
+      "holes": 18,
+      "reason": "hole data has 35 holes"
+    },
+    {
+      "ogapiId": "bbfa1125-d8f8-4b8f-bde9-443adf4bbad4",
+      "name": "Gamble Sands Golf Club Quicksands Course",
+      "city": "Brewster",
+      "holes": 18,
+      "reason": "hole data has 7 holes"
+    },
+    {
+      "ogapiId": "58cdb761-9f49-48d4-8757-3394f1a2e1ea",
+      "name": "Black Mountain Ranch Golf Course",
+      "city": "Deming",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "4c906fb6-0f07-46d3-b707-95f468d6deb9",
+      "name": "Cascade Par 3 Golf Club",
+      "city": "Christina Lake",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "dfdd8888-cc99-4b75-b6f1-ae24d9e2fa16",
+      "name": "Island Greens",
+      "city": "Clinton",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "0877b8e2-5204-4c99-9442-913fb0d3e61a",
+      "name": "Oasis Golf Course",
+      "city": "Ephrata",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "9cb76adf-26fe-43f5-bffc-85e9ab6a79c1",
+      "name": "Pasadena Ridge Par 3 Golf Course",
+      "city": "Spokane",
+      "holes": 18,
+      "reason": "hole data has 9 holes"
+    },
+    {
+      "ogapiId": "3e3e7f09-6c72-4ed4-a6b7-fefaa3f6750b",
+      "name": "San Juan Golf Country Club",
+      "city": "Friday Harbor",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "ed0f145f-f91f-41da-a32b-934bfd9fb8ea",
+      "name": "Skyridge Golf Course",
+      "city": "Sequim",
+      "holes": 9,
+      "reason": "implausible total par 40"
+    },
+    {
+      "ogapiId": "40a3ccb9-3c76-47c3-b3db-1cfe689b309d",
+      "name": "Raspberry Ridge Golf Course",
+      "city": "Everson",
+      "holes": 9,
+      "reason": "implausible total par 41"
+    },
+    {
+      "ogapiId": "625d21ed-d237-40f9-8b3b-2bc2115c71ec",
+      "name": "Goldendale Golf Club",
+      "city": "Goldendale",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "8040f25e-1fab-48cf-9f51-1e2fdc54f2a9",
+      "name": "Tekoa Golf Course",
+      "city": "Tekoa",
+      "holes": 9,
+      "reason": "implausible total par 42"
+    },
+    {
+      "ogapiId": "9617abc6-93ea-4b2b-a242-d05eb3598d25",
+      "name": "Oroville Golf Club",
+      "city": "Oroville",
+      "holes": 9,
+      "reason": "implausible total par 43"
+    },
+    {
+      "ogapiId": "edd44b87-1c4e-4f86-b6cf-eb87995f595b",
+      "name": "Osoyoos Golf And Country Club Desert Gold",
+      "city": "Osoyoos",
+      "holes": 18,
+      "reason": "implausible total par 79"
+    },
+    {
+      "ogapiId": "848d6a9d-1681-4e90-bb7e-407e7861d700",
+      "name": "Kahler Mountain Club",
+      "city": "Leavenworth",
+      "holes": 18,
+      "reason": "implausible total par 80"
+    },
+    {
+      "ogapiId": "fc7f380a-ce80-46f3-96de-e2ffe57ec75f",
+      "name": "Alta Lake Golf Resort",
+      "city": "Pateros",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "d5b49f26-5d15-4e78-aa31-6879ad0925c3",
+      "name": "Blue Heron Golf Course",
+      "city": "Carnation",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "1d73d805-5b74-4523-b0d1-9bc4658a204b",
+      "name": "Chewelah Golf Country Club",
+      "city": "Chewelah",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "1009f05f-7dbe-4e5f-ad74-e70a3fa80455",
+      "name": "The Golf Club At Hawks Prairie The Woodlands",
+      "city": "Lacey",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "4be35d85-ee80-46c2-a131-1685484c40b2",
+      "name": "Whidbey Golf Club",
+      "city": "Oak Harbor",
+      "holes": 18,
+      "reason": "implausible total par 81"
+    },
+    {
+      "ogapiId": "8733a0a0-1311-4f44-aac0-b7254b1b12a5",
+      "name": "Red Wolf Golf Club",
+      "city": "Clarkston",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "462d60cd-a00e-4ef6-9dc3-fc0e9828fba4",
+      "name": "Skagit Golf Country Club",
+      "city": "Burlington",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "f877b9f3-b737-4cfe-9fd5-5cebf744023d",
+      "name": "Sun Willows Golf Course",
+      "city": "Pasco",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "a9233d7c-f21b-4e63-ac4d-b3e1e8e22083",
+      "name": "Sundance Golf Course",
+      "city": "Nine Mile Falls",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "d98c7d87-3b72-44a1-922e-43f129e58216",
+      "name": "Sunland Golf Country Club",
+      "city": "Sequim",
+      "holes": 18,
+      "reason": "implausible total par 82"
+    },
+    {
+      "ogapiId": "d4d995a1-934a-41d3-92c4-7d7741cb357a",
+      "name": "Longview Country Club",
+      "city": "Longview",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "e9f42e1b-5fed-4dc7-bb34-54aa3f7a415c",
+      "name": "Mount Adams Country Club",
+      "city": "Toppenish",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "ce03fe10-2d97-402b-b941-e8b42a7b3924",
+      "name": "Port Ludlow Golf Resort",
+      "city": "Port Ludlow",
+      "holes": 18,
+      "reason": "implausible total par 83"
+    },
+    {
+      "ogapiId": "96afbc62-326d-495d-9e61-ee8d673c2a79",
+      "name": "Grandview Golf Course",
+      "city": "Custer",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "f55d655f-89ff-4f7d-a30d-0cedd4dececd",
+      "name": "Quail Ridge Golf Course",
+      "city": "Clarkston",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "6b920af5-82e2-4c8c-9755-e8b49e9607a3",
+      "name": "Tacoma Country Golf Club",
+      "city": "Tacoma",
+      "holes": 18,
+      "reason": "implausible total par 84"
+    },
+    {
+      "ogapiId": "2fbfa3fa-3c2c-42ee-b2a2-3501b8f0ee3a",
+      "name": "Sage Hills Golf Resort",
+      "city": "Warden",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "3e566625-bc69-4a34-8188-8c5f782b0876",
+      "name": "The Golf Club At Hawks Prairie The Links",
+      "city": "Lacey",
+      "holes": 18,
+      "reason": "implausible total par 85"
+    },
+    {
+      "ogapiId": "f2e707bb-f61d-457f-a055-e0e5df83d7e6",
+      "name": "Osoyoos Golf And Country Club Park Meadows",
+      "city": "Osoyoos",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "8f1661e9-b166-46e8-b160-f43d120186c2",
+      "name": "Veterans Memorial Golf Course",
+      "city": "Walla Walla",
+      "holes": 18,
+      "reason": "implausible total par 86"
+    },
+    {
+      "ogapiId": "c8adeec2-e1dd-4cbf-91ff-4064e071ad74",
+      "name": "West Richland Municipal Golf",
+      "city": "Richland",
+      "holes": 18,
+      "reason": "implausible total par 88"
+    },
+    {
+      "ogapiId": "8a868337-44e4-4240-a8aa-f2f1a06c8efe",
+      "name": "Birch Bay Village Golf Course",
+      "city": "Blaine",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "57811e56-3247-4597-84b6-c81e2d097338",
+      "name": "Cascade Golf Course",
+      "city": "North Bend",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "08d3b170-6631-4cbe-bed0-b31a8d01ddd0",
+      "name": "Fairway Village Golf Course",
+      "city": "Vancouver",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "9833dcb6-4584-492f-9b68-877c29a1d2c7",
+      "name": "Highlands Golf Course",
+      "city": "Tacoma",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "032134d7-9c1e-4d09-9f3a-e32191453d1f",
+      "name": "Kettle Valley Golf Club",
+      "city": "Rock Creek",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "82dccec5-9abd-421d-a3f6-1709bd1d4918",
+      "name": "Lake Limerick Country Club",
+      "city": "Shelton",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "8b1ada6d-11b9-4101-9b54-f3b02de77d7a",
+      "name": "Linden Golf Country Club",
+      "city": "Puyallup",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "317a03ad-a241-47db-a670-9929a646e4a1",
+      "name": "Maple Grove Golf",
+      "city": "Randle",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "a666ac09-24f3-4bea-9fbe-226840546b64",
+      "name": "Meadowmeer Golf Country Club",
+      "city": "Bainbridge Island",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "b9fcf0c0-0803-469d-ad33-daac49bd9acb",
+      "name": "Metchosin Golf And Country Club",
+      "city": "Victoria",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "defe6a3a-c3ed-4021-ac5b-a1f4d2816530",
+      "name": "Nico Wynd Golf Club",
+      "city": "Surrey",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "2b211f32-6797-4938-8b79-756a76af1e59",
+      "name": "Orcas Island Country Golf Club",
+      "city": "Eastsound",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "f0936629-610a-4d22-80e8-636ce611c01f",
+      "name": "Tam Oshanter Golf Country Club",
+      "city": "Bellevue",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "af20e7e3-76b7-4a77-958d-997ddbb660b0",
+      "name": "The Hoop Loop At Tsatsu Dunes",
+      "city": "Delta",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "87384047-585a-450b-8492-77fa3b90673f",
+      "name": "Vashon Island Golf Country Club",
+      "city": "Vashon",
+      "holes": 9,
+      "reason": "no tee data"
+    },
+    {
+      "ogapiId": "0958d911-143e-4d17-921c-0ad704b80971",
+      "name": "Beach Grove Golf Club",
+      "city": "Tsawwassen",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "1e61e3e7-6b4f-4590-953b-75b90efaff59",
+      "name": "Castlegar Golf Club",
+      "city": "Castlegar",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "838f4818-c5cd-4e23-bf25-a70a9a1aca26",
+      "name": "Cedar Hill Golf Course",
+      "city": "Victoria",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "dabebda7-39cf-431c-91f3-ed92d649fbf1",
+      "name": "Champion Lakes Golf And Country Club",
+      "city": "Fruitvale",
+      "holes": 9,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "34e19bab-dd53-4597-9c38-a7fd566c727f",
+      "name": "Chilliwack Golf Club",
+      "city": "Chilliwack",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "79c1c3cf-e22e-4949-833a-6eed2e45787e",
+      "name": "Christina Lake Golf Club",
+      "city": "Grand Forks",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "0ab216d3-1bc0-42c4-b36b-a39e2d878c75",
+      "name": "Cordova Bay Golf Course",
+      "city": "Victoria",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "eb9c0387-98a0-4488-ab52-a60dadcdd33b",
+      "name": "Cordova Bay Golf Course Ridge",
+      "city": "Victoria",
+      "holes": 9,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "97d66092-edfe-4401-bb57-b7320c139fd1",
+      "name": "Cultus Lake Golf Club",
+      "city": "Cultus Lake",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "0dc3797d-c50c-45e2-83d3-73f6dcb88b1e",
+      "name": "Fairview Mountain Golf Club",
+      "city": "Oliver",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "7b79e932-70ea-48c5-bea8-14fbf5300663",
+      "name": "Fraserglen Golf Course Training Centre",
+      "city": "Abbotsford",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "fb4867d6-aff7-4da3-b568-493a8fda03b2",
+      "name": "Gorge Vale Golf Club",
+      "city": "Victoria",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "a360f276-2476-4667-ba82-cee61940220b",
+      "name": "Hazelmere Country Club",
+      "city": "Surrey",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "ce258da2-4e6b-4d19-8b8e-7996f017b55c",
+      "name": "Juan De Fuca Parks Golf Club",
+      "city": "Victoria",
+      "holes": 9,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "96848094-fdfc-4bc2-80e7-38fd48b8545c",
+      "name": "Langley Golf Club",
+      "city": "Langley",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "781ce77c-29c1-4d70-865b-57a41eec721c",
+      "name": "Ledgeview Golf And Country Club",
+      "city": "Abbotsford",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "5581f6a6-e7c2-41ad-803e-e0097eef70f4",
+      "name": "Morgan Creek Golf Course",
+      "city": "Surrey",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "3d9d1672-fa26-415f-bd50-c07374d6479b",
+      "name": "Newlands Golf And Country Club",
+      "city": "Langley",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "ec49d6e3-0e16-4311-b580-5434d43129e8",
+      "name": "Olympic View Golf Club",
+      "city": "Victoria",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "304ec84e-9ab8-4104-8f2b-10c905a30bf7",
+      "name": "Peace Portal Par 3 Golf Course",
+      "city": "Surrey",
+      "holes": 9,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "5d70db9e-1032-4470-bd19-3470011bd675",
+      "name": "Pender Island Golf And Country Club",
+      "city": "Pender Island",
+      "holes": 9,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "15e31481-61b9-4f2a-8808-2320995e17cf",
+      "name": "Redstone Resort",
+      "city": "Rossland",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "f37da0a0-c165-40cc-966e-5df23f91fc4a",
+      "name": "Royal Colwood Golf Club",
+      "city": "Victoria",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "6be547a8-7bd2-4107-aedd-74cd4392bb87",
+      "name": "Royal Oak Golf Club",
+      "city": "Victoria",
+      "holes": 9,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "fe48bec3-7777-49a9-a39a-191d1cd02ca0",
+      "name": "Royalwood Golf Club",
+      "city": "Chilliwack",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "fb248f0f-7c6a-4482-bb34-605ce905f24d",
+      "name": "Salmo Golf Club",
+      "city": "Salmo",
+      "holes": 9,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "20e82e23-49c8-497e-b3c3-00865c762b52",
+      "name": "Sonora Dunes Golf Course",
+      "city": "Osoyoos",
+      "holes": 9,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "eabd0e68-66c2-4775-b923-2e0a4797dbf4",
+      "name": "St Andrews By The Lake Golf Club",
+      "city": "Kaleden",
+      "holes": 9,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "97fb59bb-1f4d-4225-a5e4-1300a2b91629",
+      "name": "Tall Timber Golf Course",
+      "city": "Langley",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "69741f7e-afc6-4fdf-89a3-03945b35dafc",
+      "name": "The Hills At Portal Golf Club",
+      "city": "Surrey",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "263cec8a-b2c4-4199-af70-b95081bdde5f",
+      "name": "Twin Lakes Golf Course",
+      "city": "Kaleden",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "0c8807aa-9d4b-4ad2-b5ad-7bf9d72fffab",
+      "name": "Uplands Golf Club",
+      "city": "Victoria",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "49b7ecb2-7a27-42a0-a426-502614eeacc0",
+      "name": "Victoria Golf Club",
+      "city": "Victoria",
+      "holes": 18,
+      "reason": "outside the US (Canadian address)"
+    },
+    {
+      "ogapiId": "24be64cb-03d2-46e8-9250-628b57972879",
+      "name": "High Valley Country Club",
+      "city": "Packwood",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "4fdb79e5-98dc-4292-ba30-785ac759ea83",
+      "name": "Oasis Rv Park Golf Course",
+      "city": "Ephrata",
+      "holes": 9,
+      "reason": "stroke index is not 9 distinct values in 1–18"
+    },
+    {
+      "ogapiId": "305967a1-a87b-40d9-a07c-58586bf6cf37",
+      "name": "Eaglemont Golf Club",
+      "city": "Mount Vernon",
+      "holes": 18,
+      "reason": "stroke index is not exactly 1–18"
+    },
+    {
+      "ogapiId": "6244a10f-f311-40b0-9f0a-536e70ac66ea",
+      "name": "Gallery Golf Course",
+      "city": "Oak Harbor",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "2e4efd72-a6d1-41fc-aba7-ef0f2e8c3fd4",
+      "name": "Whispering Firs Golf Club",
+      "city": "McChord AFB",
+      "holes": 18,
+      "reason": "unknown access type \"Military\""
+    },
+    {
+      "ogapiId": "d62b571e-6fbf-4877-97ef-9fe2beec5313",
+      "name": "Tin Cup Golf",
+      "city": "Olympia",
+      "holes": 18,
+      "reason": "unknown access type \"null\""
+    },
+    {
+      "ogapiId": "e5f86e1a-8e28-4df3-81b0-1566a4966d93",
+      "name": "Tumble Creek At Suncadia",
+      "city": "Roslyn",
+      "holes": 18,
+      "reason": "unknown access type \"Private/Resort\""
+    },
+    {
+      "ogapiId": "967a8fb2-a044-4bd4-8f9e-c26df21fea0b",
+      "name": "Sunserra Golf At Crescent Bar",
+      "city": "Quincy",
+      "holes": 9,
+      "reason": "unknown access type \"Public/Community\""
+    }
+  ]
+}
