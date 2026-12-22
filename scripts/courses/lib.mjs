@@ -49,7 +49,14 @@ export async function getJson(url, cacheName, refresh = false) {
   if (!refresh && existsSync(file)) return JSON.parse(readFileSync(file, 'utf8'));
   for (let attempt = 0; ; attempt++) {
     await sleep(PACE_MS);
-    const res = await fetch(url, { headers: UA });
+    let res;
+    try {
+      res = await fetch(url, { headers: UA });
+    } catch (e) {
+      // A dropped connection (ECONNRESET and friends): back off and try again rather than failing the whole state.
+      if (attempt < 7) { await sleep(Math.min(60000, 3000 * 2 ** attempt)); continue; }
+      throw e;
+    }
     if (res.ok) {
       const json = await res.json();
       writeFileSync(file, JSON.stringify(json, null, 2));
