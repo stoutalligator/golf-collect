@@ -162,9 +162,10 @@ async function build(courseId) {
       water: near(waterH, 33).map(round),
     });
   }
-  // A map needs a green for every hole: a hole with a line but no green shape has nothing to show at its end.
+  // A hole with a line but no green shape has nothing to show at its end; see the half-the-holes rule below.
   const noGreen = holes.filter((h) => !h.green).map((h) => h.number);
-  if (noGreen.length) return { skipped: `holes without a green outline: ${noGreen.join(', ')}`, hint };
+  // At least half the holes need a green outline; a map with more holes lacking one is skipped.
+  if (noGreen.length * 2 > holes.length) return { skipped: `holes without a green outline: ${noGreen.length} of ${holes.length} (${noGreen.join(', ')})`, hint };
   return {
     holes,
     strays: strayFilled,
@@ -236,7 +237,7 @@ const REASONS = [
   ['some holes missing', 'Some holes missing', 'Some holes have no line in OpenStreetMap, and we only show complete maps. Fix: add the missing holes in OpenStreetMap.'],
   ['lines just outside the course outline', 'Hole lines just outside the course outline', "OpenStreetMap draws these holes, but just outside the course's outline (leisure=golf_course), so we leave them out. Fix: extend the course outline in OpenStreetMap to cover the holes, if the outline is incomplete."],
   ['lines disagree with the card', 'Hole lines disagree with the scorecard', "At least one hole line is under 0.65× or over 1.5× the card's yardage for that hole, so the map could show the wrong hole. Either OpenStreetMap numbers the holes differently or our card is wrong: check against the course (line length vs card yardage below)."],
-  ['holes without a green outline', 'Holes without a green outline', 'OpenStreetMap has these holes as lines but no green shape at the end of the line, so a map would have holes with nothing to show. Fix: draw the green in OpenStreetMap.'],
+  ['holes without a green outline', 'Most holes without a green outline', 'More than half the holes have a line but no green shape at the end of it in OpenStreetMap. Fix: draw the greens in OpenStreetMap.'],
   ['more than one line per hole', 'More than one line for a hole', 'OpenStreetMap has two or more lines for the same hole number around this course (a site with several courses or nines), so we cannot tell which are ours. Fix: tell the courses apart in OpenStreetMap, e.g. a separate golf course outline for each, or distinct hole numbers.'],
 ];
 const changedStatus = new Set();
