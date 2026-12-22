@@ -84,7 +84,7 @@ async function build(courseId) {
   // The course's own outline is needed: without one we can't tell its holes from a neighbour's, so no map.
   const found = localCourseFeatures({ id: courseId, name: c.name, location: c.location }, { pbf, cacheDir, refresh });
   if (!found) return { skipped: 'no course outline in OpenStreetMap' };
-  if (!found.features.some((f) => f.type === 'hole_line')) return { skipped: 'no hole lines in OpenStreetMap' };
+  if (!found.features.some((f) => f.type === 'hole_line') && !found.outside?.length) return { skipped: 'no hole lines in OpenStreetMap' };
   if (adjustments[courseId]?.ninesSwapped) {
     const other = (n) => (n <= 9 ? n + 9 : n - 9);
     found.features = found.features.map((f) => (f.type === 'hole_line' ? { ...f, hole_number: other(f.hole_number) } : f));
@@ -94,7 +94,8 @@ async function build(courseId) {
   // A site with several courses or nines can have two lines for the same hole number: we can't tell which is ours.
   if (duplicated.length) return { skipped: `holes with more than one line: ${duplicated.join(', ')}` };
   const missing = Array.from({ length: c.holes }, (_, i) => i + 1).filter((n) => !lines.has(n));
-  if (missing.length === c.holes) return { skipped: 'no hole lines in OpenStreetMap' };
+  const outsideLine = (n) => found.outside?.some((o) => o.hole_number === n);
+  if (missing.length === c.holes && !missing.every(outsideLine)) return { skipped: 'no hole lines in OpenStreetMap' };
 
   // Each hole line against the scorecard: within 0.65–1.5× the longest yardage on the card for that hole (wide, since a
   // card may only list forward tees and lines run tee → green centre).
@@ -115,7 +116,15 @@ async function build(courseId) {
     ? "Nines swapped: every hole line fits the card's hole nine numbers away (OpenStreetMap's 1 is our 10). Check the course's official card: if it agrees with ours, swap the refs in OpenStreetMap (1↔10 … 9↔18); if not, our card needs fixing (report it)."
     : undefined;
 
-  if (missing.length) return { skipped: `holes without a line: ${missing.join(', ')}`, hint };
+  if (missing.length) {
+    // Hole lines drawn just outside the course outline (lib-local-osm drops them): say so, with how far out, rather than "missing".
+    const beyond = missing.map((n) => found.outside?.find((o) => o.hole_number === n));
+    if (beyond.every(Boolean)) {
+      const detail = beyond.map((o) => `${o.hole_number} (${o.distYd} yd out)`).join(', ');
+      return { skipped: `hole lines just outside the course outline: ${detail}`, hint };
+    }
+    return { skipped: `holes without a line: ${missing.join(', ')}`, hint };
+  }
   if (off.length) return { skipped: `hole lines don't match the scorecard (${off.join('; ')})`, hint };
 
   const polys = (t) => found.features.filter((f) => f.type === t).flatMap((f) => rings(f.geometry));
@@ -207,6 +216,7 @@ const REASONS = [
   ['no hole lines in OpenStreetMap', 'No hole lines in OpenStreetMap', 'Nobody has mapped the holes (tee → green lines) yet. Fix: map them in OpenStreetMap.'],
   ['no course outline', 'No course outline in OpenStreetMap', "The course isn't drawn as a golf course area in OpenStreetMap, so its hole lines can't be told apart from a neighbour's. Fix: draw its outline (leisure=golf_course) in OpenStreetMap."],
   ['some holes missing', 'Some holes missing', 'Some holes have no line in OpenStreetMap, and we only show complete maps. Fix: add the missing holes in OpenStreetMap.'],
+  ['lines just outside the course outline', 'Hole lines just outside the course outline', "OpenStreetMap draws these holes, but just outside the course's outline (leisure=golf_course), so we leave them out. Fix: extend the course outline in OpenStreetMap to cover the holes, if the outline is incomplete."],
   ['lines disagree with the card', 'Hole lines disagree with the scorecard', "At least one hole line is under 0.65× or over 1.5× the card's yardage for that hole, so the map could show the wrong hole. Either OpenStreetMap numbers the holes differently or our card is wrong: check against the course (line length vs card yardage below)."],
   ['more than one line per hole', 'More than one line for a hole', 'OpenStreetMap has two or more lines for the same hole number around this course (a site with several courses or nines), so we cannot tell which are ours. Fix: tell the courses apart in OpenStreetMap, e.g. a separate golf course outline for each, or distinct hole numbers.'],
 ];
@@ -275,7 +285,7 @@ for (const [i, id] of todo.entries()) {
   try {
     const r = await build(id);
     if (r.skipped) {
-      const kind = r.skipped.startsWith('holes without') ? 'some holes missing' : r.skipped.startsWith("hole lines don't") ? 'lines disagree with the card' : r.skipped.startsWith('holes with more than one line') ? 'more than one line per hole' : r.skipped;
+      const kind = r.skipped.startsWith('holes without') ? 'some holes missing' : r.skipped.startsWith("hole lines don't") ? 'lines disagree with the card' : r.skipped.startsWith('holes with more than one line') ? 'more than one line per hole' : r.skipped.startsWith('hole lines just outside') ? 'lines just outside the course outline' : r.skipped;
       tally.skipped[kind] = (tally.skipped[kind] ?? 0) + 1;
       record(id, { reason: kind, detail: r.skipped, ...(r.hint ? { hint: r.hint } : {}) });
       if (upload && (await unpublish(id))) { tally.unpublished++; console.log(`– ${id}: unpublished (${r.skipped})`); }

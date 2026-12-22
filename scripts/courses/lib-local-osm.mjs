@@ -77,6 +77,24 @@ export function chunkState(courses, { pbf, cacheDir, refresh }) {
  * Features for one course from the local extract, shaped like courseFeatures():
  * { via, outline, features: [{ type, osmId, hole_number?, geometry }] }, or null when the course has no outline.
  */
+/** How far outside the outline a hole line can sit and still be reported as "just outside" (yards). */
+const OUTSIDE_YARDS = 150;
+
+/** Shortest distance in yards from a hole line's points to the outline's edges (small-area approximation). */
+function distanceToOutlineYards(line, rings) {
+  const k = Math.cos((line[0][1] * Math.PI) / 180) * 121740;
+  const toYd = (p) => [p[0] * k, p[1] * 120888];
+  const segment = (p, a, b) => {
+    const [px, py] = toYd(p), [ax, ay] = toYd(a), [bx, by] = toYd(b);
+    const dx = bx - ax, dy = by - ay, len = dx * dx + dy * dy;
+    const t = len ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len)) : 0;
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  };
+  let best = Infinity;
+  for (const ring of rings) for (let i = 0; i + 1 < ring.length; i++) for (const p of line) best = Math.min(best, segment(p, ring[i], ring[i + 1]));
+  return best;
+}
+
 export function localCourseFeatures(course, opts) {
   const rows = extractBox(course, opts);
   const outlines = rows
@@ -90,13 +108,20 @@ export function localCourseFeatures(course, opts) {
 
   const inside = (rings) => rings.some((ring) => ring.some((p) => inRings(p, outline.rings)));
   const features = [];
+  // Hole lines drawn just outside the outline (not kept as features): recorded so the status can say so.
+  const outside = [];
   for (const r of rows) {
     if (r.type === 'outline') continue;
     const osmId = Number(r.osm.slice(1));
     if (r.type === 'hole') {
       if (r.kind !== 'line') continue;
       const n = holeRef(r.ref);
-      if (n === null || !inside([r.coords])) continue;
+      if (n === null) continue;
+      if (!inside([r.coords])) {
+        const distYd = Math.round(distanceToOutlineYards(r.coords, outline.rings));
+        if (distYd <= OUTSIDE_YARDS) outside.push({ hole_number: n, distYd });
+        continue;
+      }
       features.push({ type: 'hole_line', osmId, hole_number: n, geometry: { type: 'LineString', coordinates: r.coords } });
       continue;
     }
@@ -107,5 +132,5 @@ export function localCourseFeatures(course, opts) {
       features.push({ type, osmId, geometry: { type: 'Polygon', coordinates: [ring] } });
     }
   }
-  return { via: 'course outline (local extract)', outline: { type: outline.type, id: outline.id, name: outline.name }, features };
+  return { via: 'course outline (local extract)', outline: { type: outline.type, id: outline.id, name: outline.name }, features, outside };
 }
