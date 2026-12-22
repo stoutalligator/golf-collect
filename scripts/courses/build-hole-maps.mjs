@@ -145,19 +145,26 @@ async function build(courseId) {
     const k = Math.cos((line[0][1] * Math.PI) / 180) * YARDS_PER_DEG_LNG_EQUATOR;
     const tee = line[0], end = line[line.length - 1];
     const near = (list, d) => list.filter((ring) => ring.some((p) => toLine(line, p, k) < d));
+    // A stray-filled hole may also use the shapes just outside the outline beside its stray line (see the stray fill above).
+    const extra = (t) => (strayFilled.includes(n) ? (found.strayShapes ?? []).filter((f) => f.type === t).flatMap((f) => rings(f.geometry)) : []);
+    const greensH = [...greens, ...extra('green')], teesH = [...tees, ...extra('tee')], fairwaysH = [...fairways, ...extra('fairway')];
+    const bunkersH = [...bunkers, ...extra('bunker')], waterH = [...water, ...extra('water_hazard')];
     // The green the hole line ends on (nearest centre to the line's end, within 66 yds).
-    const green = greens.map((g) => ({ g, d: yards(centroid(g), end, k) })).filter((x) => x.d < 66).sort((a, b) => a.d - b.d)[0]?.g;
+    const green = greensH.map((g) => ({ g, d: yards(centroid(g), end, k) })).filter((x) => x.d < 66).sort((a, b) => a.d - b.d)[0]?.g;
     holes.push({
       number: n,
       line: round(line),
       green: green ? round(green) : null,
       greenCenter: round([green ? centroid(green) : end])[0],
-      tees: near(tees.filter((t) => yards(centroid(t), tee, k) < 77), 77).map(round),
-      fairways: near(fairways, 27).map(round),
-      bunkers: near(bunkers, 44).map(round),
-      water: near(water, 33).map(round),
+      tees: near(teesH.filter((t) => yards(centroid(t), tee, k) < 77), 77).map(round),
+      fairways: near(fairwaysH, 27).map(round),
+      bunkers: near(bunkersH, 44).map(round),
+      water: near(waterH, 33).map(round),
     });
   }
+  // A map needs a green for every hole: a hole with a line but no green shape has nothing to show at its end.
+  const noGreen = holes.filter((h) => !h.green).map((h) => h.number);
+  if (noGreen.length) return { skipped: `holes without a green outline: ${noGreen.join(', ')}`, hint };
   return {
     holes,
     strays: strayFilled,
@@ -229,6 +236,7 @@ const REASONS = [
   ['some holes missing', 'Some holes missing', 'Some holes have no line in OpenStreetMap, and we only show complete maps. Fix: add the missing holes in OpenStreetMap.'],
   ['lines just outside the course outline', 'Hole lines just outside the course outline', "OpenStreetMap draws these holes, but just outside the course's outline (leisure=golf_course), so we leave them out. Fix: extend the course outline in OpenStreetMap to cover the holes, if the outline is incomplete."],
   ['lines disagree with the card', 'Hole lines disagree with the scorecard', "At least one hole line is under 0.65× or over 1.5× the card's yardage for that hole, so the map could show the wrong hole. Either OpenStreetMap numbers the holes differently or our card is wrong: check against the course (line length vs card yardage below)."],
+  ['holes without a green outline', 'Holes without a green outline', 'OpenStreetMap has these holes as lines but no green shape at the end of the line, so a map would have holes with nothing to show. Fix: draw the green in OpenStreetMap.'],
   ['more than one line per hole', 'More than one line for a hole', 'OpenStreetMap has two or more lines for the same hole number around this course (a site with several courses or nines), so we cannot tell which are ours. Fix: tell the courses apart in OpenStreetMap, e.g. a separate golf course outline for each, or distinct hole numbers.'],
 ];
 const changedStatus = new Set();
@@ -296,7 +304,7 @@ for (const [i, id] of todo.entries()) {
   try {
     const r = await build(id);
     if (r.skipped) {
-      const kind = r.skipped.startsWith('holes without') ? 'some holes missing' : r.skipped.startsWith("hole lines don't") ? 'lines disagree with the card' : r.skipped.startsWith('holes with more than one line') ? 'more than one line per hole' : r.skipped.startsWith('hole lines just outside') ? 'lines just outside the course outline' : r.skipped;
+      const kind = r.skipped.startsWith('holes without a green') ? 'holes without a green outline' : r.skipped.startsWith('holes without') ? 'some holes missing' : r.skipped.startsWith("hole lines don't") ? 'lines disagree with the card' : r.skipped.startsWith('holes with more than one line') ? 'more than one line per hole' : r.skipped.startsWith('hole lines just outside') ? 'lines just outside the course outline' : r.skipped.startsWith('holes without a green') ? 'holes without a green outline' : r.skipped;
       tally.skipped[kind] = (tally.skipped[kind] ?? 0) + 1;
       record(id, { reason: kind, detail: r.skipped, ...(r.hint ? { hint: r.hint } : {}) });
       if (upload && (await unpublish(id))) { tally.unpublished++; console.log(`– ${id}: unpublished (${r.skipped})`); }

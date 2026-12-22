@@ -113,6 +113,7 @@ export function localCourseFeatures(course, opts) {
   // Hole lines drawn just outside the outline (not kept as features): recorded so the status can say so.
   const outside = [];
   const strays = [];
+  const strayShapes = [];
   const outlineRings = outlines.map((o) => o.rings);
   for (const r of rows) {
     if (r.type === 'outline') continue;
@@ -133,9 +134,13 @@ export function localCourseFeatures(course, opts) {
     const type = r.type === 'lateral_water_hazard' ? 'water_hazard' : r.type;
     if (!['green', 'tee', 'fairway', 'bunker', 'water_hazard'].includes(type)) continue;
     for (const ring of ringsOf(r)) {
-      if (ring.length < 4 || !inside([ring])) continue;
-      features.push({ type, osmId, geometry: { type: 'Polygon', coordinates: [ring] } });
+      if (ring.length < 4) continue;
+      if (inside([ring])) { features.push({ type, osmId, geometry: { type: 'Polygon', coordinates: [ring] } }); continue; }
+      // Outside the outline: kept only as a stray shape (near the course, inside no golf outline), for a hole filled by a stray line.
+      if (distanceToOutlineYards(ring, outline.rings) <= STRAY_YARDS && !outlineRings.some((rings) => ring.some((p) => inRings(p, rings)))) {
+        strayShapes.push({ type, geometry: { type: 'Polygon', coordinates: [ring] } });
+      }
     }
   }
-  return { via: 'course outline (local extract)', outline: { type: outline.type, id: outline.id, name: outline.name }, features, outside, strays };
+  return { via: 'course outline (local extract)', outline: { type: outline.type, id: outline.id, name: outline.name }, features, outside, strays, strayShapes };
 }
