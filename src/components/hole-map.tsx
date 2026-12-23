@@ -129,7 +129,8 @@ function Ground({ hole, v, pts, green, width, height, corner }: { hole: HoleMapS
   );
 }
 
-export function HoleMap({ hole, here, tee, teeColor, target, onTarget, width, height, insetTop = 0, insetBottom = 0, corner = 18, arcs = false }: {
+/** Shared with the satellite view (satellite-map.ios.tsx), which frames and marks the hole the same way. */
+export interface HoleMapProps {
   hole: HoleMapShapes;
   /** Space covered by overlays (header, bottom card) when the map runs full screen: the hole is laid out between. */
   insetTop?: number;
@@ -147,7 +148,9 @@ export function HoleMap({ hole, here, tee, teeColor, target, onTarget, width, he
   onTarget?: (p: LngLat) => void;
   width: number;
   height: number;
-}) {
+}
+
+export function HoleMap({ hole, here, tee, teeColor, target, onTarget, width, height, insetTop = 0, insetBottom = 0, corner = 18, arcs = false }: HoleMapProps) {
   const { from, isYou } = shotOrigin(hole, here, tee);
   const view = holeView(hole, width, height, { tee, top: insetTop + 56, bottom: insetBottom + 44 });
   const v = (p: LngLat) => view.toView(p);

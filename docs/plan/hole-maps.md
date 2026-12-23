@@ -15,9 +15,8 @@ How it works:
 ## What it is
 
 A simple illustrated map of each hole: tee at the bottom, green at the top, the flag at the **centre of the green**
-(nobody publishes the day's real pin), and **your position** with the yards to the flag. No satellite imagery, no
-fairway/OB lines needed. Drawn in the app's own style from map shapes, so it needs no native module or map licence and
-ships over the air.
+(nobody publishes the day's real pin), and **your position** with the yards to the flag. No fairway/OB lines needed.
+The default view is drawn in the app's own style from map shapes, so it works with no signal.
 
 - **Score | Map switch** on the scoring screen (with yards to the green if location is already allowed) and **Hole
   maps** on the course page, shown **only for courses that have a map** (every hole mapped). No map, no switch.
@@ -26,6 +25,9 @@ ships over the air.
   Bottom: **Scoring** (back to the full screen) and **Score** (labelled "Enter score"; slides up the live entry; Save records the hole and
   moves to the next one, staying on the map). The arrows only look at a hole. A small **150** button at the edge shows
   100 / 150 / 200 yard arcs, off by default.
+- **Drawn | Satellite** (iPhone only; remembered). Satellite (`components/satellite-map.ios.tsx`) is Apple imagery via
+  `react-native-maps` (no key), framed like the drawing and fixed in place, with our shapes faintly on top, the same
+  lines, distances, arcs and shot planning. It needs a signal. Elsewhere `satellite-map.tsx` hides the switch.
 - Live position (`useLivePosition`, expo-location `watchPositionAsync`); the dot and distance show when you're within
   350 yds of the hole's line.
 
@@ -47,5 +49,3 @@ none (mostly small/9-hole/practice facilities).
 1. A `course_hole_maps` table (course, hole, line, green, shapes) and an import script for every course with full
    coverage; the app fetches a course's map with its scorecard instead of bundling JSON.
 2. Refresh periodically (OSM gets better over time).
-3. Optional later: satellite view (Apple Maps via react-native-maps, needs a build; keep the drawn map as the
-   fallback, as Apple imagery has no offline download).
