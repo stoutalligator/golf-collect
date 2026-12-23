@@ -1,35 +1,42 @@
 /**
- * Course trading cards (docs/plan/trading-cards.md): a card per course per year (a "set"), whose variant is rolled
- * once, with odds. Pure rules here; the sets themselves (variants, odds, dates) are config in data/config/cards.ts.
+ * Course trading cards (docs/plan/trading-cards.md): one card per course in each open set, whose variant is rolled
+ * once, with odds. A set decides how a card looks; its rarity decides the finish. Pure rules here; the sets themselves
+ * (variants, odds, dates) are config in data/config/cards.ts.
  */
 import type { ISODate } from './types';
 
-export type Rarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
-export const RARITIES: Rarity[] = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
-export const RARITY_LABEL: Record<Rarity, string> = { common: 'Common', uncommon: 'Uncommon', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' };
+/** `insert` sits outside the ladder: a different design altogether. */
+export type Rarity = 'bogey' | 'par' | 'birdie' | 'insert' | 'eagle' | 'albatross';
+export const RARITIES: Rarity[] = ['bogey', 'par', 'birdie', 'insert', 'eagle', 'albatross'];
+export const RARITY_LABEL: Record<Rarity, string> = { bogey: 'Bogey', par: 'Par', birdie: 'Birdie', insert: 'Insert', eagle: 'Eagle', albatross: 'Albatross' };
+
+/** The look of a set's cards. */
+export type CardDesign = 'poster' | 'winter';
+/** The designs an insert can be. */
+export type InsertDesign = 'yardage' | 'postcard' | 'scorecard';
 
 export interface CardVariantDef {
-  /** Also the name of the frame art (`cards/<set>/frames/<id>`). */
+  /** The rarity's name, or `insert-<design>`. Saved with every pull, so never rename one without a migration. */
   id: string;
   name: string;
   rarity: Rarity;
-  /** Chance of this variant, in percent. A set's variants add up to 100. */
+  /** Chance of this variant, in percent of all packs. A set's variants add up to 100. */
   odds: number;
 }
 
 export interface CardSetDef {
-  /** The year, e.g. '2027': also the art folder (`cards/2027/…`). */
   id: string;
   name: string;
+  design: CardDesign;
   /** Cards from this set can be earned from `start` to `end` (inclusive). */
   start: ISODate;
   end: ISODate;
   variants: CardVariantDef[];
 }
 
-/** The set that is open on a date (by the round's play date), if any. */
-export function cardSetFor(date: ISODate, sets: CardSetDef[]): CardSetDef | undefined {
-  return sets.find((s) => date >= s.start && date <= s.end);
+/** Every set open on a date (by the round's play date): each one earns its own card. */
+export function cardSetsFor(date: ISODate, sets: CardSetDef[]): CardSetDef[] {
+  return sets.filter((s) => date >= s.start && date <= s.end);
 }
 
 export const oddsTotal = (variants: CardVariantDef[]): number => variants.reduce((a, v) => a + v.odds, 0);
@@ -45,12 +52,15 @@ export function rollVariant(variants: CardVariantDef[], roll: number): CardVaria
   return variants[variants.length - 1];
 }
 
-/** Chance of each rarity, in percent. */
+/** Chance of each rarity, in percent (all of a set's inserts together). */
 export function rarityOdds(variants: CardVariantDef[]): Record<Rarity, number> {
-  const out: Record<Rarity, number> = { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 };
+  const out: Record<Rarity, number> = { bogey: 0, par: 0, birdie: 0, insert: 0, eagle: 0, albatross: 0 };
   for (const v of variants) out[v.rarity] += v.odds;
   return out;
 }
+
+/** "Birdie", or "Insert · Postcard". */
+export const variantTitle = (v: CardVariantDef) => (v.rarity === 'insert' ? `Insert · ${v.name}` : v.name);
 
 /** A saved trading card pull (table `course_cards`): the variant is rolled once by the server and never changes. */
 export interface CourseCard {

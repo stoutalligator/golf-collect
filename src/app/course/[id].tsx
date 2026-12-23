@@ -1,14 +1,15 @@
 import { router, useIsFocused, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import { courseHeroKeys, firstArt, getArt, useArtRevision } from '@/art';
+import { courseHeroKeys, firstArt, useArtRevision } from '@/art';
 import { Collectible, CourseScene } from '@/art/components';
+import { CardPack } from '@/components/cards/card-pack';
 import { CourseCard } from '@/components/course-card';
-import { CARD_SETS, cardSet } from '@/data/config/cards';
-import { cardSetFor } from '@/domain/cards';
+import { CARD_SETS, cardSet, cardVariant } from '@/data/config/cards';
+import { cardSetsFor } from '@/domain/cards';
 import { Icon } from '@/components/icons';
 import { Animated, enterItem, popIn, Tap } from '@/components/motion';
 import { RoundRow } from '@/components/round-card';
@@ -221,9 +222,9 @@ function SaveButton({ saved, onPress }: { saved: boolean; onPress: () => void })
 function CourseCards({ course }: { course: Course }) {
   const data = useAppData();
   const mine = data.cards.filter((c) => c.courseId === course.id).sort((a, b) => (a.openedAt ? 1 : 0) - (b.openedAt ? 1 : 0) || b.earnedAt.localeCompare(a.earnedAt));
-  const open = cardSetFor(todayISO(), CARD_SETS);
-  const missing = open && !mine.some((c) => c.setId === open.id);
-  if (!mine.length && !open) return null;
+  const open = cardSetsFor(todayISO(), CARD_SETS);
+  const missing = open.filter((s) => !mine.some((c) => c.setId === s.id));
+  if (!mine.length && !open.length) return null;
   const toOpen = mine.filter((c) => !c.openedAt).length;
   return (
     <View style={{ gap: space.md }}>
@@ -231,13 +232,12 @@ function CourseCards({ course }: { course: Course }) {
       {mine.length ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.collectRow} style={styles.collectScroll}>
           {mine.map((c) => {
-            const packArt = getArt(`cards/${c.setId}/pack`);
             const set = cardSet(c.setId);
-            const vname = set?.variants.find((v) => v.id === c.variant)?.name;
+            const vname = cardVariant(c.setId, c.variant)?.name;
             return (
               <Tap key={c.id} scaleTo={0.94} onPress={() => router.push(`/pack/${c.id}`)} style={styles.collectible} accessibilityRole="button" accessibilityLabel={c.openedAt ? `${set?.name} trading card, ${vname}` : `${set?.name} trading card pack, tap to open`}>
                 <View style={{ height: 100, justifyContent: 'center' }}>
-                  {c.openedAt || !packArt ? <CourseCard course={course} variant={c.variant} setId={c.setId} date={c.earnedAt.slice(0, 10)} width={66} interactive={false} /> : <Image source={packArt} resizeMode="contain" style={{ width: 66, height: 100 }} />}
+                  {c.openedAt ? <CourseCard course={course} variant={c.variant} setId={c.setId} date={c.earnedAt.slice(0, 10)} width={66} interactive={false} /> : <CardPack course={course} setId={c.setId} width={66} />}
                 </View>
                 <Text style={styles.collectibleLabel} numberOfLines={2}>{set?.name ?? c.setId}</Text>
                 <Text style={styles.collectibleState}>{c.openedAt ? vname : 'Tap to open'}</Text>
@@ -246,7 +246,7 @@ function CourseCards({ course }: { course: Course }) {
           })}
         </ScrollView>
       ) : null}
-      {missing ? <Text style={styles.cardsHint}>Play a round here before {formatDate(open.end)} to earn a {open.name} pack.</Text> : null}
+      {missing.map((s) => <Text key={s.id} style={styles.cardsHint}>Play a round here before {formatDate(s.end)} to earn a {s.name} pack.</Text>)}
     </View>
   );
 }

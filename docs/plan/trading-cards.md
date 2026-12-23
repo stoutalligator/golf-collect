@@ -1,6 +1,6 @@
 # Plan: course trading cards
 
-**Status:** designed and decided; the 2027 art is made (8 frames and the pack, keyed and measured: `assets/art/cards/2027/`, layout in `src/art/cards.json`). Nothing built in the app yet. Prompts for the art: [assets/_prompts/collectibles/cards.md](../../assets/_prompts/collectibles/cards.md).
+**Status:** redesigned 2026-12-23. Cards are drawn in code (`src/components/course-card.tsx`, `src/components/cards/`); only the course painting is an image. A set decides the design (2027: travel poster; Winter Classic 2026: frost) and a rarity the finish: Bogey, Par, Birdie, Eagle, Albatross, plus inserts (a different design; 2027: yardage page, postcard, scorecard). Each set has its own odds (`src/data/config/cards.ts`), and every set open on a round's date earns its own card. The database change is `supabase/migrations/20261223000100_card_rarities.sql`, which also rerolls Winter Classic cards already earned. **Where the sections below differ (variants, odds, frame and pack art, overlays), this status is right.**
 
 ## The idea
 

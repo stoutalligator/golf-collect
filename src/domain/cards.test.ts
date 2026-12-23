@@ -1,10 +1,13 @@
+// @ts-expect-error the app's tsconfig has no Node types; vitest runs on Node
+import { readFileSync } from 'node:fs';
+
 import { describe, expect, it } from 'vitest';
 
 import { CARD_SETS } from '@/data/config/cards';
 
-import { cardSetFor, oddsTotal, rarityOdds, rollVariant, type CardVariantDef } from './cards';
+import { cardSetsFor, oddsTotal, rarityOdds, rollVariant, type CardVariantDef } from './cards';
 
-const v = (id: string, odds: number, rarity: CardVariantDef['rarity'] = 'common'): CardVariantDef => ({ id, name: id, rarity, odds });
+const v = (id: string, odds: number, rarity: CardVariantDef['rarity'] = 'bogey'): CardVariantDef => ({ id, name: id, rarity, odds });
 
 describe('card sets', () => {
   it('every configured set adds up to 100% and has distinct variants', () => {
@@ -15,18 +18,16 @@ describe('card sets', () => {
     }
   });
 
-  it('finds the set open on a date, and none outside', () => {
-    const sets = [{ ...CARD_SETS[0], id: '2027', start: '2027-01-01', end: '2027-12-31' }, { ...CARD_SETS[0], id: '2028', start: '2028-01-01', end: '2028-12-31' }];
-    expect(cardSetFor('2026-12-31', sets)).toBeUndefined();
-    expect(cardSetFor('2027-01-01', sets)?.id).toBe('2027');
-    expect(cardSetFor('2027-12-31', sets)?.id).toBe('2027');
-    expect(cardSetFor('2028-01-01', sets)?.id).toBe('2028');
-    expect(cardSetFor('2029-06-01', sets)).toBeUndefined();
+  it('finds every set open on a date, and none outside', () => {
+    const sets = [{ ...CARD_SETS[0], id: 'base', start: '2027-01-01', end: '2027-12-31' }, { ...CARD_SETS[0], id: 'event', start: '2027-06-01', end: '2027-06-30' }];
+    expect(cardSetsFor('2026-12-31', sets)).toEqual([]);
+    expect(cardSetsFor('2027-03-01', sets).map((s) => s.id)).toEqual(['base']);
+    expect(cardSetsFor('2027-06-15', sets).map((s) => s.id)).toEqual(['base', 'event']);
   });
 });
 
 describe('rolling a variant', () => {
-  const set = [v('a', 50), v('b', 30), v('c', 15), v('d', 5, 'legendary')];
+  const set = [v('a', 50), v('b', 30), v('c', 15), v('d', 5, 'albatross')];
 
   it('walks the odds in order', () => {
     expect(rollVariant(set, 0).id).toBe('a');
@@ -57,6 +58,14 @@ describe('rolling a variant', () => {
 
   it('adds up odds by rarity', () => {
     const o = rarityOdds(CARD_SETS[0].variants);
-    expect(o).toEqual({ common: 45, uncommon: 30, rare: 16, epic: 8, legendary: 1 });
+    expect(o).toEqual({ bogey: 42, par: 28, birdie: 16, insert: expect.closeTo(7, 6), eagle: 6, albatross: 1 });
+  });
+});
+
+describe('the card migration', () => {
+  it('writes the same variants and odds as the config', () => {
+    const sql = readFileSync('supabase/migrations/20261223000100_card_rarities.sql', 'utf8');
+    const rows = [...sql.matchAll(/\('([^']+)', '([^']+)', '([^']+)', '([^']+)', ([\d.]+), (\d+)\)/g)].map((m) => [m[1], m[2], m[3], m[4], Number(m[5]), Number(m[6])]);
+    expect(rows).toEqual(CARD_SETS.flatMap((s) => s.variants.map((x, i) => [s.id, x.id, x.name, x.rarity, x.odds, i])));
   });
 });

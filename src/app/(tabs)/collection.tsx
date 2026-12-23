@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { getArt } from '@/art';
 import { Badge, Collectible } from '@/art/components';
+import { CardPack } from '@/components/cards/card-pack';
 import { CourseCard } from '@/components/course-card';
 import { Icon } from '@/components/icons';
 import { Animated, CountUp, enterItem, Tap } from '@/components/motion';
@@ -96,12 +96,11 @@ function CardsTile() {
   const sealed = data.cards.filter((c) => !c.openedAt);
   const featured = sealed[0] ?? [...data.cards].sort((a, b) => b.earnedAt.localeCompare(a.earnedAt))[0];
   const { course } = useCourse(featured?.courseId);
-  const packArt = featured ? getArt(`cards/${featured.setId}/pack`) : undefined;
   const showPack = !!featured && (!featured.openedAt || !course);
   return (
     <Tap onPress={() => router.push('/cards')} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={`Trading cards, ${data.cards.length}${sealed.length ? `, ${sealed.length} to open` : ''}`} style={styles.wide}>
       <View style={styles.wideArt}>
-        {!featured ? <LockMark size={44} /> : showPack ? (packArt ? <Image source={packArt} resizeMode="contain" style={{ width: 64, height: 96 }} /> : null) : (
+        {!featured ? <LockMark size={44} /> : showPack ? <CardPack course={course} setId={featured.setId} width={64} /> : (
           <CourseCard course={course!} variant={featured.variant} setId={featured.setId} date={featured.earnedAt.slice(0, 10)} width={64} interactive={false} />
         )}
       </View>

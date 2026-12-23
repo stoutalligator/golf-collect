@@ -7,8 +7,8 @@ import { CourseCard } from '@/components/course-card';
 import { useShowcaseCards } from '@/components/showcase';
 import { PackReveal } from '@/components/pack-reveal';
 import { Tap } from '@/components/motion';
-import { cardSet } from '@/data/config/cards';
-import { RARITY_LABEL } from '@/domain/cards';
+import { cardSet, cardVariant } from '@/data/config/cards';
+import { variantTitle } from '@/domain/cards';
 import { useAppData, useCourse } from '@/state/app-data';
 import { fonts, palettes, radius, space, themed, type } from '@/theme';
 
@@ -17,7 +17,7 @@ const colors = palettes.light;
 
 /**
  * One trading card from the course's collectibles: an unopened pack (earned offline, or you skipped out of the
- * reveal) opens here; an opened card is shown to look at and tilt.
+ * reveal) opens here; an opened card is shown to tilt and turn over.
  */
 export default function PackScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -30,7 +30,7 @@ export default function PackScreen() {
   const [opened, setOpened] = useState(false);
   const wasOpen = !!card?.openedAt;
   const date = card?.earnedAt.slice(0, 10) ?? '';
-  const def = card ? cardSet(card.setId)?.variants.find((v) => v.id === card.variant) : undefined;
+  const def = card ? cardVariant(card.setId, card.variant) : undefined;
 
   return (
     <View style={[styles.root, { paddingTop: insets.top + space.md, paddingBottom: Math.max(insets.bottom, space.lg) }]}>
@@ -39,12 +39,13 @@ export default function PackScreen() {
           <Text style={styles.sub}>Loading…</Text>
         ) : wasOpen ? (
           <>
-            <CourseCard course={course} variant={card.variant} setId={card.setId} date={date} width={310} />
-            {def ? <Text style={styles.kicker}>{RARITY_LABEL[def.rarity]} · {def.name}</Text> : null}
-            <Text style={styles.sub}>{cardSet(card.setId)?.name} · {def?.odds}% of pulls</Text>
+            <CourseCard course={course} variant={card.variant} setId={card.setId} date={date} roundId={card.roundId} width={310} />
+            {def ? <Text style={styles.kicker}>{variantTitle(def)}</Text> : null}
+            <Text style={styles.sub}>{cardSet(card.setId)?.name} · {def?.odds}% of packs</Text>
+            <Text style={styles.sub}>Tap to turn it over</Text>
           </>
         ) : (
-          <PackReveal course={course} setId={card.setId} variantId={card.variant} date={date}
+          <PackReveal course={course} setId={card.setId} variantId={card.variant} date={date} roundId={card.roundId}
             onRevealed={() => { setOpened(true); void data.openCard(card.id).catch(() => {}); }} />
         )}
       </View>

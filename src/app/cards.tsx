@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { getArt } from '@/art';
+import { CardPack } from '@/components/cards/card-pack';
 import { CourseCard } from '@/components/course-card';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import { Empty, SheetScreen } from '@/components/ui';
-import { CARD_SETS, cardSet } from '@/data/config/cards';
-import { cardSetFor, RARITY_LABEL, type CourseCard as Card } from '@/domain/cards';
+import { CARD_SETS, cardSet, cardVariant } from '@/data/config/cards';
+import { cardSetsFor, variantTitle, type CourseCard as Card } from '@/domain/cards';
 import { formatDate, todayISO } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
 import { useAppData, useCourse } from '@/state/app-data';
@@ -15,7 +15,7 @@ import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 /** Every trading card you've earned, a section per set: sealed packs first (tap to open), then the opened cards. */
 export default function Cards() {
   const data = useAppData();
-  const open = cardSetFor(todayISO(), CARD_SETS);
+  const open = cardSetsFor(todayISO(), CARD_SETS)[0];
   // Newest set first; a set you have no cards in is left out (unless it's the one open now, which gets a hint).
   const sets = [...CARD_SETS].sort((a, b) => b.start.localeCompare(a.start)).filter((s) => data.cards.some((c) => c.setId === s.id));
   const toOpen = data.cards.filter((c) => !c.openedAt).length;
@@ -55,8 +55,7 @@ export default function Cards() {
 function CardTile({ card }: { card: Card }) {
   const { course } = useCourse(card.courseId);
   const set = cardSet(card.setId);
-  const def = set?.variants.find((v) => v.id === card.variant);
-  const packArt = getArt(`cards/${card.setId}/pack`);
+  const def = cardVariant(card.setId, card.variant);
   const name = course ? shortCourseName(course.name) : '';
   const sealed = !card.openedAt;
   return (
@@ -64,12 +63,12 @@ function CardTile({ card }: { card: Card }) {
       onPress={() => router.push(`/pack/${card.id}`)}
       scaleTo={0.96}
       accessibilityRole="button"
-      accessibilityLabel={sealed ? `${name} ${set?.name} pack, tap to open` : `${name} ${set?.name} card, ${def?.name}`}
+      accessibilityLabel={sealed ? `${name} ${set?.name} pack, tap to open` : `${name} ${set?.name} card, ${def ? variantTitle(def) : ''}`}
       style={styles.tile}
     >
       <View style={styles.art}>
         {sealed || !course ? (
-          packArt ? <Image source={packArt} resizeMode="contain" style={{ width: 94, height: 141 }} /> : null
+          <CardPack course={course} setId={card.setId} width={94} />
         ) : (
           <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} width={94} interactive={false} />
         )}
@@ -78,7 +77,7 @@ function CardTile({ card }: { card: Card }) {
       {sealed ? (
         <Text style={styles.open}>Tap to open</Text>
       ) : (
-        <Text style={styles.state}>{def ? `${RARITY_LABEL[def.rarity]} · ${def.name}` : ''}</Text>
+        <Text style={styles.state}>{def ? variantTitle(def) : ''}</Text>
       )}
     </Tap>
   );

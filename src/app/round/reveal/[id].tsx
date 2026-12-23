@@ -7,7 +7,7 @@ import { Badge, Collectible, Mark } from '@/art/components';
 import { Animated, CountUp, popIn, Tap } from '@/components/motion';
 import { PackReveal } from '@/components/pack-reveal';
 import { CARD_SETS } from '@/data/config/cards';
-import { cardSetFor, type CourseCard } from '@/domain/cards';
+import { cardSetsFor, type CourseCard } from '@/domain/cards';
 import { Avatar } from '@/components/social';
 import { TIERS } from '@/data/config/game';
 import { tierRank } from '@/domain/collection';
@@ -61,12 +61,12 @@ export default function Reveal() {
     ];
   });
 
-  // Trading card: a live round at a real course may have earned a pack. Ask the server (it also makes the draw),
-  // retrying briefly while the round uploads. A card earned offline waits at the course for later.
-  const eligible = !!round && round.kind === 'course' && round.format !== 'scramble' && !!cardSetFor(round.date, CARD_SETS)
-    && !data.cards.some((c) => c.courseId === round.courseId && c.setId === cardSetFor(round.date, CARD_SETS)?.id && c.openedAt);
+  // Trading cards: a live round at a real course may have earned a pack from each set that's open. Ask the server
+  // (it also makes the draws), retrying briefly while the round uploads. A card earned offline waits at the course.
+  const eligible = !!round && round.kind === 'course' && round.format !== 'scramble'
+    && cardSetsFor(round.date, CARD_SETS).some((s) => !data.cards.some((c) => c.courseId === round.courseId && c.setId === s.id && c.openedAt));
   const [checked, setChecked] = useState(!eligible);
-  const [card, setCard] = useState<CourseCard | null>(null);
+  const [cards, setCards] = useState<CourseCard[]>([]);
   useEffect(() => {
     if (!eligible || !round) return;
     let live = true;
@@ -74,8 +74,8 @@ export default function Reveal() {
       for (let i = 0; i < 3 && live; i++) {
         try {
           const all = await data.claimCards();
-          const mine = all.find((c) => c.courseId === round.courseId && !c.openedAt && c.roundId === round.id);
-          if (mine) { if (live) setCard(mine); break; }
+          const mine = all.filter((c) => c.courseId === round.courseId && !c.openedAt && c.roundId === round.id);
+          if (mine.length) { if (live) setCards(mine); break; }
           if (all.some((c) => c.roundId === round.id)) break;
         } catch { /* offline: leave it for later */ }
         await new Promise((r) => setTimeout(r, 1200));
@@ -89,11 +89,11 @@ export default function Reveal() {
   const hasRound = !!round;
   const steps = useMemo<Step[]>(() => {
     if (!hasRound) return [{ kind: 'done' }];
-    const rest = [...(card ? [{ kind: 'pack' as const, card }] : []), ...earnedSteps];
+    const rest = [...cards.map((card) => ({ kind: 'pack' as const, card })), ...earnedSteps];
     // Nothing earned: the score screen carries the wrap-up itself (one screen, not three).
     return [{ kind: 'score' }, ...rest, ...(rest.length ? [{ kind: 'done' as const }] : [])];
-  }, [hasRound, card, earnedSteps]);
-  const [packOpened, setPackOpened] = useState(false);
+  }, [hasRound, cards, earnedSteps]);
+  const [opened, setOpenedPacks] = useState<string[]>([]);
   const [at, setAt] = useState(0);
   const step = steps[at];
   const rewards = steps.filter((s) => s.kind === 'tier' || s.kind === 'item' || s.kind === 'badge' || s.kind === 'pack').length;
@@ -150,8 +150,8 @@ export default function Reveal() {
             <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind={step.itemKind as never} id={step.id} tier={null} label={short} size={190} />
           </Reward>
         ) : step.kind === 'pack' && course ? (
-          <PackReveal course={course} setId={step.card.setId} variantId={step.card.variant} date={round.date}
-            onRevealed={() => { setPackOpened(true); void data.openCard(step.card.id).catch(() => {}); }} />
+          <PackReveal course={course} setId={step.card.setId} variantId={step.card.variant} date={round.date} roundId={round.id}
+            onRevealed={() => { setOpenedPacks((o) => [...o, step.card.id]); void data.openCard(step.card.id).catch(() => {}); }} />
         ) : step.kind === 'badge' ? (
           <Reward
             kicker={step.tier ? `${tierName(step.tier)} tier` : 'Badge unlocked'}
@@ -180,7 +180,7 @@ export default function Reveal() {
         ) : step.kind === 'score' ? (
           <Primary label={`Reveal ${rewards === 1 ? 'your reward' : `${rewards} rewards`}`} onPress={next} />
         ) : step.kind === 'pack' ? (
-          packOpened ? <Primary label={rewardNo === rewards ? 'Continue' : 'Next'} onPress={next} /> : <Text style={styles.sub}> </Text>
+          opened.includes((step as { card?: CourseCard }).card?.id ?? '') ? <Primary label={rewardNo === rewards ? 'Continue' : 'Next'} onPress={next} /> : <Text style={styles.sub}> </Text>
         ) : (
           <>
             <Primary label={rewardNo === rewards ? 'Continue' : 'Next'} onPress={next} />
