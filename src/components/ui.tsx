@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { Children, Fragment, isValidElement, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Animated as RNAnimated, Modal, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 import { FadeIn, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
-import Svg, { Defs, Pattern, Rect } from 'react-native-svg';
+import Svg, { Path, Rect } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Backdrop } from '@/components/backdrop';
@@ -311,6 +311,10 @@ export function ListRow({ icon, label, sub, onPress, right, chevron = true }: {
   );
 }
 
+/** Slanted mowing stripes, each drawn as its own shape: a rotated repeating pattern comes out as triangles on iPhone. */
+const MOWN_W = 600;
+const MOWN_STRIPES = Array.from({ length: MOWN_W / 14 + 1 }, (_, i) => `M${i * 14 - 7} 12L${i * 14} 0h7L${i * 14} 12Z`).join('');
+
 /**
  * Progress toward a goal. `fairway` is for the big totals (Trophy Room, the top of Badges and of each shelf): a mown
  * fairway with the ball leading it up to the pin. `segments` is for small counts (2 of 3 rounds, a league's rounds),
@@ -349,14 +353,9 @@ export function ProgressBar({ value, max, variant = 'bar' }: { value: number; ma
       <View style={styles.fairwayRun}>
         <Animated.View style={[styles.fairwayFill, fill]}>
           <View style={styles.mown}>
-            <Svg width={600} height={12}>
-              <Defs>
-                <Pattern id="mown" patternUnits="userSpaceOnUse" width={12} height={12} patternTransform="rotate(30)">
-                  <Rect width={12} height={12} fill={colors.mapFairway} />
-                  <Rect width={6} height={12} fill={colors.mapGreen} />
-                </Pattern>
-              </Defs>
-              <Rect width={600} height={12} fill="url(#mown)" />
+            <Svg width={MOWN_W} height={12}>
+              <Rect width={MOWN_W} height={12} fill={colors.mapFairway} />
+              <Path d={MOWN_STRIPES} fill={colors.mapGreen} />
             </Svg>
           </View>
           <View style={[styles.ball, done && styles.ballIn]}><View style={styles.dimple} /></View>
