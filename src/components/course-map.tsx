@@ -163,11 +163,11 @@ export function CourseMap({ courseId, holeNumber, shownNumber, teeId, preview = 
   );
 }
 
-/** A cream key in the toolbar under the map. With `iconOnly` the label is just for screen readers. */
+/** A cream button in the toolbar under the map. With `iconOnly` the label is just for screen readers. */
 export function MapButton({ icon, label, onPress, iconOnly = false }: { icon: IconName; label: string; onPress: () => void; iconOnly?: boolean }) {
   return (
-    <Key onMap label={label} onPress={onPress} style={[styles.button, iconOnly ? styles.buttonSmall : styles.buttonWide]}>
-      <Icon name={icon} size={19} color={colors.fairwayDeep} strokeWidth={1.9} />
+    <Key onMap label={label} onPress={onPress} radius={23} style={[styles.button, iconOnly ? styles.buttonSmall : styles.buttonWide]}>
+      <Icon name={icon} size={18} color={colors.fairwayDeep} strokeWidth={1.9} />
       {iconOnly ? null : <Text style={styles.buttonText} numberOfLines={1}>{label}</Text>}
     </Key>
   );
@@ -175,8 +175,8 @@ export function MapButton({ icon, label, onPress, iconOnly = false }: { icon: Ic
 
 function HoleArrow({ icon, label, onPress }: { icon: 'chevron-left' | 'chevron-right'; label: string; onPress?: () => void }) {
   return (
-    <Key onMap label={label} onPress={onPress} disabled={!onPress} radius={14} style={styles.arrow}>
-      <Icon name={icon} size={22} color={colors.fairwayDeep} strokeWidth={2.2} />
+    <Key onMap label={label} onPress={onPress} disabled={!onPress} radius={19} style={styles.arrow}>
+      <Icon name={icon} size={19} color={colors.fairwayDeep} strokeWidth={2} />
     </Key>
   );
 }
@@ -199,7 +199,7 @@ const styles = themed(() => StyleSheet.create({
   facts: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   fact: { fontFamily: fonts.bodyMedium, fontSize: 11.5, color: colors.onDarkMuted, flexShrink: 1 },
   teeDot: { width: 8, height: 8, borderRadius: 4, borderWidth: 1, borderColor: colors.onDark },
-  arrow: { width: 48, height: 48 },
+  arrow: { width: 38, height: 38 },
   readouts: { flexDirection: 'row', alignItems: 'flex-end', marginTop: 8, paddingTop: 6, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.mapGlassBorder },
   readout: { flex: 1, alignItems: 'center' },
   yards: { fontFamily: fonts.display, fontSize: 24, lineHeight: 34, color: colors.onDarkMuted, fontVariant: ['tabular-nums'] },
@@ -211,10 +211,10 @@ const styles = themed(() => StyleSheet.create({
   arcsText: { fontFamily: fonts.bodyBold, fontSize: 11, color: colors.onDark, fontVariant: ['tabular-nums'] },
   credit: { position: 'absolute', right: space.lg + 4, fontFamily: fonts.body, fontSize: 9.5, color: colors.onDarkMuted, backgroundColor: colors.mapGlass, paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.pill, overflow: 'hidden' },
   toolbar: { position: 'absolute', left: space.md, right: space.md, flexDirection: 'row', gap: space.sm },
-  button: { height: 54, flexDirection: 'row', gap: 8, ...shadow.float },
-  buttonSmall: { width: 66 },
+  button: { height: 46, flexDirection: 'row', gap: 8 },
+  buttonSmall: { width: 46 },
   buttonWide: { flex: 1 },
-  buttonText: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.fairwayDeep },
+  buttonText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.fairwayDeep },
   message: { alignItems: 'center', gap: space.sm, padding: space.md },
   messageText: { fontFamily: fonts.bodyMedium, fontSize: 14, textAlign: 'center', color: colors.onDark },
   retry: { paddingHorizontal: space.lg, paddingVertical: space.sm, borderRadius: radius.pill, backgroundColor: colors.onDark },

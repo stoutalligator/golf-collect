@@ -38,9 +38,8 @@ const light = {
   success: '#4F7A3A',
   /** The line round an earned badge: black on light pages, white on dark ones. */
   badgeOutline: '#10261F',
-  /** The solid edge under a keycap (components/key.tsx), on the page and on the hole map's cream keys. */
+  /** The solid edge under a keycap (components/key.tsx), on the page. */
   keyEdge: '#D5CCB6',
-  mapKeyEdge: '#B9AE93',
   /** The fairway or green you're aiming for on the shot pads. */
   greenSoft: '#A9CF8C',
   danger: '#9B2C1F',
@@ -126,7 +125,6 @@ const dark: typeof light = {
   success: '#8DBB74',
   badgeOutline: '#FFFFFF',
   keyEdge: '#0A0F0C',
-  mapKeyEdge: '#B9AE93',
   greenSoft: '#A9CF8C',
   danger: '#E8826F',
   hairline: '#2A342E',
@@ -238,6 +236,10 @@ const shadowFor = (s: Scheme) => ({
     shadowRadius: 14,
     shadowOffset: { width: 0, height: 6 },
     elevation: 6,
+  },
+  /** Buttons over the hole map: the layered look (a fine edge, a tight and a wide shadow), the same in light and dark. */
+  mapButton: {
+    boxShadow: '0 0 0 1px rgba(205,176,115,0.55), 0 1px 2px rgba(0,0,0,0.32), 0 6px 14px rgba(0,0,0,0.34)',
   },
   /** Labels on the hole map: a lighter lift. */
   floatSmall: {
