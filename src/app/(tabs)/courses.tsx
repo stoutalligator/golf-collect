@@ -2,11 +2,12 @@ import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Linking, StyleSheet, Text, View } from 'react-native';
 
+import { CourseRowsSkeleton } from '@/components/skeletons';
 import { Icon } from '@/components/icons';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import { CourseThumb } from '@/components/round-card';
 import { AvatarStack } from '@/components/social';
-import { Button, Chips, Empty, Group, Loading, SearchField, SheetScreen } from '@/components/ui';
+import { Button, Chips, Empty, Group, SearchField, SheetScreen } from '@/components/ui';
 import { TIERS } from '@/data/config/game';
 import { COURSE_DATA_ATTRIBUTION } from '@/data/repository';
 import { distanceMiles, formatMiles } from '@/domain/geo';
@@ -78,7 +79,7 @@ export default function Courses() {
         ) : null}
       </View>
       {list.length === 0 && (searching || (origin && nearbyDoneFor !== originKey)) ? (
-        <Loading label={searching ? 'Searching…' : 'Finding courses near you…'} />
+        <CourseRowsSkeleton rows={6} label={searching ? 'Searching' : 'Finding courses near you'} />
       ) : list.length === 0 ? (
         <Empty title="Nothing here yet" body={filter === 'wishlist' ? 'Bookmark a course to add it to your wishlist.' : 'No courses match your search.'} />
       ) : (

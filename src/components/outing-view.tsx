@@ -6,6 +6,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Platform, Share, StyleSheet, Text, View } from 'react-native';
 
+import { HopDots } from '@/components/hop-dots';
 import { Icon, type IconName } from '@/components/icons';
 import { Animated, popIn, Tap } from '@/components/motion';
 import { CourseThumb } from '@/components/round-card';
@@ -166,7 +167,7 @@ function RsvpButton({ label, icon, on, busy, onPress, quiet }: { label: string; 
   return (
     <Tap onPress={onPress} disabled={busy} haptic={on ? 'none' : quiet ? 'tap' : 'success'} scaleTo={0.96} accessibilityRole="button" accessibilityState={{ selected: on }} style={[styles.rsvpBtn, on && (quiet ? styles.rsvpOut : styles.rsvpIn)]}>
       <Icon name={icon} size={16} color={on ? colors.cream : colors.fairway} strokeWidth={2.2} />
-      <Text style={[styles.rsvpText, on && { color: colors.cream }]}>{busy ? '…' : label}</Text>
+      {busy ? <HopDots color={on ? colors.cream : colors.fairway} size={5} /> : <Text style={[styles.rsvpText, on && { color: colors.cream }]}>{label}</Text>}
     </Tap>
   );
 }

@@ -1,12 +1,14 @@
 import { router } from 'expo-router';
 import { Children, Fragment, isValidElement, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Animated as RNAnimated, Modal, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
-import { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import { Animated as RNAnimated, Modal, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
+import { FadeIn, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import Svg, { Defs, Pattern, Rect } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Backdrop } from '@/components/backdrop';
 import { Icon, type IconName } from '@/components/icons';
-import { PullLoader } from '@/components/golf-loader';
+import { GolfLoader, PullLoader } from '@/components/golf-loader';
+import { HopDots } from '@/components/hop-dots';
 import { Animated, CountUp, SPRING, Tap, useFill } from '@/components/motion';
 import type { HapticKind } from '@/lib/haptics';
 import { useAppData } from '@/state/app-data';
@@ -309,11 +311,57 @@ export function ListRow({ icon, label, sub, onPress, right, chevron = true }: {
   );
 }
 
-export function ProgressBar({ value, max }: { value: number; max: number }) {
+/**
+ * Progress toward a goal. `fairway` is for the big totals (Trophy Room, the top of Badges and of each shelf): a mown
+ * fairway with the ball leading it up to the pin. `segments` is for small counts (2 of 3 rounds, a league's rounds),
+ * `thin` for under badges, and the plain `bar` for everything else.
+ */
+export function ProgressBar({ value, max, variant = 'bar' }: { value: number; max: number; variant?: 'bar' | 'thin' | 'segments' | 'fairway' }) {
   const fill = useFill(max > 0 ? Math.min(1, value / max) : 0);
+  const done = max > 0 && value >= max;
+  const a11y = { accessibilityRole: 'progressbar' as const, accessibilityValue: { min: 0, max, now: value } };
+  // Too many to count at a glance: an ordinary bar.
+  if (variant === 'segments' && max > 0 && max <= 12) {
+    return (
+      <View style={styles.segments} {...a11y}>
+        {Array.from({ length: max }, (_, i) => (
+          <View key={i} style={styles.segment}>
+            {i < value ? <Animated.View entering={FadeIn.delay(120 + i * 110).duration(250)} style={styles.segmentOn} /> : null}
+          </View>
+        ))}
+      </View>
+    );
+  }
+  if (variant !== 'fairway') {
+    const thin = variant === 'thin';
+    return (
+      <View style={[styles.progressTrack, thin && styles.progressThin]} {...a11y}>
+        <Animated.View style={[styles.progressFill, thin && styles.progressThin, fill]} />
+      </View>
+    );
+  }
   return (
-    <View style={styles.progressTrack} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max, now: value }}>
-      <Animated.View style={[styles.progressFill, fill]} />
+    <View style={styles.fairway} {...a11y}>
+      <View style={styles.fairwayTrack} />
+      <View style={styles.cup} />
+      <View style={styles.pole} />
+      <View style={styles.pennant} />
+      <View style={styles.fairwayRun}>
+        <Animated.View style={[styles.fairwayFill, fill]}>
+          <View style={styles.mown}>
+            <Svg width={600} height={12}>
+              <Defs>
+                <Pattern id="mown" patternUnits="userSpaceOnUse" width={12} height={12} patternTransform="rotate(30)">
+                  <Rect width={12} height={12} fill={colors.mapFairway} />
+                  <Rect width={6} height={12} fill={colors.mapGreen} />
+                </Pattern>
+              </Defs>
+              <Rect width={600} height={12} fill="url(#mown)" />
+            </Svg>
+          </View>
+          <View style={[styles.ball, done && styles.ballIn]}><View style={styles.dimple} /></View>
+        </Animated.View>
+      </View>
     </View>
   );
 }
@@ -323,6 +371,9 @@ export function Button({ label, onPress, variant = 'primary', icon, disabled, ha
   label: string; onPress: () => void; variant?: 'primary' | 'secondary'; icon?: IconName; disabled?: boolean; haptic?: HapticKind; style?: ViewStyle;
 }) {
   const primary = variant === 'primary';
+  // A label ending in "…" means it's working on it ("Saving…"): the ellipsis becomes hopping balls.
+  const busy = label.endsWith('…');
+  const text = busy ? label.slice(0, -1) : label;
   return (
     <Tap
       onPress={onPress}
@@ -331,10 +382,12 @@ export function Button({ label, onPress, variant = 'primary', icon, disabled, ha
       scaleTo={0.97}
       swish={!disabled}
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
-      style={[primary ? styles.btnPrimary : styles.btnSecondary, disabled && { opacity: 0.4 }, style]}>
+      accessibilityState={{ disabled, busy }}
+      accessibilityLabel={label}
+      style={[primary ? styles.btnPrimary : styles.btnSecondary, disabled && { opacity: busy ? 0.85 : 0.4 }, style]}>
       {icon ? <Icon name={icon} size={18} color={primary ? colors.cream : colors.fairway} /> : null}
-      <Text style={primary ? styles.btnPrimaryText : styles.btnSecondaryText}>{label}</Text>
+      {text ? <Text style={primary ? styles.btnPrimaryText : styles.btnSecondaryText}>{text}</Text> : null}
+      {busy ? <HopDots color={primary ? colors.cream : colors.fairway} /> : null}
     </Tap>
   );
 }
@@ -356,11 +409,11 @@ export function LockMark({ size = 20 }: { size?: number }) {
   );
 }
 
-/** Centered spinner with an optional line of text (used while a course scorecard loads). */
+/** Centered golf loader with an optional line of text (used while a course scorecard loads). */
 export function Loading({ label }: { label?: string }) {
   return (
     <View style={styles.loading} accessibilityLiveRegion="polite">
-      <ActivityIndicator color={colors.fairway} />
+      <GolfLoader />
       {label ? <Text style={[type.caption, { color: colors.inkMuted }]}>{label}</Text> : null}
     </View>
   );
@@ -407,7 +460,7 @@ export function ActionSheet({ visible, title, body, actions, onClose }: {
                 }}
                 style={[styles.sheetAction, a.destructive && styles.sheetActionDanger, busy && busy !== a.label && { opacity: 0.5 }]}>
                 {a.icon ? <Icon name={a.icon} size={18} color={a.destructive ? colors.white : colors.fairway} /> : null}
-                <Text style={[styles.sheetActionText, a.destructive && styles.sheetActionTextDanger]}>{busy === a.label ? 'Working…' : a.label}</Text>
+                {busy === a.label ? <HopDots color={a.destructive ? colors.white : colors.fairway} /> : <Text style={[styles.sheetActionText, a.destructive && styles.sheetActionTextDanger]}>{a.label}</Text>}
               </Tap>
             ))}
             <Tap onPress={onClose} disabled={!!busy} haptic="tap" scaleTo={0.97} accessibilityRole="button" style={styles.sheetCancel}>
@@ -488,8 +541,23 @@ const styles = themed(() => StyleSheet.create({
   rowIcon: { width: 32, height: 32, borderRadius: 16, backgroundColor: colors.tint, alignItems: 'center', justifyContent: 'center' },
   rowLabel: { fontFamily: fonts.bodyMedium, fontSize: 16, color: colors.ink },
   rowSub: { ...type.caption, fontSize: 13, color: colors.inkMuted },
-  progressTrack: { height: 6, borderRadius: 3, backgroundColor: colors.paper, overflow: 'hidden' },
+  progressTrack: { height: 6, borderRadius: 3, backgroundColor: colors.tint, overflow: 'hidden' },
   progressFill: { height: 6, borderRadius: 3, backgroundColor: colors.gold },
+  progressThin: { height: 4, borderRadius: 2 },
+  segments: { flexDirection: 'row', gap: 4 },
+  segment: { flex: 1, height: 8, borderRadius: 4, backgroundColor: colors.tint, overflow: 'hidden' },
+  segmentOn: { flex: 1, backgroundColor: colors.gold },
+  fairway: { height: 32 },
+  fairwayTrack: { position: 'absolute', left: 0, right: 0, bottom: 3, height: 12, borderRadius: 6, backgroundColor: colors.tint },
+  fairwayRun: { position: 'absolute', left: 0, right: 14, bottom: 3, height: 12 },
+  fairwayFill: { height: 12, minWidth: 12 },
+  mown: { ...StyleSheet.absoluteFill, borderRadius: 6, overflow: 'hidden' },
+  cup: { position: 'absolute', right: 5, bottom: 6, width: 16, height: 6, borderRadius: 3, backgroundColor: colors.fairway },
+  pole: { position: 'absolute', right: 12, bottom: 9, width: 2, height: 23, backgroundColor: colors.fairway },
+  pennant: { position: 'absolute', right: 14, top: 0, width: 0, height: 0, borderTopWidth: 6, borderBottomWidth: 6, borderRightWidth: 14, borderTopColor: 'transparent', borderBottomColor: 'transparent', borderRightColor: colors.gold },
+  ball: { position: 'absolute', right: -7, bottom: -1, width: 14, height: 14, borderRadius: 7, borderWidth: 1.5, borderColor: colors.fairway, backgroundColor: colors.creamLight },
+  ballIn: { bottom: 1, transform: [{ scale: 0.72 }] },
+  dimple: { position: 'absolute', top: 2.5, left: 3, width: 3, height: 3, borderRadius: 1.5, backgroundColor: colors.fairway },
   btnPrimary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, backgroundColor: colors.fairway, borderRadius: radius.pill, minHeight: 54, paddingHorizontal: space.xl, ...shadow.card },
   btnPrimaryText: { fontFamily: fonts.bodySemibold, fontSize: 17, color: colors.cream, letterSpacing: 0.2 },
   btnSecondary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, backgroundColor: colors.creamLight, borderRadius: radius.pill, minHeight: 48, paddingHorizontal: space.xl, borderWidth: 1, borderColor: colors.rule },

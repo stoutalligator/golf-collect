@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
+import { CoursePageSkeleton } from '@/components/skeletons';
 import { courseHeroKeys, firstArt, useArtRevision } from '@/art';
 import { Collectible, CourseScene } from '@/art/components';
 import { CardPack } from '@/components/cards/card-pack';
@@ -15,7 +16,7 @@ import { Animated, enterItem, popIn, Tap } from '@/components/motion';
 import { RoundRow } from '@/components/round-card';
 import { Avatar } from '@/components/social';
 import { PremiumTag } from '@/components/premium';
-import { Button, Empty, Group, IconButton, Loading, SectionHeader, StatStrip, usePullToRefresh } from '@/components/ui';
+import { Button, Empty, Group, IconButton, SectionHeader, StatStrip, usePullToRefresh } from '@/components/ui';
 import { TIERS } from '@/data/config/game';
 import { formatToPar } from '@/domain/stats';
 import { countsForStats, roundOwner, type Course } from '@/domain/types';
@@ -71,7 +72,7 @@ export default function CourseDetail() {
   const { course, loading } = useCourse(id);
   useArtRevision(); // re-render when uploaded heroes arrive (the hero lookup below)
   const mapped = useHasHoleMap(id);
-  if (loading) return <Loading label="Loading course…" />;
+  if (loading) return <CoursePageSkeleton />;
   if (!course) return <Empty title="Course not found" body="It may have been removed." />;
 
   const col = data.collections.get(course.id);

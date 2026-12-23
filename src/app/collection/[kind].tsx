@@ -42,7 +42,7 @@ export default function CollectionCase() {
           {shelf.premiumLocked ? <PremiumTag /> : <Text style={styles.count}>{shelf.earned.length}<Text style={styles.of}> / {shelf.total}</Text></Text>}
           {tierCounts.length ? <Text style={styles.tiers}>{tierCounts.map((t) => `${t.n} ${t.name}`).join(' · ')}</Text> : null}
         </View>
-        {shelf.premiumLocked ? null : <ProgressBar value={shelf.earned.length} max={shelf.total} />}
+        {shelf.premiumLocked ? null : <ProgressBar variant="fairway" value={shelf.earned.length} max={shelf.total} />}
         <Text style={styles.hint}>{shelf.hint}</Text>
         {shelf.premiumLocked ? <Button label="See Premium" onPress={() => router.push('/premium?feature=framed-scorecard')} /> : null}
       </View>
@@ -87,7 +87,7 @@ function Row({ entry, kind }: { entry: ShelfEntry; kind: CollectibleItem }) {
       <View style={styles.rowText}>
         <Text style={[styles.rowName, locked && styles.rowNameLocked]} numberOfLines={2}>{short}</Text>
         <Text style={[styles.rowLine, locked && styles.rowLineLocked]} numberOfLines={2}>{line.text}</Text>
-        {state.progress && locked ? <ProgressBar value={state.progress.current} max={state.progress.target} /> : null}
+        {state.progress && locked ? <ProgressBar variant="segments" value={state.progress.current} max={state.progress.target} /> : null}
       </View>
       <Icon name="chevron-right" size={16} color={colors.inkMuted} strokeWidth={2} />
     </Tap>

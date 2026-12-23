@@ -34,7 +34,7 @@ export default function Achievements() {
     <SheetScreen title="Badges" back>
       <View style={styles.summary}>
         <Text style={styles.summaryValue}>{earned}<Text style={styles.summaryOf}> of {all.length} earned</Text></Text>
-        <ProgressBar value={earned} max={all.length} />
+        <ProgressBar variant="fairway" value={earned} max={all.length} />
       </View>
 
       {next.length ? (
@@ -101,12 +101,12 @@ function BadgeCell({ a }: { a: AchievementState }) {
         {a.def.tiers ? (
           // Tiered counter: always shows the running count against the next tier (or the top tier once past it).
           <View style={styles.cellTierWrap}>
-            <ProgressBar value={Math.min(a.current, a.target)} max={a.target} />
+            <ProgressBar variant="thin" value={Math.min(a.current, a.target)} max={a.target} />
             <Text style={styles.cellTier} numberOfLines={1}>{tierLine(a)}</Text>
           </View>
         ) : !a.earned && !hidden && a.target > 1 ? (
           <View style={styles.cellProgress}>
-            <ProgressBar value={a.current} max={a.target} />
+            <ProgressBar variant="thin" value={a.current} max={a.target} />
           </View>
         ) : null}
       </Tap>

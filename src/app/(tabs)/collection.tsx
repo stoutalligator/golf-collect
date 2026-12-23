@@ -35,7 +35,7 @@ export default function Collection() {
             <Text style={styles.summaryOf}> / {total}</Text>
           </Text>
         </View>
-        <ProgressBar value={owned} max={total} />
+        <ProgressBar variant="fairway" value={owned} max={total} />
         <Text style={styles.summaryLine}>
           {data.meData.coursesPlayed} courses played  ·  {complete} full {complete === 1 ? 'set' : 'sets'}  ·  {badgesEarned.length} badges
         </Text>

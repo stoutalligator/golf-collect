@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { CourseRowsSkeleton } from '@/components/skeletons';
 import { Collectible, SceneImage } from '@/art/components';
 import { Icon } from '@/components/icons';
 import { Avatar } from '@/components/social';
@@ -374,7 +375,7 @@ export default function NewRound() {
               <>
                 <Text style={styles.label}>Near you</Text>
                 {loc.status === 'loading' ? (
-                  <Loading label="Finding courses near you…" />
+                  <CourseRowsSkeleton rows={4} label="Finding courses near you" />
                 ) : loc.status === 'denied' ? (
                   <View style={styles.locNote}>
                     <Icon name="pin" size={18} color={colors.fairway} />

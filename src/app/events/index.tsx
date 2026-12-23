@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { HopDots } from '@/components/hop-dots';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import { EventCard, EventRoundTicket } from '@/components/event-card';
 import { PremiumTag, usePremiumGate } from '@/components/premium';
@@ -140,7 +141,7 @@ export default function Events() {
 function Small({ label, onPress, busy, quiet, disabled }: { label: string; onPress: () => void; busy?: boolean; quiet?: boolean; disabled?: boolean }) {
   return (
     <Tap onPress={onPress} disabled={busy || disabled} haptic={quiet ? 'tap' : 'press'} scaleTo={0.94} accessibilityRole="button" accessibilityLabel={label} style={[styles.small, quiet && styles.smallQuiet, (busy || disabled) && { opacity: 0.5 }]}>
-      <Text style={[styles.smallText, quiet && styles.smallTextQuiet]}>{busy ? '…' : label}</Text>
+      {busy ? <HopDots color={quiet ? colors.fairway : colors.cream} size={5} /> : <Text style={[styles.smallText, quiet && styles.smallTextQuiet]}>{label}</Text>}
     </Tap>
   );
 }

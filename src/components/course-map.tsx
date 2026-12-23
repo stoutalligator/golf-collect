@@ -11,6 +11,7 @@ import { useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { GolfLoader } from '@/components/golf-loader';
 import { HoleMap, shotOrigin, teeMarkerColor } from '@/components/hole-map';
 import { Icon, type IconName } from '@/components/icons';
 import { Key } from '@/components/key';
@@ -58,6 +59,7 @@ export function CourseMap({ courseId, holeNumber, shownNumber, teeId, preview = 
   if (!hole) {
     card = (
       <View style={styles.message}>
+        {loading ? <GolfLoader onDark /> : null}
         <Text style={styles.messageText}>{loading ? 'Loading hole map…' : failed ? 'Couldn’t load the map. Once it has loaded it works offline.' : 'No map for this course yet.'}</Text>
         {failed ? (
           <Tap onPress={retry} haptic="tap" accessibilityRole="button" style={styles.retry}>

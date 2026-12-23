@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { GolfLoader } from '@/components/golf-loader';
 import { CourseCard } from '@/components/course-card';
 import { useShowcaseCards } from '@/components/showcase';
 import { PackReveal } from '@/components/pack-reveal';
@@ -36,7 +37,7 @@ export default function PackScreen() {
     <View style={[styles.root, { paddingTop: insets.top + space.md, paddingBottom: Math.max(insets.bottom, space.lg) }]}>
       <View style={styles.stage}>
         {!card || !course ? (
-          <Text style={styles.sub}>Loading…</Text>
+          <GolfLoader onDark />
         ) : wasOpen ? (
           <>
             <CourseCard course={course} variant={card.variant} setId={card.setId} date={date} roundId={card.roundId} width={310} />

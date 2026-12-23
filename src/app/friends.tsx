@@ -8,8 +8,10 @@
  */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Share, StyleSheet, Text, View } from 'react-native';
+import { Share, StyleSheet, Text, View } from 'react-native';
 
+import { GolfLoader } from '@/components/golf-loader';
+import { HopDots } from '@/components/hop-dots';
 import { Icon } from '@/components/icons';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import { Avatar } from '@/components/social';
@@ -227,7 +229,7 @@ function FindTab({ busy, act, onInvite }: { busy: string | null; act: Act; onInv
         <SearchField value={query} onChange={setQuery} placeholder="Name or @username" />
         {q.length >= 2 ? (
           searching && !showing ? (
-            <View style={styles.searching}><ActivityIndicator color={colors.fairway} /><Text style={styles.note}>Searching…</Text></View>
+            <View style={styles.searching}><GolfLoader /><Text style={styles.note}>Searching…</Text></View>
           ) : showing && showing.length === 0 ? (
             <Text style={styles.note}>No golfers match “{q}”. Check the spelling, try just a first name, or invite them below.</Text>
           ) : showing ? (
@@ -288,7 +290,7 @@ function PersonRow({ player, sub, onPress, children }: { player: Player; sub?: s
 function SmallButton({ label, onPress, busy, quiet }: { label: string; onPress: () => void; busy?: boolean; quiet?: boolean }) {
   return (
     <Tap onPress={onPress} disabled={busy} haptic={quiet ? 'tap' : 'press'} scaleTo={0.94} swish={!quiet} accessibilityRole="button" accessibilityLabel={label} style={[styles.small, quiet && styles.smallQuiet, busy && { opacity: 0.5 }]}>
-      <Text style={[styles.smallText, quiet && styles.smallTextQuiet]}>{busy ? '…' : label}</Text>
+      {busy ? <HopDots color={quiet ? colors.fairway : colors.cream} size={5} /> : <Text style={[styles.smallText, quiet && styles.smallTextQuiet]}>{label}</Text>}
     </Tap>
   );
 }

@@ -65,7 +65,7 @@ export function EventCard({ eventId, header = false }: { eventId: string; header
               <Text style={styles.progressText}>{played >= total ? (event.kind === 'league' ? 'Season complete' : 'Complete') : `Round ${Math.min(played + 1, total)} of ${total}`}</Text>
               {standing ? <Text style={styles.standing}>{standing}</Text> : null}
             </View>
-            <ProgressBar value={played} max={total} />
+            <ProgressBar variant="segments" value={played} max={total} />
           </View>
         ) : null}
         <View style={styles.nextRow}>
