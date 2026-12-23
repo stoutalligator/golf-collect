@@ -13,7 +13,6 @@ import { roundGroupKey, roundOwner, type Round, type RoundKind } from '@/domain/
 import { addDaysISO, formatDay, todayISO } from '@/lib/format';
 import { uuid } from '@/lib/ids';
 import { useLocation } from '@/lib/location';
-import { shortCourseName } from '@/lib/names';
 import { useAppData, useCourse } from '@/state/app-data';
 import { linkableEventRounds, liveEventGroup, myEventRound } from '@/state/events';
 import { isNineHole, playLayout } from '@/domain/layout';
@@ -358,7 +357,7 @@ export default function NewRound() {
         {layout ? (
           <Tap haptic="select" scaleTo={0.98} style={styles.selected} disabled={!!joinRound} onPress={() => setCourseId(undefined)} accessibilityRole="button" accessibilityLabel="Change course">
             {course && kind === 'course' ? (
-              <Collectible courseId={course.id} region={course.region} kind="ball-marker" tier={data.collections.get(course.id)?.tier?.tier} label={shortCourseName(course.name)} size={52} />
+              <Collectible courseId={course.id} kind="ball-marker" tier={data.collections.get(course.id)?.tier?.tier} size={52} />
             ) : <SceneImage seed={layout.id} style={styles.selectedThumb} />}
             <View style={{ flex: 1 }}>
               <Text style={styles.selectedName}>{layout.name}</Text>

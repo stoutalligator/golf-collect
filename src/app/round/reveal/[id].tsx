@@ -6,15 +6,15 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Collectible, Mark } from '@/art/components';
 import { Animated, CountUp, popIn, Tap } from '@/components/motion';
 import { PackReveal } from '@/components/pack-reveal';
-import { badgeKind, badgeProps } from '@/components/badge';
-import { BadgeRecap } from '@/components/badge-recap';
+import { Badge, badgeKind, badgeProps } from '@/components/badge';
+import { RewardGrid } from '@/components/reward-grid';
 import { EarnedAgainBadge, TierUpBadge, UnlockBadge } from '@/components/badge-moments';
 import { CARD_SETS } from '@/data/config/cards';
 import { cardSetsFor, type CourseCard } from '@/domain/cards';
 import { Avatar } from '@/components/social';
 import { TIERS } from '@/data/config/game';
 import { tierRank } from '@/domain/collection';
-import { eclecticChanges } from '@/domain/eclectic';
+import { eclecticCard, eclecticChanges } from '@/domain/eclectic';
 import { formatToPar, type RoundSummary } from '@/domain/stats';
 import type { Round } from '@/domain/types';
 import { tierLine, tierName, type AchievementState } from '@/domain/achievements';
@@ -28,9 +28,6 @@ import { FadeIn } from 'react-native-reanimated';
 
 /** The reveal is an always-dark celebration: it looks the same in light and dark mode. */
 const colors = palettes.light;
-/** A round with more badges than this shows them all on one screen instead of one at a time. */
-const MOST_BADGES_ONE_BY_ONE = 3;
-
 /** A collectible's condition with the course named instead of "here". */
 const atCourse = (howToEarn: string, course: string) =>
   /here/i.test(howToEarn) ? howToEarn.replace(/here/i, `at ${course}`) : `${howToEarn} · ${course}`;
@@ -41,11 +38,15 @@ type Step =
   | { kind: 'item'; id: string; itemKind: string; name: string; howToEarn: string }
   | { kind: 'pack'; card: CourseCard }
   | { kind: 'badge'; state: AchievementState; line?: string }
+  | { kind: 'collectibles'; rewards: Unlock[] }
   | { kind: 'badges'; states: AchievementState[] }
   | { kind: 'done' };
 
+/** A collectible unlocked this round: a ball marker tier, or one of the course's items. */
+type Unlock = Extract<Step, { kind: 'tier' | 'item' }>;
+
 /** How many rewards a step shows. */
-const rewardsIn = (s: Step) => (s.kind === 'badges' ? s.states.length : s.kind === 'score' || s.kind === 'done' ? 0 : 1);
+const rewardsIn = (s: Step) => (s.kind === 'badges' ? s.states.length : s.kind === 'collectibles' ? s.rewards.length : s.kind === 'score' || s.kind === 'done' ? 0 : 1);
 
 /**
  * The moment after "Finish Round": your score, then each thing the round earned revealed one at a time
@@ -64,12 +65,14 @@ export default function Reveal() {
     if (!round) return [];
     const earned = data.earnedInRound(round);
     const tier = earned.tier ? TIERS.find((t) => t.tier === earned.tier!.tier) : undefined;
-    return [
+    const unlocks: Unlock[] = [
       ...(tier ? [{ kind: 'tier' as const, tier }] : []),
       ...earned.items.map((i) => ({ kind: 'item' as const, id: i.def.id, itemKind: i.def.kind, name: i.def.name, howToEarn: i.def.howToEarn })),
-      ...(earned.badges.length > MOST_BADGES_ONE_BY_ONE
-        ? [{ kind: 'badges' as const, states: earned.badges }]
-        : earned.badges.map((b) => ({ kind: 'badge' as const, state: b, line: b.def.tiers ? tierLine(b) : undefined }))),
+    ];
+    // One of something gets the full moment; more are laid out together, to tap through at your own pace.
+    return [
+      ...(unlocks.length > 1 ? [{ kind: 'collectibles' as const, rewards: unlocks }] : unlocks),
+      ...(earned.badges.length > 1 ? [{ kind: 'badges' as const, states: earned.badges }] : earned.badges.map(badgeStep)),
     ];
   });
 
@@ -108,11 +111,13 @@ export default function Reveal() {
   const [opened, setOpenedPacks] = useState<string[]>([]);
   const [at, setAt] = useState(0);
   const step = steps[at];
+  // A reward opened up from a grid.
+  const [zoom, setZoom] = useState<Step>();
   const rewards = steps.reduce((n, s) => n + rewardsIn(s), 0);
   const rewardNo = steps.slice(0, at + 1).reduce((n, s) => n + rewardsIn(s), 0);
 
   useEffect(() => {
-    if (step.kind === 'tier' || step.kind === 'item' || step.kind === 'badge' || step.kind === 'badges') {
+    if (step.kind === 'tier' || step.kind === 'item' || step.kind === 'badge' || step.kind === 'badges' || step.kind === 'collectibles') {
       const t = setTimeout(() => haptics.success(), 180);
       return () => clearTimeout(t);
     }
@@ -130,16 +135,28 @@ export default function Reveal() {
 
   const short = course ? shortCourseName(course.name) : data.roundCourseName(round);
   const next = () => setAt((i) => Math.min(i + 1, steps.length - 1));
+  const shown = zoom ?? step;
+
+  // Your best card here, for a Framed Scorecard earned or improved by this round.
+  const card = course ? eclecticCard(course, data.roundsByDate.map((r) => data.summaries.get(r.id)).filter((s): s is RoundSummary => !!s)) : undefined;
+  const art = (u: Unlock, size: number) => (course
+    ? u.kind === 'tier'
+      ? <Collectible courseId={course.id} kind="ball-marker" tier={u.tier.tier} size={size} />
+      : <Collectible courseId={course.id} kind={u.itemKind as never} size={size} card={u.itemKind === 'framed-scorecard' ? card : undefined} />
+    : null);
+  const unlockKey = (u: Unlock) => (u.kind === 'tier' ? 'tier' : u.id);
+  // Short enough to sit under the art; the course is named above the grid.
+  const unlockReason = (u: Unlock) => (u.kind === 'tier' ? u.tier.label : u.itemKind === 'framed-scorecard' ? 'Your first round here' : u.howToEarn);
 
   return (
     <Shell insets={insets}>
       <View style={styles.top}>
         <Mark size={30} onDark />
-        {rewards && step.kind !== 'score' && step.kind !== 'done' && step.kind !== 'badges' ? <Text style={styles.counter}>{rewardNo} of {rewards}</Text> : null}
+        {rewards && step.kind !== 'score' && step.kind !== 'done' && step.kind !== 'badges' && step.kind !== 'collectibles' ? <Text style={styles.counter}>{rewardNo} of {rewards}</Text> : null}
       </View>
 
-      <Animated.View key={at} entering={FadeIn.duration(260)} style={styles.stage}>
-        {step.kind === 'score' ? (
+      <Animated.View key={`${at}-${zoom ? 'zoom' : 'all'}`} entering={FadeIn.duration(260)} style={styles.stage}>
+        {shown.kind === 'score' ? (
           <>
             <Text style={styles.kicker}>Round complete</Text>
             <Text style={styles.course} numberOfLines={2}>{data.roundCourseName(round)}</Text>
@@ -152,29 +169,43 @@ export default function Reveal() {
             </View>
             {rewards || !checked ? null : <WrapUp round={round} rewards={0} compact />}
           </>
-        ) : step.kind === 'tier' && course ? (
-          <Reward kicker={`${step.tier.name} tier`} title={`${step.tier.name} ball marker`} sub={`${step.tier.label} at ${short}`}>
-            <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind="ball-marker" tier={step.tier.tier} label={short} size={190} />
+        ) : shown.kind === 'tier' && course ? (
+          <Reward kicker={`${shown.tier.name} tier`} title={`${shown.tier.name} ball marker`} sub={`${shown.tier.label} at ${short}`}>
+            {art(shown, 190)}
           </Reward>
-        ) : step.kind === 'item' && course ? (
+        ) : shown.kind === 'item' && course ? (
           // What unlocked it, with the course named: "Make a birdie here" → "Make a birdie at Keney Park".
-          <Reward kicker="New collectible" title={step.name} sub={atCourse(step.howToEarn, short)}>
-            <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind={step.itemKind as never} id={step.id} tier={null} label={short} size={190} />
+          <Reward kicker="New collectible" title={shown.name} sub={atCourse(shown.howToEarn, short)}>
+            {art(shown, 190)}
           </Reward>
-        ) : step.kind === 'pack' && course ? (
-          <PackReveal course={course} setId={step.card.setId} variantId={step.card.variant} date={round.date} roundId={round.id}
-            onRevealed={() => { setOpenedPacks((o) => [...o, step.card.id]); void data.openCard(step.card.id).catch(() => {}); }} />
-        ) : step.kind === 'badge' ? (
-          <BadgeReward state={step.state} line={step.line} roundId={round.id} />
-        ) : step.kind === 'badges' ? (
-          <BadgeRecap states={step.states} />
+        ) : shown.kind === 'pack' && course ? (
+          <PackReveal course={course} setId={shown.card.setId} variantId={shown.card.variant} date={round.date} roundId={round.id}
+            onRevealed={() => { setOpenedPacks((o) => [...o, shown.card.id]); void data.openCard(shown.card.id).catch(() => {}); }} />
+        ) : shown.kind === 'badge' ? (
+          <BadgeReward state={shown.state} line={shown.line} roundId={round.id} />
+        ) : shown.kind === 'collectibles' ? (
+          <RewardGrid
+            kicker={short}
+            title={`You unlocked ${shown.rewards.length} collectibles`}
+            rewards={shown.rewards.map((u) => ({ key: unlockKey(u), label: u.kind === 'tier' ? `${u.tier.name} marker` : u.name, reason: unlockReason(u), art: (size) => art(u, size) }))}
+            onPick={(key) => setZoom(shown.rewards.find((u) => unlockKey(u) === key))}
+          />
+        ) : shown.kind === 'badges' ? (
+          <RewardGrid
+            kicker="Badges"
+            title={`You earned ${shown.states.length} badges`}
+            rewards={shown.states.map((s) => ({ key: s.def.id, label: s.def.name, art: (size) => <Badge {...badgeProps(s)} size={size} onDark /> }))}
+            onPick={(key) => { const s = shown.states.find((x) => x.def.id === key); if (s) setZoom(badgeStep(s)); }}
+          />
         ) : (
           <WrapUp round={round} rewards={rewards} />
         )}
       </Animated.View>
 
       <Footer>
-        {step.kind === 'score' && !checked ? (
+        {zoom ? (
+          <Primary label="Back to all" onPress={() => setZoom(undefined)} />
+        ) : step.kind === 'score' && !checked ? (
           <Primary label="One moment…" onPress={() => {}} />
         ) : step.kind === 'done' ? (
           <>
@@ -190,7 +221,7 @@ export default function Reveal() {
           <Primary label={`Reveal ${rewards === 1 ? 'your reward' : `${rewards} rewards`}`} onPress={next} />
         ) : step.kind === 'pack' ? (
           opened.includes((step as { card?: CourseCard }).card?.id ?? '') ? <Primary label={rewardNo === rewards ? 'Continue' : 'Next'} onPress={next} /> : <Text style={styles.sub}> </Text>
-        ) : step.kind === 'badges' ? (
+        ) : step.kind === 'badges' || step.kind === 'collectibles' ? (
           <Primary label="Continue" onPress={next} />
         ) : (
           <>
@@ -202,6 +233,8 @@ export default function Reveal() {
     </Shell>
   );
 }
+
+const badgeStep = (b: AchievementState) => ({ kind: 'badge' as const, state: b, line: b.def.tiers ? tierLine(b) : undefined });
 
 /** A badge's reward screen: a new tier, another time, or unlocked for the first time. */
 function BadgeReward({ state, line, roundId }: { state: AchievementState; line?: string; roundId: string }) {

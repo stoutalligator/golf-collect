@@ -10,7 +10,6 @@ import { Animated, CountUp, enterItem, Tap } from '@/components/motion';
 import { TrophyCase } from '@/components/showcase';
 import { LockMark, ProgressBar, SheetScreen } from '@/components/ui';
 import type { AchievementState } from '@/domain/achievements';
-import { shortCourseName } from '@/lib/names';
 import { cardSet } from '@/data/config/cards';
 import { useAppData, useCourse } from '@/state/app-data';
 import { useShelves, type Shelf } from '@/state/collection-view';
@@ -73,11 +72,11 @@ function Tile({ shelf }: { shelf: Shelf }) {
         {f ? (
           <Collectible
             courseId={f.course.id}
-            region={f.course.region}
+           
             kind={shelf.kind}
-            id={f.def.id}
+           
             tier={f.state.earned ? f.tier : undefined}
-            label={shortCourseName(f.course.name)}
+           
             size={120}
             dim={!f.state.earned}
           />

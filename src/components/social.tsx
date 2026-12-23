@@ -15,7 +15,6 @@ import { Tap } from '@/components/motion';
 import { formatToPar, type HoleResult, type RoundSummary } from '@/domain/stats';
 import { REACTIONS, roundOwner, type Player, type Reaction, type ReactionEmoji } from '@/domain/types';
 import { formatDate, todayISO } from '@/lib/format';
-import { shortCourseName } from '@/lib/names';
 import { useAppData, type FeedPost } from '@/state/app-data';
 import { avatarTones, chart, colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 import { sideTeamOf } from '@/domain/sideMatch';
@@ -253,9 +252,9 @@ export function FeedCard({ post }: { post: FeedPost }) {
         {earned.total > 0 && course ? (
           <View style={styles.earned}>
             <View style={{ flexDirection: 'row', gap: 2 }}>
-              {earned.tier ? <Collectible courseId={course.id} region={course.region} kind="ball-marker" tier={earned.tier.tier} label={shortCourseName(course.name)} size={40} /> : null}
+              {earned.tier ? <Collectible courseId={course.id} kind="ball-marker" tier={earned.tier.tier} size={40} /> : null}
               {earned.items.slice(0, 3).map((i) => (
-                <Collectible key={i.def.id} courseId={course.id} region={course.region} kind={i.def.kind} id={i.def.id} label={shortCourseName(course.name)} size={40} />
+                <Collectible key={i.def.id} courseId={course.id} kind={i.def.kind} size={40} />
               ))}
               {earned.badges.slice(0, 2).map((b) => <Badge key={b.def.id} {...badgeProps(b)} size={40} />)}
             </View>

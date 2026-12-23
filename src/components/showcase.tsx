@@ -44,7 +44,7 @@ export function useShowcaseCards(items: ShowcaseItem[]): Map<string, CourseCard>
 export const showable = (items: ShowcaseItem[]) => items.filter((i) => i.t !== 'badge' || ACHIEVEMENTS.some((a) => a.id === i.id));
 
 /** One showcase entry. Renders nothing for an entry that can't be drawn (a card that's gone, an unknown badge). */
-export function ShowcaseTile({ item, cards, size = 72, onPress, width = '33.33%', shelf = false }: { item: ShowcaseItem; cards: Map<string, CourseCard>; size?: number; onPress?: () => void; width?: `${number}%`; shelf?: boolean }) {
+export function ShowcaseTile({ item, cards, size = 72, onPress, width = '33.33%' }: { item: ShowcaseItem; cards: Map<string, CourseCard>; size?: number; onPress?: () => void; width?: `${number}%` }) {
   const data = useAppData();
   const courseId = item.t === 'item' ? item.course : item.t === 'card' ? cards.get(item.id)?.courseId : undefined;
   const { course } = useCourse(courseId);
@@ -55,7 +55,7 @@ export function ShowcaseTile({ item, cards, size = 72, onPress, width = '33.33%'
   if (item.t === 'item') {
     if (!course) return <View style={[styles.cell, { width }]} />;
     const kind = collectiblesForCourse(course).find((d) => d.id === item.item)?.kind ?? (item.item as never);
-    art = <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind={kind} id={item.item} tier={item.tier} label={shortCourseName(course.name)} size={size} />;
+    art = <Collectible courseId={course.id} kind={kind} tier={item.tier} size={size} />;
     label = shortCourseName(course.name);
     go = () => router.push(`/course/${course.id}`);
   } else if (item.t === 'badge') {
@@ -67,22 +67,21 @@ export function ShowcaseTile({ item, cards, size = 72, onPress, width = '33.33%'
   } else {
     const card = cards.get(item.id);
     if (!card || !course) return <View style={[styles.cell, { width }]} />;
-    art = <CardArt course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} width={Math.round(size * 0.78)} interactive={false} />;
+    art = <CardArt course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} width={Math.round(size * 0.68)} interactive={false} />;
     label = shortCourseName(course.name);
     go = () => router.push(`/pack/${card.id}`);
   }
   return (
     <Tap onPress={onPress ?? go} scaleTo={0.92} accessibilityRole="button" accessibilityLabel={label} style={[styles.cell, { width }]}>
-      <View style={{ height: size, justifyContent: shelf ? 'flex-end' : 'center', alignItems: 'center' }}>{art}</View>
-      {shelf ? <View style={styles.ledge} /> : null}
+      <View style={{ height: size, justifyContent: 'center', alignItems: 'center' }}>{art}</View>
       <Text style={styles.label} numberOfLines={1}>{label}</Text>
     </Tap>
   );
 }
 
 /**
- * A player's Trophy Case: what they chose, in rows of three on shelves. Until they choose, their best ball markers and
- * newest badges stand in. Shown on profiles and at the top of the Trophy Room.
+ * A player's Trophy Case: what they chose, in rows of three. Until they choose, their best ball markers, newest
+ * trading card and newest badges stand in. Shown on profiles and at the top of the Trophy Room.
  */
 export function TrophyCase({ pd }: { pd: PlayerData }) {
   const data = useAppData();
@@ -99,25 +98,20 @@ export function TrophyCase({ pd }: { pd: PlayerData }) {
     .sort((a, b) => (b.earnedOn ?? '').localeCompare(a.earnedOn ?? ''))
     .slice(0, 3)
     .map((a) => ({ t: 'badge', id: a.def.id, ...(a.tier ? { tier: a.tier } : {}) }));
-  const items = chosen.length ? chosen : [...markers, ...badges];
+  // Only your own cards are readable before they're chosen, so a friend's stand-in case has none.
+  const newest = isMe ? data.cards.filter((c) => c.openedAt).sort((a, b) => (b.openedAt ?? '').localeCompare(a.openedAt ?? ''))[0] : undefined;
+  const card: ShowcaseItem[] = newest ? [{ t: 'card', id: newest.id }] : [];
+  const items = chosen.length ? chosen : [...markers, ...card, ...badges.slice(0, 3 - card.length)];
   const cards = useShowcaseCards(items);
-  // Rows of three, the last one filled out so its shelf runs the full width.
-  const rows = Array.from({ length: Math.ceil(items.length / 3) }, (_, i) => items.slice(i * 3, i * 3 + 3));
-
   return (
     <View style={styles.section}>
       <SectionHeader title="Trophy Case" action={isMe ? 'Choose' : undefined} onAction={isMe ? () => router.push('/showcase') : undefined} />
       <View style={styles.case}>
-        {rows.map((row) => (
-          <View key={row.map(showcaseKey).join()} style={styles.row}>
-            {row.map((i) => <ShowcaseTile key={showcaseKey(i)} item={i} cards={cards} size={76} shelf />)}
-            {Array.from({ length: 3 - row.length }, (_, i) => (
-              <View key={i} style={[styles.cell, styles.empty]}>
-                <View style={styles.ledge} />
-              </View>
-            ))}
+        {items.length ? (
+          <View style={styles.grid}>
+            {items.map((i) => <ShowcaseTile key={showcaseKey(i)} item={i} cards={cards} size={76} />)}
           </View>
-        ))}
+        ) : null}
         {!items.length ? <Text style={styles.hint}>No courses played yet.</Text> : null}
       </View>
     </View>
@@ -126,10 +120,8 @@ export function TrophyCase({ pd }: { pd: PlayerData }) {
 
 const styles = themed(() => StyleSheet.create({
   section: { gap: space.md },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: space.md },
   case: { backgroundColor: colors.creamLight, borderRadius: radius.xl, borderWidth: 1.5, borderColor: colors.gold, paddingVertical: space.lg, paddingHorizontal: space.sm, gap: space.lg, ...shadow.card },
-  row: { flexDirection: 'row', alignItems: 'flex-start' },
-  ledge: { alignSelf: 'stretch', height: 6, marginTop: 4, marginBottom: 2, backgroundColor: colors.goldSoft, boxShadow: '0 4px 6px rgba(0,0,0,0.16)' },
-  empty: { width: '33.33%', paddingTop: 76 },
   hint: { ...type.caption, fontSize: 13, color: colors.inkMuted, textAlign: 'center', paddingVertical: space.sm },
   cell: { minHeight: CELL, alignItems: 'center', gap: 2 },
   label: { fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.inkMuted, textAlign: 'center', paddingHorizontal: 4 },

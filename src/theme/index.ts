@@ -57,6 +57,8 @@ const light = {
   tabBar: '#FFFFFF',
   /** Soft green fill: segmented tracks and small round markers. */
   tint: '#E6EEE7',
+  /** The faint contour lines behind pages (components/backdrop.tsx). */
+  contour: 'rgba(142,148,142,0.28)',
   /** Dimmed backdrop behind sheets and dialogs. */
   scrim: 'rgba(0,0,0,0.38)',
   // Hole maps (from OpenStreetMap shapes): a muted forest palette, the same in light and dark (the map screen's
@@ -115,6 +117,7 @@ const dark: typeof light = {
   segment: '#3A4740',
   tabBar: '#1B241F',
   tint: '#26352D',
+  contour: 'rgba(143,163,150,0.17)',
   /** Dimmed backdrop behind sheets and dialogs (deeper on dark). */
   scrim: 'rgba(0,0,0,0.6)',
   mapRough: '#466645',

@@ -75,7 +75,7 @@ function Row({ entry, kind }: { entry: ShelfEntry; kind: CollectibleItem }) {
   return (
     <Tap onPress={() => router.push(`/collectible/${course.id}/${def.id}`)} scaleTo={0.98} accessibilityRole="button" accessibilityLabel={`${short} ${def.name}, ${line.text}`} style={[styles.row, locked && styles.rowLocked]}>
       <View>
-        <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind={kind} id={def.id} tier={tier} label={short} size={64} dim={locked} />
+        <Collectible courseId={course.id} kind={kind} tier={tier} size={64} dim={locked} />
         {locked ? <View style={styles.lock}><LockMark /></View> : null}
       </View>
       <View style={styles.rowText}>

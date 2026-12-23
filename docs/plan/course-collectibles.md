@@ -1,6 +1,6 @@
 # Course collectibles, drawn from code
 
-Status: design agreed 2026-12-23. All six types are on phones as a trial (Settings → Collectibles trial). The real screens are unchanged.
+Status: in the app since 2026-12-23. All six types are drawn from code on every screen; the trial screen is gone.
 
 ## Vision
 
@@ -30,32 +30,23 @@ What earns each one doesn't change (`src/data/config/collectibles.json`).
 
 ## How it's built
 
-1. **Drawing kit** (`src/components/collectibles/`): typed, tested versions of the lab code that return SVG, one
-   module per type, drawn with `react-native-svg`. Replaces `Collectible` in `src/art/components.tsx`.
-2. **Art files**: one small file per course holding the map shapes already projected for each look (about 9 KB
-   compressed, against about 23 KB for a full hole map). Made by a script beside `build-hole-maps.mjs`, served from
-   Storage and cached on the phone like hole maps. Courses without one use the no-map art.
-3. **Colour slot** is written into the art file (or the course row) once, so adding courses never recolours others.
-4. **Saved images**: draw an item once and show the picture afterwards, if the trial shows scrolling needs it.
-5. Map shapes are OpenStreetMap (ODbL): keep the credit in the app.
+1. **Drawing kit** (`src/components/collectibles/kit.js`): generated from the lab by
+   `scripts/art/build-collectible-kit.mjs`, which swaps in the player's scores. `collectible.tsx` draws it with
+   `react-native-svg` and caches each drawing.
+2. **No art files.** The phone draws from the hole map it already downloads and keeps (`src/data/hole-maps`), so
+   nothing new is uploaded and map fixes show up by themselves. Courses without a map use the card and name art.
+3. **Colour** comes from a hash of the course id, so adding courses never recolours others.
+4. **Sets:** every course offers every collectible; the patch only where there's a par 5.
+5. **End of round:** one unlock gets the full reveal; several share a grid (up to four say how they were earned,
+   more are tapped to zoom).
+6. Map shapes are OpenStreetMap (ODbL): keep the credit in the app.
 
-## Phases
-
-| Phase | What | Done when |
-|---|---|---|
-| 0 | Collectibles trial on a phone | Lettering, textures and scrolling are OK on iOS |
-| 1 | Drawing kit and art files; real ball markers | Collection, course page, collectible page and reveal show the new coin |
-| 2 | Pitch marker, bag tag, patch, pin | Same screens, all four |
-| 3 | Framed scorecard with real scores | Both looks use the player's holes |
-| 4 | Retire painted frames, their prompts and specs | Nothing reads `frames.json` for collectibles |
-
-Phases 1–3 are JavaScript only, so they can ship over the air. Uploading art files writes to production Storage.
+Left to do: retire the painted frames, their prompts and specs (`frames.json`, `assets/art/collectibles`).
 
 ## Decided
 
 - Both ball marker looks take the course colour; only the rim shows the tier (2026-12-23).
-- All types switch over together, so a shelf never mixes paintings and drawn items (2026-12-23). Phases 1–3 are built
-  behind the trial screens and go live at once.
+- All types switch over together, so a shelf never mixes paintings and drawn items (2026-12-23). They went live together.
 - Curved lettering is centred by measuring it: iOS ignores `text-anchor` on text paths.
 
 ## Open

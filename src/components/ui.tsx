@@ -4,6 +4,7 @@ import { ActivityIndicator, Animated as RNAnimated, Modal, RefreshControl, Scrol
 import { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Backdrop } from '@/components/backdrop';
 import { Icon, type IconName } from '@/components/icons';
 import { PullLoader } from '@/components/golf-loader';
 import { Animated, CountUp, SPRING, Tap, useFill } from '@/components/motion';
@@ -72,6 +73,7 @@ export function SheetScreen({ title, back, right, children, scroll = true, heade
   const live = scroll && refreshable;
   return (
     <View style={styles.root}>
+      <Backdrop />
       <View style={[styles.header, { paddingTop: insets.top + space.xs }]}>
         <View style={styles.headerRow}>
           {back ? <IconButton name="chevron-left" onPress={() => router.back()} label="Back" /> : null}
@@ -441,7 +443,7 @@ const styles = themed(() => StyleSheet.create({
   sheetCancel: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   sheetCancelText: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.inkMuted },
   root: { flex: 1, backgroundColor: colors.cream },
-  header: { paddingHorizontal: space.lg, paddingBottom: space.sm, gap: space.md, backgroundColor: colors.cream },
+  header: { paddingHorizontal: space.lg, paddingBottom: space.sm, gap: space.md },
   headerRow: { flexDirection: 'row', alignItems: 'center', minHeight: 48 },
   headerTitle: { fontFamily: fonts.display, fontSize: 30, lineHeight: 38, color: colors.fairway, flexShrink: 1 },
   headerRight: { flexDirection: 'row', gap: space.sm },

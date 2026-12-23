@@ -90,7 +90,7 @@ export default function ShowcasePicker() {
             {picked.map((i) => <ShowcaseTile key={showcaseKey(i)} item={i} cards={cards} size={64} onPress={() => setPicked(toggleShowcase(picked, i))} />)}
           </View>
         ) : (
-          <Text style={styles.empty}>Nothing picked: your profile shows your best ball markers and newest badges. Tap things below to choose your own.</Text>
+          <Text style={styles.empty}>Nothing picked: your profile shows your best ball markers, newest card and newest badges. Tap things below to choose your own.</Text>
         )}
         {error ? <Text style={styles.error}>{error}</Text> : null}
         <Button label={saving ? 'Saving…' : 'Save'} onPress={save} disabled={saving || unchanged} />

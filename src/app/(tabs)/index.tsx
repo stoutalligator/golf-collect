@@ -6,6 +6,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { homePaintingKeys } from '@/art';
 import { Mark, SceneImage } from '@/art/components';
+import { Backdrop } from '@/components/backdrop';
 import { Icon } from '@/components/icons';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import { DiscardRoundSheet } from '@/components/round-actions';
@@ -82,12 +83,12 @@ export default function Home() {
 
   return (
     <View style={styles.root}>
+      <Backdrop />
       <ScrollView {...pull.scroll} contentContainerStyle={{ paddingTop: insets.top + space.xs, paddingBottom: space.xxl * 3 }}>
         {pull.loader}
         <View style={styles.header}>
-          <Mark size={40} />
-          <Text style={styles.wordmark}>Greens Keeper</Text>
-          <View style={{ flex: 1 }} />
+          <Mark size={34} />
+          <Text style={styles.wordmark} numberOfLines={1} adjustsFontSizeToFit>Greens Keeper</Text>
           <IconButton name="calendar" label="Leagues and events" onPress={() => router.push('/events')} />
           <IconButton name="users" label="Friends" onPress={() => router.push('/friends')} />
           <Tap onPress={() => router.push('/profile')} scaleTo={0.9} accessibilityRole="button" accessibilityLabel="Your profile" style={styles.profileButton}>
@@ -225,16 +226,19 @@ export default function Home() {
         </View>
       </ScrollView>
       {/* Solid strip behind the status bar so the feed scrolls under it instead of under the time and battery. */}
-      <View pointerEvents="none" style={[styles.statusBacking, { height: insets.top }]} />
+      {/* It carries the same lines, cut to the strip, so there's no blank band at the top. */}
+      <View pointerEvents="none" style={[styles.statusBacking, { height: insets.top }]}>
+        <Backdrop />
+      </View>
     </View>
   );
 }
 
 const styles = themed(() => StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.cream },
-  statusBacking: { position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: colors.cream },
+  statusBacking: { position: 'absolute', top: 0, left: 0, right: 0, overflow: 'hidden', backgroundColor: colors.cream },
   header: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.lg, paddingBottom: space.md },
-  wordmark: { fontFamily: fonts.displayBold, fontSize: 26, color: colors.fairway, marginLeft: 2 },
+  wordmark: { fontFamily: fonts.displayBold, fontSize: 23, color: colors.fairway, marginLeft: 2, flex: 1 },
   body: { paddingHorizontal: space.lg, gap: space.xl },
   hero: { height: 230, borderRadius: radius.xl, overflow: 'hidden', backgroundColor: colors.fairway, justifyContent: 'center', paddingHorizontal: space.xl, paddingBottom: 40 },
   kicker: { fontFamily: fonts.bodySemibold, fontSize: 13, letterSpacing: 2, color: colors.onDark, textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 6 },

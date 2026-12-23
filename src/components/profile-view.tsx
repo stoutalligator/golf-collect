@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { homePaintingKeys } from '@/art';
 import { SceneImage } from '@/art/components';
 import { Animated, enterItem } from '@/components/motion';
+import { Backdrop } from '@/components/backdrop';
 import type { IconName } from '@/components/icons';
 import { RoundRow } from '@/components/round-card';
 import { TrophyCase } from '@/components/showcase';
@@ -34,6 +35,7 @@ export function ProfileView({ pd, headerRight, children }: { pd: PlayerData; hea
 
   return (
     <View style={styles.root}>
+      <Backdrop />
       <ScrollView {...pull.scroll} contentContainerStyle={{ paddingTop: insets.top + space.xs, paddingBottom: space.xxl * 3 }}>
         {pull.loader}
         <View style={styles.topRow}>

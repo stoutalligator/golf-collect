@@ -22,7 +22,6 @@ import { countsForStats, roundOwner, type Course } from '@/domain/types';
 import { ACCESS_LABEL, formatDate, todayISO } from '@/lib/format';
 import { useHasHoleMap } from '@/data/hole-maps';
 import { COURSE_DATA_CREDIT } from '@/lib/credits';
-import { shortCourseName } from '@/lib/names';
 import { useAppData, useCourse } from '@/state/app-data';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 
@@ -150,7 +149,7 @@ export default function CourseDetail() {
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.collectRow} style={styles.collectScroll}>
               {(col?.items ?? []).map(({ def, earned, locked }) => (
                 <Tap key={def.id} scaleTo={0.94} onPress={() => router.push(`/collectible/${course.id}/${def.id}`)} style={styles.collectible} accessibilityRole="button" accessibilityLabel={`${def.name}${earned ? ', earned' : locked ? ', Premium' : ', not yet earned'}`}>
-                  <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind={def.kind} id={def.id} tier={col?.tier?.tier} label={shortCourseName(course.name)} size={80} dim={!earned} />
+                  <Collectible courseId={course.id} kind={def.kind} tier={col?.tier?.tier} size={80} dim={!earned} />
                   <Text style={styles.collectibleLabel} numberOfLines={1}>{def.name}</Text>
                   {locked ? <PremiumTag style={{ alignSelf: 'center' }} /> : <Text style={styles.collectibleState}>{earned ? 'Collected' : def.howToEarn}</Text>}
                 </Tap>

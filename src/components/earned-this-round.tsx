@@ -6,7 +6,6 @@ import { Badge, badgeProps } from '@/components/badge';
 import { Animated, popIn, Tap } from '@/components/motion';
 import { TIERS } from '@/data/config/game';
 import type { Round } from '@/domain/types';
-import { shortCourseName } from '@/lib/names';
 import { useAppData } from '@/state/app-data';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 import { tierLine, tierName } from '@/domain/achievements';
@@ -26,7 +25,6 @@ export function EarnedThisRound({ round, celebrate = false }: { round: Round; ce
   const total = earned.total;
   if (total === 0) return null;
 
-  const short = course ? shortCourseName(course.name) : '';
   let n = 0;
   const enter = () => popIn((celebrate ? 250 : 0) + n++ * 90, { duration: celebrate ? 420 : 320 });
 
@@ -37,7 +35,7 @@ export function EarnedThisRound({ round, celebrate = false }: { round: Round; ce
         {tierUp && course ? (
           <Animated.View entering={enter()} style={styles.cell}>
             <Tap scaleTo={0.92} onPress={() => router.push(`/collectible/${course.id}/ball-marker`)} style={styles.tap}>
-              <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind="ball-marker" tier={tierUp.tier} label={short} size={76} />
+              <Collectible courseId={course.id} kind="ball-marker" tier={tierUp.tier} size={76} />
               <Text style={styles.name}>{tierUp.name} tier</Text>
               <Text style={styles.sub} numberOfLines={2}>{tierUp.label}</Text>
             </Tap>
@@ -46,7 +44,7 @@ export function EarnedThisRound({ round, celebrate = false }: { round: Round; ce
         {course && items.map((i) => (
           <Animated.View key={i.def.id} entering={enter()} style={styles.cell}>
             <Tap scaleTo={0.92} onPress={() => router.push(`/collectible/${course.id}/${i.def.id}`)} style={styles.tap}>
-              <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind={i.def.kind} id={i.def.id} tier={null} label={short} size={76} />
+              <Collectible courseId={course.id} kind={i.def.kind} tier={null} size={76} />
               <Text style={styles.name} numberOfLines={1}>{i.def.name}</Text>
               <Text style={styles.sub} numberOfLines={2}>{i.def.howToEarn}</Text>
             </Tap>

@@ -69,26 +69,17 @@ export interface CollectibleDef {
 }
 
 export interface CourseSetConfig {
-  /** A manual choice of pool items for this course (overrides the automatic pick). */
-  pick?: string[];
   remove?: string[];
   override?: Record<string, Partial<Omit<CollectibleDef, 'id'>>>;
   add?: CollectibleDef[];
 }
 
-/** Each course gets `count` of the `pool` items (the rest of the pool is left off that course). */
-export interface PickRule {
-  pool: string[];
-  count: number;
-}
-
 export interface CollectiblesConfig {
   default: CollectibleDef[];
-  pick?: PickRule;
   courses: Record<string, CourseSetConfig>;
 }
 
-/** What the picker needs to know about a course. Holes are optional: without them a course keeps every item. */
+/** What the set needs to know about a course. Without holes it keeps every item. */
 export interface CourseLike {
   id: string;
   holes?: { par: number }[];
@@ -104,51 +95,6 @@ export function courseHash(id: string): number {
   return h >>> 0;
 }
 
-/** Every way to choose `count` items from `items`, in order. */
-function combinations<T>(items: T[], count: number): T[][] {
-  if (count === 0) return [[]];
-  return items.flatMap((item, i) => combinations(items.slice(i + 1), count - 1).map((rest) => [item, ...rest]));
-}
-
-/**
- * The pool items a course gets: its manual pick if it has one, else a stable automatic pick. The automatic pick
- * chooses among the pairs (for count 2 and four items, six pairs), so each item shows up on about half of courses.
- * Items whose rule needs a par 5 are left out of courses with no par 5.
- */
-export function pickedFor(course: CourseLike, config: CollectiblesConfig, manual?: string[]): string[] {
-  const rule = config.pick;
-  if (!rule) return [];
-  if (manual) return rule.pool.filter((id) => manual.includes(id));
-  const hasParFive = !course.holes?.length || course.holes.some((h) => h.par === 5);
-  const eligible = rule.pool.filter((id) => {
-    const def = config.default.find((d) => d.id === id);
-    return !!def && (hasParFive || def.rule.type !== 'birdieOnParFive');
-  });
-  const options = combinations(eligible, Math.min(rule.count, eligible.length));
-  return options.length ? options[courseHash(course.id) % options.length] : [];
-}
-
-/**
- * Some collectibles come in several looks so the collection doesn't read as one repeated item: a pitch marker or pin
- * is the classic frame or one of four more, a patch or bag tag is one of five. A course's look comes from its id, so it never moves; the kind in the hash
- * keeps each kind's look independent of the others and of the item pick above.
- * Frames: `collectibles/frames/<kind>` (classic) and `<kind>-<style>`; layouts in src/art/frames.json.
- */
-export const COLLECTIBLE_STYLES = {
-  'pitch-marker': ['classic', 'oak', 'compass', 'crest', 'laurel'],
-  pin: ['classic', 'pines', 'bridge', 'sunset', 'lighthouse'],
-  // Patches have no classic: all five are new, so every patch is one of these.
-  patch: ['cartouche', 'diamond', 'arch', 'pennant', 'vista'],
-  // Bag tags have no classic either: all five are new.
-  'bag-tag': ['arch', 'scallop', 'saddle', 'oval', 'diamond'],
-} as const;
-export function collectibleStyle(kind: string, courseId: string): string {
-  const styles = (COLLECTIBLE_STYLES as Record<string, readonly string[]>)[kind];
-  return styles ? styles[courseHash(`${kind}:${courseId}`) % styles.length] : 'classic';
-}
-export const PITCH_MARKER_STYLES = COLLECTIBLE_STYLES['pitch-marker'];
-export const pitchMarkerStyle = (courseId: string) => collectibleStyle('pitch-marker', courseId);
-
 export const KIND_CATEGORY: Record<CollectibleItem, CollectibleCategory> = {
   'ball-marker': 'markers',
   'pitch-marker': 'markers',
@@ -158,14 +104,14 @@ export const KIND_CATEGORY: Record<CollectibleItem, CollectibleCategory> = {
   'framed-scorecard': 'frames',
 };
 
-/** The resolved collectible set for one course: default set, then the pick, then remove → override → add. */
+/**
+ * The resolved collectible set for one course: the default set (less anything needing a par 5 where there isn't one),
+ * then the course's remove → override → add.
+ */
 export function collectiblesFor(course: CourseLike, config: CollectiblesConfig): CollectibleDef[] {
   const custom = config.courses[course.id];
-  let set = config.default.map((d) => ({ ...d }));
-  if (config.pick) {
-    const chosen = pickedFor(course, config, custom?.pick);
-    set = set.filter((d) => !config.pick!.pool.includes(d.id) || chosen.includes(d.id));
-  }
+  const hasParFive = !course.holes?.length || course.holes.some((h) => h.par === 5);
+  let set = config.default.filter((d) => hasParFive || d.rule.type !== 'birdieOnParFive').map((d) => ({ ...d }));
   if (!custom) return set;
   if (custom.remove) set = set.filter((d) => !custom.remove!.includes(d.id));
   if (custom.override) {

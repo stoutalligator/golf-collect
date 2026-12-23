@@ -42,25 +42,25 @@ export default function CollectibleDetail() {
   // Your eclectic card here (your own rounds only), for the Framed Scorecard.
   const mine = data.roundsByDate.map((r) => data.summaries.get(r.id)).filter((s): s is RoundSummary => !!s);
   const eclectic = framed && state?.earned ? eclecticCard(course, mine) : null;
-  const frameSize = Math.min(width - space.lg * 2, 420);
+  const frameSize = Math.min(width - space.lg * 2, 340);
   const signed = (n: number) => (n === 0 ? 'E' : n > 0 ? `+${n}` : `−${-n}`);
 
   return (
     <View style={styles.root}>
-      <View style={[styles.stage, { paddingTop: insets.top + space.sm }]}>
+      <View style={[styles.stage, { paddingTop: insets.top + space.sm }, framed && { height: frameSize + insets.top + space.xxl * 2 }]}>
         <View style={[styles.topRow, { top: insets.top + space.sm }]}>
           <IconButton name="chevron-left" label="Back" onPress={() => router.back()} />
         </View>
         {framed ? (
-          // Landscape keepsake: shown large, without the disc, with your scores written in.
+          // A keepsake: shown large, without the disc, with your scores written in.
           <Animated.View entering={popIn(0, { from: 0.94, duration: 420 })}>
-            <Collectible courseId={course.id} region={course.region} kind={def.kind} id={def.id} label={short} size={frameSize} dim={!state?.earned} card={eclectic ?? undefined} />
+            <Collectible courseId={course.id} kind={def.kind} size={frameSize} dim={!state?.earned} card={eclectic ?? undefined} />
           </Animated.View>
         ) : (
           /* The circle and the art share one box, so the art is always centered in it with an even margin. */
           <View style={styles.disc}>
             <Animated.View entering={popIn(0, { from: 0.9, duration: 420 })}>
-              <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind={def.kind} id={def.id} tier={tier?.tier} label={short} size={ART} dim={!state?.earned} />
+              <Collectible courseId={course.id} kind={def.kind} tier={tier?.tier} size={ART} dim={!state?.earned} />
             </Animated.View>
           </View>
         )}
@@ -128,7 +128,7 @@ export default function CollectibleDetail() {
             const current = tier?.tier === t.tier;
             return (
               <View key={t.tier} style={[styles.tier, current && styles.tierCurrent]}>
-                <Collectible courseId={course.id} region={course.region} sublabel={`${course.city} · ${course.state}`} kind="ball-marker" tier={t.tier} label={short} size={58} dim={!reached} />
+                <Collectible courseId={course.id} kind="ball-marker" tier={t.tier} size={58} dim={!reached} />
                 <Text style={styles.tierName}>{t.name}</Text>
                 <Text style={styles.tierRule}>{t.label}</Text>
               </View>
