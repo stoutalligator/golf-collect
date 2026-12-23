@@ -81,7 +81,7 @@ const SCREENS = [
   ['Badges', 'badge-career', '/achievement/birdies', 500],
   ['Badges', 'badge-scoring', '/achievement/break-90'],
   ['Badges', 'badge-secret', '/achievement/albatross'],
-  ['Badges', 'badge-premium', '/achievement/scrambler'],
+  ['Badges', 'badge-repeat', '/achievement/clean-card'],
   ['People', 'profile', '/profile'],
   ['People', 'edit-profile', '/account', 700],
   ['People', 'friends', '/friends'],
@@ -126,7 +126,7 @@ if (!ONLY.length && !SCHEMES.includes('dark') && existsSync(join(OUT, 'dark'))) 
 /** Extra context shown under a screen in the gallery. */
 const CAPTIONS = {
   'framed-scorecard': 'Premium collectible: your eclectic card at the course (best score on each hole, dated).',
-  'badge-premium': 'A Premium badge (hidden until earned; free players see a locked tile).',
+  'badge-repeat': 'An "every time" badge: counts each round that does it.',
   settings: 'Settings: appearance, notifications, Premium, course data credits, privacy, terms, account.',
   premium: 'Premium: what it includes and the (placeholder) price.',
   'round-complete': 'Opened directly from a link, so it lands on the last step; after Finish in the app it also shows the score (and any rewards first).',

@@ -4,11 +4,12 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { homePaintingKeys } from '@/art';
-import { Badge, Collectible, SceneImage } from '@/art/components';
+import { Collectible, SceneImage } from '@/art/components';
+import { Badge, badgeProps } from '@/components/badge';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import type { IconName } from '@/components/icons';
 import { RoundRow } from '@/components/round-card';
-import { ShowcaseGrid } from '@/components/showcase';
+import { showable, ShowcaseGrid } from '@/components/showcase';
 import { Avatar } from '@/components/social';
 import { NameMark } from '@/components/premium';
 import { Group, IconButton, ListRow, SectionHeader, StatStrip, usePullToRefresh } from '@/components/ui';
@@ -88,9 +89,9 @@ export function ProfileView({ pd, headerRight, children }: { pd: PlayerData; hea
 
           <View style={{ gap: space.md }}>
             <SectionHeader title="Trophy Case" action={isMe ? 'Choose' : undefined} onAction={isMe ? () => router.push('/showcase') : undefined} />
-            {p.showcase?.length ? (
+            {showable(p.showcase ?? []).length ? (
               <View style={styles.case}>
-                <ShowcaseGrid items={p.showcase} />
+                <ShowcaseGrid items={p.showcase!} />
               </View>
             ) : (
             <View style={styles.case}>
@@ -107,7 +108,7 @@ export function ProfileView({ pd, headerRight, children }: { pd: PlayerData; hea
                   <View style={styles.caseRow}>
                     {badges.map((b) => (
                       <Tap key={b.def.id} onPress={() => router.push(`/achievement/${b.def.id}`)} scaleTo={0.92} accessibilityRole="button" accessibilityLabel={b.def.name} style={styles.badgeCell}>
-                        <Badge id={b.def.id} name={b.def.name} sim={b.def.track === 'sim'} tier={b.tier} size={60} />
+                        <Badge {...badgeProps(b)} size={60} />
                         <Text style={styles.badgeName} numberOfLines={1}>{b.def.name}</Text>
                       </Tap>
                     ))}

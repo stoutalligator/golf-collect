@@ -8,7 +8,7 @@ import type { CourseCard } from '@/domain/cards';
 import { SupabaseRepository } from '@/data/supabase-repository';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/state/auth';
-import { evaluateAchievements, lockPremiumBadges, type AchievementState } from '@/domain/achievements';
+import { earnedBy, evaluateAchievements, type AchievementState } from '@/domain/achievements';
 import { handicapIndex, scoreDifferential } from '@/domain/analytics';
 import { playLayout, ratingFor } from '@/domain/layout';
 import { courseHandicap, seasonOver, strokesPerHole } from '@/domain/competition';
@@ -56,7 +56,7 @@ export interface SideMatchView {
 export interface RoundEarnings {
   tier: { tier: Tier } | null;
   items: ItemState[];
-  /** Badges earned this round; tiered counters that reached a new tier here carry it as `tier`. */
+  /** Badges this round added to (see `earnedBy`): tiers reached and times earned are as of this round. */
   badges: AchievementState[];
   total: number;
 }
@@ -86,7 +86,7 @@ export interface AppData extends AppSnapshot {
   offline: boolean;
   /**
    * You have Premium (docs/plan/premium.md). Gates *starting* side matches and leagues, extra stats windows, the
-   * Framed Scorecard and Premium badges; never joining or playing. The offline demo has everything.
+   * Framed Scorecard; never joining or playing. The offline demo has everything.
    */
   premium: boolean;
   /** Your Premium details: when it ends and where it came from (the preview checkout, a tester grant, …). */
@@ -517,7 +517,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
             courses, simCourses, tiers: TIERS, setFor: collectiblesForCourse, premium: !!pd.player.premium, sideFeat, eventFeats: eventFeatsOf(id),
           });
           const byId = new Map(late.map((a) => [a.def.id, a]));
-          fullCache.set(id, { ...pd, achievements: lockPremiumBadges(pd.achievements.map((a) => byId.get(a.def.id) ?? a), !!pd.player.premium) });
+          fullCache.set(id, { ...pd, achievements: pd.achievements.map((a) => byId.get(a.def.id) ?? a) });
         }
       }
       return fullCache.get(id) ?? undefined;
@@ -529,12 +529,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       const col = pd && round.kind === 'course' ? pd.collections.get(round.courseId) : undefined;
       const tier = col?.tier?.roundId === round.id ? { tier: col.tier.tier } : null;
       const items = col?.items.filter((i) => i.roundId === round.id && !(tier && i.def.kind === 'ball-marker')) ?? [];
-      const badges = (pd?.achievements ?? []).flatMap((a): AchievementState[] => {
-        if (!a.def.tiers) return a.earnedRoundId === round.id ? [a] : [];
-        // Tiered counter: the highest tier this round reached, if any (shown as that tier, not today's).
-        const hit = a.def.tiers.filter((t) => a.tierRounds?.[t.tier]?.roundId === round.id).pop();
-        return hit ? [{ ...a, tier: hit.tier }] : [];
-      });
+      const badges = (pd?.achievements ?? []).flatMap((a) => earnedBy(a, round.id) ?? []);
       return { tier, items, badges, total: items.length + badges.length + (tier ? 1 : 0) };
     };
 

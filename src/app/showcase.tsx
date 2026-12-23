@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button, Chips, Empty, SheetScreen } from '@/components/ui';
-import { ShowcaseTile, useShowcaseCards } from '@/components/showcase';
+import { showable, ShowcaseTile, useShowcaseCards } from '@/components/showcase';
 import { tierRank } from '@/domain/collection';
 import { SHOWCASE_MAX, showcaseKey, toggleShowcase, type ShowcaseItem } from '@/domain/showcase';
 import type { CollectibleItem } from '@/domain/types';
@@ -22,7 +22,7 @@ const KINDS: { value: CollectibleItem; label: string }[] = [
 /** Choose up to six collectibles, badges or trading cards to show off in your profile's Trophy Case. */
 export default function ShowcasePicker() {
   const data = useAppData();
-  const [picked, setPicked] = useState<ShowcaseItem[]>(data.me.showcase ?? []);
+  const [picked, setPicked] = useState<ShowcaseItem[]>(showable(data.me.showcase ?? []));
   const [tab, setTab] = useState<Tab>('collectibles');
   const [kind, setKind] = useState<CollectibleItem>('ball-marker');
   const [saving, setSaving] = useState(false);
@@ -51,7 +51,7 @@ export default function ShowcasePicker() {
   }, [data.courses, data.collections]);
 
   const badges = data.achievements
-    .filter((a) => a.earned && !a.locked)
+    .filter((a) => a.earned)
     .sort((a, b) => (b.earnedOn ?? '').localeCompare(a.earnedOn ?? ''));
   const openedCards = data.cards.filter((c) => c.openedAt).sort((a, b) => (b.openedAt ?? '').localeCompare(a.openedAt ?? ''));
 

@@ -1,7 +1,8 @@
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Badge, Collectible } from '@/art/components';
+import { Collectible } from '@/art/components';
+import { Badge, badgeProps } from '@/components/badge';
 import { Animated, popIn, Tap } from '@/components/motion';
 import { TIERS } from '@/data/config/game';
 import type { Round } from '@/domain/types';
@@ -54,9 +55,9 @@ export function EarnedThisRound({ round, celebrate = false }: { round: Round; ce
         {badges.map((b) => (
           <Animated.View key={b.def.id} entering={enter()} style={styles.cell}>
             <Tap scaleTo={0.92} onPress={() => router.push('/achievements')} style={styles.tap}>
-              <Badge id={b.def.id} name={b.def.name} sim={b.def.track === 'sim'} tier={b.tier} size={76} />
+              <Badge {...badgeProps(b)} size={76} />
               <Text style={styles.name} numberOfLines={1}>{b.tier ? `${b.def.name} · ${tierName(b.tier)}` : b.def.name}</Text>
-              <Text style={styles.sub} numberOfLines={2}>{b.def.tiers ? tierLine(b) : b.def.description}</Text>
+              <Text style={styles.sub} numberOfLines={2}>{b.def.tiers ? tierLine(b) : (b.times ?? 0) > 1 ? `Earned ${b.times} times` : b.def.description}</Text>
             </Tap>
           </Animated.View>
         ))}

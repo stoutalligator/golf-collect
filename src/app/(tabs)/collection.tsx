@@ -2,7 +2,8 @@ import { router } from 'expo-router';
 import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { getArt } from '@/art';
-import { Badge, Collectible } from '@/art/components';
+import { Collectible } from '@/art/components';
+import { Badge, badgeProps } from '@/components/badge';
 import { CourseCard } from '@/components/course-card';
 import { Icon } from '@/components/icons';
 import { Animated, CountUp, enterItem, Tap } from '@/components/motion';
@@ -21,7 +22,7 @@ export default function Collection() {
   const total = shelves.reduce((n, s) => n + s.total, 0);
   const owned = shelves.reduce((n, s) => n + s.earned.length, 0);
   const complete = [...data.collections.values()].filter((c) => c.complete).length;
-  const badges = data.achievements.filter((b) => !b.locked);
+  const badges = data.achievements;
   const badgesEarned = badges.filter((b) => b.earned).sort((a, b) => (b.earnedOn ?? '').localeCompare(a.earnedOn ?? ''));
 
   return (
@@ -122,7 +123,7 @@ function BadgeTile({ earned, total }: { earned: AchievementState[]; total: numbe
   return (
     <Tap onPress={() => router.push('/achievements')} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={`Badges, ${earned.length} of ${total}`} style={styles.wide}>
       <View style={styles.wideArt}>
-        {latest ? <Badge id={latest.def.id} name={latest.def.name} sim={latest.def.track === 'sim'} tier={latest.tier} size={96} /> : null}
+        {latest ? <Badge {...badgeProps(latest)} size={96} /> : null}
       </View>
       <View style={styles.tileText}>
         <Text style={styles.tileTitle}>Badges</Text>

@@ -282,3 +282,21 @@ export const type = {
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 
 export const radius = { sm: 8, md: 12, lg: 18, xl: 24, pill: 999 } as const;
+
+/**
+ * Badge art (src/components/badge.tsx). Badges are objects, so they look the same in light and dark. The shape says
+ * the kind (hexagon count, circle one-off, square repeat); the fill says the section, or the tier on counts.
+ */
+export const badgeColors = {
+  section: { scoring: '#173D32', green: '#6F8766', courses: '#526B78', friends: '#A5583A', sim: '#6B5070' },
+  tier: { bronze: '#B57A4C', silver: '#AEB6BB', gold: '#C9A44A', diamond: '#7FB4CC' },
+  rim: '#B39556',
+  /** Numbers and icons on a section fill, and the ×N pill. */
+  ink: '#FBF6EC',
+  /** Numbers and icons on a tier fill, and on the pill. */
+  inkOnTier: '#173D32',
+  lockedFill: '#E7E2D6',
+  lockedRim: '#C9C4B6',
+  lockedInk: '#A39F92',
+  shine: '#FFFFFF',
+};

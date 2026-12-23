@@ -6,7 +6,8 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Badge, Collectible } from '@/art/components';
+import { Collectible } from '@/art/components';
+import { Badge, badgeProps } from '@/components/badge';
 import { hashString } from '@/art/placeholders';
 import { NameMark } from '@/components/premium';
 import { Icon } from '@/components/icons';
@@ -256,7 +257,7 @@ export function FeedCard({ post }: { post: FeedPost }) {
               {earned.items.slice(0, 3).map((i) => (
                 <Collectible key={i.def.id} courseId={course.id} region={course.region} kind={i.def.kind} id={i.def.id} label={shortCourseName(course.name)} size={40} />
               ))}
-              {earned.badges.slice(0, 2).map((b) => <Badge key={b.def.id} id={b.def.id} name={b.def.name} tier={b.tier} size={40} />)}
+              {earned.badges.slice(0, 2).map((b) => <Badge key={b.def.id} {...badgeProps(b)} size={40} />)}
             </View>
             <Text style={styles.earnedText} numberOfLines={2}>
               <Text style={styles.earnedLead}>{isMe ? 'You earned ' : 'Earned '}</Text>
