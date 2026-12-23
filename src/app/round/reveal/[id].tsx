@@ -7,6 +7,7 @@ import { Collectible, Mark } from '@/art/components';
 import { Animated, CountUp, popIn, Tap } from '@/components/motion';
 import { PackReveal } from '@/components/pack-reveal';
 import { badgeKind, badgeProps } from '@/components/badge';
+import { BadgeRecap } from '@/components/badge-recap';
 import { EarnedAgainBadge, TierUpBadge, UnlockBadge } from '@/components/badge-moments';
 import { CARD_SETS } from '@/data/config/cards';
 import { cardSetsFor, type CourseCard } from '@/domain/cards';
@@ -27,6 +28,9 @@ import { FadeIn } from 'react-native-reanimated';
 
 /** The reveal is an always-dark celebration: it looks the same in light and dark mode. */
 const colors = palettes.light;
+/** A round with more badges than this shows them all on one screen instead of one at a time. */
+const MOST_BADGES_ONE_BY_ONE = 3;
+
 /** A collectible's condition with the course named instead of "here". */
 const atCourse = (howToEarn: string, course: string) =>
   /here/i.test(howToEarn) ? howToEarn.replace(/here/i, `at ${course}`) : `${howToEarn} · ${course}`;
@@ -37,7 +41,11 @@ type Step =
   | { kind: 'item'; id: string; itemKind: string; name: string; howToEarn: string }
   | { kind: 'pack'; card: CourseCard }
   | { kind: 'badge'; state: AchievementState; line?: string }
+  | { kind: 'badges'; states: AchievementState[] }
   | { kind: 'done' };
+
+/** How many rewards a step shows. */
+const rewardsIn = (s: Step) => (s.kind === 'badges' ? s.states.length : s.kind === 'score' || s.kind === 'done' ? 0 : 1);
 
 /**
  * The moment after "Finish Round": your score, then each thing the round earned revealed one at a time
@@ -59,7 +67,9 @@ export default function Reveal() {
     return [
       ...(tier ? [{ kind: 'tier' as const, tier }] : []),
       ...earned.items.map((i) => ({ kind: 'item' as const, id: i.def.id, itemKind: i.def.kind, name: i.def.name, howToEarn: i.def.howToEarn })),
-      ...earned.badges.map((b) => ({ kind: 'badge' as const, state: b, line: b.def.tiers ? tierLine(b) : undefined })),
+      ...(earned.badges.length > MOST_BADGES_ONE_BY_ONE
+        ? [{ kind: 'badges' as const, states: earned.badges }]
+        : earned.badges.map((b) => ({ kind: 'badge' as const, state: b, line: b.def.tiers ? tierLine(b) : undefined }))),
     ];
   });
 
@@ -98,11 +108,11 @@ export default function Reveal() {
   const [opened, setOpenedPacks] = useState<string[]>([]);
   const [at, setAt] = useState(0);
   const step = steps[at];
-  const rewards = steps.filter((s) => s.kind === 'tier' || s.kind === 'item' || s.kind === 'badge' || s.kind === 'pack').length;
-  const rewardNo = steps.slice(0, at + 1).filter((s) => s.kind === 'tier' || s.kind === 'item' || s.kind === 'badge' || s.kind === 'pack').length;
+  const rewards = steps.reduce((n, s) => n + rewardsIn(s), 0);
+  const rewardNo = steps.slice(0, at + 1).reduce((n, s) => n + rewardsIn(s), 0);
 
   useEffect(() => {
-    if (step.kind === 'tier' || step.kind === 'item' || step.kind === 'badge') {
+    if (step.kind === 'tier' || step.kind === 'item' || step.kind === 'badge' || step.kind === 'badges') {
       const t = setTimeout(() => haptics.success(), 180);
       return () => clearTimeout(t);
     }
@@ -125,7 +135,7 @@ export default function Reveal() {
     <Shell insets={insets}>
       <View style={styles.top}>
         <Mark size={30} onDark />
-        {rewards && step.kind !== 'score' && step.kind !== 'done' ? <Text style={styles.counter}>{rewardNo} of {rewards}</Text> : null}
+        {rewards && step.kind !== 'score' && step.kind !== 'done' && step.kind !== 'badges' ? <Text style={styles.counter}>{rewardNo} of {rewards}</Text> : null}
       </View>
 
       <Animated.View key={at} entering={FadeIn.duration(260)} style={styles.stage}>
@@ -156,6 +166,8 @@ export default function Reveal() {
             onRevealed={() => { setOpenedPacks((o) => [...o, step.card.id]); void data.openCard(step.card.id).catch(() => {}); }} />
         ) : step.kind === 'badge' ? (
           <BadgeReward state={step.state} line={step.line} roundId={round.id} />
+        ) : step.kind === 'badges' ? (
+          <BadgeRecap states={step.states} />
         ) : (
           <WrapUp round={round} rewards={rewards} />
         )}
@@ -178,6 +190,8 @@ export default function Reveal() {
           <Primary label={`Reveal ${rewards === 1 ? 'your reward' : `${rewards} rewards`}`} onPress={next} />
         ) : step.kind === 'pack' ? (
           opened.includes((step as { card?: CourseCard }).card?.id ?? '') ? <Primary label={rewardNo === rewards ? 'Continue' : 'Next'} onPress={next} /> : <Text style={styles.sub}> </Text>
+        ) : step.kind === 'badges' ? (
+          <Primary label="Continue" onPress={next} />
         ) : (
           <>
             <Primary label={rewardNo === rewards ? 'Continue' : 'Next'} onPress={next} />
