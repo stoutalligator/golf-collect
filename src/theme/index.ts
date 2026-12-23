@@ -163,13 +163,11 @@ const chartDark: typeof chartLight = {
 };
 
 const shadowFor = (s: Scheme) => ({
-  /** Raised surfaces: soft, wide and warm (no hard edge). */
+  /** Raised surfaces: a hairline edge, then a tight and a wide warm shadow, so they're soft but defined. */
   card: {
-    shadowColor: s === 'dark' ? '#000000' : '#6B5530',
-    shadowOpacity: s === 'dark' ? 0.32 : 0.11,
-    shadowRadius: 18,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 3,
+    boxShadow: s === 'dark'
+      ? '0 0 0 1px rgba(255,255,255,0.07), 0 1px 2px rgba(0,0,0,0.40), 0 4px 8px rgba(0,0,0,0.24), 0 14px 28px rgba(0,0,0,0.30)'
+      : '0 0 0 1px rgba(107,85,48,0.09), 0 1px 2px rgba(107,85,48,0.14), 0 4px 8px rgba(107,85,48,0.08), 0 14px 28px rgba(107,85,48,0.10)',
   },
   /** Small floating controls (selected segment, round buttons on art). */
   control: {
@@ -288,15 +286,20 @@ export const radius = { sm: 8, md: 12, lg: 18, xl: 24, pill: 999 } as const;
  * the kind (hexagon count, circle one-off, square repeat); the fill says the section, or the tier on counts.
  */
 export const badgeColors = {
-  section: { scoring: '#173D32', green: '#6F8766', courses: '#526B78', friends: '#A5583A', sim: '#6B5070' },
-  tier: { bronze: '#B57A4C', silver: '#AEB6BB', gold: '#C9A44A', diamond: '#7FB4CC' },
-  rim: '#B39556',
-  /** Numbers and icons on a section fill, and the ×N pill. */
+  /** Repeat and one-time badges take their section's colour, with the ink that reads on it. */
+  section: { scoring: '#C4452F', green: '#9CBE8E', courses: '#2A67A0', friends: '#F0BD55', sim: '#7A55A0' },
+  sectionInk: { scoring: '#FFF6E7', green: '#10261F', courses: '#FFF6E7', friends: '#10261F', sim: '#FFF6E7' },
+  tier: { bronze: '#DCA06F', silver: '#D5DDE3', gold: '#F4CC66', diamond: '#A8DCF0' },
+  /** The dark line round an earned badge, and the ×N pill's fill. */
+  outline: '#10261F',
+  /** The ×N pill's edge. */
+  rim: '#E4C877',
+  /** The ×N pill's number. */
   ink: '#FBF6EC',
-  /** Numbers and icons on a tier fill, and on the pill. */
-  inkOnTier: '#173D32',
-  lockedFill: '#E7E2D6',
-  lockedRim: '#C9C4B6',
-  lockedInk: '#A39F92',
+  /** Numbers and icons on a tier fill. */
+  inkOnTier: '#10261F',
+  lockedFill: '#EFE3CC',
+  lockedRim: '#C9B893',
+  lockedInk: '#A8977A',
   shine: '#FFFFFF',
 };

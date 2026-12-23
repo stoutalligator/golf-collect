@@ -62,7 +62,7 @@ export function EarnedAgainBadge({ size, times, ...badge }: BadgeProps & { size:
       <Badge {...badge} times={shown} size={size} hidePill />
       {shown < times ? null : <Shine kind="repeat" size={size} delay={0} />}
       {/* The pill sits in its own layer so it can grow around its own middle. */}
-      <Animated.View style={[{ position: 'absolute', left: 0, top: 0, transformOrigin: '79% 83%' }, style]} pointerEvents="none">
+      <Animated.View style={[{ position: 'absolute', left: 0, top: 0, transformOrigin: '78% 85%' }, style]} pointerEvents="none">
         <Svg width={size} height={size} viewBox="0 0 120 120"><PillShape times={shown} /></Svg>
       </Animated.View>
     </View>

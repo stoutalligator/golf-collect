@@ -1,47 +1,73 @@
 import { router } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
+import { Gradient } from '@/components/cards/art';
 import { CardPack } from '@/components/cards/card-pack';
 import { CourseCard } from '@/components/course-card';
 import { Animated, enterItem, Tap } from '@/components/motion';
-import { Empty, SheetScreen } from '@/components/ui';
+import { Empty, PillButton, SheetScreen } from '@/components/ui';
 import { CARD_SETS, cardSet, cardVariant } from '@/data/config/cards';
-import { cardSetsFor, variantTitle, type CourseCard as Card } from '@/domain/cards';
+import { cardSetsFor, variantTitle, type CourseCard as Card, type Rarity } from '@/domain/cards';
 import { formatDate, todayISO } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
 import { useAppData, useCourse } from '@/state/app-data';
-import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
+import { colors, fonts, palettes, radius, shadow, space, themed, type } from '@/theme';
 
-/** Every trading card you've earned, a section per set: sealed packs first (tap to open), then the opened cards. */
+/** How impressive a pull is, for choosing the one on the stage. */
+const RANK: Record<Rarity, number> = { bogey: 0, par: 1, birdie: 2, insert: 3, eagle: 4, albatross: 5 };
+const rankOf = (c: Card) => RANK[cardVariant(c.setId, c.variant)?.rarity ?? 'bogey'];
+
+/**
+ * The trading card showcase: your best pull on a stage, a few totals, then a sideways row per set (sealed packs
+ * first). "See all" opens a set out into a grid.
+ */
 export default function Cards() {
   const data = useAppData();
   const open = cardSetsFor(todayISO(), CARD_SETS)[0];
-  // Newest set first; a set you have no cards in is left out (unless it's the one open now, which gets a hint).
+  const [expanded, setExpanded] = useState<string[]>([]);
+  // Newest set first; a set you have no cards in is left out.
   const sets = [...CARD_SETS].sort((a, b) => b.start.localeCompare(a.start)).filter((s) => data.cards.some((c) => c.setId === s.id));
-  const toOpen = data.cards.filter((c) => !c.openedAt).length;
+  const opened = data.cards.filter((c) => c.openedAt);
+  const sealed = data.cards.filter((c) => !c.openedAt);
+  const newest = (a: Card, b: Card) => b.earnedAt.localeCompare(a.earnedAt);
+  const best = [...opened].sort((a, b) => rankOf(b) - rankOf(a) || newest(a, b))[0] ?? [...sealed].sort(newest)[0];
+  const odds = opened.map((c) => cardVariant(c.setId, c.variant)?.odds).filter((o): o is number => o !== undefined);
 
   return (
     <SheetScreen title="Trading Cards" back>
-      {!data.cards.length ? (
+      {!best ? (
         <Empty
           title="No cards yet"
           body={open ? `Finish a round at a course before ${formatDate(open.end)} and you'll earn a ${open.name} pack for it.` : 'Finish a live round at a course while a card set is open and you’ll earn a pack for it.'}
         />
       ) : (
         <>
-          <Text style={styles.summary}>
-            {data.cards.length} {data.cards.length === 1 ? 'card' : 'cards'}{toOpen ? `  ·  ${toOpen} ${toOpen === 1 ? 'pack' : 'packs'} to open` : ''}
-          </Text>
+          <Stage key={best.id} card={best} />
+
+          <View style={styles.totals}>
+            <Total value={String(data.cards.length)} label={data.cards.length === 1 ? 'card' : 'cards'} />
+            <Total value={String(sealed.length)} label={sealed.length === 1 ? 'pack to open' : 'packs to open'} />
+            <Total value={odds.length ? `${Math.min(...odds)}%` : '–'} label="rarest pull" />
+          </View>
+
           {sets.map((set, si) => {
             const list = data.cards
               .filter((c) => c.setId === set.id)
-              .sort((a, b) => (a.openedAt ? 1 : 0) - (b.openedAt ? 1 : 0) || b.earnedAt.localeCompare(a.earnedAt));
+              .sort((a, b) => (a.openedAt ? 1 : 0) - (b.openedAt ? 1 : 0) || newest(a, b));
+            const all = expanded.includes(set.id);
+            const tiles = list.map((c) => <CardTile key={c.id} card={c} />);
             return (
-              <Animated.View key={set.id} entering={enterItem(si)} style={{ gap: space.md }}>
-                <Text style={styles.setTitle}>{set.name}</Text>
-                <View style={styles.grid}>
-                  {list.map((c) => <CardTile key={c.id} card={c} />)}
+              <Animated.View key={set.id} entering={enterItem(si)} style={{ gap: space.sm }}>
+                <View style={styles.setHead}>
+                  <Text style={styles.setTitle}>{set.name}</Text>
+                  {list.length > 3 ? (
+                    <PillButton label={all ? 'Show less' : 'See all'} onPress={() => setExpanded((e) => (all ? e.filter((id) => id !== set.id) : [...e, set.id]))} />
+                  ) : null}
                 </View>
+                {all ? <View style={styles.grid}>{tiles}</View> : (
+                  <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.rail} contentContainerStyle={styles.railContent}>{tiles}</ScrollView>
+                )}
               </Animated.View>
             );
           })}
@@ -51,45 +77,90 @@ export default function Cards() {
   );
 }
 
+/** The best pull, lit and large: tilt it and turn it over right here. */
+function Stage({ card }: { card: Card }) {
+  const { course } = useCourse(card.courseId);
+  const { width } = useWindowDimensions();
+  const def = cardVariant(card.setId, card.variant);
+  const size = Math.min(220, width * 0.54);
+  const sealed = !card.openedAt;
+
+  return (
+    <View style={styles.stage}>
+      <Gradient colors={[palettes.light.fairway, palettes.light.fairwayDeep]} />
+      <View style={{ width: size, height: size * 1.5 }}>
+        {!course ? null : sealed ? (
+          <Tap onPress={() => router.push(`/pack/${card.id}`)} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={`Open your ${shortCourseName(course.name)} pack`}>
+            <CardPack course={course} setId={card.setId} width={size} />
+          </Tap>
+        ) : (
+          <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} roundId={card.roundId} width={size} />
+        )}
+      </View>
+      <View style={{ alignItems: 'center', gap: 2 }}>
+        <Text style={styles.stageName} numberOfLines={1}>{course ? shortCourseName(course.name) : ''}</Text>
+        <Text style={styles.stageSub}>{sealed ? 'Tap the pack to open it' : `${def ? variantTitle(def) : ''} · your best pull`}</Text>
+      </View>
+    </View>
+  );
+}
+
+function Total({ value, label }: { value: string; label: string }) {
+  return (
+    <View style={styles.total}>
+      <Text style={styles.totalValue}>{value}</Text>
+      <Text style={styles.totalLabel}>{label}</Text>
+    </View>
+  );
+}
+
 /** One pack or card: sealed packs show the pack art, opened cards the card itself. */
 function CardTile({ card }: { card: Card }) {
   const { course } = useCourse(card.courseId);
+  const { width } = useWindowDimensions();
   const set = cardSet(card.setId);
   const def = cardVariant(card.setId, card.variant);
   const name = course ? shortCourseName(course.name) : '';
   const sealed = !card.openedAt;
+  // Three across the screen.
+  const size = Math.floor((width - space.lg * 2 - space.sm * 2) / 3);
   return (
     <Tap
       onPress={() => router.push(`/pack/${card.id}`)}
       scaleTo={0.96}
       accessibilityRole="button"
       accessibilityLabel={sealed ? `${name} ${set?.name} pack, tap to open` : `${name} ${set?.name} card, ${def ? variantTitle(def) : ''}`}
-      style={styles.tile}
+      style={{ width: size, gap: 3 }}
     >
-      <View style={styles.art}>
+      <View style={{ height: size * 1.5 }}>
         {sealed || !course ? (
-          <CardPack course={course} setId={card.setId} width={94} />
+          <CardPack course={course} setId={card.setId} width={size} />
         ) : (
-          <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} width={94} interactive={false} />
+          <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} width={size} interactive={false} />
         )}
       </View>
-      <Text style={styles.course} numberOfLines={2}>{name}</Text>
-      {sealed ? (
-        <Text style={styles.open}>Tap to open</Text>
-      ) : (
-        <Text style={styles.state}>{def ? variantTitle(def) : ''}</Text>
-      )}
+      <Text style={styles.course} numberOfLines={1}>{name}</Text>
+      {sealed ? <Text style={styles.open}>Tap to open</Text> : <Text style={styles.state} numberOfLines={1}>{def ? variantTitle(def) : ''}</Text>}
     </Tap>
   );
 }
 
 const styles = themed(() => StyleSheet.create({
-  summary: { ...type.caption, fontSize: 13, color: colors.inkMuted },
-  setTitle: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.fairway },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: space.md },
-  tile: { width: '48%', alignItems: 'center', gap: 4, backgroundColor: colors.creamLight, borderRadius: radius.xl, padding: space.md, ...shadow.card },
-  art: { height: 141, alignItems: 'center', justifyContent: 'center' },
-  course: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.ink, textAlign: 'center', marginTop: 4 },
-  state: { ...type.caption, fontSize: 12, color: colors.inkMuted, textAlign: 'center' },
-  open: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.gold, textAlign: 'center' },
+  // Always dark, so the card's light reads the same in both schemes.
+  stage: { alignItems: 'center', gap: space.md, paddingVertical: space.lg, borderRadius: radius.xl, overflow: 'hidden', backgroundColor: palettes.light.fairwayDeep },
+  stageName: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.onDark, paddingHorizontal: space.md },
+  stageSub: { ...type.caption, fontSize: 13, color: colors.onDarkMuted },
+  totals: { flexDirection: 'row', gap: space.sm },
+  total: { flex: 1, alignItems: 'center', paddingVertical: space.sm + 2, borderRadius: radius.md, backgroundColor: colors.creamLight, ...shadow.card },
+  totalValue: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.fairway, fontVariant: ['tabular-nums'] },
+  totalLabel: { ...type.caption, fontSize: 11, color: colors.inkMuted },
+  setHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  setTitle: { fontFamily: fonts.displayBold, fontSize: 20, color: colors.fairway },
+  // The row runs to the screen's edges.
+  rail: { marginHorizontal: -space.lg },
+  railContent: { paddingHorizontal: space.lg, paddingVertical: space.xs, gap: space.sm },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, rowGap: space.md },
+  course: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.ink, textAlign: 'center' },
+  state: { ...type.caption, fontSize: 11, color: colors.inkMuted, textAlign: 'center' },
+  open: { fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.gold, textAlign: 'center' },
 }));

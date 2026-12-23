@@ -1,6 +1,6 @@
 /**
- * Badges, drawn from code. A hexagon is a running count that levels up, a circle is earned once, a rounded square
- * repeats (×N). The fill is the section's colour (the tier's on counts). Secret badges show a lock until earned.
+ * Badges, drawn from code as scalloped medals. A hexagon inside marks a running count that levels up, a round medal is
+ * earned once, a scalloped square repeats (×N). The fill is the section's colour (the tier's on counts). Secret badges show a lock until earned.
  * The back of a badge is the same face with when you earned it in place of the icon.
  */
 import { createElement, useState, type ComponentType, type ReactNode } from 'react';
@@ -44,16 +44,24 @@ export interface BadgeBack { label: string; date: string }
 const defs = new Map(ACHIEVEMENTS.map((d) => [d.id, d]));
 export const badgeKind = (def: AchievementDef): BadgeKind => (def.tiers ? 'count' : def.repeat ? 'repeat' : 'once');
 
-const hex = (r: number) => Array.from({ length: 6 }, (_, i) => {
-  const a = ((-90 + i * 60) * Math.PI) / 180;
+/** Points evenly round the middle, alternating between two radii (a scalloped edge when they differ). */
+const ring = (n: number, outer: number, inner = outer) => Array.from({ length: n }, (_, i) => {
+  const r = i % 2 ? inner : outer;
+  const a = (i * 2 * Math.PI) / n - Math.PI / 2;
   return `${(60 + r * Math.cos(a)).toFixed(1)},${(60 + r * Math.sin(a)).toFixed(1)}`;
 }).join(' ');
 
-/** The badge's outline, for clipping effects to it. */
-export function BadgeOutline({ kind, fill }: { kind: BadgeKind; fill?: string }) {
-  if (kind === 'count') return <Polygon points={hex(55)} fill={fill} />;
-  if (kind === 'repeat') return <Rect x={14} y={14} width={92} height={92} rx={24} fill={fill} />;
-  return <Circle cx={60} cy={60} r={54} fill={fill} />;
+/** A square with eight scallops to a side. */
+const SQUARE = (() => {
+  const n = 8, step = 96 / n;
+  const sides = [`q${step / 2} -7 ${step} 0`, `q7 ${step / 2} 0 ${step}`, `q${-step / 2} 7 ${-step} 0`, `q-7 ${-step / 2} 0 ${-step}`];
+  return `M12 12${sides.map((s) => s.repeat(n)).join('')}z`;
+})();
+
+/** The badge's outline; also used to clip effects to it. */
+export function BadgeOutline({ kind, ...paint }: { kind: BadgeKind; fill?: string; stroke?: string; strokeWidth?: number }) {
+  if (kind === 'repeat') return <Path d={SQUARE} strokeLinejoin="round" {...paint} />;
+  return <Polygon points={ring(kind === 'count' ? 24 : 36, 57, 52)} strokeLinejoin="round" {...paint} />;
 }
 
 const SHAPES = { path: Path, circle: Circle, rect: Rect, line: Line, polyline: Polyline, polygon: Polygon, ellipse: Ellipse };
@@ -77,8 +85,8 @@ function Words({ y, size, color, font, opacity, spacing, children }: { y: number
 export function PillShape({ times }: { times: number }) {
   return (
     <G>
-      <Rect x={72} y={88} width={46} height={24} rx={12} fill={badgeColors.ink} stroke={badgeColors.rim} strokeWidth={1.5} />
-      <SvgText x={95} y={105} fontSize={14} fontFamily={fonts.bodyBold} fill={badgeColors.inkOnTier} textAnchor="middle">{`×${times}`}</SvgText>
+      <Rect x={70} y={90} width={46} height={24} rx={12} fill={badgeColors.outline} stroke={badgeColors.rim} strokeWidth={1.5} />
+      <SvgText x={93} y={107} fontSize={14} fontFamily={fonts.bodyBold} fill={badgeColors.ink} textAnchor="middle">{`×${times}`}</SvgText>
     </G>
   );
 }
@@ -90,8 +98,7 @@ export function Badge({ id, size = 72, earned = true, tier, count, times, back, 
   const off = kind === 'count' ? !tier : !earned;
   const hidden = !!def.secret && off;
   const fill = off ? badgeColors.lockedFill : kind === 'count' ? badgeColors.tier[tier!] : badgeColors.section[def.category];
-  const ink = off ? badgeColors.lockedInk : kind === 'count' ? badgeColors.inkOnTier : badgeColors.ink;
-  const rim = off ? badgeColors.lockedRim : kind === 'count' ? badgeColors.tier[tier!] : badgeColors.rim;
+  const ink = off ? badgeColors.lockedInk : kind === 'count' ? badgeColors.inkOnTier : badgeColors.sectionInk[def.category];
 
   let face: ReactNode;
   if (back) {
@@ -105,39 +112,27 @@ export function Badge({ id, size = 72, earned = true, tier, count, times, back, 
       </G>
     );
   } else if (hidden) {
-    face = <BadgeIcon name="lock" cx={60} cy={60} size={44} color={ink} />;
+    face = <BadgeIcon name="lock" cx={60} cy={60} size={40} color={ink} />;
   } else if (kind === 'count' && count !== undefined) {
     const n = count.toLocaleString('en-US');
     face = (
       <G>
-        <Words y={60} size={n.length > 3 ? 24 : 30} color={ink} font={fonts.bodyBold}>{n}</Words>
-        <BadgeIcon name={def.icon} cx={60} cy={80} size={24} color={ink} weight={3.6} />
+        <Words y={61} size={n.length > 3 ? 24 : 31} color={ink} font={fonts.bodyBold}>{n}</Words>
+        <BadgeIcon name={def.icon} cx={60} cy={80} size={22} color={ink} weight={3.6} />
       </G>
     );
   } else if (def.mark) {
-    face = <Words y={72} size={34} color={ink} font={fonts.displayBold}>{def.mark}</Words>;
+    face = <Words y={73} size={38} color={ink} font={fonts.displayBold}>{def.mark}</Words>;
   } else {
-    face = <BadgeIcon name={def.icon} cx={60} cy={60} size={46} color={ink} />;
+    face = <BadgeIcon name={def.icon} cx={60} cy={60} size={48} color={ink} />;
   }
 
   return (
     <Svg width={size} height={size} viewBox="0 0 120 120">
-      {kind === 'count' ? (
-        <G>
-          <Polygon points={hex(54)} fill={fill} stroke={rim} strokeWidth={6} strokeLinejoin="round" />
-          <Polygon points={hex(46)} fill="none" stroke={ink} strokeOpacity={0.5} strokeWidth={1.5} />
-        </G>
-      ) : kind === 'once' ? (
-        <G>
-          <Circle cx={60} cy={60} r={52} fill={fill} stroke={rim} strokeWidth={4} />
-          <Circle cx={60} cy={60} r={44} fill="none" stroke={ink} strokeOpacity={0.55} strokeWidth={1.5} strokeDasharray="2 4" />
-        </G>
-      ) : (
-        <G>
-          {off ? null : [2, 1].map((i) => <Rect key={i} x={14 + i * 5} y={14 - i * 5} width={92} height={92} rx={24} fill={rim} opacity={0.65 - i * 0.2} />)}
-          <Rect x={14} y={14} width={92} height={92} rx={24} fill={fill} stroke={rim} strokeWidth={4} />
-        </G>
-      )}
+      <BadgeOutline kind={kind} fill={fill} stroke={off ? badgeColors.lockedRim : badgeColors.outline} strokeWidth={3} />
+      {kind === 'count'
+        ? <Polygon points={ring(6, 42)} fill="none" stroke={ink} strokeWidth={2} strokeDasharray="2 4" />
+        : <Circle cx={60} cy={60} r={41} fill="none" stroke={ink} strokeWidth={2} strokeDasharray="2 4" />}
       {face}
       {kind === 'repeat' && times && !off && !back && !hidePill ? <PillShape times={times} /> : null}
     </Svg>
