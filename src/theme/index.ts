@@ -9,6 +9,10 @@
  */
 import { Appearance } from 'react-native';
 
+import { accentById, alpha, mixHex, type AccentId } from './accents';
+
+export { ACCENTS, type AccentId } from './accents';
+
 export type Scheme = 'light' | 'dark';
 
 const light = {
@@ -51,7 +55,7 @@ const light = {
   segment: '#FFFFFF',
   /** The bottom tab bar: white in light (set apart by its shadow), a raised surface in dark. */
   tabBar: '#FFFFFF',
-  /** Soft green fill for round icon buttons (back, close, header actions). */
+  /** Soft green fill: segmented tracks and small round markers. */
   tint: '#E6EEE7',
   /** Dimmed backdrop behind sheets and dialogs. */
   scrim: 'rgba(0,0,0,0.38)',
@@ -172,6 +176,12 @@ const shadowFor = (s: Scheme) => ({
       ? '0 0 0 1px rgba(255,255,255,0.07), 0 1px 2px rgba(0,0,0,0.40), 0 4px 8px rgba(0,0,0,0.24), 0 14px 28px rgba(0,0,0,0.30)'
       : '0 0 0 1px rgba(107,85,48,0.09), 0 1px 2px rgba(107,85,48,0.14), 0 4px 8px rgba(107,85,48,0.08), 0 14px 28px rgba(107,85,48,0.10)',
   },
+  /** Round buttons (back, header actions, the profile photo): the card's layering at button size. */
+  button: {
+    boxShadow: s === 'dark'
+      ? '0 0 0 1px rgba(255,255,255,0.08), 0 6px 14px rgba(0,0,0,0.50)'
+      : '0 0 0 1px rgba(107,85,48,0.12), 0 1px 2px rgba(107,85,48,0.20), 0 6px 14px rgba(107,85,48,0.16)',
+  },
   /** Small floating controls (selected segment, round buttons on art). */
   control: {
     shadowColor: s === 'dark' ? '#000000' : '#6B5530',
@@ -202,6 +212,7 @@ const shadows = { light: shadowFor('light'), dark: shadowFor('dark') };
 // ── Active scheme ─────────────────────────────────────────────────────────
 
 let active: Scheme = Appearance.getColorScheme() === 'dark' ? 'dark' : 'light';
+let accent: AccentId = 'rough';
 const listeners = new Set<() => void>();
 
 export const currentScheme = (): Scheme => active;
@@ -210,6 +221,17 @@ export const currentScheme = (): Scheme => active;
 export function setScheme(scheme: Scheme) {
   if (scheme === active) return;
   active = scheme;
+  listeners.forEach((l) => l());
+}
+
+export const currentAccent = (): AccentId => accent;
+/** Changes whenever the tokens do: the scheme or the colour choice. */
+export const themeKey = () => `${active}:${accent}`;
+
+/** Switch the colour choice and notify subscribers, like `setScheme`. */
+export function setAccent(next: AccentId) {
+  if (next === accent) return;
+  accent = next;
   listeners.forEach((l) => l());
 }
 
@@ -227,8 +249,42 @@ function live<T extends object>(pick: (s: Scheme) => T): T {
   return out;
 }
 
-export const colors: Readonly<typeof light> = live((s) => (s === 'dark' ? dark : light));
-export const chart: Readonly<typeof chartLight> = live((s) => (s === 'dark' ? chartDark : chartLight));
+/** The tokens for a scheme in the chosen colour. The Rough is the base palettes untouched. */
+function paletteFor(s: Scheme): typeof light {
+  if (accent === 'rough') return s === 'dark' ? dark : light;
+  const key = `${s}:${accent}`;
+  const a = accentById(accent);
+  return (palettesByKey[key] ??=
+    s === 'light'
+      ? { ...light, fairway: a.light.main, fairwayDeep: a.light.deep, tint: a.light.tint }
+      : {
+          ...dark,
+          fairway: a.dark.main,
+          fairwayDeep: a.dark.deep,
+          cream: a.dark.page,
+          creamLight: a.dark.raised,
+          tabBar: a.dark.raised,
+          tint: a.dark.tint,
+          paper: mixHex(a.dark.tint, a.dark.raised, 0.1),
+          rule: mixHex(a.dark.tint, '#ffffff', 0.1),
+          hairline: mixHex(a.dark.raised, '#ffffff', 0.06),
+          segment: mixHex(a.dark.tint, '#ffffff', 0.12),
+          onFillMuted: alpha(a.dark.page, 0.66),
+          onFillRule: alpha(a.dark.page, 0.2),
+          artButton: alpha(a.dark.page, 0.82),
+        });
+}
+const palettesByKey: Record<string, typeof light> = {};
+
+function chartFor(s: Scheme): typeof chartLight {
+  const base = s === 'dark' ? chartDark : chartLight;
+  if (accent === 'rough') return base;
+  const p = paletteFor(s);
+  return { ...base, line: p.fairway, area: alpha(p.fairway, s === 'dark' ? 0.12 : 0.1), ...(s === 'dark' ? { track: p.paper } : null) };
+}
+
+export const colors: Readonly<typeof light> = live(paletteFor);
+export const chart: Readonly<typeof chartLight> = live(chartFor);
 export const shadow = live((s) => shadows[s]);
 
 /** Raw palettes, for the few places that need a specific scheme (e.g. web page background). */
@@ -236,11 +292,11 @@ export const palettes = { light, dark } as const;
 
 /**
  * Module-level styles that follow the scheme: `const styles = themed(() => StyleSheet.create({...}))`.
- * Built lazily, once per scheme; `styles.x` returns the active scheme's style.
+ * Built lazily, once per scheme and colour choice; `styles.x` returns the active scheme's style.
  */
 export function themed<T extends object>(make: () => T): T {
-  const cache: Partial<Record<Scheme, T>> = {};
-  const current = () => (cache[active] ??= make());
+  const cache: Record<string, T> = {};
+  const current = () => (cache[themeKey()] ??= make());
   return new Proxy({} as T, {
     get: (_t, key) => current()[key as keyof T],
     has: (_t, key) => key in current(),

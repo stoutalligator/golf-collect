@@ -290,7 +290,7 @@ export default function NewRound() {
         <IconButton name="x" label="Close" onPress={() => router.back()} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
         {joinRound ? (
           <View style={styles.joinBanner}>
             {joinOwner ? <Avatar player={joinOwner} size={36} /> : null}

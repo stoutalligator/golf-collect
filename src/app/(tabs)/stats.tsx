@@ -108,12 +108,16 @@ function Overview({ track, range, setRange }: { track: 'course' | 'sim'; range: 
       <View style={styles.rangeRow}>
         <Text style={styles.rangeLabel}>{track === 'sim' ? 'Sim rounds · separate track' : 'Course rounds'}</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.rangeScroll} contentContainerStyle={styles.rangeChips}>
-          {ranges.map(({ value: r, label }) => (
-            <Tap key={r} haptic={range === r ? 'none' : 'select'} scaleTo={0.94} onPress={() => (premium || isFreeStatsRange(r) ? setRange(r) : gate('stats'))} accessibilityRole="tab" accessibilityState={{ selected: range === r }} accessibilityHint={premium || isFreeStatsRange(r) ? undefined : 'Premium'} style={[styles.rangeChip, range === r && styles.rangeChipOn]}>
-              <Text style={[styles.rangeText, range === r && styles.rangeTextOn, !premium && !isFreeStatsRange(r) && styles.rangeTextLocked]}>{label}</Text>
-              {premium || isFreeStatsRange(r) ? null : <PremiumMark size={12} />}
-            </Tap>
-          ))}
+          <Chips
+            variant="soft"
+            fit
+            value={range}
+            onChange={(r) => (premium || isFreeStatsRange(r) ? setRange(r) : gate('stats'))}
+            options={ranges.map(({ value: r, label }) => {
+              const open = premium || isFreeStatsRange(r);
+              return { value: r, label, muted: !open, hint: open ? undefined : 'Premium', mark: open ? null : <PremiumMark size={12} /> };
+            })}
+          />
         </ScrollView>
       </View>
       {scoped.length === 0 ? (
@@ -382,14 +386,9 @@ const styles = themed(() => StyleSheet.create({
   rangeRow: { gap: space.sm, marginTop: -space.xs },
   rangeScroll: { marginHorizontal: -space.lg },
   rangeLabel: { ...type.caption, color: colors.inkMuted },
-  rangeChips: { flexDirection: 'row', gap: 6, paddingHorizontal: space.lg },
+  rangeChips: { flexGrow: 1, paddingHorizontal: space.lg },
   hcTeaser: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingTop: space.xs },
   hcTeaserText: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.fairway },
-  rangeChip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, minHeight: 32, justifyContent: 'center', borderRadius: radius.pill, backgroundColor: colors.paper },
-  rangeChipOn: { backgroundColor: colors.fairway },
-  rangeText: { fontFamily: fonts.bodyMedium, fontSize: 12, color: colors.ink },
-  rangeTextLocked: { color: colors.inkMuted },
-  rangeTextOn: { color: colors.cream },
   hero: { flexDirection: 'row', backgroundColor: colors.fairway, borderRadius: radius.xl, padding: space.xl, gap: space.lg, ...shadow.card },
   heroMain: { flex: 1.25, justifyContent: 'center' },
   heroLabel: { ...type.label, fontSize: 10, color: colors.goldSoft },

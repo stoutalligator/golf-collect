@@ -255,7 +255,7 @@ const styles = themed(() => StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.cream },
   hero: { height: 300, backgroundColor: colors.paper },
   heroButtons: { position: 'absolute', left: space.lg, right: space.lg, flexDirection: 'row', justifyContent: 'space-between' },
-  saveButton: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.artButton, alignItems: 'center', justifyContent: 'center', ...shadow.control },
+  saveButton: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.artButton, alignItems: 'center', justifyContent: 'center', ...shadow.button },
   artNote: { position: 'absolute', right: space.lg, bottom: space.lg, fontFamily: fonts.body, fontSize: 10, color: colors.inkMuted },
   body: { paddingHorizontal: space.lg, gap: space.xl, marginTop: -space.lg },
   title: { fontFamily: fonts.displayBold, fontSize: 32, lineHeight: 38, color: colors.fairway },

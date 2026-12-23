@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greens Keeper collectibles</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Playfair+Display:wght@700&family=Caveat:wght@700&display=swap">
+<style>
+:root{--page:#fff;--paper:#F4EFE6;--ink:#343A34;--muted:#6A6E64;--fairway:#173D32;--on:#FBF6EC}
+@media(prefers-color-scheme:dark){:root{--page:#121915;--paper:#25302A;--ink:#ECE6DA;--muted:#A3A89C;--fairway:#D3E4CC;--on:#121915}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font:500 14px/1.45 Inter,system-ui,sans-serif;padding-bottom:60px;-webkit-tap-highlight-color:transparent}
+main{max-width:420px;margin:0 auto;padding:0 14px}
+h1{font:700 28px "Playfair Display",serif;color:var(--fairway);padding-top:20px}
+h2{font:700 20px "Playfair Display",serif;color:var(--fairway);margin-top:24px}
+h2 i{font:700 11px Inter;font-style:normal;background:#B39556;color:#fff;border-radius:6px;padding:2px 7px;margin-right:8px;vertical-align:3px}
+p{color:var(--muted);font-size:13px}
+button{font:600 13px Inter;color:var(--ink);border:0;border-radius:99px;padding:7px 12px;background:var(--paper);cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:var(--fairway);color:var(--on)}
+.bar{position:sticky;top:0;z-index:3;background:var(--page);padding:8px 0}
+.row{display:flex;gap:6px;overflow-x:auto;padding:3px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 10px;margin-top:12px;text-align:center;align-items:end}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 6px;margin-top:10px;padding:14px 8px;border-radius:18px;background:var(--paper);text-align:center;align-items:end}
+svg{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 5px #0004)}
+.item b{display:block;font-size:12px;margin-top:5px;line-height:1.3}.item small{display:block;color:var(--muted);font-size:11px;line-height:1.3}
+.locked svg{filter:grayscale(1) brightness(1.05) contrast(.6);opacity:.45}
+</style>
+</head>
+<body>
+<main>
+<h1>Course collectibles</h1>
+<p>All six, drawn by the app from each course's map and scorecard. Scores and dates are sample data.</p>
+<div class="bar"><div class="row" id="tabs"></div><div class="row" id="opts"></div></div>
+<div id="out"></div>
+<p style="margin-top:24px">Map shapes © OpenStreetMap contributors.</p>
+</main>
+<script>
+const DATA=__DATA__;
+__SHARED__
+let tab='set',mapped=true,locked=false;
+const hash=x=>[...x.id].reduce((a,ch)=>(a*31+ch.charCodeAt(0))%9973,7);
+const colourOf=x=>ENAMEL[hash(x)%ENAMEL.length];
+const short=x=>x.course.name.replace(/ (Golf )?(Course|Club)$/,'');
+const initials=x=>x.course.name.replace(/\b(Golf|Course|Club|Country|The|At|Island)\b/g,'').trim().split(/\s+/).slice(0,3).map(w=>w[0]).join('').toUpperCase();
+const holes=x=>x.course.holes.slice(0,18);
+const parTotal=x=>holes(x).reduce((a,h)=>a+h.par,0);
+const hardest=x=>Math.max(0,holes(x).findIndex(h=>h.handicap===1))+1;
+const par5=x=>Math.max(0,holes(x).findIndex(h=>h.par===5))+1;
+const T=(x,y,size,fill,text,extra='',font='Inter')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="${font}" font-weight="700" font-size="${size}" fill="${fill}" ${extra}>${text}</text>`;
+const fitSize=(text,max,room,em=.6)=>Math.min(max,room/(text.length*em));
+const SVG=(vb,defs,body)=>`<svg viewBox="${vb}"><defs>${defs}</defs>${body}</svg>`;
+const metal=(u,k)=>{const [a,b,c]=METAL[k];return `<linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".4" stop-color="${b}"/><stop offset=".62" stop-color="${a}"/><stop offset="1" stop-color="${c}"/></linearGradient>`};
+const clip=(u,shape)=>`<clipPath id="${u}">${shape}</clipPath>`;
+/* one hole (or the whole routing) placed in a box of any size; 120-unit art scaled in */
+const art=(x,kind,n)=>{ // kind: 'hole' | 'green' | 'routing'
+ const pick=n?{...x,map:{holes:[x.map.holes.find(h=>h.number===n)||x.map.holes[0]]}}:x;
+ if(kind==='routing')return routing(x);
+ return holeArt(pick,kind==='green',true);
+};
+function routing(x,ink){
+ const P=proj(x.map),c=ink||METAL[tier][2];
+ const f=fit(x.map.holes.flatMap(h=>h.line.map(P)),46);const m=pts=>pts.map(p=>f(P(p)));
+ return x.map.holes.map(h=>{const l=m(h.line),g=l[l.length-1];return `<path d="${d(l,0)}" fill="none" stroke="${c}" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${g[0]}" cy="${g[1]}" r="2.800" fill="${c}"/>`}).join('');
+}
+const place=(content,x,y,w)=>`<g transform="translate(${x} ${y}) scale(${w/120})">${content}</g>`;
+const mono=(x,cx,cy,size,fill)=>T(cx,cy+size*.35,initials(x).length>2?size*.75:size,fill,initials(x),'','Playfair Display');
+const ticks=(x,cx,cy,r,color)=>holes(x).map((h,i)=>{const a=i*Math.PI*2/18-Math.PI/2,L=(h.par-2)*r*.085;return `<path d="M${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)}L${cx+(r-L)*Math.cos(a)} ${cy+(r-L)*Math.sin(a)}" stroke="${color}" stroke-width="${r*.065}" stroke-linecap="round"/>`}).join('');
+const uidn=()=>'k'+(uid++);
+/* ── ball marker: coin, rim = tier ── */
+const marker=x=>coin(x.course.name,`${x.course.city}, ${x.course.state}`,mapped?holeArt(x,false,true):ticks(x,60,60,41,'#F4E3B8')+mono(x,60,58,30,'#FFF6E0')+T(60,83,7,'#F4E3B8',`PAR ${parTotal(x)}`),colourOf(x));
+/* ── pitch marker: divot tool ── */
+const fork='M30 6c-5 0-7 3-7 8v44c0 10-9 16-9 34 0 30 20 48 46 48s46-18 46-48c0-18-9-24-9-34V14c0-5-2-8-7-8s-8 4-8 9v36c0 8-10 10-22 10s-22-2-22-10V15c0-5-3-9-8-9z';
+const P1=x=>{const u=uidn(),w=uidn();return SVG('0 0 120 146',metal(u,'silver')+clip(w,'<circle cx="60" cy="90" r="29"/>'),
+ `<path d="${fork}" fill="url(#${u})" stroke="#56616A" stroke-width="1.500"/><circle cx="60" cy="90" r="31" fill="${colourOf(x)}" stroke="#56616A" stroke-width="2"/><g clip-path="url(#${w})">${mapped?place(holeArt(x,true,true),18,48,84):mono(x,60,88,24,'#FFF6E0')}</g>`+T(60,132,fitSize(short(x),7.500,60,.74),'#26313a',short(x).toUpperCase()))};
+const P2=x=>{const u=uidn();return SVG('0 0 120 146',metal(u,'gold'),
+ `<path d="${fork}" fill="url(#${u})" stroke="#6E5210" stroke-width="1.500"/><path d="M34 76h52v54q-26 14-52 0z" rx="6" fill="${colourOf(x)}" stroke="#6E5210" stroke-width="1.500"/>`+T(60,94,8,'#FFF6E0','BIRDIE')+T(60,118,24,'#FFF6E0',hardest(x),'','Playfair Display')+T(60,128,6,'#F4E3B8',initials(x)))};
+/* ── bag tag ── */
+const strap=(c)=>`<path d="M60 26C30 22 34 2 60 3s30 19 0 23" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`;
+const tagShape='M36 18h48l20 22v108q0 10-10 10H26q-10 0-10-10V40z';
+const G1=x=>{const w=uidn(),n=short(x);return SVG('0 0 120 162',clip(w,'<rect x="24" y="44" width="72" height="72" rx="8"/>'),
+ `${strap('#7A4A22')}<path d="${tagShape}" fill="${colourOf(x)}" stroke="#00000055" stroke-width="1.500"/><path d="${tagShape}" fill="none" stroke="#F4E3B8" stroke-width="1.200" stroke-dasharray="4 3" transform="translate(60 88) scale(.92) translate(-60 -88)"/><circle cx="60" cy="32" r="6" fill="#E4C877" stroke="#6E5210"/><circle cx="60" cy="32" r="3" fill="#00000066"/><rect x="24" y="44" width="72" height="72" rx="8" fill="#F4E3B822" stroke="#F4E3B8"/><g clip-path="url(#${w})">${mapped?place(holeArt(x,false,true),18,38,84):ticks(x,60,80,30,'#F4E3B8')+mono(x,60,78,22,'#FFF6E0')}</g>`+T(60,131,fitSize(n,11,76),'#FFF6E0',n,'','Playfair Display')+T(60,143,6,'#F4E3B8',`${x.course.city}, ${x.course.state}`.toUpperCase()))};
+const G2=x=>{const hs=holes(x),n=short(x).toUpperCase();return SVG('0 0 120 162','',
+ `${strap('#26313a')}<rect x="14" y="18" width="92" height="138" rx="12" fill="#FBF6EC" stroke="#173D32" stroke-width="3"/><rect x="50" y="26" width="20" height="6" rx="3" fill="#173D32"/><path d="M15.500 40h89v24h-89z" fill="${colourOf(x)}"/>`+T(60,55,fitSize(n,9,80),'#FFF6E0',n)
+ +[0,9].map((o,row)=>hs.slice(o,o+9).map((h,i)=>{const X=22+i*9.500,Y=76+row*26;return T(X,Y,5,'#6A6E64',o+i+1)+`<rect x="${X-4.300}" y="${Y+3}" width="8.600" height="11" fill="none" stroke="#173D32" stroke-width=".6"/>`+T(X,Y+11,7,'#173D32',h.par)}).join('')).join('')
+ +T(60,134,8,'#173D32',`PAR ${parTotal(x)}`)+T(60,147,9,'#B8542F','3 rounds','','Caveat'))};
+/* ── patch: embroidered ── */
+const stitched=(path,fill,border)=>`<path d="${path}" fill="${border}" stroke="${border}" stroke-width="6" stroke-linejoin="round"/><path d="${path}" fill="none" stroke="#00000030" stroke-width="7" stroke-dasharray="1 2"/><path d="${path}" fill="${fill}" transform="translate(60 68) scale(.86) translate(-60 -68)"/><path d="${path}" fill="none" stroke="#F4E3B8" stroke-width="1.600" stroke-dasharray="4 3" transform="translate(60 68) scale(.79) translate(-60 -68)"/>`;
+const shield='M10 12Q60 0 110 12v62q-4 38-50 58Q14 112 10 74z';
+const H1=x=>{const n=par5(x),w=uidn();return SVG('0 0 120 138',clip(w,'<path d="M24 34h72v44q-6 28-36 40-30-12-36-40z"/>'),
+ stitched(shield,colourOf(x),'#D8B968')+`<g clip-path="url(#${w})">${mapped?place(art(x,'hole',n),18,30,84):mono(x,60,66,30,'#FFF6E0')}</g>`+T(60,29,fitSize(short(x),9,70,.76),'#FFF6E0',short(x).toUpperCase())+`<rect x="22" y="100" width="76" height="15" rx="3" fill="#10261F" stroke="#D8B968"/>`+T(60,110.500,7.500,'#FBF6EC',`EAGLE HUNT · No. ${n}`.replace('EAGLE HUNT','PAR 5 BIRDIE')))};
+const H2=x=>{const u=uidn(),n=short(x).toUpperCase();return SVG('0 0 120 120',`<path id="${u}" d="M16 60a44 44 0 0 1 88 0"/>`,
+ `<circle cx="60" cy="60" r="58" fill="${colourOf(x)}"/><circle cx="60" cy="60" r="56" fill="none" stroke="#00000035" stroke-width="4" stroke-dasharray="1 2"/><circle cx="60" cy="60" r="51" fill="none" stroke="#F4E3B8" stroke-width="1.600" stroke-dasharray="4 3"/>${mapped?place(routing(x,'#F4E3B8'),27,33,66):mono(x,60,64,34,'#FFF6E0')}<text font-family="Inter" font-weight="700" font-size="${fitSize(n,9,125,.66)}" fill="#FFF6E0" letter-spacing=".8"><textPath href="#${u}" startOffset="50%" text-anchor="middle">${n}</textPath></text>`+T(60,106,7,'#F4E3B8',x.course.state+' · PAR 5'))};
+/* ── pin: enamel ── */
+const I1=x=>{const g=uidn(),n=hardest(x);return SVG('0 0 120 146',metal(g,'gold'),
+ `<rect x="24" y="8" width="7" height="128" rx="3.500" fill="url(#${g})" stroke="#6E5210"/><circle cx="27.500" cy="9" r="6" fill="url(#${g})" stroke="#6E5210"/><path d="M31 14q22-8 40 2t42-2v66q-22 10-42 2t-40 2z" fill="${colourOf(x)}" stroke="url(#${g})" stroke-width="6" stroke-linejoin="round"/>`+T(72,52,34,'#FFF6E0',n,'','Playfair Display')+T(72,68,fitSize(short(x),7,68,.66),'#F4E3B8',short(x).toUpperCase())+`<ellipse cx="27.500" cy="138" rx="18" ry="5" fill="#00000055"/>`)};
+const I2=x=>{const g=uidn(),w=uidn(),n=hardest(x);return SVG('0 0 120 120',metal(g,'gold')+clip(w,'<rect x="14" y="14" width="92" height="92" rx="20" transform="rotate(45 60 60)"/>'),
+ `<rect x="14" y="14" width="92" height="92" rx="20" transform="rotate(45 60 60)" fill="${colourOf(x)}"/><g clip-path="url(#${w})">${mapped?place(art(x,'green',n),10,6,100):mono(x,60,52,30,'#FFF6E0')}</g><rect x="14" y="14" width="92" height="92" rx="20" transform="rotate(45 60 60)" fill="none" stroke="url(#${g})" stroke-width="6"/><ellipse cx="45" cy="36" rx="24" ry="10" fill="#fff" opacity=".18" transform="rotate(-35 45 36)"/><circle cx="60" cy="97" r="14" fill="url(#${g})" stroke="#6E5210"/>`+T(60,102,14,'#1c1a14',n,'','Playfair Display'))};
+/* ── framed scorecard ── */
+const scores=x=>holes(x).map((h,i)=>h.par+[0,1,0,-1,1,0,2,0,1][(hash(x)+i*5)%9]);
+const cardRows=(x,y0)=>{const hs=holes(x),sc=scores(x);return [0,9].map((o,row)=>hs.slice(o,o+9).map((h,i)=>{const X=27+i*11,Y=y0+row*29,v=sc[o+i];return T(X,Y,5,'#6A6E64',o+i+1)+T(X,Y+8,5,'#6A6E64',h.par)+(v<h.par?`<circle cx="${X}" cy="${Y+16}" r="5" fill="none" stroke="#B8542F"/>`:'')+T(X,Y+19,9,'#173D32',v,'','Caveat')}).join('')).join('')};
+const F1=x=>{const g=uidn(),n=short(x);return SVG('0 0 142 142',`<linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A5A33"/><stop offset=".5" stop-color="#5A3518"/><stop offset="1" stop-color="#7A4A26"/></linearGradient>`,
+ `<rect width="142" height="142" rx="6" fill="url(#${g})"/><rect x="8" y="8" width="126" height="126" fill="#E4C877"/><rect x="11" y="11" width="120" height="120" fill="#FBF6EC"/>${mapped?`<g opacity=".13">${place(routing(x,'#173D32'),20,20,102)}</g>`:''}`+T(71,28,fitSize(n,11,108),'#173D32',n,'','Playfair Display')+T(71,37,5,'#6A6E64',`${x.course.city}, ${x.course.state}`.toUpperCase())+cardRows(x,50)+`<path d="M18 108h106" stroke="#B39556"/>`+T(71,122,11,'#173D32',`Best ${scores(x).reduce((a,b)=>a+b,0)} · Dec 2026`,'','Caveat'))};
+const F2=x=>{const n=short(x);return SVG('0 0 142 206','',
+ `<rect width="142" height="206" rx="6" fill="#173D32"/><rect x="9" y="9" width="124" height="188" rx="2" fill="#F2EAD6"/>`+T(71,26,fitSize(n,11,108),'#2F3A31',n,'','Playfair Display')+(mapped?place(routing(x,'#2F3A31'),21,28,100):ticks(x,71,78,42,'#2F3A31')+mono(x,71,76,30,'#2F3A31'))+`<path d="M18 130h106" stroke="#B8452F" stroke-dasharray="2 2"/>`+cardRows(x,141))};
+/* ── page ── */
+const TYPES={
+ marker:{name:'Ball marker',how:'Play a round there. The rim is your tier.',opts:[['M','Course-colour coin','The hole with the most going on, on the course’s own colour.',marker]]},
+ pitch:{name:'Pitch marker',how:'Make a birdie there. Shaped like a divot tool.',opts:[['P1','Green inlay','Silver tool with a close-up of a green.',P1],['P2','Birdie stamp','Gold tool stamped with the hole you birdied.',P2]]},
+ tag:{name:'Bag tag',how:'Play three rounds there. It hangs from a strap.',opts:[['G1','Leather tag','Stitched tag in the course colour with its hole.',G1],['G2','Scorecard tag','The real card: all 18 pars.',G2]]},
+ patch:{name:'Patch',how:'Birdie a par 5 there. Embroidered.',opts:[['H1','Shield','Shows a par 5 from that course.',H1],['H2','Round routing','The whole course stitched in thread.',H2]]},
+ pin:{name:'Pin',how:'Par or better on the hardest hole. Enamel.',opts:[['I1','Flagstick','A pin flag with the hole number.',I1],['I2','Diamond green','The hardest hole’s green in gold.',I2]]},
+ frame:{name:'Framed scorecard',how:'Premium. Your best score on each hole.',opts:[['F1','Wood frame','Handwritten card over a faint routing.',F1],['F2','Yardage book','The routing large, your scores below.',F2]]},
+};
+const item=(draw,x,name,sub)=>`<div class="item ${locked?'locked':''}">${draw(x)}<b>${name}</b><small>${sub}</small></div>`;
+function render(){
+ uid=0;
+ const chip=(k,label,on)=>`<button data-k="${k}" aria-pressed="${on}">${label}</button>`;
+ document.getElementById('tabs').innerHTML=chip('set','Full sets',tab==='set')+Object.entries(TYPES).map(([k,v])=>chip(k,v.name,tab===k)).join('');
+ document.getElementById('opts').innerHTML=chip('map','With map',mapped)+chip('nomap','No map',!mapped)+chip('lock','Show locked',locked)+Object.keys(METAL).map(k=>chip('t:'+k,k[0].toUpperCase()+k.slice(1),tier===k)).join('');
+ let h='';
+ if(tab==='set'){
+  h=`<p style="margin-top:10px">The first idea of each type, together. This is how a course would look on your shelf.</p>`+DATA.map(x=>`<h2>${short(x)}</h2><div class="shelf">${Object.values(TYPES).map(t=>item(t.opts[0][3],x,t.name,'')).join('')}</div>`).join('');
+ }else{
+  const t=TYPES[tab];
+  h=`<p style="margin-top:10px">${t.how}</p>`+t.opts.map(([code,name,note,draw])=>`<h2><i>${code}</i>${name}</h2><p>${note}</p><div class="grid">${DATA.slice(0,6).map(x=>item(draw,x,short(x),x.course.city+', '+x.course.state)).join('')}</div>`).join('');
+ }
+ document.getElementById('out').innerHTML=h;
+}
+document.querySelector('.bar').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;
+ if(k==='map')mapped=true;else if(k==='nomap')mapped=false;else if(k==='lock')locked=!locked;else if(k.startsWith('t:'))tier=k.slice(2);else{tab=k;scrollTo(0,0)}
+ render()});
+const start=location.hash.slice(1).split(',');if(start[0]==='set'||TYPES[start[0]])tab=start[0];if(start[1]==='nomap')mapped=false;
+render();
+</script>
+</body>
+</html>

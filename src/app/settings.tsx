@@ -7,13 +7,14 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { PremiumMark, PremiumTag } from '@/components/premium';
+import { Tap } from '@/components/motion';
 import { ActionSheet, Button, Card, Chips, Group, ListRow, SheetScreen } from '@/components/ui';
 import { formatDate } from '@/lib/format';
 import { pushEnabled, pushSupported, setPushEnabled } from '@/lib/push';
 import { useAppData } from '@/state/app-data';
 import { useAppearance, type AppearancePref } from '@/state/appearance';
 import { useAuth } from '@/state/auth';
-import { colors, fonts, space, themed, type } from '@/theme';
+import { ACCENTS, colors, fonts, space, themed, type } from '@/theme';
 
 export default function Settings() {
   const data = useAppData();
@@ -51,6 +52,20 @@ export default function Settings() {
           options={[{ value: 'system', label: 'System' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]}
         />
         <Text style={styles.note}>System follows your iPhone’s Light/Dark setting.</Text>
+        <Text style={[styles.label, { marginTop: space.sm }]}>Colour</Text>
+        <View style={styles.swatches}>
+          {ACCENTS.map((a) => {
+            const on = a.id === appearance.accent;
+            return (
+              <Tap key={a.id} haptic={on ? 'none' : 'select'} scaleTo={0.92} onPress={() => appearance.setAccent(a.id)} accessibilityRole="radio" accessibilityState={{ checked: on }} accessibilityLabel={a.name} style={styles.swatch}>
+                <View style={[styles.swatchRing, on && styles.swatchRingOn]}>
+                  <View style={[styles.swatchDot, { backgroundColor: appearance.scheme === 'dark' ? a.dark.main : a.light.main }]} />
+                </View>
+                <Text style={[styles.swatchName, on && styles.swatchNameOn]} numberOfLines={1}>{a.name}</Text>
+              </Tap>
+            );
+          })}
+        </View>
         {pushSupported && notify !== null ? (
           <>
             <Text style={[styles.label, { marginTop: space.sm }]}>Notifications</Text>
@@ -63,6 +78,7 @@ export default function Settings() {
 
       <Group>
         <ListRow icon="book" label="Course data & credits" sub="OpenStreetMap · OpenGolfAPI · licence" onPress={() => router.push('/data-sources')} />
+        <ListRow icon="flag" label="Ball marker trial" sub="Drawn from code (temporary)" onPress={() => router.push('/markers-preview')} />
         <ListRow icon="layers" label="Trading card preview" sub="The 2027 set (temporary)" onPress={() => router.push('/cards-preview')} />
         <ListRow icon="lock" label="Privacy policy" onPress={() => router.push('/privacy')} />
         <ListRow icon="book" label="Terms of service" onPress={() => router.push('/terms')} />
@@ -129,6 +145,13 @@ export default function Settings() {
 }
 
 const styles = themed(() => StyleSheet.create({
+  swatches: { flexDirection: 'row', flexWrap: 'wrap', rowGap: space.sm },
+  swatch: { width: '33.33%', alignItems: 'center', gap: 4 },
+  swatchRing: { padding: 3, borderRadius: 25, borderWidth: 2, borderColor: 'transparent' },
+  swatchRingOn: { borderColor: colors.gold },
+  swatchDot: { width: 40, height: 40, borderRadius: 20 },
+  swatchName: { ...type.caption, color: colors.inkMuted },
+  swatchNameOn: { color: colors.ink, fontFamily: fonts.bodySemibold },
   card: { padding: space.lg, gap: space.md },
   label: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.ink },
   note: { ...type.caption, fontSize: 13, color: colors.inkMuted },

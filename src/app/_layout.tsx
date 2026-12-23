@@ -74,7 +74,7 @@ function Themed() {
 function AppStack() {
   const auth = useAuth();
   const data = useAppData();
-  const { scheme } = useAppearance();
+  const { themeKey } = useAppearance();
 
   // Signing out (or deleting the account) lands on sign-in. Without this the router falls back to another screen that
   // stays available signed out (privacy, terms).
@@ -92,9 +92,9 @@ function AppStack() {
   return (
     <Stack
       screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.cream } }}
-      // Screens don't re-render on their own when the scheme flips, so remount each screen's content for the new
+      // Screens don't re-render on their own when the scheme or colour changes, so remount each screen's content for the new
       // palette. The navigation stack (and the selected tab) lives in navigator state and survives.
-      screenLayout={({ children }) => <Fragment key={scheme}>{children}</Fragment>}>
+      screenLayout={({ children }) => <Fragment key={themeKey}>{children}</Fragment>}>
       {/* Readable signed in or out (linked from sign-up). */}
       <Stack.Screen name="privacy" />
       <Stack.Screen name="terms" />

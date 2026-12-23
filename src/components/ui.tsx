@@ -83,7 +83,7 @@ export function SheetScreen({ title, back, right, children, scroll = true, heade
       </View>
       <Body
         {...(scroll
-          ? { contentContainerStyle: styles.content, keyboardShouldPersistTaps: 'handled' as const, ...(live ? pull.scroll : {}) }
+          ? { contentContainerStyle: styles.content, keyboardShouldPersistTaps: 'handled' as const, keyboardDismissMode: 'on-drag' as const, ...(live ? pull.scroll : {}) }
           : { style: [styles.content, { flex: 1 }] })}>
         {live ? pull.loader : null}
         {children}
@@ -105,8 +105,15 @@ export function IconButton({ name, onPress, label, onArt = false, size = 20 }: {
 
 // ── Controls ───────────────────────────────────────────────────────────────
 
-/** Segmented control: a capsule where a solid brand-colour pill slides to the selected option. */
-export function Chips<T extends string>({ options, value, onChange }: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void }) {
+/**
+ * Segmented control: a soft track where a pill slides to the selected option. `solid` (brand fill) switches
+ * views; `soft` (raised white) filters them. With `fit`, options size to their labels, for a track that scrolls.
+ */
+export function Chips<T extends string>({ options, value, onChange, variant = 'solid', fit = false }: {
+  options: { value: T; label: string; mark?: ReactNode; muted?: boolean; hint?: string }[];
+  value: T; onChange: (v: T) => void; variant?: 'solid' | 'soft'; fit?: boolean;
+}) {
+  const soft = variant === 'soft';
   const [frames, setFrames] = useState<Record<string, { x: number; w: number }>>({});
   const x = useSharedValue(0);
   const w = useSharedValue(0);
@@ -129,8 +136,8 @@ export function Chips<T extends string>({ options, value, onChange }: { options:
     setFrames((prev) => (prev[key]?.x === lx && prev[key]?.w === width ? prev : { ...prev, [key]: { x: lx, w: width } }));
   };
   return (
-    <View style={styles.chips} accessibilityRole="tablist">
-      <Animated.View pointerEvents="none" style={[styles.chipPill, pill]} />
+    <View style={[styles.chips, fit && styles.chipsFit]} accessibilityRole="tablist">
+      <Animated.View pointerEvents="none" style={[styles.chipPill, soft && styles.chipPillSoft, pill]} />
       {options.map((o) => {
         const active = o.value === value;
         return (
@@ -142,8 +149,10 @@ export function Chips<T extends string>({ options, value, onChange }: { options:
             scaleTo={0.96}
             accessibilityRole="tab"
             accessibilityState={{ selected: active }}
-            style={styles.chip}>
-            <Text style={[styles.chipText, active && styles.chipTextActive]} numberOfLines={1}>{o.label}</Text>
+            accessibilityHint={o.hint}
+            style={[styles.chip, fit && styles.chipFit]}>
+            <Text style={[styles.chipText, soft && styles.chipTextSoft, o.muted && styles.chipTextMuted, active && (soft ? styles.chipTextActiveSoft : styles.chipTextActive)]} numberOfLines={1}>{o.label}</Text>
+            {o.mark}
           </Tap>
         );
       })}
@@ -437,14 +446,19 @@ const styles = themed(() => StyleSheet.create({
   headerTitle: { fontFamily: fonts.display, fontSize: 30, lineHeight: 38, color: colors.fairway, flexShrink: 1 },
   headerRight: { flexDirection: 'row', gap: space.sm },
   content: { paddingHorizontal: space.lg, paddingTop: space.sm, gap: space.xl, paddingBottom: space.xxl * 3 },
-  iconButton: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.tint, alignItems: 'center', justifyContent: 'center' },
-  iconButtonOnArt: { backgroundColor: colors.artButton, ...shadow.control },
-  // The hairline is a shadow, not a border, so the sliding pill lines up with the measured segments.
-  chips: { flexDirection: 'row', backgroundColor: colors.creamLight, borderRadius: radius.pill, padding: 3, position: 'relative', boxShadow: `0 0 0 1px ${colors.rule}, 0 6px 16px rgba(107,85,48,0.10)` },
+  iconButton: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.creamLight, alignItems: 'center', justifyContent: 'center', ...shadow.button },
+  iconButtonOnArt: { backgroundColor: colors.artButton },
+  chips: { flexDirection: 'row', backgroundColor: colors.tint, borderRadius: radius.pill, padding: 3, position: 'relative' },
+  chipsFit: { flexGrow: 1 },
   chipPill: { position: 'absolute', top: 3, bottom: 3, left: 0, borderRadius: radius.pill, backgroundColor: colors.fairway },
-  chip: { flexGrow: 1, flexShrink: 1, flexBasis: 0, paddingVertical: 8, paddingHorizontal: 8, alignItems: 'center' },
+  chipPillSoft: { backgroundColor: colors.segment, ...shadow.control },
+  chip: { flexGrow: 1, flexShrink: 1, flexBasis: 0, flexDirection: 'row', gap: 4, paddingVertical: 8, paddingHorizontal: 8, alignItems: 'center', justifyContent: 'center' },
+  chipFit: { flexShrink: 0, flexBasis: 'auto', paddingHorizontal: 14 },
   chipText: { fontFamily: fonts.bodyMedium, fontSize: 13, color: colors.inkMuted },
+  chipTextSoft: { fontSize: 12, color: colors.ink },
+  chipTextMuted: { color: colors.inkMuted },
   chipTextActive: { color: colors.cream, fontFamily: fonts.bodySemibold },
+  chipTextActiveSoft: { color: colors.fairway, fontFamily: fonts.bodySemibold },
   search: { flexDirection: 'row', alignItems: 'center', gap: space.sm, backgroundColor: colors.creamLight, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.rule, paddingHorizontal: space.md, height: 46, boxShadow: '0 1px 2px rgba(107,85,48,0.16), 0 8px 20px rgba(107,85,48,0.12)' },
   searchOn: { borderColor: colors.fairway, boxShadow: `0 0 0 3px ${colors.fairway}40, 0 8px 20px rgba(107,85,48,0.14)` },
   searchInput: { flex: 1, fontFamily: fonts.body, fontSize: 16, color: colors.ink, outlineStyle: 'none' } as never,

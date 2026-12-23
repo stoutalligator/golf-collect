@@ -37,7 +37,7 @@ Short, sincere sentences. No hype or exclamation marks.
 | `fairway` (forest) | `#173D32` | Titles, wordmark, primary buttons, active tab, the + button |
 | `cream` (page) | `#FFFFFF` | Page background on every screen, headers and tab bar (white since 2026-11-26; was `#F6EFE3`) |
 | `creamLight` (raised) | `#FFFFFF` | Raised surfaces: grouped lists, stat strips, feed cards, tab bar. White like the page, set apart by the soft warm shadow |
-| `paper` | `#F4EFE6` | Scorecard paper, inset fills (score boxes, segmented-control track, icon buttons) |
+| `paper` | `#F4EFE6` | Scorecard paper, inset fills (score boxes). Round buttons are raised white with a layered shadow (`shadow.button`); segmented tracks are `tint` |
 | `gold` (muted) | `#B39556` | Thin accents only: stat-strip icons, the + ring, progress, tier details |
 | `slate` | `#526B78` | Secondary accent, sim track |
 | `sage` | `#829977` | Supporting accent |
@@ -63,7 +63,7 @@ A night-course palette. Same token names, same three surface levels; the app fol
 | --- | --- | --- |
 | `cream` (page) | `#121915` | Deep green-black, not pure black |
 | `creamLight` (raised) | `#1B241F` | Cards, grouped lists, tab bar |
-| `paper` (inset) | `#25302A` | Tracks, score boxes, icon buttons |
+| `paper` (inset) | `#25302A` | Score boxes, inset fills |
 | `fairway` | `#D3E4CC` | Pale green: titles, primary buttons, active states. Text on it is dark (`cream`) |
 | `ink` / `ink-muted` | `#ECE6DA` / `#A3A89C` | |
 | `gold` | `#CDB073` | Slightly brighter so thin accents still read |

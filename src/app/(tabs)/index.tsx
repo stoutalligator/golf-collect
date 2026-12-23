@@ -90,8 +90,8 @@ export default function Home() {
           <View style={{ flex: 1 }} />
           <IconButton name="calendar" label="Leagues and events" onPress={() => router.push('/events')} />
           <IconButton name="users" label="Friends" onPress={() => router.push('/friends')} />
-          <Tap onPress={() => router.push('/profile')} scaleTo={0.9} accessibilityRole="button" accessibilityLabel="Your profile">
-            <Avatar player={data.me} size={40} />
+          <Tap onPress={() => router.push('/profile')} scaleTo={0.9} accessibilityRole="button" accessibilityLabel="Your profile" style={styles.profileButton}>
+            <Avatar player={data.me} size={36} />
           </Tap>
         </View>
 
@@ -257,6 +257,7 @@ const styles = themed(() => StyleSheet.create({
   quick: { flexDirection: 'row', gap: space.sm, marginTop: -space.sm },
   quickBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 46, borderRadius: radius.pill, backgroundColor: colors.fairway, ...shadow.card },
   quickText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.cream },
+  profileButton: { padding: 2, borderRadius: 20, backgroundColor: colors.creamLight, ...shadow.button },
   upNext: { flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: colors.creamLight, borderRadius: radius.xl, padding: space.md, ...shadow.card },
   upNextMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.md },
   upNextGo: { paddingHorizontal: 14, minHeight: 34, borderRadius: radius.pill, backgroundColor: colors.fairway, alignItems: 'center', justifyContent: 'center' },

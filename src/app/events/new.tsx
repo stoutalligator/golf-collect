@@ -102,7 +102,7 @@ export default function NewEvent() {
         <IconButton name="x" label="Close" onPress={() => router.back()} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
         <Chips value={kind} onChange={changeKind} options={[{ value: 'league', label: 'League' }, { value: 'tournament', label: 'Tournament' }]} />
         <Text style={styles.help}>
           {kind === 'league' ? 'A season with a points table. Once it’s set up, schedule rounds into it whenever you play.' : kind === 'tournament' ? 'One to four rounds and a single leaderboard.' : 'Plan a round with friends. No scoring, just who’s in.'}

@@ -40,7 +40,7 @@ export default function Achievements() {
       {next.length ? (
         <View style={{ gap: space.sm }}>
           <Text style={styles.sectionTitle}>Next up</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space.md }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.nextScroll} contentContainerStyle={styles.nextRow}>
             {next.map((a, i) => (
               <Animated.View key={a.def.id} entering={enterItem(i)}>
                 <Tap onPress={() => router.push(`/achievement/${a.def.id}`)} scaleTo={0.96} accessibilityRole="button" style={styles.nextCard}>
@@ -49,7 +49,7 @@ export default function Achievements() {
                     <Text style={styles.nextName} numberOfLines={1}>{a.def.name}</Text>
                     <Text style={styles.nextDesc} numberOfLines={2}>{a.def.description}</Text>
                     <ProgressBar value={a.current} max={a.target} />
-                    <Text style={styles.nextCount}>{a.def.tiers ? tierLine(a) : `${a.current} / ${a.target}`}</Text>
+                    <Text style={styles.nextCount} numberOfLines={1}>{a.def.tiers ? tierLine(a) : `${a.current} / ${a.target}`}</Text>
                   </View>
                 </Tap>
               </Animated.View>
@@ -123,9 +123,13 @@ const styles = themed(() => StyleSheet.create({
   sectionTitle: { fontFamily: fonts.display, fontSize: 24, lineHeight: 30, color: colors.fairway },
   sectionCount: { fontFamily: fonts.bodyMedium, fontSize: 13, color: colors.inkMuted },
   blurb: { ...type.caption, color: colors.inkMuted, marginTop: -6 },
-  nextCard: { width: 268, flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: colors.creamLight, borderRadius: radius.xl, padding: space.md, marginVertical: space.sm, ...shadow.card },
+  // A horizontal ScrollView clips at its edges: pad inside for the card shadow, and pull the same back outside.
+  nextScroll: { marginHorizontal: -space.lg, marginTop: -space.sm, marginBottom: -space.xxl },
+  nextRow: { gap: space.md, paddingHorizontal: space.lg, paddingTop: space.lg, paddingBottom: space.xxl + space.sm },
+  nextCard: { width: 268, flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: colors.creamLight, borderRadius: radius.xl, padding: space.md, ...shadow.card },
   nextName: { fontFamily: fonts.display, fontSize: 15, color: colors.ink },
-  nextDesc: { ...type.caption, fontSize: 11, color: colors.inkMuted },
+  // Always two lines tall, so every card is the same height.
+  nextDesc: { ...type.caption, fontSize: 11, lineHeight: 15, height: 30, color: colors.inkMuted },
   nextCount: { ...type.caption, fontSize: 11, color: colors.ink, fontVariant: ['tabular-nums'] },
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', rowGap: space.sm },
   cell: { width: '33.33%', paddingHorizontal: 4, alignItems: 'center', gap: 4, paddingVertical: space.sm },
