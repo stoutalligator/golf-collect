@@ -1,17 +1,16 @@
 import { Image as ExpoImage, type ImageSource } from 'expo-image';
 import { useEffect, useId, type ReactNode } from 'react';
 import { Image, View, type ImageSourcePropType, type ImageStyle, type ViewStyle } from 'react-native';
-import Svg, { Circle, ClipPath, Defs, G, Image as SvgImage, LinearGradient, Path, Stop, Text as SvgText, TextPath } from 'react-native-svg';
+import Svg, { ClipPath, Defs, G, Image as SvgImage, Path, Text as SvgText, TextPath } from 'react-native-svg';
 
 import { collectibleStyle } from '@/domain/collection';
 import type { CollectibleItem, Tier } from '@/domain/types';
 import { useAppearance } from '@/state/appearance';
 import { fonts } from '@/theme';
 
-import badgeLayouts from './badges.json';
 import frames from './frames.json';
 import { artKeys, courseEngravingKeys, courseHeroKeys, firstArt, getArt, useArtRevision, type ArtHit } from './index';
-import { BadgeArt, CollectibleArt, EmblemMark, EngravingStrip, Landscape, RIMS, ringPaths, TreeMark } from './placeholders';
+import { CollectibleArt, EmblemMark, EngravingStrip, Landscape, ringPaths, TreeMark } from './placeholders';
 
 export { courseEngravingKeys, courseHeroKeys };
 
@@ -322,90 +321,6 @@ function FrameLabel({ text, layout }: { text: string; layout: Extract<NonNullabl
 }
 
 // ── Badges & brand ─────────────────────────────────────────────────────────
-
-const BADGE_SYMBOLS: Record<string, string> = {
-  'break-100': '100', 'break-90': '90', 'break-80': '80', 'first-birdie': '−1', '100-birdies': '100',
-  'state-traveler': '5', 'golf-traveler': '10', 'course-collector': '★', 'keepsake-50': '50',
-  'sim-break-80': '80', 'sim-explorer': '10',
-  'break-70': '70', 'red-number': '−', 'clean-card': '0', 'hole-in-one': '1', eagle: '−2', 'back-to-back': '2', 'birdie-hat-trick': '3',
-  'hot-putter': '25', 'fairway-finder': '✓', sandman: '10', 'home-turf': '10', 'four-seasons': '4', 'full-foursome': '4',
-  'century-club': '100', 'sim-ace': '1', albatross: '−3', snowman: '8', 'four-putt-club': '4', 'iron-man': '36', 'comeback-kid': '9', pars: '0', birdies: '−1', eagles: '−2', 'pressure-makes-diamonds': '◆', 'choke-artist': '1→4', 'bunker-boy': '6', secret: '?',
-};
-
-type RibbonLayout = { x: number; y: number; maxWidth: number; maxFontSize: number; color: string };
-
-/** Painted badge PNG with its name written on the blank ribbon (layout measured per badge in badges.json). */
-/** Tier medal for tiered counter badges (Pars, Birdies, Eagles): a small metal disc in the badge's corner. */
-function TierMedal({ tier, size }: { tier: Tier; size: number }) {
-  const d = Math.round(size * 0.34);
-  const [dark, mid, light] = RIMS[tier];
-  const gid = `medal-${tier}`;
-  return (
-    <View pointerEvents="none" style={{ position: 'absolute', right: -size * 0.02, bottom: -size * 0.02, width: d, height: d }}>
-      <Svg width={d} height={d} viewBox="0 0 40 40">
-        <Defs>
-          <LinearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
-            <Stop offset="0" stopColor={light} />
-            <Stop offset="0.5" stopColor={mid} />
-            <Stop offset="1" stopColor={dark} />
-          </LinearGradient>
-        </Defs>
-        <Circle cx={20} cy={20} r={18} fill={`url(#${gid})`} stroke={dark} strokeWidth={1.5} />
-        <Circle cx={20} cy={20} r={13} fill="none" stroke={light} strokeOpacity={0.7} strokeWidth={1} />
-        {tier === 'diamond' ? (
-          // Cut gem for the top tier (a star for the others), so tiers read without color too.
-          <Path d="M15 13 h10 l4.5 5.5 -9.5 11 -9.5 -11 Z M10.5 18.5 h19 M16.6 13 l-1.6 5.5 5 11 5 -11 -1.6 -5.5" fill={dark} fillOpacity={0.85} stroke={light} strokeWidth={0.8} strokeLinejoin="round" />
-        ) : (
-          <Path d="M20 11.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill={dark} fillOpacity={0.85} />
-        )}
-      </Svg>
-    </View>
-  );
-}
-
-/** A badge; tiered counters (`tier`) get a Bronze/Silver/Gold/Diamond medal in the corner. */
-export function Badge({ id, name, sim, earned = true, size = 72, tier }: { id: string; name: string; sim?: boolean; earned?: boolean; size?: number; tier?: Tier }) {
-  if (tier) {
-    return (
-      <View style={{ width: size, height: size }}>
-        <BadgeImage id={id} name={name} sim={sim} earned={earned} size={size} />
-        <TierMedal tier={tier} size={size} />
-      </View>
-    );
-  }
-  return <BadgeImage id={id} name={name} sim={sim} earned={earned} size={size} />;
-}
-
-function BadgeImage({ id, name, sim, earned = true, size = 72 }: { id: string; name: string; sim?: boolean; earned?: boolean; size?: number }) {
-  const src = getArt(artKeys.badge(id));
-  if (src) {
-    const entry = (badgeLayouts.badges as Record<string, RibbonLayout | { label: false }>)[id];
-    // `{ "label": false }` = art without a ribbon (v2 milestone badges): draw no name on it.
-    const l = (entry ?? badgeLayouts.default) as RibbonLayout | { label: false };
-    const text = name.toUpperCase();
-    return (
-      <View style={{ width: size, height: size, opacity: earned ? 1 : 0.45 }}>
-        <ArtImage source={src} style={{ width: size, height: size }} />
-        {'label' in l ? null : (
-          <Svg width={size} height={size} viewBox="0 0 1024 1024" style={{ position: 'absolute', left: 0, top: 0 }} pointerEvents="none">
-            <SvgText
-              x={l.x}
-              y={l.y}
-              fontSize={fitSize(text, l.maxWidth, l.maxFontSize)}
-              fontFamily={fonts.displayBold}
-              fill={l.color}
-              textAnchor="middle"
-              alignmentBaseline="middle"
-              letterSpacing={2}>
-              {text}
-            </SvgText>
-          </Svg>
-        )}
-      </View>
-    );
-  }
-  return <BadgeArt id={id} name={name} symbol={BADGE_SYMBOLS[id]} sim={sim} earned={earned} size={size} />;
-}
 
 /** Brand emblem (shield + laurels). On dark backgrounds uses the reversed cream/gold version when available. */
 export function Emblem({ size = 40, onDark = true }: { size?: number; onDark?: boolean }) {

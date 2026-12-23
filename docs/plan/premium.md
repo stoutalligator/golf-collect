@@ -33,7 +33,7 @@ painting choice (seasonal, or a course you've played that has its own painting) 
 | **Handicap** | Current estimate and **handicap history** | **Projection**: where it's heading, given recent rounds |
 | **Leagues & tournaments** | Join, play, see standings | **Create and run** leagues and tournaments |
 | **Collectibles** | **All five existing collectibles** at every course: ball marker (every tier), pitch marker, bag tag, patch, pin | **One new Premium collectible per course**, designed to be the best-looking piece in the set |
-| **Badges** | **All existing badges**, including the secret ones | **New Premium badges**, hidden from free players |
+| **Badges** | **Every badge.** None is locked; some need a Premium feature to happen (someone has to start the side match or run the league) | The features that lead to some of them |
 | **Look** | Standard profile, seasonal home painting | **Premium mark** next to your name (profile, friends, feed); **profile themes**; **choose your home painting** from courses you've played |
 
 ### Premium collectibles: one new piece per course
@@ -74,29 +74,13 @@ see a locked teaser.
 - New rule types and the new kind go in `collectibles.json` and `src/art/frames.json` (config, not code), plus a
   frame painting from the prompts.
 
-### Premium badges: hidden for free players
+### Badges are never Premium (changed 2026-12-23)
 
-- A new set of badges, marked `premium` in `game.ts`, alongside the existing secret badges (Albatross, Snowman,
-  Four-Putt Club, Iron Man, Choke Artist), which stay free.
-- **Premium players** see them like the other secret badges: hidden until earned, then revealed.
-- **Free players** see a locked "Premium badge" tile instead, with no name or condition. They **earn them silently**:
-  upgrading reveals any they've already earned ("You've earned 2 Premium badges"), so progress is tracked for everyone.
-- **Chosen (11):**
-
-| Badge | How to earn it | Data |
-|---|---|---|
-| Scrambler | Par or better on 5 holes where you missed the green, in one round | green tracking |
-| Zero Three-Putts | A full round with no three-putts | putts on every hole |
-| One-Putt Wonder | 10 one-putts in one round | putts |
-| Bounce Back | A birdie right after a double bogey or worse | scores |
-| Card Sharp | Improve holes on your eclectic cards **100 times**, across every course you return to (each time a hole's best gets better counts once, e.g. 8 → 6 on hole 1). One badge, no tiers; progress shows as 37 / 100 | eclectic cards |
-| Carry the Team | Your ball counts on 12 or more holes in a best-ball match | side match |
-| Clutch | Win a best-ball match on the 18th | side match |
-| Champion | Win a tournament | events |
-| Commissioner | Run a league to the end of its season | events |
-| Groundhog Day | The same score in back-to-back rounds | scores |
-| Ace Witness | Be in the group when a friend makes a hole in one | groups |
-
+The eleven Premium badges are gone as a category. No badge is locked or earned silently. Premium gates the **features**:
+a free player can earn Carry the Team, Clutch or Champion by joining what a Premium player started (one pays, the group
+plays), and Commissioner needs Premium only because running a league does. Secret badges sit in their topic's section
+with a lock until earned. The badge set, its rules and thresholds are in `src/data/config/game.ts`; badges are drawn
+from code (`src/components/badge.tsx`), not painted.
 
 **Art:** prompts for everything above are in [`assets/_prompts/premium/premium.md`](../../assets/_prompts/premium/premium.md)
 (compiled copy in `assets/_prompts/compiled/premium/`).
@@ -128,6 +112,7 @@ see a locked teaser.
 ### New features this needs
 
 - **Locked collectible state:** earned but locked, shown in the collection, on the reveal and on course pages.
+  (Collectibles only; badges have no Premium lock.)
 - **Handicap projection:** a pure function in `src/domain` (trend of recent differentials, with a confidence range),
   unit-tested, shown as a dotted line ahead of the history chart.
 - **Home painting picker:** choose from the heroes of courses you've played, or keep the seasonal one. Stored on the
@@ -166,7 +151,6 @@ Sizes are rough: **S** about half a day, **M** a day or two, **L** several days.
 | 1.8 | Stats windows: **This year becomes the default for everyone** and is the only free window; the others show the Premium label. Advanced sections are gated per card. A free player's saved range falls back to This year. | `src/state/stats-range.ts`, `src/app/(tabs)/stats.tsx`, Home and profile average | M |
 | 1.9 | Premium collectible as config: the new kind and its rule in `collectibles.json` (`premium: true`), its frame layout in `frames.json`, the new rule type in `src/domain` (unit-tested), and the art prompt (`npm run art:prompts`) | `src/data/config/*`, `src/art/frames.json`, `src/domain` | M |
 | 1.10 | Show the Premium collectible: earned for Premium players; a locked Premium piece with its condition for free players (collection, course page, collectible detail, reveal) | about 6 screens and components | M |
-| 1.10b | Premium badges: a `premium` flag in `game.ts`, the locked "Premium badge" tile for free players, hidden-until-earned for Premium | `src/data/config/game.ts`, badge screens | S–M |
 | 1.10c | Premium mark: a small gold seal (`assets/art/brand/premium-mark.png`, vector fallback at tiny sizes) **right after the player's name** (decided 2026-11-30 from the feed mock: option A, about 17 pt, no avatar ring) on feed cards, profiles, the friends list and scorecards' "Played together" rows. Needs `premium` readable for other players (a public flag on the profile, not the entitlement details) | `src/components/social.tsx`, `profile-view.tsx`, migration | S |
 | 1.11 | Flag yourself and the test accounts Premium; `db:seed-test` makes one free and one Premium test account so both paths can be checked | `scripts/db/seed-test-accounts.ts` | S |
 | 1.12 | Screenshots of the free and Premium paths; update CLAUDE.md with the Premium rules | `scripts/screens.mjs`, `CLAUDE.md` | S |
@@ -212,10 +196,10 @@ About **4–5 days**, plus Apple's review of the first subscription.
 - [x] Price placeholder: $2.99 a month, $19.99 a year (decided 2026-11-30; check current golf app prices before launch).
 - [x] Free stats: This year only, the default view for everyone (decided 2026-11-30).
 - [x] Premium collectible is earned by playing to your handicap at the course (decided 2026-11-30).
-- [x] Free players earn Premium badges silently; upgrading reveals them (decided 2026-11-30).
+- [x] ~~Free players earn Premium badges silently~~ Badges are never Premium (decided 2026-12-23).
 - [x] No grandfathering: still in development (decided 2026-11-30).
 - [x] The Premium collectible is the Framed Scorecard, showing your eclectic card at the course (decided 2026-11-30).
-- [x] Premium badges: the 11 above (decided 2026-11-30).
+- [x] ~~Premium badges: the 11~~ Removed 2026-12-23.
 - [x] Eclectic card has no score target and needs no handicap: it's your best on each hole, improving over time (decided 2026-11-30).
 - [x] Earned on your first round at the course; updates on every later round (decided 2026-11-30).
 - [x] Premium mark sits right after the player's name (option A from the mock) (decided 2026-11-30).

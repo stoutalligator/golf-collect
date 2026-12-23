@@ -7,10 +7,11 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Badge, Collectible } from '@/art/components';
+import { Collectible } from '@/art/components';
+import { Badge } from '@/components/badge';
 import { CourseCard as CardArt } from '@/components/course-card';
 import { Tap } from '@/components/motion';
-import { collectiblesForCourse } from '@/data/config/game';
+import { ACHIEVEMENTS, collectiblesForCourse } from '@/data/config/game';
 import type { CourseCard } from '@/domain/cards';
 import { showcaseCardIds, showcaseKey, type ShowcaseItem } from '@/domain/showcase';
 import { shortCourseName } from '@/lib/names';
@@ -37,6 +38,9 @@ export function useShowcaseCards(items: ShowcaseItem[]): Map<string, CourseCard>
   return new Map([...fetched, ...data.cards].map((c) => [c.id, c]));
 }
 
+/** Drops badges that no longer exist, so a saved showcase has no empty places. */
+export const showable = (items: ShowcaseItem[]) => items.filter((i) => i.t !== 'badge' || ACHIEVEMENTS.some((a) => a.id === i.id));
+
 /** One showcase entry. Renders nothing for an entry that can't be drawn (a card that's gone, an unknown badge). */
 export function ShowcaseTile({ item, cards, size = 72, onPress, width = '33.33%' }: { item: ShowcaseItem; cards: Map<string, CourseCard>; size?: number; onPress?: () => void; width?: `${number}%` }) {
   const data = useAppData();
@@ -55,7 +59,7 @@ export function ShowcaseTile({ item, cards, size = 72, onPress, width = '33.33%'
   } else if (item.t === 'badge') {
     const def = data.achievements.find((a) => a.def.id === item.id)?.def;
     if (!def) return <View style={[styles.cell, { width }]} />;
-    art = <Badge id={def.id} name={def.name} sim={def.track === 'sim'} tier={item.tier} size={size} />;
+    art = <Badge id={def.id} tier={item.tier} size={size} />;
     label = def.name;
     go = () => router.push(`/achievement/${def.id}`);
   } else {
@@ -74,7 +78,8 @@ export function ShowcaseTile({ item, cards, size = 72, onPress, width = '33.33%'
 }
 
 /** The chosen entries in rows of three. */
-export function ShowcaseGrid({ items }: { items: ShowcaseItem[] }) {
+export function ShowcaseGrid({ items: saved }: { items: ShowcaseItem[] }) {
+  const items = showable(saved);
   const cards = useShowcaseCards(items);
   return (
     <View style={styles.grid}>

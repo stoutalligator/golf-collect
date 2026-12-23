@@ -2,11 +2,11 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Badge } from '@/art/components';
+import { Badge, badgeBack, badgeProps, FlipBadge } from '@/components/badge';
 import { Icon } from '@/components/icons';
 import { Animated, popIn, Tap } from '@/components/motion';
 import { Avatar } from '@/components/social';
-import { Button, Card, Empty, IconButton, ProgressBar } from '@/components/ui';
+import { Card, Empty, IconButton, ProgressBar } from '@/components/ui';
 import { tierLine, tierName } from '@/domain/achievements';
 import { formatDate } from '@/lib/format';
 import { useAppData } from '@/state/app-data';
@@ -16,7 +16,7 @@ import { colors, fonts, radius, space, themed, type } from '@/theme';
 const DISC = 236;
 const ART = 178;
 
-const CATEGORY = { career: 'Career', game: 'Scoring', courses: 'Travel', collection: 'Collecting', sim: 'Simulator', secret: 'Secret' } as const;
+const CATEGORY = { scoring: 'Scoring', green: 'Tee to green', courses: 'Rounds and courses', friends: 'Friends and tournaments', sim: 'Simulator' } as const;
 
 export default function AchievementDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -24,12 +24,13 @@ export default function AchievementDetail() {
   const data = useAppData();
   const a = data.achievements.find((x) => x.def.id === id);
   if (!a) return <Empty title="Badge not found" body="" />;
-  const round = a.earnedRoundId ? data.roundById(a.earnedRoundId) : undefined;
+  // Repeat badges point at the latest time; one-offs at the round that earned them.
+  const roundId = a.def.repeat ? a.log?.[a.log.length - 1] : a.earnedRoundId;
+  const round = roundId ? data.roundById(roundId) : undefined;
+  const back = badgeBack(a);
   const friends = data.friends.map((f) => ({ f, s: data.playerData(f.id)?.achievements.find((x) => x.def.id === id) }));
-  // A secret badge you haven't earned stays a mystery (friends who have it are still listed). A Premium badge stays
-  // locked for free players, earned or not.
+  // A secret badge you haven't earned stays a mystery (friends who have it are still listed).
   const hidden = !!a.def.secret && !a.earned;
-  const locked = !!a.locked;
 
   return (
     <View style={styles.root}>
@@ -40,22 +41,17 @@ export default function AchievementDetail() {
         {/* The circle and the art share one box, so the art is always centered in it with an even margin. */}
         <View style={styles.disc}>
           <Animated.View entering={popIn(0, { from: 0.9, duration: 420 })}>
-            {locked ? <Badge id="premium-locked" name="Premium" earned={!!a.earnedSilently} size={ART} /> : hidden ? <Badge id="secret" name="?" earned={false} size={ART} /> : <Badge id={a.def.id} name={a.def.name} sim={a.def.track === 'sim'} earned={a.earned} tier={a.tier} size={ART} />}
+            {back ? <FlipBadge {...badgeProps(a)} size={ART} back={back} label={a.def.name} /> : <Badge {...badgeProps(a)} size={ART} />}
           </Animated.View>
         </View>
       </View>
 
       <ScrollView style={styles.sheet} contentContainerStyle={styles.sheetContent}>
-        <Text style={styles.title}>{locked ? 'Premium badge' : hidden ? 'Secret badge' : a.def.name}</Text>
-        <Text style={styles.subtitle}>{CATEGORY[a.def.category]} badge{a.def.premium ? ' · Premium' : ''}{a.def.track === 'sim' ? ' · sim track' : ''}</Text>
-        <Text style={styles.body}>
-          {locked
-            ? a.earnedSilently ? 'You’ve already earned this one. Premium reveals it.' : 'One of eleven Premium badges. Any you earn before upgrading are waiting for you.'
-            : hidden ? 'Hidden until you earn it. It happens on the course, so keep playing.' : a.def.description}
-        </Text>
-        {locked ? <Button label="See Premium" onPress={() => router.push('/premium?feature=badges')} /> : null}
+        <Text style={styles.title}>{hidden ? 'Secret badge' : a.def.name}</Text>
+        <Text style={styles.subtitle}>{CATEGORY[a.def.category]}{a.def.repeat ? ' · every time' : ''}{a.def.track === 'sim' ? ' · sim track' : ''}</Text>
+        <Text style={styles.body}>{hidden ? 'Hidden until you earn it. It happens on the course, so keep playing.' : a.def.description}</Text>
 
-        {locked ? null : a.def.tiers ? (
+        {a.def.tiers ? (
           // Tier ladder: each tier with the date it was reached, then the running count toward the next.
           <Card style={styles.progress}>
             <View style={styles.progressHead}>
@@ -67,7 +63,7 @@ export default function AchievementDetail() {
               const reached = a.tierRounds?.[t.tier];
               return (
                 <View key={t.tier} style={styles.tierRow}>
-                  <Badge id={a.def.id} name={a.def.name} earned={!!reached} tier={t.tier} size={30} />
+                  <Badge id={a.def.id} tier={reached ? t.tier : undefined} earned={!!reached} size={30} />
                   <Text style={[styles.tierName, !reached && { color: colors.inkMuted }]}>{tierName(t.tier)}</Text>
                   <Text style={styles.tierAt}>{t.at.toLocaleString('en-US')}</Text>
                   <Text style={styles.tierWhen}>{reached ? formatDate(reached.date) : '—'}</Text>
@@ -79,7 +75,7 @@ export default function AchievementDetail() {
           <Card style={styles.earned} onPress={round ? () => router.push(`/round/${round.id}`) : undefined}>
             <Icon name="check" size={18} color={colors.fairway} strokeWidth={2.2} />
             <View style={{ flex: 1 }}>
-              <Text style={styles.earnedText}>Earned {a.earnedOn ? formatDate(a.earnedOn) : ''}</Text>
+              <Text style={styles.earnedText}>{a.def.repeat ? `Earned ${a.times === 1 ? 'once' : `${a.times} times`} · last ${a.lastOn ? formatDate(a.lastOn) : ''}` : `Earned ${a.earnedOn ? formatDate(a.earnedOn) : ''}`}</Text>
               {round ? <Text style={styles.earnedSub}>{data.roundCourseName(round)}</Text> : null}
             </View>
             {round ? <Icon name="chevron-right" size={16} color={colors.inkMuted} /> : null}
@@ -101,7 +97,7 @@ export default function AchievementDetail() {
               <Avatar player={f} size={32} />
               <Text style={styles.friendName}>{f.name}</Text>
               {s?.earned ? (
-                <Text style={styles.friendHave}>{s.def.tiers ? tierLine(s) : `Earned ${s.earnedOn ? formatDate(s.earnedOn) : ''}`}</Text>
+                <Text style={styles.friendHave}>{s.def.tiers ? tierLine(s) : s.def.repeat ? `×${s.times}` : `Earned ${s.earnedOn ? formatDate(s.earnedOn) : ''}`}</Text>
               ) : (
                 <Text style={styles.friendProgress}>{hidden ? 'Not yet' : s ? `${s.current}/${s.target}` : '—'}</Text>
               )}

@@ -3,9 +3,11 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Badge, Collectible, Mark } from '@/art/components';
+import { Collectible, Mark } from '@/art/components';
 import { Animated, CountUp, popIn, Tap } from '@/components/motion';
 import { PackReveal } from '@/components/pack-reveal';
+import { badgeKind, badgeProps } from '@/components/badge';
+import { EarnedAgainBadge, TierUpBadge, UnlockBadge } from '@/components/badge-moments';
 import { CARD_SETS } from '@/data/config/cards';
 import { cardSetsFor, type CourseCard } from '@/domain/cards';
 import { Avatar } from '@/components/social';
@@ -13,8 +15,8 @@ import { TIERS } from '@/data/config/game';
 import { tierRank } from '@/domain/collection';
 import { eclecticChanges } from '@/domain/eclectic';
 import { formatToPar, type RoundSummary } from '@/domain/stats';
-import type { Round, Tier } from '@/domain/types';
-import { tierLine, tierName } from '@/domain/achievements';
+import type { Round } from '@/domain/types';
+import { tierLine, tierName, type AchievementState } from '@/domain/achievements';
 import { haptics } from '@/lib/haptics';
 import { shortCourseName } from '@/lib/names';
 import { matchLine, matchStatus, teamNumbers } from '@/domain/teams';
@@ -34,7 +36,7 @@ type Step =
   | { kind: 'tier'; tier: (typeof TIERS)[number] }
   | { kind: 'item'; id: string; itemKind: string; name: string; howToEarn: string }
   | { kind: 'pack'; card: CourseCard }
-  | { kind: 'badge'; id: string; name: string; description: string; sim: boolean; tier?: Tier; line?: string }
+  | { kind: 'badge'; state: AchievementState; line?: string }
   | { kind: 'done' };
 
 /**
@@ -57,7 +59,7 @@ export default function Reveal() {
     return [
       ...(tier ? [{ kind: 'tier' as const, tier }] : []),
       ...earned.items.map((i) => ({ kind: 'item' as const, id: i.def.id, itemKind: i.def.kind, name: i.def.name, howToEarn: i.def.howToEarn })),
-      ...earned.badges.map((b) => ({ kind: 'badge' as const, id: b.def.id, name: b.def.name, description: b.def.description, sim: b.def.track === 'sim', tier: b.tier, line: b.def.tiers ? tierLine(b) : undefined })),
+      ...earned.badges.map((b) => ({ kind: 'badge' as const, state: b, line: b.def.tiers ? tierLine(b) : undefined })),
     ];
   });
 
@@ -153,12 +155,7 @@ export default function Reveal() {
           <PackReveal course={course} setId={step.card.setId} variantId={step.card.variant} date={round.date} roundId={round.id}
             onRevealed={() => { setOpenedPacks((o) => [...o, step.card.id]); void data.openCard(step.card.id).catch(() => {}); }} />
         ) : step.kind === 'badge' ? (
-          <Reward
-            kicker={step.tier ? `${tierName(step.tier)} tier` : 'Badge unlocked'}
-            title={step.tier ? `${step.name} · ${tierName(step.tier)}` : step.name}
-            sub={step.line ?? step.description}>
-            <Badge id={step.id} name={step.name} sim={step.sim} tier={step.tier} size={170} />
-          </Reward>
+          <BadgeReward state={step.state} line={step.line} roundId={round.id} />
         ) : (
           <WrapUp round={round} rewards={rewards} />
         )}
@@ -189,6 +186,31 @@ export default function Reveal() {
         )}
       </Footer>
     </Shell>
+  );
+}
+
+/** A badge's reward screen: a new tier, another time, or unlocked for the first time. */
+function BadgeReward({ state, line, roundId }: { state: AchievementState; line?: string; roundId: string }) {
+  const { def, tier, times } = state;
+  const at = def.tiers?.findIndex((t) => t.tier === tier) ?? -1;
+  const [reached, setReached] = useState(false);
+  if (def.tiers && tier && at > 0) {
+    // The count before this round is everything logged ahead of it. The new tier is named once the badge changes.
+    const from = Math.max(0, state.log?.indexOf(roundId) ?? 0);
+    return (
+      <Reward
+        kicker={reached ? 'Tier up' : 'Almost there'}
+        title={reached ? `${def.name} · ${tierName(tier)}` : def.name}
+        sub={reached ? line ?? def.description : `${from.toLocaleString('en-US')} before this round`}>
+        <TierUpBadge id={def.id} size={170} previous={def.tiers[at - 1].tier} tier={tier} from={from} to={state.current} at={def.tiers[at].at} onReached={() => setReached(true)} />
+      </Reward>
+    );
+  }
+  const again = (times ?? 0) > 1;
+  return (
+    <Reward kicker={again ? 'Earned again' : 'Badge unlocked'} title={tier ? `${def.name} · ${tierName(tier)}` : def.name} sub={line ?? def.description}>
+      {again ? <EarnedAgainBadge {...badgeProps(state)} size={170} times={times!} /> : <UnlockBadge {...badgeProps(state)} kind={badgeKind(def)} size={170} />}
+    </Reward>
   );
 }
 

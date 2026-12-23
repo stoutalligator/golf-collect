@@ -4,7 +4,7 @@ import { ACHIEVEMENTS, COLLECTIBLES, collectiblesForCourse, TIERS } from '@/data
 import seed from '@/data/seed/courses.ct.json';
 import { generateSampleRounds, ME } from '@/data/sample/generate';
 
-import { evaluateAchievements, lockPremiumBadges, tierLine } from './achievements';
+import { earnedBy, evaluateAchievements, tierLine } from './achievements';
 import { collectiblesFor, courseCollection, courseTier, pickedFor, COLLECTIBLE_STYLES, collectibleStyle, pitchMarkerStyle } from './collection';
 import { careerStats, deriveGir, summarizeRound } from './stats';
 import type { Course, HoleScore, Round } from './types';
@@ -230,7 +230,7 @@ describe('achievements', () => {
 
   it('hole badges: hole in one, eagle, albatross, snowman, four-putt', () => {
     const ace = earnedIds([makeRound({ strokes: card((s) => { s[par3] = 1; }) })]);
-    expect(ace.has('hole-in-one') && ace.has('eagle')).toBe(true); // an ace on a par 3 is also an eagle
+    expect(ace.has('hole-in-one') && ace.has('eagles')).toBe(true); // an ace on a par 3 is also an eagle
     expect(ace.has('albatross')).toBe(false);
     const alba = earnedIds([makeRound({ strokes: card((s) => { s[par4] = 1; }) })]);
     expect(alba.has('albatross')).toBe(true);
@@ -254,29 +254,32 @@ describe('achievements', () => {
   it('only counts putts and fairways when entered on every hole', () => {
     const allEntered = makeRound({ holeScores: pars.map((p) => ({ strokes: p, putts: p === 3 ? 1 : 1, fairway: p > 3 ? ('hit' as const) : undefined })) });
     const ids = earnedIds([allEntered]);
-    expect(ids.has('hot-putter') && ids.has('fairway-finder')).toBe(true);
-    const missing = makeRound({ holeScores: pars.map((p, i) => ({ strokes: p, putts: i === 0 ? undefined : 1 })) });
-    expect(earnedIds([missing]).has('hot-putter')).toBe(false);
+    expect(ids.has('one-putt-wonder') && ids.has('fairway-finder')).toBe(true);
+    expect(earnedIds([makeRound({ holeScores: pars.map((p, i) => ({ strokes: p, putts: i === 0 ? undefined : 2 })) })]).has('zero-three-putts')).toBe(false);
   });
 
-  it('career badges: iron man, four seasons, home turf', () => {
+  const state = (rounds: Round[], id: string, c: Parameters<typeof evaluateAchievements>[2] = ctx) =>
+    evaluateAchievements(ACHIEVEMENTS, rounds.map((r) => sum(r)), c).find((x) => x.def.id === id)!;
+  const on = (day: number, extra: number[] = [], more: Partial<Round> = {}) => ({
+    ...makeRound({ id: `d${String(day).padStart(3, '0')}`, date: `2026-06-${String(day).padStart(2, '0')}`, strokes: card((s) => { extra.forEach((n, i) => { s[i] += n; }); }) }),
+    ...more,
+  });
+
+  it('career badges: iron man, four seasons, parks & links', () => {
     const sameDay = [makeRound({ id: 'a', date: '2026-07-04' }), makeRound({ id: 'b', date: '2026-07-04' })];
     expect(earnedIds(sameDay).has('iron-man')).toBe(true);
     const seasons = ['2026-01-10', '2026-04-10', '2026-07-10', '2026-10-10'].map((date, i) => makeRound({ id: `s${i}`, date }));
     expect(earnedIds(seasons).has('four-seasons')).toBe(true);
     expect(earnedIds(seasons.slice(0, 3)).has('four-seasons')).toBe(false);
-    const ten = Array.from({ length: 10 }, (_, i) => makeRound({ id: `h${i}`, date: `2026-06-${String(i + 1).padStart(2, '0')}` }));
-    expect(earnedIds(ten).has('home-turf')).toBe(true);
+    expect(state(seasons, 'parks-and-links')).toMatchObject({ earned: false, target: 5 });
   });
 
-  it('bunker boy counts bunker shots in one round; full foursome needs 50 rounds of four', () => {
+  it('bunker boy counts bunker shots in one round; full foursome levels up with rounds of four', () => {
     const sandy = makeRound({ holeScores: pars.map((p, i) => ({ strokes: p + (i < 3 ? 1 : 0), sandShots: i < 3 ? 2 : undefined })) });
     expect(earnedIds([sandy]).has('bunker-boy')).toBe(true);
-    const fours = Array.from({ length: 50 }, (_, i) => ({ ...makeRound({ id: `f${i}`, date: `2026-0${1 + (i % 9)}-${String(1 + (i % 28)).padStart(2, '0')}` }), playerIds: ['me', 'a', 'b', 'c'] }));
-    const st = (rs: Round[]) => evaluateAchievements(ACHIEVEMENTS, rs.map((r) => sum(r)), ctx).find((x) => x.def.id === 'full-foursome')!;
-    expect(st(fours.slice(0, 49)).earned).toBe(false);
-    expect(st(fours.slice(0, 49)).current).toBe(49);
-    expect(st(fours).earned).toBe(true);
+    const fours = Array.from({ length: 10 }, (_, i) => on(i + 1, [], { playerIds: ['me', 'a', 'b', 'c'] }));
+    expect(state(fours.slice(0, 9), 'full-foursome')).toMatchObject({ earned: false, current: 9, target: 10 });
+    expect(state(fours, 'full-foursome')).toMatchObject({ earned: true, tier: 'bronze', current: 10, target: 25 });
   });
 
   it('group badges: choke artist and pressure makes diamonds (groups of four, no ties)', () => {
@@ -325,15 +328,16 @@ describe('achievements', () => {
     expect(tierLine(one)).toBe('2 / 10 to Bronze');
   });
 
-  it('every badge has a unique id; secret badges sit in Secret; Premium badges sit in the usual sections', () => {
-    expect(new Set(ACHIEVEMENTS.map((a) => a.id)).size).toBe(ACHIEVEMENTS.length);
-    for (const a of ACHIEVEMENTS) expect(a.category === 'secret').toBe(!!a.secret);
-    const premium = ACHIEVEMENTS.filter((a) => a.premium);
-    expect(premium).toHaveLength(11);
-    expect(new Set(premium.map((a) => a.category))).toEqual(new Set(['game', 'collection', 'secret']));
+  it('the set: 45 badges with unique ids, ten counts, none locked behind Premium', () => {
+    expect(ACHIEVEMENTS).toHaveLength(45);
+    expect(new Set(ACHIEVEMENTS.map((a) => a.id)).size).toBe(45);
+    expect(ACHIEVEMENTS.filter((a) => a.tiers)).toHaveLength(10);
+    expect(ACHIEVEMENTS.filter((a) => a.repeat)).toHaveLength(17);
+    expect(ACHIEVEMENTS.filter((a) => a.secret)).toHaveLength(10);
+    expect(ACHIEVEMENTS.some((a) => 'premium' in a)).toBe(false);
   });
 
-  it('Premium round badges: Scrambler, Zero Three-Putts, One-Putt Wonder, Bounce Back', () => {
+  it('round badges a free player can earn: Scrambler, No Three-Putts, One-Putt Wonder', () => {
     // Five missed greens saved for par (GIR entered as a miss), the rest pars with two putts.
     const scramble = makeRound({ holeScores: pars.map((p, i) => ({ strokes: p, gir: i < 5 ? false : true, putts: i < 5 ? 1 : 2 })) });
     const s = earnedIds([scramble]);
@@ -346,24 +350,47 @@ describe('achievements', () => {
     expect(earnedIds([threePutt]).has('zero-three-putts')).toBe(false);
     const someUnentered = makeRound({ holeScores: pars.map((p, i) => ({ strokes: p, putts: i === 3 ? undefined : 2 })) });
     expect(earnedIds([someUnentered]).has('zero-three-putts')).toBe(false);
-    expect(earnedIds([makeRound({ strokes: card((st) => { st[3] += 2; st[4] -= 1; }) })]).has('bounce-back')).toBe(true);
-    expect(earnedIds([makeRound({ strokes: card((st) => { st[3] += 2; st[5] -= 1; }) })]).has('bounce-back')).toBe(false); // not the very next hole
   });
 
-  it('locks Premium badges for free players but remembers which they earned', () => {
-    const r = (id: string, date: string) => makeRound({ id, date, strokes: card((st) => { st[0] += 2; }) });
-    const states = evaluateAchievements(ACHIEVEMENTS, [sum(r('a', '2026-05-01')), sum(r('b', '2026-05-08'))], ctx);
-    const free = lockPremiumBadges(states, false).find((x) => x.def.id === 'groundhog-day')!;
-    expect(free).toMatchObject({ earned: false, locked: true, earnedSilently: true });
-    expect(free.earnedRoundId).toBeUndefined();
-    expect(lockPremiumBadges(states, true).find((x) => x.def.id === 'groundhog-day')).toMatchObject({ earned: true });
-    expect(lockPremiumBadges(states, false).find((x) => x.def.id === 'break-100')!.locked).toBeUndefined(); // free badges untouched
+  it('every-time badges count each round once, with the count as of each round', () => {
+    // Two separate back-to-back pairs in round 1 still count once.
+    const rounds = [on(1, [-1, -1, 0, 0, -1, -1]), on(2, [1]), on(3, [-1, -1])];
+    const b2b = state(rounds, 'back-to-back');
+    expect(b2b).toMatchObject({ earned: true, times: 2, earnedRoundId: 'd001', lastOn: '2026-06-03' });
+    expect(earnedBy(b2b, 'd001')!.times).toBe(1);
+    expect(earnedBy(b2b, 'd002')).toBeUndefined();
+    expect(earnedBy(b2b, 'd003')!.times).toBe(2);
+    expect(state(rounds, 'clean-card').times).toBe(2); // the bogey in round 2
+  });
+
+  it('No Doubles, Par Train and Personal Best', () => {
+    expect(state([on(1, [1, 1, 1])], 'no-doubles').times).toBe(1);
+    expect(state([on(1, [2])], 'no-doubles').times).toBe(0);
+    // A bogey on every fifth hole leaves runs of four.
+    const fours = on(1, pars.map((_, i) => (i % 5 === 4 ? 1 : 0)));
+    expect(state([fours], 'par-train').times).toBe(0);
+    expect(state([on(1, [1, 0, 0, 0, 0, 0, 1])], 'par-train').times).toBe(1);
+    // The first full round sets the mark; equalling it doesn't beat it.
+    const pb = state([on(1, [5]), on(2, [5]), on(3, [3]), on(4, [4]), on(5, [1])], 'personal-best');
+    expect(pb).toMatchObject({ times: 2, log: ['d003', 'd005'] });
+  });
+
+  it('tiered counts of rounds and courses note the round that reached each tier', () => {
+    const many = Array.from({ length: 12 }, (_, i) => on(i + 1));
+    const rounds = state(many, 'rounds');
+    expect(rounds).toMatchObject({ tier: 'bronze', current: 12, target: 50 });
+    expect(rounds.tierRounds?.bronze?.roundId).toBe('d010');
+    expect(earnedBy(rounds, 'd010')).toMatchObject({ tier: 'bronze', current: 10 });
+    expect(earnedBy(rounds, 'd011')).toBeUndefined();
+    expect(state(many, 'courses')).toMatchObject({ current: 1, earned: false });
+    expect(state(many, 'states')).toMatchObject({ current: 1, earned: false });
+    expect(state(many, 'sim-rounds').current).toBe(0);
+    expect(state(many, 'keepsakes').current).toBeGreaterThan(0);
   });
 
   it('Groundhog Day: the same score in back-to-back full rounds', () => {
-    const r = (id: string, date: string, extra: number) => makeRound({ id, date, strokes: card((st) => { st[0] += extra; }) });
-    expect(earnedIds([r('a', '2026-05-01', 2), r('b', '2026-05-08', 2)]).has('groundhog-day')).toBe(true);
-    expect(earnedIds([r('a', '2026-05-01', 2), r('b', '2026-05-08', 3), r('c', '2026-05-15', 2)]).has('groundhog-day')).toBe(false);
+    expect(earnedIds([on(1, [2]), on(8, [2])]).has('groundhog-day')).toBe(true);
+    expect(earnedIds([on(1, [2]), on(8, [3]), on(15, [2])]).has('groundhog-day')).toBe(false);
   });
 
   it('Ace Witness, best-ball and event badges use what the app passes in', () => {

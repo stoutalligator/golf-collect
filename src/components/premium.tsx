@@ -12,7 +12,7 @@ import { useAppData } from '@/state/app-data';
 import { colors, fonts, radius, themed } from '@/theme';
 
 /** What a gate is for: the upgrade screen highlights it. */
-export type PremiumFeature = 'side-match' | 'leagues' | 'stats' | 'handicap' | 'framed-scorecard' | 'badges' | 'looks';
+export type PremiumFeature = 'side-match' | 'leagues' | 'stats' | 'handicap' | 'framed-scorecard' | 'looks';
 
 /** The gold flower with the tree, after a Premium player's name. */
 export function PremiumMark({ size = 17, style }: { size?: number; style?: StyleProp<ViewStyle> }) {
