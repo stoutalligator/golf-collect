@@ -7,6 +7,7 @@ import { CardPack } from '@/components/cards/card-pack';
 import { CourseCard } from '@/components/course-card';
 import { Icon } from '@/components/icons';
 import { Animated, CountUp, enterItem, Tap } from '@/components/motion';
+import { TrophyCase } from '@/components/showcase';
 import { LockMark, ProgressBar, SheetScreen } from '@/components/ui';
 import type { AchievementState } from '@/domain/achievements';
 import { shortCourseName } from '@/lib/names';
@@ -39,6 +40,10 @@ export default function Collection() {
         <Text style={styles.summaryLine}>
           {data.meData.coursesPlayed} courses played  ·  {complete} full {complete === 1 ? 'set' : 'sets'}  ·  {badgesEarned.length} badges
         </Text>
+      </Animated.View>
+
+      <Animated.View entering={enterItem(1)}>
+        <TrophyCase pd={data.meData} />
       </Animated.View>
 
       <View style={styles.grid}>

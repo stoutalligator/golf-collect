@@ -4,16 +4,14 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { homePaintingKeys } from '@/art';
-import { Collectible, SceneImage } from '@/art/components';
-import { Badge, badgeProps } from '@/components/badge';
-import { Animated, enterItem, Tap } from '@/components/motion';
+import { SceneImage } from '@/art/components';
+import { Animated, enterItem } from '@/components/motion';
 import type { IconName } from '@/components/icons';
 import { RoundRow } from '@/components/round-card';
-import { showable, ShowcaseGrid } from '@/components/showcase';
+import { TrophyCase } from '@/components/showcase';
 import { Avatar } from '@/components/social';
 import { NameMark } from '@/components/premium';
 import { Group, IconButton, ListRow, SectionHeader, StatStrip, usePullToRefresh } from '@/components/ui';
-import { tierRank } from '@/domain/collection';
 import { formatMonthYear, oneDecimal, todayISO } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
 import { useAppData, type PlayerData } from '@/state/app-data';
@@ -32,12 +30,6 @@ export function ProfileView({ pd, headerRight, children }: { pd: PlayerData; hea
   const [range] = useStatsRange();
   const home = p.homeCourseId ? data.courseById(p.homeCourseId) ?? data.courseSummary(p.homeCourseId) : undefined;
 
-  const markers = data.courses
-    .map((c) => ({ c, col: pd.collections.get(c.id) }))
-    .filter((x) => x.col?.played)
-    .sort((a, b) => (b.col!.tier ? tierRank(b.col!.tier.tier) : -1) - (a.col!.tier ? tierRank(a.col!.tier.tier) : -1))
-    .slice(0, 5);
-  const badges = pd.achievements.filter((a) => a.earned).sort((a, b) => (b.earnedOn ?? '').localeCompare(a.earnedOn ?? '')).slice(0, 4);
   const recent = pd.rounds.filter((r) => r.status === 'complete').slice(0, 3);
 
   return (
@@ -85,39 +77,9 @@ export function ProfileView({ pd, headerRight, children }: { pd: PlayerData; hea
             />
           </Animated.View>
 
-          {children}
+          <TrophyCase pd={pd} />
 
-          <View style={{ gap: space.md }}>
-            <SectionHeader title="Trophy Case" action={isMe ? 'Choose' : undefined} onAction={isMe ? () => router.push('/showcase') : undefined} />
-            {showable(p.showcase ?? []).length ? (
-              <View style={styles.case}>
-                <ShowcaseGrid items={p.showcase!} />
-              </View>
-            ) : (
-            <View style={styles.case}>
-              <View style={styles.caseRow}>
-                {markers.length ? markers.map(({ c, col }) => (
-                  <Tap key={c.id} onPress={() => router.push(`/course/${c.id}`)} scaleTo={0.92} accessibilityRole="button" accessibilityLabel={`${c.name} ball marker`}>
-                    <Collectible courseId={c.id} region={c.region} kind="ball-marker" tier={col!.tier?.tier} label={shortCourseName(c.name)} size={56} />
-                  </Tap>
-                )) : <Text style={styles.caseEmpty}>No courses played yet.</Text>}
-              </View>
-              {badges.length ? (
-                <>
-                  <View style={styles.caseLedge} />
-                  <View style={styles.caseRow}>
-                    {badges.map((b) => (
-                      <Tap key={b.def.id} onPress={() => router.push(`/achievement/${b.def.id}`)} scaleTo={0.92} accessibilityRole="button" accessibilityLabel={b.def.name} style={styles.badgeCell}>
-                        <Badge {...badgeProps(b)} size={60} />
-                        <Text style={styles.badgeName} numberOfLines={1}>{b.def.name}</Text>
-                      </Tap>
-                    ))}
-                  </View>
-                </>
-              ) : null}
-            </View>
-            )}
-          </View>
+          {children}
 
           <View style={{ gap: space.md }}>
             <SectionHeader title="Recent Rounds" action={isMe ? 'See All' : undefined} onAction={isMe ? () => router.navigate('/stats?view=rounds') : undefined} />
@@ -150,10 +112,5 @@ const styles = themed(() => StyleSheet.create({
   name: { fontFamily: fonts.displayBold, fontSize: 30, lineHeight: 36, color: colors.fairway, textAlign: 'center' },
   tagline: { fontFamily: fonts.displayItalic, fontSize: 16, color: colors.ink, textAlign: 'center' },
   since: { ...type.caption, fontSize: 13, color: colors.inkMuted, textAlign: 'center', marginTop: 4 },
-  case: { backgroundColor: colors.creamLight, borderRadius: radius.xl, padding: space.lg, gap: space.md, ...shadow.card },
-  caseRow: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md, justifyContent: 'center' },
-  caseLedge: { height: StyleSheet.hairlineWidth, backgroundColor: colors.rule },
   caseEmpty: { ...type.caption, fontSize: 13, color: colors.inkMuted, textAlign: 'center', paddingVertical: space.sm },
-  badgeCell: { alignItems: 'center', width: 72, gap: 2 },
-  badgeName: { ...type.caption, fontSize: 11, color: colors.ink, textAlign: 'center' },
 }));

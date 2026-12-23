@@ -1,5 +1,9 @@
 /* eslint-disable */
 // Written by docs/brand/collectible-mocks/build-preview.mjs from the v2 mock. Don't edit; temporary.
+let queue=[],green;
+const next=()=>queue.shift();
+const replay=()=>({hole2_:next,green2_:next,course2_:next,sig2_:()=>null,greenPick_:()=>null,holeNo_:()=>({green}),proj_:()=>p=>p});
+const make=(MAP)=>{
 const METAL={bronze:['#F3C9A2','#A9683A','#5E3517'],silver:['#FFFFFF','#A9B4BC','#56616A'],gold:['#FFF0B8','#C79F3C','#6E5210'],diamond:['#EFFCFF','#8CCBE4','#2F6E8C']};
 let tier='gold',uid=0;
 /* local flat coordinates */
@@ -219,6 +223,8 @@ function crest(x,p){
  return s;
 }
 
+let mapped=true;const M=x=>mapped&&x.map;
+const {hole2_,green2_,course2_,sig2_,greenPick_,holeNo_,proj_}=MAP({hole2,green2,course2,sig2,greenPick,holeNo,proj});
 const ids=n=>Array.from({length:n},uidn);
 const move=(s,x,y)=>`<g transform="translate(${x} ${y})">${s}</g>`;
 /* lettering cut into metal, following an arc */
@@ -234,16 +240,143 @@ const coinBody=(x,face,faceFill,defs)=>{const [m,r,f,t,b,i,w]=ids(7),[a,k,c]=mt(
  `<circle cx="60" cy="60" r="59.500" fill="${c}"/><circle cx="60" cy="60" r="58.200" fill="none" stroke="${a}" stroke-width="2.400" stroke-dasharray="1.300 1.300"/><circle cx="60" cy="60" r="57" fill="url(#${m})"/><circle cx="60" cy="60" r="56" fill="none" stroke="url(#${r})" stroke-width="1.600"/><circle cx="60" cy="60" r="44" fill="none" stroke="url(#${r})" stroke-width="3"/><g clip-path="url(#${f})"><circle cx="60" cy="60" r="43" fill="url(#${faceFill})"/>${face}<circle cx="60" cy="60" r="42.500" fill="url(#${i})"/><path d="M20 62A41 41 0 0 1 84 26A62 62 0 0 0 20 62Z" fill="url(#${w})"/></g>`
  +cut(t,s,a,lt,n.replace(/&AMP;/g,'&amp;'),.5)+cut(b,ts,a,lt,tn,.8))};
 const marker=x=>{const e=uidn(),p=pal(x),c=crest(x,p);
- return coinBody(x,field(p,.42)+guilloche(x,60,60,43,p.pale,x.art?.22:.34)+(x.art?x.art:c||cardRing(x,60,60,39,13,p)+mono(x,60,60,31,p)),e,enamel(e,p))};
-/* struck: the same coin with no enamel, everything raised in the tier metal */
-const M2=x=>{const g=uidn(),[a,k,c]=mt(tier),lt=mix(c,'#000000',.35);
- return coinBody(x,guilloche(x,60,60,43,lt,.3)+(x.route?x.route.replace(/@(\w+)@/g,(_,n)=>({edge:lt,rough:mix(k,a,.5),fair:a,line:c,green:'#ffffff',water:mix(k,c,.8)})[n])
-  :star(x,60,60,40,{3:a,4:mix(k,a,.4),5:'#ffffff'})+`<circle cx="60" cy="60" r="16.500" fill="${mix(k,c,.75)}" stroke="${a}" stroke-width="1.400"/>`+mono(x,60,60,18,{cream:a,pale:'#ffffff',dark:lt})),g,rad(g,[[0,mix(k,a,.35)],[.5,mix(k,c,.25)],[1,mix(k,c,.85)]]))};
+ return coinBody(x,field(p,.42)+guilloche(x,60,60,43,p.pale,M(x)?.22:.34)+(M(x)?hole2_(x,sig2_(x),{cx:60,cy:60,r:37,tilt:.42}):c||cardRing(x,60,60,39,13,p)+mono(x,60,60,31,p)),e,enamel(e,p))};
+/* the same coin with the whole course on it */
+const courseInk=()=>({edge:ink(G.wire),rough:ink(G.rough),fair:ink(G.fair),line:ink(G.wire),green:ink(G.green),water:ink(G.water)});
+const M2=x=>{const e=uidn(),p=pal(x),c=crest(x,p);
+ return coinBody(x,field(p,.42)+guilloche(x,60,60,43,p.pale,M(x)?.22:.34)+(M(x)?course2_(x,60,60,58,58,courseInk(),{dot:3.8}).svg:c||cardRing(x,60,60,39,13,p)+mono(x,60,60,31,p)),e,enamel(e,p))};
+
+/* ── pitch marker: divot tool ── */
+const fork='M27 4C22 12 21 32 21 56C21 66 13 76 13 95C13 122 34 142 60 142S107 122 107 95C107 76 99 66 99 56C99 32 98 12 93 4C89 12 87 34 85 45C83 53 73 56 60 56S37 53 35 45C33 34 31 12 27 4Z';
+const tool=(x,k,defs,body)=>{const [m,r,f]=ids(3),[a,b,c]=mt(k);return SVG('0 0 120 146',defs+metal(m,k)+metalR(r,k)+clip(f,`<path d="${fork}"/>`),
+ `<path d="${fork}" fill="url(#${m})" stroke="${c}" stroke-width="1.600" stroke-linejoin="round"/><g clip-path="url(#${f})"><path d="${threads(120,146,3.1,-6)}" stroke="#fff" stroke-width=".5" opacity=".28"/><path d="${fork}" fill="none" stroke="url(#${r})" stroke-width="6.500"/><path d="${fork}" fill="none" stroke="${a}" stroke-width="2.200"/></g><path d="M29 24q-2 16-2 32M91 24q2 16 2 32" stroke="${c}" stroke-opacity=".45" stroke-width="1.400" fill="none" stroke-linecap="round"/>`+body)};
+const inlay=(e,f,r,k,face,w)=>`<circle cx="60" cy="96" r="34" fill="url(#${r})"/><g clip-path="url(#${f})"><circle cx="60" cy="96" r="32" fill="url(#${e})"/>${face}<path d="M31 98A30 30 0 0 1 78 71A46 46 0 0 0 31 98Z" fill="url(#${w})"/></g><circle cx="60" cy="96" r="32" fill="none" stroke="${mt(k)[2]}" stroke-width="1.200"/>`;
+const P1=x=>{const [e,f,r,b,w]=ids(5),p=pal(x),n=short(x).toUpperCase().replace(/&AMP;/g,'&amp;'),lt=mix(mt('silver')[2],'#000000',.5);
+ return tool(x,'silver',enamel(e,p)+metalR(r,'silver')+gloss(w)+clip(f,'<circle cx="60" cy="96" r="32"/>')+arcBot(b,60,96,42.300,95),
+ inlay(e,f,r,'silver',M(x)?green2_(x,greenPick_(x),p,{cx:60,cy:96,r:32}):`<g transform="translate(0 36)">${field(p,.5)}</g>`+guilloche(x,60,96,34,p.pale,.3)+flagAt([49,104],1.7)+T3(74,109,30,p.cream,par3(x),p.pale,p.dark,'Playfair Display')+T(60,120,7,p.acc,'PAR '+holes(x)[par3(x)-1].par,'letter-spacing=".8"'),w)+cut(b,sizeFor(n,7.8,128,'Inter',.5),'#ffffff',lt,n,.5))};
+const P2=x=>{const [e,f,r,b,w]=ids(5),p=pal(x),n=par3(x),nm=short(x).toUpperCase().replace(/&AMP;/g,'&amp;'),lt=mix(mt('gold')[2],'#000000',.4);
+ return tool(x,'gold',enamel(e,p)+metalR(r,'gold')+gloss(w)+clip(f,'<circle cx="60" cy="96" r="32"/>')+arcBot(b,60,96,42.300,95),
+ inlay(e,f,r,'gold',`<g transform="translate(0 36)">${field(p,.5)}</g>`+guilloche(x,60,96,34,p.pale,.3)+T3(60,107,37,p.cream,n,p.pale,p.dark,'Playfair Display')+T(60,120,8,p.acc,'BIRDIE','letter-spacing=".8"'),w)+cut(b,sizeFor(nm,7.8,128,'Inter',.5),mt('gold')[0],lt,nm,.5))};
+
+/* ── bag tag ── */
+const strap2=(c,y)=>{const a=ink(c),q=`M60 ${y}C26 ${y-6} 34 4 60 5s34 ${y-7} 0 ${y-5}`;return `<path d="${q}" fill="none" stroke="${mix(a,'#000000',.45)}" stroke-width="7" stroke-linecap="round"/><path d="${q}" fill="none" stroke="${a}" stroke-width="5" stroke-linecap="round"/><path d="${q}" fill="none" stroke="${mix(a,'#ffffff',.6)}" stroke-width=".9" stroke-dasharray="2.200 1.800"/>`};
+const tagShape='M35 20h50q3 0 5 2l14 15q2 2 2 5v115q0 9-9 9H23q-9 0-9-9V42q0-3 2-5l14-15q2-2 5-2z';
+const inner='M37 25h46q2 0 3.500 1.600L99.500 40.500q1.500 1.500 1.500 3.500v110q0 7-7 7H26q-7 0-7-7V44q0-2 1.500-3.500L33.500 26.600Q35 25 37 25z';
+const G1=x=>{const [l,w,g,s]=ids(4),p=pal(x),[a,k,c]=mt('gold');
+ const scene=M(x)?`<rect x="24" y="46" width="72" height="74" fill="${p.deep}"/>`+course2_(x,60,83,60,62,{edge:p.dark,rough:p.tint,fair:p.pale,line:p.deep,green:p.acc,water:ink('#6FB1D0')},{dot:4}).svg
+  :`<rect x="24" y="46" width="72" height="74" fill="${mix(p.c,p.pale,.75)}"/>`+hills(x,24,46,72,74,{sun:p.acc,sky:p.cream,far:mix(p.c,p.pale,.3),near:p.deep,edge:p.cream},{flag:1.2});
+ return SVG('0 0 120 170',lin(l,[[0,mix(p.c,'#ffffff',.14)],[.5,p.c],[1,p.deep]])+metal(g,'gold')+clip(w,'<rect x="24" y="46" width="72" height="74" rx="7"/>')+clip(s,`<path d="${tagShape}"/>`),
+ strap2('#7A4A22',34)+`<path d="${tagShape}" fill="${p.dark}" transform="translate(.6 1.400)"/><path d="${tagShape}" fill="url(#${l})"/><g clip-path="url(#${s})">${grain('#000000',.22)}${move(grain('#ffffff',.16),.7,.6)}<path d="${tagShape}" fill="none" stroke="${p.dark}" stroke-opacity=".6" stroke-width="2.600"/><path d="${tagShape}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1" transform="translate(1.200 1.300)"/></g>
+ <path d="${inner}" fill="none" stroke="${p.dark}" stroke-width="2.200" stroke-dasharray="4 2.200" transform="translate(.3 .8)"/><path d="${inner}" fill="none" stroke="${p.acc}" stroke-width="1.300" stroke-dasharray="3.800 2.400"/>
+ <g clip-path="url(#${w})">${scene}<rect x="24" y="46" width="72" height="74" rx="7" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="5"/></g><rect x="24" y="46" width="72" height="74" rx="7" fill="none" stroke="url(#${g})" stroke-width="2.200"/>
+ <circle cx="60" cy="34" r="7.500" fill="url(#${g})" stroke="${c}"/><circle cx="60" cy="34" r="4" fill="#1c1a14"/><path d="M53.500 35Q53 29 59 27.500" stroke="${a}" stroke-width="1.200" fill="none"/>`
+ +strapFront(34)+block(60,134,short(x),13,76,p.cream,'Playfair Display',(X,Y,z,t)=>T3(X,Y,z,p.cream,t,p.tint,p.dark,'Playfair Display'))+T(60,154,sizeFor(town(x).toUpperCase(),7.2,70,'Inter',.4),p.acc,town(x).toUpperCase(),'letter-spacing=".4"'))};
+/* the strap passes through the eyelet */
+const strapFront=y=>`<path d="M60 ${y}V${y-9}" stroke="${ink('#4A2B12')}" stroke-width="6" stroke-linecap="round"/><path d="M60 ${y-1}V${y-9}" stroke="${ink('#7A4A22')}" stroke-width="4.200" stroke-linecap="round"/>`;
+const G2=x=>{const [w,g,f]=ids(3),p=pal(x),hs=holes(x),n=hs.length,D=diff(x),dark=ink('#173D32'),paper=ink('#FBF6EC'),rows=n>9?[0,9]:[0],rh=n>9?33:50,top=n>9?70:78,cw=9.6;
+ const fill={3:p.acc,4:paper,5:p.tint},txt={3:ink('#26221a'),4:dark,5:'#ffffff'};
+ return SVG('0 0 120 170',gloss(w)+lin(g,[[0,mix(p.c,'#ffffff',.18)],[1,p.deep]])+clip(f,'<path d="M17 63V31q0-10 10-10h66q10 0 10 10v32z"/>'),
+ strap2('#26313a',30)+`<rect x="14.600" y="19.400" width="92" height="148" rx="13" fill="${p.dark}"/><rect x="14" y="18" width="92" height="148" rx="13" fill="${p.c}"/><rect x="17" y="21" width="86" height="142" rx="10" fill="${paper}"/><g clip-path="url(#${f})"><path d="M16 20h88v43H16z" fill="url(#${g})"/><g transform="translate(16 20) scale(.733 .36)">${field(p,.45)}</g><path d="M16 63h88" stroke="${p.acc}" stroke-width="2"/></g><rect x="47" y="25" width="26" height="7.500" rx="3.700" fill="${p.dark}"/><path d="M48 31.500q12 1.600 24 0" stroke="#fff" stroke-opacity=".5" fill="none" stroke-width=".8"/>`
+ +strapHook()+block(60,48,short(x),12.5,80,p.cream,'Playfair Display',(X,Y,z,t)=>T3(X,Y,z,p.cream,t,p.tint,p.dark,'Playfair Display'))
+ +rows.map((o,r)=>{const y=top+r*rh;return hs.slice(o,o+9).map((h,i)=>{const X=60+(i-4)*cw,q=Math.max(3,Math.min(5,h.par)),bh=2+9*D[o+i];return `<rect x="${X-cw/2+.5}" y="${y}" width="${cw-1}" height="14" rx="1.600" fill="${fill[q]}" stroke="${dark}" stroke-opacity=".35" stroke-width=".6"/><rect x="${X-cw/2+1.600}" y="${y+27.500-bh}" width="${cw-3.200}" height="${bh}" rx=".8" fill="${o+i+1===hardest(x)?ink('#8A2F1C'):p.c}" opacity="${.45+.55*D[o+i]}"/>`+T(X,y+10.400,9.6,txt[q],h.par)}).join('')}).join('')
+ +`<path d="M24 138.500h72" stroke="${ink('#B39556')}" stroke-width=".8"/>`+T(40,153,15,dark,parTotal(x),'','Playfair Display')+T(40,160,5.4,ink('#6A6E64'),'PAR')+(x.course.year?T(80,153,15,dark,x.course.year,'','Playfair Display')+T(80,160,5.4,ink('#6A6E64'),'OPENED'):T(80,153,15,dark,x.course.state,'','Playfair Display')+T(80,160,5.4,ink('#6A6E64'),`${n} HOLES`))
+ +`<path d="M17 60V31q0-10 10-10h44Q34 34 17 90z" fill="url(#${w})" opacity=".55"/>`)};
+const strapHook=()=>`<path d="M60 30V22" stroke="${ink('#10171b')}" stroke-width="6" stroke-linecap="round"/><path d="M60 29V22" stroke="${ink('#3b4a55')}" stroke-width="3.800" stroke-linecap="round"/>`;
+
+/* ── patch: embroidered ── */
+const shield='M12 14Q36 13 60 6Q84 13 108 14V76Q105 113 60 132Q15 113 12 76Z';
+/* overlocked edge: thick cord, dark gaps between the wraps, a light line along the top of the cord */
+const cord=(path,c)=>`<path d="${path}" fill="none" stroke="${mix(c,'#000000',.5)}" stroke-width="10.500" stroke-linejoin="round" transform="translate(.4 .9)"/><path d="${path}" fill="none" stroke="${c}" stroke-width="9.500" stroke-linejoin="round"/><path d="${path}" fill="none" stroke="${mix(c,'#000000',.42)}" stroke-width="9.500" stroke-dasharray=".7 1.500"/><path d="${path}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2.400" stroke-dasharray="1.500 .7" transform="translate(-1 -1.100)"/>`;
+const sewn=(path,c,hi,w=1.7)=>`<path d="${path}" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="${w}" stroke-dasharray="4 1.800" transform="translate(.3 .8)"/><path d="${path}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="4 1.800"/>`;
+const twill=(p)=>`<path d="${TWILL}" stroke="#000" stroke-opacity=".17" stroke-width=".9"/><path d="${TWILL}" stroke="#fff" stroke-opacity=".12" stroke-width=".6" transform="translate(1.100 0)"/>`;
+const satin=o=>`<path d="${SATIN}" stroke="#fff" stroke-opacity="${o}" stroke-width=".6"/><path d="${SATIN}" stroke="#000" stroke-opacity="${o*.7}" stroke-width=".5" transform="translate(.9 0)"/>`;
+const H1=x=>{const [s,w]=ids(2),p=pal(x),n=par5(x),win='M20 42H100V76Q97 104 60 121Q23 104 20 76Z';
+ const art=M(x)?hole2_(x,holeNo_(x,n),{cx:60,cy:71,w:70,h:52,tilt:.98,sew:1}):star(x,60,71,36,starInk(p),n);
+ return SVG('0 0 120 140',clip(s,`<path d="${shield}"/>`)+clip(w,`<path d="${win}"/>`),
+ `<path d="${shield}" fill="${p.deep}"/><g clip-path="url(#${s})"><path d="M0 0h120v41H0z" fill="${p.deep}"/><path d="M0 41h120v100H0z" fill="${p.c}"/>${`<g clip-path="url(#${w})">${field(p,.4)}</g>`}${twill()}<path d="M0 41h120" stroke="${p.acc}" stroke-width="2.600"/><path d="M0 41h120" stroke="#000" stroke-opacity=".3" stroke-width="2.600" stroke-dasharray=".6 1.200"/><g clip-path="url(#${w})">${art}${satin(.16)}</g></g>`
+ +cord(shield,p.acc)+block(60,28.2,short(x).toUpperCase().replace(/&AMP;/g,'&amp;'),11.6,76,p.cream,'Inter',(X,Y,z,t)=>T(X+.4,Y+.8,z,p.dark,t)+T(X,Y,z,p.cream,t))
+ +`<circle cx="60" cy="114" r="14.500" fill="#000" opacity=".3" transform="translate(.5 1.200)"/><circle cx="60" cy="114" r="14" fill="${p.acc}"/><circle cx="60" cy="114" r="13" fill="none" stroke="${mix(p.acc,'#000000',.4)}" stroke-width="2.600" stroke-dasharray=".7 1.300"/><circle cx="60" cy="114" r="11.300" fill="${p.deep}"/>`+T(60,119,15,p.cream,n,'','Playfair Display'))};
+const ring2='M60 6a54 54 0 1 1-.01 0Z';
+const H2=x=>{const [s,t,b]=ids(3),p=pal(x),n=short(x).toUpperCase().replace(/&AMP;/g,'&amp;'),c=crest(x,p),tn=town(x).toUpperCase();
+ const face=M(x)?course2_(x,60,60,53,53,{edge:p.dark,rough:mix(p.c,p.pale,.7),fair:p.cream,line:p.deep,green:p.acc,water:ink('#7DBBD6')},{dot:4}).svg:c?`<g transform="translate(60 60) scale(.79) translate(-60 -60)">${c}</g>`:guilloche(x,60,60,34,p.acc,.7)+`<circle cx="60" cy="60" r="21" fill="${p.deep}"/>`+mono(x,60,60,29,p);
+ return SVG('0 0 120 120',clip(s,'<circle cx="60" cy="60" r="34"/>')+arcTop(t,60,60,39,112)+arcBot(b,60,60,45,60),
+ `<circle cx="60" cy="60" r="55" fill="${p.deep}"/><circle cx="60" cy="60" r="35" fill="${p.c}"/><g clip-path="url(#${s})">${field(p,.45)}${twill()}${face}${satin(.13)}</g><circle cx="60" cy="60" r="35.200" fill="none" stroke="${p.acc}" stroke-width="2.200"/><circle cx="60" cy="60" r="35.200" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2.200" stroke-dasharray=".6 1.200"/>`+cord(ring2,p.acc)
+ +move(onArc(t,sizeFor(n,9.6,140,'Inter',.5),p.dark,n,.5),.3,.8)+onArc(t,sizeFor(n,9.6,140,'Inter',.5),p.cream,n,.5)+onArc(b,sizeFor(tn,6.6,84,'Inter',.6),p.acc,tn,.6))};
+
+/* ── pin: enamel ── */
+const flagP='M31 17Q52 8 73 18T114 17V84Q93 93 73 84T31 85Z';
+const I1=x=>{const [g,r,e,f,s]=ids(5),p=pal(x),n=hardest(x),[a,k,c]=mt('gold'),D=mix(p.c,p.pale,.34);
+ const P=M(x)&&proj_(x.map),h=M(x)&&holeNo_(x,n),gr=h&&h.green&&h.green.map(P);let back;
+ if(gr){const z=box(gr,73,44,64,58),q=d(thin(gr.map(z),1),1);back=[22,12,0].map((w,i)=>`<path d="${q}" fill="${mix(p.c,p.pale,[.12,.24,.42][i])}" stroke="${mix(p.c,p.pale,[.12,.24,.42][i])}" stroke-width="${w}" stroke-linejoin="round"/>`).join('')}
+ else back=star(x,73,46,46,{3:mix(p.c,p.pale,.2),4:D,5:mix(p.c,p.pale,.5)});
+ return SVG('0 0 122 150',metal(g,'gold')+metalR(r,'gold')+lin(e,[[0,'#ffffff',.3],[.22,'#ffffff',.02],[.42,'#000000',.24],[.62,'#ffffff',.16],[.82,'#000000',.12],[1,'#000000',.3]],'x1="0" y1="0" x2="1" y2=".12"')+lin(s,[[0,c],[.35,a],[.6,k],[1,c]],'x1="0" y1="0" x2="1" y2="0"')+clip(f,`<path d="${flagP}"/>`),
+ `<ellipse cx="42" cy="139" rx="34" ry="8.500" fill="${c}"/><ellipse cx="42" cy="137" rx="34" ry="8.500" fill="url(#${g})"/><ellipse cx="42" cy="136.500" rx="30.500" ry="6.600" fill="${ink('#5F8F4B')}"/><ellipse cx="42" cy="136" rx="21" ry="4" fill="${ink('#B8DB80')}"/><ellipse cx="27.500" cy="136" rx="5.500" ry="1.900" fill="#1c1a14"/>
+ <rect x="24" y="8" width="7" height="128.500" rx="3" fill="url(#${s})" stroke="${c}" stroke-width=".8"/><circle cx="27.500" cy="8.500" r="6.500" fill="url(#${g})" stroke="${c}"/><circle cx="25.500" cy="6.500" r="1.800" fill="#fff" opacity=".8"/>
+ <path d="${flagP}" fill="${c}" stroke="${c}" stroke-width="8" stroke-linejoin="round" transform="translate(.5 1)"/><path d="${flagP}" fill="${p.c}" stroke="url(#${g})" stroke-width="6.500" stroke-linejoin="round"/><g clip-path="url(#${f})">${back}<rect x="28" y="6" width="90" height="86" fill="url(#${e})"/></g><path d="${flagP}" fill="none" stroke="${c}" stroke-width=".9"/>`
+ +(two=>T3(73,two?50:56,two?36:40,p.cream,n,'#ffffff',p.dark,'Playfair Display'))(lines(short(x).toUpperCase(),9.5,72,'Inter')[0].length>1)+move(block(73,70.5,short(x).toUpperCase().replace(/&AMP;/g,'&amp;'),9.5,72,p.cream,'Inter',(X,Y,z,t)=>T(X+.4,Y+.7,z,p.dark,t)+T(X,Y,z,p.cream,t)),0,0))};
+const dia='M60 5Q65 5 69 9L111 51Q120 60 111 69L69 111Q60 120 51 111L9 69Q0 60 9 51L51 9Q55 5 60 5Z';
+const I2=x=>{const [g,r,e,f,w]=ids(5),p=pal(x),n=hardest(x),c=mt('gold')[2],h=M(x)&&holeNo_(x,n);
+ return SVG('-2 0 124 124',metal(g,'gold')+metalR(r,'gold')+enamel(e,p)+gloss(w)+clip(f,`<path d="${dia}"/>`),
+ `<path d="${dia}" fill="${c}" stroke="${c}" stroke-width="5" transform="translate(.6 2)" stroke-linejoin="round"/><g clip-path="url(#${f})"><path d="${dia}" fill="url(#${e})"/>${h?green2_(x,h,p,{cx:60,cy:50,r:42}):`<path d="${ray(16,60,54,90)}" fill="${p.deep}" opacity=".5"/>`+star(x,60,52,43,starInk(p),n)}<path d="M9 60L60 9L74 23Q30 34 22 73Z" fill="url(#${w})" opacity=".7"/></g>
+ <path d="${dia}" fill="none" stroke="url(#${g})" stroke-width="6" stroke-linejoin="round"/><path d="${dia}" fill="none" stroke="url(#${r})" stroke-width="1.600" transform="translate(60 60) scale(.955) translate(-60 -60)"/>
+ <circle cx="60.500" cy="99.200" r="16.500" fill="${c}"/><circle cx="60" cy="98" r="16" fill="url(#${g})"/><circle cx="60" cy="98" r="13" fill="${p.deep}" stroke="url(#${r})" stroke-width="1.400"/>`+T(60,103.600,16.500,p.cream,n,'','Playfair Display'))};
+
+/* ── framed scorecard ── */
+const scores=x=>holes(x).map((h,i)=>h.par+[0,1,0,-1,1,0,2,0,1][(hash(x)+i*5)%9]);
+const sum=a=>a.reduce((p,q)=>p+q,0);
+/* two ruled nines with Out and In; birdies circled, bogeys boxed */
+const card2=(x,X0,y0,w,rh,c)=>{const hs=holes(x),sc=scores(x),cw=w/10;return (hs.length>9?[0,9]:[0]).map((o,r)=>{const y=y0+r*rh,H=hs.slice(o,o+9),S=sc.slice(o,o+9),at=i=>X0+cw*(i+.5);
+ return `<rect x="${X0}" y="${y}" width="${w}" height="8" fill="${c.head}"/><path d="M${X0} ${y+8}h${w}M${X0} ${y+15.500}h${w}M${X0} ${y+28}h${w}${H.map((_,i)=>`M${X0+cw*(i+1)} ${y+8}v20`).join('')}" stroke="${c.rule}" stroke-width=".5"/>`
+ +H.map((h,i)=>T(at(i),y+5.900,5.6,c.on,o+i+1)+T(at(i),y+13.800,5.6,c.mute,h.par)+(S[i]<h.par?`<circle cx="${at(i)}" cy="${y+21.800}" r="5.200" fill="${c.gold}" fill-opacity=".45" stroke="${c.red}" stroke-width=".8"/>`:S[i]>h.par?`<rect x="${at(i)-4.300}" y="${y+17.600}" width="8.600" height="8.600" fill="none" stroke="${c.mute}" stroke-opacity=".55" stroke-width=".6"/>`:'')+T(at(i),y+25.400,11.5,c.ink,S[i],'','Caveat')).join('')
+ +T(at(9),y+5.900,4.6,c.on,o?'IN':'OUT')+T(at(9),y+13.800,5.6,c.mute,sum(H.map(h=>h.par)))+T(at(9),y+25.400,11.5,c.ink,sum(S),'','Caveat')}).join('')};
+const frame=(W,H,t,c,ids4)=>{const [a,b,k,e]=ids4,q=[[`M0 0H${W}L${W-t} ${t}H${t}Z`,a],[`M0 0V${H}L${t} ${H-t}V${t}Z`,b],[`M${W} 0V${H}L${W-t} ${H-t}V${t}Z`,k],[`M0 ${H}H${W}L${W-t} ${H-t}H${t}Z`,e]];
+ return [lin(a,[[0,c[1]],[.35,c[0]],[.75,c[1]],[1,c[3]]],'x1="0" y1="0" x2="0" y2="1"')+lin(b,[[0,c[1]],[.35,c[0]],[.75,c[2]],[1,c[3]]],'x1="0" y1="0" x2="1" y2="0"')+lin(k,[[0,c[2]],[.3,c[1]],[.7,c[3]],[1,c[2]]],'x1="0" y1="0" x2="1" y2="0"')+lin(e,[[0,c[2]],[.3,c[1]],[.7,c[3]],[1,c[2]]],'x1="0" y1="0" x2="0" y2="1"'),
+ q.map(([d,u])=>`<path d="${d}" fill="url(#${u})"/>`).join('')+`<path d="M0 0L${t} ${t}M${W} 0L${W-t} ${t}M0 ${H}L${t} ${H-t}M${W} ${H}L${W-t} ${H-t}" stroke="${c[3]}" stroke-width=".7"/>`]};
+const WOOD=['#A87447','#7E4E29','#5E3719','#3A200D'],GREEN=['#3C6B58','#214C3E','#143529','#0A1F18'];
+const woodGrain=(W,H,t,c)=>`<path d="${[2.5,4.6,7].map((y,i)=>`M4 ${y}q${W/4} ${1.6-i} ${W/2} 0t${W/2-8} 0M4 ${H-y}q${W/3} ${-1.4+i} ${W/2} 0t${W/2-8} 0M${y} 8q${1.500-i} ${H/4} 0 ${H/2}t0 ${H/2-16}M${W-y} 8q${-1.500+i} ${H/4} 0 ${H/2}t0 ${H/2-16}`).join('')}" fill="none" stroke="${c}" stroke-opacity=".5" stroke-width=".6"/>`;
+const cc=()=>({head:ink('#173D32'),on:ink('#FBF6EC'),rule:ink('#C9BD9F'),mute:ink('#6A6E64'),ink:ink('#23405E'),red:ink('#B8452F'),gold:ink('#E4C877')});
+const glass=(u,x,y,w,h)=>`<path d="M${x} ${y}h${w*.62}L${x} ${y+h*.52}z" fill="url(#${u})" opacity=".3"/>`;
+const inset=(x,y,w,h)=>`<path d="M${x} ${y+h}V${y}h${w}" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="3"/><path d="M${x} ${y+h}V${y}h${w}" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="1.200"/>`;
+/* two-line names stay above the small line under them */
+const titled=(n,y,dk,extra='')=>{const two=lines(n,14.5,106,'Playfair Display')[0].length>1;return block(75,two?y-.6:y,n,two?12:14.5,106,dk,'Playfair Display',(X,Y,z,t)=>T(X,Y,z,dk,t,extra,'Playfair Display'))};
+const F1=x=>{const [a,b,c,d2,w,q,g]=ids(7),p=pal(x),C=cc(),n=short(x),nine=holes(x).length<10,W=150,H=184,tot=sum(scores(x)),pap=ink('#F8F0DC'),dk=ink('#2F2A20'),wood=WOOD.map(ink),[df,fr]=frame(W,H,10,wood,[a,b,c,d2]);
+ const Y=nine?86:112,hh=nine?64:38;
+ return SVG(`0 0 ${W} ${H}`,df+gloss(w)+metal(g,'gold')+clip(q,`<rect x="19" y="${Y}" width="112" height="${hh}"/>`),
+ `${fr}${woodGrain(W,H,10,wood[3])}<rect x="10" y="10" width="130" height="164" fill="${p.c}"/>${inset(11,11,128,162)}<rect x="15" y="15" width="120" height="154" fill="url(#${g})"/><rect x="16.500" y="16.500" width="117" height="151" fill="${pap}"/>`
+ +titled(n,27.5,dk,'font-style="italic"')+T(75,43.5,sizeFor(town(x).toUpperCase(),5.8,100,'Inter',.8),C.mute,town(x).toUpperCase(),'letter-spacing=".8"')
+ +card2(x,19,48,112,31,C)+`<g clip-path="url(#${q})">${hills(x,19,Y,112,hh,{far:pap,near:pap,ink:dk,edge:dk},{engrave:1,flag:.95})}</g><path d="M19 ${Y+hh}h112" stroke="${dk}" stroke-width=".8"/>`
+ +T(75,163,11.5,C.ink,`Best ${tot} · Dec 2026`,'','Caveat')+glass(w,15,15,120,154))};
+const F2=x=>{const [a,b,c,d2,w,q]=ids(6),p=pal(x),C=cc(),n=short(x),nine=holes(x).length<10,W=150,H=224,pap=ink('#F2EAD6'),dk=ink('#2F3A31'),gr=GREEN.map(ink),[df,fr]=frame(W,H,10,gr,[a,b,c,d2]),hh=nine?122:92,m=M(x)&&course2_(x,75,51+hh/2,104,hh-8,{edge:ink('#6B7A58'),rough:ink('#C9D3A4'),fair:ink('#8DB266'),line:ink('#FBF6EC'),green:ink('#2F5B3C'),water:ink('#7FB3CC'),num:'#ffffff'},{flat:1,dot:6.4,numbers:1});
+ const first=(x.course.architect||'').split(/,| and | & /)[0].trim(),by=[first&&first.length<26?first:'',x.course.year||''].filter(Boolean).join(' · ').toUpperCase()||`PAR ${parTotal(x)}`;
+ const y=52+hh+4;
+ return SVG(`0 0 ${W} ${H}`,df+gloss(w)+clip(q,`<rect x="17" y="47" width="116" height="${hh+7}"/>`),
+ `${fr}<rect x="10" y="10" width="130" height="204" fill="${ink('#D9C48A')}"/><rect x="11.500" y="11.500" width="127" height="201" fill="${pap}"/>${inset(11.500,11.500,127,201)}<rect x="16" y="16" width="118" height="192" fill="none" stroke="${ink('#B39556')}" stroke-width=".7"/>`
+ +titled(n,27.5,dk)+T(75,43.5,sizeFor(by,5.6,90,'Inter',.7),C.mute,by,'letter-spacing=".7"')
+ +(m?`<g clip-path="url(#${q})">${m.svg}</g><g transform="translate(127.500 41.500) rotate(${m.north})"><path d="M0-5L2.600 4L0 2.200L-2.600 4Z" fill="${dk}"/></g>`:star(x,75,51+hh/2,hh/2-1,{3:ink('#D9B45B'),4:ink('#8FAE72'),5:ink('#3F6B4A')},hardest(x))+`<circle cx="75" cy="${51+hh/2}" r="${hh*.17}" fill="${pap}" stroke="${dk}" stroke-width=".8"/>`+T(75,51+hh/2+hh*.03,hh*.17,dk,parTotal(x),'','Playfair Display')+T(75,51+hh/2+hh*.1,5,C.mute,'PAR'))
+ +card2(x,19,y,112,31,C)+glass(w,11,11,127,201))};
 
 
-const FONTS={Inter:'Inter_700Bold','Playfair Display':'PlayfairDisplay_700Bold'};
-// uid is never reset: on web, gradient and clip ids are shared by the whole page.
-/** The coin as SVG text. `x` is a row of marker-art.json. */
-export function markerSvg(x,rim){tier=rim;blank=false;// Each course gets the hole or the whole course, picked by its id (the lab's rule).
-const struck=[...(x.id+'marker')].reduce((a,ch)=>(a*31+ch.charCodeAt(0))%9973,7)%2;
-return (struck?M2:marker)(x).replace(/font-family="([^"]+)" font-weight="700"/g,(_,f)=>'font-family="'+FONTS[f]+'"')}
+const DRAWS={M:marker,M2,P1,G1,H1,H2,I1,I2,F1,F2};
+/** The lab's rule: each course gets one look per type, picked from its id. */
+const look=(id,type,looks)=>looks[[...(id+type)].reduce((a,ch)=>(a*31+ch.charCodeAt(0))%9973,7)%looks.length];
+const LOOKS={marker:['M','M2'],pitch:['P1'],tag:['G1'],patch:['H1','H2'],pin:['I1','I2'],frame:['F1','F2']};
+// react-native-svg on iOS doesn't centre text on a path, so measure it and start where centred text would.
+function centred(svg){
+ const len={};
+ for(const [,id,x1,y1,r,large,x2,y2] of svg.matchAll(/<path id="(\w+)" d="M([\d.-]+) ([\d.-]+)A([\d.-]+) [\d.-]+ 0 ([01]) [01] ([\d.-]+) ([\d.-]+)"\/>/g)){
+  const a=2*Math.asin(Math.min(1,Math.hypot(x2-x1,y2-y1)/(2*r)));len[id]=r*(large==='1'?2*Math.PI-a:a)}
+ return svg.replace(/(<text ([^>]*)><textPath href="#(\w+)") startOffset="50%" text-anchor="middle">([^<]*)</g,(m,open,attrs,id,text)=>{
+  if(!len[id])return m;
+  const size=+/font-size="([\d.]+)"/.exec(attrs)[1],ls=+(/letter-spacing="([\d.]+)"/.exec(attrs)?.[1]??0),n=text.replace(/&amp;/g,'&').length;
+  return open+' startOffset="'+Math.max(0,(len[id]-tw(text,'Inter')*size-ls*(n-1))/2).toFixed(1)+'" text-anchor="start">'+text+'<'});
+}
+/* The app loads fonts by face name. It has no handwriting font, so Caveat and italics use the Playfair italic. */
+const faces=svg=>svg.replace(/font-family="([^"]+)" font-weight="700"([^>]*)/g,(_,f,rest)=>{
+ const italic=f==='Caveat'||rest.includes('font-style="italic"');
+ return 'font-family="'+(italic?'PlayfairDisplay_400Regular_Italic':f==='Inter'?'Inter_700Bold':'PlayfairDisplay_700Bold')+'"'+rest.replace(' font-style="italic"','')});
+return {look,LOOKS,draw:(code,x,rim)=>{tier=rim;blank=false;return faces(centred(DRAWS[code](x)))},seed:n=>{uid=n}};
+};
+const kit=make(replay);
+export const LOOKS=kit.LOOKS,look=kit.look;
+/** One collectible as SVG text. `x` is a row of collectible-art.json. */
+export function draw(code,x,rim){queue=x.calls?[...(x.calls[code]||[])]:[];green=x.green;return kit.draw(code,{...x,map:x.calls?true:undefined},rim)}

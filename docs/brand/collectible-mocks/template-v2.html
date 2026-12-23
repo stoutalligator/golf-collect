@@ -55,10 +55,10 @@ const coinBody=(x,face,faceFill,defs)=>{const [m,r,f,t,b,i,w]=ids(7),[a,k,c]=mt(
  +cut(t,s,a,lt,n.replace(/&AMP;/g,'&amp;'),.5)+cut(b,ts,a,lt,tn,.8))};
 const marker=x=>{const e=uidn(),p=pal(x),c=crest(x,p);
  return coinBody(x,field(p,.42)+guilloche(x,60,60,43,p.pale,M(x)?.22:.34)+(M(x)?hole2(x,sig2(x),{cx:60,cy:60,r:37,tilt:.42}):c||cardRing(x,60,60,39,13,p)+mono(x,60,60,31,p)),e,enamel(e,p))};
-/* struck: the same coin with no enamel, everything raised in the tier metal */
-const M2=x=>{const g=uidn(),[a,k,c]=mt(tier),lt=mix(c,'#000000',.35);
- return coinBody(x,guilloche(x,60,60,43,lt,.3)+(M(x)?course2(x,60,60,58,58,{edge:lt,rough:mix(k,a,.5),fair:a,line:c,green:'#ffffff',water:mix(k,c,.8)},{dot:3.8}).svg
-  :star(x,60,60,40,{3:a,4:mix(k,a,.4),5:'#ffffff'})+`<circle cx="60" cy="60" r="16.500" fill="${mix(k,c,.75)}" stroke="${a}" stroke-width="1.400"/>`+mono(x,60,60,18,{cream:a,pale:'#ffffff',dark:lt})),g,rad(g,[[0,mix(k,a,.35)],[.5,mix(k,c,.25)],[1,mix(k,c,.85)]]))};
+/* the same coin with the whole course on it */
+const courseInk=()=>({edge:ink(G.wire),rough:ink(G.rough),fair:ink(G.fair),line:ink(G.wire),green:ink(G.green),water:ink(G.water)});
+const M2=x=>{const e=uidn(),p=pal(x),c=crest(x,p);
+ return coinBody(x,field(p,.42)+guilloche(x,60,60,43,p.pale,M(x)?.22:.34)+(M(x)?course2(x,60,60,58,58,courseInk(),{dot:3.8}).svg:c||cardRing(x,60,60,39,13,p)+mono(x,60,60,31,p)),e,enamel(e,p))};
 
 /* ── pitch marker: divot tool ── */
 const fork='M27 4C22 12 21 32 21 56C21 66 13 76 13 95C13 122 34 142 60 142S107 122 107 95C107 76 99 66 99 56C99 32 98 12 93 4C89 12 87 34 85 45C83 53 73 56 60 56S37 53 35 45C33 34 31 12 27 4Z';
@@ -171,7 +171,7 @@ const F2=x=>{const [a,b,c,d2,w,q]=ids(6),p=pal(x),C=cc(),n=short(x),nine=holes(x
 
 /* ── page ── */
 const TYPES={
- marker:{name:'Ball marker',how:'Play a round there. The rim is your tier.',opts:[['M','Course-colour coin','Enamel in the course’s colour and pattern, with its busiest hole. No map: the crest its name describes, or its initials in a ring of its card.',marker],['M2','Struck coin','New. No enamel: the whole course raised in your tier’s metal. No map: the card star.',M2]]},
+ marker:{name:'Ball marker',how:'Play a round there. The rim is your tier.',opts:[['M','Course-colour coin','Enamel in the course’s colour and pattern, with its busiest hole. No map: the crest its name describes, or its initials in a ring of its card.',marker],['M2','Whole course coin','The same enamel coin with the whole course on it. No map: as M.',M2]]},
  pitch:{name:'Pitch marker',how:'Make a birdie there. Shaped like a divot tool.',opts:[['P1','Green inlay','A par 3 green with contour lines in the course colour. No map: a flag and the number of its first par 3.',P1],['P2','Birdie stamp','Gold tool with the hole you birdied.',P2]]},
  tag:{name:'Bag tag',how:'Play three rounds there. It hangs from a strap.',opts:[['G1','Leather tag','The whole course tooled into leather. No map: the card as hills, higher where the hole is harder, with the pennant on the hardest.',G1],['G2','Scorecard tag','The real card: pars above, difficulty bars below.',G2]]},
  patch:{name:'Patch',how:'Birdie a par 5 there. Embroidered.',opts:[['H1','Shield','A par 5 in thread, with its number. No map: the card star, one point per hole, with the par 5 lit.',H1],['H2','Round routing','The whole course in thread. No map: the name crest or initials.',H2]]},
