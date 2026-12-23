@@ -11,6 +11,7 @@ import { Button, Chips, Empty, Group, SearchField, SheetScreen } from '@/compone
 import { TIERS } from '@/data/config/game';
 import { COURSE_DATA_ATTRIBUTION } from '@/data/repository';
 import { distanceMiles, formatMiles } from '@/domain/geo';
+import { roundOwner } from '@/domain/types';
 import { ACCESS_LABEL } from '@/lib/format';
 import { useLocation } from '@/lib/location';
 import { useAppData } from '@/state/app-data';
@@ -60,6 +61,19 @@ export default function Courses() {
     return filter === 'all' ? sorted.slice(0, NEAR_COUNT) : sorted;
   }, [results, data.courseIndex, data.collections, data.wishlist, filter, origin]);
 
+  // Which courses each friend has played. Read straight off their rounds: working out their whole collection and
+  // badges for this would hold up the tab every time anything changed.
+  const { friendRounds, summaries } = data;
+  const playedBy = useMemo(() => {
+    const by = new Map<string, Set<string>>();
+    for (const r of friendRounds) {
+      if (r.kind !== 'course' || !summaries.get(r.id)?.isComplete) continue;
+      const owner = roundOwner(r);
+      by.set(owner, (by.get(owner) ?? new Set()).add(r.courseId));
+    }
+    return by;
+  }, [friendRounds, summaries]);
+
   const reset = () => setLimit(PAGE);
 
   return (
@@ -89,7 +103,7 @@ export default function Courses() {
               const col = data.collections.get(c.id);
               const played = !!col?.played;
               const tier = col?.tier ? TIERS.find((t) => t.tier === col.tier!.tier)?.name : null;
-              const friends = data.friends.filter((f) => data.playerData(f.id)?.collections.get(c.id)?.played);
+              const friends = data.friends.filter((f) => playedBy.get(f.id)?.has(c.id));
               const wish = data.wishlist.includes(c.id);
               return (
                 <Tap key={c.id} onPress={() => router.push(`/course/${c.id}`)} scaleTo={0.985} accessibilityRole="button" accessibilityLabel={`${c.name}, ${c.city}, ${c.state}${played ? ', played' : ''}`} style={styles.row}>

@@ -595,6 +595,17 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     };
   }, [core, feed, indexMap]);
 
+  // The repository changes its copy before sending: show that now, then again once the server has answered (which also
+  // puts it back if the server said no).
+  const atOnce = useCallback(async (write: Promise<void>) => {
+    await reload();
+    try {
+      await write;
+    } finally {
+      await reload();
+    }
+  }, [reload]);
+
   const value = useMemo<AppData>(() => ({
     ...snap,
     ...derived,
@@ -629,12 +640,11 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     deleteRound: async (id) => { await repo!.deleteRound(id); await reload(); },
     toggleWishlist: async (id) => {
       const next = snap.wishlist.includes(id) ? snap.wishlist.filter((x) => x !== id) : [...snap.wishlist, id];
-      await repo!.setWishlist(next);
-      await reload();
+      await atOnce(repo!.setWishlist(next));
     },
     reportCourse: (report) => repo!.reportCourse(report),
-    react: async (roundId, emoji) => { await repo!.react(roundId, emoji); await reload(); },
-    addComment: async (roundId, text) => { await repo!.addComment(roundId, text); await reload(); },
+    react: (roundId, emoji) => atOnce(repo!.react(roundId, emoji)),
+    addComment: (roundId, text) => atOnce(repo!.addComment(roundId, text)),
     resetToSample: repo?.resetToSample ? async () => { await repo.resetToSample!(); await reload(); } : undefined,
     clearRounds: async () => { await repo!.clearRounds(); await reload(); },
     refresh: () => reload(true),
@@ -664,7 +674,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     updateEventRound: async (id, changes) => { await repo!.updateEventRound(id, changes); await reload(); },
     addEventRound: async (id, round) => { await repo!.addEventRound(id, round); await reload(); },
     deleteEventRound: async (id) => { await repo!.deleteEventRound(id); await reload(); },
-  }), [snap, derived, ready, error, auth.offline, repo, reload, sync, searchCourses, nearbyCourses, loadSummaries]);
+  }), [snap, derived, ready, error, auth.offline, repo, reload, atOnce, sync, searchCourses, nearbyCourses, loadSummaries]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

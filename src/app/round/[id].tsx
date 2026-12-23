@@ -194,7 +194,8 @@ function Conversation({ round }: { round: Round }) {
     const t = text.trim();
     if (!t) return;
     setText('');
-    await data.addComment(round.id, t);
+    // Not sent: give the words back.
+    await data.addComment(round.id, t).catch(() => setText((now) => now || t));
   };
   return (
     <View style={styles.convo}>

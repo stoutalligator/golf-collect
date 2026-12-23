@@ -124,9 +124,9 @@ export function useHoleMap(courseId: string | undefined): { map: CourseHoleMap |
   return { map: has ? map : undefined, loading: has && !map && !failed, failed: has && !map && failed, retry };
 }
 
-/** Download these courses' maps ahead of time (active round, home course, scheduled rounds) for play without signal. */
+/** Download these courses' maps ahead of time (soonest needed first), for play without signal and quicker drawings. */
 export function prefetchHoleMaps(courseIds: string[]) {
-  for (const id of [...new Set(courseIds)].slice(0, 10)) {
+  for (const id of [...new Set(courseIds)].filter(hasHoleMap).slice(0, 30)) {
     const path = paths.get(id);
     if (path) fetchMap(path).catch(() => {});
   }

@@ -109,7 +109,7 @@ export default function CourseDetail() {
           <HeroTopShade height={insets.top + 56} />
           <View style={[styles.heroButtons, { top: insets.top + space.xs }]}>
             <IconButton name="chevron-left" label="Back" onArt onPress={() => router.back()} />
-            <SaveButton saved={saved} onPress={() => data.toggleWishlist(course.id)} />
+            <SaveButton saved={saved} onPress={() => { data.toggleWishlist(course.id).catch(() => {}); }} />
           </View>
           {regional ? <Text style={styles.artNote}>Regional illustration</Text> : null}
         </View>

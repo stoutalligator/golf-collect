@@ -103,7 +103,7 @@ export function ReactionBar({ roundId, reactions, comments, onComment }: { round
             key={e}
             haptic="select"
             scaleTo={0.9}
-            onPress={() => data.react(roundId, e)}
+            onPress={() => { data.react(roundId, e).catch(() => {}); }}
             accessibilityRole="button"
             accessibilityState={{ selected: on }}
             accessibilityLabel={`React ${e}${n ? `, ${n}` : ''}`}

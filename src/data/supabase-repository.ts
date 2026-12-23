@@ -402,6 +402,7 @@ export class SupabaseRepository implements Repository {
     }
     const ranked = nearest(found, origin, { limit: n, maxMiles: Infinity });
     this.learn(ranked);
+    void this.prefetchCourses(ranked.map((c) => c.id)).catch(() => {});
     return ranked;
   }
 
@@ -413,29 +414,65 @@ export class SupabaseRepository implements Repository {
     return found;
   }
 
-  /** Fetch full scorecards (holes, tees, sources) for any of these ids not cached yet. */
-  private async fetchCourses(ids: string[]) {
-    const cache = SupabaseRepository.fullCourses;
-    const missing = [...new Set(ids)].filter((id) => id && !cache.has(id));
-    for (let i = 0; i < missing.length; i += 100) {
+  /**
+   * Scorecards fetched before anyone asked (the courses listed near you), so their pages open filled in. Kept apart
+   * from the loaded ones until opened: every loaded course is counted through for stats and badges.
+   */
+  private static readyCourses = new Map<string, Course>();
+
+  private async queryCourses(ids: string[]): Promise<Course[]> {
+    const out: Course[] = [];
+    for (let i = 0; i < ids.length; i += 100) {
       const rows = (await this.must(
         this.db.from('courses')
           .select('*, course_holes(number, par, handicap), course_tees(*), course_sources(name, url, license, checked_on)')
-          .in('id', missing.slice(i, i + 100)),
+          .in('id', ids.slice(i, i + 100)),
         'courses',
       )) as CourseRow[];
-      for (const r of rows) cache.set(r.id, toCourse(r));
+      out.push(...rows.map(toCourse));
     }
+    return out;
+  }
+
+  /** Fetch full scorecards (holes, tees, sources) for any of these ids not cached yet. */
+  private async fetchCourses(ids: string[]) {
+    const cache = SupabaseRepository.fullCourses;
+    const missing: string[] = [];
+    for (const id of new Set(ids)) {
+      if (!id || cache.has(id)) continue;
+      const ready = SupabaseRepository.readyCourses.get(id);
+      if (ready) cache.set(id, ready);
+      else missing.push(id);
+    }
+    for (const c of await this.queryCourses(missing)) cache.set(c.id, c);
+  }
+
+  /** Get these courses' pages ready in the background (scorecards and pictures). Best effort. */
+  private async prefetchCourses(ids: string[]) {
+    const missing = ids.filter((id) => id && !SupabaseRepository.fullCourses.has(id) && !SupabaseRepository.readyCourses.has(id));
+    void prefetchCourseArt(ids, 3);
+    for (const c of await this.queryCourses(missing)) SupabaseRepository.readyCourses.set(c.id, c);
   }
 
   private loadedCourses(): Course[] {
     return [...SupabaseRepository.fullCourses.values()].sort((a, b) => a.name.localeCompare(b.name));
   }
 
-  async loadCourses(ids: string[]) {
-    const before = SupabaseRepository.fullCourses.size;
-    await this.fetchCourses(ids);
-    if (this.snap && SupabaseRepository.fullCourses.size !== before) this.patch({ courses: this.loadedCourses() });
+  private wanted = new Set<string>();
+  private wantedRun: Promise<void> | null = null;
+
+  /** Screens ask for their courses one tile at a time: gather what's asked for at once into a single request. */
+  loadCourses(ids: string[]): Promise<void> {
+    for (const id of ids) this.wanted.add(id);
+    this.wantedRun ??= new Promise<void>((resolve) => setTimeout(resolve, 0)).then(async () => {
+      const batch = [...this.wanted];
+      this.wanted.clear();
+      this.wantedRun = null;
+      const before = SupabaseRepository.fullCourses.size;
+      await this.fetchCourses(batch);
+      if (this.snap && SupabaseRepository.fullCourses.size !== before) this.patch({ courses: this.loadedCourses() });
+    });
+    return this.wantedRun;
   }
 
   /** Reactions and comments on these rounds, fetched in batches (a long id list doesn't fit in one request). */
@@ -549,6 +586,11 @@ export class SupabaseRepository implements Repository {
     });
     this.reapplyOutbox();
     if (this.outbox.length) void this.flushOutbox();
+    // Maps you're likely to open or see drawn on a collectible: the course you're on, home, what's scheduled, then
+    // the ones you've played lately.
+    const active = rounds.filter((r) => r.status === 'active').map((r) => r.courseId);
+    const played = rounds.filter((r) => r.ownerId === me).map((r) => r.courseId);
+    const soon = [...active, mine.homeCourseId ?? '', ...eventRounds.map((r) => r.courseId), ...played];
     // Which courses have hole maps (Storage): not needed for the first screen, so it loads in the background.
     // Read in pages: the API returns at most 1000 rows a request, and a cut-off list would hide every map past it
     // (setHoleMaps replaces the list). Only a complete read is applied.
@@ -561,10 +603,11 @@ export class SupabaseRepository implements Repository {
         if (data.length < 1000) break;
       }
       setHoleMaps(rows);
+      prefetchHoleMaps(soon);
     })().catch(() => {});
     // Heroes you're likely to need soon, so they show even with no signal on the course.
-    const active = rounds.filter((r) => r.status === 'active').map((r) => r.courseId);
-    prefetchHoleMaps([...active, mine.homeCourseId ?? '', ...eventRounds.map((r) => r.courseId)]);
+    prefetchHoleMaps(soon);
+    if (mine.homeCourseId) void this.prefetchCourses([mine.homeCourseId]).catch(() => {});
     prefetchCourseArt([...active, mine.homeCourseId ?? '', ...rounds.filter((r) => r.ownerId === me).slice(0, 20).map((r) => r.courseId), ...wishlist, ...eventRounds.map((r) => r.courseId)]);
     return this.snap;
   }
@@ -747,7 +790,11 @@ export class SupabaseRepository implements Repository {
     const sideMatches = [...snap.sideMatches.filter((x) => x.groupKey !== groupKey), ...side];
     this.snap = { ...snap, rounds: merge(snap.rounds, true), friendRounds: merge(snap.friendRounds, false), sideMatches };
     this.reapplyOutbox();
-    return this.snap;
+    // Nothing new: hand back the same copy, so the whole app isn't redrawn every tick.
+    const ids = new Set(fresh.map((r) => r.id));
+    const group = (s: AppSnapshot) => JSON.stringify([s.rounds.filter((r) => ids.has(r.id)), s.friendRounds.filter((r) => ids.has(r.id)), s.sideMatches]);
+    if (group(this.snap!) === group(snap)) this.snap = snap;
+    return this.snap!;
   }
 
   /** Side matches you can see (or one group's). Tolerant: no table yet (migration not applied) = none. */
@@ -1097,13 +1144,32 @@ export class SupabaseRepository implements Repository {
     this.patch({ rounds: [] });
   }
 
+  /** Bookmarks, reactions and comments show at once and are sent behind the tap, one at a time in tap order. */
+  private writes: Promise<unknown> = Promise.resolve();
+  private inOrder<T>(write: () => Promise<T>): Promise<T> {
+    const run = this.writes.then(write);
+    this.writes = run.catch(() => {});
+    return run;
+  }
+
   async setWishlist(courseIds: string[]) {
     const current = this.snap?.wishlist ?? [];
     const add = courseIds.filter((id) => !current.includes(id));
     const drop = current.filter((id) => !courseIds.includes(id));
-    if (add.length) await this.must(this.db.from('wishlist').insert(add.map((course_id) => ({ user_id: this.userId, course_id }))), 'wishlist add');
-    if (drop.length) await this.must(this.db.from('wishlist').delete().eq('user_id', this.userId).in('course_id', drop), 'wishlist remove');
-    this.patch({ wishlist: courseIds });
+    // Changes only the courses this tap touched, so another tap still on its way is left alone.
+    const change = (on: string[], off: string[]) =>
+      this.patch({ wishlist: [...(this.snap?.wishlist ?? []).filter((id) => !off.includes(id) && !on.includes(id)), ...on] });
+    change(add, drop);
+    try {
+      await this.inOrder(async () => {
+        if (add.length) await this.must(this.db.from('wishlist').insert(add.map((course_id) => ({ user_id: this.userId, course_id }))), 'wishlist add');
+        if (drop.length) await this.must(this.db.from('wishlist').delete().eq('user_id', this.userId).in('course_id', drop), 'wishlist remove');
+      });
+    } catch (e) {
+      change(drop, add);
+      throw e;
+    }
+    change(add, drop); // again, in case a refresh landed while it was on its way
   }
 
   async reportCourse(report: CourseReport) {
@@ -1118,28 +1184,45 @@ export class SupabaseRepository implements Repository {
 
   async react(roundId: string, emoji: ReactionEmoji) {
     const me = this.userId;
-    const list = this.snap?.social.reactions[roundId] ?? [];
-    const mine = list.find((r) => r.playerId === me);
-    let next: Reaction[];
-    if (mine?.emoji === emoji) {
-      await this.must(this.db.from('reactions').delete().eq('round_id', roundId).eq('user_id', me), 'remove reaction');
-      next = list.filter((r) => r.playerId !== me);
-    } else {
-      await this.must(this.db.from('reactions').upsert({ round_id: roundId, user_id: me, emoji }), 'react');
-      next = [...list.filter((r) => r.playerId !== me), { playerId: me, emoji }];
+    const mine = (this.snap?.social.reactions[roundId] ?? []).find((r) => r.playerId === me);
+    const off = mine?.emoji === emoji;
+    const put = (mineNow: Reaction | undefined) => {
+      if (!this.snap) return;
+      const others = (this.snap.social.reactions[roundId] ?? []).filter((r) => r.playerId !== me);
+      const next = mineNow ? [...others, mineNow] : others;
+      this.patch({ social: { ...this.snap.social, reactions: { ...this.snap.social.reactions, [roundId]: next } } });
+    };
+    const next = off ? undefined : { playerId: me, emoji };
+    put(next);
+    try {
+      await this.inOrder(() => off
+        ? this.must(this.db.from('reactions').delete().eq('round_id', roundId).eq('user_id', me), 'remove reaction')
+        : this.must(this.db.from('reactions').upsert({ round_id: roundId, user_id: me, emoji }), 'react'));
+    } catch (e) {
+      put(mine);
+      throw e;
     }
-    if (this.snap) this.patch({ social: { ...this.snap.social, reactions: { ...this.snap.social.reactions, [roundId]: next } } });
+    put(next);
   }
 
   async addComment(roundId: string, text: string) {
-    const row = (await this.must(
-      this.db.from('comments').insert({ round_id: roundId, user_id: this.userId, body: text }).select('id, created_at').single(),
-      'comment',
-    )) as { id: string; created_at: string };
-    const c: Comment = { id: row.id, playerId: this.userId, text, at: row.created_at };
-    if (this.snap) {
-      const list = this.snap.social.comments[roundId] ?? [];
-      this.patch({ social: { ...this.snap.social, comments: { ...this.snap.social.comments, [roundId]: [...list, c] } } });
+    const pending: Comment = { id: `pending-${Date.now()}`, playerId: this.userId, text, at: new Date().toISOString() };
+    const put = (add: Comment | undefined) => {
+      if (!this.snap) return;
+      const list = (this.snap.social.comments[roundId] ?? []).filter((c) => c.id !== pending.id && c.id !== add?.id);
+      const next = add ? [...list, add] : list;
+      this.patch({ social: { ...this.snap.social, comments: { ...this.snap.social.comments, [roundId]: next } } });
+    };
+    put(pending);
+    try {
+      const row = (await this.inOrder(() => this.must(
+        this.db.from('comments').insert({ round_id: roundId, user_id: this.userId, body: text }).select('id, created_at').single(),
+        'comment',
+      ))) as { id: string; created_at: string };
+      put({ ...pending, id: row.id, at: row.created_at });
+    } catch (e) {
+      put(undefined);
+      throw e;
     }
   }
 
