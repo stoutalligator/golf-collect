@@ -6,9 +6,9 @@
  * This is just the stage (pack, card, name and odds); the screen around it supplies the dark background and a
  * Continue button (shown after `onRevealed`). Always-dark colours, like the rest of the reveal.
  */
-import { useMemo, useState } from 'react';
-import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import Svg, { Defs, Polygon, RadialGradient, Rect, Stop } from 'react-native-svg';
+import { useEffect, useMemo, useState } from 'react';
+import { PanResponder, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import Svg, { Defs, LinearGradient, Polygon, RadialGradient, Rect, Stop } from 'react-native-svg';
 import {
   Easing,
   runOnJS,
@@ -20,7 +20,7 @@ import {
 } from 'react-native-reanimated';
 
 import { CARD_H, CARD_W, useSvgId } from '@/components/cards/art';
-import { CardPack, TEAR_Y } from '@/components/cards/card-pack';
+import { CardPack, packEdge, TEAR_Y } from '@/components/cards/card-pack';
 import { Animated, Tap } from '@/components/motion';
 import { CourseCard, type CardCourse } from '@/components/course-card';
 import { cardSet, cardVariant, RARITY_STYLE } from '@/data/config/cards';
@@ -48,6 +48,23 @@ function Glow({ color, size }: { color: string; size: number }) {
         </RadialGradient>
       </Defs>
       <Rect x="0" y="0" width="100" height="100" fill={`url(#${id})`} />
+    </Svg>
+  );
+}
+
+/** A band of light that slides across the foil. */
+function Glint() {
+  const id = useSvgId();
+  return (
+    <Svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <Defs>
+        <LinearGradient id={id} x1="0" y1="0" x2="100" y2="24" gradientUnits="userSpaceOnUse">
+          <Stop offset="0.1" stopColor="#fff" stopOpacity="0" />
+          <Stop offset="0.5" stopColor="#fff" stopOpacity="0.5" />
+          <Stop offset="0.9" stopColor="#fff" stopOpacity="0" />
+        </LinearGradient>
+      </Defs>
+      <Rect width="100" height="100" fill={`url(#${id})`} />
     </Svg>
   );
 }
@@ -82,6 +99,23 @@ export function PackReveal({ course, setId = '2027', variantId, date, roundId, o
   const settle = useSharedValue(0);
   const packOut = useSharedValue(0);
   const flash = useSharedValue(0);
+
+  // The light on the foil: one sweep as the pack arrives, then it follows a sideways drag.
+  const glint = useSharedValue(-0.7);
+  useEffect(() => {
+    glint.set(withDelay(500, withTiming(1.2, { duration: 1100, easing: Easing.inOut(Easing.quad) })));
+  }, [glint]);
+  const drag = useMemo(() => {
+    const leave = () => glint.set(withTiming(1.2, { duration: 450, easing: Easing.out(Easing.quad) }));
+    return PanResponder.create({
+      // Only a real sideways drag is taken from the button, so a tap still opens the pack.
+      onMoveShouldSetPanResponderCapture: (_e, g) => Math.abs(g.dx) > 8,
+      onPanResponderMove: (_e, g) => glint.set(0.2 + g.dx / packW),
+      onPanResponderRelease: leave,
+      onPanResponderTerminate: leave,
+    });
+  }, [glint, packW]);
+  const glintStyle = useAnimatedStyle(() => ({ transform: [{ translateX: glint.value * packW }] }));
 
   const finish = () => {
     setStage('revealed');
@@ -152,19 +186,26 @@ export function PackReveal({ course, setId = '2027', variantId, date, roundId, o
 
         {/* The pack: the body, and the foil strip that tears off */}
         {stage !== 'revealed' ? (
-          <Tap onPress={open} disabled={stage !== 'sealed'} haptic="none" scaleTo={0.97} accessibilityRole="button" accessibilityLabel="Open your trading card pack" style={{ position: 'absolute', width: packW, height: packH }}>
-            <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: 0, top: tearY }, bodyStyle]}>
-              <CardPack course={course} setId={setId} width={packW} part="body" />
-              <Animated.View style={[{ position: 'absolute', left: 0, top: 0, width: packW, height: teeth.h }, teethStyle]}>
-                <Svg width={packW} height={teeth.h}>
-                  <Polygon points={teeth.points} fill="#CBA24A" />
-                </Svg>
+          <View {...drag.panHandlers} style={{ position: 'absolute', width: packW, height: packH }}>
+            <Tap onPress={open} disabled={stage !== 'sealed'} haptic="none" scaleTo={0.97} accessibilityRole="button" accessibilityLabel="Open your trading card pack" style={{ width: packW, height: packH }}>
+              <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: 0, top: tearY }, bodyStyle]}>
+                <CardPack course={course} setId={setId} width={packW} part="body" />
+                <Animated.View style={[{ position: 'absolute', left: 0, top: 0, width: packW, height: teeth.h }, teethStyle]}>
+                  <Svg width={packW} height={teeth.h}>
+                    <Polygon points={teeth.points} fill={packEdge(setId)} />
+                  </Svg>
+                </Animated.View>
               </Animated.View>
-            </Animated.View>
-            <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: 0, top: 0 }, stripStyle]}>
-              <CardPack course={course} setId={setId} width={packW} part="strip" />
-            </Animated.View>
-          </Tap>
+              <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: 0, top: 0 }, stripStyle]}>
+                <CardPack course={course} setId={setId} width={packW} part="strip" />
+              </Animated.View>
+              {stage === 'sealed' ? (
+                <View pointerEvents="none" style={styles.shine}>
+                  <Animated.View style={[{ width: packW * 0.6, height: '100%' }, glintStyle]}><Glint /></Animated.View>
+                </View>
+              ) : null}
+            </Tap>
+          </View>
         ) : null}
       </View>
 
@@ -188,6 +229,7 @@ export function PackReveal({ course, setId = '2027', variantId, date, roundId, o
 
 const styles = themed(() => StyleSheet.create({
   wrap: { alignItems: 'center', gap: space.lg },
+  shine: { ...StyleSheet.absoluteFill, overflow: 'hidden' },
   info: { minHeight: 92, alignItems: 'center', justifyContent: 'center' },
   infoIn: { alignItems: 'center', gap: 2 },
   hint: { ...type.body, fontSize: 15, color: colors.goldSoft },
