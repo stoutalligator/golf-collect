@@ -49,7 +49,7 @@ export function BadgeRecap({ states }: { states: AchievementState[] }) {
               accessibilityState={{ selected: picked === s.def.id }}
               accessibilityLabel={`${s.def.name}, ${news(s)}`}
               style={[styles.cell, picked === s.def.id && styles.picked]}>
-              <Badge {...badgeProps(s)} size={72} />
+              <Badge {...badgeProps(s)} size={84} />
             </Tap>
           </Animated.View>
         ))}

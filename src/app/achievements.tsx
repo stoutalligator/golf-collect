@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { Badge, badgeBack, badgeProps, FlipBadge } from '@/components/badge';
 import { Animated, enterItem, Tap } from '@/components/motion';
@@ -82,16 +82,18 @@ export default function Achievements() {
 function BadgeCell({ a }: { a: AchievementState }) {
   const hidden = isHidden(a);
   const open = () => router.push(`/achievement/${a.def.id}`);
+  // Three to a row, filling the width: the badge takes what a column allows.
+  const size = Math.min(108, Math.floor((useWindowDimensions().width - space.lg * 2) / 3) - 12);
   const back = badgeBack(a);
   const name = hidden ? 'Secret badge' : a.def.name;
   const status = a.def.tiers ? tierLine(a) : a.def.repeat ? (a.times ? `×${a.times}` : 'Not yet') : a.earned ? 'Earned' : 'Not yet';
   return (
     <View style={styles.cell}>
       {back ? (
-        <FlipBadge {...badgeProps(a)} size={80} back={back} label={name} />
+        <FlipBadge {...badgeProps(a)} size={size} back={back} label={name} />
       ) : (
         <Tap onPress={open} scaleTo={0.94} accessibilityRole="button" accessibilityLabel={hidden ? 'Secret badge, not yet earned' : `${name}, ${status}`}>
-          <Badge {...badgeProps(a)} size={80} />
+          <Badge {...badgeProps(a)} size={size} />
         </Tap>
       )}
       <Tap onPress={open} scaleTo={0.96} accessibilityRole="button" accessibilityLabel={`${name} details`} style={styles.caption}>
@@ -116,7 +118,7 @@ const styles = themed(() => StyleSheet.create({
   summary: { gap: space.sm },
   summaryValue: { fontFamily: fonts.bodySemibold, fontSize: 28, color: colors.ink },
   summaryOf: { fontFamily: fonts.body, fontSize: 15, color: colors.inkMuted },
-  cellTier: { ...type.caption, fontSize: 10, color: colors.inkMuted, textAlign: 'center', marginTop: 3 },
+  cellTier: { ...type.caption, fontSize: 11, color: colors.inkMuted, textAlign: 'center', marginTop: 3 },
   sectionHead: { flexDirection: 'row', alignItems: 'baseline', gap: space.sm },
   sectionTitle: { fontFamily: fonts.display, fontSize: 24, lineHeight: 30, color: colors.fairway },
   sectionCount: { fontFamily: fonts.bodyMedium, fontSize: 13, color: colors.inkMuted },
@@ -125,10 +127,10 @@ const styles = themed(() => StyleSheet.create({
   nextName: { fontFamily: fonts.display, fontSize: 15, color: colors.ink },
   nextDesc: { ...type.caption, fontSize: 11, color: colors.inkMuted },
   nextCount: { ...type.caption, fontSize: 11, color: colors.ink, fontVariant: ['tabular-nums'] },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  cell: { width: 104, alignItems: 'center', gap: 4, paddingVertical: space.sm },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', rowGap: space.sm },
+  cell: { width: '33.33%', paddingHorizontal: 4, alignItems: 'center', gap: 4, paddingVertical: space.sm },
   caption: { alignSelf: 'stretch', alignItems: 'center', gap: 4 },
-  cellName: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.ink, textAlign: 'center' },
-  cellProgress: { width: 64 },
+  cellName: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.ink, textAlign: 'center' },
+  cellProgress: { width: 72 },
   cellTierWrap: { alignSelf: 'stretch', paddingHorizontal: 4 },
 }));

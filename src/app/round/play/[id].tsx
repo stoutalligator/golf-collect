@@ -373,16 +373,16 @@ export default function PlayRound() {
         </Field>
 
         {/* Tee shot and approach: where each finished. The green result sets GIR (kept in step for older builds). */}
-        <View style={[styles.pads, hole.par <= 3 && styles.padsSolo]}>
+        <View style={styles.pads}>
           {hole.par > 3 ? (
-            <MissPad<FairwayResult> title="Fairway" hitLabel="Hit" value={sel.fairway} onChange={(v) => patch({ fairway: v })} />
+            <MissPad<FairwayResult> key="fairway" title="Fairway" hitLabel="Hit" value={sel.fairway} onChange={(v) => patch({ fairway: v })} />
           ) : null}
           <MissPad<GreenResult>
+            key="green"
             title="Green"
             hitLabel="GIR"
             value={sel.green}
             onChange={(v) => patch({ green: v, gir: v === undefined ? undefined : v === 'hit' })}
-            solo={hole.par <= 3}
           />
         </View>
 
@@ -461,10 +461,8 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
  * Where a shot finished, laid out like the shot: Long above, Short below, Left and Right either side, the target in
  * the middle. Tap to select, tap again to clear (back to "not entered").
  */
-function MissPad<T extends 'hit' | MissDirection>({ title, hitLabel, value, onChange, solo = false }: {
+function MissPad<T extends 'hit' | MissDirection>({ title, hitLabel, value, onChange }: {
   title: string; hitLabel: string; value: T | undefined; onChange: (v: T | undefined) => void;
-  /** Par 3s have no fairway: the green pad sits alone, centered at half width. */
-  solo?: boolean;
 }) {
   const cell = (v: T, label: string, center = false) => {
     const active = v === value;
@@ -483,7 +481,7 @@ function MissPad<T extends 'hit' | MissDirection>({ title, hitLabel, value, onCh
   };
   const gap = <View style={styles.padGap} />;
   return (
-    <View style={solo ? styles.padSolo : styles.pad}>
+    <View style={styles.pad}>
       <Text style={styles.fieldLabel}>{title} <Text style={styles.optional}>optional</Text></Text>
       <View style={styles.padRow}>{gap}{cell('long' as T, 'Long')}{gap}</View>
       <View style={styles.padRow}>{cell('left' as T, 'Left')}{cell('hit' as T, hitLabel, true)}{cell('right' as T, 'Right')}</View>
@@ -581,10 +579,9 @@ const styles = themed(() => StyleSheet.create({
   fieldLabel: { ...type.label, color: colors.ink },
   optional: { fontFamily: fonts.body, letterSpacing: 0, textTransform: 'none', color: colors.inkMuted, fontSize: 11 },
   choiceRow: { flexDirection: 'row', gap: space.sm },
-  pads: { flexDirection: 'row', gap: space.md },
-  pad: { flex: 1, gap: 6 },
-  padsSolo: { justifyContent: 'center' },
-  padSolo: { width: '50%', gap: 6 },
+  // Each pad is always the same width; on a par 3 (no fairway) the green pad is simply centred.
+  pads: { flexDirection: 'row', justifyContent: 'center', gap: space.md },
+  pad: { width: '48%', gap: 6 },
   padRow: { flexDirection: 'row', gap: 6 },
   padGap: { flex: 1 },
   padCell: { flex: 1, minHeight: 40, borderRadius: radius.sm, borderWidth: 1.5, borderColor: colors.fairway, alignItems: 'center', justifyContent: 'center' },

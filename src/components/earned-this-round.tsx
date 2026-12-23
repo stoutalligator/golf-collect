@@ -55,7 +55,7 @@ export function EarnedThisRound({ round, celebrate = false }: { round: Round; ce
         {badges.map((b) => (
           <Animated.View key={b.def.id} entering={enter()} style={styles.cell}>
             <Tap scaleTo={0.92} onPress={() => router.push('/achievements')} style={styles.tap}>
-              <Badge {...badgeProps(b)} size={76} />
+              <Badge {...badgeProps(b)} size={84} />
               <Text style={styles.name} numberOfLines={1}>{b.tier ? `${b.def.name} · ${tierName(b.tier)}` : b.def.name}</Text>
               <Text style={styles.sub} numberOfLines={2}>{b.def.tiers ? tierLine(b) : (b.times ?? 0) > 1 ? `Earned ${b.times} times` : b.def.description}</Text>
             </Tap>

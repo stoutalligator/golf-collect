@@ -14,7 +14,7 @@ export function ScoreMark({ toPar, strokes, size = 'sm', onFill = false }: { toP
   const s = size === 'md' ? styles.md : styles.sm;
   const si = size === 'md' ? styles.mdInner : styles.smInner;
   return (
-    <View style={[styles.mark, s, under && styles.under, over && styles.over, onFill && styles.onFill, onFill && under && { backgroundColor: 'transparent' }]}>
+    <View style={[styles.mark, s, under && styles.under, over && styles.over, onFill && (under || over) && styles.onFill, onFill && under && { backgroundColor: 'transparent' }]}>
       <View style={[styles.inner, si, double && (under ? styles.underInner : styles.overInner), double && onFill && styles.onFill]}>
         <Text style={[styles.text, size === 'md' && styles.textMd, under && { color: colors.fairwayDeep }, onFill && { color: colors.cream }]}>{strokes}</Text>
       </View>
