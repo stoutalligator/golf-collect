@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Collectible } from '@/art/components';
+import { Collectible, PrepareCollectible } from '@/art/components';
 import { Badge, badgeProps } from '@/components/badge';
 import { CardPack } from '@/components/cards/card-pack';
 import { CourseCard } from '@/components/course-card';
@@ -12,7 +12,7 @@ import { LockMark, ProgressBar, SheetScreen } from '@/components/ui';
 import type { AchievementState } from '@/domain/achievements';
 import { cardSet } from '@/data/config/cards';
 import { useAppData, useCourse } from '@/state/app-data';
-import { useShelves, type Shelf } from '@/state/collection-view';
+import { FIRST_ROWS, useShelves, type Shelf } from '@/state/collection-view';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 
 /** Trophy Room: a tile per collectible type and one for badges. Each shows its newest piece and the count; tapping opens it. */
@@ -44,6 +44,11 @@ export default function Collection() {
       <Animated.View entering={enterItem(1)}>
         <TrophyCase pd={data.meData} />
       </Animated.View>
+
+      {/* Each shelf's first screenful, drawn while you're here so it opens filled in. */}
+      {shelves.flatMap((s) => [...s.earned, ...s.locked].slice(0, FIRST_ROWS).map((e) => (
+        <PrepareCollectible key={`${s.kind}-${e.course.id}-${e.def.id}`} courseId={e.course.id} kind={s.kind} tier={e.tier} dim={!e.state.earned} />
+      )))}
 
       <View style={styles.grid}>
         {shelves.map((s, i) => (

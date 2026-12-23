@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
@@ -37,30 +38,80 @@ function drawing(key: string, make: () => string): string {
 }
 
 /**
+ * Drawing takes long enough that a screen full of them at once holds up the tap that opened it. So new drawings wait in
+ * a line and are made one at a time, with a gap for touches and scrolling in between. What's on screen (`waiting`)
+ * goes ahead of what's only being made ready for later (`ahead`).
+ */
+const waiting: (() => void)[] = [];
+const ahead: (() => void)[] = [];
+let running = false;
+
+function next() {
+  const job = waiting.shift() ?? ahead.shift();
+  running = !!job;
+  if (!job) return;
+  job();
+  setTimeout(next, 16);
+}
+
+/** Run `job` when its turn comes. Returns a way to drop it (the item scrolled or navigated away). */
+function inTurn(job: () => void, line: (() => void)[]): () => void {
+  line.push(job);
+  if (!running) {
+    running = true;
+    setTimeout(next, 16);
+  }
+  return () => {
+    const i = line.indexOf(job);
+    if (i >= 0) line.splice(i, 1);
+  };
+}
+
+interface Piece {
+  courseId: string; kind: CollectibleItem; tier?: Tier | null; dim?: boolean;
+  /** Framed Scorecard: the eclectic card to write into the boxes (left empty when omitted, e.g. small thumbnails). */
+  card?: FrameCard;
+}
+
+/** The drawing for a piece: at once if it has been made before, else when its turn comes. */
+function useDrawing({ courseId, kind, tier, dim = false, card }: Piece, line: (() => void)[]): string | undefined {
+  const { course } = useCourse(courseId);
+  const { map, loading } = useHoleMap(courseId);
+  const rim = kind === 'ball-marker' ? tier ?? 'base' : 'base';
+  const scores = card?.holes.map((h) => h.best);
+  const best = card ? bestLine(card) : '';
+  // Nothing to draw until both are here: better than showing one drawing and swapping it for another.
+  const key = course && !loading ? [courseId, kind, rim, dim, !!map, scores?.join(), best].join('|') : null;
+  const ready = key ? drawn.get(key) : undefined;
+  const [made, setMade] = useState<{ courseId: string; kind: string; xml: string }>();
+  useEffect(() => {
+    if (!key || !course || drawn.has(key)) return;
+    return inTurn(() => setMade({ courseId, kind, xml: drawing(key, () => draw(kind, courseId, facts(course), { map: map as CourseHoleMap | undefined, rim, locked: dim, scores, best })) }), line);
+    // Everything drawn from is named in the key.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  // While a changed one (a better tier, say) waits its turn, the last drawing of the same piece stays up.
+  return ready ?? (made?.courseId === courseId && made.kind === kind ? made.xml : undefined);
+}
+
+/**
  * A course collectible, drawn from the course's own map, scorecard and name (docs/plan/course-collectibles.md). It
  * fills a `size` square; tall ones (tag, patch, pin) sit centred in it. Only ball markers are tiered. The hole map
  * downloads the first time and is kept on the phone; a course without one gets card and name art.
  */
-export function Collectible({ courseId, kind, tier, size = 120, dim = false, card }: {
-  courseId: string; kind: CollectibleItem; tier?: Tier | null; size?: number; dim?: boolean;
-  /** Framed Scorecard: the eclectic card to write into the boxes (left empty when omitted, e.g. small thumbnails). */
-  card?: FrameCard;
-}) {
-  const { course } = useCourse(courseId);
-  const { map, loading } = useHoleMap(courseId);
-  const box = { width: size, height: size };
-  // Hold the space until both are here, rather than show one drawing and swap it for another.
-  if (!course || loading) return <View style={box} />;
-  const rim = kind === 'ball-marker' ? tier ?? 'base' : 'base';
-  const scores = card?.holes.map((h) => h.best);
-  const best = card ? bestLine(card) : '';
-  const key = [courseId, kind, rim, dim, !!map, scores?.join(), best].join('|');
-  const xml = drawing(key, () => draw(kind, courseId, facts(course), { map: map as CourseHoleMap | undefined, rim, locked: dim, scores, best }));
+export function Collectible({ size = 120, ...piece }: Piece & { size?: number }) {
+  const xml = useDrawing(piece, waiting);
   return (
-    <View style={[box, dim && { opacity: 0.75 }]}>
-      <SvgXml xml={xml} width={size} height={size} />
+    <View style={[{ width: size, height: size }, piece.dim && { opacity: 0.75 }]} pointerEvents="none">
+      {xml ? <SvgXml xml={xml} width={size} height={size} /> : null}
     </View>
   );
+}
+
+/** Makes a piece's drawing before it's asked for, so the screen that shows it opens already filled in. */
+export function PrepareCollectible(piece: Piece) {
+  useDrawing(piece, ahead);
+  return null;
 }
 
 function facts(c: NonNullable<ReturnType<typeof useCourse>['course']>): DrawCourse {

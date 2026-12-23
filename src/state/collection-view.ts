@@ -46,6 +46,9 @@ export const SHELF_ORDER: { kind: CollectibleItem; title: string; hint: string }
 export const shelfTitle = (kind: string) => SHELF_ORDER.find((s) => s.kind === kind)?.title ?? 'Collectibles';
 
 /** One shelf per collectible kind, built from a player's course collections. */
+/** About a screenful of a shelf's list: drawn first, the rest just after. */
+export const FIRST_ROWS = 8;
+
 export function useShelves(pd: PlayerData): Shelf[] {
   const { courses, wishlist } = useAppData();
   return useMemo(() => {

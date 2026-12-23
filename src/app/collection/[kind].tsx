@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Collectible } from '@/art/components';
@@ -11,8 +11,8 @@ import { TIERS } from '@/data/config/game';
 import type { CollectibleItem } from '@/domain/types';
 import { shortCourseName } from '@/lib/names';
 import { useAppData } from '@/state/app-data';
-import { entryLine, useShelves, type ShelfEntry } from '@/state/collection-view';
-import { colors, fonts, radius, space, themed, type } from '@/theme';
+import { entryLine, FIRST_ROWS, useShelves, type ShelfEntry } from '@/state/collection-view';
+import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 
 type Filter = 'all' | 'earned' | 'locked';
 
@@ -22,6 +22,12 @@ export default function CollectionCase() {
   const data = useAppData();
   const shelf = useShelves(data.meData).find((s) => s.kind === kind);
   const [filter, setFilter] = useState<Filter>('all');
+  // The first screenful comes with the screen; the rest follow once it has opened.
+  const [everything, setEverything] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setEverything(true), 450);
+    return () => clearTimeout(t);
+  }, []);
   if (!shelf) return <SheetScreen title="Collection" back><Empty title="Not found" body="" /></SheetScreen>;
 
   const list = filter === 'earned' ? shelf.earned : filter === 'locked' ? shelf.locked : [...shelf.earned, ...shelf.locked];
@@ -55,7 +61,7 @@ export default function CollectionCase() {
         <Empty title={filter === 'earned' ? 'None yet' : 'All collected'} body={filter === 'earned' ? shelf.hint : 'You have every one of these. Nice.'} />
       ) : (
         <View style={styles.list}>
-          {list.map((e, i) => (
+          {(everything ? list : list.slice(0, FIRST_ROWS)).map((e, i) => (
             <Animated.View key={`${e.course.id}-${e.def.id}`} entering={enterItem(i)}>
               <Row entry={e} kind={shelf.kind} />
             </Animated.View>
@@ -73,7 +79,7 @@ function Row({ entry, kind }: { entry: ShelfEntry; kind: CollectibleItem }) {
   const locked = !state.earned;
   const line = entryLine(entry, kind, entry.rounds);
   return (
-    <Tap onPress={() => router.push(`/collectible/${course.id}/${def.id}`)} scaleTo={0.98} accessibilityRole="button" accessibilityLabel={`${short} ${def.name}, ${line.text}`} style={[styles.row, locked && styles.rowLocked]}>
+    <Tap onPress={() => router.push(`/collectible/${course.id}/${def.id}`)} scaleTo={0.98} accessibilityRole="button" accessibilityLabel={`${short} ${def.name}, ${line.text}`} style={styles.row}>
       <View>
         <Collectible courseId={course.id} kind={kind} tier={tier} size={64} dim={locked} />
         {locked ? <View style={styles.lock}><LockMark /></View> : null}
@@ -89,15 +95,14 @@ function Row({ entry, kind }: { entry: ShelfEntry; kind: CollectibleItem }) {
 }
 
 const styles = themed(() => StyleSheet.create({
-  summary: { gap: space.sm },
+  summary: { gap: space.sm, padding: space.lg, backgroundColor: colors.creamLight, borderRadius: radius.xl, ...shadow.card },
   summaryTop: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
   count: { fontFamily: fonts.displayBold, fontSize: 32, color: colors.fairway },
   of: { fontFamily: fonts.body, fontSize: 15, color: colors.inkMuted },
   tiers: { ...type.caption, color: colors.inkMuted },
   hint: { ...type.caption, color: colors.inkMuted },
-  list: { gap: space.sm },
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, backgroundColor: colors.creamLight, borderRadius: radius.lg },
-  rowLocked: { backgroundColor: colors.paper },
+  list: { gap: space.md },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, backgroundColor: colors.creamLight, borderRadius: radius.xl, ...shadow.card },
   rowText: { flex: 1, gap: 3 },
   rowName: { fontFamily: fonts.display, fontSize: 17, lineHeight: 21, color: colors.ink },
   rowNameLocked: { color: colors.inkMuted },

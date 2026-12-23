@@ -8,7 +8,7 @@ import { artKeys, courseEngravingKeys, courseHeroKeys, firstArt, getArt, useArtR
 import { EmblemMark, EngravingStrip, Landscape, TreeMark } from './placeholders';
 
 export { courseEngravingKeys, courseHeroKeys };
-export { Collectible, type FrameCard } from '@/components/collectibles/collectible';
+export { Collectible, PrepareCollectible, type FrameCard } from '@/components/collectibles/collectible';
 
 /**
  * A downloaded painting (an uploaded course hero): cached on disk after the first view, with the bundled fallback
