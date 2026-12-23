@@ -7,9 +7,11 @@ export type IconName =
   | 'home' | 'flag' | 'pin' | 'layers' | 'bell' | 'plus' | 'chart'
   | 'bookmark' | 'bookmark-filled' | 'chevron-right' | 'chevron-left' | 'search' | 'user' | 'trophy'
   | 'check' | 'book' | 'minus' | 'x' | 'settings' | 'users' | 'message' | 'grid' | 'trend' | 'lock' | 'calendar' | 'share'
-  | 'more' | 'trash' | 'crosshair';
+  | 'more' | 'trash' | 'crosshair' | 'map' | 'pencil';
 
 const paths: Record<IconName, string[]> = {
+  map: ['M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13l-5.5 2-6-2Z', 'M9 4.5v13', 'M15 6.5v13'],
+  pencil: ['M5 19h4L19 9l-4-4L5 15v4Z', 'm13 7 4 4'],
   home: ['M4 11.5 12 5l8 6.5', 'M6 10v9h4.5v-5h3v5H18v-9'],
   more: ['M5 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0', 'M10.8 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0', 'M16.6 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0'],
   trash: ['M5 7h14', 'M10 4h4', 'M7 7l1 12.5h8L17 7', 'M10.5 10.5v6', 'M13.5 10.5v6'],

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { clampToView, holeView, lineYards, pointBackFromGreen, teeSpot, yardsBetween, yardsFromLine, type HoleMapShapes } from './holeMap';
+import { clampToView, greenReach, holeView, lineYards, pointBackFromGreen, teeSpot, yardsBetween, yardsFromLine, type HoleMapShapes } from './holeMap';
 
 // A hole running due east, 330 yards long, near 41.8° N.
 const tee: [number, number] = [-72.68, 41.8];
@@ -49,5 +49,21 @@ describe('hole maps', () => {
   it('knows how far a player is from the playing line', () => {
     const mid: [number, number] = [(tee[0] + green[0]) / 2, 41.8 + 55 / 120888]; // 55 yards off the middle
     expect(yardsFromLine(hole, mid)).toBeCloseTo(55, 0);
+  });
+});
+
+describe('front, middle and back of the green', () => {
+  const east = (yards: number): [number, number] => [tee[0] + yards / (Math.cos((41.8 * Math.PI) / 180) * 121740), 41.8];
+  const withGreen: HoleMapShapes = { ...hole, green: [east(318), east(330), east(344)] };
+
+  it('measures along your line to the green', () => {
+    const r = greenReach(withGreen, tee)!;
+    expect(r.front).toBeCloseTo(318, 0);
+    expect(r.middle).toBeCloseTo(330, 0);
+    expect(r.back).toBeCloseTo(344, 0);
+  });
+
+  it('has nothing to say without a drawn green', () => {
+    expect(greenReach(hole, tee)).toBeNull();
   });
 });

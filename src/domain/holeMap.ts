@@ -139,3 +139,20 @@ export function yardsFromLine(hole: HoleMapShapes, p: LngLat): number {
   }
   return best;
 }
+
+/**
+ * Yards from `from` to the front, middle and back of the green: how near and how far the green's outline reaches along
+ * your line to its centre. Null when the green isn't drawn, or you're standing on its centre.
+ */
+export function greenReach(hole: HoleMapShapes, from: LngLat): { front: number; middle: number; back: number } | null {
+  if (!hole.green?.length) return null;
+  const toLocal = frame(from);
+  const [gx, gy] = toLocal(hole.greenCenter);
+  const middle = Math.hypot(gx, gy);
+  if (middle < 1) return null;
+  const along = hole.green.map((p) => {
+    const [x, y] = toLocal(p);
+    return (x * gx + y * gy) / middle;
+  });
+  return { front: Math.max(0, Math.min(...along)), middle, back: Math.max(...along) };
+}

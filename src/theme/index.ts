@@ -38,6 +38,11 @@ const light = {
   success: '#4F7A3A',
   /** The line round an earned badge: black on light pages, white on dark ones. */
   badgeOutline: '#10261F',
+  /** The solid edge under a keycap (components/key.tsx), on the page and on the hole map's cream keys. */
+  keyEdge: '#D5CCB6',
+  mapKeyEdge: '#B9AE93',
+  /** The fairway or green you're aiming for on the shot pads. */
+  greenSoft: '#A9CF8C',
   danger: '#9B2C1F',
   hairline: '#EEE8DD',
   /** Pull-to-refresh loader: a light gray golf ball orbiting the hole, and its darker details (dimples, pin, ring). */
@@ -63,12 +68,16 @@ const light = {
   scrim: 'rgba(0,0,0,0.38)',
   // Hole maps (from OpenStreetMap shapes): a muted forest palette, the same in light and dark (the map screen's
   // chrome is always dark).
-  mapRough: '#466645',
-  mapFairway: '#5F8A4C',
-  mapGreen: '#7BAA5E',
+  mapRough: '#3B5B3D',
+  /** Speckle in the rough, the second mowing stripe, and the fringe round the green. */
+  mapRoughDot: '#426443',
+  mapFairwayStripe: '#72A259',
+  mapCollar: '#79A95B',
+  mapFairway: '#679650',
+  mapGreen: '#8BBD68',
   mapTee: '#6A9553',
-  mapSand: '#E3D4AE',
-  mapWater: '#4E7A8E',
+  mapSand: '#E8D9B2',
+  mapWater: '#3F748C',
   /** Translucent forest controls floating over the hole map (always-dark chrome), and their hairline. */
   mapGlass: 'rgba(14,38,30,0.84)',
   mapGlassBorder: 'rgba(205,176,115,0.34)',
@@ -105,6 +114,9 @@ const dark: typeof light = {
   white: '#FFFFFF',
   success: '#8DBB74',
   badgeOutline: '#FFFFFF',
+  keyEdge: '#0A0F0C',
+  mapKeyEdge: '#B9AE93',
+  greenSoft: '#A9CF8C',
   danger: '#E8826F',
   hairline: '#2A342E',
   loader: '#5E6862',
@@ -120,12 +132,16 @@ const dark: typeof light = {
   contour: 'rgba(143,163,150,0.17)',
   /** Dimmed backdrop behind sheets and dialogs (deeper on dark). */
   scrim: 'rgba(0,0,0,0.6)',
-  mapRough: '#466645',
-  mapFairway: '#5F8A4C',
-  mapGreen: '#7BAA5E',
+  mapRough: '#3B5B3D',
+  /** Speckle in the rough, the second mowing stripe, and the fringe round the green. */
+  mapRoughDot: '#426443',
+  mapFairwayStripe: '#72A259',
+  mapCollar: '#79A95B',
+  mapFairway: '#679650',
+  mapGreen: '#8BBD68',
   mapTee: '#6A9553',
-  mapSand: '#E3D4AE',
-  mapWater: '#4E7A8E',
+  mapSand: '#E8D9B2',
+  mapWater: '#3F748C',
   /** Translucent forest controls floating over the hole map (always-dark chrome), and their hairline. */
   mapGlass: 'rgba(14,38,30,0.84)',
   mapGlassBorder: 'rgba(205,176,115,0.34)',

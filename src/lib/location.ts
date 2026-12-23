@@ -58,9 +58,10 @@ export function useLocation(ask = true): LocationState & { retry: () => void } {
 
 /**
  * Your position, kept up to date as you walk (hole maps). Asks for permission if it can; null until there's a fix or
- * when location is off. Stops when the screen goes away.
+ * when location is off. Stops when the screen goes away. With `ask` false it never prompts: it only follows you if you
+ * have already allowed location (the distance beside the Map switch on the scoring screen).
  */
-export function useLivePosition(active = true): LatLng | null {
+export function useLivePosition(active = true, ask = true): LatLng | null {
   const [here, setHere] = useState<LatLng | null>(null);
   useEffect(() => {
     if (!active) return;
@@ -68,7 +69,7 @@ export function useLivePosition(active = true): LatLng | null {
     let sub: Location.LocationSubscription | undefined;
     (async () => {
       let perm = await Location.getForegroundPermissionsAsync();
-      if (!perm.granted && perm.canAskAgain) perm = await Location.requestForegroundPermissionsAsync();
+      if (!perm.granted && perm.canAskAgain && ask) perm = await Location.requestForegroundPermissionsAsync();
       if (!perm.granted || !alive) return;
       sub = await Location.watchPositionAsync({ accuracy: Location.Accuracy.High, distanceInterval: 2, timeInterval: 2000 }, (loc) => {
         if (alive) setHere({ lat: loc.coords.latitude, lng: loc.coords.longitude });
@@ -79,7 +80,7 @@ export function useLivePosition(active = true): LatLng | null {
       alive = false;
       sub?.remove();
     };
-  }, [active]);
+  }, [active, ask]);
   return here;
 }
 

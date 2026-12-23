@@ -1,31 +1,40 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { AppState, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
+import Animated, { SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { CourseMap, MapButton } from '@/components/course-map';
+import { shotOrigin } from '@/components/hole-map';
+import { GirLine, StatFields, StrokeStepper } from '@/components/score-entry';
+import { ScorecardSheet } from '@/components/scorecard-sheet';
 
 import { Icon } from '@/components/icons';
 import { Avatar, AvatarStack } from '@/components/social';
 import { DiscardRoundSheet, discardTargets } from '@/components/round-actions';
-import { ActionSheet, Button, Empty, IconButton } from '@/components/ui';
-import { hasHoleMap } from '@/data/hole-maps';
+import { ActionSheet, Button, Chips, Empty, IconButton } from '@/components/ui';
+import { useHoleMap } from '@/data/hole-maps';
 import { realHoleNumber } from '@/domain/layout';
-import { deriveGir, formatToPar } from '@/domain/stats';
+import { formatToPar } from '@/domain/stats';
 import { isScramble, matchLine, matchStatus, teamNumbers, toParThru } from '@/domain/teams';
-import { roundGroupKey, roundOwner, type FairwayResult, type GreenResult, type HoleScore, type MissDirection, type Round } from '@/domain/types';
+import { teeSpot, yardsBetween } from '@/domain/holeMap';
+import { roundGroupKey, roundOwner, type HoleScore, type Round } from '@/domain/types';
 import { useAppData } from '@/state/app-data';
-import { colors, fonts, radius, space, themed, type } from '@/theme';
+import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 import { Tap } from '@/components/motion';
 import { SyncNotices } from '@/components/sync-notices';
 import { usePremiumGate } from '@/components/premium';
 import { SideMatchBar, SideMatchSheet } from '@/components/side-match';
 import { ScoreMark } from '@/components/score-mark';
 import { haptics } from '@/lib/haptics';
+import { useLivePosition } from '@/lib/location';
 
 type Pending = Record<string, Record<number, HoleScore | null>>;
 
 /** Scorecard grid cell size (also used to scroll the current hole into view). */
 const CELL_W = 34;
 const CELL_H = 32;
+const CELL_H_DENSE = 28;
 
 /**
  * Hole-by-hole entry. Only strokes are required; every other stat can stay blank.
@@ -55,6 +64,10 @@ export default function PlayRound() {
   // Shown when Finish finds holes with no score (cleared when you move to another hole).
   const [notice, setNotice] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
+  // The hole map lies over this screen (so it shares the same unsaved edits); the score sheet slides up over the map.
+  const [mapOpen, setMapOpen] = useState(false);
+  const [entry, setEntry] = useState(false);
+  const [card, setCard] = useState(false);
   const [index, setIndex] = useState(() => {
     const first = base ? (base.scores[roundOwner(base)] ?? []).findIndex((s) => !s) : 0;
     return first < 0 ? 0 : first;
@@ -64,6 +77,12 @@ export default function PlayRound() {
   useEffect(() => {
     gridRef.current?.scrollTo({ x: Math.max(0, (index - 2) * CELL_W), animated: true });
   }, [index]);
+
+  // Courses with a hole map get the Score | Map switch. The distance on it only shows if location is already allowed.
+  const mapCourseId = base?.kind === 'course' ? base.courseId : undefined;
+  const { map, loading: mapLoading, failed: mapFailed } = useHoleMap(mapCourseId);
+  const hasMap = !!map || mapLoading || mapFailed;
+  const here = useLivePosition(!!map && !mapOpen, false);
 
   const groupKey = base ? roundGroupKey(base) : undefined;
   const watch = !!base && (data.roundGroup(base).length > 1 || base.playerIds.length > 1);
@@ -94,7 +113,12 @@ export default function PlayRound() {
   // Real course (also when played on the simulator) for tee yardages.
   const course = data.courseById(round.courseId);
   const tee = course?.tees.find((t) => t.id === round.teeId);
-  const yards = course ? tee?.yardages?.[realHoleNumber(course, holeNo) - 1] : undefined;
+  const mapHoleNumber = course ? realHoleNumber(course, holeNo) : holeNo;
+  const yards = course ? tee?.yardages?.[mapHoleNumber - 1] : undefined;
+  const showMap = hasMap && !!course;
+  const mapHole = map?.holes[(mapHoleNumber - 1) % map.holes.length];
+  const origin = mapHole && here ? shotOrigin(mapHole, here, teeSpot(mapHole, yards)) : null;
+  const toGreen = origin?.isYou ? Math.round(yardsBetween(origin.from, mapHole!.greenCenter)) : null;
   const scramble = isScramble(round);
 
   // Every card's scores = saved copy + your unsaved edits.
@@ -128,6 +152,7 @@ export default function PlayRound() {
 
   const target = (focusId && others.find((r) => r.id === focusId)) || round;
   const editingOther = target.id !== round.id;
+  const dense = others.length >= 2;
   const targetScore = view(target)[index];
   // The selected card's hole: strokes and every stat below edit this (yours, or a friend's / team's after tapping
   // their cell). Untouched = par.
@@ -224,6 +249,9 @@ export default function PlayRound() {
       const holes = blank.length === 1 ? `Hole ${blank[0]} has` : `Holes ${blank.slice(0, -1).join(', ')} and ${blank[blank.length - 1]} have`;
       setNotice(`${holes} no score yet. Enter ${blank.length === 1 ? 'it' : 'them'} (or tap Next to record par) to finish.`);
       setIndex(missing);
+      // The note is on the scoring screen.
+      setEntry(false);
+      setMapOpen(false);
       return;
     }
     const completedAt = new Date().toISOString();
@@ -233,23 +261,38 @@ export default function PlayRound() {
   };
 
   const mineNow = toParThru(scores, pars);
+  const entered = editingOther ? targetScore : scores[index];
+  const enteredBy = entered?.enteredBy && entered.enteredBy !== me && !pending[target.id]?.[index] ? ` · by ${data.playerById(entered.enteredBy)?.name.split(' ')[0] ?? 'someone'}` : '';
+  const caption = `${entered ? formatToPar(targetStrokes - hole.par) : 'par · tap ± to change'}${enteredBy}`;
+  const finishLabel = editing ? 'Save changes' : canFinish ? 'Finish Round' : 'Save & close';
+  /** The sheet over the map: record this hole and move on, staying on the map. */
+  const saveFromMap = async () => {
+    setEntry(false);
+    if (isLast) await finish();
+    else await go(index + 1, null, true);
+  };
   // Head to head when exactly two teams (or two players) are on the course together.
   const rival = others.length === 1 ? others[0] : undefined;
   const match = rival && (scramble || others.length === 1) ? matchStatus(scores, view(rival), round.holeNumbers.length) : undefined;
 
   return (
     <View style={styles.root}>
+      <View style={styles.root} accessibilityElementsHidden={mapOpen} importantForAccessibility={mapOpen ? 'no-hide-descendants' : 'auto'}>
       <View style={[styles.header, { paddingTop: insets.top + space.sm }]}>
         <View style={styles.headerRow}>
           <IconButton name="chevron-left" label="Save and exit" onPress={async () => { await flush(); router.back(); }} />
           <Text style={styles.courseName} numberOfLines={1}>{data.roundCourseName(round)}</Text>
           <Text style={styles.running}>{mineNow.thru ? `${formatToPar(mineNow.toPar)} thru ${mineNow.thru}` : ''}</Text>
-          {/* Hole map: only for courses that have one (every hole mapped). */}
-          {round.kind === 'course' && course && hasHoleMap(round.courseId) ? (
-            <IconButton name="pin" label="Hole map" onPress={() => router.push(`/map/${round.courseId}?hole=${realHoleNumber(course, holeNo)}${round.teeId ? `&tee=${round.teeId}` : ''}`)} />
-          ) : null}
           <IconButton name="more" label="Round options" onPress={() => setMenu(true)} />
         </View>
+        {showMap ? (
+          <Chips
+            variant="soft"
+            value={mapOpen ? 'map' : 'score'}
+            onChange={(v) => { if (v === 'map') setFocusId(null); setMapOpen(v === 'map'); }}
+            options={[{ value: 'score', label: 'Score' }, { value: 'map', label: toGreen !== null ? `Map · ${toGreen} yds` : 'Map', mark: <Icon name="map" size={15} color={colors.fairway} /> }]}
+          />
+        ) : null}
         {editing ? <Text style={styles.editNote}>Editing a finished round · changes save when you leave</Text> : null}
         {notice ? <Text style={styles.finishNote} accessibilityLiveRegion="polite">{notice}</Text> : null}
         {sideNotice ? <Text style={styles.finishNote} accessibilityLiveRegion="polite">{sideNotice}</Text> : null}
@@ -262,11 +305,13 @@ export default function PlayRound() {
         ) : null}
         <View style={styles.grid}>
           <View style={styles.nameCol}>
-            <Text style={styles.gridHeadLabel}>HOLE</Text>
+            <Tap onPress={() => setCard(true)} haptic="select" accessibilityRole="button" accessibilityLabel="Full scorecard">
+              <Text style={styles.gridHeadLabel}>HOLE ▾</Text>
+            </Tap>
             {rows.map((r) => {
               const t = toParThru(view(r), pars);
               return (
-                <View key={r.id} style={styles.nameCell}>
+                <View key={r.id} style={[styles.nameCell, dense && styles.rowDense]}>
                   <Text style={[styles.nameText, r.id === target.id && styles.nameTextOn]} numberOfLines={1}>{nameOf(r)}</Text>
                   <Text style={styles.nameSub}>{r.status === 'complete' ? 'done' : t.thru ? formatToPar(t.toPar) : '–'}</Text>
                 </View>
@@ -299,7 +344,7 @@ export default function PlayRound() {
                           onPress={() => selectCell(r, i)}
                           accessibilityRole="button"
                           accessibilityLabel={`${nameOf(r)}, hole ${n}: ${sc ? sc.strokes : 'not entered'}${byOther ? `, entered by ${data.playerById(sc!.enteredBy!)?.name.split(' ')[0] ?? 'someone else'}` : ''}`}
-                          style={[styles.cell, i === index && styles.cellCol, focused && styles.cellFocus]}>
+                          style={[styles.cell, dense && styles.rowDense, i === index && styles.cellCol, focused && styles.cellFocus]}>
                           {sc ? (
                             <ScoreMark toPar={sc.strokes - pars[i]} strokes={sc.strokes} size="md" onFill={focused} />
                           ) : (
@@ -341,76 +386,81 @@ export default function PlayRound() {
               <Text style={styles.backLink}>Back to {scramble ? 'your team' : 'you'}</Text>
             </Tap>
           </View>
-        ) : scramble || others.length ? (
+        ) : scramble ? (
           <View style={styles.whoseRow}>
-            {scramble ? <AvatarStack players={membersOf(round)} size={22} /> : null}
-            <Text style={styles.whose}>
-              {scramble ? `${teamOf(round) ? `Team ${teamOf(round)} · ` : ''}team score` : roundOwner(round) === me ? 'You' : `${data.playerById(roundOwner(round))?.name.split(' ')[0] ?? 'Player'}’s card`}
-            </Text>
+            <AvatarStack players={membersOf(round)} size={22} />
+            <Text style={styles.whose}>{teamOf(round) ? `Team ${teamOf(round)} · ` : ''}team score</Text>
           </View>
         ) : null}
-        <View style={[styles.stepper, scramble || others.length ? { marginTop: -space.lg } : null]}>
-          <StepButton icon="minus" label={editingOther ? `One fewer stroke for ${nameOf(target)}` : 'One fewer stroke'} onPress={() => patch({ strokes: Math.max(1, sel.strokes - 1) })} />
-          <View style={{ alignItems: 'center', minWidth: 110 }}>
-            <Text style={styles.strokes}>{targetStrokes}</Text>
-            <Text style={styles.toPar}>
-              {(editingOther ? targetScore : scores[index]) ? formatToPar(targetStrokes - hole.par) : 'par · tap ± to change'}
-              {(() => {
-                const sc = editingOther ? targetScore : scores[index];
-                return sc?.enteredBy && sc.enteredBy !== me && !pending[target.id]?.[index] ? ` · by ${data.playerById(sc.enteredBy)?.name.split(' ')[0] ?? 'someone'}` : '';
-              })()}
-            </Text>
-          </View>
-          <StepButton icon="plus" label={editingOther ? `One more stroke for ${nameOf(target)}` : 'One more stroke'} onPress={() => patch({ strokes: sel.strokes + 1 })} />
-        </View>
-
-        <Field label="Putts">
-          <ChoiceRow
-            options={[0, 1, 2, 3, 4].map((n) => ({ value: n, label: n === 4 ? '4+' : String(n) }))}
-            value={sel.putts}
-            onChange={(v) => patch({ putts: v })}
-          />
-        </Field>
-
-        {/* Tee shot and approach: where each finished. The green result sets GIR (kept in step for older builds). */}
-        <View style={styles.pads}>
-          {hole.par > 3 ? (
-            <MissPad<FairwayResult> key="fairway" title="Fairway" hitLabel="Hit" value={sel.fairway} onChange={(v) => patch({ fairway: v })} />
-          ) : null}
-          <MissPad<GreenResult>
-            key="green"
-            title="Green"
-            hitLabel="GIR"
-            value={sel.green}
-            onChange={(v) => patch({ green: v, gir: v === undefined ? undefined : v === 'hit' })}
-          />
-        </View>
-
-        <View style={styles.smallRow}>
-          <SmallStepper label="Penalties" value={sel.penalties} onChange={(v) => patch({ penalties: v })} />
-          <SmallStepper label="Chips" value={sel.chips} onChange={(v) => patch({ chips: v })} />
-          <SmallStepper label="Sand" value={sel.sandShots} onChange={(v) => patch({ sandShots: v })} />
-        </View>
-
-        {(() => {
-          const gir = deriveGir(sel, hole.par);
-          const text = sel.green === 'hit' ? 'Green in regulation ✓'
-            : sel.green ? `Missed the green ${sel.green === 'long' ? 'long' : sel.green === 'short' ? 'short' : `to the ${sel.green}`}`
-            : gir === undefined ? 'GIR: tap the green, or enter putts to work it out'
-            : gir ? 'Green in regulation ✓ (from putts)' : 'Missed green in regulation (from putts)';
-          return <Text style={styles.gir}>{text}</Text>;
-        })()}
+        <StrokeStepper
+          strokes={targetStrokes}
+          caption={!editingOther && !scramble && others.length ? `${roundOwner(round) === me ? 'You' : (data.playerById(roundOwner(round))?.name.split(' ')[0] ?? 'Player')} · ${caption}` : caption}
+          who={editingOther ? nameOf(target) : undefined}
+          onChange={(strokes) => patch({ strokes })}
+        />
+        <StatFields par={hole.par} score={sel} onPatch={patch} />
+        <GirLine par={hole.par} score={sel} />
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, space.lg) }]}>
-        <Button variant="secondary" label="Prev" icon="chevron-left" onPress={() => index > 0 && go(index - 1)} disabled={index === 0 || saving} haptic="tap" />
+        <Tap onPress={() => go(index - 1)} disabled={index === 0 || saving} haptic="tap" scaleTo={0.92} accessibilityRole="button" accessibilityLabel="Previous hole" style={[styles.back, index === 0 && { opacity: 0.4 }]}>
+          <Icon name="chevron-left" size={22} color={colors.fairway} strokeWidth={2} />
+        </Tap>
         <Button
           style={{ flex: 1 }}
-          label={isLast ? (editing ? 'Save changes' : canFinish ? 'Finish Round' : 'Save & close') : `Next · Hole ${round.holeNumbers[index + 1]}`}
+          label={isLast ? finishLabel : `Next · Hole ${round.holeNumbers[index + 1]}`}
           onPress={() => (isLast ? finish() : go(index + 1, null, true))}
           disabled={saving}
         />
       </View>
+      </View>
+
+      {mapOpen && course ? (
+        <View style={StyleSheet.absoluteFill} accessibilityViewIsModal>
+          <CourseMap
+            courseId={round.courseId}
+            holeNumber={mapHoleNumber}
+            shownNumber={holeNo}
+            teeId={round.teeId}
+            onPrev={index > 0 ? () => go(index - 1) : undefined}
+            onNext={isLast ? undefined : () => go(index + 1)}
+            toolbar={
+              <>
+                <MapButton icon="chevron-left" iconOnly label="Back to scoring" onPress={() => { setEntry(false); setMapOpen(false); }} />
+                <MapButton icon="pencil" label={entered ? `Score · ${targetStrokes}` : 'Enter score'} onPress={() => { setFocusId(null); setEntry(true); }} />
+              </>
+            }
+          />
+          {entry ? (
+            <Animated.View entering={SlideInDown.duration(260)} exiting={SlideOutDown.duration(200)} style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, space.md) }]}>
+              <Tap onPress={() => setEntry(false)} haptic="tap" accessibilityRole="button" accessibilityLabel="Close score entry" hitSlop={12} style={styles.sheetGrip}>
+                <View style={styles.sheetGripBar} />
+              </Tap>
+              <View style={styles.sheetHead}>
+                <Text style={styles.sheetTitle} numberOfLines={1}>Hole {holeNo} · {scramble ? 'Team score' : 'Your score'}</Text>
+                <IconButton name="grid" label="Full scorecard" onPress={() => setCard(true)} />
+                <IconButton name="x" label="Close score entry" onPress={() => setEntry(false)} />
+              </View>
+              <ScrollView contentContainerStyle={styles.sheetBody} style={{ flexShrink: 1 }}>
+                <StrokeStepper compact strokes={targetStrokes} caption={caption} onChange={(strokes) => patch({ strokes })} />
+                <StatFields par={hole.par} score={sel} onPatch={patch} />
+              </ScrollView>
+              <Button label={isLast ? finishLabel : `Save · Hole ${round.holeNumbers[index + 1]}`} onPress={saveFromMap} disabled={saving} />
+            </Animated.View>
+          ) : null}
+        </View>
+      ) : null}
+
+      <ScorecardSheet
+        visible={card}
+        rows={rows.map((r) => ({ id: r.id, name: nameOf(r), scores: view(r), locked: r.status === 'complete' && r.id !== round.id }))}
+        holeNumbers={round.holeNumbers}
+        pars={pars}
+        index={index}
+        targetId={target.id}
+        onPick={(rowId, i) => { setCard(false); go(i, rowId === round.id ? null : rowId); }}
+        onClose={() => setCard(false)}
+      />
 
       <ActionSheet
         visible={menu}
@@ -436,89 +486,6 @@ export default function PlayRound() {
         />
       ) : null}
       <DiscardRoundSheet round={round} visible={discarding} onClose={() => setDiscarding(false)} onDone={() => { setDiscarding(false); setPending({}); router.replace('/'); }} />
-    </View>
-  );
-}
-
-function StepButton({ icon, label, onPress }: { icon: 'plus' | 'minus'; label: string; onPress: () => void }) {
-  return (
-    <Tap onPress={onPress} haptic="select" scaleTo={0.88} accessibilityRole="button" accessibilityLabel={label} style={styles.stepButton}>
-      <Icon name={icon} size={30} color={colors.cream} strokeWidth={2.4} />
-    </Tap>
-  );
-}
-
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <View style={{ gap: space.sm }}>
-      <Text style={styles.fieldLabel}>{label} <Text style={styles.optional}>optional</Text></Text>
-      {children}
-    </View>
-  );
-}
-
-/**
- * Where a shot finished, laid out like the shot: Long above, Short below, Left and Right either side, the target in
- * the middle. Tap to select, tap again to clear (back to "not entered").
- */
-function MissPad<T extends 'hit' | MissDirection>({ title, hitLabel, value, onChange }: {
-  title: string; hitLabel: string; value: T | undefined; onChange: (v: T | undefined) => void;
-}) {
-  const cell = (v: T, label: string, center = false) => {
-    const active = v === value;
-    return (
-      <Tap
-        haptic="select"
-        scaleTo={0.94}
-        onPress={() => onChange(active ? undefined : v)}
-        style={[styles.padCell, center && styles.padCenter, active && (center ? styles.padCenterOn : styles.choiceActive)]}
-        accessibilityRole="button"
-        accessibilityLabel={`${title}: ${center ? (title === 'Green' ? 'green in regulation' : 'hit') : `missed ${label.toLowerCase()}`}`}
-        accessibilityState={{ selected: active }}>
-        <Text style={[styles.padText, active && { color: colors.cream }]}>{label}</Text>
-      </Tap>
-    );
-  };
-  const gap = <View style={styles.padGap} />;
-  return (
-    <View style={styles.pad}>
-      <Text style={styles.fieldLabel}>{title} <Text style={styles.optional}>optional</Text></Text>
-      <View style={styles.padRow}>{gap}{cell('long' as T, 'Long')}{gap}</View>
-      <View style={styles.padRow}>{cell('left' as T, 'Left')}{cell('hit' as T, hitLabel, true)}{cell('right' as T, 'Right')}</View>
-      <View style={styles.padRow}>{gap}{cell('short' as T, 'Short')}{gap}</View>
-    </View>
-  );
-}
-
-/** Tap to select, tap again to clear (back to "not entered"). */
-function ChoiceRow<T extends string | number>({ options, value, onChange }: { options: { value: T; label: string }[]; value: T | undefined; onChange: (v: T | undefined) => void }) {
-  return (
-    <View style={styles.choiceRow}>
-      {options.map((o) => {
-        const active = o.value === value;
-        return (
-          <Tap key={String(o.value)} haptic="select" scaleTo={0.94} onPress={() => onChange(active ? undefined : o.value)} style={[styles.choice, active && styles.choiceActive]} accessibilityRole="button" accessibilityState={{ selected: active }}>
-            <Text style={[styles.choiceText, active && { color: colors.cream }]}>{o.label}</Text>
-          </Tap>
-        );
-      })}
-    </View>
-  );
-}
-
-function SmallStepper({ label, value, onChange }: { label: string; value: number | undefined; onChange: (v: number | undefined) => void }) {
-  return (
-    <View style={styles.small}>
-      <Text style={styles.smallLabel}>{label}</Text>
-      <View style={styles.smallControls}>
-        <Tap haptic="select" scaleTo={0.85} onPress={() => onChange(value === undefined || value <= 0 ? undefined : value - 1)} hitSlop={6} accessibilityLabel={`Fewer ${label}`} style={styles.smallBtn}>
-          <Icon name="minus" size={16} color={colors.fairway} />
-        </Tap>
-        <Text style={styles.smallValue}>{value ?? '–'}</Text>
-        <Tap haptic="select" scaleTo={0.85} onPress={() => onChange((value ?? 0) + 1)} hitSlop={6} accessibilityLabel={`More ${label}`} style={styles.smallBtn}>
-          <Icon name="plus" size={16} color={colors.fairway} />
-        </Tap>
-      </View>
     </View>
   );
 }
@@ -549,6 +516,7 @@ const styles = themed(() => StyleSheet.create({
   headText: { fontFamily: fonts.bodyMedium, fontSize: 11, color: colors.inkMuted },
   headTextOn: { fontFamily: fonts.bodyBold, color: colors.cream },
   cell: { width: CELL_W, height: CELL_H, alignItems: 'center', justifyContent: 'center', borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.hairline },
+  rowDense: { height: CELL_H_DENSE },
   cellCol: { backgroundColor: colors.tint },
   cellFocus: { backgroundColor: colors.fairway, borderRadius: 6 },
   cellText: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.ink, fontVariant: ['tabular-nums'] },
@@ -568,36 +536,18 @@ const styles = themed(() => StyleSheet.create({
   stripActive: { backgroundColor: colors.fairway },
   stripHole: { fontFamily: fonts.body, fontSize: 10, color: colors.inkMuted },
   stripScore: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.ink },
-  body: { padding: space.lg, gap: space.xl },
-  holeInfo: { alignItems: 'center', gap: 2 },
-  holeTitle: { ...type.displayXL, color: colors.fairway },
+  body: { paddingHorizontal: space.lg, paddingTop: 2, paddingBottom: space.xs, gap: 9 },
+  holeInfo: { flexDirection: 'row', justifyContent: 'center', alignItems: 'baseline', flexWrap: 'wrap', columnGap: space.md },
+  back: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.creamLight, ...shadow.button },
+  holeTitle: { ...type.displayXL, fontSize: 26, lineHeight: 32, color: colors.fairway },
   holeMeta: { fontFamily: fonts.bodyMedium, fontSize: 14, color: colors.inkMuted },
-  stepper: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.xl },
-  stepButton: { width: 64, height: 64, borderRadius: 32, backgroundColor: colors.fairway, alignItems: 'center', justifyContent: 'center' },
-  strokes: { ...type.scoreEntry, fontSize: 72, lineHeight: 80, color: colors.ink },
-  toPar: { ...type.caption, color: colors.inkMuted },
-  fieldLabel: { ...type.label, color: colors.ink },
-  optional: { fontFamily: fonts.body, letterSpacing: 0, textTransform: 'none', color: colors.inkMuted, fontSize: 11 },
-  choiceRow: { flexDirection: 'row', gap: space.sm },
-  // Each pad is always the same width; on a par 3 (no fairway) the green pad is simply centred.
-  pads: { flexDirection: 'row', justifyContent: 'center', gap: space.md },
-  pad: { width: '48%', gap: 6 },
-  padRow: { flexDirection: 'row', gap: 6 },
-  padGap: { flex: 1 },
-  padCell: { flex: 1, minHeight: 40, borderRadius: radius.sm, borderWidth: 1.5, borderColor: colors.fairway, alignItems: 'center', justifyContent: 'center' },
-  padCenter: { borderRadius: radius.pill, backgroundColor: colors.tint },
-  padCenterOn: { backgroundColor: colors.fairway },
-  padText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.fairway },
-  choice: { flex: 1, minHeight: 48, borderRadius: radius.md, borderWidth: 1.5, borderColor: colors.fairway, alignItems: 'center', justifyContent: 'center' },
-  choiceActive: { backgroundColor: colors.fairway },
-  choiceText: { fontFamily: fonts.bodySemibold, fontSize: 16, color: colors.fairway },
-  smallRow: { flexDirection: 'row', gap: space.sm },
-  small: { flex: 1, backgroundColor: colors.creamLight, borderRadius: radius.md, padding: space.sm, alignItems: 'center', gap: 6, borderWidth: 1, borderColor: colors.rule },
-  smallLabel: { ...type.caption, color: colors.inkMuted },
-  smallControls: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  smallBtn: { width: 30, height: 30, borderRadius: 15, borderWidth: 1.2, borderColor: colors.fairway, alignItems: 'center', justifyContent: 'center' },
-  smallValue: { fontFamily: fonts.bodySemibold, fontSize: 17, color: colors.ink, minWidth: 16, textAlign: 'center' },
-  gir: { ...type.caption, color: colors.inkMuted, textAlign: 'center' },
+  // The score sheet over the map: it stops short of the top card, so the hole arrows stay in reach.
+  sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, maxHeight: '74%', backgroundColor: colors.cream, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, paddingHorizontal: space.lg, gap: space.sm, ...shadow.float },
+  sheetGrip: { alignSelf: 'center', width: 80, height: 16, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
+  sheetGripBar: { width: 40, height: 4, borderRadius: 2, backgroundColor: colors.rule },
+  sheetHead: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  sheetTitle: { flex: 1, ...type.label, color: colors.inkMuted },
+  sheetBody: { gap: space.md, paddingVertical: space.xs },
   whose: { ...type.label, color: colors.inkMuted, textAlign: 'center' },
   group: { backgroundColor: colors.creamLight, borderRadius: radius.lg, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.rule, paddingHorizontal: space.md },
   groupRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.sm, minHeight: 56 },

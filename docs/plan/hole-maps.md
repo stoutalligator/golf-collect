@@ -19,8 +19,13 @@ A simple illustrated map of each hole: tee at the bottom, green at the top, the 
 fairway/OB lines needed. Drawn in the app's own style from map shapes, so it needs no native module or map licence and
 ships over the air.
 
-- **Map button** on the scoring screen (current hole) and **Hole maps** on the course page, shown **only for courses
-  that have a map** (every hole mapped). No map, no button.
+- **Score | Map switch** on the scoring screen (with yards to the green if location is already allowed) and **Hole
+  maps** on the course page, shown **only for courses that have a map** (every hole mapped). No map, no switch.
+- The map lies over the scoring screen (`components/course-map.tsx`), so both share the same unsaved entries. Top
+  card: hole, previous / next, yards to the front, middle and back of the green (worked out from the green's outline).
+  Bottom: **Scoring** (back to the full screen) and **Score** (labelled "Enter score"; slides up the live entry; Save records the hole and
+  moves to the next one, staying on the map). The arrows only look at a hole. A small **150** button at the edge shows
+  100 / 150 / 200 yard arcs, off by default.
 - Live position (`useLivePosition`, expo-location `watchPositionAsync`); the dot and distance show when you're within
   350 yds of the hole's line.
 
@@ -42,5 +47,5 @@ none (mostly small/9-hole/practice facilities).
 1. A `course_hole_maps` table (course, hole, line, green, shapes) and an import script for every course with full
    coverage; the app fetches a course's map with its scorecard instead of bundling JSON.
 2. Refresh periodically (OSM gets better over time).
-3. Optional later: satellite view (Apple Maps via react-native-maps, needs a build), front/back of green from the green
-   polygon.
+3. Optional later: satellite view (Apple Maps via react-native-maps, needs a build; keep the drawn map as the
+   fallback, as Apple imagery has no offline download).
