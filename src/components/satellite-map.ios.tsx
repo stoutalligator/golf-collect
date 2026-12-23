@@ -1,7 +1,7 @@
 /**
  * A hole on Apple's satellite imagery with our own shapes faintly over it (fairways, water, green, bunkers, tees), the
  * flag, the shot lines and distances. Framed the same way as the drawn map (hole-map.tsx): your tee at the bottom, the
- * green at the top, fixed in place. Tap or drag to plan a shot. Imagery needs a signal; the drawn map doesn't.
+ * green at the top, fixed in place. Tap or drag to plan a shot. This is the only view on iPhone; the imagery needs a signal.
  */
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';

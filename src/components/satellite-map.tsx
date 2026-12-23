@@ -1,6 +1,6 @@
 /**
  * The satellite view of a hole is iOS only (Apple's maps, no key): see satellite-map.ios.tsx. Everywhere else (web
- * preview, Android) there's no satellite switch and this draws nothing.
+ * preview, Android) the drawn map (hole-map.tsx) is used and this draws nothing.
  */
 import type { HoleMapProps } from '@/components/hole-map';
 
