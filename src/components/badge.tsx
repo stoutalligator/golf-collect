@@ -13,7 +13,7 @@ import { Tap } from '@/components/motion';
 import { ACHIEVEMENTS } from '@/data/config/game';
 import type { AchievementDef, AchievementState } from '@/domain/achievements';
 import type { Tier } from '@/domain/types';
-import { badgeColors, fonts } from '@/theme';
+import { badgeColors, colors, fonts, palettes } from '@/theme';
 
 export type BadgeKind = 'count' | 'once' | 'repeat';
 
@@ -27,6 +27,8 @@ export interface BadgeProps {
   count?: number;
   /** Repeats: the ×N pill. */
   times?: number;
+  /** It sits on an always-dark surface (the reveal), so it takes the dark outline whatever the scheme. */
+  onDark?: boolean;
 }
 
 /** What a badge looks like for a player's state of it. */
@@ -91,7 +93,7 @@ export function PillShape({ times }: { times: number }) {
   );
 }
 
-export function Badge({ id, size = 72, earned = true, tier, count, times, back, hidePill }: BadgeProps & { back?: BadgeBack; hidePill?: boolean }) {
+export function Badge({ id, size = 72, earned = true, tier, count, times, onDark, back, hidePill }: BadgeProps & { back?: BadgeBack; hidePill?: boolean }) {
   const def = defs.get(id);
   if (!def) return <View style={{ width: size, height: size }} />;
   const kind = badgeKind(def);
@@ -129,7 +131,7 @@ export function Badge({ id, size = 72, earned = true, tier, count, times, back, 
 
   return (
     <Svg width={size} height={size} viewBox="0 0 120 120">
-      <BadgeOutline kind={kind} fill={fill} stroke={off ? badgeColors.lockedRim : badgeColors.outline} strokeWidth={3} />
+      <BadgeOutline kind={kind} fill={fill} stroke={off ? badgeColors.lockedRim : onDark ? palettes.dark.badgeOutline : colors.badgeOutline} strokeWidth={3} />
       {kind === 'count'
         ? <Polygon points={ring(6, 42)} fill="none" stroke={ink} strokeWidth={2} strokeDasharray="2 4" />
         : <Circle cx={60} cy={60} r={41} fill="none" stroke={ink} strokeWidth={2} strokeDasharray="2 4" />}

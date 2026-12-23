@@ -32,6 +32,8 @@ const light = {
   goldSoft: '#E9DCBE',
   white: '#FFFFFF',
   success: '#4F7A3A',
+  /** The line round an earned badge: black on light pages, white on dark ones. */
+  badgeOutline: '#10261F',
   danger: '#9B2C1F',
   hairline: '#EEE8DD',
   /** Pull-to-refresh loader: a light gray golf ball orbiting the hole, and its darker details (dimples, pin, ring). */
@@ -96,6 +98,7 @@ const dark: typeof light = {
   goldSoft: '#3F3726',
   white: '#FFFFFF',
   success: '#8DBB74',
+  badgeOutline: '#FFFFFF',
   danger: '#E8826F',
   hairline: '#2A342E',
   loader: '#5E6862',
@@ -290,7 +293,7 @@ export const badgeColors = {
   section: { scoring: '#C4452F', green: '#9CBE8E', courses: '#2A67A0', friends: '#F0BD55', sim: '#7A55A0' },
   sectionInk: { scoring: '#FFF6E7', green: '#10261F', courses: '#FFF6E7', friends: '#10261F', sim: '#FFF6E7' },
   tier: { bronze: '#DCA06F', silver: '#D5DDE3', gold: '#F4CC66', diamond: '#A8DCF0' },
-  /** The dark line round an earned badge, and the ×N pill's fill. */
+  /** The ×N pill's fill. (The line round a badge is `colors.badgeOutline`.) */
   outline: '#10261F',
   /** The ×N pill's edge. */
   rim: '#E4C877',

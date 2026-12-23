@@ -39,7 +39,7 @@ function Shine({ kind, size, delay }: { kind: BadgeKind; size: number; delay: nu
 export function UnlockBadge({ kind, size, ...badge }: BadgeProps & { kind: BadgeKind; size: number }) {
   return (
     <View style={{ width: size, height: size }}>
-      <Badge {...badge} size={size} />
+      <Badge {...badge} size={size} onDark />
       <Shine kind={kind} size={size} delay={450} />
     </View>
   );
@@ -59,7 +59,7 @@ export function EarnedAgainBadge({ size, times, ...badge }: BadgeProps & { size:
   const style = useAnimatedStyle(() => ({ transform: [{ scale: bump.value }] }));
   return (
     <View style={{ width: size, height: size }}>
-      <Badge {...badge} times={shown} size={size} hidePill />
+      <Badge {...badge} times={shown} size={size} hidePill onDark />
       {shown < times ? null : <Shine kind="repeat" size={size} delay={0} />}
       {/* The pill sits in its own layer so it can grow around its own middle. */}
       <Animated.View style={[{ position: 'absolute', left: 0, top: 0, transformOrigin: '78% 85%' }, style]} pointerEvents="none">
@@ -102,10 +102,10 @@ export function TierUpBadge({ id, size, previous, tier, from, to, at, onReached 
     // The margin keeps the badge centred on the backing disc; the bar sits just under the disc.
     <View style={{ width: size, height: size, marginVertical: 40 }}>
       <View style={{ width: size, height: size }}>
-        <Animated.View style={old}><Badge id={id} size={size} tier={previous} count={Math.min(from, at - 1)} /></Animated.View>
+        <Animated.View style={old}><Badge id={id} size={size} tier={previous} count={Math.min(from, at - 1)} onDark /></Animated.View>
         <Animated.View style={[{ position: 'absolute', overflow: 'hidden' }, hole]}>
           <Animated.View style={[{ position: 'absolute', width: size, height: size }, inside]}>
-            <Badge id={id} size={size} tier={tier} count={to} />
+            <Badge id={id} size={size} tier={tier} count={to} onDark />
           </Animated.View>
         </Animated.View>
       </View>

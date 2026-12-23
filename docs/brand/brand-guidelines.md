@@ -51,7 +51,7 @@ The brief's suggested `cream` (`#EAE3D3`) read grey on screen next to the mockup
 ### Usage rules
 
 - Pages, headers and the tab bar are white (light mode); the warmth lives in the paper insets, gold accents and the paintings; forest is the anchor for titles and primary actions, not a full-screen fill; gold is a thin accent (icons, rims, the + ring, progress).
-- Three surface levels only: page (white), raised (white + soft warm shadow, no border), inset (paper). Don't nest raised surfaces.
+- Three surface levels only: page (white), raised (white + layered warm shadow: a hairline edge, a tight and a wide shadow), inset (paper). Don't nest raised surfaces.
 - Gold is never used for body text on cream.
 - The orange-red pennant is the only bright color and appears **only in artwork**.
 
