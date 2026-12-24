@@ -1,33 +1,47 @@
+/**
+ * New league or tournament, on one card: the type and name, how it's scored, who's in, and its rounds. Each round is
+ * made with the same ticket that schedules one (`ScheduleForm` in draft mode), and everything is saved by Create.
+ */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { SlideInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Backdrop } from '@/components/backdrop';
+import { DatePicker } from '@/components/date-time';
+import { FormSheet } from '@/components/form-sheet';
 import { Icon } from '@/components/icons';
-import { Tap } from '@/components/motion';
-import { Avatar } from '@/components/social';
-import { usePremiumGate } from '@/components/premium';
-import { DatePicker, TeeTimePicker } from '@/components/date-time';
+import { Animated, popIn, Tap } from '@/components/motion';
 import { PointsEditor, pointsSummary } from '@/components/points-editor';
-import { Button, Chips, IconButton, Loading, SearchField } from '@/components/ui';
-import { DEFAULT_SEASON_POINTS, defaultFormat, FORMAT_LABEL, normalizePoints, usesPoints, type Basis, type EventKind, type EventRound, type Scoring } from '@/domain/competition';
-import { isNineHole } from '@/domain/layout';
-import { addDaysISO, formatDay, todayISO } from '@/lib/format';
-import { useAppData, useCourse } from '@/state/app-data';
-import { colors, fonts, radius, space, themed, type } from '@/theme';
+import { usePremiumGate } from '@/components/premium';
+import { Choice, Field, Row, Rule, ScheduleForm, Tear, type DraftRound } from '@/components/schedule-form';
+import { Avatar } from '@/components/social';
+import { Button, Chips, IconButton } from '@/components/ui';
+import { DEFAULT_SEASON_POINTS, defaultFormat, normalizePoints, usesPoints, type Basis, type Scoring } from '@/domain/competition';
+import { addDaysISO, formatDay, formatTeeTime, todayISO } from '@/lib/format';
+import { useAppData } from '@/state/app-data';
+import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 
-import { useCourseSearch } from '@/state/course-search';
-type Holes = EventRound['holes'];
+type Kind = 'league' | 'tournament';
+type Part = 'format' | 'basis' | 'venue' | 'season' | 'winner' | 'points' | 'who';
+/** A round not saved yet; `key` keeps track of it while the list re-sorts. */
+type Planned = DraftRound & { key: number };
 
-const DEFAULT_NAME: Record<EventKind, string> = { league: 'Thursday Night League', tournament: 'Club Championship', outing: 'Saturday round' };
+const DEFAULT_NAME: Record<Kind, string> = { league: 'Thursday Night League', tournament: 'Club Championship' };
+const TITLES: Record<Part, string> = { format: 'Format', basis: 'Scores', venue: 'Where is it played?', season: 'Season ends', winner: 'How is the winner decided?', points: 'Points by place', who: 'Who is in?' };
+const SCORING: Record<Scoring, string> = { stroke: 'Stroke play', stableford: 'Stableford', match: 'Match play' };
+const MAX_TOURNAMENT_ROUNDS = 4;
+const WEEKS_TO_REPEAT = 3;
+
+const byDate = (a: Planned, b: Planned) => a.scheduledOn.localeCompare(b.scheduledOn) || (a.teeTime ?? '').localeCompare(b.teeTime ?? '') || a.key - b.key;
 
 export default function NewEvent() {
   const insets = useSafeAreaInsets();
   const data = useAppData();
   const { premium, gate } = usePremiumGate();
-  const params = useLocalSearchParams<{ kind?: EventKind; courseId?: string }>();
-  const startKind: EventKind = params.kind === 'tournament' ? 'tournament' : 'league';
-  const [kind, setKind] = useState<EventKind>(startKind);
+  const params = useLocalSearchParams<{ kind?: string; courseId?: string }>();
+  const [kind, setKind] = useState<Kind>(params.kind === 'tournament' ? 'tournament' : 'league');
   const [name, setName] = useState('');
   const [scoring, setScoring] = useState<Scoring>('stroke');
   const [basis, setBasis] = useState<Basis>('net');
@@ -35,49 +49,50 @@ export default function NewEvent() {
   const [venue, setVenue] = useState<'course' | 'sim'>('course');
   const [leaderboard, setLeaderboard] = useState<'total' | 'points'>('total');
   const [points, setPoints] = useState<number[]>([...DEFAULT_SEASON_POINTS]);
-  const [editPoints, setEditPoints] = useState(false);
   const [seasonEnds, setSeasonEnds] = useState<string | undefined>(undefined);
-  const [start, setStart] = useState(addDaysISO(todayISO(), 7));
-  const [count, setCount] = useState(startKind === 'tournament' ? 2 : 1);
-  const [teeTime, setTeeTime] = useState<string | undefined>('08:00');
-  const [courseId, setCourseId] = useState<string | undefined>(params.courseId);
-  const [teeId, setTeeId] = useState<string | undefined>();
-  const [holes, setHoles] = useState<Holes>('all');
-  const [query, setQuery] = useState('');
   const [invite, setInvite] = useState<string[]>([]);
+  const [rounds, setRounds] = useState<Planned[]>([]);
+  // The round ticket that's open: a round's key, a new one, or closed.
+  const [ticket, setTicket] = useState<number | 'new' | null>(null);
+  const [part, setPart] = useState<Part | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const { course, loading } = useCourse(courseId);
-  const tee = course ? (teeId ?? course.tees[Math.min(1, course.tees.length - 1)]?.id) : undefined;
-  const matches = useCourseSearch(query).results?.slice(0, 8) ?? [];
-
-  // A league starts with no schedule: the organizer adds rounds to it one at a time, whenever they're set.
   const league = kind === 'league';
-  const rounds = league ? 0 : Math.max(1, kind === 'outing' ? 1 : count);
-  const schedule = Array.from({ length: rounds }, (_, i) => ({
-    name: kind === 'tournament' ? `Round ${i + 1}` : 'Round',
-    scheduledOn: addDaysISO(start, i),
-  }));
   const pointsBased = usesPoints(kind, { scoring, leaderboard });
   const format = {
     ...defaultFormat(kind, scoring, basis),
-    ...(kind === 'tournament' && scoring !== 'match' ? { leaderboard } : {}),
+    ...(!league && scoring !== 'match' ? { leaderboard } : {}),
     ...(pointsBased ? { seasonPoints: normalizePoints(points) } : {}),
-    ...(kind === 'league' && seasonEnds ? { seasonEndsOn: seasonEnds } : {}),
-    ...(kind !== 'outing' && venue === 'sim' ? { venue: 'sim' as const } : {}),
+    ...(league && seasonEnds ? { seasonEndsOn: seasonEnds } : {}),
+    ...(venue === 'sim' ? { venue: 'sim' as const } : {}),
   };
   const finalName = name.trim() || DEFAULT_NAME[kind];
+  const players = [data.me, ...data.friends.filter((f) => invite.includes(f.id))];
+  const tooMany = !league && rounds.length > MAX_TOURNAMENT_ROUNDS;
+  // A league can start empty and get its rounds later; a tournament needs its first one.
+  const ready = league || (rounds.length > 0 && !tooMany);
 
-  const changeKind = (k: EventKind) => {
-    setKind(k);
-    setCount(k === 'tournament' ? 2 : 1);
+  const editing = typeof ticket === 'number' ? rounds.findIndex((r) => r.key === ticket) : -1;
+  const addKey = () => rounds.reduce((max, r) => Math.max(max, r.key), 0) + 1;
+
+  const saveRound = (round: DraftRound) => {
+    const key = typeof ticket === 'number' ? ticket : addKey();
+    setRounds((list) => [...list.filter((r) => r.key !== key), { ...round, key }].sort(byDate));
+    setTicket(null);
+  };
+
+  const repeatWeekly = () => {
+    const last = rounds[rounds.length - 1];
+    if (!last) return;
+    const key = addKey();
+    setRounds([...rounds, ...Array.from({ length: WEEKS_TO_REPEAT }, (_, i) => ({ ...last, name: undefined, key: key + i, scheduledOn: addDaysISO(last.scheduledOn, 7 * (i + 1)) }))]);
   };
 
   const create = async () => {
-    if ((!league && !courseId) || busy) return;
-    // Leagues and tournaments need Premium to create (the database checks too); scheduled rounds (outings) don't.
-    if (kind !== 'outing' && !premium) return void gate('leagues');
+    if (!ready || busy) return;
+    // Leagues and tournaments need Premium to create (the database checks too).
+    if (!premium) return void gate('leagues');
     setBusy(true);
     setError(null);
     try {
@@ -86,196 +101,241 @@ export default function NewEvent() {
         name: finalName,
         format,
         inviteIds: invite,
-        rounds: courseId ? schedule.map((s) => ({ ...s, courseId, teeId: tee, teeTime, holes })) : [],
+        rounds: rounds.map((r, i) => ({ name: r.name ?? `Round ${i + 1}`, scheduledOn: r.scheduledOn, teeTime: r.teeTime, courseId: r.courseId, teeId: r.teeId, holes: r.holes })),
       });
       router.replace(`/event/${id}`);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not create the event.');
+      setError(e instanceof Error ? e.message : `Could not create the ${kind}.`);
       setBusy(false);
     }
   };
 
+  const winner = scoring === 'match' ? 'Match record' : leaderboard === 'points' ? 'Points' : 'Total score';
+
   return (
-    <View style={[styles.root, { paddingTop: insets.top || space.lg }]}>
-      <View style={styles.header}>
-        <Text style={styles.title}>{kind === 'outing' ? 'Schedule a round' : 'New event'}</Text>
+    <View style={styles.root}>
+      <Backdrop />
+      <View style={[styles.header, { paddingTop: insets.top || space.lg }]}>
+        <Text style={styles.title}>New {kind}</Text>
         <IconButton name="x" label="Close" onPress={() => router.back()} />
       </View>
 
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
-        <Chips value={kind} onChange={changeKind} options={[{ value: 'league', label: 'League' }, { value: 'tournament', label: 'Tournament' }]} />
-        <Text style={styles.help}>
-          {kind === 'league' ? 'A season with a points table. Once it’s set up, schedule rounds into it whenever you play.' : kind === 'tournament' ? 'One to four rounds and a single leaderboard.' : 'Plan a round with friends. No scoring, just who’s in.'}
-        </Text>
+        <Animated.View entering={popIn(0, { from: 0.97, duration: 260 })} style={styles.ticket}>
+          <View style={styles.ticketClip}>
+            <View style={styles.band}>
+              <View style={styles.kinds} accessibilityRole="tablist">
+                <View style={styles.kindsTrack} />
+                {(['league', 'tournament'] as const).map((k) => (
+                  <Tap key={k} onPress={() => setKind(k)} haptic={k === kind ? 'none' : 'select'} scaleTo={0.97} accessibilityRole="tab" accessibilityState={{ selected: k === kind }} style={[styles.kind, k === kind && styles.kindOn]}>
+                    <Text style={[styles.kindText, k === kind && styles.kindTextOn]}>{k === 'league' ? 'League' : 'Tournament'}</Text>
+                  </Tap>
+                ))}
+              </View>
+              <View style={styles.nameRow}>
+                <TextInput value={name} onChangeText={setName} placeholder={DEFAULT_NAME[kind]} placeholderTextColor={colors.onFillMuted} style={styles.name} maxLength={60} accessibilityLabel="Name" returnKeyType="done" />
+                <Icon name="pencil" size={15} color={colors.onFillMuted} />
+              </View>
+              <Text style={styles.bandHelp}>{league ? 'A season with a points table.' : 'One to four rounds, one leaderboard.'}</Text>
+            </View>
 
-        <Label>Name</Label>
-        <TextInput value={name} onChangeText={setName} placeholder={DEFAULT_NAME[kind]} placeholderTextColor={colors.inkMuted} style={styles.input} maxLength={60} accessibilityLabel="Event name" />
-
-        {kind !== 'outing' ? (
-          <>
-            <Label>Played</Label>
-            <Chips value={venue} onChange={setVenue} options={[{ value: 'course', label: 'On the course' }, { value: 'sim', label: 'Simulator' }]} />
-            <Text style={styles.help}>
-              {venue === 'sim'
-                ? 'Only simulator rounds count toward it. They still never count toward handicap, course visits or collectibles.'
-                : 'Only rounds played on the course count toward it.'}
-            </Text>
-
-            <Label>Format</Label>
-            <Chips value={scoring} onChange={setScoring} options={[{ value: 'stroke', label: 'Stroke' }, { value: 'stableford', label: 'Stableford' }, { value: 'match', label: 'Match play' }]} />
-            <Chips value={basis} onChange={setBasis} options={[{ value: 'net', label: 'Net (handicaps)' }, { value: 'gross', label: 'Gross' }]} />
-            <Text style={styles.help}>
-              {FORMAT_LABEL(format)}{basis === 'net' ? ` · ${format.allowance}% handicap allowance` : ''}
-              {scoring === 'match' ? ' · pairings set per round' : ''}
-            </Text>
-            {kind === 'tournament' && scoring !== 'match' ? (
-              <>
-                <Label>Leaderboard</Label>
-                <Chips value={leaderboard} onChange={setLeaderboard} options={[{ value: 'total', label: 'Total score' }, { value: 'points', label: 'Points per round' }]} />
-                <Text style={styles.help}>{leaderboard === 'total' ? (scoring === 'stableford' ? 'Most Stableford points across every round wins.' : 'Lowest total across every round wins.') : 'Each round awards points by finishing place, like a league; most points wins.'}</Text>
-              </>
-            ) : null}
+            <View style={styles.fields}>
+              <Field label="Format" value={SCORING[scoring]} onPress={() => setPart('format')} />
+              <Field label="Scores" value={basis === 'net' ? 'Net' : 'Gross'} sub={basis === 'net' ? 'uses handicaps' : 'as shot'} onPress={() => setPart('basis')} />
+            </View>
+            <Rule />
+            <View style={styles.fields}>
+              <Field label="Played" value={venue === 'sim' ? 'Simulator' : 'Course'} onPress={() => setPart('venue')} />
+              {league
+                ? <Field label="Season ends" value={seasonEnds ? formatDay(seasonEnds) : 'Open'} sub={seasonEnds ? undefined : 'no end date'} onPress={() => setPart('season')} />
+                : <Field label="Winner" value={winner} onPress={() => setPart('winner')} disabled={scoring === 'match'} />}
+            </View>
             {pointsBased ? (
               <>
-                <View style={styles.pointsHead}>
-                  <Label>Points</Label>
-                  <Tap haptic="tap" scaleTo={0.95} onPress={() => setEditPoints((e) => !e)} accessibilityRole="button">
-                    <Text style={styles.pointsAction}>{editPoints ? 'Done' : 'Customize'}</Text>
-                  </Tap>
-                </View>
-                {editPoints ? <PointsEditor value={points} onChange={setPoints} /> : (
-                  <Text style={styles.help}>{pointsSummary(normalizePoints(points))} by finishing place each round. Ties split the points.</Text>
-                )}
+                <Rule />
+                <Row label="Points" value={pointsSummary(normalizePoints(points))} sub="By finishing place each round" onPress={() => setPart('points')} />
               </>
             ) : null}
+
+            <Tear />
+            <Tap onPress={() => setPart('who')} haptic="select" scaleTo={0.99} accessibilityRole="button" accessibilityLabel={invite.length ? `Players: ${players.length}. Change` : 'Invite friends'} style={styles.who}>
+              <Text style={styles.section}>Players</Text>
+              <View style={styles.slots}>
+                {players.slice(0, 6).map((p) => <Avatar key={p.id} player={p} size={34} />)}
+                <View style={styles.slotOpen}><Icon name="plus" size={12} color={colors.inkMuted} /></View>
+                <Text style={styles.slotText} numberOfLines={1}>{invite.length ? `${players.length} players` : 'Invite friends'}</Text>
+              </View>
+            </Tap>
+
+            <Tear />
+            <View style={styles.roundsHead}>
+              <Text style={styles.section}>Rounds</Text>
+              <Text style={styles.help}>{league ? 'optional, add more any time' : `1 to ${MAX_TOURNAMENT_ROUNDS}`}</Text>
+            </View>
+            {rounds.map((r, i) => (
+              <Stub key={r.key} round={r} label={r.name ?? `Round ${i + 1}`} courseName={data.courseSummary(r.courseId)?.name ?? 'Course'} onPress={() => setTicket(r.key)} />
+            ))}
+            {league || rounds.length < MAX_TOURNAMENT_ROUNDS ? (
+              <Tap onPress={() => setTicket('new')} haptic="press" scaleTo={0.98} accessibilityRole="button" style={styles.add}>
+                <Text style={styles.addText}>＋ Add {rounds.length ? 'another' : 'the first'} round</Text>
+              </Tap>
+            ) : null}
+            {league && rounds.length ? (
+              <Tap onPress={repeatWeekly} haptic="select" scaleTo={0.98} accessibilityRole="button" style={styles.repeat}>
+                <Text style={styles.addText}>Repeat weekly for {WEEKS_TO_REPEAT} more weeks</Text>
+              </Tap>
+            ) : null}
+          </View>
+        </Animated.View>
+        <Text style={[styles.help, styles.center]}>You’ll also get a join code to share with anyone else.</Text>
+        {tooMany ? <Text style={styles.error}>A tournament takes up to {MAX_TOURNAMENT_ROUNDS} rounds. Remove {rounds.length - MAX_TOURNAMENT_ROUNDS} to continue.</Text> : null}
+        {error ? <Text style={styles.error}>{error}</Text> : null}
+      </ScrollView>
+
+      <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, space.lg) }]}>
+        <Button label={busy ? 'Creating…' : ready || tooMany ? `Create ${kind}` : 'Add a round to continue'} onPress={create} disabled={!ready || busy} />
+      </View>
+
+      <FormSheet visible={part !== null} title={part ? TITLES[part] : ''} onClose={() => setPart(null)}>
+        {part === 'format' ? (['stroke', 'stableford', 'match'] as const).map((s) => (
+          <Choice key={s} label={SCORING[s]} note={s === 'stroke' ? 'Lowest score' : s === 'stableford' ? 'Points per hole' : 'Pairings each round'} on={s === scoring} onPress={() => { setScoring(s); setPart(null); }} />
+        )) : null}
+        {part === 'basis' ? (
+          <>
+            <Choice label="Net" note="Uses handicaps" on={basis === 'net'} onPress={() => { setBasis('net'); setPart(null); }} />
+            <Choice label="Gross" note="As shot" on={basis === 'gross'} onPress={() => { setBasis('gross'); setPart(null); }} />
+            {basis === 'net' ? <Text style={styles.help}>{format.allowance}% handicap allowance.</Text> : null}
           </>
         ) : null}
-
-        {league ? (
+        {part === 'venue' ? (
           <>
-            <Label>Season ends</Label>
+            <Choice label="On the course" on={venue === 'course'} onPress={() => { setVenue('course'); setPart(null); }} />
+            <Choice label="Simulator" note="Sim rounds only" on={venue === 'sim'} onPress={() => { setVenue('sim'); setPart(null); }} />
+            <Text style={styles.help}>Simulator rounds never count toward handicap, course visits or collectibles.</Text>
+          </>
+        ) : null}
+        {part === 'season' ? (
+          <>
             <Chips
               value={seasonEnds ? 'date' : 'open'}
               onChange={(v) => setSeasonEnds(v === 'date' ? addDaysISO(todayISO(), 90) : undefined)}
               options={[{ value: 'open', label: 'No end date' }, { value: 'date', label: 'Pick a date' }]}
             />
             {seasonEnds ? <DatePicker value={seasonEnds} onChange={setSeasonEnds} /> : null}
-            <Text style={styles.help}>
-              {seasonEnds ? `The season wraps up on ${formatDay(seasonEnds)} and the standings become final. You can change it or end it early from the league.` : 'Run it as long as you like and end the season from the league whenever you’re done.'}
-            </Text>
+            <Text style={styles.help}>{seasonEnds ? 'The standings become final on this day. You can change it or end the season early.' : 'Run it as long as you like and end the season from the league.'}</Text>
           </>
         ) : null}
-
-        {league ? null : (
-        <>
-        <Label>Course</Label>
-        {courseId ? (
-          loading ? <Loading label="Loading scorecard…" /> : (
-            <Tap onPress={() => { setCourseId(undefined); setTeeId(undefined); }} haptic="select" scaleTo={0.98} accessibilityRole="button" accessibilityLabel="Change course" style={styles.selected}>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.selectedName}>{course?.name}</Text>
-                <Text style={styles.help}>{course?.city}, {course?.state} · tap to change</Text>
-              </View>
-              <Icon name="check" size={18} color={colors.fairway} />
-            </Tap>
-          )
-        ) : (
+        {part === 'winner' ? (
           <>
-            <SearchField value={query} onChange={setQuery} placeholder="Search courses or towns" />
-            {matches.map((c) => (
-              <Tap key={c.id} onPress={() => { setCourseId(c.id); setQuery(''); }} haptic="select" scaleTo={0.985} accessibilityRole="button" style={styles.option}>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.optionName}>{c.name}</Text>
-                  <Text style={styles.help}>{c.city}, {c.state}</Text>
-                </View>
-                <Icon name="chevron-right" size={16} color={colors.inkMuted} />
-              </Tap>
-            ))}
+            <Choice label="Total score" note={scoring === 'stableford' ? 'Most points' : 'Lowest total'} on={leaderboard === 'total'} onPress={() => { setLeaderboard('total'); setPart(null); }} />
+            <Choice label="Points per round" note="By finishing place" on={leaderboard === 'points'} onPress={() => { setLeaderboard('points'); setPart(null); }} />
           </>
-        )}
-
-        {course ? (
+        ) : null}
+        {part === 'points' ? (
           <>
-            <Label>Tees</Label>
+            <Text style={styles.help}>Awarded by finishing place each round. Ties split the points.</Text>
+            <PointsEditor value={points} onChange={setPoints} />
+          </>
+        ) : null}
+        {part === 'who' ? (
+          <>
             <View style={styles.wrap}>
-              {course.tees.map((t) => {
-                const on = t.id === tee;
+              {data.friends.map((f) => {
+                const on = invite.includes(f.id);
                 return (
-                  <Tap key={t.id} onPress={() => setTeeId(t.id)} haptic={on ? 'none' : 'select'} scaleTo={0.95} accessibilityRole="button" accessibilityState={{ selected: on }} style={[styles.pill, on && styles.pillOn]}>
-                    <Text style={[styles.pillText, on && styles.pillTextOn]}>{t.name}</Text>
+                  <Tap key={f.id} onPress={() => setInvite((w) => (on ? w.filter((x) => x !== f.id) : [...w, f.id]))} haptic="select" scaleTo={0.94} accessibilityRole="button" accessibilityState={{ selected: on }} style={[styles.friend, on && styles.on]}>
+                    <Avatar player={f} size={28} />
+                    <Text style={[styles.friendName, on && styles.onText]}>{f.name.split(' ')[0]}</Text>
+                    {on ? <Icon name="check" size={14} color={colors.cream} strokeWidth={2.4} /> : null}
                   </Tap>
                 );
               })}
             </View>
-            <Chips value={isNineHole(course) && holes === 'back' ? 'front' : holes} onChange={setHoles} options={isNineHole(course)
-                ? [{ value: 'front' as const, label: '9 holes' }, { value: 'all' as const, label: '18 · twice around' }]
-                : [{ value: 'all' as const, label: '18 holes' }, { value: 'front' as const, label: 'Front 9' }, { value: 'back' as const, label: 'Back 9' }]} />
+            <Text style={styles.help}>Friends get a notification when you create it. Anyone else can join with the code.</Text>
           </>
         ) : null}
+      </FormSheet>
 
-        <Label>{kind === 'outing' ? 'When' : 'First round'}</Label>
-        <DatePicker value={start} onChange={setStart} />
-        <TeeTimePicker value={teeTime} onChange={setTeeTime} />
-        {kind !== 'outing' ? (
-          <>
-            <Label>Rounds</Label>
-            <Chips value={String(count)} onChange={(v) => setCount(Number(v))} options={['1', '2', '3', '4'].map((n) => ({ value: n, label: n }))} />
-            <Text style={styles.help}>
-              Consecutive days from {formatDay(start)}. You can play at the course on that date; each player logs their own round.
-            </Text>
-          </>
-        ) : null}
-        </>
-        )}
-
-        <Label>Invite friends</Label>
-        <View style={styles.wrap}>
-          {data.friends.map((f) => {
-            const on = invite.includes(f.id);
-            return (
-              <Tap key={f.id} onPress={() => setInvite((w) => (on ? w.filter((x) => x !== f.id) : [...w, f.id]))} haptic="select" scaleTo={0.94} accessibilityRole="button" accessibilityState={{ selected: on }} style={[styles.friend, on && styles.pillOn]}>
-                <Avatar player={f} size={26} />
-                <Text style={[styles.pillText, on && styles.pillTextOn]}>{f.name.split(' ')[0]}</Text>
-                {on ? <Icon name="check" size={14} color={colors.cream} strokeWidth={2.4} /> : null}
-              </Tap>
-            );
-          })}
-        </View>
-        <Text style={styles.help}>You’ll also get a join code to share with anyone else.</Text>
-        {error ? <Text style={styles.error}>{error}</Text> : null}
-      </ScrollView>
-
-      <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, space.lg) }]}>
-        <Button label={busy ? 'Creating…' : `Create ${kind === 'outing' ? 'round' : kind}`} onPress={create} disabled={(!league && !courseId) || busy} />
-      </View>
+      {ticket !== null ? (
+        <Animated.View entering={SlideInDown.duration(260)} style={StyleSheet.absoluteFill} accessibilityViewIsModal>
+          <ScheduleForm
+            key={ticket}
+            draft={{
+              event: { kind, name: finalName, sim: venue === 'sim', players },
+              number: editing >= 0 ? editing + 1 : rounds.length + 1,
+              round: editing >= 0 ? rounds[editing] : undefined,
+              previous: editing >= 0 ? undefined : rounds[rounds.length - 1],
+              courseId: params.courseId,
+              onSave: saveRound,
+              onRemove: editing >= 0 ? () => { setRounds((list) => list.filter((r) => r.key !== ticket)); setTicket(null); } : undefined,
+              onClose: () => setTicket(null),
+            }}
+          />
+        </Animated.View>
+      ) : null}
     </View>
   );
 }
 
-function Label({ children }: { children: string }) {
-  return <Text style={styles.label}>{children}</Text>;
+/** One planned round on the card: its date, course and tee time. Tap to change it. */
+function Stub({ round, label, courseName, onPress }: { round: DraftRound; label: string; courseName: string; onPress: () => void }) {
+  const [weekday, month, day] = formatDay(round.scheduledOn).replace(',', '').split(' ');
+  const detail = [label, round.teeTime ? formatTeeTime(round.teeTime) : 'Time TBD', round.teeName].filter(Boolean).join(' · ');
+  return (
+    <Tap onPress={onPress} haptic="select" scaleTo={0.98} accessibilityRole="button" accessibilityLabel={`${courseName}, ${formatDay(round.scheduledOn)}, ${detail}. Change`} style={styles.stub}>
+      <View style={styles.date}>
+        <Text style={styles.dateSmall}>{weekday.toUpperCase()}</Text>
+        <Text style={styles.dateDay}>{day}</Text>
+        <Text style={styles.dateSmall}>{month.toUpperCase()}</Text>
+      </View>
+      <View style={{ flex: 1 }}>
+        <Text style={styles.stubName} numberOfLines={1}>{courseName}</Text>
+        <Text style={styles.help} numberOfLines={1}>{detail}</Text>
+      </View>
+      <Icon name="chevron-right" size={16} color={colors.goldText} />
+    </Tap>
+  );
 }
 
 const styles = themed(() => StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.cream },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space.lg, paddingVertical: space.md },
-  title: { fontFamily: fonts.display, fontSize: 30, color: colors.fairway },
-  content: { paddingHorizontal: space.lg, gap: space.md, paddingBottom: space.xxl },
-  label: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.ink, marginTop: space.sm },
-  pointsHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  pointsAction: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.fairway },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space.lg, paddingBottom: space.sm },
+  title: { fontFamily: fonts.display, fontSize: 28, color: colors.fairway },
+  content: { paddingHorizontal: space.lg, paddingTop: space.xs, paddingBottom: space.lg, gap: space.md },
   help: { ...type.caption, fontSize: 12, color: colors.inkMuted },
+  center: { textAlign: 'center' },
   error: { ...type.body, fontSize: 14, color: colors.danger },
-  input: { height: 48, borderRadius: radius.md, backgroundColor: colors.paper, paddingHorizontal: space.md, fontFamily: fonts.body, fontSize: 16, color: colors.ink, outlineStyle: 'none' } as never,
-  selected: { flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: colors.creamLight, borderRadius: radius.lg, padding: space.md, borderWidth: 1.5, borderColor: colors.fairway },
-  selectedName: { fontFamily: fonts.display, fontSize: 17, color: colors.ink },
-  option: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.rule },
-  optionName: { fontFamily: fonts.display, fontSize: 16, color: colors.ink },
+  ticket: { borderRadius: radius.xl, backgroundColor: colors.creamLight, ...shadow.card },
+  ticketClip: { borderRadius: radius.xl, overflow: 'hidden', paddingBottom: space.sm },
+  band: { backgroundColor: colors.fairway, paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: space.md, gap: space.sm },
+  kinds: { flexDirection: 'row', padding: 3, borderRadius: radius.pill, overflow: 'hidden' },
+  kindsTrack: { ...StyleSheet.absoluteFill, backgroundColor: colors.cream, opacity: 0.16 },
+  kind: { flex: 1, minHeight: 32, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
+  kindOn: { backgroundColor: colors.cream },
+  kindText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.cream },
+  kindTextOn: { color: colors.fairway },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  name: { flex: 1, padding: 0, fontFamily: fonts.displayBold, fontSize: 22, color: colors.cream, outlineStyle: 'none' } as never,
+  bandHelp: { ...type.caption, fontSize: 12, color: colors.onFillMuted },
+  fields: { flexDirection: 'row', flexWrap: 'wrap' },
+  section: { ...type.label, fontSize: 9, color: colors.goldText },
+  who: { paddingHorizontal: space.lg, paddingVertical: space.xs, gap: 6 },
+  slots: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  slotOpen: { width: 34, height: 34, borderRadius: 17, borderWidth: 1.5, borderStyle: 'dashed', borderColor: colors.rule, alignItems: 'center', justifyContent: 'center' },
+  slotText: { flex: 1, textAlign: 'right', ...type.caption, fontSize: 12, color: colors.inkMuted },
+  roundsHead: { flexDirection: 'row', alignItems: 'baseline', gap: space.sm, paddingHorizontal: space.lg, paddingBottom: space.sm },
+  stub: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginHorizontal: space.md, marginBottom: space.sm, paddingHorizontal: space.md, paddingVertical: space.sm, borderRadius: radius.md, backgroundColor: colors.creamLight, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.rule, ...shadow.button },
+  date: { width: 38, alignItems: 'center' },
+  dateSmall: { fontFamily: fonts.bodySemibold, fontSize: 9, letterSpacing: 1, color: colors.inkMuted },
+  dateDay: { fontFamily: fonts.displayBold, fontSize: 19, lineHeight: 23, color: colors.fairway, fontVariant: ['lining-nums'] },
+  stubName: { fontFamily: fonts.displayBold, fontSize: 15, color: colors.ink },
+  add: { marginHorizontal: space.md, marginBottom: space.xs, minHeight: 44, borderRadius: radius.md, borderWidth: 1.5, borderStyle: 'dashed', borderColor: colors.gold, alignItems: 'center', justifyContent: 'center' },
+  repeat: { marginHorizontal: space.md, minHeight: 40, alignItems: 'center', justifyContent: 'center' },
+  addText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.goldText },
+  footer: { paddingHorizontal: space.lg, paddingTop: space.md, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.rule, backgroundColor: colors.cream },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  pill: { paddingHorizontal: 14, minHeight: 36, borderRadius: radius.pill, backgroundColor: colors.paper, justifyContent: 'center' },
-  pillOn: { backgroundColor: colors.fairway },
-  pillText: { fontFamily: fonts.bodyMedium, fontSize: 13, color: colors.ink },
-  pillTextOn: { color: colors.cream, fontFamily: fonts.bodySemibold },
-  friend: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingLeft: 4, paddingRight: 12, height: 36, borderRadius: radius.pill, backgroundColor: colors.paper },
-  footer: { paddingHorizontal: space.lg, paddingTop: space.md, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.rule },
+  friend: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingLeft: 4, paddingRight: 12, height: 38, borderRadius: radius.pill, backgroundColor: colors.paper },
+  friendName: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.ink },
+  on: { backgroundColor: colors.fairway },
+  onText: { color: colors.cream },
 }));
