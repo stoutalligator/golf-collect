@@ -80,7 +80,7 @@ export function SheetScreen({ title, back, right, children, scroll = true, heade
       <Backdrop />
       <View style={[styles.header, { paddingTop: insets.top + space.xs }]}>
         <View style={styles.headerRow}>
-          {back ? <IconButton name="chevron-left" onPress={() => router.back()} label="Back" /> : null}
+          {back ? <IconButton name="chevron-left" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} label="Back" /> : null}
           <Text style={[styles.headerTitle, back && { marginLeft: space.md }]} accessibilityRole="header" numberOfLines={1}>{title}</Text>
           <View style={{ flex: 1 }} />
           <View style={styles.headerRight}>{right}</View>

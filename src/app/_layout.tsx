@@ -112,6 +112,7 @@ function AppStack() {
         <Stack.Screen name="trophies" />
         <Stack.Screen name="collection/[kind]" />
         <Stack.Screen name="cards" />
+        <Stack.Screen name="cards-preview" />
         <Stack.Screen name="showcase" />
         <Stack.Screen name="achievements" />
         <Stack.Screen name="achievement/[id]" />
