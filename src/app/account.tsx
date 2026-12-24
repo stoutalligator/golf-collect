@@ -2,20 +2,22 @@ import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, StyleSheet, Text, View } from 'react-native';
 
+import { FormSheet } from '@/components/form-sheet';
 import { Icon } from '@/components/icons';
 import { Tap } from '@/components/motion';
 import { Avatar } from '@/components/social';
-import { Button, Card, IconButton, SearchField, SheetScreen } from '@/components/ui';
+import { Button, Card, Group, IconButton, ListRow, SearchField, SheetScreen } from '@/components/ui';
 import { useAppData } from '@/state/app-data';
+import { TextBox } from '@/components/text-box';
 import { useAuth } from '@/state/auth';
-import { colors, fonts, radius, space, themed, type } from '@/theme';
+import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 
 import { useCourseSearch } from '@/state/course-search';
 const USERNAME = /^[a-z0-9_]{3,20}$/;
 
-/** Edit your profile (photo, name, username, tagline, home course) and change your password. */
+/** Edit your profile (photo, name, username, tagline, home course); password changes in a pop-up. */
 export default function Account() {
   const data = useAppData();
   const auth = useAuth();
@@ -73,6 +75,7 @@ export default function Account() {
 
   const [password, setPassword] = useState('');
   const [pwBusy, setPwBusy] = useState(false);
+  const [pwOpen, setPwOpen] = useState(false);
   const [pwMessage, setPwMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(null);
 
   const home = homeId ? data.courseSummary(homeId) : undefined;
@@ -106,29 +109,27 @@ export default function Account() {
     else {
       setPassword('');
       setPwMessage({ kind: 'info', text: 'Password updated.' });
+      setPwOpen(false);
     }
   };
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.cream }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <SheetScreen title="Edit profile" right={<IconButton name="x" label="Close" onPress={() => (router.canGoBack() ? router.back() : router.replace('/profile'))} />}>
-        <Card style={styles.card}>
-          <View style={styles.photoRow}>
-            <Tap haptic="tap" scaleTo={0.96} onPress={pickPhoto} disabled={photoBusy} accessibilityRole="button" accessibilityLabel={me.avatarUrl ? 'Change profile photo' : 'Add a profile photo'}>
-              <Avatar player={me} size={72} />
+        <View style={styles.photo}>
+          <Tap haptic="tap" scaleTo={0.96} onPress={pickPhoto} disabled={photoBusy} accessibilityRole="button" accessibilityLabel={me.avatarUrl ? 'Change profile photo' : 'Add a profile photo'}>
+            <Avatar player={me} size={96} />
+            <View style={styles.camera}><Icon name="camera" size={17} color={colors.fairway} /></View>
+          </Tap>
+          {photoBusy ? <Text style={styles.hint}>Saving photo…</Text> : me.avatarUrl ? (
+            <Tap haptic="warning" onPress={removePhoto} accessibilityRole="button" hitSlop={8}>
+              <Text style={styles.removeLink}>Remove photo</Text>
             </Tap>
-            <View style={{ flex: 1, gap: 4 }}>
-              <Tap haptic="tap" onPress={pickPhoto} disabled={photoBusy} accessibilityRole="button" hitSlop={8}>
-                <Text style={styles.link}>{photoBusy ? 'Saving photo…' : me.avatarUrl ? 'Change photo' : 'Add a photo'}</Text>
-              </Tap>
-              {me.avatarUrl && !photoBusy ? (
-                <Tap haptic="warning" onPress={removePhoto} accessibilityRole="button" hitSlop={8}>
-                  <Text style={styles.removeLink}>Remove photo</Text>
-                </Tap>
-              ) : null}
-              {photoMessage ? <Text style={[styles.hint, { color: colors.danger }]}>{photoMessage}</Text> : null}
-            </View>
-          </View>
+          ) : null}
+          {photoMessage ? <Text style={[styles.hint, { color: colors.danger }]}>{photoMessage}</Text> : null}
+        </View>
+
+        <Card style={styles.card}>
           <Field label="Name" value={name} onChange={setName} placeholder="First and last name" max={40} />
           <Field
             label="Username"
@@ -143,11 +144,12 @@ export default function Account() {
           <Field label="Tagline" value={tagline} onChange={setTagline} placeholder="A line about your game" max={80} hint={`${tagline.length}/80`} />
 
           <View style={{ gap: 6 }}>
-            <Text style={styles.label}>Home course</Text>
+            {home && !picking ? null : <Text style={styles.label}>Home course</Text>}
             {home && !picking ? (
               <View style={styles.home}>
                 <Icon name="flag" size={16} color={colors.fairway} />
                 <View style={{ flex: 1 }}>
+                  <Text style={styles.homeLabel}>Home course</Text>
                   <Text style={styles.homeName} numberOfLines={1}>{home.name}</Text>
                   <Text style={styles.hint}>{home.city}, {home.state}</Text>
                 </View>
@@ -174,31 +176,25 @@ export default function Account() {
           </View>
 
           {message ? <Text style={[styles.message, message.kind === 'error' && styles.error]} accessibilityLiveRegion="polite">{message.text}</Text> : null}
-          <Button label={saving ? 'Saving…' : 'Save profile'} onPress={save} disabled={!changed || !nameOk || !handleOk || saving} />
         </Card>
 
         {auth.offline ? null : (
-          <Card style={styles.card}>
-            <Text style={styles.section}>Email</Text>
-            <View style={{ gap: 6 }}>
-              <Text style={styles.label}>Sign-in email</Text>
-              <View style={[styles.inputWrap, styles.readOnly]} accessible accessibilityLabel={`Sign-in email, ${auth.email ?? ''}`}>
-                <Text style={styles.readOnlyText} numberOfLines={1}>{auth.email}</Text>
-              </View>
-            </View>
-          </Card>
+          <View style={{ gap: space.sm }}>
+            <Text style={styles.label}>Sign-in</Text>
+            <Group>
+              <ListRow label="Email" sub={auth.email ?? ''} />
+              <ListRow label="Password" sub={pwMessage?.kind === 'info' ? pwMessage.text : 'Change it'} onPress={() => { setPwMessage(null); setPwOpen(true); }} />
+            </Group>
+          </View>
         )}
 
-        {auth.offline ? null : (
-          <Card style={styles.card}>
-            <Text style={styles.section}>Password</Text>
-            <Field label="New password" value={password} onChange={setPassword} placeholder="At least 6 characters" secure onSubmit={changePassword} />
-            {pwMessage ? <Text style={[styles.message, pwMessage.kind === 'error' && styles.error]} accessibilityLiveRegion="polite">{pwMessage.text}</Text> : null}
-            <Button variant="secondary" label={pwBusy ? 'Updating…' : 'Change password'} onPress={changePassword} disabled={password.length < 6 || pwBusy} />
-          </Card>
-        )}
+        <Button label={saving ? 'Saving…' : 'Save profile'} onPress={save} disabled={!changed || !nameOk || !handleOk || saving} />
 
-        {auth.offline ? null : <Button variant="secondary" label="Sign out" icon="lock" haptic="warning" onPress={auth.signOut} />}
+        <FormSheet visible={pwOpen} title="Change password" onClose={() => { setPwOpen(false); setPassword(''); }}>
+          <Field label="New password" value={password} onChange={setPassword} placeholder="At least 6 characters" secure onSubmit={changePassword} />
+          {pwMessage ? <Text style={[styles.message, pwMessage.kind === 'error' && styles.error]} accessibilityLiveRegion="polite">{pwMessage.text}</Text> : null}
+          <Button variant="secondary" label={pwBusy ? 'Updating…' : 'Change password'} onPress={changePassword} disabled={password.length < 6 || pwBusy} />
+        </FormSheet>
       </SheetScreen>
     </KeyboardAvoidingView>
   );
@@ -209,47 +205,37 @@ function Field({ label, value, onChange, placeholder, prefix, max, hint, hintErr
   hint?: string; hintError?: boolean; secure?: boolean; onSubmit?: () => void;
 }) {
   return (
-    <View style={{ gap: 6 }}>
-      <Text style={styles.label}>{label}</Text>
-      <View style={styles.inputWrap}>
-        {prefix ? <Text style={styles.prefix}>{prefix}</Text> : null}
-        <TextInput
-          value={value}
-          onChangeText={onChange}
-          placeholder={placeholder}
-          placeholderTextColor={colors.inkMuted}
-          maxLength={max}
-          secureTextEntry={secure}
-          autoCapitalize={prefix || secure ? 'none' : 'sentences'}
-          autoCorrect={!prefix && !secure}
-          autoComplete={secure ? 'new-password' : undefined}
-          textContentType={secure ? 'newPassword' : undefined}
-          onSubmitEditing={onSubmit}
-          accessibilityLabel={label}
-          style={styles.input}
-        />
-      </View>
-      {hint ? <Text style={[styles.hint, hintError && styles.error]}>{hint}</Text> : null}
-    </View>
+    <TextBox
+      label={label}
+      prefix={prefix}
+      hint={hint}
+      error={hintError}
+      value={value}
+      onChangeText={onChange}
+      placeholder={placeholder}
+      maxLength={max}
+      secureTextEntry={secure}
+      autoCapitalize={prefix || secure ? 'none' : 'sentences'}
+      autoCorrect={!prefix && !secure}
+      autoComplete={secure ? 'new-password' : undefined}
+      textContentType={secure ? 'newPassword' : undefined}
+      onSubmitEditing={onSubmit}
+    />
   );
 }
 
 const styles = themed(() => StyleSheet.create({
   card: { padding: space.lg, gap: space.lg },
-  section: { fontFamily: fonts.display, fontSize: 20, color: colors.fairway },
   label: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.ink },
-  readOnly: { opacity: 0.75 },
-  readOnlyText: { flex: 1, fontFamily: fonts.body, fontSize: 16, color: colors.inkMuted },
-  inputWrap: { flexDirection: 'row', alignItems: 'center', height: 50, borderRadius: radius.md, backgroundColor: colors.paper, paddingHorizontal: space.md },
-  prefix: { fontFamily: fonts.bodySemibold, fontSize: 16, color: colors.inkMuted, marginRight: 2 },
-  input: { flex: 1, height: 50, fontFamily: fonts.body, fontSize: 16, color: colors.ink, outlineStyle: 'none' } as never,
   hint: { ...type.caption, color: colors.inkMuted },
-  home: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 50, borderRadius: radius.md, backgroundColor: colors.paper, paddingHorizontal: space.md },
+  home: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 57, borderRadius: radius.md, borderWidth: 1.5, borderColor: colors.rule, paddingHorizontal: space.md, paddingVertical: 6 },
+  homeLabel: { fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.inkMuted },
   homeName: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.ink },
   option: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.rule },
   optionName: { fontFamily: fonts.display, fontSize: 15, color: colors.ink },
   link: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.fairway },
-  photoRow: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
+  photo: { alignItems: 'center', gap: space.sm },
+  camera: { position: 'absolute', right: -4, bottom: -2, width: 34, height: 34, borderRadius: 17, backgroundColor: colors.creamLight, alignItems: 'center', justifyContent: 'center', ...shadow.button },
   removeLink: { fontFamily: fonts.bodyMedium, fontSize: 13, color: colors.inkMuted },
   message: { ...type.body, fontSize: 14, color: colors.fairway },
   error: { color: colors.danger },

@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { HopDots } from '@/components/hop-dots';
 import { Animated, enterItem, Tap } from '@/components/motion';
@@ -11,6 +11,7 @@ import { KIND_LABEL, type EventKind } from '@/domain/competition';
 import { todayISO } from '@/lib/format';
 import { useAppData } from '@/state/app-data';
 import { useAuth } from '@/state/auth';
+import { TextBox } from '@/components/text-box';
 import { useEventLists } from '@/state/events';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
 
@@ -121,15 +122,15 @@ export default function Events() {
         <Button variant="secondary" label="Start a league or tournament" icon="trophy" onPress={() => gate('leagues', () => router.push('/events/new'))} disabled={auth.offline} />
         {premium || auth.offline ? null : <View style={{ alignItems: 'center' }}><PremiumTag /></View>}
         <View style={styles.join}>
-          <TextInput
+          <TextBox
+            style={{ flex: 1 }}
+            inputStyle={styles.codeInput}
+            label="Join code"
             value={code}
             onChangeText={(v) => setCode(v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6))}
-            placeholder="Join code"
-            placeholderTextColor={colors.inkMuted}
+            placeholder="ABC123"
             autoCapitalize="characters"
             autoCorrect={false}
-            accessibilityLabel="Join code"
-            style={styles.codeInput}
           />
           <Small label="Join" busy={busy === 'join'} disabled={code.length !== 6 || auth.offline} onPress={join} />
         </View>
@@ -157,7 +158,7 @@ const styles = themed(() => StyleSheet.create({
   dateBadge: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.tint, alignItems: 'center', justifyContent: 'center' },
   dateBadgeToday: { backgroundColor: colors.fairway },
   join: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  codeInput: { flex: 1, height: 46, borderRadius: radius.md, backgroundColor: colors.paper, paddingHorizontal: space.md, fontFamily: fonts.bodySemibold, fontSize: 17, letterSpacing: 3, color: colors.ink, outlineStyle: 'none' } as never,
+  codeInput: { fontFamily: fonts.bodySemibold, letterSpacing: 2 },
   small: { paddingHorizontal: 14, minHeight: 36, borderRadius: radius.pill, backgroundColor: colors.fairway, alignItems: 'center', justifyContent: 'center' },
   smallQuiet: { backgroundColor: colors.paper },
   smallText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.cream },

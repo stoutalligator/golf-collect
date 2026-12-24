@@ -11,7 +11,7 @@
  */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
@@ -31,6 +31,7 @@ import { defaultFormat, type EventRound } from '@/domain/competition';
 import { isNineHole, playLayout } from '@/domain/layout';
 import type { Player } from '@/domain/types';
 import { addDaysISO, formatTeeTime, todayISO } from '@/lib/format';
+import { TextBox } from '@/components/text-box';
 import { useAppData, useCourse } from '@/state/app-data';
 import { colors, fonts, palettes, radius, shadow, space, themed, type } from '@/theme';
 
@@ -383,7 +384,7 @@ export function ScheduleForm({ draft }: { draft?: DraftMode }) {
           </>
         ) : null}
         {part === 'name' ? (
-          <TextInput value={league ? roundName : name} onChangeText={league ? setRoundName : setName} placeholder={league ? autoRoundName : autoName} placeholderTextColor={colors.inkMuted} maxLength={league ? 40 : 60} style={styles.input} accessibilityLabel="Round name" />
+          <TextBox label="Round name" value={league ? roundName : name} onChangeText={league ? setRoundName : setName} placeholder={league ? autoRoundName : autoName} maxLength={league ? 40 : 60} />
         ) : null}
         {part === 'who' ? (
           <>
@@ -436,7 +437,7 @@ export function ScheduleForm({ draft }: { draft?: DraftMode }) {
           </>
         ) : null}
         {part === 'note' ? (
-          <TextInput value={note} onChangeText={setNote} placeholder="Carts, where to meet, the stakes…" placeholderTextColor={colors.inkMuted} multiline maxLength={140} style={[styles.input, styles.noteInput]} accessibilityLabel="Note" />
+          <TextBox label="Note" value={note} onChangeText={setNote} placeholder="Carts, where to meet, the stakes…" multiline maxLength={140} />
         ) : null}
       </FormSheet>
     </View>
@@ -571,8 +572,6 @@ const styles = themed(() => StyleSheet.create({
   onSub: { color: colors.onFillMuted },
   friend: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingLeft: 4, paddingRight: 12, height: 38, borderRadius: radius.pill, backgroundColor: colors.paper },
   friendName: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.ink },
-  input: { minHeight: 48, borderRadius: radius.md, backgroundColor: colors.paper, paddingHorizontal: space.md, fontFamily: fonts.body, fontSize: 16, color: colors.ink, outlineStyle: 'none' } as never,
-  noteInput: { minHeight: 76, paddingTop: 12, textAlignVertical: 'top' },
   sizeRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   sizeLabel: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.ink },
 }));

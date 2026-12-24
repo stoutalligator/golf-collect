@@ -1,12 +1,13 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { homeHeroKeys } from '@/art';
 import { Mark, SceneImage } from '@/art/components';
 import { Tap } from '@/components/motion';
 import { Button, Chips } from '@/components/ui';
+import { TextBox } from '@/components/text-box';
 import { useAuth } from '@/state/auth';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 
@@ -171,25 +172,20 @@ function Field({ label, value, onChange, placeholder, secure, keyboardType, auto
   textContentType?: 'emailAddress' | 'name' | 'newPassword' | 'password' | 'oneTimeCode'; onSubmit?: () => void;
 }) {
   return (
-    <View style={{ gap: 6 }}>
-      <Text style={styles.label}>{label}</Text>
-      <TextInput
-        value={value}
-        onChangeText={onChange}
-        placeholder={placeholder}
-        placeholderTextColor={colors.inkMuted}
-        secureTextEntry={secure}
-        keyboardType={keyboardType}
-        autoCapitalize={keyboardType || secure ? 'none' : 'words'}
-        autoCorrect={false}
-        autoComplete={autoComplete}
-        textContentType={textContentType}
-        returnKeyType={onSubmit ? 'go' : 'next'}
-        onSubmitEditing={onSubmit}
-        accessibilityLabel={label}
-        style={styles.input}
-      />
-    </View>
+    <TextBox
+      label={label}
+      value={value}
+      onChangeText={onChange}
+      placeholder={placeholder}
+      secureTextEntry={secure}
+      keyboardType={keyboardType}
+      autoCapitalize={keyboardType || secure ? 'none' : 'words'}
+      autoCorrect={false}
+      autoComplete={autoComplete}
+      textContentType={textContentType}
+      returnKeyType={onSubmit ? 'go' : 'next'}
+      onSubmitEditing={onSubmit}
+    />
   );
 }
 
@@ -201,8 +197,6 @@ const styles = themed(() => StyleSheet.create({
   tagline: { fontFamily: fonts.bodySemibold, fontSize: 12, letterSpacing: 2.4, color: colors.gold },
   hero: { height: 150, borderRadius: radius.xl, overflow: 'hidden', backgroundColor: colors.paper },
   form: { backgroundColor: colors.creamLight, borderRadius: radius.xl, padding: space.lg, gap: space.lg, ...shadow.card },
-  label: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.ink },
-  input: { height: 50, borderRadius: radius.md, backgroundColor: colors.paper, paddingHorizontal: space.md, fontFamily: fonts.body, fontSize: 16, color: colors.ink, outlineStyle: 'none' } as never,
   message: { ...type.body, fontSize: 14, color: colors.fairway },
   error: { color: colors.danger },
   flowTitle: { fontFamily: fonts.display, fontSize: 22, color: colors.fairway },

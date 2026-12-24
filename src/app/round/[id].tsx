@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { ScorecardEngraving, Tree } from '@/art/components';
 import { Icon } from '@/components/icons';
@@ -12,6 +12,7 @@ import { Button, Empty, SheetScreen, StatStrip } from '@/components/ui';
 import { formatToPar, type HoleResult } from '@/domain/stats';
 import { roundOwner, type Hole, type Round } from '@/domain/types';
 import { formatDate, oneDecimal } from '@/lib/format';
+import { TextBox } from '@/components/text-box';
 import { useAppData } from '@/state/app-data';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 import { EarnedThisRound } from '@/components/earned-this-round';
@@ -213,12 +214,13 @@ function Conversation({ round }: { round: Round }) {
         );
       })}
       <View style={styles.composer}>
-        <TextInput
+        <TextBox
+          style={{ flex: 1 }}
+          inputStyle={styles.input}
           value={text}
           onChangeText={setText}
           placeholder="Add a comment…"
-          placeholderTextColor={colors.inkMuted}
-          style={styles.input}
+          accessibilityLabel="Add a comment"
           onSubmitEditing={send}
           returnKeyType="send"
         />
@@ -322,7 +324,7 @@ const styles = themed(() => StyleSheet.create({
   commentWho: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.ink },
   commentText: { ...type.body, fontSize: 14, color: colors.ink },
   composer: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  input: { flex: 1, height: 40, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.rule, backgroundColor: colors.cream, paddingHorizontal: space.lg, fontFamily: fonts.body, fontSize: 14, color: colors.ink, outlineStyle: 'none' } as never,
+  input: { minHeight: 40, fontSize: 14 },
   send: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.fairway, alignItems: 'center', justifyContent: 'center' },
   deleteText: { fontFamily: fonts.bodySemibold, fontSize: 14 },
 }));

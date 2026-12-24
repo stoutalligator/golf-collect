@@ -64,7 +64,7 @@ export function privacyPolicy(name = appName()): LegalSection[] {
     {
       heading: 'Keeping and deleting your data',
       paragraphs: [
-        'We keep your data while you have an account. You can delete a round at any time, and Settings → Delete account permanently removes your account, profile, photo, rounds, friendships, comments, reactions, and any leagues or events you organize (for all their members).',
+        'We keep your data while you have an account. You can delete a round at any time, and Settings → Delete rounds or account permanently removes your account, profile, photo, rounds, friendships, comments, reactions, and any leagues or events you organize (for all their members).',
         'If friends logged rounds you were tagged on, their rounds keep the scores they entered for you, without a link to your account.',
       ],
     },

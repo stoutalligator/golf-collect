@@ -2,9 +2,10 @@
  * Edit a points table: points for each finishing place in an event round (1st, 2nd, …). Used when creating a league or
  * points tournament, and by the organizer later. The default is DEFAULT_SEASON_POINTS; `normalizePoints` cleans it up.
  */
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { Tap } from '@/components/motion';
+import { TextBox } from '@/components/text-box';
 import { DEFAULT_SEASON_POINTS, MAX_POINTS_PLACES } from '@/domain/competition';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
 
@@ -24,13 +25,14 @@ export function PointsEditor({ value, onChange }: { value: number[]; onChange: (
         {value.map((v, i) => (
           <View key={i} style={styles.place}>
             <Text style={styles.placeLabel}>{ordinal(i + 1)}</Text>
-            <TextInput
+            <TextBox
+              style={{ width: 58 }}
+              inputStyle={styles.input}
               value={String(v)}
               onChangeText={(t) => set(i, t)}
               keyboardType="number-pad"
               selectTextOnFocus
               maxLength={3}
-              style={styles.input}
               accessibilityLabel={`Points for ${ordinal(i + 1)}`}
             />
           </View>
@@ -63,10 +65,7 @@ const styles = themed(() => StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   place: { width: 58, alignItems: 'center', gap: 2 },
   placeLabel: { ...type.caption, fontSize: 11, color: colors.inkMuted },
-  input: {
-    width: 58, height: 40, borderRadius: radius.sm, backgroundColor: colors.paper, textAlign: 'center',
-    fontFamily: fonts.bodySemibold, fontSize: 16, color: colors.ink, fontVariant: ['tabular-nums'],
-  },
+  input: { minHeight: 40, paddingHorizontal: 0, textAlign: 'center', fontFamily: fonts.bodySemibold, fontVariant: ['tabular-nums'] },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   action: { paddingHorizontal: space.md, paddingVertical: 6, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.rule },
   actionText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.fairway },

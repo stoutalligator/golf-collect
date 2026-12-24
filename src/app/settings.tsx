@@ -1,14 +1,16 @@
 /**
- * Settings (Profile → Settings): appearance and notifications, course data credits, privacy policy and terms, and
- * account actions (delete all rounds, sign out, delete account).
+ * Settings (the gear on your profile): your account, appearance, notifications, Premium, course data credits, privacy
+ * policy and terms, and sign out. Deleting rounds or the account is on its own page (account-data).
  */
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { PremiumMark, PremiumTag } from '@/components/premium';
+import { Icon } from '@/components/icons';
 import { Tap } from '@/components/motion';
-import { ActionSheet, Button, Card, Chips, Group, ListRow, SheetScreen } from '@/components/ui';
+import { PremiumMark, PremiumTag } from '@/components/premium';
+import { Avatar } from '@/components/social';
+import { Button, Card, Chips, Group, ListRow, SheetScreen } from '@/components/ui';
 import { formatDate } from '@/lib/format';
 import { pushEnabled, pushSupported, setPushEnabled } from '@/lib/push';
 import { useAppData } from '@/state/app-data';
@@ -21,10 +23,6 @@ export default function Settings() {
   const auth = useAuth();
   const appearance = useAppearance();
   const [signingOut, setSigningOut] = useState(false);
-  const [confirmClear, setConfirmClear] = useState(false);
-  const [confirmDelete, setConfirmDelete] = useState(false);
-  const [clearError, setClearError] = useState<string | null>(null);
-  const [deleteError, setDeleteError] = useState<string | null>(null);
   const [notify, setNotify] = useState<boolean | null>(null);
   const [notifyNote, setNotifyNote] = useState<string | null>(null);
   useEffect(() => {
@@ -40,10 +38,14 @@ export default function Settings() {
   return (
     <SheetScreen title="Settings" back refreshable={false}>
       {auth.offline ? null : (
-        <Group>
-          <ListRow label="Personalize" sub="Your painting on Home and your profile" onPress={() => router.push('/looks')} right={data.premium ? undefined : <PremiumTag />} />
-          <ListRow label="Premium" sub={data.premium ? (data.premiumStatus.until ? `Active until ${formatDate(data.premiumStatus.until.slice(0, 10))}` : 'You have Premium') : 'Side matches, leagues, every stats window and more'} onPress={() => router.push('/premium')} right={<PremiumMark size={22} />} />
-        </Group>
+        <Card onPress={() => router.push('/account')} style={styles.account}>
+          <Avatar player={data.me} size={52} />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.accountName} numberOfLines={1}>{data.me.name}</Text>
+            <Text style={styles.note}>Edit profile</Text>
+          </View>
+          <Icon name="chevron-right" size={16} color={colors.inkMuted} />
+        </Card>
       )}
       <Card style={styles.card}>
         <Text style={styles.label}>Appearance</Text>
@@ -77,80 +79,39 @@ export default function Settings() {
         ) : null}
       </Card>
 
+      {auth.offline ? null : (
+        <Group>
+          <ListRow label="Personalize" sub="Your painting on Home and your profile" onPress={() => router.push('/looks')} right={data.premium ? undefined : <PremiumTag />} />
+          <ListRow label="Premium" sub={data.premium ? (data.premiumStatus.until ? `Active until ${formatDate(data.premiumStatus.until.slice(0, 10))}` : 'You have Premium') : 'Side matches, leagues, every stats window and more'} onPress={() => router.push('/premium')} right={<PremiumMark size={22} />} />
+        </Group>
+      )}
+
       <Group>
         <ListRow icon="book" label="Course data & credits" sub="OpenStreetMap · OpenGolfAPI · license" onPress={() => router.push('/data-sources')} />
         <ListRow icon="lock" label="Privacy policy" onPress={() => router.push('/privacy')} />
         <ListRow icon="book" label="Terms of service" onPress={() => router.push('/terms')} />
       </Group>
 
-      <Card style={styles.card}>
-        <Text style={styles.label}>Account</Text>
+      <View style={{ gap: space.md }}>
         {auth.offline ? (
-          <>
-            <Text style={styles.note}>Offline demo: running on bundled sample data (Supabase isn’t configured).</Text>
-            {data.resetToSample ? <Button variant="secondary" label="Reset sample data" onPress={() => data.resetToSample!()} /> : null}
-          </>
+          <Text style={[styles.note, styles.center]}>Offline demo: running on bundled sample data (Supabase isn’t configured).</Text>
         ) : (
-          <Text style={styles.note}>Signed in as {auth.email}</Text>
+          <Button
+            variant="secondary"
+            label={signingOut ? 'Signing out…' : 'Sign out'}
+            icon="lock"
+            haptic="warning"
+            disabled={signingOut}
+            onPress={async () => {
+              setSigningOut(true);
+              await auth.signOut();
+            }}
+          />
         )}
-        <Button variant="secondary" label="Delete all my rounds" icon="trash" haptic="warning" onPress={() => { setClearError(null); setConfirmClear(true); }} />
-        {clearError ? <Text style={[styles.note, { color: colors.danger }]}>{clearError}</Text> : null}
-        {auth.offline ? null : (
-          <>
-            <Button
-              label={signingOut ? 'Signing out…' : 'Sign out'}
-              icon="lock"
-              haptic="warning"
-              disabled={signingOut}
-              onPress={async () => {
-                setSigningOut(true);
-                await auth.signOut();
-              }}
-            />
-            <View style={styles.dangerZone}>
-              <Button variant="secondary" label="Delete account" icon="trash" haptic="warning" onPress={() => { setDeleteError(null); setConfirmDelete(true); }} />
-              {deleteError ? <Text style={[styles.note, { color: colors.danger }]}>{deleteError}</Text> : null}
-            </View>
-          </>
-        )}
-      </Card>
-
-      <ActionSheet
-        visible={confirmClear}
-        title="Delete all your rounds?"
-        body="Every round you’ve logged is removed, with the stats, collectibles and badges earned from them. This can’t be undone."
-        onClose={() => setConfirmClear(false)}
-        actions={[{
-          label: 'Delete all my rounds',
-          icon: 'trash',
-          destructive: true,
-          onPress: async () => {
-            try {
-              await data.clearRounds();
-            } catch {
-              setClearError('Couldn’t delete your rounds. Check your connection and try again.');
-            }
-            setConfirmClear(false);
-          },
-        }]}
-      />
-
-      <ActionSheet
-        visible={confirmDelete}
-        title="Delete your account?"
-        body="This permanently deletes your account, profile and photo, all your rounds and stats, your collection and badges, your friends, comments and reactions, and any leagues or events you organize (for all their members). Friends’ rounds you were tagged on keep their scores without your name linked. This can’t be undone."
-        onClose={() => setConfirmDelete(false)}
-        actions={[{
-          label: 'Delete my account',
-          icon: 'trash',
-          destructive: true,
-          onPress: async () => {
-            const error = await auth.deleteAccount();
-            setConfirmDelete(false);
-            if (error) setDeleteError(error);
-          },
-        }]}
-      />
+        <Tap onPress={() => router.push('/account-data')} accessibilityRole="button" hitSlop={8}>
+          <Text style={styles.link}>{auth.offline ? 'Delete rounds or reset data' : 'Delete rounds or account'}</Text>
+        </Tap>
+      </View>
     </SheetScreen>
   );
 }
@@ -166,5 +127,8 @@ const styles = themed(() => StyleSheet.create({
   card: { padding: space.lg, gap: space.md },
   label: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.ink },
   note: { ...type.caption, fontSize: 13, color: colors.inkMuted },
-  dangerZone: { gap: space.sm, marginTop: space.sm, paddingTop: space.md, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.rule },
+  account: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md },
+  accountName: { fontFamily: fonts.display, fontSize: 20, color: colors.fairway },
+  center: { textAlign: 'center' },
+  link: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.fairway, textAlign: 'center' },
 }));

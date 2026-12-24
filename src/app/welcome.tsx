@@ -5,7 +5,7 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Mark } from '@/art/components';
@@ -13,6 +13,7 @@ import { Icon } from '@/components/icons';
 import { Tap } from '@/components/motion';
 import { Button, SearchField } from '@/components/ui';
 import { markWelcomeSeen } from '@/lib/welcome';
+import { TextBox } from '@/components/text-box';
 import { useAppData } from '@/state/app-data';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 
@@ -67,20 +68,17 @@ export default function Welcome() {
             <Text style={styles.doneText}>@{me.username}</Text>
           ) : (
             <View style={styles.row}>
-              <View style={styles.inputWrap}>
-                <Text style={styles.prefix}>@</Text>
-                <TextInput
-                  value={username}
-                  onChangeText={(v) => setUsername(v.toLowerCase().replace(/[^a-z0-9_]/g, ''))}
-                  placeholder="birdie_hunter"
-                  placeholderTextColor={colors.inkMuted}
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  maxLength={20}
-                  accessibilityLabel="Username"
-                  style={styles.input}
-                />
-              </View>
+              <TextBox
+                style={{ flex: 1 }}
+                label="Username"
+                prefix="@"
+                value={username}
+                onChangeText={(v) => setUsername(v.toLowerCase().replace(/[^a-z0-9_]/g, ''))}
+                placeholder="birdie_hunter"
+                autoCapitalize="none"
+                autoCorrect={false}
+                maxLength={20}
+              />
               <Button label={busy === 'username' ? '…' : 'Save'} onPress={() => save('username', { username: handle })} disabled={!USERNAME.test(handle) || !!busy} style={{ minWidth: 88 }} />
             </View>
           )}
@@ -159,9 +157,6 @@ const styles = themed(() => StyleSheet.create({
   stepTitle: { fontFamily: fonts.display, fontSize: 18, color: colors.ink },
   stepSub: { ...type.caption, fontSize: 13, color: colors.inkMuted },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  inputWrap: { flex: 1, flexDirection: 'row', alignItems: 'center', height: 50, borderRadius: radius.md, backgroundColor: colors.paper, paddingHorizontal: space.md },
-  prefix: { fontFamily: fonts.bodySemibold, fontSize: 16, color: colors.inkMuted, marginRight: 2 },
-  input: { flex: 1, height: 50, fontFamily: fonts.body, fontSize: 16, color: colors.ink, outlineStyle: 'none' } as never,
   doneText: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.fairway },
   link: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.fairway },
   option: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.rule },

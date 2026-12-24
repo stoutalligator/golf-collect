@@ -4,13 +4,14 @@
  */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, StyleSheet, Text, View } from 'react-native';
 
 import { Tap } from '@/components/motion';
 import { Button, Card, Empty, Loading, SheetScreen } from '@/components/ui';
 import type { CourseReportKind } from '@/data/repository';
 import { haptics } from '@/lib/haptics';
 import { shortCourseName } from '@/lib/names';
+import { TextBox } from '@/components/text-box';
 import { useAppData, useCourse } from '@/state/app-data';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
 
@@ -125,16 +126,13 @@ export default function ReportCourse() {
             </>
           ) : null}
 
-          <Text style={styles.label}>Details</Text>
-          <TextInput
+          <TextBox
+            label="Details"
             value={message}
             onChangeText={setMessage}
             placeholder={chosen?.hint ?? 'Pick what’s off above, then tell us more'}
-            placeholderTextColor={colors.inkMuted}
             multiline
             maxLength={1000}
-            style={styles.input}
-            accessibilityLabel="Details"
           />
           {error ? <Text style={styles.error} accessibilityLiveRegion="polite">{error}</Text> : null}
           <Button label={busy ? 'Sending…' : 'Send report'} onPress={send} disabled={!ready} />
@@ -158,6 +156,5 @@ const styles = themed(() => StyleSheet.create({
   holeText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.ink, fontVariant: ['tabular-nums'] },
   on: { backgroundColor: colors.fairway },
   onText: { color: colors.cream },
-  input: { minHeight: 110, borderRadius: radius.md, backgroundColor: colors.paper, padding: space.md, fontFamily: fonts.body, fontSize: 16, color: colors.ink, textAlignVertical: 'top', outlineStyle: 'none' } as never,
   error: { ...type.body, fontSize: 14, color: colors.danger },
 }));
