@@ -33,7 +33,7 @@ export function Avatar({ player, size = 40, ring = false }: { player: Pick<Playe
         { width: size, height: size, borderRadius: size / 2, backgroundColor: bg, overflow: 'hidden' },
         ring && { borderWidth: 2, borderColor: colors.gold },
       ]}>
-      <Text style={[styles.avatarText, { fontSize: size * 0.38 }]}>{player.initials}</Text>
+      <Text style={[styles.avatarText, { fontSize: size * 0.38 }, !player.isMe && { color: colors.onDark }]}>{player.initials}</Text>
       {photo ? (
         <Image source={{ uri: photo }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" transition={120} onError={() => setFailed(photo)} accessibilityIgnoresInvertColors />
       ) : null}

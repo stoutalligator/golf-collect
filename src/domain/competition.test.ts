@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  afterSeasonEnd, FORMAT_LABEL, normalizePoints, pointsTable, roundFitsEvent, seasonOver, usesPoints,
+  afterSeasonEnd, FORMAT_LABEL, inviteExpired, normalizePoints, pointsTable, roundFitsEvent, seasonOver, usesPoints,
   courseHandicap, defaultFormat, makeJoinCode, matchResult, playerRoundResult, positionLabel, rank, roundLeaderboard,
   roundRobin, seasonPointsFor, seasonStandings, stablefordPoints, strokesPerHole, tournamentLeaderboard, type EventFormat,
   type ScoredHole, type Standing, DEFAULT_SEASON_POINTS,
@@ -191,5 +191,16 @@ describe('league season end', () => {
     expect(afterSeasonEnd(league('2026-12-01'), '2026-12-03')).toBe(true);
     expect(afterSeasonEnd(league('2026-12-01'), '2026-12-01')).toBe(false); // the last day still counts
     expect(afterSeasonEnd(league(), '2030-01-01')).toBe(false);
+  });
+});
+
+describe('invitations', () => {
+  const ev = (kind: 'league' | 'tournament', seasonEndsOn?: string) => ({ kind, format: { ...defaultFormat(kind), seasonEndsOn } });
+  it('expire once there is nothing left to join', () => {
+    expect(inviteExpired(ev('tournament'), ['2026-11-29'], '2026-12-23')).toBe(true);
+    expect(inviteExpired(ev('tournament'), ['2026-12-23'], '2026-12-23')).toBe(false);
+    expect(inviteExpired(ev('tournament'), [], '2026-12-23')).toBe(false);
+    expect(inviteExpired(ev('league'), ['2026-11-29'], '2026-12-23')).toBe(false);
+    expect(inviteExpired(ev('league', '2026-12-01'), [], '2026-12-23')).toBe(true);
   });
 });

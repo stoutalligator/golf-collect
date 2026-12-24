@@ -23,6 +23,7 @@ export default function Settings() {
   const [signingOut, setSigningOut] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [clearError, setClearError] = useState<string | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const [notify, setNotify] = useState<boolean | null>(null);
   const [notifyNote, setNotifyNote] = useState<string | null>(null);
@@ -78,7 +79,6 @@ export default function Settings() {
 
       <Group>
         <ListRow icon="book" label="Course data & credits" sub="OpenStreetMap · OpenGolfAPI · licence" onPress={() => router.push('/data-sources')} />
-        <ListRow icon="layers" label="Trading card preview" sub="The 2027 set (temporary)" onPress={() => router.push('/cards-preview')} />
         <ListRow icon="lock" label="Privacy policy" onPress={() => router.push('/privacy')} />
         <ListRow icon="book" label="Terms of service" onPress={() => router.push('/terms')} />
       </Group>
@@ -93,16 +93,8 @@ export default function Settings() {
         ) : (
           <Text style={styles.note}>Signed in as {auth.email}</Text>
         )}
-        <Button
-          variant="secondary"
-          label={confirmClear ? 'Tap again to delete all your rounds' : 'Delete all my rounds'}
-          haptic="warning"
-          onPress={async () => {
-            if (!confirmClear) return setConfirmClear(true);
-            setConfirmClear(false);
-            await data.clearRounds();
-          }}
-        />
+        <Button variant="secondary" label="Delete all my rounds" icon="trash" haptic="warning" onPress={() => { setClearError(null); setConfirmClear(true); }} />
+        {clearError ? <Text style={[styles.note, { color: colors.danger }]}>{clearError}</Text> : null}
         {auth.offline ? null : (
           <>
             <Button
@@ -122,6 +114,26 @@ export default function Settings() {
           </>
         )}
       </Card>
+
+      <ActionSheet
+        visible={confirmClear}
+        title="Delete all your rounds?"
+        body="Every round you’ve logged is removed, with the stats, collectibles and badges earned from them. This can’t be undone."
+        onClose={() => setConfirmClear(false)}
+        actions={[{
+          label: 'Delete all my rounds',
+          icon: 'trash',
+          destructive: true,
+          onPress: async () => {
+            try {
+              await data.clearRounds();
+            } catch {
+              setClearError('Couldn’t delete your rounds. Check your connection and try again.');
+            }
+            setConfirmClear(false);
+          },
+        }]}
+      />
 
       <ActionSheet
         visible={confirmDelete}

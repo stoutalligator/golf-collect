@@ -71,6 +71,15 @@ export const pointsTable = (f: Pick<EventFormat, 'seasonPoints'>): number[] => f
 export const seasonOver = (event: Pick<CompetitionEvent, 'kind' | 'format'>, today: ISODate): boolean =>
   event.kind === 'league' && !!event.format.seasonEndsOn && event.format.seasonEndsOn <= today;
 
+/**
+ * An invitation that's too late to take up: a league past its end date, or an outing or tournament whose rounds are all
+ * in the past. An open-ended league stays open.
+ */
+export const inviteExpired = (event: Pick<CompetitionEvent, 'kind' | 'format'>, rounds: ISODate[], today: ISODate): boolean =>
+  event.kind === 'league'
+    ? !!event.format.seasonEndsOn && event.format.seasonEndsOn < today
+    : rounds.length > 0 && rounds.every((d) => d < today);
+
 /** A league round scheduled after the season's end date: outside the season, so it doesn't count or show as next. */
 export const afterSeasonEnd = (event: Pick<CompetitionEvent, 'kind' | 'format'>, scheduledOn: ISODate): boolean =>
   event.kind === 'league' && !!event.format.seasonEndsOn && scheduledOn > event.format.seasonEndsOn;

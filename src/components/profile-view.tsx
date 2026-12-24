@@ -93,6 +93,10 @@ export function ProfileView({ pd, headerRight, children }: { pd: PlayerData; hea
           </View>
         </View>
       </ScrollView>
+      {/* Keeps the page from scrolling under the clock. */}
+      <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: insets.top, overflow: 'hidden', backgroundColor: colors.cream }}>
+        <Backdrop />
+      </View>
     </View>
   );
 }

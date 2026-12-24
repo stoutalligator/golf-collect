@@ -11,7 +11,7 @@ import { Tap } from '@/components/motion';
 import { RoundTicket } from '@/components/round-ticket';
 import { AvatarStack } from '@/components/social';
 import { ProgressBar } from '@/components/ui';
-import { FORMAT_LABEL, KIND_LABEL } from '@/domain/competition';
+import { FORMAT_LABEL, KIND_LABEL, seasonOver } from '@/domain/competition';
 import { formatDay, formatTeeTime, todayISO } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
 import { useAppData } from '@/state/app-data';
@@ -62,7 +62,7 @@ export function EventCard({ eventId, header = false }: { eventId: string; header
         {total ? (
           <View style={{ gap: 6 }}>
             <View style={styles.progressRow}>
-              <Text style={styles.progressText}>{played >= total ? (event.kind === 'league' ? 'Season complete' : 'Complete') : `Round ${Math.min(played + 1, total)} of ${total}`}</Text>
+              <Text style={styles.progressText}>{event.kind === 'league' && seasonOver(event, todayISO()) ? 'Season complete' : played >= total ? (event.kind === 'league' ? 'Season is live' : 'Complete') : `Round ${Math.min(played + 1, total)} of ${total}`}</Text>
               {standing ? <Text style={styles.standing}>{standing}</Text> : null}
             </View>
             <ProgressBar variant="segments" value={played} max={total} />
@@ -102,7 +102,7 @@ const styles = themed(() => StyleSheet.create({
   body: { padding: space.lg, gap: space.md },
   progressRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: space.sm },
   progressText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.ink },
-  standing: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.gold },
+  standing: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.goldText },
   nextRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   next: { flex: 1, ...type.caption, fontSize: 13, color: colors.inkMuted },
   nextToday: { fontFamily: fonts.bodySemibold, color: colors.fairway },

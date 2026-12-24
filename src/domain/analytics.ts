@@ -275,14 +275,14 @@ export function trendDelta(values: number[]): number | null {
 /** A Stats range: last N rounds, this year, last 12 months, one past year (`y2025`), or everything. */
 export type StatsRange = 'last10' | 'last20' | 'ytd' | '12m' | 'all' | `y${number}`;
 
-export const DEFAULT_STATS_RANGE: StatsRange = 'ytd';
+export const DEFAULT_STATS_RANGE: StatsRange = 'all';
 
 /** Ranges free players can use (docs/plan/premium.md); every other range is Premium. */
-export const FREE_STATS_RANGES: readonly StatsRange[] = ['ytd'];
+export const FREE_STATS_RANGES: readonly StatsRange[] = ['all'];
 
 export const isFreeStatsRange = (r: StatsRange): boolean => FREE_STATS_RANGES.includes(r);
 
-/** The range actually shown: a free player's saved Premium range falls back to This year (and returns if they upgrade). */
+/** The range actually shown: a free player's saved Premium range falls back to All time (and returns if they upgrade). */
 export const allowedStatsRange = (r: StatsRange, premium: boolean): StatsRange => (premium || isFreeStatsRange(r) ? r : DEFAULT_STATS_RANGE);
 
 export const isStatsRange = (v: unknown): v is StatsRange =>
@@ -293,7 +293,7 @@ export const rangeWindow = (r: StatsRange): StatsWindow =>
     : r === '12m' ? { kind: '12m' } : r === 'all' ? { kind: 'all' } : { kind: 'year', year: Number(r.slice(1)) };
 
 export const rangeLabel = (r: StatsRange): string =>
-  r === 'last10' ? 'Last 10' : r === 'last20' ? 'Last 20' : r === 'ytd' ? 'This year' : r === '12m' ? 'Last 12 months' : r === 'all' ? 'All' : r.slice(1);
+  r === 'last10' ? 'Last 10' : r === 'last20' ? 'Last 20' : r === 'ytd' ? 'This year' : r === '12m' ? 'Last 12 months' : r === 'all' ? 'All time' : r.slice(1);
 
 /** Average 18-hole score over a Stats range: the one "average score" shown everywhere (Stats, Home, profiles). */
 export function rangeAverage(summaries: RoundSummary[], r: StatsRange, today: string): number | null {

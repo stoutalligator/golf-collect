@@ -63,8 +63,10 @@ export function usePullToRefresh(onRefresh?: () => Promise<unknown>) {
   };
 }
 
-export function SheetScreen({ title, back, right, children, scroll = true, headerExtra, onRefresh, refreshable = true }: {
+export function SheetScreen({ title, back, right, children, scroll = true, headerExtra, footer, onRefresh, refreshable = true }: {
   title: string; back?: boolean; right?: ReactNode; children: ReactNode; scroll?: boolean; headerExtra?: ReactNode;
+  /** Held at the bottom of the screen, under the scrolling content. */
+  footer?: ReactNode;
   /** Pull to refresh: by default every scrolling screen refetches everything; pass your own, or `refreshable={false}`. */
   onRefresh?: () => Promise<unknown>;
   refreshable?: boolean;
@@ -92,6 +94,7 @@ export function SheetScreen({ title, back, right, children, scroll = true, heade
         {live ? pull.loader : null}
         {children}
       </Body>
+      {footer ? <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, space.md) }]}>{footer}</View> : null}
     </View>
   );
 }
@@ -495,6 +498,7 @@ const styles = themed(() => StyleSheet.create({
   sheetCancel: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   sheetCancelText: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.inkMuted },
   root: { flex: 1, backgroundColor: colors.cream },
+  footer: { paddingHorizontal: space.lg, paddingTop: space.md, gap: space.sm, backgroundColor: colors.creamLight, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.rule },
   header: { paddingHorizontal: space.lg, paddingBottom: space.sm, gap: space.md },
   headerRow: { flexDirection: 'row', alignItems: 'center', minHeight: 48 },
   headerTitle: { fontFamily: fonts.display, fontSize: 30, lineHeight: 38, color: colors.fairway, flexShrink: 1 },

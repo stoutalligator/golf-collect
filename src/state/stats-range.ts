@@ -1,7 +1,7 @@
 /**
  * The Stats range the player last picked (This year, Last 10, Last 20, …). The same range drives every "average
- * score" in the app (Stats, Home, profiles), so they always agree. Stored on this device. Free players only get This
- * year (`allowedStatsRange`); a Premium pick is kept and comes back if they upgrade.
+ * score" in the app (Stats, Home, profiles), so they always agree. Stored on this device. Free players only get All
+ * time (`allowedStatsRange`); a Premium pick is kept and comes back if they upgrade.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';

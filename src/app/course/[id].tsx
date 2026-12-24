@@ -1,5 +1,6 @@
 import { router, useIsFocused, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
@@ -8,6 +9,7 @@ import { CoursePageSkeleton } from '@/components/skeletons';
 import { courseHeroKeys, firstArt, useArtRevision } from '@/art';
 import { Collectible, CourseScene } from '@/art/components';
 import { CardPack } from '@/components/cards/card-pack';
+import { CourseUnavailable } from '@/components/course-unavailable';
 import { CourseCard } from '@/components/course-card';
 import { CARD_SETS, cardSet, cardVariant } from '@/data/config/cards';
 import { cardSetsFor } from '@/domain/cards';
@@ -16,7 +18,7 @@ import { Animated, enterItem, popIn, Tap } from '@/components/motion';
 import { RoundRow } from '@/components/round-card';
 import { Avatar } from '@/components/social';
 import { PremiumTag } from '@/components/premium';
-import { Button, Empty, Group, IconButton, SectionHeader, StatStrip, usePullToRefresh } from '@/components/ui';
+import { Button, Group, IconButton, SectionHeader, StatStrip, usePullToRefresh } from '@/components/ui';
 import { TIERS } from '@/data/config/game';
 import { formatToPar } from '@/domain/stats';
 import { countsForStats, roundOwner, type Course } from '@/domain/types';
@@ -63,17 +65,20 @@ function HeroTopShade({ height }: { height: number }) {
   );
 }
 
+const HERO_HEIGHT = 300;
+
 export default function CourseDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
   const focused = useIsFocused();
   const data = useAppData();
   const pull = usePullToRefresh();
-  const { course, loading } = useCourse(id);
+  const { course, loading, missing, retry } = useCourse(id);
   useArtRevision(); // re-render when uploaded heroes arrive (the hero lookup below)
   const mapped = useHasHoleMap(id);
+  const [under, setUnder] = useState(false);
   if (loading) return <CoursePageSkeleton />;
-  if (!course) return <Empty title="Course not found" body="It may have been removed." />;
+  if (!course) return <CourseUnavailable missing={missing} onRetry={retry} />;
 
   const col = data.collections.get(course.id);
   const saved = data.wishlist.includes(course.id);
@@ -100,8 +105,14 @@ export default function CourseDetail() {
   return (
     <View style={styles.root}>
       {/* Light icons over the hero, only while this screen is in front (screens opened on top keep their own). */}
-      {focused ? <StatusBar style="light" /> : null}
-      <ScrollView {...pull.scroll} contentContainerStyle={{ paddingBottom: space.xxl * 3 }}>
+      {focused && !under ? <StatusBar style="light" /> : null}
+      <ScrollView
+        {...pull.scroll}
+        onScroll={(e) => {
+          pull.scroll.onScroll(e);
+          setUnder(e.nativeEvent.contentOffset.y > HERO_HEIGHT - insets.top - space.xl);
+        }}
+        contentContainerStyle={{ paddingBottom: space.xxl * 3 }}>
         {pull.loader}
         <View style={styles.hero}>
           <CourseScene course={course} style={StyleSheet.absoluteFill} />
@@ -203,6 +214,7 @@ export default function CourseDetail() {
           </Tap>
         </View>
       </ScrollView>
+      {under ? <View pointerEvents="none" style={[styles.statusBacking, { height: insets.top }]} /> : null}
     </View>
   );
 }
@@ -253,7 +265,8 @@ function CourseCards({ course }: { course: Course }) {
 
 const styles = themed(() => StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.cream },
-  hero: { height: 300, backgroundColor: colors.paper },
+  hero: { height: HERO_HEIGHT, backgroundColor: colors.paper },
+  statusBacking: { position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: colors.cream },
   heroButtons: { position: 'absolute', left: space.lg, right: space.lg, flexDirection: 'row', justifyContent: 'space-between' },
   saveButton: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.artButton, alignItems: 'center', justifyContent: 'center', ...shadow.button },
   artNote: { position: 'absolute', right: space.lg, bottom: space.lg, fontFamily: fonts.body, fontSize: 10, color: colors.inkMuted },
@@ -275,7 +288,7 @@ const styles = themed(() => StyleSheet.create({
   reportTap: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, alignSelf: 'center', paddingHorizontal: space.md, minHeight: 36, borderRadius: radius.pill, backgroundColor: colors.paper, marginTop: -space.md },
   reportText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.fairway },
   boardRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: 12, paddingHorizontal: space.lg },
-  boardPos: { width: 16, fontFamily: fonts.displayBold, fontSize: 15, color: colors.gold, textAlign: 'center' },
+  boardPos: { width: 16, fontFamily: fonts.displayBold, fontSize: 15, color: colors.goldText, textAlign: 'center' },
   boardName: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.ink },
   boardMeta: { ...type.caption, color: colors.inkMuted },
   boardScore: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.ink },

@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -15,7 +16,7 @@ import { Avatar } from '@/components/social';
 import { TIERS } from '@/data/config/game';
 import { tierRank } from '@/domain/collection';
 import { eclecticCard, eclecticChanges } from '@/domain/eclectic';
-import { formatToPar, type RoundSummary } from '@/domain/stats';
+import { formatToPar } from '@/domain/stats';
 import type { Round } from '@/domain/types';
 import { tierLine, tierName, type AchievementState } from '@/domain/achievements';
 import { haptics } from '@/lib/haptics';
@@ -138,7 +139,7 @@ export default function Reveal() {
   const shown = zoom ?? step;
 
   // Your best card here, for a Framed Scorecard earned or improved by this round.
-  const card = course ? eclecticCard(course, data.roundsByDate.map((r) => data.summaries.get(r.id)).filter((s): s is RoundSummary => !!s)) : undefined;
+  const card = course ? eclecticCard(course, data.meData.framedRounds) : undefined;
   const art = (u: Unlock, size: number) => (course
     ? u.kind === 'tier'
       ? <Collectible courseId={course.id} kind="ball-marker" tier={u.tier.tier} size={size} />
@@ -285,8 +286,8 @@ function WrapUp({ round, rewards, compact = false }: { round: Round; rewards: nu
   const side = data.sideMatchFor(round);
   // Framed Scorecard (Premium): holes this round improved, once the card already existed (the first round frames it).
   const framed = col?.items.find((i) => i.def.kind === 'framed-scorecard');
-  const better = course && framed?.earned && framed.roundId !== round.id
-    ? eclecticChanges(course, data.roundsByDate.map((r) => data.summaries.get(r.id)).filter((x): x is RoundSummary => !!x), round.id)
+  const better = course && data.premium && framed?.earned && framed.roundId !== round.id
+    ? eclecticChanges(course, data.meData.framedRounds, round.id)
     : [];
   const versus = group.length === 2 && group.every((g) => g.s!.isComplete)
     ? matchLine(matchStatus(group[0].r.scores[group[0].r.ownerId ?? data.me.id] ?? [], group[1].r.scores[group[1].r.ownerId ?? data.me.id] ?? [], round.holeNumbers.length),
@@ -350,6 +351,7 @@ function Reward({ kicker, title, sub, children }: { kicker: string; title: strin
 function Shell({ insets, children }: { insets: { top: number; bottom: number }; children: ReactNode }) {
   return (
     <View style={[styles.root, { paddingTop: insets.top + space.md, paddingBottom: Math.max(insets.bottom, space.lg) }]}>
+      <StatusBar style="light" />
       <ScrollView contentContainerStyle={styles.scroll} bounces={false}>{children}</ScrollView>
     </View>
   );

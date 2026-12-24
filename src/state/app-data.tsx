@@ -27,6 +27,8 @@ export interface PlayerData {
   courseStats: CareerStats;
   simStats: CareerStats;
   collections: Map<string, CourseCollection>;
+  /** The rounds a Framed Scorecard is written from: all of them with Premium, else those from before it ended. */
+  framedRounds: RoundSummary[];
   achievements: AchievementState[];
   /** Estimated handicap index from full 18-hole course rounds with a rated tee. */
   handicap: number | null;
@@ -339,6 +341,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     courses, simCourses, rounds: myRounds, friendRounds, me, friends, others,
     events, eventMembers, eventRounds, eventMatches, sideMatches: sideMatchList, social, courseIndex,
   } = snap;
+  const premiumEnded = snap.premiumStatus?.ended;
   const indexMap = useMemo(() => new Map(courseIndex.map((c) => [c.id, c])), [courseIndex]);
 
   const core = useMemo(() => {
@@ -372,7 +375,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       const rounds = allRounds.filter((r) => roundOwner(r) === player.id).sort(byNewest);
       // Scrambles are shown but never counted: no stats, collectibles, badges or handicap.
       const done = doneOf(rounds);
-      const collections = new Map(courses.map((c) => [c.id, courseCollection(c, done, TIERS, collectiblesForCourse(c), !!player.premium)]));
+      // Only your own end date is readable, so a friend whose Premium ended just shows as not Premium.
+      const kept = player.isMe && !player.premium && premiumEnded ? done.filter((s) => (roundMap.get(s.roundId)?.completedAt ?? s.date) <= premiumEnded) : [];
+      const collections = new Map(courses.map((c) => [c.id, courseCollection(c, done, TIERS, collectiblesForCourse(c), !!player.premium, kept)]));
       const differentials = new Map<string, number>();
       for (const r of [...rounds].reverse()) {
         const s = summaries.get(r.id);
@@ -388,6 +393,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         courseStats: careerStats(done.filter((s) => s.kind === 'course')),
         simStats: careerStats(done.filter((s) => s.kind === 'sim')),
         collections,
+        framedRounds: player.premium ? done : kept,
         achievements: evaluateAchievements(ACHIEVEMENTS, done, { courses, simCourses, tiers: TIERS, setFor: collectiblesForCourse, groupOf, premium: !!player.premium }),
         handicap: handicapIndex([...differentials.values()]),
         differentials,
@@ -556,7 +562,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       courseById: (id: string) => courseMap.get(id),
       simCourseById: (id: string) => simMap.get(id),
     };
-  }, [courses, simCourses, myRounds, friendRounds, me, friends, others, events, eventMembers, eventRounds, eventMatches, sideMatchList]);
+  }, [courses, simCourses, myRounds, friendRounds, me, friends, others, events, eventMembers, eventRounds, eventMatches, sideMatchList, premiumEnded]);
 
   // The feed: completed rounds, newest first. What each round earned is worked out only when its post is shown.
   const feed = useMemo<FeedPost[]>(() => {
@@ -689,12 +695,13 @@ export function useAppData(): AppData {
  * Full scorecard for a course, loading it on demand the first time it's needed.
  * `loading` is true while fetching; `missing` when the id isn't a known course.
  */
-export function useCourse(id: string | undefined): { course: Course | undefined; loading: boolean; missing: boolean } {
+export function useCourse(id: string | undefined): { course: Course | undefined; loading: boolean; missing: boolean; retry: () => void } {
   const data = useAppData();
   const course = id ? data.courseById(id) : undefined;
   const known = !!id && (!!course || !!data.courseSummary(id));
   const [failed, setFailed] = useState<string | null>(null);
   const [tried, setTried] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const requested = useRef<string | null>(null);
   const looked = useRef<string | null>(null);
   const { loadSummaries } = data;
@@ -702,16 +709,23 @@ export function useCourse(id: string | undefined): { course: Course | undefined;
     if (!id || course || !known || requested.current === id) return;
     requested.current = id;
     data.loadCourses([id]).catch(() => setFailed(id));
-  }, [id, course, known, data]);
+  }, [id, course, known, data, attempt]);
   // A course this phone hasn't seen yet (e.g. from a friend's round): fetch its summary first.
   useEffect(() => {
     if (!id || known || !data.ready || looked.current === id) return;
     looked.current = id;
-    loadSummaries([id]).catch(() => {}).finally(() => setTried(id));
-  }, [id, known, data.ready, loadSummaries]);
+    // No answer is not the same as no such course.
+    loadSummaries([id]).then(() => setTried(id)).catch(() => setFailed(id));
+  }, [id, known, data.ready, loadSummaries, attempt]);
   return {
     course,
-    loading: !!id && !course && (known ? failed !== id : tried !== id),
+    loading: !!id && !course && failed !== id && (known || tried !== id),
     missing: !!id && data.ready && !known && tried === id,
+    retry: () => {
+      requested.current = null;
+      looked.current = null;
+      setFailed(null);
+      setAttempt((n) => n + 1);
+    },
   };
 }

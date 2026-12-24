@@ -115,7 +115,7 @@ export default function Courses() {
                       {played ? (
                         <View style={styles.inline}>
                           <Icon name="check" size={12} color={colors.fairway} strokeWidth={2.4} />
-                          <Text style={styles.played}>{tier ? `${tier}  ·  ` : 'Played  ·  '}{col!.earnedCount}/{col!.items.length} collected</Text>
+                          <Text style={styles.played}>{tier ? `${tier}  ·  ` : 'Played  ·  '}{col!.earnedCount}/{col!.items.filter((i) => !i.locked).length} collected</Text>
                         </View>
                       ) : wish ? (
                         <View style={styles.inline}>

@@ -47,7 +47,7 @@ export default function CollectionCase() {
         {shelf.premiumLocked ? <Button label="See Premium" onPress={() => router.push('/premium?feature=framed-scorecard')} /> : null}
       </View>
 
-      <Chips
+      {shelf.premiumLocked || !(shelf.earned.length + shelf.locked.length) ? null : <Chips
         value={filter}
         onChange={setFilter}
         options={[
@@ -55,9 +55,14 @@ export default function CollectionCase() {
           { value: 'earned', label: `Collected ${shelf.earned.length}` },
           { value: 'locked', label: `To earn ${shelf.locked.length}` },
         ]}
-      />
+      />}
 
-      {list.length === 0 ? (
+      {!(shelf.earned.length + shelf.locked.length) ? (
+        <Empty
+          title={shelf.premiumLocked ? 'Premium feature' : 'Play courses to fill this shelf'}
+          body={shelf.premiumLocked ? 'With Premium, each course you play gets a scorecard framed with your best on every hole.' : 'Each course you play adds its pieces here, earned or still to earn.'}
+        />
+      ) : list.length === 0 ? (
         <Empty title={filter === 'earned' ? 'None yet' : 'All collected'} body={filter === 'earned' ? shelf.hint : 'You have every one of these. Nice.'} />
       ) : (
         <View style={styles.list}>

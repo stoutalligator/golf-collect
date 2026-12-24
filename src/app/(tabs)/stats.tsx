@@ -6,8 +6,9 @@ import { ChartCard, FairwayMap, GreenMap, HandicapChart, LineChart, MeterRow, Ri
 import { Icon } from '@/components/icons';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import { RoundRow } from '@/components/round-card';
+import { SoftChart } from '@/components/soft-chart';
 import { PremiumMark, PremiumTag, usePremiumGate } from '@/components/premium';
-import { Chips, Empty, Group, SheetScreen, StatStrip } from '@/components/ui';
+import { Button, Chips, Empty, Group, SheetScreen, StatStrip } from '@/components/ui';
 import { analytics, handicapHistory, handicapProjection, handicapWindow, isFreeStatsRange, pastYears, rangeLabel, rangeWindow, roundsInWindow, trendDelta, type Analytics, type StatsRange } from '@/domain/analytics';
 import { formatToPar, type RoundSummary } from '@/domain/stats';
 import { formatDate, oneDecimal, pct, todayISO } from '@/lib/format';
@@ -48,15 +49,15 @@ export default function Stats() {
 
 // ── Overview ───────────────────────────────────────────────────────────────
 
-/** A Premium section for free players: its title, what it shows, and the Premium tag; tapping opens Premium. */
-function LockedCard({ title, body }: { title: string; body: string }) {
+/** A Premium section for free players: your own numbers out of focus, what it would show, and the way in. */
+function LockedCard({ title, body, values }: { title: string; body: string; values: number[] }) {
   const { gate } = usePremiumGate();
   return (
-    <Tap onPress={() => gate('stats')} haptic="tap" scaleTo={0.98} accessibilityRole="button" accessibilityLabel={`${title}. Premium`}>
-      <ChartCard title={title} right={<PremiumTag />}>
-        <Text style={styles.foot}>{body}</Text>
-      </ChartCard>
-    </Tap>
+    <ChartCard title={title} right={<PremiumTag />}>
+      <SoftChart values={values} />
+      <Text style={styles.foot}>{body}</Text>
+      <Button label="Unlock with Premium" onPress={() => gate('stats')} />
+    </ChartCard>
   );
 }
 
@@ -69,8 +70,8 @@ function Overview({ track, range, setRange }: { track: 'course' | 'sim'; range: 
   );
   const today = todayISO();
   const scoped = roundsInWindow(all, rangeWindow(range), today);
-  const ranges: { value: Range; label: string }[] = (['ytd', 'last10', 'last20', '12m'] as Range[])
-    .concat(pastYears(all, today).map((y) => `y${y}` as Range), ['all'])
+  const ranges: { value: Range; label: string }[] = (['all', 'ytd', 'last10', 'last20', '12m'] as Range[])
+    .concat(pastYears(all, today).map((y) => `y${y}` as Range))
     .map((value) => ({ value, label: rangeLabel(value) }));
   const a = analytics(scoped);
   const nameOf = (id: string) => {
@@ -176,7 +177,7 @@ function Overview({ track, range, setRange }: { track: 'course' | 'sim'; range: 
         </ChartCard>
       ) : null}
 
-      {!premium ? <LockedCard title="Scoring trend" body="How your scores and differentials are moving, round by round." /> : (
+      {!premium ? <LockedCard title="Scoring trend" values={a.trend.map((t) => t.strokes)} body="How your scores and differentials are moving, round by round." /> : (
       <ChartCard
         title="Scoring trend"
         subtitle="Full 18-hole rounds · press and drag to inspect"
@@ -201,7 +202,7 @@ function Overview({ track, range, setRange }: { track: 'course' | 'sim'; range: 
       </ChartCard>
 
       {!premium ? (
-        <LockedCard title="By par, off the tee, approach & putting" body="Strokes on par 3s, 4s and 5s, where your drives and approaches miss, scrambling, putting and penalties." />
+        <LockedCard title="By par, off the tee, approach & putting" values={scoped.map((s) => s.putts.total).filter((n) => n > 0)} body="Strokes on par 3s, 4s and 5s, where your drives and approaches miss, scrambling, putting and penalties." />
       ) : (
       <>
       <ChartCard title="By par" subtitle="Average strokes per hole">

@@ -20,6 +20,7 @@ const light = {
   fairway: '#173D32', // forest — brand anchor, primary actions, active tab, titles
   cream: '#FFFFFF', // page background (and text on fairway fills); white since 2026-11-26
   gold: '#B39556', // muted gold — small accents, earned tiers, the + ring
+  goldText: '#7D6432', // gold for small words on light surfaces (gold itself is too faint there)
   slate: '#526B78',
   sage: '#829977',
 
@@ -111,6 +112,7 @@ const dark: typeof light = {
   fairway: '#D3E4CC',
   cream: '#121915',
   gold: '#CDB073',
+  goldText: '#CDB073',
   slate: '#8FA9B6',
   sage: '#9DB391',
   paper: '#25302A',

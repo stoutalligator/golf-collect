@@ -102,7 +102,7 @@ const styles = themed(() => StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.xs },
   side: { alignItems: 'center', gap: 4, width: 64 },
   sideName: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.ink },
-  vs: { ...type.label, fontSize: 10, color: colors.gold },
+  vs: { ...type.label, fontSize: 10, color: colors.goldText },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.rule },
   value: { width: 64, fontFamily: fonts.bodyMedium, fontSize: 16, color: colors.inkMuted, fontVariant: ['tabular-nums'] },
   label: { flex: 1, textAlign: 'center', ...type.caption, color: colors.inkMuted },

@@ -56,5 +56,5 @@ export function usePremiumGate() {
 const styles = themed(() => StyleSheet.create({
   fallback: { flex: 1, backgroundColor: colors.gold },
   tag: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 7, paddingVertical: 2, borderRadius: radius.pill, backgroundColor: colors.creamLight, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.gold },
-  tagText: { fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.gold, letterSpacing: 0.2 },
+  tagText: { fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.goldText, letterSpacing: 0.2 },
 }));

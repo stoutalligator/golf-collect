@@ -45,6 +45,8 @@ export interface AppSnapshot {
 export interface PremiumStatus {
   active: boolean;
   until?: string;
+  /** When Premium last ended, for a player who had it: what they earned before then stays, as it was. */
+  ended?: string;
   /** 'preview' = the free checkout while payments aren't wired in; 'tester' / 'promo' = granted by hand. */
   source?: 'app_store' | 'promo' | 'tester' | 'preview';
 }

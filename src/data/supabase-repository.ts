@@ -225,6 +225,16 @@ function keepSame<T>(prev: T[] | undefined, next: T[], key: (x: T) => string): T
 }
 /** `prev` when it holds the same data as `next`. */
 const keepValue = <T,>(prev: T | undefined, next: T): T => (prev !== undefined && JSON.stringify(prev) === JSON.stringify(next) ? prev : next);
+type EntitlementRow = { premium: boolean; source: PremiumStatus['source']; expires_at: string | null; updated_at: string | null };
+
+/** Premium as it stands. Cancelling clears the end date, so for a lapsed player the time of that change is when it ended. */
+function premiumFrom(ent: EntitlementRow | null, marked: boolean): PremiumStatus {
+  if (!ent) return { active: marked };
+  const active = ent.premium && (!ent.expires_at || new Date(ent.expires_at) > new Date());
+  const ended = active ? undefined : (ent.premium ? ent.expires_at : ent.updated_at) ?? undefined;
+  return { active, until: ent.expires_at ?? undefined, ended, source: ent.source };
+}
+
 const INDEX_COLUMNS = 'id, name, city, state, county, region, access, lat, lng, par, hole_count';
 const safeQuery = (q: string) => q.replace(/[^\p{L}\p{N} _.'-]/gu, '').trim().slice(0, 40);
 
@@ -507,7 +517,7 @@ export class SupabaseRepository implements Repository {
       this.must(this.db.from('event_rounds').select('id, event_id, seq, name, course_id, tee_id, scheduled_on, tee_time, holes').order('scheduled_on'), 'event rounds'),
       this.must(this.db.from('event_matches').select('id, event_round_id, player_a, player_b'), 'event matches'),
       // Your Premium: the entitlement (with its end date) is the truth; profiles.is_premium is the public mark.
-      this.db.from('entitlements').select('premium, source, expires_at').eq('profile_id', me).maybeSingle(),
+      this.db.from('entitlements').select('premium, source, expires_at, updated_at').eq('profile_id', me).maybeSingle(),
       this.loadSideMatches(),
       this.loadCards(),
     ]);
@@ -545,10 +555,7 @@ export class SupabaseRepository implements Repository {
     const byId = new Map(profiles.map((p) => [p.id, toPlayer(p, me)]));
     const mine = byId.get(me);
     if (!mine) throw new Error('Your profile is missing. Try signing out and in again.');
-    const ent = entitlement.data as { premium: boolean; source: PremiumStatus['source']; expires_at: string | null } | null;
-    const premium: PremiumStatus = ent
-      ? { active: ent.premium && (!ent.expires_at || new Date(ent.expires_at) > new Date()), until: ent.expires_at ?? undefined, source: ent.source }
-      : { active: !!mine.premium };
+    const premium = premiumFrom(entitlement.data as EntitlementRow | null, !!mine.premium);
     mine.premium = premium.active || undefined;
 
     // Your home course, so the Courses tab can sort by distance from it if location isn't allowed. The nearest list
@@ -904,13 +911,10 @@ export class SupabaseRepository implements Repository {
     const me = this.userId;
     const [row, entitlement] = await Promise.all([
       this.must(this.db.from('profiles').select('*').eq('id', me).single(), 'profile'),
-      this.db.from('entitlements').select('premium, source, expires_at').eq('profile_id', me).maybeSingle(),
+      this.db.from('entitlements').select('premium, source, expires_at, updated_at').eq('profile_id', me).maybeSingle(),
     ]);
     const mine = toPlayer(row as ProfileRow, me);
-    const ent = entitlement.data as { premium: boolean; source: PremiumStatus['source']; expires_at: string | null } | null;
-    const premium: PremiumStatus = ent
-      ? { active: ent.premium && (!ent.expires_at || new Date(ent.expires_at) > new Date()), until: ent.expires_at ?? undefined, source: ent.source }
-      : { active: !!mine.premium };
+    const premium = premiumFrom(entitlement.data as EntitlementRow | null, !!mine.premium);
     mine.premium = premium.active || undefined;
     if (mine.homeCourseId) await this.courseSummaries([mine.homeCourseId]);
     this.patch({ me: mine, premiumStatus: premium, courseIndex: [...SupabaseRepository.known.values()].sort((a, b) => a.name.localeCompare(b.name)) });

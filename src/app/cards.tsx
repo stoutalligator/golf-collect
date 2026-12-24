@@ -162,5 +162,5 @@ const styles = themed(() => StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, rowGap: space.md },
   course: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.ink, textAlign: 'center' },
   state: { ...type.caption, fontSize: 11, color: colors.inkMuted, textAlign: 'center' },
-  open: { fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.gold, textAlign: 'center' },
+  open: { fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.goldText, textAlign: 'center' },
 }));

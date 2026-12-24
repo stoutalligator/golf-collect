@@ -3,13 +3,13 @@ import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-n
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Collectible } from '@/art/components';
+import { CourseUnavailable } from '@/components/course-unavailable';
 import { Icon } from '@/components/icons';
 import { PremiumTag } from '@/components/premium';
-import { Button, Card, Empty, IconButton, Loading, ProgressBar } from '@/components/ui';
+import { Button, Card, Empty, IconButton, Loading, ProgressBar, SheetScreen } from '@/components/ui';
 import { collectiblesForCourse, TIERS } from '@/data/config/game';
 import { tierRank } from '@/domain/collection';
 import { eclecticCard } from '@/domain/eclectic';
-import type { RoundSummary } from '@/domain/stats';
 import { formatDate } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
 import { useAppData, useCourse } from '@/state/app-data';
@@ -26,12 +26,13 @@ export default function CollectibleDetail() {
   const insets = useSafeAreaInsets();
   const data = useAppData();
   const { width } = useWindowDimensions();
-  const { course, loading } = useCourse(courseId);
+  const { course, loading, missing, retry } = useCourse(courseId);
   const col = course ? data.collections.get(course.id) : undefined;
   const state = col?.items.find((i) => i.def.id === item);
   const def = state?.def ?? (course ? collectiblesForCourse(course).find((d) => d.id === item) : undefined);
   if (loading) return <Loading />;
-  if (!course || !def) return <Empty title="Collectible not found" body="" />;
+  if (!course) return <CourseUnavailable missing={missing} onRetry={retry} />;
+  if (!def) return <SheetScreen title="Collectible" back><Empty title="Collectible not found" body="" /></SheetScreen>;
 
   const tier = col?.tier;
   const short = shortCourseName(course.name);
@@ -40,8 +41,7 @@ export default function CollectibleDetail() {
   const framed = def.kind === 'framed-scorecard';
   const premiumLocked = !!state?.locked;
   // Your eclectic card here (your own rounds only), for the Framed Scorecard.
-  const mine = data.roundsByDate.map((r) => data.summaries.get(r.id)).filter((s): s is RoundSummary => !!s);
-  const eclectic = framed && state?.earned ? eclecticCard(course, mine) : null;
+  const eclectic = framed && state?.earned ? eclecticCard(course, data.meData.framedRounds) : null;
   const frameSize = Math.min(width - space.lg * 2, 340);
   const signed = (n: number) => (n === 0 ? 'E' : n > 0 ? `+${n}` : `−${-n}`);
 
@@ -172,7 +172,7 @@ const styles = themed(() => StyleSheet.create({
   earnedText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.fairway },
   timesText: { ...type.caption, color: colors.inkMuted },
   locked: { padding: space.lg, gap: space.sm },
-  lockedTitle: { ...type.label, color: colors.gold, textAlign: 'center' },
+  lockedTitle: { ...type.label, color: colors.goldText, textAlign: 'center' },
   progressText: { ...type.caption, color: colors.inkMuted, textAlign: 'center' },
   section: { ...type.displayS, color: colors.ink, marginTop: space.sm },
   tierStatus: { ...type.caption, fontSize: 13, color: colors.inkMuted, marginTop: -space.sm },

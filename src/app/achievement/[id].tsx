@@ -128,7 +128,7 @@ const styles = themed(() => StyleSheet.create({
   earnedSub: { ...type.caption, color: colors.inkMuted },
   progress: { padding: space.lg, gap: space.sm },
   progressHead: { flexDirection: 'row', justifyContent: 'space-between' },
-  progressLabel: { ...type.label, fontSize: 10, color: colors.gold },
+  progressLabel: { ...type.label, fontSize: 10, color: colors.goldText },
   progressValue: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.ink, fontVariant: ['tabular-nums'] },
   section: { ...type.displayS, color: colors.ink, marginTop: space.sm },
   friendRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: 10, borderRadius: radius.sm },

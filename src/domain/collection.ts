@@ -149,7 +149,10 @@ export interface CourseCollection {
  * Collection state for one real course. Only completed `course` rounds count —
  * sim rounds never earn real-course collectibles.
  */
-export function courseCollection(course: Course, summaries: RoundSummary[], tiers: TierDef[], defs: CollectibleDef[], premium = true): CourseCollection {
+export function courseCollection(course: Course, summaries: RoundSummary[], tiers: TierDef[], defs: CollectibleDef[], premium = true,
+  /** For a player whose Premium ended: the rounds they had by then. Premium pieces earned in them stay. */
+  kept: RoundSummary[] = [],
+): CourseCollection {
   const rounds = summaries
     .filter((s) => s.kind === 'course' && s.courseId === course.id && s.isComplete)
     .sort(byDate);
@@ -158,7 +161,10 @@ export function courseCollection(course: Course, summaries: RoundSummary[], tier
     s.results.some((r) => r.hole.number === hole && test(r.toPar));
 
   const items = defs.map((def): ItemState => {
-    if (def.premium && !premium) return { def, earned: false, locked: true };
+    if (def.premium && !premium) {
+      const had = courseCollection(course, kept, tiers, [def]).items[0];
+      return had.earned ? had : { def, earned: false, locked: true };
+    }
     const rule = def.rule;
     // `each` is the per-round version of `test` (they differ only for tiers, which build up over rounds): every round
     // that meets it is another time earned, so a repeatable achievement can be earned many times over.

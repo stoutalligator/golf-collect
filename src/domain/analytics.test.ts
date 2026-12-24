@@ -136,11 +136,12 @@ describe('analytics', () => {
     expect(isStatsRange('y2025') && isStatsRange('last20') && !isStatsRange('last5')).toBe(true);
   });
 
-  it('free players get This year only; a saved Premium range falls back and returns on upgrade', () => {
-    expect(DEFAULT_STATS_RANGE).toBe('ytd');
-    expect(allowedStatsRange('ytd', false)).toBe('ytd');
-    expect(allowedStatsRange('last20', false)).toBe('ytd');
-    expect(allowedStatsRange('y2025', false)).toBe('ytd');
+  it('free players get All time only; a saved Premium range falls back and returns on upgrade', () => {
+    expect(DEFAULT_STATS_RANGE).toBe('all');
+    expect(allowedStatsRange('all', false)).toBe('all');
+    expect(allowedStatsRange('ytd', false)).toBe('all');
+    expect(allowedStatsRange('last20', false)).toBe('all');
+    expect(allowedStatsRange('y2025', false)).toBe('all');
     expect(allowedStatsRange('last20', true)).toBe('last20');
   });
 

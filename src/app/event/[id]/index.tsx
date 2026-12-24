@@ -24,6 +24,7 @@ export default function EventScreen() {
   const view = useEvent(id);
   const [picked, setTab] = useState<Tab | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  const [confirmLeave, setConfirmLeave] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
@@ -98,8 +99,27 @@ export default function EventScreen() {
           }}
         />
       ) : view.myMembership?.status === 'joined' ? (
-        <Button variant="secondary" label="Leave event" haptic="warning" onPress={async () => { await act('leave', () => data.leaveEvent(event.id)); if (router.canGoBack()) router.back(); else router.replace('/events'); }} />
+        <Button variant="secondary" label={busy === 'leave' ? 'Leaving…' : 'Leave event'} haptic="warning" onPress={() => setConfirmLeave(true)} />
       ) : null}
+      <ActionSheet
+        visible={confirmLeave}
+        title={`Leave ${event.name}?`}
+        body="You’ll drop out of its standings. To come back you’ll need the join code."
+        onClose={() => setConfirmLeave(false)}
+        actions={[{
+          label: 'Leave event',
+          icon: 'x',
+          destructive: true,
+          onPress: async () => {
+            let left = false;
+            await act('leave', async () => { await data.leaveEvent(event.id); left = true; });
+            setConfirmLeave(false);
+            if (!left) return;
+            if (router.canGoBack()) router.back();
+            else router.replace('/events');
+          },
+        }]}
+      />
     </SheetScreen>
   );
 }
@@ -370,7 +390,7 @@ const styles = themed(() => StyleSheet.create({
   tableRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingVertical: 10, paddingHorizontal: space.lg, minHeight: 48 },
   tableHead: { minHeight: 36, paddingVertical: 8 },
   headText: { fontFamily: fonts.bodySemibold, fontSize: 11, letterSpacing: 0.6, color: colors.inkMuted },
-  pos: { width: 26, fontFamily: fonts.displayBold, fontSize: 15, color: colors.gold },
+  pos: { width: 26, fontFamily: fonts.displayBold, fontSize: 15, color: colors.goldText },
   playerCell: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.sm },
   playerName: { flexShrink: 1, fontFamily: fonts.bodyMedium, fontSize: 15, color: colors.ink },
   col: { width: 52, textAlign: 'right', fontFamily: fonts.body, fontSize: 14, color: colors.inkMuted, fontVariant: ['tabular-nums'] },

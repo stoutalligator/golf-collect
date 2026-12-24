@@ -5,6 +5,7 @@ import { Collectible, PrepareCollectible } from '@/art/components';
 import { Badge, badgeProps } from '@/components/badge';
 import { CardPack } from '@/components/cards/card-pack';
 import { CourseCard } from '@/components/course-card';
+import { FramesTeaser, useFramesTeaser } from '@/components/frames-teaser';
 import { Icon } from '@/components/icons';
 import { Animated, CountUp, enterItem, Tap } from '@/components/motion';
 import { TrophyCase } from '@/components/showcase';
@@ -23,6 +24,10 @@ export default function Collection() {
   const owned = shelves.reduce((n, s) => n + s.earned.length, 0);
   const complete = [...data.collections.values()].filter((c) => c.complete).length;
   const badges = data.achievements;
+  const frames = useFramesTeaser();
+  // With courses to show, the locked frames get a shelf of their own in place of a padlocked tile.
+  const teaser = frames.courses.length > 0 && shelves.some((s) => s.premiumLocked);
+  const tiles = teaser ? shelves.filter((s) => !s.premiumLocked) : shelves;
   const badgesEarned = badges.filter((b) => b.earned).sort((a, b) => (b.earnedOn ?? '').localeCompare(a.earnedOn ?? ''));
 
   return (
@@ -51,11 +56,16 @@ export default function Collection() {
       )))}
 
       <View style={styles.grid}>
-        {shelves.map((s, i) => (
+        {tiles.map((s, i) => (
           <Animated.View key={s.kind} entering={enterItem(i + 1)} style={styles.tileWrap}>
             <Tile shelf={s} />
           </Animated.View>
         ))}
+        {teaser ? (
+          <Animated.View entering={enterItem(tiles.length + 1)} style={styles.tileWide}>
+            <FramesTeaser {...frames} />
+          </Animated.View>
+        ) : null}
         <Animated.View entering={enterItem(shelves.length + 1)} style={styles.tileWide}>
           <CardsTile />
         </Animated.View>
@@ -117,7 +127,7 @@ function CardsTile() {
       <View style={styles.tileText}>
         <Text style={styles.tileTitle}>Trading Cards</Text>
         <Text style={styles.tileCount}>{data.cards.length}</Text>
-        {sealed.length ? <Text style={[styles.tileSub, { color: colors.gold }]} numberOfLines={1}>{sealed.length} {sealed.length === 1 ? 'pack' : 'packs'} to open</Text>
+        {sealed.length ? <Text style={[styles.tileSub, { color: colors.goldText }]} numberOfLines={1}>{sealed.length} {sealed.length === 1 ? 'pack' : 'packs'} to open</Text>
           : featured ? <Text style={styles.tileSub} numberOfLines={1}>Latest: {cardSet(featured.setId)?.name}</Text> : <Text style={styles.tileSub} numberOfLines={1}>Earned by finishing a round</Text>}
       </View>
       <Icon name="chevron-right" size={18} color={colors.ink} strokeWidth={2} />

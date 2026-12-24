@@ -4,7 +4,7 @@
  */
 import { useMemo } from 'react';
 
-import { afterSeasonEnd } from '@/domain/competition';
+import { afterSeasonEnd, inviteExpired } from '@/domain/competition';
 import { roundOwner, type Round } from '@/domain/types';
 import { todayISO } from '@/lib/format';
 
@@ -28,9 +28,10 @@ export function useEventLists() {
   return useMemo(() => {
     const mine = data.eventMembers.filter((m) => m.playerId === data.me.id);
     const statusOf = (id: string) => mine.find((m) => m.eventId === id)?.status;
-    const invitations = data.events.filter((e) => statusOf(e.id) === 'invited');
     const active = data.events.filter((e) => statusOf(e.id) === 'joined' || e.organizerId === data.me.id);
     const today = todayISO();
+    const invitations = data.events.filter((e) => statusOf(e.id) === 'invited'
+      && !inviteExpired(e, data.eventRounds.filter((r) => r.eventId === e.id).map((r) => r.scheduledOn), today));
     const upcoming = data.eventRounds
       .filter((r) => {
         const event = active.find((e) => e.id === r.eventId);

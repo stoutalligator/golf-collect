@@ -70,7 +70,7 @@ export function useShelves(pd: PlayerData): Shelf[] {
         locked,
         featured: earned[0] ?? locked.find((e) => !e.state.locked),
         total: mine.filter((e) => !e.state.locked).length,
-        premiumLocked: mine.length > 0 && mine.every((e) => e.state.locked),
+        premiumLocked: kind === 'framed-scorecard' && !pd.player.premium && !earned.length,
       };
     });
   }, [courses, wishlist, pd]);
@@ -82,6 +82,7 @@ export function entryLine(e: ShelfEntry, kind: string, rounds: number): { text: 
     const tier = kind === 'ball-marker' && e.tier ? `${TIERS.find((x) => x.tier === e.tier)?.name ?? ''} · ` : '';
     return { text: `${tier}Unlocked ${e.state.earnedOn ? formatDate(e.state.earnedOn) : ''}`, locked: false };
   }
+  if (e.state.locked) return { text: e.played ? `Ready to frame · ${rounds} ${rounds === 1 ? 'round' : 'rounds'} here` : 'Premium · play here to frame it', locked: true };
   if (!e.played) return { text: e.def.howToEarn, locked: true };
   if (e.state.progress) return { text: `${e.state.progress.current} of ${e.state.progress.target} rounds`, locked: true };
   return { text: `Missed ${rounds} ${rounds === 1 ? 'time' : 'times'}`, locked: true };

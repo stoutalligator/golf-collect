@@ -124,6 +124,7 @@ export default function Welcome() {
         {error ? <Text style={styles.error}>{error}</Text> : null}
         <Button variant="secondary" label={me.username && home && hasFriends ? 'Done' : 'I’ll look around first'} onPress={() => close()} />
       </ScrollView>
+      <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: insets.top, backgroundColor: colors.cream }} />
     </KeyboardAvoidingView>
   );
 }

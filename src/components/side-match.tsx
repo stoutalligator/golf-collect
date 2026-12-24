@@ -173,7 +173,7 @@ const styles = themed(() => StyleSheet.create({
   vs: { ...type.caption, color: colors.inkMuted },
   note: { ...type.caption, color: colors.inkMuted },
   bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 2, paddingHorizontal: space.md },
-  barKicker: { fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.gold, letterSpacing: 0.3 },
+  barKicker: { fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.goldText, letterSpacing: 0.3 },
   barText: { flexShrink: 1, fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.fairway },
   card: { backgroundColor: colors.creamLight, borderRadius: radius.xl, padding: space.lg, gap: space.sm },
   cardKicker: { ...type.label, fontSize: 10, color: colors.inkMuted },

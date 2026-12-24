@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Button, Chips, Empty, SheetScreen } from '@/components/ui';
 import { showable, ShowcaseTile, useShowcaseCards } from '@/components/showcase';
@@ -17,6 +17,7 @@ const KINDS: { value: CollectibleItem; label: string }[] = [
   { value: 'bag-tag', label: 'Tags' },
   { value: 'patch', label: 'Patches' },
   { value: 'pin', label: 'Pins' },
+  { value: 'framed-scorecard', label: 'Frames' },
 ];
 
 /** Choose up to six collectibles, badges or trading cards to show off in your profile's Trophy Case. */
@@ -102,7 +103,12 @@ export default function ShowcasePicker() {
         value={tab}
         onChange={setTab}
       />
-      {tab === 'collectibles' ? <Chips<CollectibleItem> options={KINDS} value={kind} onChange={setKind} /> : null}
+      {tab === 'collectibles' ? (
+        // Scrolls sideways: six kinds don't fit across a phone.
+        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+          <Chips<CollectibleItem> fit options={KINDS.filter((k) => k.value !== 'framed-scorecard' || data.premium || collectibles.some((c) => c.kind === k.value))} value={kind} onChange={setKind} />
+        </ScrollView>
+      ) : null}
 
       {candidates.length ? (
         <View style={styles.grid}>
