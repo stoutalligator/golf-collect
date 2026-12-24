@@ -15,6 +15,10 @@ const swap = (from, to) => {
   if (!types.includes(from)) throw new Error(`the lab changed; not found: ${from}`);
   types = types.replace(from, () => to);
 };
+// A piece earned on a named hole draws that hole, not the one the lab picks.
+swap('n=par5(x),win=', 'n=x.hole||par5(x),win=');
+swap('const I1=x=>{const [g,r,e,f,s]=ids(5),p=pal(x),n=hardest(x),', 'const I1=x=>{const [g,r,e,f,s]=ids(5),p=pal(x),n=x.hole||hardest(x),');
+swap('const I2=x=>{const [g,r,e,f,w]=ids(5),p=pal(x),n=hardest(x),', 'const I2=x=>{const [g,r,e,f,w]=ids(5),p=pal(x),n=x.hole||hardest(x),');
 swap('const scores=x=>holes(x).map((h,i)=>h.par+[0,1,0,-1,1,0,2,0,1][(hash(x)+i*5)%9]);', 'const scores=x=>holes(x).map((h,i)=>x.scores?x.scores[i]??null:null);');
 swap('(S[i]<h.par?', '(S[i]!=null&&S[i]<h.par?');
 swap("y+25.400,11.5,c.ink,S[i],'','Caveat')", "y+25.400,11.5,c.ink,S[i]??'','','Caveat')");
@@ -58,8 +62,8 @@ const BAD=/NaN|undefined|Infinity|\\[object/;
  * One collectible as SVG text. With no map, or one too thin to draw from, the course gets its card and name art.
  * course: {name, city, state, architect?, year?, holes:[{par, handicap}]}
  */
-export function draw(kind,id,course,{map,rim='base',locked=false,scores,best}={}){
- const x={id,course,scores,best};x.slot=hash(x);
+export function draw(kind,id,course,{map,rim='base',locked=false,scores,best,hole}={}){
+ const x={id,course,scores,best,hole};x.slot=hash(x);
  const paint=m=>{tier=rim;blank=locked;return faces(centred(DRAWS[look(id,kind)]({...x,map:m})))};
  if(map){try{const m=clean(map);if(m.holes.length){const svg=paint(m);if(!BAD.test(svg))return svg}}catch(e){}}
  return paint(undefined);

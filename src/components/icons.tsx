@@ -7,11 +7,13 @@ export type IconName =
   | 'home' | 'flag' | 'pin' | 'layers' | 'bell' | 'plus' | 'chart'
   | 'bookmark' | 'bookmark-filled' | 'chevron-right' | 'chevron-left' | 'search' | 'user' | 'trophy'
   | 'check' | 'book' | 'minus' | 'x' | 'settings' | 'users' | 'message' | 'grid' | 'trend' | 'lock' | 'calendar' | 'share'
-  | 'more' | 'trash' | 'crosshair' | 'map' | 'pencil';
+  | 'more' | 'trash' | 'crosshair' | 'map' | 'pencil' | 'star' | 'star-filled';
 
 const paths: Record<IconName, string[]> = {
   map: ['M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13l-5.5 2-6-2Z', 'M9 4.5v13', 'M15 6.5v13'],
   pencil: ['M5 19h4L19 9l-4-4L5 15v4Z', 'm13 7 4 4'],
+  star: ['m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8L12 4Z'],
+  'star-filled': ['m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8L12 4Z'],
   home: ['M4 11.5 12 5l8 6.5', 'M6 10v9h4.5v-5h3v5H18v-9'],
   more: ['M5 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0', 'M10.8 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0', 'M16.6 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0'],
   trash: ['M5 7h14', 'M10 4h4', 'M7 7l1 12.5h8L17 7', 'M10.5 10.5v6', 'M13.5 10.5v6'],
@@ -60,7 +62,7 @@ export function Icon({ name, size = 22, color = colors.fairway, strokeWidth = 1.
 }) {
   const c = circles[name];
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round">
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill={name === 'star-filled' ? color : 'none'} stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round">
       {paths[name].map((d) => <Path key={d} d={d} />)}
       {c && <Circle cx={c.cx} cy={c.cy} r={c.r} />}
     </Svg>

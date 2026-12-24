@@ -8,6 +8,7 @@
  *
  * Pure TypeScript, no React. Handicaps use the World Handicap System course-handicap formula.
  */
+import type { SideMatch } from './sideMatch';
 import { ratingFor } from './layout';
 import type { Hole, ISODate, Tee } from './types';
 
@@ -40,6 +41,10 @@ export interface EventFormat {
   spots?: number;
   /** Scheduled round: the organizer's note to the group ("Carts on me, meet at the range"). */
   note?: string;
+  /** Scheduled round: the hole you tee off on, when it isn't the first of the holes being played. */
+  startHole?: number;
+  /** Scheduled round: the 2v2 side match to start once the foursome tees off. */
+  side?: Pick<SideMatch, 'format' | 'basis' | 'teams'>;
   /** Scheduled round: played as a team scramble (rounds logged for it are scrambles; they don't count for stats). */
   team?: 'scramble';
   /**

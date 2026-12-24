@@ -437,16 +437,18 @@ export interface MissZone {
   count: number;
   /** "left of the fairway", "on the green": completes "12 of 46 drives finished …". */
   where: string;
+  /** Shots this zone's share is out of, when not all of them count; 0 shows a dash. */
+  of?: number;
 }
 
 /** Magnitude as one hue, light to dark by share; zones with no shots stay as a faint outline. */
 const zoneFill = (share: number) => 0.1 + 0.6 * Math.min(1, share);
 
 /** A tappable percentage label (text tokens on a cream pill, so it reads on any shade of the zone). */
-function ZonePill({ zone, share, x, y, on, top, onPress, inline }: { zone: MissZone; share: number; x: number; y: number; on: boolean; top?: boolean; onPress: () => void; inline?: boolean }) {
+function ZonePill({ zone, share, x, y, on, top, onPress, inline }: { zone: MissZone; share: number | null; x: number; y: number; on: boolean; top?: boolean; onPress: () => void; inline?: boolean }) {
   const w = inline ? 100 : 64;
   const h = inline ? 24 : 38;
-  const pctText = `${Math.round(share * 100)}%`;
+  const pctText = share === null ? '—' : `${Math.round(share * 100)}%`;
   return (
     <Tap
       onPress={onPress}
@@ -454,7 +456,7 @@ function ZonePill({ zone, share, x, y, on, top, onPress, inline }: { zone: MissZ
       scaleTo={0.94}
       hitSlop={6}
       accessibilityRole="button"
-      accessibilityLabel={`${zone.label}, ${pctText}, ${zone.count} shots`}
+      accessibilityLabel={share === null ? `${zone.label}, not recorded` : `${zone.label}, ${pctText}, ${zone.count} shots`}
       accessibilityState={{ selected: on }}
       style={[styles.pill, top && styles.pillTop, on && styles.pillOn, { left: x - w / 2, top: y - h / 2, width: w, height: h }]}
     >
@@ -477,7 +479,7 @@ function MissReadout({ zones, total, noun, selected, summary }: { zones: MissZon
   const z = zones.find((x) => x.key === selected);
   return (
     <Text style={styles.readout}>
-      {z ? `${z.count} of ${total} ${noun} finished ${z.where} (${Math.round((z.count / Math.max(1, total)) * 100)}%).` : summary}
+      {z && z.of !== 0 ? `${z.count} of ${z.of ?? total} ${noun} finished ${z.where} (${Math.round((z.count / Math.max(1, z.of ?? total)) * 100)}%).` : summary}
     </Text>
   );
 }
@@ -505,7 +507,7 @@ function PaintedMap({ art, spots, zones, total, noun, summary, label }: { art: I
   const [width, onLayout] = useWidth();
   const [selected, setSelected] = useState<string | null>(null);
   const height = width / PAINTING_RATIO;
-  const share = (z: MissZone) => (total ? z.count / total : 0);
+  const share = (z: MissZone) => (z.of === 0 ? null : total ? z.count / (z.of ?? total) : 0);
   const misses = zones.filter((z) => z.key !== 'hit' && z.count > 0).sort((a, b) => b.count - a.count);
   const top = misses.length && (misses.length === 1 || misses[0].count > misses[1].count) ? misses[0].key : null;
   return (
@@ -622,22 +624,28 @@ function sector(cx: number, cy: number, r0: number, r1: number, a0: number, a1: 
  * around it. Shaded by share of approaches, labelled with percentages; tap a zone for the count. Misses with no
  * direction recorded are noted below rather than drawn.
  */
-export function GreenMap({ entered, hit, left, right, short, long, summary }: { entered: number; hit: number; left: number; right: number; short: number; long: number; summary: string }) {
+export function GreenMap({ entered, recorded, hit, left, right, short, long, summary }: { entered: number; recorded: number; hit: number; left: number; right: number; short: number; long: number; summary: string }) {
   const [width, onLayout] = useWidth();
   const [selected, setSelected] = useState<string | null>(null);
   const zones: MissZone[] = [
     { key: 'hit', label: 'GIR', count: hit, where: 'on the green in regulation' },
-    { key: 'long', label: 'Long', count: long, where: 'long' },
-    { key: 'right', label: 'Right', count: right, where: 'right of the green' },
-    { key: 'short', label: 'Short', count: short, where: 'short' },
-    { key: 'left', label: 'Left', count: left, where: 'left of the green' },
+    { key: 'long', label: 'Long', count: long, where: 'long', of: recorded },
+    { key: 'right', label: 'Right', count: right, where: 'right of the green', of: recorded },
+    { key: 'short', label: 'Short', count: short, where: 'short', of: recorded },
+    { key: 'left', label: 'Left', count: left, where: 'left of the green', of: recorded },
   ];
-  const share = (k: string) => (entered ? zones.find((z) => z.key === k)!.count / entered : 0);
+  const share = (k: string) => {
+    const z = zones.find((x) => x.key === k)!;
+    const of = z.of ?? entered;
+    return of ? z.count / of : 0;
+  };
   const pctOf = (k: string) => Math.round(share(k) * 100);
   const undirected = Math.max(0, entered - hit - left - right - short - long);
   const pick = (k: string) => setSelected((s) => (s === k ? null : k));
   const note = undirected ? `${summary} ${undirected} missed ${undirected === 1 ? 'green has' : 'greens have'} no direction recorded.` : summary;
-  const label = `Approaches: green in regulation ${pctOf('hit')}%, long ${pctOf('long')}%, short ${pctOf('short')}%, left ${pctOf('left')}%, right ${pctOf('right')}%.`;
+  const label = recorded
+    ? `Approaches: green in regulation ${pctOf('hit')}%, long ${pctOf('long')}%, short ${pctOf('short')}%, left ${pctOf('left')}%, right ${pctOf('right')}%.`
+    : `Approaches: green in regulation ${pctOf('hit')}%. Miss directions not recorded.`;
   const art = getArt('stats/green');
   if (art) return <PaintedMap art={art} spots={GREEN_SPOTS} zones={zones} total={entered} noun="approaches" summary={note} label={label} />;
   // Without the painting: the same zones, drawn.
@@ -684,7 +692,7 @@ export function GreenMap({ entered, hit, left, right, short, long, summary }: { 
               <Path d={`M${cx + 16} ${cy - 34} L${cx + 25} ${cy - 31} L${cx + 16} ${cy - 28} Z`} fill={colors.pennant} />
             </Svg>
             {zones.map((z) => (
-              <ZonePill key={z.key} zone={z} share={share(z.key)} x={at[z.key][0]} y={at[z.key][1]} on={selected === z.key} onPress={() => pick(z.key)} />
+              <ZonePill key={z.key} zone={z} share={z.of === 0 ? null : share(z.key)} x={at[z.key][0]} y={at[z.key][1]} on={selected === z.key} onPress={() => pick(z.key)} />
             ))}
           </>
         ) : null}

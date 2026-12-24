@@ -24,7 +24,7 @@ export interface EarnedTier {
 const TIER_ORDER: Tier[] = ['bronze', 'silver', 'gold', 'diamond'];
 export const tierRank = (t: Tier) => TIER_ORDER.indexOf(t);
 
-function meetsTier(rule: TierRule, s: RoundSummary): boolean {
+export function meetsTier(rule: TierRule, s: RoundSummary): boolean {
   if (!s.isFull18) return false;
   return rule.type === 'scoreBelow' ? s.strokes < rule.score : s.toPar <= rule.value;
 }
@@ -120,6 +120,10 @@ export function collectiblesFor(course: CourseLike, config: CollectiblesConfig):
   if (custom.add) set = [...set, ...custom.add.filter((a) => !set.some((d) => d.id === a.id))];
   return set;
 }
+
+/** The hole a piece is about, when its rule names one: its drawing shows that hole. */
+export const ruleHole = (def: Pick<CollectibleDef, 'rule'> | undefined): number | undefined =>
+  def && (def.rule.type === 'birdieOnHole' || def.rule.type === 'parOrBetterOnHole') ? def.rule.hole : undefined;
 
 export interface ItemState {
   def: CollectibleDef;

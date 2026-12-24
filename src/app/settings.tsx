@@ -53,7 +53,7 @@ export default function Settings() {
           options={[{ value: 'system', label: 'System' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]}
         />
         <Text style={styles.note}>System follows your iPhone’s Light/Dark setting.</Text>
-        <Text style={[styles.label, { marginTop: space.sm }]}>Colour</Text>
+        <Text style={[styles.label, { marginTop: space.sm }]}>Color</Text>
         <View style={styles.swatches}>
           {ACCENTS.map((a) => {
             const on = a.id === appearance.accent;
@@ -78,7 +78,7 @@ export default function Settings() {
       </Card>
 
       <Group>
-        <ListRow icon="book" label="Course data & credits" sub="OpenStreetMap · OpenGolfAPI · licence" onPress={() => router.push('/data-sources')} />
+        <ListRow icon="book" label="Course data & credits" sub="OpenStreetMap · OpenGolfAPI · license" onPress={() => router.push('/data-sources')} />
         <ListRow icon="lock" label="Privacy policy" onPress={() => router.push('/privacy')} />
         <ListRow icon="book" label="Terms of service" onPress={() => router.push('/terms')} />
       </Group>
@@ -138,7 +138,7 @@ export default function Settings() {
       <ActionSheet
         visible={confirmDelete}
         title="Delete your account?"
-        body="This permanently deletes your account, profile and photo, all your rounds and stats, your collection and badges, your friends, comments and reactions, and any leagues or events you organise (for all their members). Friends’ rounds you were tagged on keep their scores without your name linked. This can’t be undone."
+        body="This permanently deletes your account, profile and photo, all your rounds and stats, your collection and badges, your friends, comments and reactions, and any leagues or events you organize (for all their members). Friends’ rounds you were tagged on keep their scores without your name linked. This can’t be undone."
         onClose={() => setConfirmDelete(false)}
         actions={[{
           label: 'Delete my account',

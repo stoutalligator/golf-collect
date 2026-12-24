@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { ruleHole } from '@/domain/collection';
 import { Collectible } from '@/art/components';
 import { Icon } from '@/components/icons';
 import { Animated, enterItem, Tap } from '@/components/motion';
@@ -86,7 +87,7 @@ function Row({ entry, kind }: { entry: ShelfEntry; kind: CollectibleItem }) {
   return (
     <Tap onPress={() => router.push(`/collectible/${course.id}/${def.id}`)} scaleTo={0.98} accessibilityRole="button" accessibilityLabel={`${short} ${def.name}, ${line.text}`} style={styles.row}>
       <View>
-        <Collectible courseId={course.id} kind={kind} tier={tier} size={64} dim={locked} />
+        <Collectible courseId={course.id} kind={kind} tier={tier} size={64} dim={locked} hole={ruleHole(def)} />
         {locked ? <View style={styles.lock}><LockMark /></View> : null}
       </View>
       <View style={styles.rowText}>

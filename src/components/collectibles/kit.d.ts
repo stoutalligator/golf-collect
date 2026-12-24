@@ -20,4 +20,6 @@ export function draw(kind: CollectibleItem, courseId: string, course: DrawCourse
   /** Framed Scorecard: best score per hole (null = not played), and the line under the card. */
   scores?: (number | null)[];
   best?: string;
+  /** Patch and pin: the hole the piece was earned on, when its rule names one. */
+  hole?: number;
 }): string;

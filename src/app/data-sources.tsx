@@ -37,9 +37,9 @@ export default function DataSources() {
       </View>
 
       <Group>
-        <ListRow icon="pin" label="OpenStreetMap" sub="Copyright and licence" onPress={open(LINKS.osm)} />
+        <ListRow icon="pin" label="OpenStreetMap" sub="Copyright and license" onPress={open(LINKS.osm)} />
         <ListRow icon="flag" label="OpenGolfAPI" sub="Sources and attribution" onPress={open(LINKS.opengolfapi)} />
-        <ListRow icon="book" label="Open Database License 1.0" sub="The licence the course data is under" onPress={open(LINKS.odbl)} />
+        <ListRow icon="book" label="Open Database License 1.0" sub="The license the course data is under" onPress={open(LINKS.odbl)} />
       </Group>
 
       <View style={styles.block}>

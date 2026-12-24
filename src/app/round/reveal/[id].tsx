@@ -14,7 +14,7 @@ import { CARD_SETS } from '@/data/config/cards';
 import { cardSetsFor, type CourseCard } from '@/domain/cards';
 import { Avatar } from '@/components/social';
 import { TIERS } from '@/data/config/game';
-import { tierRank } from '@/domain/collection';
+import { tierRank, ruleHole } from '@/domain/collection';
 import { eclecticCard, eclecticChanges } from '@/domain/eclectic';
 import { formatToPar } from '@/domain/stats';
 import type { Round } from '@/domain/types';
@@ -36,7 +36,7 @@ const atCourse = (howToEarn: string, course: string) =>
 type Step =
   | { kind: 'score' }
   | { kind: 'tier'; tier: (typeof TIERS)[number] }
-  | { kind: 'item'; id: string; itemKind: string; name: string; howToEarn: string }
+  | { kind: 'item'; id: string; itemKind: string; name: string; howToEarn: string; hole?: number }
   | { kind: 'pack'; card: CourseCard }
   | { kind: 'badge'; state: AchievementState; line?: string }
   | { kind: 'collectibles'; rewards: Unlock[] }
@@ -68,7 +68,7 @@ export default function Reveal() {
     const tier = earned.tier ? TIERS.find((t) => t.tier === earned.tier!.tier) : undefined;
     const unlocks: Unlock[] = [
       ...(tier ? [{ kind: 'tier' as const, tier }] : []),
-      ...earned.items.map((i) => ({ kind: 'item' as const, id: i.def.id, itemKind: i.def.kind, name: i.def.name, howToEarn: i.def.howToEarn })),
+      ...earned.items.map((i) => ({ kind: 'item' as const, id: i.def.id, itemKind: i.def.kind, name: i.def.name, howToEarn: i.def.howToEarn, hole: ruleHole(i.def) })),
     ];
     // One of something gets the full moment; more are laid out together, to tap through at your own pace.
     return [
@@ -143,7 +143,7 @@ export default function Reveal() {
   const art = (u: Unlock, size: number) => (course
     ? u.kind === 'tier'
       ? <Collectible courseId={course.id} kind="ball-marker" tier={u.tier.tier} size={size} />
-      : <Collectible courseId={course.id} kind={u.itemKind as never} size={size} card={u.itemKind === 'framed-scorecard' ? card : undefined} />
+      : <Collectible courseId={course.id} kind={u.itemKind as never} size={size} card={u.itemKind === 'framed-scorecard' ? card : undefined} hole={u.hole} />
     : null);
   const unlockKey = (u: Unlock) => (u.kind === 'tier' ? 'tier' : u.id);
   // Short enough to sit under the art; the course is named above the grid.

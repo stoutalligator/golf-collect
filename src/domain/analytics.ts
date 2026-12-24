@@ -169,7 +169,7 @@ export interface Analytics {
   parTypes: ParTypeStat[];
   driving: { entered: number; hit: number; left: number; right: number; short: number; long: number; pct: number | null };
   /** GIR (from the green result, an override or putts), plus where greens were missed when that was entered. */
-  approach: { entered: number; hit: number; pct: number | null; misses: { entered: number; left: number; right: number; short: number; long: number } };
+  approach: { entered: number; hit: number; pct: number | null; misses: { entered: number; recorded: number; left: number; right: number; short: number; long: number } };
   putting: {
     entered: number;
     perRound: number | null;
@@ -244,7 +244,7 @@ export function analytics(summaries: RoundSummary[]): Analytics {
     driving: { entered: tee.length, hit: fw('hit'), left: fw('left'), right: fw('right'), short: fw('short'), long: fw('long'), pct: ratio(fw('hit'), tee.length) },
     approach: {
       entered: girHoles.length, hit: girHoles.filter((h) => h.gir).length, pct: ratio(girHoles.filter((h) => h.gir).length, girHoles.length),
-      misses: { entered: greenMisses.length, left: gm('left'), right: gm('right'), short: gm('short'), long: gm('long') },
+      misses: { entered: greenMisses.length, recorded: holes.filter((h) => h.score.green !== undefined).length, left: gm('left'), right: gm('right'), short: gm('short'), long: gm('long') },
     },
     putting: {
       entered: putts.length,

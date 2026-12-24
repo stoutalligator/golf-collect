@@ -95,7 +95,7 @@ export default function Courses() {
       {list.length === 0 && (searching || (origin && nearbyDoneFor !== originKey)) ? (
         <CourseRowsSkeleton rows={6} label={searching ? 'Searching' : 'Finding courses near you'} />
       ) : list.length === 0 ? (
-        <Empty title="Nothing here yet" body={filter === 'wishlist' ? 'Bookmark a course to add it to your wishlist.' : 'No courses match your search.'} />
+        <Empty title="Nothing here yet" body={filter === 'wishlist' ? 'Bookmark a course to add it to your wishlist.' : filter === 'played' && !query.trim() ? 'You haven’t played any courses yet.' : 'No courses match your search.'} />
       ) : (
         <Animated.View entering={enterItem(0)}>
           <Group inset={space.md}>

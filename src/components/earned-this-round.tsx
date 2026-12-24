@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { ruleHole } from '@/domain/collection';
 import { Collectible } from '@/art/components';
 import { Badge, badgeProps } from '@/components/badge';
 import { Animated, popIn, Tap } from '@/components/motion';
@@ -44,7 +45,7 @@ export function EarnedThisRound({ round, celebrate = false }: { round: Round; ce
         {course && items.map((i) => (
           <Animated.View key={i.def.id} entering={enter()} style={styles.cell}>
             <Tap scaleTo={0.92} onPress={() => router.push(`/collectible/${course.id}/${i.def.id}`)} style={styles.tap}>
-              <Collectible courseId={course.id} kind={i.def.kind} tier={null} size={76} />
+              <Collectible courseId={course.id} kind={i.def.kind} tier={null} size={76} hole={ruleHole(i.def)} />
               <Text style={styles.name} numberOfLines={1}>{i.def.name}</Text>
               <Text style={styles.sub} numberOfLines={2}>{i.def.howToEarn}</Text>
             </Tap>

@@ -17,6 +17,12 @@ export function playLayout<T extends { holes: Hole[] }>(layout: T): T {
   return { ...layout, holes: [...front, ...back] };
 }
 
+/** The same holes in playing order from `start` (a shotgun or back-nine tee-off); unchanged if it isn't one of them. */
+export function startingAt(numbers: number[], start?: number): number[] {
+  const i = start === undefined ? -1 : numbers.indexOf(start);
+  return i > 0 ? [...numbers.slice(i), ...numbers.slice(0, i)] : numbers;
+}
+
 /** The real hole (1–9) for a virtual hole number on a 9-hole course played twice. */
 export const realHoleNumber = (layout: { holes: Hole[] }, n: number) => (isNineHole(layout) && n > 9 ? n - 9 : n);
 

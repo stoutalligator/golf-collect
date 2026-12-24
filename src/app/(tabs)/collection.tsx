@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { ruleHole } from '@/domain/collection';
 import { Collectible, PrepareCollectible } from '@/art/components';
 import { Badge, badgeProps } from '@/components/badge';
 import { CardPack } from '@/components/cards/card-pack';
@@ -52,7 +53,7 @@ export default function Collection() {
 
       {/* Each shelf's first screenful, drawn while you're here so it opens filled in. */}
       {shelves.flatMap((s) => [...s.earned, ...s.locked].slice(0, FIRST_ROWS).map((e) => (
-        <PrepareCollectible key={`${s.kind}-${e.course.id}-${e.def.id}`} courseId={e.course.id} kind={s.kind} tier={e.tier} dim={!e.state.earned} />
+        <PrepareCollectible key={`${s.kind}-${e.course.id}-${e.def.id}`} courseId={e.course.id} kind={s.kind} tier={e.tier} dim={!e.state.earned} hole={ruleHole(e.def)} />
       )))}
 
       <View style={styles.grid}>
@@ -94,6 +95,7 @@ function Tile({ shelf }: { shelf: Shelf }) {
            
             size={120}
             dim={!f.state.earned}
+            hole={ruleHole(f.def)}
           />
         ) : null}
         {!f ? <LockMark size={44} /> : null}

@@ -16,7 +16,7 @@ import { uuid } from '@/lib/ids';
 import { useLocation } from '@/lib/location';
 import { useAppData, useCourse } from '@/state/app-data';
 import { linkableEventRounds, liveEventGroup, myEventRound } from '@/state/events';
-import { isNineHole, playLayout } from '@/domain/layout';
+import { isNineHole, playLayout, startingAt } from '@/domain/layout';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
 import { Tap } from '@/components/motion';
 import { PremiumTag, usePremiumGate } from '@/components/premium';
@@ -62,6 +62,8 @@ export default function NewRound() {
   const [withIds, setWithIds] = useState<string[]>([]);
   // Optional 2v2 best-ball side match (four-ball only): null = off.
   const [side, setSide] = useState<SideMatchDraft | null>(null);
+  // Who the side match's pairing was made for.
+  const [sideFor, setSideFor] = useState('');
   // With friends along: keep everyone's card on this phone (each player gets their own round) or just yours.
   const [scoring, setScoring] = useState<'group' | 'me'>('group');
   // Apply the event round once (format, partners), including when its data arrives after the first render.
@@ -80,7 +82,15 @@ export default function NewRound() {
     if (ev?.format.team === 'scramble') setFormat('scramble');
     // A round with friends (or a scramble): the others who are in come along as your playing partners.
     if (ev && (ev.kind === 'outing' || ev.format.team === 'scramble')) {
-      setWithIds(data.eventMembers.filter((m) => m.eventId === ev.id && m.status === 'joined' && m.playerId !== data.me.id).map((m) => m.playerId));
+      const others = data.eventMembers.filter((m) => m.eventId === ev.id && m.status === 'joined' && m.playerId !== data.me.id).map((m) => m.playerId);
+      setWithIds(others);
+      // The side match planned with the round, once all four are in. Starting one needs Premium.
+      const planned = ev.format.side;
+      const four = [data.me.id, ...others];
+      if (planned && data.premium && others.length === 3 && planned.teams.flat().every((id) => four.includes(id))) {
+        setSide(planned);
+        setSideFor([...others].sort().join(','));
+      }
       if (params.start) setScoring('me');
     }
   }
@@ -165,7 +175,6 @@ export default function NewRound() {
   const sidePlayers = fourBall ? [data.me, ...withIds.map((id) => data.playerById(id)).filter((p): p is NonNullable<typeof p> => !!p)] : null;
   // Changing who's playing resets the pairing.
   const sideKey = fourBall ? [...withIds].sort().join(',') : '';
-  const [sideFor, setSideFor] = useState(sideKey);
   if (sideFor !== sideKey) {
     setSideFor(sideKey);
     if (side) setSide(fourBall ? defaultDraft(sideIds) : null);
@@ -179,7 +188,8 @@ export default function NewRound() {
 
   const start = async () => {
     if (when === 'later') {
-      router.replace(courseId && kind === 'course' ? `/schedule?courseId=${courseId}` : '/schedule');
+      const q = [courseId ? `courseId=${courseId}` : '', kind === 'sim' ? 'sim=1' : ''].filter(Boolean).join('&');
+      router.replace(q ? `/schedule?${q}` : '/schedule');
       return;
     }
     if (!layout || starting) return;
@@ -189,7 +199,8 @@ export default function NewRound() {
     }
     const all = playLayout(layout).holes.map((h) => h.number); // 9-hole courses: 18 = twice around
     const effective = isNineHole(layout) && holes === 'back' ? 'front' : holes;
-    const holeNumbers = effective === '18' ? all : effective === 'front' ? all.slice(0, 9) : all.slice(9, 18);
+    // Tee off where the group did (joining), or on the scheduled starting hole.
+    const holeNumbers = startingAt(effective === '18' ? all : effective === 'front' ? all.slice(0, 9) : all.slice(9, 18), joinRound?.holeNumbers[0] ?? fromEventLink?.format.startHole);
     const now = new Date().toISOString();
     const group = !joinRound && !scramble && scoring === 'group' && withIds.length > 0;
     // Any round with friends forms a group, so friends on their own phones can join and everyone sees live scores.
@@ -260,7 +271,7 @@ export default function NewRound() {
       await data.queueRounds(group ? [...scoredFor.map(roundFor), mine] : [mine]);
       // Side match on the new group (needs the rounds on the server first; with no signal it can be added later).
       let sideFailed = false;
-      if (side && fourBall && groupId) {
+      if (side && fourBall && groupId && !(liveGroup && data.sideMatchFor(liveGroup))) {
         try {
           await data.setSideMatch({ groupKey: groupId, ...side });
         } catch {
@@ -316,7 +327,7 @@ export default function NewRound() {
         <>
         <Chips
           value={kind}
-          onChange={(k) => { setKind(k); if (!course) { setCourseId(undefined); setTeeId(undefined); } if (k === 'sim' && when === 'later') setWhen('now'); }}
+          onChange={(k) => { setKind(k); if (!course) { setCourseId(undefined); setTeeId(undefined); } }}
           options={[{ value: 'course', label: 'On the course' }, { value: 'sim', label: 'Simulator' }]}
         />
         {kind === 'sim' ? <Text style={styles.note}>Sim rounds count toward sim stats and sim badges only, never your handicap, course visits or collectibles.</Text> : null}
@@ -330,7 +341,7 @@ export default function NewRound() {
           options={[
             { value: 'now' as When, label: 'Play now' },
             { value: 'earlier' as When, label: 'Already played' },
-            ...(kind === 'course' ? [{ value: 'later' as When, label: 'Schedule' }] : []),
+            { value: 'later' as When, label: 'Schedule' },
           ]}
         />}
         {when === 'earlier' && !joinRound ? (

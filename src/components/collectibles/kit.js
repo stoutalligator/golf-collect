@@ -287,7 +287,7 @@ const cord=(path,c)=>`<path d="${path}" fill="none" stroke="${mix(c,'#000000',.5
 const sewn=(path,c,hi,w=1.7)=>`<path d="${path}" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="${w}" stroke-dasharray="4 1.800" transform="translate(.3 .8)"/><path d="${path}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="4 1.800"/>`;
 const twill=(p)=>`<path d="${TWILL}" stroke="#000" stroke-opacity=".17" stroke-width=".9"/><path d="${TWILL}" stroke="#fff" stroke-opacity=".12" stroke-width=".6" transform="translate(1.100 0)"/>`;
 const satin=o=>`<path d="${SATIN}" stroke="#fff" stroke-opacity="${o}" stroke-width=".6"/><path d="${SATIN}" stroke="#000" stroke-opacity="${o*.7}" stroke-width=".5" transform="translate(.9 0)"/>`;
-const H1=x=>{const [s,w]=ids(2),p=pal(x),n=par5(x),win='M20 42H100V76Q97 104 60 121Q23 104 20 76Z';
+const H1=x=>{const [s,w]=ids(2),p=pal(x),n=x.hole||par5(x),win='M20 42H100V76Q97 104 60 121Q23 104 20 76Z';
  const art=M(x)?hole2(x,holeNo(x,n),{cx:60,cy:71,w:70,h:52,tilt:.98,sew:1}):star(x,60,71,36,starInk(p),n);
  return SVG('0 0 120 140',clip(s,`<path d="${shield}"/>`)+clip(w,`<path d="${win}"/>`),
  `<path d="${shield}" fill="${p.deep}"/><g clip-path="url(#${s})"><path d="M0 0h120v41H0z" fill="${p.deep}"/><path d="M0 41h120v100H0z" fill="${p.c}"/>${`<g clip-path="url(#${w})">${field(p,.4)}</g>`}${twill()}<path d="M0 41h120" stroke="${p.acc}" stroke-width="2.600"/><path d="M0 41h120" stroke="#000" stroke-opacity=".3" stroke-width="2.600" stroke-dasharray=".6 1.200"/><g clip-path="url(#${w})">${art}${satin(.16)}</g></g>`
@@ -302,7 +302,7 @@ const H2=x=>{const [s,t,b]=ids(3),p=pal(x),n=short(x).toUpperCase().replace(/&AM
 
 /* ── pin: enamel ── */
 const flagP='M31 17Q52 8 73 18T114 17V84Q93 93 73 84T31 85Z';
-const I1=x=>{const [g,r,e,f,s]=ids(5),p=pal(x),n=hardest(x),[a,k,c]=mt('gold'),D=mix(p.c,p.pale,.34);
+const I1=x=>{const [g,r,e,f,s]=ids(5),p=pal(x),n=x.hole||hardest(x),[a,k,c]=mt('gold'),D=mix(p.c,p.pale,.34);
  const P=M(x)&&proj(x.map),h=M(x)&&holeNo(x,n),gr=h&&h.green&&h.green.map(P);let back;
  if(gr){const z=box(gr,73,44,64,58),q=d(thin(gr.map(z),1),1);back=[22,12,0].map((w,i)=>`<path d="${q}" fill="${mix(p.c,p.pale,[.12,.24,.42][i])}" stroke="${mix(p.c,p.pale,[.12,.24,.42][i])}" stroke-width="${w}" stroke-linejoin="round"/>`).join('')}
  else back=star(x,73,46,46,{3:mix(p.c,p.pale,.2),4:D,5:mix(p.c,p.pale,.5)});
@@ -312,7 +312,7 @@ const I1=x=>{const [g,r,e,f,s]=ids(5),p=pal(x),n=hardest(x),[a,k,c]=mt('gold'),D
  <path d="${flagP}" fill="${c}" stroke="${c}" stroke-width="8" stroke-linejoin="round" transform="translate(.5 1)"/><path d="${flagP}" fill="${p.c}" stroke="url(#${g})" stroke-width="6.500" stroke-linejoin="round"/><g clip-path="url(#${f})">${back}<rect x="28" y="6" width="90" height="86" fill="url(#${e})"/></g><path d="${flagP}" fill="none" stroke="${c}" stroke-width=".9"/>`
  +(two=>T3(73,two?50:56,two?36:40,p.cream,n,'#ffffff',p.dark,'Playfair Display'))(lines(short(x).toUpperCase(),9.5,72,'Inter')[0].length>1)+move(block(73,70.5,short(x).toUpperCase().replace(/&AMP;/g,'&amp;'),9.5,72,p.cream,'Inter',(X,Y,z,t)=>T(X+.4,Y+.7,z,p.dark,t)+T(X,Y,z,p.cream,t)),0,0))};
 const dia='M60 5Q65 5 69 9L111 51Q120 60 111 69L69 111Q60 120 51 111L9 69Q0 60 9 51L51 9Q55 5 60 5Z';
-const I2=x=>{const [g,r,e,f,w]=ids(5),p=pal(x),n=hardest(x),c=mt('gold')[2],h=M(x)&&holeNo(x,n);
+const I2=x=>{const [g,r,e,f,w]=ids(5),p=pal(x),n=x.hole||hardest(x),c=mt('gold')[2],h=M(x)&&holeNo(x,n);
  return SVG('-2 0 124 124',metal(g,'gold')+metalR(r,'gold')+enamel(e,p)+gloss(w)+clip(f,`<path d="${dia}"/>`),
  `<path d="${dia}" fill="${c}" stroke="${c}" stroke-width="5" transform="translate(.6 2)" stroke-linejoin="round"/><g clip-path="url(#${f})"><path d="${dia}" fill="url(#${e})"/>${h?green2(x,h,p,{cx:60,cy:50,r:42}):`<path d="${ray(16,60,54,90)}" fill="${p.deep}" opacity=".5"/>`+star(x,60,52,43,starInk(p),n)}<path d="M9 60L60 9L74 23Q30 34 22 73Z" fill="url(#${w})" opacity=".7"/></g>
  <path d="${dia}" fill="none" stroke="url(#${g})" stroke-width="6" stroke-linejoin="round"/><path d="${dia}" fill="none" stroke="url(#${r})" stroke-width="1.600" transform="translate(60 60) scale(.955) translate(-60 -60)"/>
@@ -382,8 +382,8 @@ const BAD=/NaN|undefined|Infinity|\[object/;
  * One collectible as SVG text. With no map, or one too thin to draw from, the course gets its card and name art.
  * course: {name, city, state, architect?, year?, holes:[{par, handicap}]}
  */
-export function draw(kind,id,course,{map,rim='base',locked=false,scores,best}={}){
- const x={id,course,scores,best};x.slot=hash(x);
+export function draw(kind,id,course,{map,rim='base',locked=false,scores,best,hole}={}){
+ const x={id,course,scores,best,hole};x.slot=hash(x);
  const paint=m=>{tier=rim;blank=locked;return faces(centred(DRAWS[look(id,kind)]({...x,map:m})))};
  if(map){try{const m=clean(map);if(m.holes.length){const svg=paint(m);if(!BAD.test(svg))return svg}}catch(e){}}
  return paint(undefined);

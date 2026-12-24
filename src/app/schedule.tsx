@@ -1,6 +1,7 @@
 /**
- * Schedule a round with friends (or edit one with ?event=<id>). A focused flow: live invitation preview, quick
- * date picks (or a calendar), one tee-time control, group size, invites and a note. Saved as an "outing" event with one event round.
+ * Schedule a round with friends (or edit one with ?event=<id>). The invitation ticket is the form: tap a part of it
+ * (course, date, tee time, tees, holes, players, game, note) and a sheet changes it. Saved as an "outing" event with one
+ * event round.
  *
  * League mode: ?into=<eventId> adds a one-off round to a league's (or tournament's) schedule, and ?round=<id> edits
  * or removes one. The league's members are the players, so there's no group size, invites or note.
@@ -9,23 +10,34 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
+
+import { CourseScene } from '@/art/components';
+import { Backdrop } from '@/components/backdrop';
+import { FormSheet } from '@/components/form-sheet';
+import { PremiumTag, usePremiumGate } from '@/components/premium';
+import { defaultDraft, SideMatchEditor, type SideMatchDraft } from '@/components/side-match';
 
 import { Icon } from '@/components/icons';
 import { Animated, popIn, Tap } from '@/components/motion';
 import { CourseThumb } from '@/components/round-card';
 import { DatePicker, TeeTimePicker } from '@/components/date-time';
-import { RoundTicket } from '@/components/round-ticket';
 import { Avatar } from '@/components/social';
 import { Button, Chips, IconButton, Loading, SearchField } from '@/components/ui';
 import { defaultFormat, type EventRound } from '@/domain/competition';
-import { isNineHole } from '@/domain/layout';
+import { isNineHole, playLayout } from '@/domain/layout';
 import type { Player } from '@/domain/types';
 import { addDaysISO, formatTeeTime, todayISO } from '@/lib/format';
 import { useAppData, useCourse } from '@/state/app-data';
-import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
+import { colors, fonts, palettes, radius, shadow, space, themed, type } from '@/theme';
 
 import { useCourseSearch } from '@/state/course-search';
 type Holes = EventRound['holes'];
+type Part = 'course' | 'date' | 'time' | 'tees' | 'holes' | 'venue' | 'name' | 'who' | 'format' | 'side' | 'note';
+const TITLES: Record<Part, string> = {
+  course: 'Where are you playing?', date: 'Pick a day', time: 'Tee time', tees: 'Which tees?', holes: 'Holes',
+  venue: 'Course or simulator?', name: 'Name this round', who: 'Who is playing?', format: 'Game', side: 'Side match', note: 'Add a note',
+};
 const GROUPS = [{ value: '2', label: '2' }, { value: '3', label: '3' }, { value: '4', label: '4' }, { value: '0', label: 'Any' }] as const;
 const WEEKDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -49,7 +61,7 @@ const nextSaturday = () => {
 export default function Schedule() {
   const insets = useSafeAreaInsets();
   const data = useAppData();
-  const params = useLocalSearchParams<{ courseId?: string; event?: string; into?: string; round?: string }>();
+  const params = useLocalSearchParams<{ courseId?: string; event?: string; into?: string; round?: string; sim?: string }>();
 
   // League mode: add a round to a league's schedule (?into) or edit one of its rounds (?round).
   const leagueRound = params.round ? data.eventRounds.find((r) => r.id === params.round) : undefined;
@@ -75,14 +87,21 @@ export default function Schedule() {
   const [spots, setSpots] = useState<string>(String(editing?.format.spots ?? 4));
   // Stroke play (everyone's own round) or a team scramble (doesn't count toward stats).
   const [team, setTeam] = useState<'stroke' | 'scramble'>(editing?.format.team === 'scramble' ? 'scramble' : 'stroke');
+  // A round with friends can be planned for a simulator; a league's rounds follow the league's own setting.
+  const [venue, setVenue] = useState<'course' | 'sim'>(editing ? editing.format.venue ?? 'course' : params.sim ? 'sim' : 'course');
+  const sim = league ? league.format.venue === 'sim' : venue === 'sim';
   const [invite, setInvite] = useState<string[]>([]);
   const [note, setNote] = useState(editing?.format.note ?? '');
   const [name, setName] = useState(editing?.name ?? '');
   const [query, setQuery] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [part, setPart] = useState<Part | null>(null);
+  const [startPick, setStartPick] = useState<number | undefined>(editing?.format.startHole);
+  const [side, setSide] = useState<SideMatchDraft | null>(editing?.format.side ?? null);
+  const { premium, gate } = usePremiumGate();
 
-  const { course, loading } = useCourse(courseId);
+  const { course } = useCourse(courseId);
   const tee = course ? (teeId ?? course.tees[Math.min(1, course.tees.length - 1)]?.id) : undefined;
   const teeInfo = course?.tees.find((t) => t.id === tee);
   const matches = useCourseSearch(query).results?.slice(0, 8) ?? [];
@@ -102,11 +121,22 @@ export default function Schedule() {
   const finalHoles: Holes = course && isNineHole(course) && holes === 'back' ? 'front' : holes;
   const over = limit > 0 && groupPlayers.length > limit;
 
+  // The holes in play, in card order; a round can tee off on any of them (rounds with friends only).
+  const cardHoles = course ? playLayout(course).holes.map((h) => h.number) : [];
+  const inPlay = finalHoles === 'all' ? cardHoles : finalHoles === 'front' ? cardHoles.slice(0, 9) : cardHoles.slice(9, 18);
+  const startHole = startPick !== undefined && inPlay.includes(startPick) ? startPick : inPlay[0];
+  const lateStart = startHole !== undefined && startHole !== inPlay[0];
+  // A 2v2 side match needs a foursome playing their own balls.
+  const fourBall = !league && groupPlayers.length === 4 && (sim || team === 'stroke');
+  const sideIds = fourBall ? (groupPlayers.map((p) => p.id) as [string, string, string, string]) : null;
+  const sideDraft = side && sideIds && side.teams.flat().every((id) => sideIds.includes(id)) ? side : side && sideIds ? defaultDraft(sideIds) : null;
+  const firstName = (id: string) => (id === data.me.id ? 'You' : data.playerById(id)?.name.split(' ')[0] ?? 'Player');
+
   const save = async () => {
     if (!courseId || busy) return;
     setBusy(true);
     setError(null);
-    const format = { ...defaultFormat('outing'), spots: limit || undefined, note: note.trim() || undefined, team: team === 'scramble' ? ('scramble' as const) : undefined };
+    const format = { ...defaultFormat('outing'), spots: limit || undefined, note: note.trim() || undefined, team: !sim && team === 'scramble' ? ('scramble' as const) : undefined, venue: sim ? ('sim' as const) : undefined, startHole: lateStart ? startHole : undefined, side: sideDraft ?? undefined };
     try {
       if (league) {
         const round = { name: roundName.trim() || autoRoundName, scheduledOn: date, teeTime, courseId, teeId: tee, holes: finalHoles };
@@ -149,232 +179,355 @@ export default function Schedule() {
     }
   };
 
+  const holesText = !course ? '18' : isNineHole(course) ? (holes === 'all' ? '18' : '9') : holes === 'all' ? '18' : holes === 'front' ? 'Front 9' : 'Back 9';
+  const holesSub = !course ? undefined : league ? (isNineHole(course) && holes === 'all' ? 'twice around' : undefined) : `from hole ${startHole}`;
+  const spotsLeft = Math.max(0, limit - groupPlayers.length);
+  const who = league
+    ? `${groupPlayers.length} in the ${league.kind}`
+    : over ? `${groupPlayers.length} invited` : limit ? (spotsLeft ? `${spotsLeft} ${spotsLeft === 1 ? 'spot' : 'spots'} open` : 'Full group') : `${groupPlayers.length} invited`;
+  const title = league ? roundName.trim() || autoRoundName : name.trim() || (course ? autoName : 'New round');
+  const open = (p: Part) => setPart(p);
+
   return (
-    <View style={[styles.root, { paddingTop: insets.top || space.lg }]}>
-      <View style={styles.header}>
-        <Text style={styles.title}>{editing || leagueRound ? 'Edit round' : 'Schedule a round'}</Text>
+    <View style={styles.root}>
+      <Backdrop />
+      <View style={[styles.header, { paddingTop: insets.top || space.lg }]}>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.title}>{editing || leagueRound ? 'Edit round' : 'Schedule a round'}</Text>
+          <View style={styles.hint}>
+            <Text style={styles.help}>Tap anything with a</Text>
+            <Icon name="pencil" size={12} color={colors.goldText} />
+            <Text style={styles.help}>to change it.</Text>
+          </View>
+        </View>
         <IconButton name="x" label="Close" onPress={() => router.back()} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
-        {/* Live invitation preview */}
-        <Animated.View entering={popIn(0, { from: 0.97, duration: 260 })}>
-          <RoundTicket
-            course={course}
-            date={date}
-            kicker={league ? `${league.name} · ${roundName.trim() || autoRoundName}` : name.trim() || autoName}
-            title={course?.name ?? 'Pick a course'}
-            meta={`${teeTime ? formatTeeTime(teeTime) : 'Tee time TBD'}${teeInfo ? ` · ${teeInfo.name} tees` : ''}${course && isNineHole(course) ? (holes === 'all' ? ' · 18 holes (twice around)' : ' · 9 holes') : holes !== 'all' ? ` · ${holes === 'front' ? 'Front' : 'Back'} 9` : ' · 18 holes'}${!league && team === 'scramble' ? ' · Scramble' : ''}`}
-            players={league ? groupPlayers.slice(0, 6) : groupPlayers}
-            openSpots={league ? 0 : Math.max(0, (limit || groupPlayers.length) - groupPlayers.length)}
-            playersText={league
-              ? `${groupPlayers.length} ${groupPlayers.length === 1 ? 'player' : 'players'} in the ${league.kind}`
-              : limit ? `${Math.max(0, limit - groupPlayers.length)} ${limit - groupPlayers.length === 1 ? 'spot' : 'spots'} open` : `${groupPlayers.length} invited`}
-            note={!league && note.trim() ? note.trim() : undefined}
-          />
-        </Animated.View>
-
-        {/* Course */}
-        <Section title="Where">
-          {courseId ? (
-            loading ? <Loading label="Loading course…" /> : (
-              <Tap onPress={() => { setCourseId(undefined); setTeeId(undefined); }} haptic="select" scaleTo={0.98} accessibilityRole="button" accessibilityLabel="Change course" style={styles.courseRow}>
-                {course ? <CourseThumb course={course} style={styles.courseThumb} /> : null}
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.courseName} numberOfLines={1}>{course?.name}</Text>
-                  <Text style={styles.help}>{course?.city}, {course?.state} · Change</Text>
-                </View>
-                <Icon name="chevron-right" size={16} color={colors.inkMuted} />
-              </Tap>
-            )
-          ) : (
-            <View style={{ gap: space.sm }}>
-              <SearchField value={query} onChange={setQuery} placeholder="Search courses or towns" />
-              {matches.map((c) => (
-                <Tap key={c.id} onPress={() => { setCourseId(c.id); setTeeId(undefined); setQuery(''); }} haptic="select" scaleTo={0.985} accessibilityRole="button" style={styles.option}>
-                  <CourseThumb course={c} style={styles.optionThumb} />
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.optionName} numberOfLines={1}>{c.name}</Text>
-                    <Text style={styles.help}>{c.city}, {c.state}</Text>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Animated.View entering={popIn(0, { from: 0.97, duration: 260 })} style={styles.ticket}>
+          <View style={styles.ticketClip}>
+            {courseId ? (
+              <View style={styles.art}>
+                <Tap onPress={() => open('course')} scaleTo={0.99} accessibilityRole="button" accessibilityLabel={`Course: ${course?.name ?? 'loading'}. Change`} style={styles.fill}>
+                  {course ? <CourseScene course={course} style={styles.fill} /> : <Loading />}
+                  <Scrim />
+                  <View style={styles.artText}>
+                    <Text style={styles.courseName} numberOfLines={1}>{course?.name ?? ''}</Text>
+                    <Text style={styles.courseSub}>{course ? `${course.city}, ${course.state} · tap to change` : ''}</Text>
                   </View>
                 </Tap>
-              ))}
-              {data.wishlist.length && !query ? (
-                <View style={styles.wrap}>
-                  {data.wishlist.slice(0, 4).map((id) => {
-                    const c = data.courseSummary(id);
-                    return c ? (
-                      <Tap key={id} onPress={() => setCourseId(id)} haptic="select" scaleTo={0.95} accessibilityRole="button" style={styles.pill}>
-                        <Icon name="bookmark" size={12} color={colors.inkMuted} />
-                        <Text style={styles.pillText} numberOfLines={1}>{c.name.replace(/\s+(Golf Course|Golf Club|Country Club)$/i, '')}</Text>
-                      </Tap>
-                    ) : null;
-                  })}
-                </View>
-              ) : null}
-            </View>
-          )}
-          {course ? (
-            <>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.hRow} style={styles.hScroll}>
-                {course.tees.map((t) => {
-                  const on = t.id === tee;
-                  return (
-                    <Tap key={t.id} onPress={() => setTeeId(t.id)} haptic={on ? 'none' : 'select'} scaleTo={0.95} accessibilityRole="button" accessibilityState={{ selected: on }} style={[styles.teeChip, on && styles.on]}>
-                      <Text style={[styles.teeName, on && styles.onText]}>{t.name}</Text>
-                      <Text style={[styles.teeYards, on && styles.onSub]}>{t.totalYards.toLocaleString('en-US')} yds</Text>
-                    </Tap>
-                  );
-                })}
-              </ScrollView>
-              <Chips value={isNineHole(course) && holes === 'back' ? 'front' : holes} onChange={setHoles} options={isNineHole(course)
-                ? [{ value: 'front' as const, label: '9 holes' }, { value: 'all' as const, label: '18 · twice around' }]
-                : [{ value: 'all' as const, label: '18 holes' }, { value: 'front' as const, label: 'Front 9' }, { value: 'back' as const, label: 'Back 9' }]} />
-            </>
-          ) : null}
-        </Section>
+              </View>
+            ) : (
+              <Tap onPress={() => open('course')} haptic="press" scaleTo={0.99} accessibilityRole="button" style={[styles.art, styles.pick]}>
+                <Text style={styles.pickText}>＋ Pick a course</Text>
+                <Text style={styles.help}>Start here</Text>
+              </Tap>
+            )}
 
-        {/* Date & time */}
-        <Section title="When">
-          <DatePicker value={date} onChange={setDate} min={firstDay} />
-          <TeeTimePicker value={teeTime} onChange={setTeeTime} />
-        </Section>
+            <Tap onPress={() => open('name')} haptic="select" scaleTo={0.99} accessibilityRole="button" accessibilityLabel={`Name: ${title}. Change`} style={styles.kickRow}>
+              <Text style={styles.kicker} numberOfLines={1}>{league ? `${league.name} · ${title}` : title}</Text>
+              <Icon name="pencil" size={13} color={colors.goldText} />
+            </Tap>
+            <Rule />
+            <View style={styles.fields}>
+              <Field label="Tee time" value={teeTime ? formatTeeTime(teeTime) : 'TBD'} onPress={() => open('time')} />
+              <Field label="Tees" value={teeInfo?.name ?? '—'} onPress={() => open('tees')} disabled={!course} />
+            </View>
+            <Rule />
+            <View style={styles.fields}>
+              <Field label="Holes" value={holesText} sub={lateStart && !league ? undefined : holesSub} flag={lateStart && !league ? `Start on hole ${startHole}` : undefined} onPress={() => open('holes')} disabled={!course} />
+              <Field label="Playing" value={sim ? 'Simulator' : 'Course'} onPress={() => open('venue')} disabled={!!league} />
+            </View>
 
-        {league ? (
-          <Section title="Details">
-            <TextInput value={roundName} onChangeText={setRoundName} placeholder={autoRoundName} placeholderTextColor={colors.inkMuted} maxLength={40} style={styles.input} accessibilityLabel="Round name" />
-            <Text style={styles.help}>Everyone in {league.name} gets a notification, and it counts toward the standings.</Text>
-            {leagueRound ? (
-              <Button variant="secondary" haptic="warning" label={confirmRemove ? 'Tap again to remove this round' : 'Remove from schedule'} onPress={remove} disabled={busy} />
-            ) : null}
-          </Section>
-        ) : (
-        <>
-        {/* Group */}
-        <Section title="Who">
-          <View style={styles.sizeRow}>
-            <Text style={styles.sizeLabel}>Format</Text>
-            <View style={{ flex: 1 }}>
-              <Chips value={team} onChange={setTeam} options={[{ value: 'stroke' as const, label: 'Stroke play' }, { value: 'scramble' as const, label: 'Scramble' }]} />
+            <View style={styles.tear}>
+              <View style={styles.dashes} />
+              <View style={[styles.notch, { left: -9 }]} />
+              <View style={[styles.notch, { right: -9 }]} />
             </View>
-          </View>
-          {team === 'scramble' ? <Text style={styles.help}>A team scramble: one score per team. It shows in everyone’s feed but doesn’t count toward handicap, stats, collectibles or badges.</Text> : null}
-          <View style={styles.sizeRow}>
-            <Text style={styles.sizeLabel}>Group size</Text>
-            <View style={{ flex: 1 }}>
-              <Chips value={spots} onChange={setSpots} options={GROUPS.map((g) => ({ value: g.value, label: g.label }))} />
-            </View>
-          </View>
-          <View style={styles.wrap}>
-            {data.friends.map((f) => {
-              const on = invite.includes(f.id);
-              const already = alreadyIn.has(f.id);
-              return (
-                <Tap
-                  key={f.id}
-                  disabled={already}
-                  onPress={() => setInvite((w) => (on ? w.filter((x) => x !== f.id) : [...w, f.id]))}
-                  haptic="select"
-                  scaleTo={0.94}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: on || already }}
-                  style={[styles.friend, (on || already) && styles.on, already && { opacity: 0.6 }]}>
-                  <Avatar player={f} size={28} />
-                  <Text style={[styles.friendName, (on || already) && styles.onText]}>{f.name.split(' ')[0]}</Text>
-                  {on || already ? <Icon name="check" size={14} color={colors.cream} strokeWidth={2.4} /> : null}
+
+            <Tap onPress={() => open('who')} haptic="select" scaleTo={0.99} disabled={!!league} accessibilityRole="button" accessibilityLabel={`Players: ${who}`} style={styles.who}>
+              <Text style={styles.section}>Who is playing</Text>
+              <View style={styles.slots}>
+                {groupPlayers.slice(0, 5).map((p) => <Avatar key={p.id} player={p} size={34} />)}
+                {league ? null : Array.from({ length: Math.min(spotsLeft, 3) }, (_, i) => (
+                  <View key={i} style={styles.slotOpen}><Icon name="plus" size={12} color={colors.inkMuted} /></View>
+                ))}
+                <Text style={styles.slotText} numberOfLines={1}>{who}</Text>
+              </View>
+            </Tap>
+
+            {league ? (
+              <Text style={[styles.help, styles.leagueNote]}>Everyone in {league.name} gets a notification, and it counts toward the standings.</Text>
+            ) : (
+              <>
+                <Rule />
+                <Row label="Game" value={!sim && team === 'scramble' ? 'Scramble' : 'Stroke play'} sub={!sim && team === 'scramble' ? 'One team score' : 'Everyone plays their own ball'} onPress={() => open('format')} />
+                {fourBall ? <Rule /> : null}
+                {fourBall ? (
+                  <Row
+                    label="Side match"
+                    premium={!premium}
+                    value={sideDraft ? '2v2 best ball' : 'None'}
+                    sub={sideDraft ? sideDraft.teams.map((t) => t.map(firstName).join(' & ')).join(' v ') : 'Add match play for your foursome'}
+                    onPress={() => gate('side-match', () => open('side'))}
+                  />
+                ) : null}
+                <Rule />
+                <Tap onPress={() => open('note')} haptic="select" scaleTo={0.99} accessibilityRole="button" accessibilityLabel={note.trim() ? `Note: ${note.trim()}. Change` : 'Add a note'} style={styles.noteRow}>
+                  <Text style={styles.noteText} numberOfLines={2}>{note.trim() ? `“${note.trim()}”` : '＋ Add a note'}</Text>
                 </Tap>
-              );
-            })}
+              </>
+            )}
           </View>
-          {over ? <Text style={styles.warn}>That’s more than {limit} players. Everyone can still accept; the first {limit} to say yes are in.</Text> : null}
-          <Text style={styles.help}>Friends get a notification. You’ll also get a join code to share with anyone else.</Text>
-        </Section>
-
-        {/* Details */}
-        <Section title="Details">
-          <TextInput
-            value={note}
-            onChangeText={setNote}
-            placeholder="Add a note: carts, where to meet, the stakes…"
-            placeholderTextColor={colors.inkMuted}
-            multiline
-            maxLength={140}
-            style={[styles.input, styles.noteInput]}
-            accessibilityLabel="Note"
-          />
-          <TextInput value={name} onChangeText={setName} placeholder={autoName} placeholderTextColor={colors.inkMuted} maxLength={60} style={styles.input} accessibilityLabel="Name" />
-        </Section>
-        </>
-        )}
+          {/* Sits over the painting, beside the course button (never a button inside a button). */}
+          <Tap onPress={() => open('date')} haptic="select" scaleTo={0.94} accessibilityRole="button" accessibilityLabel={`Date: ${parts.weekday} ${parts.month} ${parts.day}. Change`} style={styles.badge}>
+            <Text style={styles.badgeSmall}>{parts.dow}</Text>
+            <Text style={styles.badgeDay}>{parts.day}</Text>
+            <Text style={styles.badgeSmall}>{parts.month}</Text>
+          </Tap>
+        </Animated.View>
+        {leagueRound ? (
+          <Button variant="secondary" haptic="warning" label={confirmRemove ? 'Tap again to remove this round' : 'Remove from schedule'} onPress={remove} disabled={busy} />
+        ) : null}
         {error ? <Text style={styles.error}>{error}</Text> : null}
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, space.lg) }]}>
         <Button
-          label={busy ? 'Saving…' : editing || leagueRound ? 'Save changes' : league ? `Add to ${league.kind}` : invite.length ? `Send ${invite.length} ${invite.length === 1 ? 'invite' : 'invites'}` : 'Schedule round'}
-          icon={editing || leagueRound ? undefined : 'calendar'}
+          label={busy ? 'Saving…' : !courseId ? 'Pick a course to continue' : editing || leagueRound ? 'Save changes' : league ? `Add to ${league.kind}` : invite.length ? `Send ${invite.length} ${invite.length === 1 ? 'invite' : 'invites'}` : 'Schedule round'}
+          icon={editing || leagueRound || !courseId ? undefined : 'calendar'}
           onPress={save}
           disabled={!courseId || busy}
         />
       </View>
+
+      <FormSheet visible={part !== null} title={part ? TITLES[part] : ''} onClose={() => setPart(null)}>
+        {part === 'course' ? (
+          <>
+            <SearchField value={query} onChange={setQuery} placeholder="Search courses or towns" />
+            {(query ? matches : data.wishlist.slice(0, 6).map((id) => data.courseSummary(id)).filter((x) => !!x)).map((x) => (
+              <Tap key={x.id} onPress={() => { setCourseId(x.id); setTeeId(undefined); setQuery(''); setPart(null); }} haptic="select" scaleTo={0.985} accessibilityRole="button" style={styles.option}>
+                <CourseThumb course={x} style={styles.optionThumb} />
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.optionName} numberOfLines={1}>{x.name}</Text>
+                  <Text style={styles.help}>{x.city}, {x.state}</Text>
+                </View>
+              </Tap>
+            ))}
+            {!query && !data.wishlist.length ? <Text style={styles.help}>Type a course or town name.</Text> : null}
+          </>
+        ) : null}
+        {part === 'date' ? <DatePicker value={date} onChange={(d) => { setDate(d); setPart(null); }} min={firstDay} /> : null}
+        {part === 'time' ? <TeeTimePicker value={teeTime} onChange={setTeeTime} /> : null}
+        {part === 'tees' && course ? course.tees.map((t) => (
+          <Choice key={t.id} label={t.name} note={`${t.totalYards.toLocaleString('en-US')} yds`} on={t.id === tee} onPress={() => { setTeeId(t.id); setPart(null); }} />
+        )) : null}
+        {part === 'holes' && course ? (
+          <>
+            <Chips value={isNineHole(course) && holes === 'back' ? 'front' : holes} onChange={(h) => { setHoles(h); setStartPick(undefined); }} options={isNineHole(course)
+              ? [{ value: 'front' as const, label: '9 holes' }, { value: 'all' as const, label: '18 · twice around' }]
+              : [{ value: 'all' as const, label: '18 holes' }, { value: 'front' as const, label: 'Front 9' }, { value: 'back' as const, label: 'Back 9' }]} />
+            {league ? null : (
+              <>
+                <Text style={styles.section}>Starting hole</Text>
+                <View style={styles.holeGrid}>
+                  {inPlay.map((n) => (
+                    <Tap key={n} onPress={() => setStartPick(n)} haptic="select" scaleTo={0.92} accessibilityRole="button" accessibilityLabel={`Start on hole ${n}`} accessibilityState={{ selected: n === startHole }} style={[styles.hole, n === startHole && styles.on]}>
+                      <Text style={[styles.holeText, n === startHole && styles.onText]}>{n}</Text>
+                    </Tap>
+                  ))}
+                </View>
+              </>
+            )}
+          </>
+        ) : null}
+        {part === 'venue' ? (
+          <>
+            <Choice label="On the course" on={!sim} onPress={() => { setVenue('course'); setPart(null); }} />
+            <Choice label="Simulator" note="Sim stats only" on={sim} onPress={() => { setVenue('sim'); setPart(null); }} />
+            <Text style={styles.help}>A sim round counts toward sim stats and sim badges only, never your handicap, course visits or collectibles.</Text>
+          </>
+        ) : null}
+        {part === 'name' ? (
+          <TextInput value={league ? roundName : name} onChangeText={league ? setRoundName : setName} placeholder={league ? autoRoundName : autoName} placeholderTextColor={colors.inkMuted} maxLength={league ? 40 : 60} style={styles.input} accessibilityLabel="Round name" />
+        ) : null}
+        {part === 'who' ? (
+          <>
+            <View style={styles.sizeRow}>
+              <Text style={styles.sizeLabel}>Group size</Text>
+              <View style={{ flex: 1 }}>
+                <Chips value={spots} onChange={setSpots} options={GROUPS.map((g) => ({ value: g.value, label: g.label }))} />
+              </View>
+            </View>
+            <View style={styles.wrap}>
+              {data.friends.map((f) => {
+                const on = invite.includes(f.id);
+                const already = alreadyIn.has(f.id);
+                return (
+                  <Tap
+                    key={f.id}
+                    disabled={already}
+                    onPress={() => setInvite((w) => (on ? w.filter((x) => x !== f.id) : [...w, f.id]))}
+                    haptic="select"
+                    scaleTo={0.94}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: on || already }}
+                    style={[styles.friend, (on || already) && styles.on, already && { opacity: 0.6 }]}>
+                    <Avatar player={f} size={28} />
+                    <Text style={[styles.friendName, (on || already) && styles.onText]}>{f.name.split(' ')[0]}</Text>
+                    {on || already ? <Icon name="check" size={14} color={colors.cream} strokeWidth={2.4} /> : null}
+                  </Tap>
+                );
+              })}
+            </View>
+            {over ? <Text style={styles.warn}>That’s more than {limit} players. Everyone can still accept; the first {limit} to say yes are in.</Text> : null}
+            <Text style={styles.help}>Friends get a notification. You’ll also get a join code to share with anyone else.</Text>
+          </>
+        ) : null}
+        {part === 'format' ? (
+          <>
+            <Choice label="Stroke play" note="Own scores" on={sim || team === 'stroke'} onPress={() => { setTeam('stroke'); setPart(null); }} />
+            {sim ? <Text style={styles.help}>Sim rounds are stroke play.</Text> : (
+              <Choice label="Scramble" note="One team score" on={team === 'scramble'} onPress={() => { setTeam('scramble'); setPart(null); }} />
+            )}
+            {!sim && team === 'scramble' ? <Text style={styles.help}>A team scramble shows in everyone’s feed but doesn’t count toward handicap, stats, collectibles or badges.</Text> : null}
+          </>
+        ) : null}
+        {part === 'side' && sideIds ? (
+          <>
+            <Choice label="None" on={!sideDraft} onPress={() => setSide(null)} />
+            <Choice label="2v2 best ball" note="Match or stroke play" on={!!sideDraft} onPress={() => setSide((v) => v ?? defaultDraft(sideIds))} />
+            {sideDraft ? <SideMatchEditor players={groupPlayers} meId={data.me.id} value={sideDraft} onChange={setSide} /> : <Text style={styles.help}>More formats are coming.</Text>}
+            <Text style={styles.help}>It starts when all four have accepted and you tee off.</Text>
+          </>
+        ) : null}
+        {part === 'note' ? (
+          <TextInput value={note} onChangeText={setNote} placeholder="Carts, where to meet, the stakes…" placeholderTextColor={colors.inkMuted} multiline maxLength={140} style={[styles.input, styles.noteInput]} accessibilityLabel="Note" />
+        ) : null}
+      </FormSheet>
     </View>
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+/** Darkens the foot of the painting so the course name reads. */
+function Scrim() {
   return (
-    <View style={styles.section}>
-      <Text style={styles.sectionTitle}>{title}</Text>
-      {children}
-    </View>
+    <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" pointerEvents="none">
+      <Defs>
+        <LinearGradient id="ticketScrim" x1="0" y1="0" x2="0" y2="1">
+          <Stop offset="0.35" stopColor={palettes.light.fairwayDeep} stopOpacity="0" />
+          <Stop offset="1" stopColor={palettes.light.fairwayDeep} stopOpacity="0.88" />
+        </LinearGradient>
+      </Defs>
+      <Rect width="100%" height="100%" fill="url(#ticketScrim)" />
+    </Svg>
+  );
+}
+
+/** A short divider, held in from the edges so it never competes with the ticket's punch line. */
+function Rule() {
+  return <View style={styles.rule} />;
+}
+
+function Field({ label, value, sub, flag, onPress, disabled }: { label: string; value: string; sub?: string; flag?: string; onPress: () => void; disabled?: boolean }) {
+  return (
+    <Tap onPress={onPress} disabled={disabled} haptic="select" scaleTo={0.97} accessibilityRole="button" accessibilityLabel={`${label}: ${value}${flag ? `, ${flag}` : ''}`} style={styles.field}>
+      <Text style={styles.label}>{label}</Text>
+      <Text style={styles.value} numberOfLines={1}>{value}</Text>
+      {flag ? <Text style={styles.flag}>⚑ {flag}</Text> : sub ? <Text style={styles.sub}>{sub}</Text> : null}
+      {disabled ? null : <View style={styles.pencil}><Icon name="pencil" size={13} color={colors.goldText} /></View>}
+    </Tap>
+  );
+}
+
+function Row({ label, value, sub, premium, onPress }: { label: string; value: string; sub: string; premium?: boolean; onPress: () => void }) {
+  return (
+    <Tap onPress={onPress} haptic="select" scaleTo={0.99} accessibilityRole="button" accessibilityLabel={`${label}: ${value}${premium ? ', Premium' : ''}`} style={styles.row}>
+      <View style={{ flex: 1 }}>
+        <View style={styles.rowLabel}>
+          <Text style={styles.label}>{label}</Text>
+          {premium ? <PremiumTag /> : null}
+        </View>
+        <Text style={styles.value} numberOfLines={1}>{value}</Text>
+        <Text style={styles.sub} numberOfLines={1}>{sub}</Text>
+      </View>
+      <Icon name="chevron-right" size={16} color={colors.goldText} />
+    </Tap>
+  );
+}
+
+function Choice({ label, note, on, onPress }: { label: string; note?: string; on: boolean; onPress: () => void }) {
+  return (
+    <Tap onPress={onPress} haptic="select" scaleTo={0.98} accessibilityRole="button" accessibilityState={{ selected: on }} style={[styles.choice, on && styles.on]}>
+      <Text style={[styles.choiceText, on && styles.onText]}>{label}</Text>
+      {note ? <Text style={[styles.help, on && styles.onSub]}>{note}</Text> : null}
+    </Tap>
   );
 }
 
 const styles = themed(() => StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.cream },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space.lg, paddingVertical: space.md },
-  title: { fontFamily: fonts.display, fontSize: 30, color: colors.fairway },
-  content: { paddingHorizontal: space.lg, gap: space.xl, paddingBottom: space.xxl },
-  section: { gap: space.md },
-  sectionTitle: { fontFamily: fonts.display, fontSize: 22, color: colors.fairway },
+  header: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.lg, paddingBottom: space.sm },
+  title: { fontFamily: fonts.display, fontSize: 28, color: colors.fairway },
+  hint: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  content: { paddingHorizontal: space.lg, paddingTop: space.xs, paddingBottom: space.lg, gap: space.md },
   help: { ...type.caption, fontSize: 12, color: colors.inkMuted },
   warn: { ...type.caption, fontSize: 12, color: colors.ink },
   error: { ...type.body, fontSize: 14, color: colors.danger },
-  // Course
-  courseRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: colors.creamLight, borderRadius: radius.lg, padding: space.sm, paddingRight: space.md, ...shadow.card },
-  courseThumb: { width: 64, height: 46 },
-  courseName: { fontFamily: fonts.display, fontSize: 17, color: colors.ink },
+  // The ticket
+  ticket: { borderRadius: radius.xl, backgroundColor: colors.creamLight, ...shadow.card },
+  ticketClip: { borderRadius: radius.xl, overflow: 'hidden' },
+  art: { height: 136 },
+  fill: { width: '100%', height: '100%' },
+  artText: { position: 'absolute', left: space.lg, right: space.lg, bottom: space.sm },
+  courseName: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.onDark },
+  courseSub: { ...type.caption, fontSize: 12, color: colors.onDarkMuted },
+  pick: { alignItems: 'center', justifyContent: 'center', gap: 4, backgroundColor: colors.paper, borderWidth: 2, borderColor: colors.gold, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl },
+  pickText: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.fairway },
+  badge: { position: 'absolute', top: space.sm, right: space.sm, minWidth: 52, alignItems: 'center', paddingVertical: 4, borderRadius: radius.md, backgroundColor: colors.creamLight, ...shadow.button },
+  badgeSmall: { fontFamily: fonts.bodySemibold, fontSize: 9, letterSpacing: 1, color: colors.inkMuted },
+  badgeDay: { fontFamily: fonts.displayBold, fontSize: 21, lineHeight: 25, color: colors.fairway, fontVariant: ['lining-nums'] },
+  kickRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm, paddingHorizontal: space.lg, paddingVertical: space.sm },
+  kicker: { ...type.label, color: colors.goldText, flexShrink: 1 },
+  fields: { flexDirection: 'row', flexWrap: 'wrap' },
+  field: { width: '50%', minHeight: 62, paddingHorizontal: space.lg, paddingVertical: 6 },
+  rule: { height: StyleSheet.hairlineWidth, marginHorizontal: space.lg, backgroundColor: colors.rule },
+  pencil: { position: 'absolute', top: space.sm, right: space.md },
+  label: { ...type.label, fontSize: 9, color: colors.inkMuted },
+  value: { fontFamily: fonts.displayBold, fontSize: 18, color: colors.fairway, fontVariant: ['lining-nums'] },
+  sub: { ...type.caption, fontSize: 11, color: colors.inkMuted },
+  flag: { alignSelf: 'flex-start', fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.ink, backgroundColor: colors.goldSoft, borderRadius: radius.pill, overflow: 'hidden', paddingHorizontal: 8, paddingVertical: 1 },
+  tear: { height: 14, justifyContent: 'center' },
+  dashes: { borderTopWidth: 2, borderStyle: 'dashed', borderColor: colors.rule },
+  notch: { position: 'absolute', width: 18, height: 18, borderRadius: 9, backgroundColor: colors.cream, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.rule },
+  who: { paddingHorizontal: space.lg, paddingBottom: space.sm, gap: 6 },
+  section: { ...type.label, fontSize: 9, color: colors.goldText },
+  slots: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  slotOpen: { width: 34, height: 34, borderRadius: 17, borderWidth: 1.5, borderStyle: 'dashed', borderColor: colors.rule, alignItems: 'center', justifyContent: 'center' },
+  slotText: { flex: 1, textAlign: 'right', ...type.caption, fontSize: 12, color: colors.inkMuted },
+  leagueNote: { paddingHorizontal: space.lg, paddingVertical: space.md },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.lg, paddingVertical: 6 },
+  rowLabel: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  noteRow: { paddingHorizontal: space.lg, paddingVertical: space.md },
+  noteText: { fontFamily: fonts.displayItalic, fontSize: 14, color: colors.inkMuted },
+  footer: { paddingHorizontal: space.lg, paddingTop: space.md, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.rule, backgroundColor: colors.cream },
+  // Sheets
   option: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: 8 },
   optionThumb: { width: 56, height: 40 },
   optionName: { fontFamily: fonts.display, fontSize: 16, color: colors.ink },
-  // Rows of chips
-  hScroll: { marginHorizontal: -space.lg },
-  hRow: { gap: space.sm, paddingHorizontal: space.lg },
+  choice: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48, paddingHorizontal: space.md, borderRadius: radius.md, backgroundColor: colors.paper },
+  choiceText: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.ink },
+  holeGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  hole: { width: '14.6%' as never, minHeight: 40, borderRadius: radius.md, backgroundColor: colors.paper, alignItems: 'center', justifyContent: 'center' },
+  holeText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.ink, fontVariant: ['tabular-nums'] },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   on: { backgroundColor: colors.fairway },
   onText: { color: colors.cream },
-  onSub: { color: colors.goldSoft },
-  pill: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, minHeight: 34, borderRadius: radius.pill, backgroundColor: colors.paper, maxWidth: 170 },
-  pillText: { fontFamily: fonts.bodyMedium, fontSize: 13, color: colors.ink, flexShrink: 1 },
-  teeChip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: radius.md, backgroundColor: colors.paper, alignItems: 'center' },
-  teeName: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.ink },
-  teeYards: { ...type.caption, fontSize: 11, color: colors.inkMuted },
-  day: { width: 56, paddingVertical: 10, borderRadius: radius.md, backgroundColor: colors.paper, alignItems: 'center', gap: 1 },
-  dayWeekend: { backgroundColor: colors.goldSoft },
-  dayDow: { fontFamily: fonts.bodySemibold, fontSize: 10, letterSpacing: 1, color: colors.inkMuted },
-  dayNum: { fontFamily: fonts.displayBold, fontSize: 22, lineHeight: 26, color: colors.ink },
-  dayMonth: { fontFamily: fonts.bodyMedium, fontSize: 10, letterSpacing: 1, color: colors.inkMuted },
-  timeChip: { paddingHorizontal: 14, minHeight: 38, borderRadius: radius.pill, backgroundColor: colors.paper, justifyContent: 'center' },
-  timeText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.ink, fontVariant: ['tabular-nums'] },
-  fine: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  fineValue: { minWidth: 96, textAlign: 'center', fontFamily: fonts.bodySemibold, fontSize: 16, color: colors.ink, fontVariant: ['tabular-nums'] },
-  stepBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.creamLight, alignItems: 'center', justifyContent: 'center', ...shadow.button },
-  tbd: { marginLeft: 'auto', paddingHorizontal: 14, minHeight: 36, borderRadius: radius.pill, backgroundColor: colors.paper, justifyContent: 'center' },
+  onSub: { color: colors.onFillMuted },
   friend: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingLeft: 4, paddingRight: 12, height: 38, borderRadius: radius.pill, backgroundColor: colors.paper },
   friendName: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.ink },
   input: { minHeight: 48, borderRadius: radius.md, backgroundColor: colors.paper, paddingHorizontal: space.md, fontFamily: fonts.body, fontSize: 16, color: colors.ink, outlineStyle: 'none' } as never,
   noteInput: { minHeight: 76, paddingTop: 12, textAlignVertical: 'top' },
   sizeRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   sizeLabel: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.ink },
-  footer: { paddingHorizontal: space.lg, paddingTop: space.md, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.rule, backgroundColor: colors.cream },
 }));

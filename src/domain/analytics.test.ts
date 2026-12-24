@@ -107,7 +107,7 @@ describe('analytics', () => {
     const a = analytics([r]);
     expect(a.approach.entered).toBe(5);
     expect(a.approach.hit).toBe(2); // hole 1 (green hit) + hole 5 (derived from putts); hole 4's birdie is still a missed green
-    expect(a.approach.misses).toEqual({ entered: 3, left: 1, right: 0, short: 2, long: 0 });
+    expect(a.approach.misses).toEqual({ entered: 3, recorded: 4, left: 1, right: 0, short: 2, long: 0 });
   });
 
   it('filters rounds to a stats window', () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { playLayout, ratingFor, realHoleNumber } from './layout';
+import { playLayout, ratingFor, realHoleNumber, startingAt } from './layout';
 
 const nine = { holes: [4, 4, 3, 5, 4, 3, 4, 4, 5].map((par, i) => ({ number: i + 1, par, handicap: [7, 13, 17, 9, 15, 11, 5, 3, 1][i] })) };
 
@@ -29,5 +29,16 @@ describe('9-hole courses', () => {
     expect(ratingFor(twiceRated, 18, 9)).toEqual({ rating: 68, slope: 121, par: 70 });
     expect(ratingFor({ par: 72, ratings: { men: { rating: 71.2, slope: 129 } } }, 18, 18)).toEqual({ rating: 71.2, slope: 129, par: 72 });
     expect(ratingFor({ par: 72, ratings: {} }, 18, 18)).toBeUndefined();
+  });
+});
+
+describe('startingAt', () => {
+  it('plays on from the starting hole and comes back round', () => {
+    expect(startingAt([1, 2, 3, 4], 3)).toEqual([3, 4, 1, 2]);
+    expect(startingAt([10, 11, 12], 12)).toEqual([12, 10, 11]);
+  });
+  it('keeps the order with no start hole, or one that is not in play', () => {
+    expect(startingAt([1, 2, 3])).toEqual([1, 2, 3]);
+    expect(startingAt([1, 2, 3], 12)).toEqual([1, 2, 3]);
   });
 });

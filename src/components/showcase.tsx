@@ -14,7 +14,7 @@ import { Tap } from '@/components/motion';
 import { SectionHeader } from '@/components/ui';
 import { ACHIEVEMENTS, collectiblesForCourse } from '@/data/config/game';
 import type { CourseCard } from '@/domain/cards';
-import { tierRank } from '@/domain/collection';
+import { tierRank, ruleHole } from '@/domain/collection';
 import { showcaseCardIds, showcaseKey, type ShowcaseItem } from '@/domain/showcase';
 import { shortCourseName } from '@/lib/names';
 import { useAppData, useCourse, type PlayerData } from '@/state/app-data';
@@ -54,8 +54,9 @@ export function ShowcaseTile({ item, cards, size = 72, onPress, width = '33.33%'
   let go: (() => void) | undefined;
   if (item.t === 'item') {
     if (!course) return <View style={[styles.cell, { width }]} />;
-    const kind = collectiblesForCourse(course).find((d) => d.id === item.item)?.kind ?? (item.item as never);
-    art = <Collectible courseId={course.id} kind={kind} tier={item.tier} size={size} />;
+    const def = collectiblesForCourse(course).find((d) => d.id === item.item);
+    const kind = def?.kind ?? (item.item as never);
+    art = <Collectible courseId={course.id} kind={kind} tier={item.tier} size={size} hole={ruleHole(def)} />;
     label = shortCourseName(course.name);
     go = () => router.push(`/course/${course.id}`);
   } else if (item.t === 'badge') {

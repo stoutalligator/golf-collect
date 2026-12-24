@@ -30,11 +30,11 @@ const RINGS = PEAKS.flatMap(([cx, cy, reach]) => {
   return rings;
 }).join('');
 
-export function Backdrop() {
+export function Backdrop({ color }: { color?: string } = {}) {
   return (
     <View style={[StyleSheet.absoluteFill, { overflow: 'hidden' }]} pointerEvents="none">
       <Svg style={{ width: '100%', aspectRatio: W / H, flexShrink: 0 }} viewBox={`0 0 ${W} ${H}`}>
-        <Path d={RINGS} fill="none" stroke={colors.contour} strokeWidth={0.8} strokeLinejoin="round" />
+        <Path d={RINGS} fill="none" stroke={color ?? colors.contour} strokeWidth={0.8} strokeLinejoin="round" />
       </Svg>
     </View>
   );

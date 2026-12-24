@@ -5,6 +5,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
+import { ruleHole } from '@/domain/collection';
 import { CoursePageSkeleton } from '@/components/skeletons';
 import { courseHeroKeys, firstArt, useArtRevision } from '@/art';
 import { Collectible, CourseScene } from '@/art/components';
@@ -161,7 +162,7 @@ export default function CourseDetail() {
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.collectRow} style={styles.collectScroll}>
               {(col?.items ?? []).map(({ def, earned, locked }) => (
                 <Tap key={def.id} scaleTo={0.94} onPress={() => router.push(`/collectible/${course.id}/${def.id}`)} style={styles.collectible} accessibilityRole="button" accessibilityLabel={`${def.name}${earned ? ', earned' : locked ? ', Premium' : ', not yet earned'}`}>
-                  <Collectible courseId={course.id} kind={def.kind} tier={col?.tier?.tier} size={80} dim={!earned} />
+                  <Collectible courseId={course.id} kind={def.kind} tier={col?.tier?.tier} size={80} dim={!earned} hole={ruleHole(def)} />
                   <Text style={styles.collectibleLabel} numberOfLines={1}>{def.name}</Text>
                   {locked ? <PremiumTag style={{ alignSelf: 'center' }} /> : <Text style={styles.collectibleState}>{earned ? 'Collected' : def.howToEarn}</Text>}
                 </Tap>
@@ -202,7 +203,7 @@ export default function CourseDetail() {
             </View>
           ) : null}
 
-          <Tap onPress={() => router.push(`/data-sources?course=${course.id}`)} haptic="tap" scaleTo={0.98} accessibilityRole="link" accessibilityLabel="Course data sources and licence" style={styles.sourceTap}>
+          <Tap onPress={() => router.push(`/data-sources?course=${course.id}`)} haptic="tap" scaleTo={0.98} accessibilityRole="link" accessibilityLabel="Course data sources and license" style={styles.sourceTap}>
             <Text style={styles.source}>
               Course data: {course.verification.sources.map((s) => s.name).join(' · ')} · {course.verification.status}
             </Text>

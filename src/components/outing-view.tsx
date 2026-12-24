@@ -81,7 +81,7 @@ export function OutingView({ view }: { view: EventView }) {
           <Text style={styles.time}>{r.round.teeTime ? formatTeeTime(r.round.teeTime) : 'Tee time TBD'}</Text>
           <Text style={styles.meta}>
             {tee ? `${tee.name} tees · ${tee.totalYards.toLocaleString('en-US')} yds` : ''}
-            {tee ? ' · ' : ''}{course && course.holes.length === 9 ? (r.round.holes === 'all' ? '18 holes (twice around)' : '9 holes') : r.round.holes === 'all' ? '18 holes' : `${r.round.holes === 'front' ? 'Front' : 'Back'} 9`}{view.event.format.team === 'scramble' ? ' · Scramble' : ''}
+            {tee ? ' · ' : ''}{course && course.holes.length === 9 ? (r.round.holes === 'all' ? '18 holes (twice around)' : '9 holes') : r.round.holes === 'all' ? '18 holes' : `${r.round.holes === 'front' ? 'Front' : 'Back'} 9`}{view.event.format.team === 'scramble' ? ' · Scramble' : ''}{view.event.format.venue === 'sim' ? ' · Simulator' : ''}{view.event.format.startHole ? ` · Start on hole ${view.event.format.startHole}` : ''}{view.event.format.side ? ' · 2v2 best ball' : ''}
           </Text>
 
           <View style={styles.slots}>

@@ -229,6 +229,7 @@ function Overview({ track, range, setRange }: { track: 'course' | 'sim'; range: 
           <GreenMap
             entered={a.approach.entered}
             hit={a.approach.hit}
+            recorded={a.approach.misses.recorded}
             left={a.approach.misses.left}
             right={a.approach.misses.right}
             short={a.approach.misses.short}

@@ -143,7 +143,7 @@ export function EventRoundTicket({ eventId, roundId, compact = true, withEventNa
       date={r.round.scheduledOn}
       kicker={kicker}
       title={r.courseName}
-      meta={`${r.round.teeTime ? formatTeeTime(r.round.teeTime) : 'Tee time TBD'} · ${holes}${event.format.team === 'scramble' ? ' · Scramble' : ''}`}
+      meta={`${r.round.teeTime ? formatTeeTime(r.round.teeTime) : 'Tee time TBD'} · ${holes}${event.format.team === 'scramble' ? ' · Scramble' : ''}${outing && event.format.venue === 'sim' ? ' · Sim' : ''}`}
       players={players}
       playersText={showMembers
         ? `${view.joined.length} ${view.joined.length === 1 ? 'player' : 'players'}`

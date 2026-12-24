@@ -9,7 +9,7 @@ export const appName = (): string => Constants.expoConfig?.name ?? 'This app';
 
 /** Who runs the app and how to reach them. Shown at the end of both documents. */
 export const LEGAL = {
-  updated: 'November 30, 2026',
+  updated: 'December 24, 2026',
   /** Contact for privacy questions and data requests. */
   contact: '',
   /** State whose law governs the terms. */
@@ -64,7 +64,7 @@ export function privacyPolicy(name = appName()): LegalSection[] {
     {
       heading: 'Keeping and deleting your data',
       paragraphs: [
-        'We keep your data while you have an account. You can delete a round at any time, and Settings → Delete account permanently removes your account, profile, photo, rounds, friendships, comments, reactions, and any leagues or events you organise (for all their members).',
+        'We keep your data while you have an account. You can delete a round at any time, and Settings → Delete account permanently removes your account, profile, photo, rounds, friendships, comments, reactions, and any leagues or events you organize (for all their members).',
         'If friends logged rounds you were tagged on, their rounds keep the scores they entered for you, without a link to your account.',
       ],
     },
@@ -118,6 +118,16 @@ export function termsOfService(name = appName()): LegalSection[] {
       heading: 'Collectibles and badges',
       paragraphs: [
         'Collectibles, badges and the app’s artwork are for use in the app. They have no cash value and can’t be sold or transferred.',
+      ],
+    },
+    {
+      heading: 'Premium',
+      paragraphs: [
+        `Premium is an optional paid plan, monthly or yearly, that lets you start extras such as side matches, leagues and tournaments, and adds more stats and collectibles. Joining and playing what someone else set up is free. What Premium includes may change.`,
+        'While Premium is in preview, nothing is charged and no card is asked for. A plan lasts for the period you pick, doesn’t renew by itself, and you can cancel it in the app, which ends it right away. We may change or end the preview.',
+        'When paid subscriptions start, you’ll buy them through the App Store, with the price and length shown before you buy. Payment is charged to your Apple Account when you confirm. A subscription renews automatically for the same length, at the price then in effect, unless you cancel at least 24 hours before the current period ends. You can manage or cancel it in your Apple Account settings, and you keep Premium until the period you paid for ends. Refunds are handled by Apple under its terms.',
+        'Deleting the app or your account doesn’t cancel an App Store subscription, so cancel it first.',
+        'When Premium ends, Premium features are locked again. Framed Scorecards you’ve already earned stay, but no longer update.',
       ],
     },
     {
