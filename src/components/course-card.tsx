@@ -1,6 +1,6 @@
 /**
  * A course trading card (docs/plan/trading-cards.md), drawn in code over the course's painting. The set decides the
- * design, the variant's rarity decides the finish. It tilts as you tilt your phone (the foil and light move with it);
+ * design, the variant's rarity decides the finish (the 2027 base card's frame is in components/cards/frame27.tsx). It tilts as you tilt your phone (the foil and light move with it);
  * tap to turn it over.
  */
 import { useEffect, useRef, type ReactNode } from 'react';
@@ -8,11 +8,13 @@ import { Platform, StyleSheet, Text, View, type StyleProp, type ViewStyle } from
 import { Easing, SensorType, useAnimatedReaction, useAnimatedSensor, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming, type SharedValue } from 'react-native-reanimated';
 import { Circle, Path, Rect } from 'react-native-svg';
 
-import { courseHeroKeys, SceneImage } from '@/art/components';
+import { courseHeroKeys, Mark, SceneImage } from '@/art/components';
 import {
-  CARD_H, CARD_RADIUS, CARD_W, Dots, Drawing, FOIL, Frost, GlareSpot, Gradient, HoleSketch, ink, InsertTag, Line, ParTrim, Pips,
-  rarityLevel, Scrim, Songbirds,
+  CARD_H, CARD_RADIUS, CARD_W, Dots, Drawing, FOIL, Frost, GlareSpot, Gradient, HoleSketch, ink, InsertTag, Line, Pips,
+  rarityLevel, Scrim,
 } from '@/components/cards/art';
+import { FINISHES, Frame27Base, Frame27Foil, Frame27Top, type Finish } from '@/components/cards/frame27';
+import { CardSignature } from '@/components/cards/signature';
 import { Animated, Tap } from '@/components/motion';
 import { cardSet, cardVariant } from '@/data/config/cards';
 import { variantTitle, type InsertDesign, type Rarity } from '@/domain/cards';
@@ -31,10 +33,10 @@ interface Box { x: number; y: number; w: number; h: number; r: number }
 const place = (b: Box, k: number): ViewStyle => ({ position: 'absolute', left: b.x * k, top: b.y * k, width: b.w * k, height: b.h * k, borderRadius: b.r * k, overflow: 'hidden' });
 const inset = (by: number, bottom = by, r = CARD_RADIUS - by / 2): Box => ({ x: by, y: by, w: CARD_W - by * 2, h: CARD_H - by - bottom, r: Math.max(0, r) });
 
-/** Where the painting goes. An albatross runs it to the border. */
+/** Where the painting goes. An albatross winter card runs it to the border. */
 function artBox(design: Design, level: number): Box {
   const full = level === 4;
-  if (design === 'poster') return full ? inset(5.6) : { x: 4.6, y: 4.6, w: 90.8, h: 113.9, r: 1 };
+  if (design === 'poster') return { x: 16 / 3, y: 16 / 3, w: 268 / 3, h: 340 / 3, r: 10 / 3 };
   if (design === 'winter') return full ? inset(3.6) : inset(4, 4, 3.5);
   if (design === 'yardage') return { x: 6, y: 19, w: 88, h: 74, r: 0.5 };
   if (design === 'postcard') return { x: 8, y: 8, w: 84, h: 102, r: 0.5 };
@@ -60,6 +62,15 @@ function Falling({ k, up, moving, children }: { k: number; up?: boolean; moving:
       <Drawing box={`0 0 ${CARD_W} ${CARD_H + 74}`}>{children}</Drawing>
     </Animated.View>
   );
+}
+
+/** A foil that shows more as the card tilts its way. */
+function Shimmer({ px, side, children }: { px: SharedValue<number>; side: 0 | 1; children: ReactNode }) {
+  const fade = useAnimatedStyle(() => {
+    const t = Math.max(0, Math.min(1, (px.value - 0.5) * 2.4 + 0.5));
+    return { opacity: 0.1 + 0.9 * (side ? t : 1 - t) };
+  });
+  return <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, fade]}>{children}</Animated.View>;
 }
 
 /** One face of the card at a given turn and tilt; it's hidden once it faces away. */
@@ -110,7 +121,7 @@ function roundNote(s?: RoundSummary): [string, string] {
   return [birdie ? `Birdie on ${birdie.hole.number}!` : `${s.pars} ${s.pars === 1 ? 'par' : 'pars'} today`, `Shot ${s.strokes}`];
 }
 
-export function CourseCard({ course, variant, setId = '2027', date, roundId, width = 300, interactive = true, copies = 1, style }: {
+export function CourseCard({ course, variant, setId = '2027', date, roundId, width = 300, interactive = true, copies = 1, unsigned, style }: {
   course: CardCourse;
   /** A variant id from the set (e.g. 'eagle' or 'insert-postcard'). */
   variant: string;
@@ -124,6 +135,8 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
   interactive?: boolean;
   /** How many of this card you have: from two up, a pill in the corner says so. */
   copies?: number;
+  /** Still in its pack: a signed card hasn't been signed yet, so it can sign itself as it comes out. */
+  unsigned?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
   const data = useAppData();
@@ -159,10 +172,14 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
   const summary = roundId ? data.summaries.get(roundId) : undefined;
   const art = artBox(design, level);
   const moving = interactive;
+  // The 2027 base card has its own frame; inserts and event cards are drawn as before.
+  const finish: Finish | undefined = design === 'poster' && rarity !== 'insert' ? FINISHES[rarity] : undefined;
+  // Small cards skip the fine grain and the moving foil, which can't be seen at that size.
+  const detail = width >= 130;
 
   const front = (
     <>
-      <Surface design={design} level={level} k={k} px={px} py={py} />
+      {finish ? null : <Surface design={design} level={level} k={k} px={px} py={py} />}
 
       <View style={place(art, k)}>
         <View style={{ position: 'absolute', left: -art.x * k, top: -art.y * k, width: CARD_W * k, height }}>
@@ -176,19 +193,18 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
             <Frost />
           </>
         ) : null}
-        {level >= 3 ? (
+        {level >= 3 && !finish ? (
           <Drift px={px} py={py} by={90} k={k} grow={50} style={[styles.holo, { opacity: level === 4 ? 0.4 : 0.65 }]}>
             <Gradient colors={level === 4 ? FOIL.holoGold : design === 'winter' ? FOIL.holoIce : FOIL.holo} />
           </Drift>
         ) : null}
-        {level >= 3 ? (
+        {level >= 3 && !finish ? (
           <Drift px={px} py={py} by={26} k={k} grow={15} style={styles.sparkle}>
             <Drawing><Dots step={[17, 21]} r={0.45} color="#fff" /></Drawing>
           </Drift>
         ) : null}
-        {design === 'poster' ? <Scrim top="#1c1208" bottom={level === 4 ? '#3a1408' : undefined} /> : null}
         {design === 'winter' ? <Scrim bottom="#0a2546" /> : null}
-        {design === 'yardage' || design === 'postcard' || design === 'scorecard' ? null : level === 4 ? (
+        {design !== 'winter' ? null : level === 4 ? (
           <View style={{ position: 'absolute', left: -art.x * k, top: -art.y * k }}>
             <Falling k={k} up moving={moving}><Dots step={[27, 37]} r={0.7} color="#ffe9a3" /></Falling>
           </View>
@@ -200,15 +216,30 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
         ) : null}
       </View>
 
-      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-        <Drawing>
-          <FrontInk design={design} level={level} rarity={def.name} course={course} date={date} year={set.start.slice(0, 4)} setName={set.name} summary={summary} />
-        </Drawing>
-      </View>
-
-      {design === 'poster' && rarity === 'birdie' ? (
-        <Drift px={px} py={py} by={1.6} k={k}><Drawing><Songbirds /></Drawing></Drift>
-      ) : null}
+      {finish ? (
+        <>
+          <Frame27Base finish={finish} courseId={course.id} detail={detail} />
+          {finish.texture && detail ? (
+            <>
+              <Shimmer px={px} side={0}><Frame27Foil finish={finish} courseId={course.id} side={0} /></Shimmer>
+              <Shimmer px={px} side={1}><Frame27Foil finish={finish} courseId={course.id} side={1} /></Shimmer>
+            </>
+          ) : null}
+          <Frame27Top finish={finish} name={course.name} place={`${course.city}, ${course.state}`} detail={detail} />
+          <View pointerEvents="none" style={{ position: 'absolute', left: width * 0.087, top: height * 0.056 }}>
+            <Mark size={width * 0.19} onDark />
+          </View>
+          {finish.signature ? (
+            <CardSignature courseName={course.name} ink={finish.signature.ink[0]} glow={finish.signature.glow} shade={finish.body[1]} play={interactive} hidden={unsigned} />
+          ) : null}
+        </>
+      ) : (
+        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+          <Drawing>
+            <FrontInk design={design} level={level} rarity={def.name} course={course} date={date} year={set.start.slice(0, 4)} setName={set.name} summary={summary} />
+          </Drawing>
+        </View>
+      )}
 
       {level !== 0 ? (
         // the light that moves as you tilt (a Bogey is matte)
@@ -216,7 +247,7 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
       ) : null}
 
       {copies > 1 ? (
-        <View style={[styles.copies, { top: height * 0.035, right: width * 0.055, paddingHorizontal: width * 0.035, borderRadius: width }]}>
+        <View style={[styles.copies, finish ? { top: height * 0.15, left: width * 0.09 } : { top: height * 0.035, right: width * 0.055 }, { paddingHorizontal: width * 0.035, borderRadius: width }]}>
           <Text style={[styles.copiesText, { fontSize: Math.max(9, width * 0.07), lineHeight: Math.max(13, width * 0.1) }]}>{copies}×</Text>
         </View>
       ) : null}
@@ -230,7 +261,7 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
       <Animated.View pointerEvents="none" style={[styles.face, { borderRadius: radius }, frontStyle]}>{front}</Animated.View>
       {interactive ? (
         <Animated.View pointerEvents="none" style={[styles.face, { borderRadius: radius }, backStyle]}>
-          <Drawing><Back design={design} course={course} date={date} title={variantTitle(def)} setName={set.name} odds={def.odds} summary={summary} /></Drawing>
+          <Drawing><Back design={design} finish={finish} course={course} date={date} title={variantTitle(def)} setName={set.name} odds={def.odds} summary={summary} /></Drawing>
         </Animated.View>
       ) : null}
     </>
@@ -253,14 +284,6 @@ function Surface({ design, level, k, px, py }: { design: Design; level: number; 
   const panel = (by: number, child: ReactNode) => <View style={place(inset(by), k)}>{child}</View>;
   const fill = (color: string) => <View style={[StyleSheet.absoluteFill, { backgroundColor: color }]} />;
 
-  if (design === 'poster') {
-    if (level === 4) return foil(FOIL.gold);
-    const paper = panel(level >= 2 ? 5 : 4.6, fill(ink.paper));
-    if (level === 3) return <>{foil(FOIL.rainbow)}{paper}</>;
-    if (level === 2) return <>{fill('#DDE9E4')}{paper}</>;
-    if (level === 1) return <>{fill(ink.forest)}{paper}</>;
-    return fill(ink.paper);
-  }
   if (design === 'winter') {
     const ice = <Gradient colors={['#dbeefb', '#8fb6d6', '#2c5379']} />;
     if (level === 0) return ice;
@@ -279,21 +302,6 @@ function FrontInk({ design, level, rarity, course, date, year, setName, summary 
   const town = `${course.city}, ${course.state}`;
   const day = formatDate(date);
   const short = `’${year.slice(2)}`;
-  const full = level === 4;
-
-  if (design === 'poster') {
-    return (
-      <>
-        {level === 1 ? <ParTrim /> : null}
-        <Line text="COME PLAY" y={11.5} size={4} color={ink.cream} spacing={1.8} shadow="#0006" />
-        <Line text={name.toUpperCase()} y={24} size={11.5} font="poster" color={ink.cream} room={84} shadow={ink.forest} />
-        {full ? null : <Rect x={4.6} y={118.5} width={90.8} height={20} fill={ink.brick} />}
-        <Line text={town.toUpperCase()} y={full ? 129 : 128.5} size={7} font="poster" color={ink.cream} room={82} />
-        <Line text={day.toUpperCase()} y={full ? 135.5 : 135} size={3.6} color={ink.cream} spacing={0.5} />
-        <Pips level={level} label={rarity} y={full ? 143 : 143} color={full ? '#FFE9A3' : ink.forest} />
-      </>
-    );
-  }
 
   if (design === 'winter') {
     return (
@@ -395,13 +403,13 @@ function G24() {
 }
 
 /** The back: what you shot, and what you pulled. */
-function Back({ design, course, date, title, setName, odds, summary }: {
-  design: Design; course: CardCourse; date: string; title: string; setName: string; odds: number; summary?: RoundSummary;
+function Back({ design, finish, course, date, title, setName, odds, summary }: {
+  design: Design; finish?: Finish; course: CardCourse; date: string; title: string; setName: string; odds: number; summary?: RoundSummary;
 }) {
   const light = design === 'yardage' || design === 'postcard' || design === 'scorecard';
-  const bg = light ? ink.yardage : design === 'poster' ? ink.brick : '#1d4064';
+  const bg = finish ? finish.body[1] : light ? ink.yardage : '#1d4064';
   const fg = light ? ink.yardageInk : ink.cream;
-  const edge = light ? ink.yardageInk : design === 'poster' ? ink.paper : ink.ice;
+  const edge = finish ? finish.m[1] : light ? ink.yardageInk : ink.ice;
   const facts: [string, string][] = summary
     ? [['Score', String(summary.strokes)], ['Holes', String(summary.holesPlayed)], ['Birdies', String(summary.birdies + summary.eagles)], ['Odds', `${odds}%`]]
     : [['Odds', `${odds}%`]];

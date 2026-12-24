@@ -244,7 +244,7 @@ export function PackReveal({ course, setId = '2027', variantId, insertId, copies
           </ScrollView>
         ) : (
           <Animated.View style={[{ position: 'absolute' }, cardStyle]}>
-            <CourseCard course={course} variant={variantId} setId={setId} date={date} roundId={roundId} width={cardW} copies={stage === 'revealed' ? copies : 1} interactive={stage === 'revealed'} />
+            <CourseCard course={course} variant={variantId} setId={setId} date={date} roundId={roundId} width={cardW} copies={stage === 'revealed' ? copies : 1} interactive={stage === 'revealed'} unsigned={stage !== 'revealed'} />
           </Animated.View>
         )}
 
