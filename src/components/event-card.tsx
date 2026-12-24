@@ -1,7 +1,7 @@
 /**
  * League / tournament card: a forest header with the format and players, then progress through the schedule,
  * where you stand, and the next round. Tappable in lists; `header` is the version at the top of the event page
- * (adds the organizer and the join code).
+ * (adds the organizer and the join code, and the next round becomes a tear-off stub with Start now).
  */
 import { router } from 'expo-router';
 import { Share, StyleSheet, Text, View } from 'react-native';
@@ -9,13 +9,14 @@ import { Share, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@/components/icons';
 import { Tap } from '@/components/motion';
 import { RoundTicket } from '@/components/round-ticket';
+import { Tear } from '@/components/schedule-form';
 import { AvatarStack } from '@/components/social';
 import { ProgressBar } from '@/components/ui';
 import { FORMAT_LABEL, KIND_LABEL, seasonOver } from '@/domain/competition';
 import { formatDay, formatTeeTime, todayISO } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
 import { useAppData } from '@/state/app-data';
-import { myEventRound, startEventRoundHref, useEvent, type EventView } from '@/state/events';
+import { myEventRound, startEventRoundHref, useEvent, type EventRoundView, type EventView } from '@/state/events';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 
 const ordinal = (n: number) => `${n}${['th', 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10 < 4 ? n % 10 : 0]}`;
@@ -68,11 +69,13 @@ export function EventCard({ eventId, header = false }: { eventId: string; header
             <ProgressBar variant="segments" value={played} max={total} />
           </View>
         ) : null}
-        <View style={styles.nextRow}>
-          <Icon name="calendar" size={15} color={next?.status === 'today' ? colors.fairway : colors.inkMuted} />
-          <Text style={[styles.next, next?.status === 'today' && styles.nextToday]} numberOfLines={1}>{next ? `Next: ${nextLine}` : nextLine}</Text>
-          {header ? null : <Icon name="chevron-right" size={16} color={colors.inkMuted} />}
-        </View>
+        {header && next ? null : (
+          <View style={styles.nextRow}>
+            <Icon name="calendar" size={15} color={next?.status === 'today' ? colors.fairway : colors.inkMuted} />
+            <Text style={[styles.next, next?.status === 'today' && styles.nextToday]} numberOfLines={1}>{next ? `Next: ${nextLine}` : nextLine}</Text>
+            {header ? null : <Icon name="chevron-right" size={16} color={colors.inkMuted} />}
+          </View>
+        )}
         {header ? (
           <Tap onPress={share} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={`Join code ${event.joinCode}, share`} style={styles.code}>
             <Text style={styles.codeLabel}>JOIN CODE</Text>
@@ -81,6 +84,7 @@ export function EventCard({ eventId, header = false }: { eventId: string; header
           </Tap>
         ) : null}
       </View>
+      {header && next ? <NextStub view={view} round={next} /> : null}
     </>
   );
 
@@ -91,7 +95,53 @@ export function EventCard({ eventId, header = false }: { eventId: string; header
   );
 }
 
+/** The bottom of the event page's card: a tear-off stub for the next round. */
+function NextStub({ view, round: r }: { view: EventView; round: EventRoundView }) {
+  const data = useAppData();
+  const mine = myEventRound(data, r.round.id);
+  const joined = view.myMembership?.status === 'joined';
+  const today = r.status === 'today';
+  const [weekday, month, day] = formatDay(r.round.scheduledOn).replace(',', '').split(' ');
+  const holes = r.round.holes === 'all' ? '18 holes' : r.round.holes === 'front' ? 'Front 9' : 'Back 9';
+  const meta = `${r.round.teeTime ? formatTeeTime(r.round.teeTime) : 'Tee time TBD'} · ${holes}`;
+  const action = joined && !mine ? { label: 'Start now', href: startEventRoundHref(r.round.id) } : mine?.status === 'active' ? { label: 'Resume', href: `/round/play/${mine.id}` as const } : null;
+  return (
+    <>
+      <Tear />
+      {/* Two buttons side by side, never one inside the other. */}
+      <View style={styles.stub}>
+        <Tap onPress={() => router.push(`/event/${view.event.id}/round/${r.round.id}`)} scaleTo={0.98} accessibilityRole="button" accessibilityLabel={`${today ? 'Today' : 'Up next'}: ${r.round.name}, ${r.courseName}, ${formatDay(r.round.scheduledOn)}, ${meta}`} style={styles.stubMain}>
+          <View style={styles.date}>
+            <Text style={styles.dateSmall}>{weekday.toUpperCase()}</Text>
+            <Text style={styles.dateDay}>{day}</Text>
+            <Text style={styles.dateSmall}>{month.toUpperCase()}</Text>
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.stubKicker} numberOfLines={1}>{`${today ? 'TODAY' : 'UP NEXT'} · ${r.round.name.toUpperCase()}`}</Text>
+            <Text style={styles.stubCourse} numberOfLines={1}>{shortCourseName(r.courseName)}</Text>
+            <Text style={styles.stubMeta} numberOfLines={1}>{mine?.status === 'complete' ? `${meta} · ✓ posted` : meta}</Text>
+          </View>
+        </Tap>
+        {action ? (
+          <Tap onPress={() => router.push(action.href)} haptic="press" scaleTo={0.95} swish accessibilityRole="button" style={styles.log}>
+            <Icon name="flag" size={14} color={colors.cream} />
+            <Text style={styles.logText}>{action.label}</Text>
+          </Tap>
+        ) : null}
+      </View>
+    </>
+  );
+}
+
 const styles = themed(() => StyleSheet.create({
+  stub: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.lg, paddingTop: space.xs, paddingBottom: space.md },
+  stubMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.md },
+  date: { width: 36, alignItems: 'center' },
+  dateSmall: { fontFamily: fonts.bodySemibold, fontSize: 9, letterSpacing: 1, color: colors.inkMuted },
+  dateDay: { fontFamily: fonts.displayBold, fontSize: 21, lineHeight: 25, color: colors.fairway, fontVariant: ['lining-nums'] },
+  stubKicker: { fontFamily: fonts.bodySemibold, fontSize: 9, letterSpacing: 1.2, color: colors.goldText },
+  stubCourse: { fontFamily: fonts.displayBold, fontSize: 17, color: colors.fairway },
+  stubMeta: { ...type.caption, fontSize: 12, color: colors.inkMuted },
   card: { borderRadius: radius.xl, overflow: 'hidden', backgroundColor: colors.creamLight, ...shadow.card },
   band: { backgroundColor: colors.fairway, padding: space.lg, gap: space.sm },
   bandTop: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
