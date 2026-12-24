@@ -23,7 +23,7 @@ import { useAppData } from '@/state/app-data';
 import { colors, fonts, radius, space, themed, type } from '@/theme';
 
 const FEATURES: { id: PremiumFeature | 'mark'; icon: IconName; title: string; body: string }[] = [
-  { id: 'side-match', icon: 'users', title: 'Side matches', body: 'Start a 2v2 best-ball match for your group, match or stroke play, gross or net. Everyone in the group plays it for free.' },
+  { id: 'side-match', icon: 'users', title: 'Side games', body: 'Start skins, Stableford, match play, nines, Nassau or a 2v2 best ball for your group, gross or net. Everyone in the group plays it for free.' },
   { id: 'leagues', icon: 'calendar', title: 'Leagues & tournaments', body: 'Create and run them: schedules, standings, custom points and seasons. Members join and play for free.' },
   { id: 'stats', icon: 'chart', title: 'Every stats window', body: 'Last 10 and 20 rounds, the last 12 months, past seasons and all time, plus scoring by hole type, misses and putting.' },
   { id: 'handicap', icon: 'trend', title: 'Handicap projection', body: 'See where your index is heading over your next few rounds, with a likely range, on top of your handicap history.' },

@@ -21,6 +21,7 @@ import { prefetchHoleMaps, setHoleMaps, type HoleMapRow } from '@/data/hole-maps
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import type { AppSnapshot, CourseReport, EventRoundChanges, NewEvent, NewEventRound, PremiumStatus, ProfileChanges, Repository, SyncNotice, SyncStatus } from './repository';
+import type { SideGame } from '@/domain/sideGames';
 import type { SideMatch } from '@/domain/sideMatch';
 import type { CourseCard } from '@/domain/cards';
 import { parseShowcase } from '@/domain/showcase';
@@ -299,6 +300,7 @@ export class SupabaseRepository implements Repository {
       eventRounds: byId(prev.eventRounds, next.eventRounds),
       eventMatches: byId(prev.eventMatches, next.eventMatches),
       sideMatches: keepSame(prev.sideMatches, next.sideMatches, (m) => m.groupKey),
+      sideGames: keepSame(prev.sideGames, next.sideGames, (g) => g.groupKey),
       premiumStatus: keepValue(prev.premiumStatus, next.premiumStatus),
       cards: next.cards && prev.cards ? byId(prev.cards, next.cards) : next.cards,
     };
@@ -504,7 +506,7 @@ export class SupabaseRepository implements Repository {
     if (this.snap && !force) return this.snap;
     await this.readOutbox();
     const me = this.userId;
-    const [ref, friendships, myRoundRows, otherRoundRows, wish, eventRows, memberRows, eventRoundRows, matchRows, entitlement, sideMatches, cards] = await Promise.all([
+    const [ref, friendships, myRoundRows, otherRoundRows, wish, eventRows, memberRows, eventRoundRows, matchRows, entitlement, sideMatches, sideGames, cards] = await Promise.all([
       this.referenceData(),
       this.must(this.db.from('friendships').select('requester_id, addressee_id, status'), 'friendships'),
       // All of your rounds (they're your stats and collection), and other people's most recent ones (feed, groups,
@@ -519,6 +521,7 @@ export class SupabaseRepository implements Repository {
       // Your Premium: the entitlement (with its end date) is the truth; profiles.is_premium is the public mark.
       this.db.from('entitlements').select('premium, source, expires_at, updated_at').eq('profile_id', me).maybeSingle(),
       this.loadSideMatches(),
+      this.loadSideGames(),
       this.loadCards(),
     ]);
     const events = (eventRows as EventRow[]).map(toEvent);
@@ -588,6 +591,7 @@ export class SupabaseRepository implements Repository {
       eventRounds,
       eventMatches,
       sideMatches,
+      sideGames,
       premiumStatus: premium,
       cards,
     });
@@ -795,11 +799,12 @@ export class SupabaseRepository implements Repository {
     // The group's side match too, so a change on one phone shows on the others.
     const side = await this.loadSideMatches(groupKey);
     const sideMatches = [...snap.sideMatches.filter((x) => x.groupKey !== groupKey), ...side];
-    this.snap = { ...snap, rounds: merge(snap.rounds, true), friendRounds: merge(snap.friendRounds, false), sideMatches };
+    const sideGames = [...snap.sideGames.filter((x) => x.groupKey !== groupKey), ...(await this.loadSideGames(groupKey))];
+    this.snap = { ...snap, rounds: merge(snap.rounds, true), friendRounds: merge(snap.friendRounds, false), sideMatches, sideGames };
     this.reapplyOutbox();
     // Nothing new: hand back the same copy, so the whole app isn't redrawn every tick.
     const ids = new Set(fresh.map((r) => r.id));
-    const group = (s: AppSnapshot) => JSON.stringify([s.rounds.filter((r) => ids.has(r.id)), s.friendRounds.filter((r) => ids.has(r.id)), s.sideMatches]);
+    const group = (s: AppSnapshot) => JSON.stringify([s.rounds.filter((r) => ids.has(r.id)), s.friendRounds.filter((r) => ids.has(r.id)), s.sideMatches, s.sideGames]);
     if (group(this.snap!) === group(snap)) this.snap = snap;
     return this.snap!;
   }
@@ -833,6 +838,39 @@ export class SupabaseRepository implements Repository {
       }
     }
     if (this.snap) this.patch({ sideMatches: [...this.snap.sideMatches.filter((x) => x.groupKey !== sm.groupKey), { ...sm, createdBy: sm.createdBy ?? this.userId }] });
+  }
+
+  /** Side games you can see (or one group's). Tolerant like side matches: no table yet = none. */
+  private async loadSideGames(groupKey?: string): Promise<SideGame[]> {
+    let q = this.db.from('side_games').select('group_key, game, basis, players, created_by');
+    if (groupKey) q = q.eq('group_key', groupKey);
+    const { data, error } = await q;
+    if (error || !data) return [];
+    return (data as { group_key: string; game: SideGame['game']; basis: SideGame['basis']; players: string[]; created_by: string }[])
+      .map((r) => ({ groupKey: r.group_key, game: r.game, basis: r.basis, players: r.players, createdBy: r.created_by }));
+  }
+
+  async setSideGame(sg: SideGame) {
+    // Like a side match: the group's rounds must be uploaded first, and only an insert needs Premium.
+    await this.flushOutbox();
+    const row = { game: sg.game, basis: sg.basis, players: sg.players, updated_at: new Date().toISOString() };
+    const exists = this.snap?.sideGames.some((x) => x.groupKey === sg.groupKey);
+    const update = () => this.must(this.db.from('side_games').update(row).eq('group_key', sg.groupKey), 'save side game');
+    if (exists) await update();
+    else {
+      try {
+        await this.must(this.db.from('side_games').insert({ group_key: sg.groupKey, ...row }), 'save side game');
+      } catch (e) {
+        if ((e as { code?: string }).code === '23505') await update();
+        else throw e;
+      }
+    }
+    if (this.snap) this.patch({ sideGames: [...this.snap.sideGames.filter((x) => x.groupKey !== sg.groupKey), { ...sg, createdBy: sg.createdBy ?? this.userId }] });
+  }
+
+  async removeSideGame(groupKey: string) {
+    await this.must(this.db.from('side_games').delete().eq('group_key', groupKey), 'remove side game');
+    if (this.snap) this.patch({ sideGames: this.snap.sideGames.filter((x) => x.groupKey !== groupKey) });
   }
 
   private async loadCards(): Promise<CourseCard[]> {

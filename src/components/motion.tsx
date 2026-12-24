@@ -126,21 +126,34 @@ export const popIn = (delay = 0, { from = 0.85, duration = 320 }: { from?: numbe
         .duration(duration)
         .delay(delay);
 
-/** Number that counts up from 0 the first time it appears. */
-export function CountUp({ value, style, duration = 700 }: { value: number; style?: StyleProp<TextStyle>; duration?: number }) {
+/**
+ * Number that counts up from 0 the first time it appears. With `ticks`, the phone ticks as it climbs (spreading out
+ * as the number slows) and gives one firmer tap when it lands.
+ */
+export function CountUp({ value, style, duration = 700, ticks = false }: { value: number; style?: StyleProp<TextStyle>; duration?: number; ticks?: boolean }) {
   const [shown, setShown] = useState(0);
   useEffect(() => {
     let raf = 0;
+    let last = 0;
+    let tickedAt = 0;
     const start = Date.now();
     const tick = () => {
-      const t = Math.min(1, (Date.now() - start) / duration);
+      const now = Date.now();
+      const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
-      setShown(Math.round(value * eased));
+      const next = Math.round(value * eased);
+      setShown(next);
+      if (ticks && next !== last && t < 1 && now - tickedAt > 55) {
+        haptics.select();
+        tickedAt = now;
+      }
+      last = next;
       if (t < 1) raf = requestAnimationFrame(tick);
+      else if (ticks) haptics.press();
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [value, duration]);
+  }, [value, duration, ticks]);
   return <Text style={style}>{shown}</Text>;
 }
 

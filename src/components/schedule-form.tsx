@@ -445,7 +445,7 @@ export function ScheduleForm({ draft }: { draft?: DraftMode }) {
 }
 
 /** Darkens the foot of the painting so the course name reads. */
-function Scrim() {
+export function Scrim() {
   return (
     <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" pointerEvents="none">
       <Defs>

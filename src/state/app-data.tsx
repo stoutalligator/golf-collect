@@ -13,6 +13,7 @@ import { handicapIndex, scoreDifferential } from '@/domain/analytics';
 import { playLayout, ratingFor } from '@/domain/layout';
 import { courseHandicap, seasonOver, strokesPerHole } from '@/domain/competition';
 import { SIDE_MATCH_ALLOWANCE, sideMatchLine, sideMatchResult, sideMatchWinner, sideTeamOf, type SideCard, type SideMatch, type SideResult } from '@/domain/sideMatch';
+import { sideGameResult, strokesOffLow, type SideGame, type SideGameResult } from '@/domain/sideGames';
 import { todayISO } from '@/lib/format';
 import { buildEventView, type EventData } from '@/state/event-view';
 import { courseCollection, type CourseCollection, type ItemState } from '@/domain/collection';
@@ -52,6 +53,22 @@ export interface SideMatchView {
   /** Net only: players with no handicap (they play off scratch). */
   noHandicap: string[];
   /** A round in the group is still in progress (the side match can still be changed). */
+  open: boolean;
+}
+
+/** A group's side game (skins, Stableford, match, nines, Nassau) as the screens show it. */
+export interface SideGameView {
+  sg: SideGame;
+  result: SideGameResult;
+  /** The round's hole numbers and pars, in the order `result` lists them. */
+  holes: { number: number; par: number }[];
+  /** In `sg.players` order. */
+  players: Player[];
+  /** Gross strokes per player id, per hole (null = not entered). */
+  scores: Record<string, (number | null)[]>;
+  /** Net only: players with no handicap (they play off scratch). */
+  noHandicap: string[];
+  /** A round in the group is still in progress (the game can still be changed). */
   open: boolean;
 }
 
@@ -124,9 +141,12 @@ export interface AppData extends AppSnapshot {
   roundGroup(round: Round): Round[];
   /** The 2v2 best-ball side match on this round's group, worked out from everyone's scores (or undefined). */
   sideMatchFor(round: Round): SideMatchView | undefined;
+  sideGameFor(round: Round): SideGameView | undefined;
   /** Add or change a group's side match (while a round in the group is in progress). */
   setSideMatch(sm: SideMatch): Promise<void>;
   removeSideMatch(groupKey: string): Promise<void>;
+  setSideGame(sg: SideGame): Promise<void>;
+  removeSideGame(groupKey: string): Promise<void>;
   earnedInRound(round: Round): RoundEarnings;
   layoutFor(round: Round): HoleLayout | undefined;
   /** Full scorecard when loaded (see `useCourse` / `loadCourses`). */
@@ -191,7 +211,7 @@ const NEARBY_COUNT = 25;
 const EMPTY: AppSnapshot = {
   me: { id: 'me', name: '', initials: '', isMe: true }, friends: [], others: [], requests: { incoming: [], outgoing: [] },
   courseIndex: [], courses: [], simCourses: [], rounds: [], friendRounds: [], wishlist: [], social: { reactions: {}, comments: {} },
-  events: [], eventMembers: [], eventRounds: [], eventMatches: [], sideMatches: [],
+  events: [], eventMembers: [], eventRounds: [], eventMatches: [], sideMatches: [], sideGames: [],
 };
 
 const byNewest = (a: Round, b: Round) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt);
@@ -339,7 +359,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   // search results don't redo anyone's stats; a group refresh re-summarises only the rounds that changed.
   const {
     courses, simCourses, rounds: myRounds, friendRounds, me, friends, others,
-    events, eventMembers, eventRounds, eventMatches, sideMatches: sideMatchList, social, courseIndex,
+    events, eventMembers, eventRounds, eventMatches, sideMatches: sideMatchList, sideGames: sideGameList, social, courseIndex,
   } = snap;
   const premiumEnded = snap.premiumStatus?.ended;
   const indexMap = useMemo(() => new Map(courseIndex.map((c) => [c.id, c])), [courseIndex]);
@@ -457,6 +477,47 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       };
     };
 
+    // Side game for a round's group, worked out from each player's own card.
+    const sideGames = new Map(sideGameList.map((g) => [g.groupKey, g]));
+    const sideGameFor = (round: Round): SideGameView | undefined => {
+      const sg = sideGames.get(roundGroupKey(round));
+      if (!sg) return undefined;
+      const group = roundGroup(round);
+      const layout = layoutFor(round);
+      const holes = round.holeNumbers.map((n) => layout?.holes.find((h) => h.number === n)).filter((h): h is NonNullable<typeof h> => !!h);
+      const course = round.kind === 'course' || round.kind === 'sim' ? courseMap.get(round.courseId) : undefined;
+      const noHandicap: string[] = [];
+      const scores: Record<string, (number | null)[]> = {};
+      const theirs = sg.players.map((pid) => group.find((g) => roundOwner(g) === pid && g.format !== 'scramble'));
+      // Net: course handicap per player; head-to-head games then play off the lowest.
+      const handicaps = sg.players.map((pid, i) => {
+        if (sg.basis !== 'net') return 0;
+        const index = baseData(pid)?.handicap ?? null;
+        const tee = course?.tees.find((t) => t.id === (theirs[i]?.teeId ?? round.teeId));
+        if (index === null || !tee) { noHandicap.push(players.get(pid)?.name.split(' ')[0] ?? 'Player'); return 0; }
+        return courseHandicap(index, tee, { allowance: 100, holesPlayed: holes.length, courseHoles: course?.holes.length });
+      });
+      const low = strokesOffLow(sg.game) ? Math.min(...handicaps) : 0;
+      const cards: SideCard[] = sg.players.map((pid, k) => {
+        const r = theirs[k];
+        const own = r?.scores[roundOwner(r)] ?? [];
+        scores[pid] = round.holeNumbers.map((n) => {
+          const i = r ? r.holeNumbers.indexOf(n) : -1;
+          return i >= 0 ? own[i]?.strokes ?? null : null;
+        });
+        const per = sg.basis === 'net' ? strokesPerHole(handicaps[k] - low, holes) : undefined;
+        return { playerId: pid, scores: scores[pid], strokes: per ? holes.map((h) => per.get(h.number) ?? 0) : undefined };
+      });
+      const inGame = theirs.filter((r) => !!r);
+      const final = inGame.length > 0 && inGame.every((r) => r!.status === 'complete');
+      return {
+        sg, scores, noHandicap, holes: holes.map((h) => ({ number: h.number, par: h.par })),
+        result: sideGameResult(sg, cards, holes.map((h) => h.par), final),
+        players: sg.players.map((pid) => players.get(pid) ?? { ...me, id: pid, name: 'Player', avatarUrl: undefined }),
+        open: group.some((g) => g.status === 'active'),
+      };
+    };
+
     // Badges that need other players' handicaps: best-ball feats (net matches) and tournament / league results.
     const sideFeat = (roundId: string) => {
       const r = roundMap.get(roundId);
@@ -545,6 +606,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       courseMap,
       simMap,
       sideMatchFor,
+      sideGameFor,
       summaries,
       roundsByDate: meData.rounds,
       courseStats: meData.courseStats,
@@ -562,7 +624,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       courseById: (id: string) => courseMap.get(id),
       simCourseById: (id: string) => simMap.get(id),
     };
-  }, [courses, simCourses, myRounds, friendRounds, me, friends, others, events, eventMembers, eventRounds, eventMatches, sideMatchList, premiumEnded]);
+  }, [courses, simCourses, myRounds, friendRounds, me, friends, others, events, eventMembers, eventRounds, eventMatches, sideMatchList, sideGameList, premiumEnded]);
 
   // The feed: completed rounds, newest first. What each round earned is worked out only when its post is shown.
   const feed = useMemo<FeedPost[]>(() => {
@@ -664,6 +726,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     },
     setSideMatch: async (sm) => { await repo!.setSideMatch(sm); await reload(); },
     removeSideMatch: async (key) => { await repo!.removeSideMatch(key); await reload(); },
+    setSideGame: async (sg) => { await repo!.setSideGame(sg); await reload(); },
+    removeSideGame: async (key) => { await repo!.removeSideGame(key); await reload(); },
     loadCourses: async (ids) => { await repo!.loadCourses(ids); await reload(); },
     searchPlayers: (q) => repo!.searchPlayers(q),
     sendFriendRequest: async (id) => { await repo!.sendFriendRequest(id); await reload(); },

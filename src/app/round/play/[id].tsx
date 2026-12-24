@@ -18,12 +18,15 @@ import { realHoleNumber } from '@/domain/layout';
 import { formatToPar } from '@/domain/stats';
 import { isScramble, matchLine, matchStatus, teamNumbers, toParThru } from '@/domain/teams';
 import { teeSpot, yardsBetween } from '@/domain/holeMap';
+import { sideGamesFor } from '@/domain/sideGames';
 import { roundGroupKey, roundOwner, type HoleScore, type Round } from '@/domain/types';
 import { useAppData } from '@/state/app-data';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 import { Tap } from '@/components/motion';
 import { SyncNotices } from '@/components/sync-notices';
 import { usePremiumGate } from '@/components/premium';
+import { GameMark, gameName, SideGameBoard, tabBadge } from '@/components/side-games/board';
+import { SideGameSheet } from '@/components/side-games/picker';
 import { SideMatchBar, SideMatchSheet } from '@/components/side-match';
 import { ScoreMark } from '@/components/score-mark';
 import { haptics } from '@/lib/haptics';
@@ -60,6 +63,9 @@ export default function PlayRound() {
   const gridRef = useRef<ScrollViewInstance>(null);
   const [menu, setMenu] = useState(false);
   const [sideSheet, setSideSheet] = useState(false);
+  const [gameSheet, setGameSheet] = useState(false);
+  // The side game's own tab, beside Score and Map.
+  const [gameTab, setGameTab] = useState(false);
   const [sideNotice, setSideNotice] = useState(sideFailed ? 'Couldn’t start the side match (no signal?). Add it from ⋯ once you’re back online.' : null);
   // Shown when Finish finds holes with no score (cleared when you move to another hole).
   const [notice, setNotice] = useState<string | null>(null);
@@ -165,7 +171,11 @@ export default function PlayRound() {
     .map((pid) => (pid === me ? data.me : data.playerById(pid)))
     .filter((p): p is NonNullable<typeof p> => !!p)
     .sort((a, b) => (a.id === me ? -1 : b.id === me ? 1 : 0));
-  const canSide = !scramble && round.status === 'active' && sidePeople.length === 4 && sidePeople[0].id === me;
+  // One game per group: a side game (skins, nines…) or the 2v2 best-ball match.
+  const game = data.sideGameFor(round);
+  const canSide = !scramble && !game && round.status === 'active' && sidePeople.length === 4 && sidePeople[0].id === me;
+  const canGame = !scramble && !side && round.status === 'active' && sidePeople[0]?.id === me && sideGamesFor(sidePeople.length, round.holeNumbers.length).length > 0;
+  const onGame = gameTab && !!game;
   /** Team (0/1) whose best ball this card's score is on hole i, for the grid underline. */
   const countsFor = (r: Round, i: number): 0 | 1 | undefined => {
     if (!side) return undefined;
@@ -285,12 +295,22 @@ export default function PlayRound() {
           <Text style={styles.running}>{mineNow.thru ? `${formatToPar(mineNow.toPar)} thru ${mineNow.thru}` : ''}</Text>
           <IconButton name="more" label="Round options" onPress={() => setMenu(true)} />
         </View>
-        {showMap ? (
+        {showMap || game ? (
           <Chips
             variant="soft"
-            value={mapOpen ? 'map' : 'score'}
-            onChange={(v) => { if (v === 'map') setFocusId(null); setMapOpen(v === 'map'); }}
-            options={[{ value: 'score', label: 'Score' }, { value: 'map', label: toGreen !== null ? `Map · ${toGreen} yds` : 'Map', mark: <Icon name="map" size={15} color={colors.fairway} /> }]}
+            value={mapOpen ? 'map' : onGame ? 'game' : 'score'}
+            onChange={async (v) => {
+              if (v === 'map') setFocusId(null);
+              // The game reads saved cards, so save what you've entered before showing it.
+              if (v === 'game') { await flush(); setFocusId(null); }
+              setMapOpen(v === 'map');
+              if (v !== 'map') setGameTab(v === 'game');
+            }}
+            options={[
+              { value: 'score', label: 'Score' },
+              ...(showMap ? [{ value: 'map', label: toGreen !== null ? `Map · ${toGreen} yds` : 'Map', mark: <Icon name="map" size={15} color={colors.fairway} /> }] : []),
+              ...(game ? [{ value: 'game', label: `${gameName(game.sg.game)} · ${tabBadge(game, me)}`, mark: <GameMark /> }] : []),
+            ]}
           />
         ) : null}
         {editing ? <Text style={styles.editNote}>Editing a finished round · changes save when you leave</Text> : null}
@@ -303,7 +323,7 @@ export default function PlayRound() {
             <Text style={styles.syncText}>Offline · {data.sync.pending} {data.sync.pending === 1 ? 'save' : 'saves'} on this phone, will sync</Text>
           </Tap>
         ) : null}
-        <View style={styles.grid}>
+        {onGame ? null : <View style={styles.grid}>
           <View style={styles.nameCol}>
             <Tap onPress={() => setCard(true)} haptic="select" accessibilityRole="button" accessibilityLabel="Full scorecard">
               <Text style={styles.gridHeadLabel}>HOLE ▾</Text>
@@ -360,8 +380,8 @@ export default function PlayRound() {
               })}
             </View>
           </ScrollView>
-        </View>
-        {side ? (
+        </View>}
+        {onGame ? null : side ? (
           <SideMatchBar view={side} onPress={canSide && side.open ? () => setSideSheet(true) : undefined} />
         ) : match && rival ? (
           <View style={styles.matchBar} accessibilityLiveRegion="polite">
@@ -372,7 +392,7 @@ export default function PlayRound() {
         {waiting.length ? <Text style={styles.waiting}>Not joined yet: {waiting.map((p) => p!.name.split(' ')[0]).join(', ')}</Text> : null}
       </View>
 
-      <ScrollView contentContainerStyle={styles.body}>
+      {onGame ? <SideGameBoard view={game!} meId={me} holeNo={holeNo} /> : <ScrollView contentContainerStyle={styles.body}>
         <View style={styles.holeInfo}>
           <Text style={styles.holeTitle}>Hole {holeNo}</Text>
           <Text style={styles.holeMeta}>Par {hole.par}{yards ? `  ·  ${yards} yds` : ''}  ·  HCP {hole.handicap}</Text>
@@ -400,7 +420,7 @@ export default function PlayRound() {
         />
         <StatFields par={hole.par} score={sel} onPatch={patch} />
         <GirLine par={hole.par} score={sel} />
-      </ScrollView>
+      </ScrollView>}
 
       <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, space.lg) }]}>
         <Tap onPress={() => go(index - 1)} disabled={index === 0 || saving} haptic="tap" scaleTo={0.92} accessibilityRole="button" accessibilityLabel="Previous hole" style={[styles.back, index === 0 && { opacity: 0.4 }]}>
@@ -468,6 +488,7 @@ export default function PlayRound() {
         body={canDiscard ? undefined : 'This is a teammate’s card. Your entries are saved as you go; its owner finishes or deletes it.'}
         onClose={() => setMenu(false)}
         actions={[
+          ...(canGame ? [{ label: game ? 'Side game' : premium ? 'Add a side game' : 'Add a side game · Premium', icon: 'trophy' as const, onPress: () => { setMenu(false); if (game) setGameSheet(true); else gate('side-match', () => setGameSheet(true)); } }] : []),
           ...(canSide ? [{ label: side ? 'Side match' : premium ? 'Add a side match' : 'Add a side match · Premium', icon: 'trophy' as const, onPress: () => { setMenu(false); if (side) setSideSheet(true); else gate('side-match', () => setSideSheet(true)); } }] : []),
           { label: canDiscard ? 'Save & exit' : 'Leave', icon: 'chevron-left', onPress: async () => { setMenu(false); await flush(); router.back(); } },
           ...(canDiscard ? [{ label: 'Discard round', icon: 'trash' as const, destructive: true, onPress: () => { setMenu(false); setDiscarding(true); } }] : []),
@@ -483,6 +504,19 @@ export default function PlayRound() {
           current={side ? { format: side.sm.format, basis: side.sm.basis, teams: side.sm.teams } : undefined}
           onSave={async (d) => { await flush(); await data.setSideMatch({ groupKey: roundGroupKey(round), ...d }); setSideNotice(null); }}
           onRemove={side ? () => data.removeSideMatch(roundGroupKey(round)) : undefined}
+        />
+      ) : null}
+      {canGame ? (
+        <SideGameSheet
+          key={game ? `${game.sg.game}-${game.sg.basis}` : 'new'}
+          visible={gameSheet}
+          onClose={() => setGameSheet(false)}
+          players={sidePeople}
+          meId={me}
+          holes={round.holeNumbers.length}
+          current={game ? { game: game.sg.game, basis: game.sg.basis, players: game.sg.players } : undefined}
+          onSave={async (d) => { await flush(); await data.setSideGame({ groupKey: roundGroupKey(round), ...d }); }}
+          onRemove={async () => { setGameTab(false); await data.removeSideGame(roundGroupKey(round)); }}
         />
       ) : null}
       <DiscardRoundSheet round={round} visible={discarding} onClose={() => setDiscarding(false)} onDone={() => { setDiscarding(false); setPending({}); router.replace('/'); }} />

@@ -7,6 +7,7 @@ import { nearest } from '@/domain/geo';
 import { FRIENDS, generateFriendRounds, generateSampleRounds, ME } from './sample/generate';
 import { generateSocial } from './sample/social';
 import seed from './seed/courses.ct.json';
+import type { SideGame } from '@/domain/sideGames';
 import type { SideMatch } from '@/domain/sideMatch';
 import type { CourseCard } from '@/domain/cards';
 import type { ShowcaseItem } from '@/domain/showcase';
@@ -36,6 +37,7 @@ export interface AppSnapshot {
   eventMatches: EventMatch[];
   /** 2v2 best-ball side matches on groups you can see (one per group). */
   sideMatches: SideMatch[];
+  sideGames: SideGame[];
   /** Your Premium (from your entitlement; `me.premium` matches `active`). `until` = when it ends (none = open-ended). */
   premiumStatus?: PremiumStatus;
   /** Your trading cards (saved pulls). */
@@ -136,6 +138,9 @@ export interface Repository {
   setSideMatch(sm: SideMatch): Promise<void>;
   /** Remove a group's side match. */
   removeSideMatch(groupKey: string): Promise<void>;
+  /** Add or change a group's side game: skins, Stableford, match, nines or Nassau. */
+  setSideGame(sg: SideGame): Promise<void>;
+  removeSideGame(groupKey: string): Promise<void>;
   /** Premium checkout (preview, no payment): grant Premium for a month or a year. Returns when it ends. */
   claimPremium(plan: 'monthly' | 'yearly'): Promise<string | null>;
   /** End your preview Premium (to try the checkout again). */
@@ -198,6 +203,7 @@ interface Stored {
   wishlist: string[];
   social: SocialState;
   sideMatches?: SideMatch[];
+  sideGames?: SideGame[];
 }
 
 const courses = seed.courses as Course[];
@@ -248,7 +254,7 @@ export class LocalRepository implements Repository {
     return {
       me: { ...ME, premium: true }, // the offline demo shows everything, Premium included
       friends: FRIENDS, others: [], requests: { incoming: [], outgoing: [] },
-      events: [], eventMembers: [], eventRounds: [], eventMatches: [], sideMatches: s.sideMatches ?? [],
+      events: [], eventMembers: [], eventRounds: [], eventMatches: [], sideMatches: s.sideMatches ?? [], sideGames: s.sideGames ?? [],
       courseIndex: courses.map(summarizeCourse), courses, simCourses: [], rounds: s.rounds, friendRounds: s.friendRounds, wishlist: s.wishlist, social: s.social,
     };
   }
@@ -343,6 +349,16 @@ export class LocalRepository implements Repository {
   async setSideMatch(sm: SideMatch) {
     const s = await this.read();
     await this.write({ ...s, sideMatches: [...(s.sideMatches ?? []).filter((x) => x.groupKey !== sm.groupKey), sm] });
+  }
+
+  async setSideGame(sg: SideGame) {
+    const s = await this.read();
+    await this.write({ ...s, sideGames: [...(s.sideGames ?? []).filter((x) => x.groupKey !== sg.groupKey), sg] });
+  }
+
+  async removeSideGame(groupKey: string) {
+    const s = await this.read();
+    await this.write({ ...s, sideGames: (s.sideGames ?? []).filter((x) => x.groupKey !== groupKey) });
   }
 
   async removeSideMatch(groupKey: string) {

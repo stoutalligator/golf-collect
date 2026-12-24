@@ -18,6 +18,7 @@ import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 import { EarnedThisRound } from '@/components/earned-this-round';
 import { Tap } from '@/components/motion';
 import { SyncNotices } from '@/components/sync-notices';
+import { SideGameResultBlock } from '@/components/side-games/result';
 import { SideMatchCard } from '@/components/side-match';
 import { ScoreMark } from '@/components/score-mark';
 
@@ -34,6 +35,8 @@ export default function Scorecard() {
 
   const name = data.roundCourseName(round);
   const side = data.sideMatchFor(round);
+  // Shown once the game's round is finished.
+  const game = data.sideGameFor(round);
   const course = round.kind === 'course' ? data.courseById(round.courseId) : undefined;
   const tee = course?.tees.find((t) => t.id === round.teeId);
   const byHole = new Map(summary.results.map((r) => [r.hole.number, r]));
@@ -132,6 +135,8 @@ export default function Scorecard() {
         <Legend mark="circle" label="Birdie or better" />
         <Legend mark="square" label="Bogey or worse" />
       </View>
+
+      {game && !game.open ? <SideGameResultBlock view={game} meId={data.me.id} /> : null}
 
       {together.length > 1 ? (
         <View style={styles.together}>

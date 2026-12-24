@@ -9,22 +9,21 @@ import { Animated, CountUp, popIn, Tap } from '@/components/motion';
 import { PackReveal } from '@/components/pack-reveal';
 import { Badge, badgeKind, badgeProps } from '@/components/badge';
 import { RewardGrid } from '@/components/reward-grid';
+import { gameName } from '@/components/side-games/board';
+import { SideGameResultBlock, SideGameStandings } from '@/components/side-games/result';
 import { EarnedAgainBadge, TierUpBadge, UnlockBadge } from '@/components/badge-moments';
 import { CARD_SETS } from '@/data/config/cards';
 import { cardSetsFor, type CourseCard } from '@/domain/cards';
-import { Avatar } from '@/components/social';
 import { TIERS } from '@/data/config/game';
-import { tierRank, ruleHole } from '@/domain/collection';
-import { eclecticCard, eclecticChanges } from '@/domain/eclectic';
+import { ruleHole } from '@/domain/collection';
+import { eclecticCard } from '@/domain/eclectic';
 import { formatToPar } from '@/domain/stats';
-import type { Round } from '@/domain/types';
 import { tierLine, tierName, type AchievementState } from '@/domain/achievements';
 import { haptics } from '@/lib/haptics';
 import { shortCourseName } from '@/lib/names';
-import { matchLine, matchStatus, teamNumbers } from '@/domain/teams';
 import { useAppData } from '@/state/app-data';
 import { fonts, palettes, radius, space, themed, type } from '@/theme';
-import { FadeIn } from 'react-native-reanimated';
+import { FadeIn, FadeInDown, FadeOutLeft, SlideInRight } from 'react-native-reanimated';
 
 
 /** The reveal is an always-dark celebration: it looks the same in light and dark mode. */
@@ -35,23 +34,24 @@ const atCourse = (howToEarn: string, course: string) =>
 
 type Step =
   | { kind: 'score' }
+  | { kind: 'result' }
   | { kind: 'tier'; tier: (typeof TIERS)[number] }
   | { kind: 'item'; id: string; itemKind: string; name: string; howToEarn: string; hole?: number }
   | { kind: 'pack'; card: CourseCard }
   | { kind: 'badge'; state: AchievementState; line?: string }
   | { kind: 'collectibles'; rewards: Unlock[] }
-  | { kind: 'badges'; states: AchievementState[] }
-  | { kind: 'done' };
+  | { kind: 'badges'; states: AchievementState[] };
 
 /** A collectible unlocked this round: a ball marker tier, or one of the course's items. */
 type Unlock = Extract<Step, { kind: 'tier' | 'item' }>;
 
 /** How many rewards a step shows. */
-const rewardsIn = (s: Step) => (s.kind === 'badges' ? s.states.length : s.kind === 'collectibles' ? s.rewards.length : s.kind === 'score' || s.kind === 'done' ? 0 : 1);
+const rewardsIn = (s: Step) => (s.kind === 'badges' ? s.states.length : s.kind === 'collectibles' ? s.rewards.length : s.kind === 'score' || s.kind === 'result' ? 0 : 1);
 
 /**
- * The moment after "Finish Round": your score, then each thing the round earned revealed one at a time
- * (ball-marker tier, new collectibles, badges), then a wrap-up with the group's scores and what's next.
+ * The moment after "Finish Round": your score, how the side game finished (if there was one), then each thing the
+ * round earned revealed one at a time (ball-marker tier, new collectibles, badges). The last screen leads to the
+ * scorecard.
  */
 export default function Reveal() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -102,16 +102,26 @@ export default function Reveal() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const hasRound = !!round;
-  const steps = useMemo<Step[]>(() => {
-    if (!hasRound) return [{ kind: 'done' }];
-    const rest = [...cards.map((card) => ({ kind: 'pack' as const, card })), ...earnedSteps];
-    // Nothing earned: the score screen carries the wrap-up itself (one screen, not three).
-    return [{ kind: 'score' }, ...rest, ...(rest.length ? [{ kind: 'done' as const }] : [])];
-  }, [hasRound, cards, earnedSteps]);
+  // The side game (or the 2v2 best-ball match) gets its own screen right after the score.
+  const game = round ? data.sideGameFor(round) : undefined;
+  const bestBall = round ? data.sideMatchFor(round) : undefined;
+  const hasResult = !!game || !!bestBall;
+  const steps = useMemo<Step[]>(() => [
+    { kind: 'score' },
+    ...(hasResult ? [{ kind: 'result' as const }] : []),
+    ...cards.map((card) => ({ kind: 'pack' as const, card })),
+    ...earnedSteps,
+  ], [hasResult, cards, earnedSteps]);
   const [opened, setOpenedPacks] = useState<string[]>([]);
   const [at, setAt] = useState(0);
   const step = steps[at];
+  // The score's button waits for the number and its details to land, counted from when the screen opens.
+  const [landed, setLanded] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setLanded(true), 2400);
+    return () => clearTimeout(t);
+  }, []);
+  const last = at === steps.length - 1;
   // A reward opened up from a grid.
   const [zoom, setZoom] = useState<Step>();
   const rewards = steps.reduce((n, s) => n + rewardsIn(s), 0);
@@ -137,6 +147,7 @@ export default function Reveal() {
   const short = course ? shortCourseName(course.name) : data.roundCourseName(round);
   const next = () => setAt((i) => Math.min(i + 1, steps.length - 1));
   const shown = zoom ?? step;
+  const rewardLabel = `Reveal ${rewards === 1 ? 'your reward' : `${rewards} rewards`}`;
 
   // Your best card here, for a Framed Scorecard earned or improved by this round.
   const card = course ? eclecticCard(course, data.meData.framedRounds) : undefined;
@@ -153,22 +164,38 @@ export default function Reveal() {
     <Shell insets={insets}>
       <View style={styles.top}>
         <Mark size={30} onDark />
-        {rewards && step.kind !== 'score' && step.kind !== 'done' && step.kind !== 'badges' && step.kind !== 'collectibles' ? <Text style={styles.counter}>{rewardNo} of {rewards}</Text> : null}
+        {rewards && step.kind !== 'score' && step.kind !== 'result' && step.kind !== 'badges' && step.kind !== 'collectibles' ? <Text style={styles.counter}>{rewardNo} of {rewards}</Text> : null}
       </View>
 
-      <Animated.View key={`${at}-${zoom ? 'zoom' : 'all'}`} entering={FadeIn.duration(260)} style={styles.stage}>
-        {shown.kind === 'score' ? (
+      <Animated.View
+        key={`${at}-${zoom ? 'zoom' : 'all'}`}
+        entering={zoom || at === 0 ? FadeIn.duration(260) : SlideInRight.duration(380)}
+        exiting={zoom ? undefined : FadeOutLeft.duration(180)}
+        style={styles.stage}>
+        {shown.kind === 'result' ? (
+          game ? (
+            <View style={styles.resultStage}>
+              <SideGameResultBlock view={game} meId={data.me.id} size={84} animate />
+              <SideGameStandings view={game} meId={data.me.id} />
+            </View>
+          ) : bestBall ? (
+            <>
+              <Text style={styles.kicker}>2v2 best ball{bestBall.sm.basis === 'net' ? ' · net' : ''}</Text>
+              <Text style={styles.title}>{bestBall.line}</Text>
+            </>
+          ) : null
+        ) : shown.kind === 'score' ? (
           <>
             <Text style={styles.kicker}>Round complete</Text>
             <Text style={styles.course} numberOfLines={2}>{data.roundCourseName(round)}</Text>
-            <CountUp value={summary.strokes} style={styles.score} duration={900} />
-            <Text style={styles.toPar}>{formatToPar(summary.toPar)}  ·  {summary.holesPlayed} holes</Text>
+            <CountUp value={summary.strokes} style={styles.score} duration={1600} ticks />
+            <Animated.Text entering={FadeInDown.duration(280).delay(1750)} style={styles.toPar}>{formatToPar(summary.toPar)}  ·  {summary.holesPlayed} holes</Animated.Text>
             <View style={styles.facts}>
-              <Fact label="Birdies" value={String(summary.birdies + summary.eagles)} />
-              <Fact label="Pars" value={String(summary.pars)} />
-              <Fact label="Putts" value={summary.putts.entered ? String(summary.putts.total) : '—'} />
+              <Fact order={0} label="Birdies" value={String(summary.birdies + summary.eagles)} />
+              <Fact order={1} label="Pars" value={String(summary.pars)} />
+              <Fact order={2} label="Putts" value={summary.putts.entered ? String(summary.putts.total) : '—'} />
             </View>
-            {rewards || !checked ? null : <WrapUp round={round} rewards={0} compact />}
+            {round.format === 'scramble' ? <Text style={styles.sub}>Team scramble · just for fun</Text> : null}
           </>
         ) : shown.kind === 'tier' && course ? (
           <Reward kicker={`${shown.tier.name} tier`} title={`${shown.tier.name} ball marker`} sub={`${shown.tier.label} at ${short}`}>
@@ -198,37 +225,36 @@ export default function Reveal() {
             rewards={shown.states.map((s) => ({ key: s.def.id, label: s.def.name, art: (size) => <Badge {...badgeProps(s)} size={size} onDark /> }))}
             onPick={(key) => { const s = shown.states.find((x) => x.def.id === key); if (s) setZoom(badgeStep(s)); }}
           />
-        ) : (
-          <WrapUp round={round} rewards={rewards} />
-        )}
+        ) : null}
       </Animated.View>
 
       <Footer>
         {zoom ? (
           <Primary label="Back to all" onPress={() => setZoom(undefined)} />
+        ) : step.kind === 'score' && !landed ? (
+          <View style={{ height: 54 }} />
         ) : step.kind === 'score' && !checked ? (
           <Primary label="One moment…" onPress={() => {}} />
-        ) : step.kind === 'done' ? (
-          <>
-            <Primary label="See scorecard" onPress={scorecard} />
-            <Secondary label="Done" onPress={() => router.replace('/')} />
-          </>
-        ) : step.kind === 'score' && !rewards ? (
-          <>
-            <Primary label="See scorecard" onPress={scorecard} />
-            <Secondary label="Done" onPress={() => router.replace('/')} />
-          </>
-        ) : step.kind === 'score' ? (
-          <Primary label={`Reveal ${rewards === 1 ? 'your reward' : `${rewards} rewards`}`} onPress={next} />
-        ) : step.kind === 'pack' ? (
-          opened.includes((step as { card?: CourseCard }).card?.id ?? '') ? <Primary label={rewardNo === rewards ? 'Continue' : 'Next'} onPress={next} /> : <Text style={styles.sub}> </Text>
-        ) : step.kind === 'badges' || step.kind === 'collectibles' ? (
-          <Primary label="Continue" onPress={next} />
         ) : (
-          <>
-            <Primary label={rewardNo === rewards ? 'Continue' : 'Next'} onPress={next} />
-            <Secondary label="Skip" onPress={() => setAt(steps.length - 1)} />
-          </>
+          <Animated.View key={step.kind} entering={step.kind === 'score' ? FadeInDown.duration(300) : step.kind === 'result' ? FadeInDown.duration(300).delay(1700) : undefined} style={{ gap: space.sm }}>
+            {step.kind === 'pack' && !opened.includes(step.card.id) ? (
+              <Text style={styles.sub}> </Text>
+            ) : last ? (
+              <>
+                <Primary label="See scorecard" onPress={scorecard} />
+                <Secondary label="Done" onPress={() => router.replace('/')} />
+              </>
+            ) : step.kind === 'score' ? (
+              <Primary label={hasResult ? `${game ? gameName(game.sg.game) : 'Best Ball'} Results` : rewardLabel} onPress={next} />
+            ) : step.kind === 'result' ? (
+              <Primary label={rewardLabel} onPress={next} />
+            ) : (
+              <>
+                <Primary label={step.kind === 'badges' || step.kind === 'collectibles' || rewardNo === rewards ? 'Continue' : 'Next'} onPress={next} />
+                {step.kind === 'badges' || step.kind === 'collectibles' || step.kind === 'pack' ? null : <Secondary label="Skip" onPress={() => setAt(steps.length - 1)} />}
+              </>
+            )}
+          </Animated.View>
         )}
       </Footer>
     </Shell>
@@ -259,76 +285,6 @@ function BadgeReward({ state, line, roundId }: { state: AchievementState; line?:
     <Reward kicker={again ? 'Earned again' : 'Badge unlocked'} title={tier ? `${def.name} · ${tierName(tier)}` : def.name} sub={line ?? def.description}>
       {again ? <EarnedAgainBadge {...badgeProps(state)} size={170} times={times!} /> : <UnlockBadge {...badgeProps(state)} kind={badgeKind(def)} size={170} />}
     </Reward>
-  );
-}
-
-/** Last step: everything earned, the group's scores, and what to chase next at this course. */
-/** Group leaderboard and "next here". `compact` = shown under the score (no rewards), without its own heading. */
-function WrapUp({ round, rewards, compact = false }: { round: Round; rewards: number; compact?: boolean }) {
-  const data = useAppData();
-  const course = round.kind === 'course' ? data.courseById(round.courseId) : undefined;
-  const col = course ? data.collections.get(course.id) : undefined;
-  const current = col?.tier?.tier;
-  const nextTier = TIERS.find((t) => !current || tierRank(t.tier) > tierRank(current));
-  const group = useMemo(() => {
-    const all = data.roundGroup(round);
-    const teams = teamNumbers(all);
-    return all
-      .map((r) => ({
-        r, s: data.summaries.get(r.id), p: data.playerById(r.ownerId ?? data.me.id),
-        // Scramble teams read "Team 2 · Mike, Dana"; individual rounds the player's first name.
-        label: teams.get(r.id) ? `Team ${teams.get(r.id)}` : undefined,
-        members: r.playerIds.map((pid) => data.playerById(pid)).filter((x): x is NonNullable<typeof x> => !!x),
-      }))
-      .filter((x) => x.s && x.p)
-      .sort((a, b) => a.s!.strokes - b.s!.strokes);
-  }, [data, round]);
-  const side = data.sideMatchFor(round);
-  // Framed Scorecard (Premium): holes this round improved, once the card already existed (the first round frames it).
-  const framed = col?.items.find((i) => i.def.kind === 'framed-scorecard');
-  const better = course && data.premium && framed?.earned && framed.roundId !== round.id
-    ? eclecticChanges(course, data.meData.framedRounds, round.id)
-    : [];
-  const versus = group.length === 2 && group.every((g) => g.s!.isComplete)
-    ? matchLine(matchStatus(group[0].r.scores[group[0].r.ownerId ?? data.me.id] ?? [], group[1].r.scores[group[1].r.ownerId ?? data.me.id] ?? [], round.holeNumbers.length),
-      group[0].label ?? (group[0].p!.id === data.me.id ? 'You' : group[0].p!.name.split(' ')[0]),
-      group[1].label ?? (group[1].p!.id === data.me.id ? 'You' : group[1].p!.name.split(' ')[0]))
-    : undefined;
-
-  return (
-    <View style={{ gap: space.lg, alignSelf: 'stretch' }}>
-      {compact ? null : (
-        <>
-          <Text style={styles.kicker}>{round.format === 'scramble' ? 'Scramble saved · just for fun' : rewards ? `${rewards} earned this round` : 'Round saved'}</Text>
-          <Text style={styles.course}>{course ? shortCourseName(course.name) : data.roundCourseName(round)}</Text>
-        </>
-      )}
-      {better.length ? (
-        <Text style={styles.versus}>
-          Framed Scorecard · {better.length} {better.length === 1 ? 'hole' : 'holes'} better: {better.slice(0, 3).map((c) => `${c.number} (${c.was}→${c.now})`).join(', ')}{better.length > 3 ? '…' : ''}
-        </Text>
-      ) : null}
-      {group.length > 1 ? (
-        <View style={styles.board}>
-          {side ? <Text style={styles.versus}>Best ball{side.sm.basis === 'net' ? ' (net)' : ''}: {side.line}</Text> : versus ? <Text style={styles.versus}>{versus} · match play</Text> : null}
-          {group.map(({ r, s, p, label, members }, i) => (
-            <Animated.View key={r.id} entering={popIn(80 + i * 70, { from: 0.96 })} style={[styles.boardRow, i > 0 && styles.boardRule]}>
-              <Text style={styles.boardPos}>{i + 1}</Text>
-              <View style={styles.ring}><Avatar player={p!} size={30} /></View>
-              <Text style={styles.boardName} numberOfLines={1}>{label ? `${label} · ${members.map((m) => (m.id === data.me.id ? 'You' : m.name.split(' ')[0])).join(', ')}` : p!.id === data.me.id ? 'You' : p!.name.split(' ')[0]}</Text>
-              <Text style={styles.boardScore}>{s!.strokes}</Text>
-              <Text style={styles.boardToPar}>{formatToPar(s!.toPar)}</Text>
-            </Animated.View>
-          ))}
-        </View>
-      ) : null}
-      {round.kind === 'course' && round.format !== 'scramble' && nextTier ? (
-        <View style={styles.nextUp}>
-          <Text style={styles.nextLabel}>Next here</Text>
-          <Text style={styles.nextText}>{nextTier.label} for the {nextTier.name} ball marker</Text>
-        </View>
-      ) : null}
-    </View>
   );
 }
 
@@ -375,12 +331,12 @@ function Secondary({ label, onPress }: { label: string; onPress: () => void }) {
   );
 }
 
-function Fact({ label, value }: { label: string; value: string }) {
+function Fact({ label, value, order }: { label: string; value: string; order: number }) {
   return (
-    <View style={styles.fact}>
+    <Animated.View entering={popIn(1900 + order * 170)} style={styles.fact}>
       <Text style={styles.factValue}>{value}</Text>
       <Text style={styles.factLabel}>{label}</Text>
-    </View>
+    </Animated.View>
   );
 }
 
@@ -402,18 +358,7 @@ const styles = themed(() => StyleSheet.create({
   halo: { position: 'absolute', width: 250, height: 250, borderRadius: 125, backgroundColor: 'rgba(179,149,86,0.16)', borderWidth: 1, borderColor: 'rgba(179,149,86,0.35)' },
   title: { fontFamily: fonts.display, fontSize: 28, lineHeight: 34, color: colors.cream, textAlign: 'center' },
   sub: { ...type.body, fontSize: 15, color: colors.goldSoft, textAlign: 'center', maxWidth: 300 },
-  board: { borderRadius: radius.lg, backgroundColor: 'rgba(246,239,227,0.06)', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(233,220,190,0.25)', paddingHorizontal: space.md },
-  versus: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.gold, textAlign: 'center', paddingVertical: space.sm },
-  boardRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.sm + 2 },
-  boardRule: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: 'rgba(233,220,190,0.2)' },
-  boardPos: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.goldSoft, width: 14 },
-  ring: { borderRadius: 17, borderWidth: 1.5, borderColor: 'rgba(233,220,190,0.55)', padding: 1 },
-  boardName: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.cream },
-  boardScore: { fontFamily: fonts.bodyBold, fontSize: 18, color: colors.cream, fontVariant: ['tabular-nums'] },
-  boardToPar: { fontFamily: fonts.bodyMedium, fontSize: 13, color: colors.goldSoft, minWidth: 36, textAlign: 'right' },
-  nextUp: { alignItems: 'center', gap: 4, paddingVertical: space.md, borderRadius: radius.lg, borderWidth: 1, borderColor: 'rgba(179,149,86,0.4)', borderStyle: 'dashed' },
-  nextLabel: { ...type.label, color: colors.gold },
-  nextText: { ...type.body, fontSize: 15, color: colors.cream, textAlign: 'center', paddingHorizontal: space.md },
+  resultStage: { alignSelf: 'stretch', gap: space.lg },
   footer: { gap: space.sm, paddingTop: space.md },
   primary: { minHeight: 54, borderRadius: radius.pill, backgroundColor: colors.cream, alignItems: 'center', justifyContent: 'center' },
   primaryText: { fontFamily: fonts.bodySemibold, fontSize: 16, color: colors.fairway },
