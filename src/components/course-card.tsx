@@ -1,11 +1,11 @@
 /**
  * A course trading card (docs/plan/trading-cards.md), drawn in code over the course's painting. The set decides the
- * design, the variant's rarity decides the finish. Drag to tilt it (the foil and light move with your finger), tap or
- * flick sideways to turn it over.
+ * design, the variant's rarity decides the finish. It tilts as you tilt your phone (the foil and light move with it);
+ * tap to turn it over.
  */
-import { useEffect, useMemo, type ReactNode } from 'react';
-import { PanResponder, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import { Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming, type SharedValue } from 'react-native-reanimated';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { Platform, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Easing, SensorType, useAnimatedReaction, useAnimatedSensor, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming, type SharedValue } from 'react-native-reanimated';
 import { Circle, Path, Rect } from 'react-native-svg';
 
 import { courseHeroKeys, SceneImage } from '@/art/components';
@@ -13,12 +13,11 @@ import {
   CARD_H, CARD_RADIUS, CARD_W, Dots, Drawing, FOIL, Frost, GlareSpot, Gradient, HoleSketch, ink, InsertTag, Line, ParTrim, Pips,
   rarityLevel, Scrim, Songbirds,
 } from '@/components/cards/art';
-import { Animated } from '@/components/motion';
+import { Animated, Tap } from '@/components/motion';
 import { cardSet, cardVariant } from '@/data/config/cards';
 import { variantTitle, type InsertDesign, type Rarity } from '@/domain/cards';
 import type { RoundSummary } from '@/domain/stats';
 import { formatDate } from '@/lib/format';
-import { haptics } from '@/lib/haptics';
 import { shortCourseName } from '@/lib/names';
 import { useAppData } from '@/state/app-data';
 
@@ -72,6 +71,34 @@ function face(turn: number, x: number, y: number) {
   };
 }
 
+/** How far the phone turns (radians, either way) to take the card to its full tilt. */
+const TILT_REACH = 0.35;
+
+/**
+ * Moves the card with the phone. It's measured from however you're holding it, and that resting position slowly
+ * follows you, so the card settles flat again. Gravity reads the same way on iOS and Android here.
+ */
+function PhoneTilt({ px, py }: { px: SharedValue<number>; py: SharedValue<number> }) {
+  const gravity = useAnimatedSensor(SensorType.GRAVITY, { interval: 'auto' });
+  const rest = useSharedValue<{ roll: number; pitch: number } | null>(null);
+  useAnimatedReaction(
+    () => gravity.sensor.value,
+    ({ x, y, z }) => {
+      // Nothing from the sensor yet.
+      if (Math.hypot(x, y, z) < 1) return;
+      const roll = Math.asin(Math.max(-1, Math.min(1, x / 9.81)));
+      const pitch = Math.atan2(-z, -y);
+      const from = rest.get() ?? { roll, pitch };
+      rest.set({ roll: from.roll + (roll - from.roll) * 0.01, pitch: from.pitch + (pitch - from.pitch) * 0.01 });
+      const toX = Math.max(0, Math.min(1, 0.5 + (roll - from.roll) / (TILT_REACH * 2)));
+      const toY = Math.max(0, Math.min(1, 0.5 - (pitch - from.pitch) / (TILT_REACH * 2)));
+      px.set(px.get() + (toX - px.get()) * 0.25);
+      py.set(py.get() + (toY - py.get()) * 0.25);
+    },
+  );
+  return null;
+}
+
 const FRONT_NINE = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 const nine = (s?: RoundSummary) => FRONT_NINE.map((n) => s?.results.find((r) => r.hole.number === n));
 
@@ -106,38 +133,15 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
   const px = useSharedValue(0.5);
   const py = useSharedValue(0.5);
   const flip = useSharedValue(0);
-  const turns = useSharedValue(0);
+  // Kept in a ref: a shared value set from here can't be read back straight away, which cost the first tap.
+  const turns = useRef(0);
+  const still = useReducedMotion();
+  const turnOver = () => {
+    turns.current += 1;
+    flip.set(withTiming(turns.current * 180, { duration: 480, easing: Easing.out(Easing.cubic) }));
+  };
 
-  const pan = useMemo(() => {
-    const clamp = (v: number) => Math.max(0, Math.min(1, v));
-    const settle = () => {
-      px.set(withTiming(0.5, { duration: 380, easing: Easing.out(Easing.cubic) }));
-      py.set(withTiming(0.5, { duration: 380, easing: Easing.out(Easing.cubic) }));
-    };
-    const turn = (dir: number) => {
-      turns.set(turns.get() + dir);
-      flip.set(withTiming(turns.get() * 180, { duration: 480, easing: Easing.out(Easing.cubic) }));
-      haptics.select();
-    };
-    return PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: (_e, g) => Math.abs(g.dx) > 6 && Math.abs(g.dx) > Math.abs(g.dy) * 1.2,
-      // A list may still take a vertical swipe off the card; a sideways drag stays with the card.
-      onPanResponderTerminationRequest: (_e, g) => Math.abs(g.dy) > Math.abs(g.dx) * 1.2,
-      onPanResponderMove: (_e, g) => {
-        px.set(clamp(0.5 + g.dx / width));
-        py.set(clamp(0.5 + g.dy / height));
-      },
-      onPanResponderRelease: (_e, g) => {
-        if (Math.abs(g.dx) < 6 && Math.abs(g.dy) < 6) turn(1);
-        else if (Math.abs(g.vx) > 0.6 && Math.abs(g.dx) > Math.abs(g.dy)) turn(g.dx > 0 ? 1 : -1);
-        settle();
-      },
-      onPanResponderTerminate: settle,
-    });
-  }, [flip, height, px, py, turns, width]);
-
-  // The gesture values are read inside each style, so the animation library sees what it depends on.
+  // The tilt and turn are read inside each style, so the animation library sees what it depends on.
   const frontStyle = useAnimatedStyle(() => face(flip.value, px.value, py.value));
   const backStyle = useAnimatedStyle(() => face(flip.value + 180, px.value, py.value));
 
@@ -204,29 +208,33 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
       ) : null}
 
       {level !== 0 ? (
-        // the light that moves with your finger (a Bogey is matte)
+        // the light that moves as you tilt (a Bogey is matte)
         <Drift px={px} py={py} by={130} k={k} grow={25} style={styles.glare}><GlareSpot /></Drift>
       ) : null}
     </>
   );
 
   const radius = CARD_RADIUS * k;
-  return (
-    <View
-      {...(interactive ? pan.panHandlers : {})}
-      accessible
-      accessibilityRole={interactive ? 'button' : 'image'}
-      accessibilityLabel={`${shortCourseName(course.name)} trading card, ${variantTitle(def)}, ${set.name}${interactive ? '. Double tap to turn it over.' : ''}`}
-      accessibilityActions={interactive ? [{ name: 'activate' }] : undefined}
-      onAccessibilityTap={interactive ? () => { turns.set(turns.get() + 1); flip.set(withTiming(turns.get() * 180, { duration: 480 })); } : undefined}
-      style={[{ width, height }, style]}>
+  const label = `${shortCourseName(course.name)} trading card, ${variantTitle(def)}, ${set.name}`;
+  const faces = (
+    <>
       <Animated.View pointerEvents="none" style={[styles.face, { borderRadius: radius }, frontStyle]}>{front}</Animated.View>
       {interactive ? (
         <Animated.View pointerEvents="none" style={[styles.face, { borderRadius: radius }, backStyle]}>
           <Drawing><Back design={design} course={course} date={date} title={variantTitle(def)} setName={set.name} odds={def.odds} summary={summary} /></Drawing>
         </Animated.View>
       ) : null}
-    </View>
+    </>
+  );
+  // Thumbnails sit inside their own buttons, so they're just the picture.
+  if (!interactive) {
+    return <View accessible accessibilityRole="image" accessibilityLabel={label} style={[{ width, height }, style]}>{faces}</View>;
+  }
+  return (
+    <Tap haptic="select" scaleTo={0.99} onPress={turnOver} accessibilityRole="button" accessibilityLabel={`${label}. Turn over`} style={[{ width, height }, style]}>
+      {still || Platform.OS === 'web' ? null : <PhoneTilt px={px} py={py} />}
+      {faces}
+    </Tap>
   );
 }
 

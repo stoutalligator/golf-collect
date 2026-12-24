@@ -47,7 +47,7 @@ export default function CardsPreview() {
   return (
     <>
       <SheetScreen title="Card preview" back refreshable={false}>
-        <Text style={styles.intro}>The {set.name}, one card per variant. Drag a card to tilt it; tap or flick it to turn it over.</Text>
+        <Text style={styles.intro}>The {set.name}, one card per variant. Tilt your phone to tilt a card; tap it to turn it over.</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.pills}>
           {CARD_SETS.map((s) => (
             <Tap key={s.id} onPress={() => { setSetId(s.id); setForced(null); }} haptic="select" scaleTo={0.94} accessibilityRole="button" accessibilityState={{ selected: s.id === set.id }} style={[styles.pill, s.id === set.id && styles.pillOn]}>

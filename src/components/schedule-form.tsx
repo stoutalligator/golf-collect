@@ -8,9 +8,11 @@
  *
  * Draft mode (`draft` prop): the same league ticket for a league or tournament that's still being created. Nothing is
  * saved here; the round goes back to the create screen.
+ *
+ * Log a Round's Schedule tab is this same screen, with its tabs under the header (`tabbed` prop).
  */
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
@@ -87,7 +89,15 @@ export interface DraftMode {
   onClose: () => void;
 }
 
-export function ScheduleForm({ draft }: { draft?: DraftMode }) {
+/** Shown inside Log a Round: its tabs, and what was already picked there. */
+export interface TabbedMode {
+  tabs: ReactNode;
+  courseId?: string;
+  sim?: boolean;
+  onCourse: (courseId: string) => void;
+}
+
+export function ScheduleForm({ draft, tabbed }: { draft?: DraftMode; tabbed?: TabbedMode }) {
   const insets = useSafeAreaInsets();
   const data = useAppData();
   const params = useLocalSearchParams<{ courseId?: string; event?: string; into?: string; round?: string; sim?: string }>();
@@ -109,7 +119,7 @@ export function ScheduleForm({ draft }: { draft?: DraftMode }) {
   const start = current ?? last;
   const alreadyIn = new Set(editing ? data.eventMembers.filter((m) => m.eventId === editing.id).map((m) => m.playerId) : []);
 
-  const [courseId, setCourseId] = useState<string | undefined>(start?.courseId ?? draft?.courseId ?? params.courseId);
+  const [courseId, setCourseId] = useState<string | undefined>(start?.courseId ?? draft?.courseId ?? (tabbed ? tabbed.courseId : params.courseId));
   const [teeId, setTeeId] = useState<string | undefined>(start?.teeId);
   const [holes, setHoles] = useState<Holes>(start?.holes ?? 'all');
   const [date, setDate] = useState(current?.scheduledOn ?? (nextDay && nextDay >= todayISO() ? nextDay : nextSaturday()));
@@ -120,7 +130,7 @@ export function ScheduleForm({ draft }: { draft?: DraftMode }) {
   // Stroke play (everyone's own round) or a team scramble (doesn't count toward stats).
   const [team, setTeam] = useState<'stroke' | 'scramble'>(editing?.format.team === 'scramble' ? 'scramble' : 'stroke');
   // A round with friends can be planned for a simulator; a league's rounds follow the league's own setting.
-  const [venue, setVenue] = useState<'course' | 'sim'>(editing ? editing.format.venue ?? 'course' : params.sim ? 'sim' : 'course');
+  const [venue, setVenue] = useState<'course' | 'sim'>(editing ? editing.format.venue ?? 'course' : (tabbed ? tabbed.sim : params.sim) ? 'sim' : 'course');
   const sim = league ? league.format.venue === 'sim' : venue === 'sim';
   const [invite, setInvite] = useState<string[]>([]);
   const [note, setNote] = useState(editing?.format.note ?? '');
@@ -238,6 +248,7 @@ export function ScheduleForm({ draft }: { draft?: DraftMode }) {
         </View>
         <IconButton name="x" label="Close" onPress={close} />
       </View>
+      {tabbed ? <View style={styles.tabs}>{tabbed.tabs}</View> : null}
 
       <ScrollView contentContainerStyle={styles.content}>
         <Animated.View entering={popIn(0, { from: 0.97, duration: 260 })} style={styles.ticket}>
@@ -341,7 +352,7 @@ export function ScheduleForm({ draft }: { draft?: DraftMode }) {
           <>
             <SearchField value={query} onChange={setQuery} placeholder="Search courses or towns" />
             {(query ? matches : data.wishlist.slice(0, 6).map((id) => data.courseSummary(id)).filter((x) => !!x)).map((x) => (
-              <Tap key={x.id} onPress={() => { setCourseId(x.id); setTeeId(undefined); setQuery(''); setPart(null); }} haptic="select" scaleTo={0.985} accessibilityRole="button" style={styles.option}>
+              <Tap key={x.id} onPress={() => { setCourseId(x.id); tabbed?.onCourse(x.id); setTeeId(undefined); setQuery(''); setPart(null); }} haptic="select" scaleTo={0.985} accessibilityRole="button" style={styles.option}>
                 <CourseThumb course={x} style={styles.optionThumb} />
                 <View style={{ flex: 1 }}>
                   <Text style={styles.optionName} numberOfLines={1}>{x.name}</Text>
@@ -516,6 +527,7 @@ const styles = themed(() => StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.lg, paddingBottom: space.sm },
   title: { fontFamily: fonts.display, fontSize: 28, color: colors.fairway },
   hint: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  tabs: { paddingHorizontal: space.lg, paddingBottom: space.sm },
   content: { paddingHorizontal: space.lg, paddingTop: space.xs, paddingBottom: space.lg, gap: space.md },
   help: { ...type.caption, fontSize: 12, color: colors.inkMuted },
   warn: { ...type.caption, fontSize: 12, color: colors.ink },

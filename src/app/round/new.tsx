@@ -22,7 +22,7 @@ import { isNineHole, playLayout, startingAt } from '@/domain/layout';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 import { SIDE_GAMES, sideGamesFor } from '@/domain/sideGames';
 import { Animated, popIn, Tap } from '@/components/motion';
-import { Choice, Field, Row, Rule, Scrim, Tear } from '@/components/schedule-form';
+import { Choice, Field, Row, Rule, ScheduleForm, Scrim, Tear } from '@/components/schedule-form';
 import { usePremiumGate } from '@/components/premium';
 import { SideGamePicker, type SideGameDraft } from '@/components/side-games/picker';
 import { DatePicker, TeeTimePicker } from '@/components/date-time';
@@ -214,11 +214,6 @@ export default function NewRound() {
   const teamRoster = Array.from({ length: teams }, (_, t) => roster.filter((pid) => teamFor(pid) === t + 1));
 
   const start = async () => {
-    if (when === 'later') {
-      const q = [courseId ? `courseId=${courseId}` : '', kind === 'sim' ? 'sim=1' : ''].filter(Boolean).join('&');
-      router.replace(q ? `/schedule?${q}` : '/schedule');
-      return;
-    }
     if (!layout || starting) return;
     if (existing) {
       router.replace(existing.status === 'active' ? `/round/play/${existing.id}` : `/round/${existing.id}`);
@@ -331,9 +326,24 @@ export default function NewRound() {
   });
   if (autoStart) return <View style={[styles.root, { justifyContent: 'center' }]}><Loading label="Teeing off…" /></View>;
 
+  const tabs = (
+    <Chips
+      value={when}
+      onChange={setWhen}
+      options={[
+        { value: 'now' as When, label: 'Play now' },
+        { value: 'earlier' as When, label: 'Already played' },
+        { value: 'later' as When, label: 'Schedule' },
+      ]}
+    />
+  );
+  // Scheduling is the Schedule a round screen itself, with these tabs on top.
+  if (when === 'later') {
+    return <ScheduleForm tabbed={{ tabs, courseId, sim: kind === 'sim', onCourse: (id) => { setCourseId(id); setTeeId(undefined); } }} />;
+  }
+
   const close = () => setPart(null);
   const pickCourse = (id: string) => { setCourseId(id); setTeeId(undefined); setQuery(''); close(); };
-  const later = when === 'later';
   const parts = dayParts(date);
   const shortCourse = (layout?.name ?? '').replace(/\s+(Golf Course|Golf Club|Country Club|Golf & Country Club|Club)\b.*$/i, '');
   const teeInfo = course?.tees.find((t) => t.id === selectedTee);
@@ -352,7 +362,7 @@ export default function NewRound() {
   const sideSub = game && gameInfo ? `${game.basis === 'net' ? 'Net' : 'Gross'} · ${gameInfo.short}`
     : side && fourBall ? side.teams.map((t) => t.map(firstName).join(' & ')).join(' v ')
       : gamePlayers ? 'Add a game for the group' : withIds.length ? 'For 2 to 4 players' : 'Add friends to play one';
-  const dimmed = !layout && !later;
+  const dimmed = !layout;
   const courseRow = (id: string, name: string, sub: string, miles?: number) => (
     <Tap key={id} haptic="select" scaleTo={0.985} dim onPress={() => pickCourse(id)} style={styles.option} accessibilityRole="button" accessibilityLabel={miles === undefined ? name : `${name}, ${formatMiles(miles)} away`}>
       <View style={{ flex: 1 }}>
@@ -393,7 +403,7 @@ export default function NewRound() {
           <View style={styles.joinBanner}>
             <Text style={[styles.note, { flex: 1, color: colors.ink }]}>You already have a card for this round. Opening it instead of starting another.</Text>
           </View>
-        ) : liveGroup && !later ? (
+        ) : liveGroup ? (
           <View style={styles.joinBanner}>
             {liveOwner ? <Avatar player={liveOwner} size={36} /> : null}
             <Text style={[styles.note, { flex: 1, color: colors.ink }]}>
@@ -402,17 +412,7 @@ export default function NewRound() {
           </View>
         ) : null}
 
-        {joinRound ? null : (
-          <Chips
-            value={when}
-            onChange={setWhen}
-            options={[
-              { value: 'now' as When, label: 'Play now' },
-              { value: 'earlier' as When, label: 'Already played' },
-              { value: 'later' as When, label: 'Schedule' },
-            ]}
-          />
-        )}
+        {joinRound ? null : tabs}
 
         <Animated.View entering={popIn(0, { from: 0.97, duration: 260 })} style={styles.ticket}>
           <View style={styles.ticketClip}>
@@ -441,21 +441,17 @@ export default function NewRound() {
                 <Text style={styles.kicker} numberOfLines={1}>{shortCourse ? `${parts.weekday} at ${shortCourse}` : parts.weekday}</Text>
               </View>
               <Rule />
-              {later ? null : (
-                <>
-                  <View style={styles.fields}>
-                    <Field label="Tee time" value={joinRound ? (joinRound.teeTime ? formatTeeTime(joinRound.teeTime) : '—') : teeTime ? formatTeeTime(teeTime) : 'TBD'} onPress={() => setPart('time')} disabled={!!joinRound} />
-                    <Field label="Tees" value={teeInfo?.name ?? '—'} sub={teeInfo ? `${teeInfo.totalYards.toLocaleString('en-US')} yds` : undefined} onPress={() => setPart('tees')} disabled={!course} />
-                  </View>
-                  <Rule />
-                </>
-              )}
               <View style={styles.fields}>
-                {later ? null : <Field label="Holes" value={holesText} sub={holesSub} onPress={() => setPart('holes')} disabled={!layout} />}
+                <Field label="Tee time" value={joinRound ? (joinRound.teeTime ? formatTeeTime(joinRound.teeTime) : '—') : teeTime ? formatTeeTime(teeTime) : 'TBD'} onPress={() => setPart('time')} disabled={!!joinRound} />
+                <Field label="Tees" value={teeInfo?.name ?? '—'} sub={teeInfo ? `${teeInfo.totalYards.toLocaleString('en-US')} yds` : undefined} onPress={() => setPart('tees')} disabled={!course} />
+              </View>
+              <Rule />
+              <View style={styles.fields}>
+                <Field label="Holes" value={holesText} sub={holesSub} onPress={() => setPart('holes')} disabled={!layout} />
                 <Field label="Playing" value={kind === 'sim' ? 'Simulator' : 'Course'} onPress={() => setPart('venue')} disabled={!!joinRound} />
               </View>
 
-              {later || joinRound ? null : (
+              {joinRound ? null : (
                 <>
                   <Tear />
                   <Tap onPress={() => setPart('who')} haptic="select" scaleTo={0.99} accessibilityRole="button" accessibilityLabel={`Who is playing: ${who}`} style={styles.who}>
@@ -484,33 +480,31 @@ export default function NewRound() {
                   )}
                 </>
               )}
-              {!later && linkable.length && !joinRound ? (
+              {linkable.length && !joinRound ? (
                 <>
                   <Rule />
                   <Row label="Counts toward" value={linked ? linked.event.name : 'Just a round'} sub={linked ? linked.round.name : 'Tap to count it for an event'} onPress={() => setPart('event')} />
                 </>
               ) : null}
-              {later ? <Text style={[styles.help, styles.ticketNote]}>Pick a date and tee time, and invite friends, on the next screen.</Text> : <View style={styles.ticketEnd} />}
+              <View style={styles.ticketEnd} />
             </View>
           </View>
           {/* Sits over the painting, beside the course button (never a button inside a button). */}
-          {later ? null : (
             <Tap onPress={() => setPart('date')} disabled={!!joinRound} haptic="select" scaleTo={0.94} accessibilityRole="button" accessibilityLabel={`Date: ${formatDay(date)}${joinRound ? '' : '. Change'}`} style={styles.badge}>
               <Text style={styles.badgeSmall}>{parts.dow}</Text>
               <Text style={styles.badgeDay}>{parts.day}</Text>
               <Text style={styles.badgeSmall}>{parts.month}</Text>
             </Tap>
-          )}
         </Animated.View>
         {when === 'earlier' && !joinRound ? <Text style={styles.help}>You’ll enter it hole by hole. It counts toward stats, collectibles and badges on the date shown.</Text> : null}
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, space.lg) }]}>
         <Button
-          label={starting ? 'Setting up…' : existing && !later ? 'Open your card' : later ? 'Pick a date & time' : !layout ? 'Pick a course to continue' : when === 'earlier' ? 'Enter scores' : 'Tee Off'}
-          icon={later ? 'calendar' : layout ? 'flag' : undefined}
+          label={starting ? 'Setting up…' : existing ? 'Open your card' : !layout ? 'Pick a course to continue' : when === 'earlier' ? 'Enter scores' : 'Tee Off'}
+          icon={layout ? 'flag' : undefined}
           onPress={start}
-          disabled={(!later && !layout) || starting}
+          disabled={!layout || starting}
         />
       </View>
 
@@ -728,7 +722,6 @@ const styles = themed(() => StyleSheet.create({
   slots: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   slotOpen: { width: 34, height: 34, borderRadius: 17, borderWidth: 1.5, borderStyle: 'dashed', borderColor: colors.rule, alignItems: 'center', justifyContent: 'center' },
   slotText: { flex: 1, textAlign: 'right', ...type.caption, fontSize: 12, color: colors.inkMuted },
-  ticketNote: { paddingHorizontal: space.lg, paddingVertical: space.md },
   ticketEnd: { height: space.sm },
   joinBanner: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, borderRadius: radius.lg, backgroundColor: colors.tint },
   footer: { paddingHorizontal: space.lg, paddingTop: space.md, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.rule, backgroundColor: colors.cream },
