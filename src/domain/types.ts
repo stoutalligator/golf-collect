@@ -183,6 +183,8 @@ export interface Round {
   courseId: string;
   teeId?: string;
   date: ISODate;
+  /** When they teed off, "HH:mm". Omitted = no set time. */
+  teeTime?: string;
   status: RoundStatus;
   /** Which holes are played, e.g. 1..18, 1..9 or 10..18. */
   holeNumbers: number[];

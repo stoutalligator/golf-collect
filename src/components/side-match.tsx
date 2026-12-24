@@ -30,6 +30,48 @@ const sameTeams = (x: SideMatch['teams'], y: SideMatch['teams']) => {
   return key(x) === key(y);
 };
 
+/** Who's with whom in a foursome: the three ways to split into two pairs. Every 2 v 2 in the app picks teams here. */
+export function PairingPicker({ players, meId, value, onChange }: {
+  /** Exactly four players, you first. */
+  players: Player[];
+  meId: string;
+  value: SideMatch['teams'];
+  onChange: (teams: SideMatch['teams']) => void;
+}) {
+  const ids = players.map((p) => p.id) as [string, string, string, string];
+  const byId = new Map(players.map((p) => [p.id, p]));
+  const name = (id: string) => (id === meId ? 'You' : byId.get(id)?.name.split(' ')[0] ?? 'Player');
+  const pairName = (pair: [string, string]) => (pair[1] === meId ? `You & ${name(pair[0])}` : `${name(pair[0])} & ${name(pair[1])}`);
+  return (
+    <View style={{ gap: space.sm }}>
+      {pairings(ids).map((teams) => {
+        const on = sameTeams(teams, value);
+        return (
+          <Tap
+            key={teams.map((t) => t.join('+')).join('|')}
+            haptic={on ? 'none' : 'select'}
+            scaleTo={0.98}
+            onPress={() => onChange(teams)}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: on }}
+            accessibilityLabel={`${pairName(teams[0])} versus ${pairName(teams[1])}`}
+            style={[styles.pairing, on && styles.pairingOn]}>
+            <View style={styles.pair}>
+              <View style={styles.faces}>{teams[0].map((id) => byId.get(id) ? <Avatar key={id} player={byId.get(id)!} size={26} /> : null)}</View>
+              <Text style={[styles.pairName, on && styles.pairNameOn]} numberOfLines={1}>{pairName(teams[0])}</Text>
+            </View>
+            <Text style={[styles.vs, on && styles.pairNameOn]}>vs</Text>
+            <View style={[styles.pair, { alignItems: 'flex-end' }]}>
+              <View style={styles.faces}>{teams[1].map((id) => byId.get(id) ? <Avatar key={id} player={byId.get(id)!} size={26} /> : null)}</View>
+              <Text style={[styles.pairName, on && styles.pairNameOn]} numberOfLines={1}>{pairName(teams[1])}</Text>
+            </View>
+          </Tap>
+        );
+      })}
+    </View>
+  );
+}
+
 /** Pick a pairing, match or stroke play, gross or net. */
 export function SideMatchEditor({ players, meId, value, onChange }: {
   /** Exactly four players, you first. */
@@ -38,38 +80,9 @@ export function SideMatchEditor({ players, meId, value, onChange }: {
   value: SideMatchDraft;
   onChange: (v: SideMatchDraft) => void;
 }) {
-  const ids = players.map((p) => p.id) as [string, string, string, string];
-  const byId = new Map(players.map((p) => [p.id, p]));
-  const name = (id: string) => (id === meId ? 'You' : byId.get(id)?.name.split(' ')[0] ?? 'Player');
-  const pairName = (pair: [string, string]) => (pair[1] === meId ? `You & ${name(pair[0])}` : `${name(pair[0])} & ${name(pair[1])}`);
   return (
     <View style={{ gap: space.md }}>
-      <View style={{ gap: space.sm }}>
-        {pairings(ids).map((teams) => {
-          const on = sameTeams(teams, value.teams);
-          return (
-            <Tap
-              key={teams.map((t) => t.join('+')).join('|')}
-              haptic={on ? 'none' : 'select'}
-              scaleTo={0.98}
-              onPress={() => onChange({ ...value, teams })}
-              accessibilityRole="radio"
-              accessibilityState={{ selected: on }}
-              accessibilityLabel={`${pairName(teams[0])} versus ${pairName(teams[1])}`}
-              style={[styles.pairing, on && styles.pairingOn]}>
-              <View style={styles.pair}>
-                <View style={styles.faces}>{teams[0].map((id) => byId.get(id) ? <Avatar key={id} player={byId.get(id)!} size={26} /> : null)}</View>
-                <Text style={[styles.pairName, on && styles.pairNameOn]} numberOfLines={1}>{pairName(teams[0])}</Text>
-              </View>
-              <Text style={[styles.vs, on && styles.pairNameOn]}>vs</Text>
-              <View style={[styles.pair, { alignItems: 'flex-end' }]}>
-                <View style={styles.faces}>{teams[1].map((id) => byId.get(id) ? <Avatar key={id} player={byId.get(id)!} size={26} /> : null)}</View>
-                <Text style={[styles.pairName, on && styles.pairNameOn]} numberOfLines={1}>{pairName(teams[1])}</Text>
-              </View>
-            </Tap>
-          );
-        })}
-      </View>
+      <PairingPicker players={players} meId={meId} value={value.teams} onChange={(teams) => onChange({ ...value, teams })} />
       <Chips<SideFormat> value={value.format} onChange={(format) => onChange({ ...value, format })} options={[{ value: 'match', label: 'Match play' }, { value: 'stroke', label: 'Stroke play' }]} />
       <Chips<SideBasis> value={value.basis} onChange={(basis) => onChange({ ...value, basis })} options={[{ value: 'gross', label: 'Gross' }, { value: 'net', label: 'Net' }]} />
       <Text style={styles.note}>

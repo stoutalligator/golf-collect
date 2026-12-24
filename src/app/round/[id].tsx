@@ -11,7 +11,7 @@ import { NameMark } from '@/components/premium';
 import { Button, Empty, SheetScreen, StatStrip } from '@/components/ui';
 import { formatToPar, type HoleResult } from '@/domain/stats';
 import { roundOwner, type Hole, type Round } from '@/domain/types';
-import { formatDate, oneDecimal } from '@/lib/format';
+import { formatDate, formatTeeTime, oneDecimal } from '@/lib/format';
 import { TextBox } from '@/components/text-box';
 import { useAppData } from '@/state/app-data';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
@@ -115,7 +115,7 @@ export default function Scorecard() {
           <Tree size={52} />
           <Text style={styles.courseName}>{name}</Text>
           <Text style={styles.caption}>
-            {round.kind === 'sim' ? 'SIM ROUND' : 'COURSE SCORECARD'}  ·  {formatDate(round.date).toUpperCase()}
+            {round.kind === 'sim' ? 'SIM ROUND' : 'COURSE SCORECARD'}  ·  {formatDate(round.date).toUpperCase()}{round.teeTime ? `  ·  ${formatTeeTime(round.teeTime)}` : ''}
           </Text>
           {tee ? <Text style={styles.teeLine}>{tee.name} tees · {tee.totalYards.toLocaleString('en-US')} yds</Text> : null}
         </View>

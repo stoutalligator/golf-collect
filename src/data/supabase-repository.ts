@@ -45,7 +45,7 @@ const toCard = (c: CardRow): CourseCard => ({
 
 type RoundRow = {
   id: string; owner_id: string; kind: 'course' | 'sim'; course_id: string | null; sim_course_id: string | null; tee_id: string | null;
-  played_on: string; status: 'active' | 'complete'; hole_numbers: number[]; created_at: string; completed_at: string | null;
+  played_on: string; tee_time: string | null; status: 'active' | 'complete'; hole_numbers: number[]; created_at: string; completed_at: string | null;
   event_round_id: string | null; scored_by: string | null; group_id: string | null; format?: 'individual' | 'scramble'; created_tz_offset_min?: number | null;
   round_players: RoundPlayerRow[];
 };
@@ -109,6 +109,7 @@ function toRound(r: RoundRow): Round {
     courseId: (r.kind === 'course' ? r.course_id : r.sim_course_id ?? r.course_id) ?? '',
     teeId: r.tee_id ?? undefined,
     date: r.played_on,
+    teeTime: r.tee_time?.slice(0, 5) ?? undefined,
     status: r.status,
     holeNumbers: r.hole_numbers,
     playerIds: [r.owner_id, ...others],
@@ -204,7 +205,7 @@ const toEventRound = (r: EventRoundRow): EventRound => ({
 /** The phone's saved copy of the course index, so search and Courses work at once on later launches. */
 const INDEX_KEY = 'gk.courseIndex';
 /** A round with its players and hole scores. */
-const ROUND_SELECT = 'id, owner_id, kind, course_id, sim_course_id, tee_id, played_on, status, hole_numbers, created_at, completed_at, event_round_id, scored_by, group_id, format, created_tz_offset_min, round_players(id, profile_id, guest_name, is_owner, hole_scores(hole_number, strokes, putts, fairway, green, gir, penalties, chips, sand_shots, entered_by))';
+const ROUND_SELECT = 'id, owner_id, kind, course_id, sim_course_id, tee_id, played_on, tee_time, status, hole_numbers, created_at, completed_at, event_round_id, scored_by, group_id, format, created_tz_offset_min, round_players(id, profile_id, guest_name, is_owner, hole_scores(hole_number, strokes, putts, fairway, green, gir, penalties, chips, sand_shots, entered_by))';
 /** Other people's rounds loaded at launch (newest first): the feed, groups and events. */
 const OTHER_ROUNDS = 300;
 
@@ -1028,6 +1029,7 @@ export class SupabaseRepository implements Repository {
       sim_course_id: onSimCourse ? round.courseId : null,
       tee_id: onSimCourse ? null : round.teeId ?? null,
       played_on: round.date,
+      tee_time: round.teeTime ?? null,
       status: keeper ? 'active' : round.status,
       hole_numbers: round.holeNumbers,
       created_at: round.createdAt,

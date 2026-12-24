@@ -18,13 +18,15 @@ const short = (iso: string) => at(iso).toLocaleDateString('en-US', { weekday: 's
 const pad = (n: number) => String(n).padStart(2, '0');
 const iso = (y: number, m: number, d: number) => `${y}-${pad(m + 1)}-${pad(d)}`;
 
-export function DatePicker({ value, onChange, min = todayISO() }: { value: string; onChange: (d: string) => void; min?: string }) {
+export function DatePicker({ value, onChange, min = todayISO(), max }: { value: string; onChange: (d: string) => void; min?: string; max?: string }) {
   const [month, setMonth] = useState(() => { const d = at(value); return { y: d.getFullYear(), m: d.getMonth() }; });
   const first = new Date(month.y, month.m, 1, 12);
   const days = new Date(month.y, month.m + 1, 0, 12).getDate();
   const cells: (string | null)[] = [...Array(first.getDay()).fill(null), ...Array.from({ length: days }, (_, i) => iso(month.y, month.m, i + 1))];
   const minMonth = at(min);
   const canBack = month.y > minMonth.getFullYear() || (month.y === minMonth.getFullYear() && month.m > minMonth.getMonth());
+  const maxMonth = max ? at(max) : undefined;
+  const canForward = !maxMonth || month.y < maxMonth.getFullYear() || (month.y === maxMonth.getFullYear() && month.m < maxMonth.getMonth());
   const step = (n: number) => setMonth(({ y, m }) => { const d = new Date(y, m + n, 1, 12); return { y: d.getFullYear(), m: d.getMonth() }; });
   const today = todayISO();
 
@@ -35,7 +37,7 @@ export function DatePicker({ value, onChange, min = todayISO() }: { value: strin
           <Icon name="chevron-left" size={18} color={colors.fairway} />
         </Tap>
         <Text style={styles.calTitle}>{first.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</Text>
-        <Tap onPress={() => step(1)} haptic="select" scaleTo={0.9} accessibilityRole="button" accessibilityLabel="Next month" hitSlop={8} style={styles.calArrow}>
+        <Tap onPress={() => step(1)} disabled={!canForward} haptic="select" scaleTo={0.9} accessibilityRole="button" accessibilityLabel="Next month" hitSlop={8} style={[styles.calArrow, !canForward && { opacity: 0.3 }]}>
           <Icon name="chevron-right" size={18} color={colors.fairway} />
         </Tap>
       </View>
@@ -44,11 +46,11 @@ export function DatePicker({ value, onChange, min = todayISO() }: { value: strin
         {cells.map((d, i) => {
           if (!d) return <View key={`e${i}`} style={styles.calCell} />;
           const on = d === value;
-          const past = d < min;
+          const off = d < min || (!!max && d > max);
           return (
             <View key={d} style={styles.calCell}>
-              <Tap onPress={() => onChange(d)} disabled={past} haptic={on ? 'none' : 'select'} scaleTo={0.88} accessibilityRole="button" accessibilityState={{ selected: on, disabled: past }} accessibilityLabel={short(d)} style={[styles.calDay, on && styles.on, d === today && !on && styles.calToday]}>
-                <Text style={[styles.calDayText, on && styles.onText, past && styles.calPast]}>{Number(d.slice(8))}</Text>
+              <Tap onPress={() => onChange(d)} disabled={off} haptic={on ? 'none' : 'select'} scaleTo={0.88} accessibilityRole="button" accessibilityState={{ selected: on, disabled: off }} accessibilityLabel={short(d)} style={[styles.calDay, on && styles.on, d === today && !on && styles.calToday]}>
+                <Text style={[styles.calDayText, on && styles.onText, off && styles.calPast]}>{Number(d.slice(8))}</Text>
               </Tap>
             </View>
           );

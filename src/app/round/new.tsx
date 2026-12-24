@@ -13,7 +13,7 @@ import { Button, Chips, IconButton, Loading, SearchField } from '@/components/ui
 import { formatMiles, nearest } from '@/domain/geo';
 import { roundFitsEvent } from '@/domain/competition';
 import { roundGroupKey, roundOwner, type Round, type RoundKind } from '@/domain/types';
-import { addDaysISO, formatDay, todayISO } from '@/lib/format';
+import { addDaysISO, formatDay, formatTeeTime, todayISO } from '@/lib/format';
 import { uuid } from '@/lib/ids';
 import { useLocation } from '@/lib/location';
 import { useAppData, useCourse } from '@/state/app-data';
@@ -25,16 +25,17 @@ import { Animated, popIn, Tap } from '@/components/motion';
 import { Choice, Field, Row, Rule, Scrim, Tear } from '@/components/schedule-form';
 import { usePremiumGate } from '@/components/premium';
 import { SideGamePicker, type SideGameDraft } from '@/components/side-games/picker';
-import { defaultDraft, SideMatchEditor, type SideMatchDraft } from '@/components/side-match';
+import { DatePicker, TeeTimePicker } from '@/components/date-time';
+import { defaultDraft, PairingPicker, SideMatchEditor, type SideMatchDraft } from '@/components/side-match';
 
 import { useCourseSearch } from '@/state/course-search';
 type Holes = '18' | 'front' | 'back';
 /** Play now, log one you've already played, or plan one. */
 type When = 'now' | 'earlier' | 'later';
 /** The part of the ticket being changed. */
-type Part = 'course' | 'date' | 'tees' | 'holes' | 'venue' | 'format' | 'who' | 'side' | 'event';
+type Part = 'course' | 'date' | 'time' | 'tees' | 'holes' | 'venue' | 'format' | 'who' | 'side' | 'event';
 const TITLES: Record<Part, string> = {
-  course: 'Where are you playing?', date: 'When did you play?', tees: 'Which tees?', holes: 'Holes',
+  course: 'Where are you playing?', date: 'Pick a day', time: 'Tee time', tees: 'Which tees?', holes: 'Holes',
   venue: 'Course or simulator?', format: 'Game', who: 'Who is playing?', side: 'Side game', event: 'Counts toward',
 };
 
@@ -65,7 +66,11 @@ export default function NewRound() {
   const [format, setFormat] = useState<'individual' | 'scramble'>('individual');
   const [when, setWhen] = useState<When>(params.when === 'earlier' ? 'earlier' : 'now');
   const [playedOn, setPlayedOn] = useState(todayISO());
-  const pastDays = useMemo(() => Array.from({ length: PAST_DAYS }, (_, i) => addDaysISO(todayISO(), -i)), []);
+  // Tee time is now until you change it (undefined inside = "No set time").
+  const [pickedTime, setPickedTime] = useState<{ time: string | undefined } | null>(null);
+  const clock = new Date();
+  const nowTime = `${String(clock.getHours()).padStart(2, '0')}:${String(clock.getMinutes()).padStart(2, '0')}`;
+  const teeTime = pickedTime ? pickedTime.time : nowTime;
   const date = when === 'earlier' ? playedOn : todayISO();
   const [courseId, setCourseId] = useState<string | undefined>(fromEvent?.courseId ?? params.courseId);
   const [teeId, setTeeId] = useState<string | undefined>(fromEvent?.teeId);
@@ -242,6 +247,7 @@ export default function NewRound() {
       courseId: layout.id,
       teeId: selectedTee,
       date,
+      teeTime: joinRound ? joinRound.teeTime : teeTime,
       status: 'active',
       holeNumbers,
       playerIds: [owner, ...everyone.filter((p) => p !== owner)],
@@ -263,7 +269,7 @@ export default function NewRound() {
         if (!members.length) return [];
         const owner = members.includes(data.me.id) ? data.me.id : members[0];
         return [{
-          id: uuid(), kind, courseId: layout.id, teeId: selectedTee, date, status: 'active' as const, holeNumbers,
+          id: uuid(), kind, courseId: layout.id, teeId: selectedTee, date, teeTime, status: 'active' as const, holeNumbers,
           playerIds: [owner, ...members.filter((p) => p !== owner)],
           scores: { [owner]: holeNumbers.map(() => null) },
           createdAt: new Date(base + t).toISOString(),
@@ -339,7 +345,6 @@ export default function NewRound() {
   const holesSub = !layout ? undefined : nine && holes === '18' ? 'twice around' : `from hole ${firstHole}`;
   const group = [data.me, ...withIds.map((id) => data.playerById(id)).filter((p): p is NonNullable<typeof p> => !!p)];
   const who = !withIds.length ? 'Just you' : scramble && teams > 1 ? `${group.length} players · ${teams} teams` : group.length === 4 ? 'Full group' : `${group.length} players`;
-  const scores = !withIds.length ? 'Yours' : scramble ? (teams > 1 ? 'One per team' : 'One team card') : scoring === 'group' ? 'Everyone’s' : 'Just mine';
   const linked = linkable.find((l) => l.round.id === eventRoundId);
   const gameInfo = game ? SIDE_GAMES.find((g) => g.id === game.game) : undefined;
   const firstName = (id: string) => (id === data.me.id ? 'You' : data.playerById(id)?.name.split(' ')[0] ?? 'Player');
@@ -439,15 +444,15 @@ export default function NewRound() {
               {later ? null : (
                 <>
                   <View style={styles.fields}>
+                    <Field label="Tee time" value={joinRound ? (joinRound.teeTime ? formatTeeTime(joinRound.teeTime) : '—') : teeTime ? formatTeeTime(teeTime) : 'TBD'} onPress={() => setPart('time')} disabled={!!joinRound} />
                     <Field label="Tees" value={teeInfo?.name ?? '—'} sub={teeInfo ? `${teeInfo.totalYards.toLocaleString('en-US')} yds` : undefined} onPress={() => setPart('tees')} disabled={!course} />
-                    <Field label="Holes" value={holesText} sub={holesSub} onPress={() => setPart('holes')} disabled={!layout} />
                   </View>
                   <Rule />
                 </>
               )}
               <View style={styles.fields}>
+                {later ? null : <Field label="Holes" value={holesText} sub={holesSub} onPress={() => setPart('holes')} disabled={!layout} />}
                 <Field label="Playing" value={kind === 'sim' ? 'Simulator' : 'Course'} onPress={() => setPart('venue')} disabled={!!joinRound} />
-                {later || joinRound ? null : <Field label="Scores" value={scores} onPress={() => setPart('who')} />}
               </View>
 
               {later || joinRound ? null : (
@@ -490,11 +495,10 @@ export default function NewRound() {
           </View>
           {/* Sits over the painting, beside the course button (never a button inside a button). */}
           {later ? null : (
-            <Tap onPress={() => setPart('date')} disabled={when !== 'earlier' || !!joinRound} haptic="select" scaleTo={0.94} accessibilityRole="button" accessibilityLabel={`Date: ${formatDay(date)}${when === 'earlier' && !joinRound ? '. Change' : ''}`} style={styles.badge}>
+            <Tap onPress={() => setPart('date')} disabled={!!joinRound} haptic="select" scaleTo={0.94} accessibilityRole="button" accessibilityLabel={`Date: ${formatDay(date)}${joinRound ? '' : '. Change'}`} style={styles.badge}>
               <Text style={styles.badgeSmall}>{parts.dow}</Text>
               <Text style={styles.badgeDay}>{parts.day}</Text>
               <Text style={styles.badgeSmall}>{parts.month}</Text>
-              {when === 'earlier' && !joinRound ? <Icon name="pencil" size={11} color={colors.goldText} /> : null}
             </Tap>
           )}
         </Animated.View>
@@ -555,24 +559,15 @@ export default function NewRound() {
           </>
         ) : null}
         {part === 'date' ? (
-          <>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.days}>
-              {pastDays.map((d) => {
-                const p = dayParts(d);
-                const on = d === playedOn;
-                const label = d === todayISO() ? 'TODAY' : d === addDaysISO(todayISO(), -1) ? 'YDAY' : p.dow;
-                return (
-                  <Tap key={d} onPress={() => setPlayedOn(d)} haptic={on ? 'none' : 'select'} scaleTo={0.94} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={formatDay(d)} style={[styles.day, on && styles.on]}>
-                    <Text style={[styles.dayDow, on && styles.onSub]}>{label}</Text>
-                    <Text style={[styles.dayNum, on && styles.onText]}>{p.day}</Text>
-                    <Text style={[styles.dayDow, on && styles.onSub]}>{p.month}</Text>
-                  </Tap>
-                );
-              })}
-            </ScrollView>
-            <Text style={styles.note}>Played {playedOn === todayISO() ? 'today' : formatDay(playedOn)}.</Text>
-          </>
+          <DatePicker
+            value={date}
+            min={addDaysISO(todayISO(), -(PAST_DAYS - 1))}
+            max={todayISO()}
+            // A day that's gone by is a round you've already played.
+            onChange={(d) => { setPlayedOn(d); if (d !== todayISO()) setWhen('earlier'); close(); }}
+          />
         ) : null}
+        {part === 'time' ? <TeeTimePicker value={teeTime} fallback={nowTime} onChange={(time) => setPickedTime({ time })} /> : null}
         {part === 'tees' && course ? course.tees.map((t) => (
           <Choice key={t.id} label={t.name} note={`${t.totalYards.toLocaleString('en-US')} yds`} on={t.id === selectedTee} onPress={() => { setTeeId(t.id); close(); }} />
         )) : null}
@@ -627,7 +622,17 @@ export default function NewRound() {
               })}
             </View>
             {!data.friends.length ? <Text style={styles.help}>Add friends from your profile to play together.</Text> : null}
-            {scramble && teams > 1 ? (
+            {scramble && teams === 2 && group.length === 4 ? (
+              <>
+                <PairingPicker
+                  players={group}
+                  meId={data.me.id}
+                  value={[[teamRoster[0][0], teamRoster[0][1]], [teamRoster[1][0], teamRoster[1][1]]]}
+                  onChange={(pairs) => setAssigned(Object.fromEntries(pairs.flatMap((pair, t) => pair.map((id) => [id, t + 1]))))}
+                />
+                <Text style={styles.note}>One card per team; anyone can enter either team’s score while you play.</Text>
+              </>
+            ) : scramble && teams > 1 ? (
               <View style={styles.teamBox}>
                 {roster.map((pid) => {
                   const p = pid === data.me.id ? data.me : data.playerById(pid);
@@ -734,10 +739,6 @@ const styles = themed(() => StyleSheet.create({
   locNote: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingVertical: space.sm },
   link: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.fairway },
   miles: { fontFamily: fonts.bodyMedium, fontSize: 13, color: colors.inkMuted, marginRight: space.sm, fontVariant: ['tabular-nums'] },
-  days: { gap: space.sm },
-  day: { width: 56, paddingVertical: 10, borderRadius: radius.md, backgroundColor: colors.paper, alignItems: 'center', gap: 1 },
-  dayDow: { fontFamily: fonts.bodySemibold, fontSize: 10, letterSpacing: 1, color: colors.inkMuted },
-  dayNum: { fontFamily: fonts.displayBold, fontSize: 22, lineHeight: 26, color: colors.ink },
   on: { backgroundColor: colors.fairway },
   onText: { color: colors.cream },
   onSub: { color: colors.onFillMuted },
