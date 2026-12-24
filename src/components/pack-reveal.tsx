@@ -3,8 +3,8 @@
  * tap it, the foil top tears off, the card slides out and settles, and a flash and haptic scaled to its rarity say
  * what you got. The card is the pull: every sealed pack looks the same, so nothing gives away what's inside.
  *
- * A pack with a bonus insert then holds a second card: it waits face down beside the first, and turns over when you
- * swipe to it. `onRevealed` waits for that, so the pack isn't done until you've seen both.
+ * A pack with a bonus insert then holds a second card: it waits face down beside the first, and turns over into its
+ * die-cut shape when you swipe to it. `onRevealed` waits for that, so the pack isn't done until you've seen both.
  *
  * This is just the stage (pack, cards, name and odds); the screen around it supplies the dark background and a
  * Continue button (shown after `onRevealed`). Always-dark colours, like the rest of the reveal.
@@ -24,6 +24,7 @@ import Reanimated, {
 
 import { CARD_H, CARD_W, useSvgId } from '@/components/cards/art';
 import { CardPack, packEdge, TEAR_Y } from '@/components/cards/card-pack';
+import { DuckPull } from '@/components/cards/duck';
 import { Animated, Tap } from '@/components/motion';
 import { CourseCard, type CardCourse } from '@/components/course-card';
 import { cardSet, cardVariant, RARITY_STYLE } from '@/data/config/cards';
@@ -146,19 +147,21 @@ export function PackReveal({ course, setId = '2027', variantId, insertId, copies
   const rail = useRef<ComponentRef<typeof ScrollView>>(null);
   const [page, setPage] = useState(0);
   const [turned, setTurned] = useState(false);
+  // Once the pull has played out, the real card takes over from the changing shape.
+  const [settled, setSettled] = useState(false);
   const turn = useSharedValue(0);
   const step = cardW + GAP;
   const onSwipe = (x: number) => {
     setPage(x > step * 0.5 ? 1 : 0);
     if (turned || x < step * 0.9) return;
     setTurned(true);
-    turn.set(withDelay(120, withTiming(1, { duration: 520, easing: Easing.inOut(Easing.cubic) })));
+    turn.set(withDelay(180, withTiming(1, { duration: 1250, easing: Easing.linear }, (done) => {
+      if (done) runOnJS(setSettled)(true);
+    })));
     haptics.success();
     onRevealed?.();
   };
-  // A flat turn (narrow to an edge, widen again), so nothing slices into the layers behind on iPhone.
-  const faceDown = useAnimatedStyle(() => ({ opacity: turn.value < 0.5 ? 1 : 0, transform: [{ scaleX: Math.max(0.01, 1 - turn.value * 2) }] }));
-  const faceUp = useAnimatedStyle(() => ({ opacity: turn.value < 0.5 ? 0 : 1, transform: [{ scaleX: Math.max(0.01, turn.value * 2 - 1) }] }));
+  const halo = useAnimatedStyle(() => ({ opacity: turn.value }));
 
   const open = () => {
     if (stage !== 'sealed') return;
@@ -230,16 +233,10 @@ export function PackReveal({ course, setId = '2027', variantId, insertId, copies
             contentContainerStyle={{ paddingHorizontal: (screenW - cardW) / 2, gap: GAP, alignItems: 'center' }}>
             <CourseCard course={course} variant={variantId} setId={setId} date={date} roundId={roundId} width={cardW} copies={copies} />
             <View style={{ width: cardW, height: stageH, alignItems: 'center', justifyContent: 'center' }}>
-              <View pointerEvents="none" style={styles.halo}><Glow color={RARITY_STYLE.insert.flash} size={cardW * 1.45} /></View>
-              <Reanimated.View style={[StyleSheet.absoluteFill, faceDown]} pointerEvents="none">
-                <View style={styles.back}>
-                  <Text style={styles.backKicker}>BONUS INSERT</Text>
-                  <Text style={styles.backMark}>?</Text>
-                </View>
-              </Reanimated.View>
-              <Reanimated.View style={faceUp}>
-                <CourseCard course={course} variant={insertId!} setId={setId} date={date} roundId={roundId} width={cardW} copies={insertCopies} interactive={turned} />
-              </Reanimated.View>
+              <Reanimated.View pointerEvents="none" style={[styles.halo, halo]}><Glow color={RARITY_STYLE.insert.flash} size={cardW * 1.45} /></Reanimated.View>
+              {settled
+                ? <CourseCard course={course} variant={insertId!} setId={setId} date={date} roundId={roundId} width={cardW} copies={insertCopies} />
+                : <DuckPull course={course} width={cardW} height={stageH} progress={turn} />}
             </View>
           </ScrollView>
         ) : (
@@ -307,9 +304,6 @@ const styles = themed(() => StyleSheet.create({
   infoIn: { alignItems: 'center', gap: 2 },
   hint: { ...type.body, fontSize: 15, color: colors.goldSoft },
   halo: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
-  back: { flex: 1, margin: 3, borderRadius: radius.lg, borderWidth: 3, borderColor: colors.gold, backgroundColor: colors.fairway, alignItems: 'center', justifyContent: 'center', gap: space.md },
-  backKicker: { ...type.label, color: colors.goldSoft },
-  backMark: { fontFamily: fonts.displayBold, fontSize: 72, lineHeight: 84, color: colors.goldSoft },
   swipe: { borderRadius: radius.pill, paddingHorizontal: space.lg, paddingVertical: space.sm, marginTop: space.xs, borderWidth: 1, borderColor: colors.gold },
   swipeText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.cream },
   dots: { flexDirection: 'row', gap: 6, marginTop: space.sm },

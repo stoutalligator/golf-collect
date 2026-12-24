@@ -1,10 +1,10 @@
 /**
- * The drawn parts of the winter and insert cards, and the shared lettering and light, all on a 100 × 150 grid.
+ * The drawn parts of the winter card, and the shared lettering and light, all on a 100 × 150 grid.
  * Card colours live here (not in the theme): a card is printed art, the same in light and dark mode.
  */
 import { useId, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
-import Svg, { Circle, Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Rect, Stop, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, Defs, LinearGradient, Path, RadialGradient, Rect, Stop, Text as SvgText } from 'react-native-svg';
 
 import type { Rarity } from '@/domain/cards';
 import { fonts } from '@/theme';
@@ -78,30 +78,6 @@ export function Pips({ level, label, y, color }: { level: number; label: string;
       ))}
       <SvgText x={start + 5 * 3.1 + 0.4} y={y} fontSize={2.9} letterSpacing={0.6} fontFamily={cardFonts.sans} fill={color}>{label.toUpperCase()}</SvgText>
     </>
-  );
-}
-
-export function InsertTag() {
-  return (
-    <>
-      <Rect x={39} y={142} width={22} height={5} rx={2.5} fill={ink.forest} />
-      <SvgText x={50.5} y={145.5} fontSize={2.8} letterSpacing={1} textAnchor="middle" fontFamily={cardFonts.sans} fill={ink.postcard}>INSERT</SvgText>
-    </>
-  );
-}
-
-
-/** The sketch of a hole on the yardage page insert. */
-export function HoleSketch() {
-  return (
-    <G transform="translate(6 96)">
-      <Path d="M4 33C2 26 8 22 14 18s8-12 16-13 10 5 7 9-10 3-14 9-5 13-12 13-6-2-7-3Z" fill="#8a9b6a33" stroke={ink.yardageInk} strokeWidth={0.55} />
-      <Ellipse cx={31} cy={9} rx={5.5} ry={4} fill="#8a9b6a66" stroke={ink.yardageInk} strokeWidth={0.55} />
-      <Ellipse cx={39} cy={14} rx={2.6} ry={1.7} fill="#e3cf9b" stroke={ink.yardageInk} strokeWidth={0.55} />
-      <Ellipse cx={17} cy={24} rx={2} ry={3} fill="#e3cf9b" stroke={ink.yardageInk} strokeWidth={0.55} />
-      <Path d="M9 31 19 19 31 9" fill="none" stroke={ink.red} strokeWidth={0.55} strokeDasharray="1.4 1.4" />
-      <Path d="M31 9V2l4.5 1.8L31 5.6" fill="none" stroke={ink.yardageInk} strokeWidth={0.55} />
-    </G>
   );
 }
 

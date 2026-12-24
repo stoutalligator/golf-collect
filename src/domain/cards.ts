@@ -12,8 +12,6 @@ export const RARITY_LABEL: Record<Rarity, string> = { bogey: 'Bogey', par: 'Par'
 
 /** The look of a set's cards. */
 export type CardDesign = 'poster' | 'winter';
-/** The designs an insert can be. */
-export type InsertDesign = 'yardage' | 'postcard' | 'scorecard';
 
 export interface CardVariantDef {
   /** The rarity's name, or `insert-<design>`. Saved with every pull, so never rename one without a migration. */

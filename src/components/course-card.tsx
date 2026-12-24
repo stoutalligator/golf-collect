@@ -6,18 +6,18 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Platform, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Easing, SensorType, useAnimatedReaction, useAnimatedSensor, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming, type SharedValue } from 'react-native-reanimated';
-import { Circle, Path, Rect } from 'react-native-svg';
+import { Path, Rect } from 'react-native-svg';
 
 import { courseHeroKeys, Mark, SceneImage } from '@/art/components';
 import {
-  CARD_H, CARD_RADIUS, CARD_W, Dots, Drawing, FOIL, Frost, GlareSpot, Gradient, HoleSketch, ink, InsertTag, Line, Pips,
-  rarityLevel, Scrim,
+  CARD_H, CARD_RADIUS, CARD_W, Dots, Drawing, FOIL, Frost, GlareSpot, Gradient, ink, Line, Pips, rarityLevel, Scrim,
 } from '@/components/cards/art';
 import { FINISHES, Frame27Base, Frame27Foil, Frame27Top, type Finish } from '@/components/cards/frame27';
+import { DuckBack, DuckFront } from '@/components/cards/duck';
 import { CardSignature } from '@/components/cards/signature';
 import { Animated, Tap } from '@/components/motion';
 import { cardSet, cardVariant } from '@/data/config/cards';
-import { variantTitle, type InsertDesign, type Rarity } from '@/domain/cards';
+import { variantTitle, type Rarity } from '@/domain/cards';
 import type { RoundSummary } from '@/domain/stats';
 import { formatDate } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
@@ -26,7 +26,7 @@ import { fonts, palettes } from '@/theme';
 
 export interface CardCourse { id: string; name: string; city: string; state: string; region: string }
 
-type Design = 'poster' | 'winter' | InsertDesign;
+type Design = 'poster' | 'winter' | 'ducks';
 interface Box { x: number; y: number; w: number; h: number; r: number }
 
 /** A box on the card grid, as percentages so one drawing works at any width. */
@@ -35,12 +35,8 @@ const inset = (by: number, bottom = by, r = CARD_RADIUS - by / 2): Box => ({ x: 
 
 /** Where the painting goes. An albatross winter card runs it to the border. */
 function artBox(design: Design, level: number): Box {
-  const full = level === 4;
-  if (design === 'poster') return { x: 16 / 3, y: 16 / 3, w: 268 / 3, h: 340 / 3, r: 10 / 3 };
-  if (design === 'winter') return full ? inset(3.6) : inset(4, 4, 3.5);
-  if (design === 'yardage') return { x: 6, y: 19, w: 88, h: 74, r: 0.5 };
-  if (design === 'postcard') return { x: 8, y: 8, w: 84, h: 102, r: 0.5 };
-  return { x: 6, y: 22, w: 88, h: 79, r: 0.5 };
+  if (design !== 'winter') return { x: 16 / 3, y: 16 / 3, w: 268 / 3, h: 340 / 3, r: 10 / 3 };
+  return level === 4 ? inset(3.6) : inset(4, 4, 3.5);
 }
 
 /** Something that slides with the tilt: `by` is how far (in card units) it travels edge to edge. */
@@ -111,24 +107,14 @@ function PhoneTilt({ px, py }: { px: SharedValue<number>; py: SharedValue<number
   return null;
 }
 
-const FRONT_NINE = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-const nine = (s?: RoundSummary) => FRONT_NINE.map((n) => s?.results.find((r) => r.hole.number === n));
-
-/** The pencil note on the yardage page, from the round that earned the card. */
-function roundNote(s?: RoundSummary): [string, string] {
-  if (!s) return ['A good day', 'on the course'];
-  const birdie = s.results.find((r) => r.toPar < 0);
-  return [birdie ? `Birdie on ${birdie.hole.number}!` : `${s.pars} ${s.pars === 1 ? 'par' : 'pars'} today`, `Shot ${s.strokes}`];
-}
-
 export function CourseCard({ course, variant, setId = '2027', date, roundId, width = 300, interactive = true, copies = 1, unsigned, style }: {
   course: CardCourse;
-  /** A variant id from the set (e.g. 'eagle' or 'insert-postcard'). */
+  /** A variant id from the set (e.g. 'eagle' or 'insert-ducks'). */
   variant: string;
   setId?: string;
   /** The date shown on the card (ISO), normally the round's play date. */
   date: string;
-  /** The round that earned it, for the back (and the yardage and scorecard inserts). */
+  /** The round that earned it, for the back. */
   roundId?: string;
   width?: number;
   /** Tilt and flip. Off for thumbnails, which sit inside their own buttons. */
@@ -167,19 +153,32 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
   }
 
   const rarity: Rarity = def.rarity;
-  const design: Design = rarity === 'insert' ? (def.id.replace('insert-', '') as InsertDesign) : set.design;
+  // The one insert, a die-cut card of its own.
+  const design: Design = rarity === 'insert' ? 'ducks' : set.design;
   const level = rarityLevel(rarity);
   const summary = roundId ? data.summaries.get(roundId) : undefined;
   const art = artBox(design, level);
   const moving = interactive;
-  // The 2027 base card has its own frame; inserts and event cards are drawn as before.
+  // The 2027 base card has its own frame.
   const finish: Finish | undefined = design === 'poster' && rarity !== 'insert' ? FINISHES[rarity] : undefined;
+  const cut = design === 'ducks';
   // Small cards skip the fine grain and the moving foil, which can't be seen at that size.
   const detail = width >= 130;
 
-  const front = (
+  const pill = copies > 1 ? (
+    <View style={[styles.copies, finish || cut ? { top: height * 0.15, left: width * 0.09 } : { top: height * 0.035, right: width * 0.055 }, { paddingHorizontal: width * 0.035, borderRadius: width }]}>
+      <Text style={[styles.copiesText, { fontSize: Math.max(9, width * 0.07), lineHeight: Math.max(13, width * 0.1) }]}>{copies}×</Text>
+    </View>
+  ) : null;
+
+  const front = cut ? (
     <>
-      {finish ? null : <Surface design={design} level={level} k={k} px={px} py={py} />}
+      <DuckFront course={course} width={width} height={height} detail={detail} foil={(side, child) => <Shimmer key={side} px={px} side={side}>{child}</Shimmer>} />
+      {pill}
+    </>
+  ) : (
+    <>
+      {finish ? null : <Surface level={level} k={k} px={px} py={py} />}
 
       <View style={place(art, k)}>
         <View style={{ position: 'absolute', left: -art.x * k, top: -art.y * k, width: CARD_W * k, height }}>
@@ -236,7 +235,7 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
       ) : (
         <View pointerEvents="none" style={StyleSheet.absoluteFill}>
           <Drawing>
-            <FrontInk design={design} level={level} rarity={def.name} course={course} date={date} year={set.start.slice(0, 4)} setName={set.name} summary={summary} />
+            <WinterInk level={level} rarity={def.name} course={course} date={date} setName={set.name} />
           </Drawing>
         </View>
       )}
@@ -246,11 +245,7 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
         <Drift px={px} py={py} by={130} k={k} grow={25} style={styles.glare}><GlareSpot /></Drift>
       ) : null}
 
-      {copies > 1 ? (
-        <View style={[styles.copies, finish ? { top: height * 0.15, left: width * 0.09 } : { top: height * 0.035, right: width * 0.055 }, { paddingHorizontal: width * 0.035, borderRadius: width }]}>
-          <Text style={[styles.copiesText, { fontSize: Math.max(9, width * 0.07), lineHeight: Math.max(13, width * 0.1) }]}>{copies}×</Text>
-        </View>
-      ) : null}
+      {pill}
     </>
   );
 
@@ -258,10 +253,12 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
   const label = `${shortCourseName(course.name)} trading card, ${variantTitle(def)}, ${set.name}${copies > 1 ? `, you have ${copies}` : ''}`;
   const faces = (
     <>
-      <Animated.View pointerEvents="none" style={[styles.face, { borderRadius: radius }, frontStyle]}>{front}</Animated.View>
+      <Animated.View pointerEvents="none" style={[styles.face, { borderRadius: radius }, cut && styles.cut, frontStyle]}>{front}</Animated.View>
       {interactive ? (
-        <Animated.View pointerEvents="none" style={[styles.face, { borderRadius: radius }, backStyle]}>
-          <Drawing><Back design={design} finish={finish} course={course} date={date} title={variantTitle(def)} setName={set.name} odds={def.odds} summary={summary} /></Drawing>
+        <Animated.View pointerEvents="none" style={[styles.face, { borderRadius: radius }, cut && styles.cut, backStyle]}>
+          {cut
+            ? <DuckBack course={course} width={width} height={height} date={formatDate(date)} setName={set.name} odds={def.odds} />
+            : <Drawing><Back finish={finish} course={course} date={date} title={variantTitle(def)} setName={set.name} odds={def.odds} summary={summary} /></Drawing>}
         </Animated.View>
       ) : null}
     </>
@@ -279,115 +276,28 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
 }
 
 /** What the card is printed on. The poster's border is simply this, left showing round the painting. */
-function Surface({ design, level, k, px, py }: { design: Design; level: number; k: number; px: SharedValue<number>; py: SharedValue<number> }) {
-  const foil = (colors: string[]) => <Drift px={px} py={py} by={-60} k={k} grow={35}><Gradient colors={colors} /></Drift>;
-  const panel = (by: number, child: ReactNode) => <View style={place(inset(by), k)}>{child}</View>;
-  const fill = (color: string) => <View style={[StyleSheet.absoluteFill, { backgroundColor: color }]} />;
-
-  if (design === 'winter') {
-    const ice = <Gradient colors={['#dbeefb', '#8fb6d6', '#2c5379']} />;
-    if (level === 0) return ice;
-    const width = level === 1 ? 1.5 : level === 4 ? 3.6 : 2.6;
-    return <>{foil(level === 1 || level === 4 ? FOIL.gold : FOIL.silver)}{panel(width, ice)}</>;
-  }
-  if (design === 'postcard') return <>{fill(ink.postcard)}</>;
-  return fill(design === 'yardage' ? ink.yardage : ink.scorecard);
-}
-
-/** The lettering and linework over the painting. */
-function FrontInk({ design, level, rarity, course, date, year, setName, summary }: {
-  design: Design; level: number; rarity: string; course: CardCourse; date: string; year: string; setName: string; summary?: RoundSummary;
-}) {
-  const name = shortCourseName(course.name);
-  const town = `${course.city}, ${course.state}`;
-  const day = formatDate(date);
-  const short = `’${year.slice(2)}`;
-
-  if (design === 'winter') {
-    return (
-      <>
-        <G24 />
-        <Rect x={9} y={104} width={82} height={33} rx={3.5} fill="#ffffff24" stroke="#ffffff88" strokeWidth={0.4} />
-        <Line text={setName.toUpperCase()} y={113} size={4.6} color={ink.ice} room={74} spacing={0.9} />
-        <Line text={name} y={124} size={9} font="serif" color={ink.white} room={74} shadow="#0005" />
-        <Line text={`${town} · ${day}`.toUpperCase()} y={132} size={3.4} color={ink.white} room={74} spacing={0.4} />
-        <Pips level={level} label={rarity} y={143.4} color={ink.white} />
-      </>
-    );
-  }
-
-  if (design === 'yardage') {
-    const [first, second] = roundNote(summary);
-    return (
-      <>
-        <Path d="M9 0V150" stroke="#B8452F55" strokeWidth={0.4} />
-        {Array.from({ length: 27 }, (_, i) => <Path key={i} d={`M0 ${(i + 1) * 5.4}H100`} stroke="#6b7f9a22" strokeWidth={0.25} />).filter((_, i) => i > 16)}
-        <Rect x={6} y={19} width={88} height={74} fill="none" stroke={ink.yardageInk} strokeWidth={0.6} />
-        <Line text={name} x={11} y={13.5} size={8.6} font="serif" color={ink.yardageInk} room={68} anchor="start" />
-        <Line text={short} x={88} y={13.5} size={7} font="hand" color={ink.red} />
-        <HoleSketch />
-        <Line text={first} x={68} y={110} size={6.4} font="hand" color={ink.pencil} room={52} />
-        <Line text={second} x={68} y={118} size={6.4} font="hand" color={ink.pencil} room={52} />
-        <Line text={`${town} · ${day}`.toUpperCase()} x={68} y={129} size={3.2} color={ink.yardageInk} room={52} />
-        <InsertTag />
-      </>
-    );
-  }
-
-  if (design === 'postcard') {
-    // The airmail edge: short slanted stripes round the card.
-    const stripes = [];
-    for (let i = 0; i < 9; i++) {
-      stripes.push(<Path key={`t${i}`} d={`M${i * 12 + 2} 0h5l-4 4h-5z`} fill={i % 2 ? '#3D5F7E' : ink.red} />);
-      stripes.push(<Path key={`b${i}`} d={`M${i * 12 + 2} 146h5l-4 4h-5z`} fill={i % 2 ? ink.red : '#3D5F7E'} />);
-    }
-    for (let i = 0; i < 12; i++) {
-      stripes.push(<Path key={`l${i}`} d={`M0 ${i * 12 + 8}l4-4v5l-4 4z`} fill={i % 2 ? '#3D5F7E' : ink.red} />);
-      stripes.push(<Path key={`r${i}`} d={`M96 ${i * 12 + 8}l4-4v5l-4 4z`} fill={i % 2 ? ink.red : '#3D5F7E'} />);
-    }
-    return (
-      <>
-        {stripes}
-        <Line text="Greetings" x={11} y={20} size={11} font="hand" color={ink.white} anchor="start" shadow="#0009" />
-        <Line text="from" x={11} y={31} size={11} font="hand" color={ink.white} anchor="start" shadow="#0009" />
-        <Line text={name} x={39} y={127} size={8.4} font="serif" color={ink.navy} room={58} />
-        <Line text={town.toUpperCase()} x={39} y={134} size={3.4} color={ink.navy} room={56} />
-        <Circle cx={78} cy={105} r={11} fill={ink.postcard} fillOpacity={0.85} stroke={ink.navy} strokeWidth={0.7} />
-        <Line text={course.city.slice(0, 9).toUpperCase()} x={78} y={104} size={3} color={ink.navy} />
-        <Line text={day.toUpperCase()} x={78} y={108.5} size={3} color={ink.navy} />
-        <Rect x={71} y={114} width={19} height={22} fill="#A5583A" stroke={ink.postcard} strokeWidth={1.4} strokeDasharray="1.4 1.4" />
-        <Line text={short} x={80.5} y={127.5} size={7} font="serif" color={ink.postcard} />
-        <InsertTag />
-      </>
-    );
-  }
-
-  const holes = nine(summary);
-  const played = holes.filter(Boolean);
-  const total = played.reduce((a, r) => a + (r?.score.strokes ?? 0), 0);
-  const cell = 90 / 9;
+function Surface({ level, k, px, py }: { level: number; k: number; px: SharedValue<number>; py: SharedValue<number> }) {
+  const ice = <Gradient colors={['#dbeefb', '#8fb6d6', '#2c5379']} />;
+  if (level === 0) return ice;
+  const width = level === 1 ? 1.5 : level === 4 ? 3.6 : 2.6;
   return (
     <>
-      <Rect x={6} y={22} width={88} height={79} fill="none" stroke={ink.forest} strokeWidth={0.8} />
-      <Line text={name} y={12} size={8.4} font="serif" color={ink.forest} />
-      <Line text={`${town} · ${day}`.toUpperCase()} y={18} size={3.3} color={ink.forest} />
-      <Line text={played.length === 9 ? `Front nine · ${total}` : 'Front nine'} y={112} size={5.4} font="serif" color={ink.forest} />
-      <Rect x={5} y={117} width={90} height={21} fill={ink.postcard} stroke={ink.forest} strokeWidth={0.5} />
-      <Rect x={5} y={117} width={90} height={8} fill={ink.forest} />
-      {holes.map((r, i) => (
-        <CardHole key={i} x={5 + cell * i + cell / 2} n={i + 1} strokes={r?.score.strokes} under={!!r && r.toPar < 0} />
-      ))}
-      <InsertTag />
+      <Drift px={px} py={py} by={-60} k={k} grow={35}><Gradient colors={level === 1 || level === 4 ? FOIL.gold : FOIL.silver} /></Drift>
+      <View style={place(inset(width), k)}>{ice}</View>
     </>
   );
 }
 
-function CardHole({ x, n, strokes, under }: { x: number; n: number; strokes?: number; under: boolean }) {
+/** The lettering over the winter painting. */
+function WinterInk({ level, rarity, course, date, setName }: { level: number; rarity: string; course: CardCourse; date: string; setName: string }) {
   return (
     <>
-      <Line text={String(n)} x={x} y={122.6} size={3.2} color={ink.postcard} />
-      {under ? <Circle cx={x} cy={131.6} r={3.4} fill="none" stroke="#A5583A" strokeWidth={0.5} /> : null}
-      <Line text={strokes ? String(strokes) : '–'} x={x} y={133.2} size={4.4} color={ink.forest} />
+      <G24 />
+      <Rect x={9} y={104} width={82} height={33} rx={3.5} fill="#ffffff24" stroke="#ffffff88" strokeWidth={0.4} />
+      <Line text={setName.toUpperCase()} y={113} size={4.6} color={ink.ice} room={74} spacing={0.9} />
+      <Line text={shortCourseName(course.name)} y={124} size={9} font="serif" color={ink.white} room={74} shadow="#0005" />
+      <Line text={`${course.city}, ${course.state} · ${formatDate(date)}`.toUpperCase()} y={132} size={3.4} color={ink.white} room={74} spacing={0.4} />
+      <Pips level={level} label={rarity} y={143.4} color={ink.white} />
     </>
   );
 }
@@ -403,13 +313,12 @@ function G24() {
 }
 
 /** The back: what you shot, and what you pulled. */
-function Back({ design, finish, course, date, title, setName, odds, summary }: {
-  design: Design; finish?: Finish; course: CardCourse; date: string; title: string; setName: string; odds: number; summary?: RoundSummary;
+function Back({ finish, course, date, title, setName, odds, summary }: {
+  finish?: Finish; course: CardCourse; date: string; title: string; setName: string; odds: number; summary?: RoundSummary;
 }) {
-  const light = design === 'yardage' || design === 'postcard' || design === 'scorecard';
-  const bg = finish ? finish.body[1] : light ? ink.yardage : '#1d4064';
-  const fg = light ? ink.yardageInk : ink.cream;
-  const edge = finish ? finish.m[1] : light ? ink.yardageInk : ink.ice;
+  const bg = finish ? finish.body[1] : '#1d4064';
+  const fg = ink.cream;
+  const edge = finish ? finish.m[1] : ink.ice;
   const facts: [string, string][] = summary
     ? [['Score', String(summary.strokes)], ['Holes', String(summary.holesPlayed)], ['Birdies', String(summary.birdies + summary.eagles)], ['Odds', `${odds}%`]]
     : [['Odds', `${odds}%`]];
@@ -447,6 +356,7 @@ const styles = StyleSheet.create({
   copies: { position: 'absolute', backgroundColor: palettes.light.cream, borderWidth: 1, borderColor: palettes.light.gold },
   copiesText: { fontFamily: fonts.bodyBold, color: palettes.light.fairway },
   face: { ...StyleSheet.absoluteFill, overflow: 'hidden', backfaceVisibility: 'hidden' },
+  cut: { overflow: 'visible' },
   cold: { mixBlendMode: 'multiply' },
   holo: { mixBlendMode: 'overlay' },
   sparkle: { mixBlendMode: 'overlay' },

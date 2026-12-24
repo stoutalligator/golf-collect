@@ -75,7 +75,7 @@ describe('a pack', () => {
       const id = p.insert?.id ?? 'none';
       counts.set(id, (counts.get(id) ?? 0) + 1);
     }
-    expect(Object.fromEntries(counts)).toEqual({ 'insert-yardage': 100, 'insert-postcard': 70, 'insert-scorecard': 30, none: 800 });
+    expect(Object.fromEntries(counts)).toEqual({ 'insert-ducks': 200, none: 800 });
   });
 
   it('has no bonus in a set without inserts', () => {
@@ -94,11 +94,22 @@ describe('the card migrations', () => {
   it('write the same variants and odds as the config', () => {
     const sql = readFileSync('supabase/migrations/20261223000100_card_rarities.sql', 'utf8');
     const rows = [...sql.matchAll(/\('([^']+)', '([^']+)', '([^']+)', '([^']+)', ([\d.]+), (\d+)\)/g)].map((m) => [m[1], m[2], m[3], m[4], Number(m[5]), Number(m[6])]);
-    // Later migrations only move odds.
+    // Later migrations move odds, then swap the three first inserts for one.
     const later = readFileSync('supabase/migrations/20261224000300_card_packs.sql', 'utf8');
     for (const [, odds, set, id] of later.matchAll(/set odds = ([\d.]+) where set_id = '([^']+)' and id = '([^']+)'/g)) {
       rows.find((r) => r[0] === set && r[1] === id)![4] = Number(odds);
     }
-    expect(rows).toEqual(CARD_SETS.flatMap((s) => s.variants.map((x, i) => [s.id, x.id, x.name, x.rarity, x.odds, i])));
+    const ducks = readFileSync('supabase/migrations/20261224000500_duck_insert.sql', 'utf8');
+    const gone = [...ducks.matchAll(/'(insert-(?:yardage|postcard|scorecard))'/g)].map((m) => m[1]);
+    const now = rows.filter((r) => !gone.includes(r[1] as string));
+    for (const m of ducks.matchAll(/\('([^']+)', '([^']+)', '([^']+)', '([^']+)', ([\d.]+), (\d+)\)/g)) {
+      now.push([m[1], m[2], m[3], m[4], Number(m[5]), Number(m[6])]);
+    }
+    for (const [, at, set, id] of ducks.matchAll(/set sort_order = (\d+) where set_id = '([^']+)' and id = '([^']+)'/g)) {
+      now.find((r) => r[0] === set && r[1] === id)![5] = Number(at);
+    }
+    const setAt = (r: (string | number)[]) => CARD_SETS.findIndex((s) => s.id === r[0]);
+    now.sort((a, b) => setAt(a) - setAt(b) || (a[5] as number) - (b[5] as number));
+    expect(now).toEqual(CARD_SETS.flatMap((s) => s.variants.map((x, i) => [s.id, x.id, x.name, x.rarity, x.odds, i])));
   });
 });
