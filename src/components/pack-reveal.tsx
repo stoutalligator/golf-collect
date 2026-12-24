@@ -3,13 +3,16 @@
  * tap it, the foil top tears off, the card slides out and settles, and a flash and haptic scaled to its rarity say
  * what you got. The card is the pull: every sealed pack looks the same, so nothing gives away what's inside.
  *
- * This is just the stage (pack, card, name and odds); the screen around it supplies the dark background and a
+ * A pack with a bonus insert then holds a second card: it waits face down beside the first, and turns over when you
+ * swipe to it. `onRevealed` waits for that, so the pack isn't done until you've seen both.
+ *
+ * This is just the stage (pack, cards, name and odds); the screen around it supplies the dark background and a
  * Continue button (shown after `onRevealed`). Always-dark colours, like the rest of the reveal.
  */
-import { useEffect, useMemo, useState } from 'react';
-import { PanResponder, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
+import { PanResponder, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import Svg, { Defs, LinearGradient, Polygon, RadialGradient, Rect, Stop } from 'react-native-svg';
-import {
+import Reanimated, {
   Easing,
   runOnJS,
   useAnimatedStyle,
@@ -26,7 +29,7 @@ import { CourseCard, type CardCourse } from '@/components/course-card';
 import { cardSet, cardVariant, RARITY_STYLE } from '@/data/config/cards';
 import { RARITY_LABEL } from '@/domain/cards';
 import { haptics } from '@/lib/haptics';
-import { fonts, palettes, space, themed, type } from '@/theme';
+import { fonts, palettes, radius, space, themed, type } from '@/theme';
 
 /** The reveal is an always-dark celebration: it looks the same in light and dark mode. */
 const colors = palettes.light;
@@ -34,6 +37,8 @@ const colors = palettes.light;
 /** The card starts small enough to hide inside the pack, and grows as it comes out. */
 const CARD_START = 0.58;
 const CARD_OUT = 0.7;
+/** Between the two cards of a pack with a bonus. */
+const GAP = 14;
 
 /** A soft glowing disc (radial gradient), used for the flash when the card appears. */
 function Glow({ color, size }: { color: string; size: number }) {
@@ -69,15 +74,20 @@ function Glint() {
   );
 }
 
-export function PackReveal({ course, setId = '2027', variantId, date, roundId, onRevealed }: {
+export function PackReveal({ course, setId = '2027', variantId, insertId, copies = 1, insertCopies = 1, date, roundId, onRevealed }: {
   course: CardCourse & { id: string };
   setId?: string;
   /** The variant that was pulled (e.g. 'eagle'). */
   variantId: string;
+  /** The bonus insert, if the pack has one. */
+  insertId?: string;
+  /** How many of each you now have. */
+  copies?: number;
+  insertCopies?: number;
   /** The date shown on the card (ISO), normally the round's play date. */
   date: string;
   roundId?: string;
-  /** Called once the card has been revealed (show the Continue button then). */
+  /** Called once every card has been revealed (show the Continue button then). */
   onRevealed?: () => void;
 }) {
   const { width: screenW } = useWindowDimensions();
@@ -85,7 +95,10 @@ export function PackReveal({ course, setId = '2027', variantId, date, roundId, o
   const def = cardVariant(setId, variantId);
   const style = RARITY_STYLE[def?.rarity ?? 'bogey'];
 
-  const cardW = Math.min(screenW - space.lg * 2, 330);
+  const bonus = insertId ? cardVariant(setId, insertId) : undefined;
+
+  // With a second card, both are a little narrower, so its edge shows beside the first.
+  const cardW = Math.min(bonus ? screenW * 0.7 : screenW - space.lg * 2, 330);
   const stageH = cardW * (CARD_H / CARD_W);
   const packW = cardW * 0.86;
   const kp = packW / CARD_W;
@@ -126,8 +139,26 @@ export function PackReveal({ course, setId = '2027', variantId, date, roundId, o
       haptics.success();
       if (rarity === 'albatross') setTimeout(() => haptics.success(), 220);
     }
+    if (!bonus) onRevealed?.();
+  };
+
+  // The bonus card: which one is in front, and whether it has turned over yet.
+  const rail = useRef<ComponentRef<typeof ScrollView>>(null);
+  const [page, setPage] = useState(0);
+  const [turned, setTurned] = useState(false);
+  const turn = useSharedValue(0);
+  const step = cardW + GAP;
+  const onSwipe = (x: number) => {
+    setPage(x > step * 0.5 ? 1 : 0);
+    if (turned || x < step * 0.9) return;
+    setTurned(true);
+    turn.set(withDelay(120, withTiming(1, { duration: 520, easing: Easing.inOut(Easing.cubic) })));
+    haptics.success();
     onRevealed?.();
   };
+  // A flat turn (narrow to an edge, widen again), so nothing slices into the layers behind on iPhone.
+  const faceDown = useAnimatedStyle(() => ({ opacity: turn.value < 0.5 ? 1 : 0, transform: [{ scaleX: Math.max(0.01, 1 - turn.value * 2) }] }));
+  const faceUp = useAnimatedStyle(() => ({ opacity: turn.value < 0.5 ? 0 : 1, transform: [{ scaleX: Math.max(0.01, turn.value * 2 - 1) }] }));
 
   const open = () => {
     if (stage !== 'sealed') return;
@@ -171,6 +202,12 @@ export function PackReveal({ course, setId = '2027', variantId, date, roundId, o
 
   if (!def || !set) return null;
 
+  const shown = bonus && page === 1 ? bonus : def;
+  const owned = shown === def ? copies : insertCopies;
+  const carousel = stage === 'revealed' && !!bonus;
+  // Room above and below the cards for the glow to fade out before the scroller cuts it off.
+  const bleed = cardW * 0.24;
+
   return (
     <View style={styles.wrap}>
       <View style={{ width: cardW, height: stageH, alignItems: 'center', justifyContent: 'center' }}>
@@ -179,10 +216,37 @@ export function PackReveal({ course, setId = '2027', variantId, date, roundId, o
           <Glow color={style.flash} size={cardW * 1.7} />
         </Animated.View>
 
-        {/* The card, inside the pack until it's pulled out */}
-        <Animated.View style={[{ position: 'absolute' }, cardStyle]}>
-          <CourseCard course={course} variant={variantId} setId={setId} date={date} roundId={roundId} width={cardW} interactive={stage === 'revealed'} />
-        </Animated.View>
+        {/* The card, inside the pack until it's pulled out; then, with a bonus, the two side by side */}
+        {carousel ? (
+          <ScrollView
+            ref={rail}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            snapToInterval={step}
+            decelerationRate="fast"
+            scrollEventThrottle={16}
+            onScroll={(e) => onSwipe(e.nativeEvent.contentOffset.x)}
+            style={{ position: 'absolute', width: screenW, height: stageH + bleed * 2 }}
+            contentContainerStyle={{ paddingHorizontal: (screenW - cardW) / 2, gap: GAP, alignItems: 'center' }}>
+            <CourseCard course={course} variant={variantId} setId={setId} date={date} roundId={roundId} width={cardW} copies={copies} />
+            <View style={{ width: cardW, height: stageH, alignItems: 'center', justifyContent: 'center' }}>
+              <View pointerEvents="none" style={styles.halo}><Glow color={RARITY_STYLE.insert.flash} size={cardW * 1.45} /></View>
+              <Reanimated.View style={[StyleSheet.absoluteFill, faceDown]} pointerEvents="none">
+                <View style={styles.back}>
+                  <Text style={styles.backKicker}>BONUS INSERT</Text>
+                  <Text style={styles.backMark}>?</Text>
+                </View>
+              </Reanimated.View>
+              <Reanimated.View style={faceUp}>
+                <CourseCard course={course} variant={insertId!} setId={setId} date={date} roundId={roundId} width={cardW} copies={insertCopies} interactive={turned} />
+              </Reanimated.View>
+            </View>
+          </ScrollView>
+        ) : (
+          <Animated.View style={[{ position: 'absolute' }, cardStyle]}>
+            <CourseCard course={course} variant={variantId} setId={setId} date={date} roundId={roundId} width={cardW} copies={stage === 'revealed' ? copies : 1} interactive={stage === 'revealed'} />
+          </Animated.View>
+        )}
 
         {/* The pack: the body, and the foil strip that tears off */}
         {stage !== 'revealed' ? (
@@ -214,10 +278,19 @@ export function PackReveal({ course, setId = '2027', variantId, date, roundId, o
           <Text style={styles.hint}>Tap the pack to open it</Text>
         ) : stage === 'revealed' ? (
           <Animated.View style={styles.infoIn}>
-            <Text style={styles.kicker}>{def.rarity === 'insert' ? RARITY_LABEL.insert : set.name}</Text>
-            <Text style={styles.name}>{def.name}</Text>
-            <Text style={styles.odds}>{def.odds}% of packs</Text>
-            <Text style={styles.odds}>Tap the card to turn it over</Text>
+            <Text style={styles.kicker}>{bonus && page === 0 ? 'Card 1 of 2' : shown.rarity === 'insert' ? RARITY_LABEL.insert : set.name}</Text>
+            <Text style={styles.name}>{shown.name}</Text>
+            <Text style={styles.odds}>{shown.odds}% of packs{owned > 1 ? `  ·  you have ${owned}` : ''}</Text>
+            {bonus && !turned ? (
+              <Tap haptic="select" scaleTo={0.96} onPress={() => rail.current?.scrollTo({ x: step, animated: true })} accessibilityRole="button" style={styles.swipe}>
+                <Text style={styles.swipeText}>Swipe for your bonus card</Text>
+              </Tap>
+            ) : <Text style={styles.odds}>Tap the card to turn it over</Text>}
+            {bonus ? (
+              <View style={styles.dots}>
+                {[0, 1].map((n) => <View key={n} style={[styles.dot, page === n && styles.dotOn]} />)}
+              </View>
+            ) : null}
           </Animated.View>
         ) : (
           <Text style={styles.hint}> </Text>
@@ -233,6 +306,15 @@ const styles = themed(() => StyleSheet.create({
   info: { minHeight: 92, alignItems: 'center', justifyContent: 'center' },
   infoIn: { alignItems: 'center', gap: 2 },
   hint: { ...type.body, fontSize: 15, color: colors.goldSoft },
+  halo: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
+  back: { flex: 1, margin: 3, borderRadius: radius.lg, borderWidth: 3, borderColor: colors.gold, backgroundColor: colors.fairway, alignItems: 'center', justifyContent: 'center', gap: space.md },
+  backKicker: { ...type.label, color: colors.goldSoft },
+  backMark: { fontFamily: fonts.displayBold, fontSize: 72, lineHeight: 84, color: colors.goldSoft },
+  swipe: { borderRadius: radius.pill, paddingHorizontal: space.lg, paddingVertical: space.sm, marginTop: space.xs, borderWidth: 1, borderColor: colors.gold },
+  swipeText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.cream },
+  dots: { flexDirection: 'row', gap: 6, marginTop: space.sm },
+  dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: 'rgba(233,220,190,0.3)' },
+  dotOn: { backgroundColor: colors.goldSoft },
   kicker: { ...type.label, color: colors.gold },
   name: { fontFamily: fonts.displayBold, fontSize: 30, lineHeight: 36, color: colors.cream, textAlign: 'center' },
   odds: { ...type.caption, color: colors.goldSoft },

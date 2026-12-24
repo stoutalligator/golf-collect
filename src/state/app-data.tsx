@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { ACHIEVEMENTS, collectiblesForCourse, TIERS } from '@/data/config/game';
 import { LocalRepository, type AppSnapshot, type CourseReport, type PremiumStatus, type EventRoundChanges, type SyncStatus, type NewEvent, type NewEventRound, type ProfileChanges, type Repository } from '@/data/repository';
 import type { EventFormat } from '@/domain/competition';
-import type { CourseCard } from '@/domain/cards';
+import { withOpenedCopies, type CardPackRecord, type CourseCard } from '@/domain/cards';
 import { SupabaseRepository } from '@/data/supabase-repository';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/state/auth';
@@ -110,14 +110,20 @@ export interface AppData extends AppSnapshot {
   premium: boolean;
   /** Your Premium details: when it ends and where it came from (the preview checkout, a tester grant, …). */
   premiumStatus: PremiumStatus;
-  /** Your trading cards (saved pulls), oldest first. */
+  /** Your trading cards, one per course, set and variant, oldest first. `copies` counts only opened packs. */
   cards: CourseCard[];
-  /** Ask the server for the cards your finished rounds have earned; returns all your cards afterwards. */
-  claimCards(): Promise<CourseCard[]>;
+  /** Your card packs, opened or still sealed. */
+  packs: CardPackRecord[];
+  /** Ask the server for the packs your finished rounds have earned; returns all your cards and packs afterwards. */
+  claimCards(): Promise<{ cards: CourseCard[]; packs: CardPackRecord[] }>;
   /** Opened trading cards by id that you may see: friends' showcased cards (the server filters), and your own. */
   showcaseCards(ids: string[]): Promise<CourseCard[]>;
-  /** Mark a card's pack opened. */
-  openCard(id: string): Promise<void>;
+  /** Mark a pack opened. */
+  openPack(id: string): Promise<void>;
+  /** Fetch a friend's whole history, so `playerData(id)` is complete (the launch only loads recent rounds). */
+  loadPlayer(id: string): Promise<void>;
+  /** A friend's opened trading cards, once `loadPlayer` has run. */
+  playerCards(id: string): CourseCard[] | undefined;
   /** Preview checkout (no payment yet): Premium for a month or a year; and ending it again. */
   claimPremium(plan: 'monthly' | 'yearly'): Promise<string | null>;
   endPremium(): Promise<void>;
@@ -248,6 +254,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
 
   const loadedAt = useRef(0);
+  // Friends' full histories, fetched when you look at them. Kept beside the snapshot, so a refresh doesn't drop them.
+  const [histories, setHistories] = useState<Record<string, { rounds: Round[]; cards: CourseCard[] }>>({});
   // Courses found after launch (search, nearby, a linked course) join the list the app knows about.
   const learnCourses = useCallback((list: CourseSummary[]) => {
     if (!list.length) return;
@@ -277,6 +285,19 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const loadSummaries = useCallback(async (ids: string[]) => {
     if (!repo) return;
     learnCourses(await repo.courseSummaries(ids));
+  }, [repo, learnCourses]);
+  const loadPlayer = useCallback(async (id: string) => {
+    if (!repo) return;
+    try {
+      const history = await repo.playerHistory(id);
+      const ids = [...new Set([...history.rounds.map((r) => r.courseId), ...history.cards.map((c) => c.courseId)])];
+      learnCourses(await repo.courseSummaries(ids));
+      await repo.loadCourses(ids);
+      setSnap(await repo.load());
+      setHistories((h) => ({ ...h, [id]: history }));
+    } catch {
+      // Best effort: the profile still shows what was loaded at launch.
+    }
   }, [repo, learnCourses]);
   const reload = useCallback(async (force = false) => {
     if (!repo) return;
@@ -371,7 +392,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     // A sim round is on a sim course or on a real course played on the simulator. 9-hole courses play as 18 virtual
     // holes when you go around twice (see domain/layout).
     const layoutFor = (r: Round): HoleLayout | undefined => (r.kind === 'sim' ? simMap.get(r.courseId) ?? playableOf(courseMap.get(r.courseId)) : playableOf(courseMap.get(r.courseId)));
-    const allRounds = [...myRounds, ...friendRounds];
+    const recent = new Set(friendRounds.map((r) => r.id));
+    const older = Object.values(histories).flatMap((h) => h.rounds).filter((r) => !recent.has(r.id) && r.ownerId !== me.id);
+    const allRounds = [...myRounds, ...friendRounds, ...older];
     const roundMap = new Map(allRounds.map((r) => [r.id, r]));
     const groups = new Map<string, Round[]>();
     for (const r of allRounds) groups.set(roundGroupKey(r), [...(groups.get(roundGroupKey(r)) ?? []), r]);
@@ -624,7 +647,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       courseById: (id: string) => courseMap.get(id),
       simCourseById: (id: string) => simMap.get(id),
     };
-  }, [courses, simCourses, myRounds, friendRounds, me, friends, others, events, eventMembers, eventRounds, eventMatches, sideMatchList, sideGameList, premiumEnded]);
+  }, [courses, simCourses, myRounds, friendRounds, me, friends, others, events, eventMembers, eventRounds, eventMatches, sideMatchList, sideGameList, premiumEnded, histories]);
 
   // The feed: completed rounds, newest first. What each round earned is worked out only when its post is shown.
   const feed = useMemo<FeedPost[]>(() => {
@@ -685,10 +708,24 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     offline: auth.offline,
     premium: !!snap.me.premium,
     premiumStatus: snap.premiumStatus ?? { active: !!snap.me.premium },
-    cards: snap.cards ?? [],
+    cards: withOpenedCopies(snap.cards ?? [], snap.packs ?? []),
+    packs: snap.packs ?? [],
     showcaseCards: (ids) => repo!.showcaseCards(ids),
-    claimCards: async () => { const all = await repo!.claimCards(); setSnap((s) => ({ ...s, cards: all })); return all; },
-    openCard: async (id) => { await repo!.openCard(id); setSnap((s) => ({ ...s, cards: (s.cards ?? []).map((c) => (c.id === id ? { ...c, openedAt: c.openedAt ?? new Date().toISOString() } : c)) })); },
+    loadPlayer,
+    playerCards: (id) => histories[id]?.cards,
+    claimCards: async () => { const all = await repo!.claimCards(); setSnap((s) => ({ ...s, ...all })); return all; },
+    openPack: async (id) => {
+      await repo!.openPack(id);
+      setSnap((s) => {
+        const at = new Date().toISOString();
+        const pack = s.packs?.find((p) => p.id === id);
+        return {
+          ...s,
+          packs: (s.packs ?? []).map((p) => (p.id === id ? { ...p, openedAt: p.openedAt ?? at } : p)),
+          cards: (s.cards ?? []).map((x) => (x.id === pack?.cardId || x.id === pack?.insertCardId ? { ...x, openedAt: x.openedAt ?? at } : x)),
+        };
+      });
+    },
     claimPremium: async (plan) => { const until = await repo!.claimPremium(plan); await reload(); return until; },
     endPremium: async () => { await repo!.endPremium(); await reload(); },
     saveRound: async (r) => { await repo!.saveRound(r); await reload(); },
@@ -744,7 +781,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     updateEventRound: async (id, changes) => { await repo!.updateEventRound(id, changes); await reload(); },
     addEventRound: async (id, round) => { await repo!.addEventRound(id, round); await reload(); },
     deleteEventRound: async (id) => { await repo!.deleteEventRound(id); await reload(); },
-  }), [snap, derived, ready, error, auth.offline, repo, reload, atOnce, sync, searchCourses, nearbyCourses, loadSummaries]);
+  }), [snap, derived, ready, error, auth.offline, repo, reload, atOnce, sync, searchCourses, nearbyCourses, loadSummaries, loadPlayer, histories]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

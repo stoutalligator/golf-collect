@@ -12,13 +12,16 @@ import { Tap } from '@/components/motion';
 import { PackReveal } from '@/components/pack-reveal';
 import { Empty, SheetScreen } from '@/components/ui';
 import { CARD_SETS } from '@/data/config/cards';
-import { rollVariant, variantTitle, type CardVariantDef } from '@/domain/cards';
+import { rollPack, variantTitle, type CardVariantDef } from '@/domain/cards';
 import { haptics } from '@/lib/haptics';
 import { useAppData } from '@/state/app-data';
 import { colors, fonts, palettes, radius, space, themed, type } from '@/theme';
 
 /** A random pull by the set's real odds (outside the component: it isn't pure). */
-const pull = (variants: CardVariantDef[]) => ({ variant: rollVariant(variants, Math.random()).id, key: Date.now() });
+const pull = (variants: CardVariantDef[]) => {
+  const p = rollPack(variants, Math.random(), Math.random());
+  return { variant: p.base.id, insert: p.insert?.id, key: Date.now() };
+};
 
 /** The pack reveal is always dark, like the round reveal. */
 const dark = palettes.light;
@@ -35,13 +38,15 @@ export default function CardsPreview() {
 
   // Which card the demo pack holds: random (by the real odds) or a chosen one, to try each rarity's effect.
   const [forced, setForced] = useState<string | null>(null);
-  const [opening, setOpening] = useState<{ variant: string; key: number } | null>(null);
+  const [opening, setOpening] = useState<{ variant: string; insert?: string; key: number } | null>(null);
   const [revealed, setRevealed] = useState(false);
   const start = () => {
     haptics.press();
     setRevealed(false);
     const next = pull(set.variants);
-    setOpening(forced ? { ...next, variant: forced } : next);
+    // Choosing an insert shows it as the bonus, behind a base card.
+    const pick = set.variants.find((v) => v.id === forced);
+    setOpening(!pick ? next : pick.rarity === 'insert' ? { ...next, insert: pick.id } : { variant: pick.id, key: next.key });
   };
 
   return (
@@ -87,7 +92,7 @@ export default function CardsPreview() {
 
       {opening && course ? (
         <View style={[styles.overlay, { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.lg }]}>
-          <PackReveal key={opening.key} course={course} setId={set.id} variantId={opening.variant} date={sample} onRevealed={() => setRevealed(true)} />
+          <PackReveal key={opening.key} course={course} setId={set.id} variantId={opening.variant} insertId={opening.insert} date={sample} onRevealed={() => setRevealed(true)} />
           <View style={styles.footer}>
             {revealed ? (
               <Tap onPress={() => setOpening(null)} haptic="press" scaleTo={0.97} accessibilityRole="button" style={styles.primary}>

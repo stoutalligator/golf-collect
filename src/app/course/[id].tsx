@@ -249,26 +249,33 @@ function SaveButton({ saved, onPress }: { saved: boolean; onPress: () => void })
 /** Trading cards earned at this course: sealed packs to open, and the cards already opened. */
 function CourseCards({ course }: { course: Course }) {
   const data = useAppData();
-  const mine = data.cards.filter((c) => c.courseId === course.id).sort((a, b) => (a.openedAt ? 1 : 0) - (b.openedAt ? 1 : 0) || b.earnedAt.localeCompare(a.earnedAt));
+  const mine = data.cards.filter((c) => c.courseId === course.id && c.openedAt).sort((a, b) => b.earnedAt.localeCompare(a.earnedAt));
+  const sealed = data.packs.filter((p) => p.courseId === course.id && !p.openedAt);
   const open = cardSetsFor(todayISO(), CARD_SETS);
-  const missing = open.filter((s) => !mine.some((c) => c.setId === s.id));
-  if (!mine.length && !open.length) return null;
-  const toOpen = mine.filter((c) => !c.openedAt).length;
+  const missing = open.filter((s) => !mine.some((c) => c.setId === s.id) && !sealed.some((p) => p.setId === s.id));
+  if (!mine.length && !sealed.length && !open.length) return null;
   return (
     <View style={{ gap: space.md }}>
-      <SectionHeader title="Trading cards" count={mine.length ? String(mine.length) : undefined} action={toOpen ? `${toOpen} to open` : undefined} />
-      {mine.length ? (
+      <SectionHeader title="Trading cards" count={mine.length ? String(mine.length) : undefined} action={sealed.length ? `${sealed.length} to open` : undefined} />
+      {mine.length || sealed.length ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.collectRow} style={styles.collectScroll}>
+          {sealed.map((p) => (
+            <Tap key={p.id} scaleTo={0.94} onPress={() => router.push(`/pack/${p.id}`)} style={styles.collectible} accessibilityRole="button" accessibilityLabel={`${cardSet(p.setId)?.name} trading card pack, tap to open`}>
+              <View style={{ height: 100, justifyContent: 'center' }}><CardPack course={course} setId={p.setId} width={66} /></View>
+              <Text style={styles.collectibleLabel} numberOfLines={2}>{cardSet(p.setId)?.name ?? p.setId}</Text>
+              <Text style={styles.collectibleState}>Tap to open</Text>
+            </Tap>
+          ))}
           {mine.map((c) => {
             const set = cardSet(c.setId);
             const vname = cardVariant(c.setId, c.variant)?.name;
             return (
-              <Tap key={c.id} scaleTo={0.94} onPress={() => router.push(`/pack/${c.id}`)} style={styles.collectible} accessibilityRole="button" accessibilityLabel={c.openedAt ? `${set?.name} trading card, ${vname}` : `${set?.name} trading card pack, tap to open`}>
+              <Tap key={c.id} scaleTo={0.94} onPress={() => router.push(`/pack/${c.id}`)} style={styles.collectible} accessibilityRole="button" accessibilityLabel={`${set?.name} trading card, ${vname}`}>
                 <View style={{ height: 100, justifyContent: 'center' }}>
-                  {c.openedAt ? <CourseCard course={course} variant={c.variant} setId={c.setId} date={c.earnedAt.slice(0, 10)} width={66} interactive={false} /> : <CardPack course={course} setId={c.setId} width={66} />}
+                  <CourseCard course={course} variant={c.variant} setId={c.setId} date={c.earnedAt.slice(0, 10)} width={66} interactive={false} copies={c.copies} />
                 </View>
                 <Text style={styles.collectibleLabel} numberOfLines={2}>{set?.name ?? c.setId}</Text>
-                <Text style={styles.collectibleState}>{c.openedAt ? vname : 'Tap to open'}</Text>
+                <Text style={styles.collectibleState}>{vname}</Text>
               </Tap>
             );
           })}

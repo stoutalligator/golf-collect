@@ -13,7 +13,8 @@ const must = (res: { error: { message: string } | null }, what: string) => {
 };
 
 for (const set of CARD_SETS) {
-  if (Math.abs(oddsTotal(set.variants) - 100) > 0.001) throw new Error(`${set.id}: odds add up to ${oddsTotal(set.variants)}, not 100`);
+  const base = oddsTotal(set.variants.filter((v) => v.rarity !== 'insert'));
+  if (Math.abs(base - 100) > 0.001) throw new Error(`${set.id}: base odds add up to ${base}, not 100`);
   must(await db.from('card_sets').upsert({ id: set.id, name: set.name, starts_on: set.start, ends_on: set.end }), `set ${set.id}`);
   const rows = set.variants.map((v, i) => ({ set_id: set.id, id: v.id, name: v.name, rarity: v.rarity, odds: v.odds, sort_order: i }));
   must(await db.from('card_variants').upsert(rows), `variants ${set.id}`);

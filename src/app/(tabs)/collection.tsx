@@ -115,20 +115,22 @@ function Tile({ shelf }: { shelf: Shelf }) {
 /** Trading cards, full width: a sealed pack waiting to be opened (or your newest card), the count and what's to open. */
 function CardsTile() {
   const data = useAppData();
-  const sealed = data.cards.filter((c) => !c.openedAt);
-  const featured = sealed[0] ?? [...data.cards].sort((a, b) => b.earnedAt.localeCompare(a.earnedAt))[0];
+  const sealed = data.packs.filter((p) => !p.openedAt);
+  const owned = data.cards.filter((c) => c.openedAt);
+  const newest = [...owned].sort((a, b) => b.earnedAt.localeCompare(a.earnedAt))[0];
+  const featured = sealed[0] ?? newest;
   const { course } = useCourse(featured?.courseId);
-  const showPack = !!featured && (!featured.openedAt || !course);
+  const showPack = !!featured && (sealed.length > 0 || !course);
   return (
-    <Tap onPress={() => router.push('/cards')} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={`Trading cards, ${data.cards.length}${sealed.length ? `, ${sealed.length} to open` : ''}`} style={styles.wide}>
+    <Tap onPress={() => router.push('/cards')} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={`Trading cards, ${owned.length}${sealed.length ? `, ${sealed.length} to open` : ''}`} style={styles.wide}>
       <View style={styles.wideArt}>
-        {!featured ? <LockMark size={44} /> : showPack ? <CardPack course={course} setId={featured.setId} width={64} /> : (
-          <CourseCard course={course!} variant={featured.variant} setId={featured.setId} date={featured.earnedAt.slice(0, 10)} width={64} interactive={false} />
+        {!featured ? <LockMark size={44} /> : showPack || !newest ? <CardPack course={course} setId={featured.setId} width={64} /> : (
+          <CourseCard course={course!} variant={newest.variant} setId={newest.setId} date={newest.earnedAt.slice(0, 10)} width={64} interactive={false} copies={newest.copies} />
         )}
       </View>
       <View style={styles.tileText}>
         <Text style={styles.tileTitle}>Trading Cards</Text>
-        <Text style={styles.tileCount}>{data.cards.length}</Text>
+        <Text style={styles.tileCount}>{owned.length}</Text>
         {sealed.length ? <Text style={[styles.tileSub, { color: colors.goldText }]} numberOfLines={1}>{sealed.length} {sealed.length === 1 ? 'pack' : 'packs'} to open</Text>
           : featured ? <Text style={styles.tileSub} numberOfLines={1}>Latest: {cardSet(featured.setId)?.name}</Text> : <Text style={styles.tileSub} numberOfLines={1}>Earned by finishing a round</Text>}
       </View>

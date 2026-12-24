@@ -20,7 +20,7 @@ export interface CardVariantDef {
   id: string;
   name: string;
   rarity: Rarity;
-  /** Chance of this variant, in percent of all packs. A set's variants add up to 100. */
+  /** Chance of this variant, in percent of all packs. A set's base variants add up to 100; its inserts are a bonus on top. */
   odds: number;
 }
 
@@ -52,6 +52,20 @@ export function rollVariant(variants: CardVariantDef[], roll: number): CardVaria
   return variants[variants.length - 1];
 }
 
+/**
+ * What one pack holds: always a base card, and sometimes an insert as well. Each insert's odds are its percent of all
+ * packs, so a roll past them means no bonus. The server does the same (migration 20261224000300).
+ */
+export function rollPack(variants: CardVariantDef[], baseRoll: number, insertRoll: number): { base: CardVariantDef; insert?: CardVariantDef } {
+  const base = rollVariant(variants.filter((v) => v.rarity !== 'insert'), baseRoll);
+  let at = Math.min(Math.max(insertRoll, 0), 0.999999999) * 100;
+  for (const v of variants.filter((x) => x.rarity === 'insert')) {
+    if (at < v.odds) return { base, insert: v };
+    at -= v.odds;
+  }
+  return { base };
+}
+
 /** Chance of each rarity, in percent (all of a set's inserts together). */
 export function rarityOdds(variants: CardVariantDef[]): Record<Rarity, number> {
   const out: Record<Rarity, number> = { bogey: 0, par: 0, birdie: 0, insert: 0, eagle: 0, albatross: 0 };
@@ -62,15 +76,39 @@ export function rarityOdds(variants: CardVariantDef[]): Record<Rarity, number> {
 /** "Birdie", or "Insert · Postcard". */
 export const variantTitle = (v: CardVariantDef) => (v.rarity === 'insert' ? `Insert · ${v.name}` : v.name);
 
-/** A saved trading card pull (table `course_cards`): the variant is rolled once by the server and never changes. */
+/** A card you hold (table `course_cards`): one per course, set and variant, however often you've pulled it. */
 export interface CourseCard {
   id: string;
   courseId: string;
   setId: string;
   variant: string;
   earnedAt: string;
-  /** The round that earned it (cleared if that round is deleted). */
+  /** The round that first earned it (cleared if that round is deleted). */
   roundId?: string;
-  /** Null until the pack has been opened. */
+  /** Null until a pack holding it has been opened. */
   openedAt?: string;
+  /** How many times you've pulled it. */
+  copies: number;
+}
+
+/** One pack (table `card_packs`): what a round earned from a set. */
+export interface CardPackRecord {
+  id: string;
+  courseId: string;
+  setId: string;
+  roundId?: string;
+  cardId: string;
+  insertCardId?: string;
+  pulledAt: string;
+  openedAt?: string;
+}
+
+/** Copies don't count until their pack is opened, so a "2×" never gives away what's still sealed. */
+export function withOpenedCopies(cards: CourseCard[], packs: CardPackRecord[]): CourseCard[] {
+  const sealed = new Map<string, number>();
+  for (const p of packs) {
+    if (p.openedAt) continue;
+    for (const id of [p.cardId, p.insertCardId]) if (id) sealed.set(id, (sealed.get(id) ?? 0) + 1);
+  }
+  return sealed.size ? cards.map((c) => (sealed.has(c.id) ? { ...c, copies: Math.max(0, c.copies - sealed.get(c.id)!) } : c)) : cards;
 }

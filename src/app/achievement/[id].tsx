@@ -19,10 +19,12 @@ const ART = 178;
 const CATEGORY = { scoring: 'Scoring', green: 'Tee to green', courses: 'Rounds and courses', friends: 'Friends and tournaments', sim: 'Simulator' } as const;
 
 export default function AchievementDetail() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, player } = useLocalSearchParams<{ id: string; player?: string }>();
   const insets = useSafeAreaInsets();
   const data = useAppData();
-  const a = data.achievements.find((x) => x.def.id === id);
+  // With `player`, a friend's badge: when they earned it.
+  const theirs = !!player && player !== data.me.id ? data.playerData(player) : undefined;
+  const a = (theirs?.achievements ?? data.achievements).find((x) => x.def.id === id);
   if (!a) return <Empty title="Badge not found" body="" />;
   // Repeat badges point at the latest time; one-offs at the round that earned them.
   const roundId = a.def.repeat ? a.log?.[a.log.length - 1] : a.earnedRoundId;
@@ -48,7 +50,7 @@ export default function AchievementDetail() {
 
       <ScrollView style={styles.sheet} contentContainerStyle={styles.sheetContent}>
         <Text style={styles.title}>{hidden ? 'Secret badge' : a.def.name}</Text>
-        <Text style={styles.subtitle}>{CATEGORY[a.def.category]}{a.def.repeat ? ' · every time' : ''}{a.def.track === 'sim' ? ' · sim track' : ''}</Text>
+        <Text style={styles.subtitle}>{theirs ? `${theirs.player.name.split(' ')[0]} · ` : ''}{CATEGORY[a.def.category]}{a.def.repeat ? ' · every time' : ''}{a.def.track === 'sim' ? ' · sim track' : ''}</Text>
         <Text style={styles.body}>{hidden ? 'Hidden until you earn it. It happens on the course, so keep playing.' : a.def.description}</Text>
 
         {a.def.tiers ? (

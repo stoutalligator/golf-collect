@@ -21,11 +21,11 @@ export const CARD_SETS: CardSetDef[] = [
     design: 'poster',
     start: '2027-01-01',
     end: '2027-12-31',
-    // Inserts are 7% of packs together, split 50 / 35 / 15 between the three.
-    variants: ladder(42, 28, 16, 6, 1, [
-      { id: 'insert-yardage', name: 'Yardage page', rarity: 'insert', odds: 3.5 },
-      { id: 'insert-postcard', name: 'Postcard', rarity: 'insert', odds: 2.45 },
-      { id: 'insert-scorecard', name: 'Scorecard', rarity: 'insert', odds: 1.05 },
+    // One pack in five has a bonus insert as well, split 50 / 35 / 15 between the three.
+    variants: ladder(49, 28, 16, 6, 1, [
+      { id: 'insert-yardage', name: 'Yardage page', rarity: 'insert', odds: 10 },
+      { id: 'insert-postcard', name: 'Postcard', rarity: 'insert', odds: 7 },
+      { id: 'insert-scorecard', name: 'Scorecard', rarity: 'insert', odds: 3 },
     ]),
   },
   // Event set: the December 2026 Winter Classic. Sets that are open at the same time each give their own card.

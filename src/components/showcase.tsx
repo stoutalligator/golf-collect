@@ -44,7 +44,11 @@ export function useShowcaseCards(items: ShowcaseItem[]): Map<string, CourseCard>
 export const showable = (items: ShowcaseItem[]) => items.filter((i) => i.t !== 'badge' || ACHIEVEMENTS.some((a) => a.id === i.id));
 
 /** One showcase entry. Renders nothing for an entry that can't be drawn (a card that's gone, an unknown badge). */
-export function ShowcaseTile({ item, cards, size = 72, onPress, width = '33.33%' }: { item: ShowcaseItem; cards: Map<string, CourseCard>; size?: number; onPress?: () => void; width?: `${number}%` }) {
+export function ShowcaseTile({ item, cards, size = 72, onPress, width = '33.33%', owner }: {
+  item: ShowcaseItem; cards: Map<string, CourseCard>; size?: number; onPress?: () => void; width?: `${number}%`;
+  /** The friend whose case this is: a collectible then opens theirs, with when and how they earned it. */
+  owner?: string;
+}) {
   const data = useAppData();
   const courseId = item.t === 'item' ? item.course : item.t === 'card' ? cards.get(item.id)?.courseId : undefined;
   const { course } = useCourse(courseId);
@@ -58,7 +62,7 @@ export function ShowcaseTile({ item, cards, size = 72, onPress, width = '33.33%'
     const kind = def?.kind ?? (item.item as never);
     art = <Collectible courseId={course.id} kind={kind} tier={item.tier} size={size} hole={ruleHole(def)} />;
     label = shortCourseName(course.name);
-    go = () => router.push(`/course/${course.id}`);
+    go = () => router.push(owner ? `/collectible/${course.id}/${item.item}?player=${owner}` : `/course/${course.id}`);
   } else if (item.t === 'badge') {
     const def = data.achievements.find((a) => a.def.id === item.id)?.def;
     if (!def) return <View style={[styles.cell, { width }]} />;
@@ -68,7 +72,7 @@ export function ShowcaseTile({ item, cards, size = 72, onPress, width = '33.33%'
   } else {
     const card = cards.get(item.id);
     if (!card || !course) return <View style={[styles.cell, { width }]} />;
-    art = <CardArt course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} width={Math.round(size * 0.68)} interactive={false} />;
+    art = <CardArt course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} width={Math.round(size * 0.68)} interactive={false} copies={card.copies} />;
     label = shortCourseName(course.name);
     go = () => router.push(`/pack/${card.id}`);
   }
@@ -110,7 +114,7 @@ export function TrophyCase({ pd }: { pd: PlayerData }) {
       <View style={styles.case}>
         {items.length ? (
           <View style={styles.grid}>
-            {items.map((i) => <ShowcaseTile key={showcaseKey(i)} item={i} cards={cards} size={76} />)}
+            {items.map((i) => <ShowcaseTile owner={isMe ? undefined : pd.player.id} key={showcaseKey(i)} item={i} cards={cards} size={76} />)}
           </View>
         ) : null}
         {!items.length ? <Text style={styles.hint}>No courses played yet.</Text> : null}

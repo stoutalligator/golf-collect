@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { Platform, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
@@ -7,6 +7,9 @@ import type { CollectibleItem, Tier } from '@/domain/types';
 import type { CourseHoleMap } from '@/domain/holeMap';
 import { useCourse } from '@/state/app-data';
 
+
+
+import { backWordsArea, brassBack } from './brass';
 import { draw, type DrawCourse } from './kit';
 
 /** What the Framed Scorecard writes into its boxes: best score per hole (with par, and the date it was made). */
@@ -101,14 +104,27 @@ function useDrawing({ courseId, kind, tier, dim = false, card, hole }: Piece, li
  * fills a `size` square; tall ones (tag, patch, pin) sit centred in it. Only ball markers are tiered. The hole map
  * downloads the first time and is kept on the phone; a course without one gets card and name art.
  */
-export function Collectible({ size = 120, ...piece }: Piece & { size?: number }) {
-  const drawing = useDrawing(piece, waiting);
+export function Collectible({ size = 120, back = false, children, ...piece }: Piece & {
+  size?: number;
+  /** The reverse of the piece: the same outline in plain brass. */
+  back?: boolean;
+  /** Words stamped on the back, placed inside the piece's outline. */
+  children?: ReactNode;
+}) {
+  const made = useDrawing(piece, waiting);
+  const drawing = made && back ? brassBack(made) : made;
   // On the web every SVG shares one page, so a second copy's clip ids would point at the first's. Give each its own.
   const own = useId().replace(/\W/g, '');
   const xml = drawing && Platform.OS === 'web' ? drawing.replace(/(\bid="|url\(#|href="#)/g, `$1${own}-`) : drawing;
+  const area = xml && children ? backWordsArea(xml) : null;
   return (
     <View style={[{ width: size, height: size }, piece.dim && { opacity: 0.75 }]} pointerEvents="none">
       {xml ? <SvgXml xml={xml} width={size} height={size} /> : null}
+      {area ? (
+        <View style={{ position: 'absolute', left: area.left * size, right: area.right * size, top: area.top * size, bottom: area.bottom * size, alignItems: 'center', justifyContent: 'center', gap: 4 }}>
+          {children}
+        </View>
+      ) : null}
     </View>
   );
 }

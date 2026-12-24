@@ -4,7 +4,7 @@
  * tap to turn it over.
  */
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Platform, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Platform, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Easing, SensorType, useAnimatedReaction, useAnimatedSensor, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming, type SharedValue } from 'react-native-reanimated';
 import { Circle, Path, Rect } from 'react-native-svg';
 
@@ -20,6 +20,7 @@ import type { RoundSummary } from '@/domain/stats';
 import { formatDate } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
 import { useAppData } from '@/state/app-data';
+import { fonts, palettes } from '@/theme';
 
 export interface CardCourse { id: string; name: string; city: string; state: string; region: string }
 
@@ -109,7 +110,7 @@ function roundNote(s?: RoundSummary): [string, string] {
   return [birdie ? `Birdie on ${birdie.hole.number}!` : `${s.pars} ${s.pars === 1 ? 'par' : 'pars'} today`, `Shot ${s.strokes}`];
 }
 
-export function CourseCard({ course, variant, setId = '2027', date, roundId, width = 300, interactive = true, style }: {
+export function CourseCard({ course, variant, setId = '2027', date, roundId, width = 300, interactive = true, copies = 1, style }: {
   course: CardCourse;
   /** A variant id from the set (e.g. 'eagle' or 'insert-postcard'). */
   variant: string;
@@ -121,6 +122,8 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
   width?: number;
   /** Tilt and flip. Off for thumbnails, which sit inside their own buttons. */
   interactive?: boolean;
+  /** How many of this card you have: from two up, a pill in the corner says so. */
+  copies?: number;
   style?: StyleProp<ViewStyle>;
 }) {
   const data = useAppData();
@@ -211,11 +214,17 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
         // the light that moves as you tilt (a Bogey is matte)
         <Drift px={px} py={py} by={130} k={k} grow={25} style={styles.glare}><GlareSpot /></Drift>
       ) : null}
+
+      {copies > 1 ? (
+        <View style={[styles.copies, { top: height * 0.035, right: width * 0.055, paddingHorizontal: width * 0.035, borderRadius: width }]}>
+          <Text style={[styles.copiesText, { fontSize: Math.max(9, width * 0.07), lineHeight: Math.max(13, width * 0.1) }]}>{copies}×</Text>
+        </View>
+      ) : null}
     </>
   );
 
   const radius = CARD_RADIUS * k;
-  const label = `${shortCourseName(course.name)} trading card, ${variantTitle(def)}, ${set.name}`;
+  const label = `${shortCourseName(course.name)} trading card, ${variantTitle(def)}, ${set.name}${copies > 1 ? `, you have ${copies}` : ''}`;
   const faces = (
     <>
       <Animated.View pointerEvents="none" style={[styles.face, { borderRadius: radius }, frontStyle]}>{front}</Animated.View>
@@ -411,7 +420,7 @@ function Back({ design, course, date, title, setName, odds, summary }: {
         );
       })}
       <Line text={setName.toUpperCase()} y={134} size={3.4} color={fg} spacing={0.6} />
-      <Line text="One card per course in each set" y={141} size={3.2} color={fg} />
+      <Line text="Pulled from packs you earn by playing" y={141} size={3.2} color={fg} />
     </>
   );
 }
@@ -427,6 +436,8 @@ function FactBox({ x, y, label, value, color }: { x: number; y: number; label: s
 }
 
 const styles = StyleSheet.create({
+  copies: { position: 'absolute', backgroundColor: palettes.light.cream, borderWidth: 1, borderColor: palettes.light.gold },
+  copiesText: { fontFamily: fonts.bodyBold, color: palettes.light.fairway },
   face: { ...StyleSheet.absoluteFill, overflow: 'hidden', backfaceVisibility: 'hidden' },
   cold: { mixBlendMode: 'multiply' },
   holo: { mixBlendMode: 'overlay' },

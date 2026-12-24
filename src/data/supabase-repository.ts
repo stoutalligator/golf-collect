@@ -23,7 +23,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { AppSnapshot, CourseReport, EventRoundChanges, NewEvent, NewEventRound, PremiumStatus, ProfileChanges, Repository, SyncNotice, SyncStatus } from './repository';
 import type { SideGame } from '@/domain/sideGames';
 import type { SideMatch } from '@/domain/sideMatch';
-import type { CourseCard } from '@/domain/cards';
+import type { CardPackRecord, CourseCard } from '@/domain/cards';
 import { parseShowcase } from '@/domain/showcase';
 
 // ── Row shapes (only the columns we read) ───────────────────────────────────
@@ -37,10 +37,16 @@ type HoleScoreRow = {
   hole_number: number; strokes: number; putts: number | null; fairway: FairwayResult | null; green?: GreenResult | null; gir: boolean | null;
   penalties: number | null; chips: number | null; sand_shots: number | null; entered_by?: string | null; };
 type RoundPlayerRow = { id: string; profile_id: string | null; guest_name: string | null; is_owner: boolean; hole_scores: HoleScoreRow[] };
-type CardRow = { id: string; course_id: string; set_id: string; variant: string; earned_at: string; round_id: string | null; opened_at: string | null };
+type CardRow = { id: string; course_id: string; set_id: string; variant: string; earned_at: string; round_id: string | null; opened_at: string | null; copies?: number };
 const toCard = (c: CardRow): CourseCard => ({
   id: c.id, courseId: c.course_id, setId: c.set_id, variant: c.variant, earnedAt: c.earned_at,
-  roundId: c.round_id ?? undefined, openedAt: c.opened_at ?? undefined,
+  roundId: c.round_id ?? undefined, openedAt: c.opened_at ?? undefined, copies: c.copies ?? 1,
+});
+
+type PackRow = { id: string; course_id: string; set_id: string; round_id: string | null; card_id: string; insert_card_id: string | null; pulled_at: string; opened_at: string | null };
+const toPack = (p: PackRow): CardPackRecord => ({
+  id: p.id, courseId: p.course_id, setId: p.set_id, roundId: p.round_id ?? undefined, cardId: p.card_id,
+  insertCardId: p.insert_card_id ?? undefined, pulledAt: p.pulled_at, openedAt: p.opened_at ?? undefined,
 });
 
 type RoundRow = {
@@ -304,6 +310,7 @@ export class SupabaseRepository implements Repository {
       sideGames: keepSame(prev.sideGames, next.sideGames, (g) => g.groupKey),
       premiumStatus: keepValue(prev.premiumStatus, next.premiumStatus),
       cards: next.cards && prev.cards ? byId(prev.cards, next.cards) : next.cards,
+      packs: next.packs && prev.packs ? byId(prev.packs, next.packs) : next.packs,
     };
   }
   /** Course index + sim courses: shared reference data, fetched once per app session. */
@@ -507,7 +514,7 @@ export class SupabaseRepository implements Repository {
     if (this.snap && !force) return this.snap;
     await this.readOutbox();
     const me = this.userId;
-    const [ref, friendships, myRoundRows, otherRoundRows, wish, eventRows, memberRows, eventRoundRows, matchRows, entitlement, sideMatches, sideGames, cards] = await Promise.all([
+    const [ref, friendships, myRoundRows, otherRoundRows, wish, eventRows, memberRows, eventRoundRows, matchRows, entitlement, sideMatches, sideGames, trading] = await Promise.all([
       this.referenceData(),
       this.must(this.db.from('friendships').select('requester_id, addressee_id, status'), 'friendships'),
       // All of your rounds (they're your stats and collection), and other people's most recent ones (feed, groups,
@@ -594,7 +601,8 @@ export class SupabaseRepository implements Repository {
       sideMatches,
       sideGames,
       premiumStatus: premium,
-      cards,
+      cards: trading.cards,
+      packs: trading.packs,
     });
     this.reapplyOutbox();
     if (this.outbox.length) void this.flushOutbox();
@@ -874,27 +882,34 @@ export class SupabaseRepository implements Repository {
     if (this.snap) this.patch({ sideGames: this.snap.sideGames.filter((x) => x.groupKey !== groupKey) });
   }
 
-  private async loadCards(): Promise<CourseCard[]> {
+  /** Your cards and packs as the database has them now. */
+  private async fetchCards(): Promise<{ cards: CourseCard[]; packs: CardPackRecord[] }> {
+    const [cards, packs] = await Promise.all([
+      this.db.from('course_cards').select('*').eq('owner_id', this.userId).order('earned_at'),
+      this.db.from('card_packs').select('id, course_id, set_id, round_id, card_id, insert_card_id, pulled_at, opened_at').eq('owner_id', this.userId).order('pulled_at'),
+    ]);
+    const error = cards.error ?? packs.error;
+    if (error) throw new Error(error.message);
+    return { cards: ((cards.data ?? []) as CardRow[]).map(toCard), packs: ((packs.data ?? []) as PackRow[]).map(toPack) };
+  }
+
+  private async loadCards() {
     // Trading cards are best effort: a missing table or no signal never stops the app loading.
     try {
       // Award anything earned since last time (a round scored offline, finished on another phone).
       await this.db.rpc('claim_course_cards');
-      const { data, error } = await this.db.from('course_cards').select('id, course_id, set_id, variant, earned_at, round_id, opened_at').eq('owner_id', this.userId).order('earned_at');
-      if (error || !data) return this.snap?.cards ?? [];
-      return (data as CardRow[]).map(toCard);
+      return await this.fetchCards();
     } catch {
-      return this.snap?.cards ?? [];
+      return { cards: this.snap?.cards ?? [], packs: this.snap?.packs ?? [] };
     }
   }
 
-  async claimCards(): Promise<CourseCard[]> {
+  async claimCards() {
     await this.flushOutbox();
-    const { data, error } = await this.db.rpc('claim_course_cards');
+    const { error } = await this.db.rpc('claim_course_cards');
     if (error) throw new Error(error.message);
-    const fresh = ((data ?? []) as CardRow[]).map(toCard);
-    const have = new Set((this.snap?.cards ?? []).map((c) => c.id));
-    const all = [...(this.snap?.cards ?? []), ...fresh.filter((c) => !have.has(c.id))];
-    if (this.snap) this.patch({ cards: all });
+    const all = await this.fetchCards();
+    if (this.snap) this.patch(all);
     return all;
   }
 
@@ -906,10 +921,23 @@ export class SupabaseRepository implements Repository {
     return ((data ?? []) as CardRow[]).map(toCard);
   }
 
-  async openCard(id: string) {
+  async playerHistory(id: string) {
+    const rows = (await this.must(this.db.from('rounds').select(ROUND_SELECT).eq('owner_id', id).order('played_on', { ascending: false }).limit(1000), 'their rounds')) as RoundRow[];
+    // The database only returns cards you're allowed to see.
+    const { data } = await this.db.from('course_cards').select('*').eq('owner_id', id).not('opened_at', 'is', null).order('earned_at');
+    return { rounds: rows.map(toRound), cards: ((data ?? []) as CardRow[]).map(toCard) };
+  }
+
+  async openPack(id: string) {
     const at = new Date().toISOString();
-    await this.must(this.db.from('course_cards').update({ opened_at: at }).eq('id', id), 'open pack');
-    if (this.snap) this.patch({ cards: (this.snap.cards ?? []).map((c) => (c.id === id ? { ...c, openedAt: at } : c)) });
+    await this.must(this.db.from('card_packs').update({ opened_at: at }).eq('id', id), 'open pack');
+    const pack = this.snap?.packs?.find((p) => p.id === id);
+    if (this.snap && pack) {
+      this.patch({
+        packs: (this.snap.packs ?? []).map((p) => (p.id === id ? { ...p, openedAt: at } : p)),
+        cards: (this.snap.cards ?? []).map((c) => (c.id === pack.cardId || c.id === pack.insertCardId ? { ...c, openedAt: c.openedAt ?? at } : c)),
+      });
+    }
   }
 
   async claimPremium(plan: 'monthly' | 'yearly') {

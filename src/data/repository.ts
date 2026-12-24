@@ -9,7 +9,7 @@ import { generateSocial } from './sample/social';
 import seed from './seed/courses.ct.json';
 import type { SideGame } from '@/domain/sideGames';
 import type { SideMatch } from '@/domain/sideMatch';
-import type { CourseCard } from '@/domain/cards';
+import type { CardPackRecord, CourseCard } from '@/domain/cards';
 import type { ShowcaseItem } from '@/domain/showcase';
 
 /** Everything the app reads. `SupabaseRepository` (signed in) and `LocalRepository` (offline demo) both produce it. */
@@ -42,6 +42,8 @@ export interface AppSnapshot {
   premiumStatus?: PremiumStatus;
   /** Your trading cards (saved pulls). */
   cards?: CourseCard[];
+  /** Your card packs, opened or not. */
+  packs?: CardPackRecord[];
 }
 
 export interface PremiumStatus {
@@ -129,11 +131,13 @@ export interface Repository {
   /** Refetch just the rounds in one group (live scores while playing), merged into the snapshot. */
   refreshGroup(groupKey: string): Promise<AppSnapshot>;
   /** Ask the server which trading cards your finished rounds have earned; returns all your cards afterwards (throws when offline). */
-  claimCards(): Promise<CourseCard[]>;
+  claimCards(): Promise<{ cards: CourseCard[]; packs: CardPackRecord[] }>;
   /** Opened trading cards by id that you're allowed to see: friends' cards they've put in their showcase (and your own). */
   showcaseCards(ids: string[]): Promise<CourseCard[]>;
+  /** A friend's whole history: every round of theirs you can see, and their opened trading cards. */
+  playerHistory(id: string): Promise<{ rounds: Round[]; cards: CourseCard[] }>;
   /** Mark a card's pack opened (so its reveal plays once, on any phone). */
-  openCard(id: string): Promise<void>;
+  openPack(id: string): Promise<void>;
   /** Add or change a group's side match (while a round in the group is in progress). */
   setSideMatch(sm: SideMatch): Promise<void>;
   /** Remove a group's side match. */
@@ -341,10 +345,14 @@ export class LocalRepository implements Repository {
   async refreshGroup() { return this.load(); }
 
   // Trading cards need an account (the draw is made on the server).
-  async claimCards(): Promise<CourseCard[]> { return []; }
+  async claimCards() { return { cards: [], packs: [] }; }
   async showcaseCards(): Promise<CourseCard[]> { return []; }
 
-  async openCard() {}
+  async openPack() {}
+  async playerHistory(id: string) {
+    const s = await this.load();
+    return { rounds: s.friendRounds.filter((r) => r.ownerId === id), cards: [] };
+  }
 
   async setSideMatch(sm: SideMatch) {
     const s = await this.read();

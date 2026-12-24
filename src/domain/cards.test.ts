@@ -5,14 +5,15 @@ import { describe, expect, it } from 'vitest';
 
 import { CARD_SETS } from '@/data/config/cards';
 
-import { cardSetsFor, oddsTotal, rarityOdds, rollVariant, type CardVariantDef } from './cards';
+import { cardSetsFor, oddsTotal, rarityOdds, rollPack, rollVariant, withOpenedCopies, type CardVariantDef } from './cards';
 
 const v = (id: string, odds: number, rarity: CardVariantDef['rarity'] = 'bogey'): CardVariantDef => ({ id, name: id, rarity, odds });
 
 describe('card sets', () => {
-  it('every configured set adds up to 100% and has distinct variants', () => {
+  it('every configured set has base cards adding up to 100%, any bonus inserts, and distinct variants', () => {
     for (const set of CARD_SETS) {
-      expect(oddsTotal(set.variants), set.id).toBeCloseTo(100, 6);
+      expect(oddsTotal(set.variants.filter((x) => x.rarity !== 'insert')), set.id).toBeCloseTo(100, 6);
+      expect([0, 20], set.id).toContain(oddsTotal(set.variants.filter((x) => x.rarity === 'insert')));
       expect(new Set(set.variants.map((x) => x.id)).size).toBe(set.variants.length);
       expect(set.start <= set.end).toBe(true);
     }
@@ -45,8 +46,8 @@ describe('rolling a variant', () => {
     expect(rollVariant(set, 7).id).toBe('d');
   });
 
-  it('gives each variant its share over many rolls, in the real 2027 set', () => {
-    const variants = CARD_SETS[0].variants;
+  it('gives each base variant its share over many rolls, in the real 2027 set', () => {
+    const variants = CARD_SETS[0].variants.filter((x) => x.rarity !== 'insert');
     const N = 100000;
     const counts = new Map<string, number>();
     for (let i = 0; i < N; i++) {
@@ -58,14 +59,46 @@ describe('rolling a variant', () => {
 
   it('adds up odds by rarity', () => {
     const o = rarityOdds(CARD_SETS[0].variants);
-    expect(o).toEqual({ bogey: 42, par: 28, birdie: 16, insert: expect.closeTo(7, 6), eagle: 6, albatross: 1 });
+    expect(o).toEqual({ bogey: 49, par: 28, birdie: 16, insert: 20, eagle: 6, albatross: 1 });
   });
 });
 
-describe('the card migration', () => {
-  it('writes the same variants and odds as the config', () => {
+describe('a pack', () => {
+  const variants = CARD_SETS[0].variants;
+
+  it('always has a base card, and an insert one time in five', () => {
+    const N = 1000;
+    const counts = new Map<string, number>();
+    for (let i = 0; i < N; i++) {
+      const p = rollPack(variants, 0, (i + 0.5) / N);
+      expect(p.base.rarity).not.toBe('insert');
+      const id = p.insert?.id ?? 'none';
+      counts.set(id, (counts.get(id) ?? 0) + 1);
+    }
+    expect(Object.fromEntries(counts)).toEqual({ 'insert-yardage': 100, 'insert-postcard': 70, 'insert-scorecard': 30, none: 800 });
+  });
+
+  it('has no bonus in a set without inserts', () => {
+    expect(rollPack(CARD_SETS[1].variants, 0.5, 0).insert).toBeUndefined();
+  });
+
+  it('counts only copies from opened packs', () => {
+    const card = { id: 'a', courseId: 'x', setId: '2027', variant: 'bogey', earnedAt: '2027-01-02', copies: 3 };
+    const pack = { id: 'p', courseId: 'x', setId: '2027', cardId: 'a', pulledAt: '2027-01-02' };
+    expect(withOpenedCopies([card], [pack])[0].copies).toBe(2);
+    expect(withOpenedCopies([card], [{ ...pack, openedAt: '2027-01-03' }])[0].copies).toBe(3);
+  });
+});
+
+describe('the card migrations', () => {
+  it('write the same variants and odds as the config', () => {
     const sql = readFileSync('supabase/migrations/20261223000100_card_rarities.sql', 'utf8');
     const rows = [...sql.matchAll(/\('([^']+)', '([^']+)', '([^']+)', '([^']+)', ([\d.]+), (\d+)\)/g)].map((m) => [m[1], m[2], m[3], m[4], Number(m[5]), Number(m[6])]);
+    // Later migrations only move odds.
+    const later = readFileSync('supabase/migrations/20261224000300_card_packs.sql', 'utf8');
+    for (const [, odds, set, id] of later.matchAll(/set odds = ([\d.]+) where set_id = '([^']+)' and id = '([^']+)'/g)) {
+      rows.find((r) => r[0] === set && r[1] === id)![4] = Number(odds);
+    }
     expect(rows).toEqual(CARD_SETS.flatMap((s) => s.variants.map((x, i) => [s.id, x.id, x.name, x.rarity, x.odds, i])));
   });
 });

@@ -109,6 +109,7 @@ function AppStack() {
         <Stack.Screen name="welcome" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
         <Stack.Screen name="course/[id]" />
         <Stack.Screen name="collectible/[courseId]/[item]" />
+        <Stack.Screen name="trophies" />
         <Stack.Screen name="collection/[kind]" />
         <Stack.Screen name="cards" />
         <Stack.Screen name="showcase" />

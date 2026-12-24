@@ -7,10 +7,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GolfLoader } from '@/components/golf-loader';
 import { CourseCard } from '@/components/course-card';
 import { useShowcaseCards } from '@/components/showcase';
-import { PackReveal } from '@/components/pack-reveal';
+import { OpenPack } from '@/components/open-pack';
 import { Tap } from '@/components/motion';
 import { cardSet, cardVariant } from '@/data/config/cards';
 import { variantTitle } from '@/domain/cards';
+import { formatDate } from '@/lib/format';
 import { useAppData, useCourse } from '@/state/app-data';
 import { fonts, palettes, radius, space, themed, type } from '@/theme';
 
@@ -25,36 +26,38 @@ export default function PackScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
   const data = useAppData();
-  // Yours, or a friend's card they've put in their showcase (the server only lets you read those).
-  const showcased = useShowcaseCards(id ? [{ t: 'card', id }] : []);
+  // The id is a sealed pack's, or a card's: yours, or a friend's that you're allowed to see.
+  const pack = data.packs.find((p) => p.id === id && !p.openedAt) ?? data.packs.find((p) => !p.openedAt && (p.cardId === id || p.insertCardId === id) && !data.cards.find((x) => x.id === id)?.openedAt);
+  const showcased = useShowcaseCards(id && !pack ? [{ t: 'card', id }] : []);
   const card = data.cards.find((c) => c.id === id) ?? (id ? showcased.get(id) : undefined);
-  const { course } = useCourse(card?.courseId);
+  // Held on to, so the reveal stays up once the pack counts as opened.
+  const [sealed] = useState(pack);
+  const { course } = useCourse(sealed?.courseId ?? card?.courseId);
   const [opened, setOpened] = useState(false);
-  const wasOpen = !!card?.openedAt;
-  const date = card?.earnedAt.slice(0, 10) ?? '';
   const def = card ? cardVariant(card.setId, card.variant) : undefined;
+  const played = card?.roundId ? data.summaries.get(card.roundId) : undefined;
 
   return (
     <View style={[styles.root, { paddingTop: insets.top + space.md, paddingBottom: Math.max(insets.bottom, space.lg) }]}>
       <StatusBar style="light" />
       <View style={styles.stage}>
-        {!card || !course ? (
+        {sealed && course ? (
+          <OpenPack pack={sealed} course={course} date={sealed.pulledAt.slice(0, 10)} onRevealed={() => setOpened(true)} />
+        ) : !card || !course ? (
           <GolfLoader onDark />
-        ) : wasOpen ? (
+        ) : (
           <>
-            <CourseCard course={course} variant={card.variant} setId={card.setId} date={date} roundId={card.roundId} width={310} />
+            <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} roundId={card.roundId} width={310} copies={card.copies} />
             {def ? <Text style={styles.kicker}>{variantTitle(def)}</Text> : null}
             <Text style={styles.sub}>{cardSet(card.setId)?.name} · {def?.odds}% of packs</Text>
+            <Text style={styles.sub}>Earned {formatDate(card.earnedAt.slice(0, 10))}{played ? ` · shot ${played.strokes}` : ''}</Text>
             <Text style={styles.sub}>Tap to turn it over</Text>
           </>
-        ) : (
-          <PackReveal course={course} setId={card.setId} variantId={card.variant} date={date} roundId={card.roundId}
-            onRevealed={() => { setOpened(true); void data.openCard(card.id).catch(() => {}); }} />
         )}
       </View>
-      {wasOpen || opened ? (
+      {!sealed || opened ? (
         <Tap haptic="tap" scaleTo={0.97} onPress={() => router.back()} accessibilityRole="button" style={styles.button}>
-          <Text style={styles.buttonText}>{wasOpen && !opened ? 'Close' : 'Continue'}</Text>
+          <Text style={styles.buttonText}>{sealed ? 'Continue' : 'Close'}</Text>
         </Tap>
       ) : null}
     </View>

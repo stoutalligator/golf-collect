@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { ProfileView } from '@/components/profile-view';
@@ -18,6 +19,8 @@ export default function Player() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const data = useAppData();
   const pd = data.playerData(id);
+  const { loadPlayer } = data;
+  useEffect(() => { void loadPlayer(id); }, [id, loadPlayer]);
   if (!pd) return <Empty title="Player not found" body="" />;
   return (
     <ProfileView pd={pd}>

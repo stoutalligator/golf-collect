@@ -15,12 +15,14 @@ const sum = (ns: number[]) => ns.reduce((a, b) => a + b, 0);
  * Your best score on each hole, printed like the app's scorecard: what sits in the Framed Scorecard, big enough to
  * read, with the date each hole was set. Tapping a score picks that hole.
  */
-export function FramedCard({ course, card, selected, onSelect, note }: {
+export function FramedCard({ course, card, selected, onSelect, note, heading = 'YOUR BEST CARD' }: {
   course: { id: string; region: string };
   card: EclecticCard & { name: string };
   selected?: number;
   onSelect: (hole: number) => void;
   note: string;
+  /** Whose card it is. */
+  heading?: string;
 }) {
   const nines = [card.holes.slice(0, 9), card.holes.slice(9, 18)].filter((n) => n.length);
   const toPar = card.toPar === null ? '' : ` (${card.toPar === 0 ? 'E' : card.toPar > 0 ? `+${card.toPar}` : `−${-card.toPar}`})`;
@@ -29,7 +31,7 @@ export function FramedCard({ course, card, selected, onSelect, note }: {
       <View style={styles.top}>
         <Tree size={52} />
         <Text style={styles.courseName}>{card.name}</Text>
-        <Text style={styles.caption}>YOUR BEST CARD  ·  {card.rounds} {card.rounds === 1 ? 'ROUND' : 'ROUNDS'}</Text>
+        <Text style={styles.caption}>{heading}  ·  {card.rounds} {card.rounds === 1 ? 'ROUND' : 'ROUNDS'}</Text>
       </View>
       {nines.map((nine, i) => <Nine key={nine[0].number} holes={nine} label={i === 0 ? 'Out' : 'In'} selected={selected} onSelect={onSelect} />)}
       <View style={styles.totalRow}>

@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Backdrop } from '@/components/backdrop';
+import { CollectionBlock } from '@/components/collection-block';
 import { MemberCard } from '@/components/member-card';
 import { RoundRow } from '@/components/round-card';
 import { TrophyCase } from '@/components/showcase';
@@ -42,6 +43,8 @@ export function ProfileView({ pd, headerRight, actions, children }: {
           {actions}
 
           <TrophyCase pd={pd} />
+
+          <CollectionBlock pd={pd} />
 
           {children}
 

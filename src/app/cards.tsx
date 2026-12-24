@@ -8,7 +8,7 @@ import { CourseCard } from '@/components/course-card';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import { Empty, PillButton, SheetScreen } from '@/components/ui';
 import { CARD_SETS, cardSet, cardVariant } from '@/data/config/cards';
-import { cardSetsFor, variantTitle, type CourseCard as Card, type Rarity } from '@/domain/cards';
+import { cardSetsFor, variantTitle, type CardPackRecord, type CourseCard as Card, type Rarity } from '@/domain/cards';
 import { formatDate, todayISO } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
 import { useAppData, useCourse } from '@/state/app-data';
@@ -27,41 +27,42 @@ export default function Cards() {
   const open = cardSetsFor(todayISO(), CARD_SETS)[0];
   const [expanded, setExpanded] = useState<string[]>([]);
   // Newest set first; a set you have no cards in is left out.
-  const sets = [...CARD_SETS].sort((a, b) => b.start.localeCompare(a.start)).filter((s) => data.cards.some((c) => c.setId === s.id));
   const opened = data.cards.filter((c) => c.openedAt);
-  const sealed = data.cards.filter((c) => !c.openedAt);
+  const sealed = data.packs.filter((p) => !p.openedAt).sort((a, b) => b.pulledAt.localeCompare(a.pulledAt));
+  const sets = [...CARD_SETS].sort((a, b) => b.start.localeCompare(a.start)).filter((s) => opened.some((c) => c.setId === s.id) || sealed.some((p) => p.setId === s.id));
   const newest = (a: Card, b: Card) => b.earnedAt.localeCompare(a.earnedAt);
-  const best = [...opened].sort((a, b) => rankOf(b) - rankOf(a) || newest(a, b))[0] ?? [...sealed].sort(newest)[0];
+  const best = [...opened].sort((a, b) => rankOf(b) - rankOf(a) || newest(a, b))[0];
   const odds = opened.map((c) => cardVariant(c.setId, c.variant)?.odds).filter((o): o is number => o !== undefined);
 
   return (
     <SheetScreen title="Trading Cards" back>
-      {!best ? (
+      {!best && !sealed.length ? (
         <Empty
           title="No cards yet"
           body={open ? `Finish a round at a course before ${formatDate(open.end)} and you'll earn a ${open.name} pack for it.` : 'Finish a live round at a course while a card set is open and you’ll earn a pack for it.'}
         />
       ) : (
         <>
-          <Stage key={best.id} card={best} />
+          {best ? <Stage key={best.id} card={best} /> : <SealedStage pack={sealed[0]} />}
 
           <View style={styles.totals}>
-            <Total value={String(data.cards.length)} label={data.cards.length === 1 ? 'card' : 'cards'} />
+            <Total value={String(opened.length)} label={opened.length === 1 ? 'card' : 'cards'} />
             <Total value={String(sealed.length)} label={sealed.length === 1 ? 'pack to open' : 'packs to open'} />
             <Total value={odds.length ? `${Math.min(...odds)}%` : '–'} label="rarest pull" />
           </View>
 
           {sets.map((set, si) => {
-            const list = data.cards
-              .filter((c) => c.setId === set.id)
-              .sort((a, b) => (a.openedAt ? 1 : 0) - (b.openedAt ? 1 : 0) || newest(a, b));
             const all = expanded.includes(set.id);
-            const tiles = list.map((c) => <CardTile key={c.id} card={c} />);
+            const list = opened.filter((c) => c.setId === set.id).sort(newest);
+            const tiles = [
+              ...sealed.filter((p) => p.setId === set.id).map((p) => <PackTile key={p.id} pack={p} />),
+              ...list.map((c) => <CardTile key={c.id} card={c} />),
+            ];
             return (
               <Animated.View key={set.id} entering={enterItem(si)} style={{ gap: space.sm }}>
                 <View style={styles.setHead}>
                   <Text style={styles.setTitle}>{set.name}</Text>
-                  {list.length > 3 ? (
+                  {tiles.length > 3 ? (
                     <PillButton label={all ? 'Show less' : 'See all'} onPress={() => setExpanded((e) => (all ? e.filter((id) => id !== set.id) : [...e, set.id]))} />
                   ) : null}
                 </View>
@@ -83,23 +84,40 @@ function Stage({ card }: { card: Card }) {
   const { width } = useWindowDimensions();
   const def = cardVariant(card.setId, card.variant);
   const size = Math.min(220, width * 0.54);
-  const sealed = !card.openedAt;
 
   return (
     <View style={styles.stage}>
       <Gradient colors={[palettes.light.fairway, palettes.light.fairwayDeep]} />
       <View style={{ width: size, height: size * 1.5 }}>
-        {!course ? null : sealed ? (
-          <Tap onPress={() => router.push(`/pack/${card.id}`)} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={`Open your ${shortCourseName(course.name)} pack`}>
-            <CardPack course={course} setId={card.setId} width={size} />
-          </Tap>
-        ) : (
-          <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} roundId={card.roundId} width={size} />
-        )}
+        {course ? <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} roundId={card.roundId} width={size} copies={card.copies} /> : null}
       </View>
       <View style={{ alignItems: 'center', gap: 2 }}>
         <Text style={styles.stageName} numberOfLines={1}>{course ? shortCourseName(course.name) : ''}</Text>
-        <Text style={styles.stageSub}>{sealed ? 'Tap the pack to open it' : `${def ? variantTitle(def) : ''} · your best pull`}</Text>
+        <Text style={styles.stageSub}>{def ? variantTitle(def) : ''} · your best pull</Text>
+      </View>
+    </View>
+  );
+}
+
+/** Before any card is open, the newest pack takes the stage. */
+function SealedStage({ pack }: { pack: CardPackRecord }) {
+  const { course } = useCourse(pack.courseId);
+  const { width } = useWindowDimensions();
+  const size = Math.min(220, width * 0.54);
+
+  return (
+    <View style={styles.stage}>
+      <Gradient colors={[palettes.light.fairway, palettes.light.fairwayDeep]} />
+      <View style={{ width: size, height: size * 1.5 }}>
+        {course ? (
+          <Tap onPress={() => router.push(`/pack/${pack.id}`)} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={`Open your ${shortCourseName(course.name)} pack`}>
+            <CardPack course={course} setId={pack.setId} width={size} />
+          </Tap>
+        ) : null}
+      </View>
+      <View style={{ alignItems: 'center', gap: 2 }}>
+        <Text style={styles.stageName} numberOfLines={1}>{course ? shortCourseName(course.name) : ''}</Text>
+        <Text style={styles.stageSub}>Tap the pack to open it</Text>
       </View>
     </View>
   );
@@ -114,33 +132,42 @@ function Total({ value, label }: { value: string; label: string }) {
   );
 }
 
-/** One pack or card: sealed packs show the pack art, opened cards the card itself. */
+/** Three across the screen. */
+const useTileWidth = () => Math.floor((useWindowDimensions().width - space.lg * 2 - space.sm * 2) / 3);
+
 function CardTile({ card }: { card: Card }) {
   const { course } = useCourse(card.courseId);
-  const { width } = useWindowDimensions();
-  const set = cardSet(card.setId);
+  const size = useTileWidth();
   const def = cardVariant(card.setId, card.variant);
   const name = course ? shortCourseName(course.name) : '';
-  const sealed = !card.openedAt;
-  // Three across the screen.
-  const size = Math.floor((width - space.lg * 2 - space.sm * 2) / 3);
   return (
     <Tap
       onPress={() => router.push(`/pack/${card.id}`)}
       scaleTo={0.96}
       accessibilityRole="button"
-      accessibilityLabel={sealed ? `${name} ${set?.name} pack, tap to open` : `${name} ${set?.name} card, ${def ? variantTitle(def) : ''}`}
+      accessibilityLabel={`${name} ${cardSet(card.setId)?.name} card, ${def ? variantTitle(def) : ''}${card.copies > 1 ? `, you have ${card.copies}` : ''}`}
       style={{ width: size, gap: 3 }}
     >
       <View style={{ height: size * 1.5 }}>
-        {sealed || !course ? (
-          <CardPack course={course} setId={card.setId} width={size} />
-        ) : (
-          <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} width={size} interactive={false} />
-        )}
+        {course ? <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} width={size} interactive={false} copies={card.copies} /> : <CardPack course={course} setId={card.setId} width={size} />}
       </View>
       <Text style={styles.course} numberOfLines={1}>{name}</Text>
-      {sealed ? <Text style={styles.open}>Tap to open</Text> : <Text style={styles.state} numberOfLines={1}>{def ? variantTitle(def) : ''}</Text>}
+      <Text style={styles.state} numberOfLines={1}>{def ? variantTitle(def) : ''}</Text>
+    </Tap>
+  );
+}
+
+function PackTile({ pack }: { pack: CardPackRecord }) {
+  const { course } = useCourse(pack.courseId);
+  const size = useTileWidth();
+  const name = course ? shortCourseName(course.name) : '';
+  return (
+    <Tap onPress={() => router.push(`/pack/${pack.id}`)} scaleTo={0.96} accessibilityRole="button" accessibilityLabel={`${name} ${cardSet(pack.setId)?.name} pack, tap to open`} style={{ width: size, gap: 3 }}>
+      <View style={{ height: size * 1.5 }}>
+        <CardPack course={course} setId={pack.setId} width={size} />
+      </View>
+      <Text style={styles.course} numberOfLines={1}>{name}</Text>
+      <Text style={styles.open}>Tap to open</Text>
     </Tap>
   );
 }

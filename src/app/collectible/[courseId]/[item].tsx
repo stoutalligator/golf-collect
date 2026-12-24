@@ -4,7 +4,7 @@ import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Reanimated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
+import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 import { Collectible } from '@/art/components';
 import { Backdrop } from '@/components/backdrop';
@@ -45,7 +45,7 @@ const shortDate = (iso: string) => `${Number(iso.slice(5, 7))}/${Number(iso.slic
  * shows your card underneath instead of figures.
  */
 export default function CollectibleDetail() {
-  const { courseId, item } = useLocalSearchParams<{ courseId: string; item: string }>();
+  const { courseId, item, player } = useLocalSearchParams<{ courseId: string; item: string; player?: string }>();
   const insets = useSafeAreaInsets();
   const data = useAppData();
   const { width } = useWindowDimensions();
@@ -58,7 +58,11 @@ export default function CollectibleDetail() {
   const [caseHeight, setCaseHeight] = useState(0);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const col = course ? data.collections.get(course.id) : undefined;
+  // Yours, or with `player` a friend's: the same case, drawn from their rounds, with nothing to change.
+  const theirs = !!player && player !== data.me.id;
+  const pd = (theirs ? data.playerData(player) : undefined) ?? data.meData;
+  const first = theirs ? pd.player.name.split(' ')[0] : '';
+  const col = course ? pd.collections.get(course.id) : undefined;
   const state = col?.items.find((i) => i.def.id === item);
   const def = state?.def ?? (course ? collectiblesForCourse(course).find((d) => d.id === item) : undefined);
   if (loading) return <Loading />;
@@ -73,9 +77,9 @@ export default function CollectibleDetail() {
   const premiumLocked = !!state?.locked;
   const earned = !!state?.earned;
 
-  const mine = eclecticRounds(course.id, data.meData.rounds.map((r) => data.summaries.get(r.id)).filter((x): x is RoundSummary => !!x));
+  const mine = eclecticRounds(course.id, pd.rounds.map((r) => data.summaries.get(r.id)).filter((x): x is RoundSummary => !!x));
   // Your eclectic card here (your own rounds only), for the Framed Scorecard.
-  const eclectic = framed && earned ? eclecticCard(course, data.meData.framedRounds) : null;
+  const eclectic = framed && earned ? eclecticCard(course, pd.framedRounds) : null;
   const played = eclectic?.holes.filter((h) => h.best !== null) ?? [];
   const frameHole: EclecticHole | undefined = played.find((h) => h.number === holePick)
     ?? [...played].sort((a, b) => a.best! - a.par - (b.best! - b.par) || a.number - b.number)[0];
@@ -117,12 +121,12 @@ export default function CollectibleDetail() {
       return [[String(col?.rounds ?? 0), 'Rounds here'], [full.length ? String(Math.min(...full.map((r) => r.strokes))) : '—', 'Best round'], [mine.length ? shortDate(mine[0].date) : '—', 'First visit']];
     }
     const count: [string, string] = [String(times), times === 1 ? 'Time' : 'Times'];
-    return moment?.hole ? [[String(moment.hole.number), 'Hole'], [String(moment.hole.strokes), 'Your score'], count] : [count];
+    return moment?.hole ? [[String(moment.hole.number), 'Hole'], [String(moment.hole.strokes), theirs ? 'Score' : 'Your score'], count] : [count];
   })();
 
   // The Trophy Case on your profile.
   const entry: ShowcaseItem = { t: 'item', course: course.id, item: def.id, ...(isMarker && tier ? { tier: tier.tier } : {}) };
-  const picked = data.me.showcase ?? [];
+  const picked = theirs ? [] : data.me.showcase ?? [];
   const onShow = picked.some((p) => showcaseKey(p) === showcaseKey(entry));
   const toggleOnShow = async () => {
     // A full case: choose what makes way on the showcase screen.
@@ -138,12 +142,15 @@ export default function CollectibleDetail() {
     }
   };
 
-  const art = (size: number) => (
-    <Collectible courseId={course.id} kind={def.kind} tier={tier?.tier} size={size} dim={!earned} card={eclectic ?? undefined} hole={ruleHole(def)} />
+  const art = (size: number, back?: ReactNode) => (
+    <Collectible courseId={course.id} kind={def.kind} tier={tier?.tier} size={size} back={!!back} dim={!earned} card={eclectic ?? undefined} hole={ruleHole(def)}>
+      {back}
+    </Collectible>
   );
 
   return (
     <View style={styles.root}>
+      <Backdrop />
       {!pastCase ? <StatusBar style="light" /> : null}
       <ScrollView
         contentContainerStyle={styles.content}
@@ -158,9 +165,9 @@ export default function CollectibleDetail() {
             <IconButton name="chevron-left" label="Back" onPress={() => router.back()} />
             <View style={styles.titles}>
               <Text style={styles.title} numberOfLines={1} adjustsFontSizeToFit>{short}</Text>
-              <Text style={styles.subtitle}>{def.name.toUpperCase()}</Text>
+              <Text style={styles.subtitle}>{(theirs ? `${first}’s ${def.name}` : def.name).toUpperCase()}</Text>
             </View>
-            {earned ? (
+            {earned && !theirs ? (
               <Tap haptic="select" scaleTo={0.9} disabled={saving} onPress={toggleOnShow} hitSlop={6} style={styles.star} accessibilityRole="button" accessibilityLabel={onShow ? 'Take out of showcase' : 'Add to showcase'} accessibilityState={{ selected: onShow }}>
                 <Icon name={onShow ? 'star-filled' : 'star'} size={20} color={onShow ? colors.gold : colors.fairway} strokeWidth={1.8} />
               </Tap>
@@ -169,15 +176,24 @@ export default function CollectibleDetail() {
           <Animated.View entering={popIn(0, { from: 0.92, duration: 420 })}>
             {framed ? art(Math.min(FRAME, width - space.lg * 2))
               : earned ? (
-                <Flip label={`${short} ${def.name}`} front={art(ITEM)}>
-                  <Brass />
-                  <Text style={styles.backTitle}>{short}</Text>
-                  <Text style={styles.backText}>{def.howToEarn.replace(/ here$/, '')}</Text>
-                  {when ? <Text style={styles.backText}>Earned {formatDate(when)}</Text> : null}
-                </Flip>
+                <Flip
+                  label={`${short} ${def.name}`}
+                  front={art(ITEM)}
+                  back={art(ITEM, (
+                    <>
+                      <Text style={styles.backTitle} numberOfLines={2}>{short}</Text>
+                      <Text style={styles.backText}>{def.howToEarn.replace(/ here$/, '')}</Text>
+                      {when ? <Text style={styles.backText}>{formatDate(when)}</Text> : null}
+                    </>
+                  ))}
+                />
               ) : art(ITEM)}
           </Animated.View>
-          {when ? <Text style={styles.hint}>Earned {formatDate(when)}{framed ? '' : '  ·  Tap to turn it over'}</Text> : null}
+          {when ? (
+            <View style={styles.hintPill}>
+              <Text style={styles.hint}>Earned {formatDate(when)}{framed ? '' : '  ·  Tap to turn it over'}</Text>
+            </View>
+          ) : null}
         </View>
 
         <View style={[styles.body, figures.length > 0 && { paddingTop: 0 }]}>
@@ -192,7 +208,7 @@ export default function CollectibleDetail() {
             </View>
           ) : null}
 
-          {premiumLocked ? (
+          {premiumLocked && !theirs ? (
             <Card style={styles.locked}>
               <View style={{ alignItems: 'center' }}><PremiumTag /></View>
               <Text style={styles.bodyText}>Your best score on each hole at {course.name}, with the date you made it.</Text>
@@ -203,7 +219,7 @@ export default function CollectibleDetail() {
             <Card style={styles.locked}>
               <Text style={styles.lockedTitle}>Not yet earned</Text>
               <Text style={styles.bodyText}>{def.howToEarn.replace(/ here$/, '')} at {course.name}.</Text>
-              {state?.progress ? (
+              {state?.progress && !theirs ? (
                 <View style={{ gap: 6 }}>
                   <ProgressBar value={state.progress.current} max={state.progress.target} />
                   <Text style={styles.progressText}>{state.progress.current} / {state.progress.target}</Text>
@@ -239,11 +255,12 @@ export default function CollectibleDetail() {
             <FramedCard
               course={course}
               card={{ ...eclectic, name: short }}
+              heading={theirs ? `${first.toUpperCase()}’S BEST CARD` : undefined}
               selected={frameHole.number}
               onSelect={setHolePick}
               note={[
-                eclectic.firstTotal !== null && eclectic.total !== null && eclectic.total < eclectic.firstTotal ? `Down ${eclectic.firstTotal - eclectic.total} since your first` : null,
-                eclectic.improvements ? `${eclectic.improvements} ${eclectic.improvements === 1 ? 'hole' : 'holes'} improved` : 'Beat any hole to improve it',
+                eclectic.firstTotal !== null && eclectic.total !== null && eclectic.total < eclectic.firstTotal ? `Down ${eclectic.firstTotal - eclectic.total} since ${theirs ? 'their' : 'your'} first` : null,
+                eclectic.improvements ? `${eclectic.improvements} ${eclectic.improvements === 1 ? 'hole' : 'holes'} improved` : theirs ? null : 'Beat any hole to improve it',
               ].filter(Boolean).join('  ·  ')}
             />
           ) : null}
@@ -264,7 +281,7 @@ export default function CollectibleDetail() {
             <MomentCard
               courseId={course.id}
               hole={{ number: frameHole.number, par: frameHole.par, strokes: frameHole.best! }}
-              title={`Your best on hole ${frameHole.number}`}
+              title={`${theirs ? `${first}’s` : 'Your'} best on hole ${frameHole.number}`}
               sub={`Par ${frameHole.par}${frameHole.date ? ` · ${formatDate(frameHole.date)}` : ''}`}
               width={width - space.lg * 2}
               onRound={roundId ? () => router.push(`/round/${roundId}`) : undefined}
@@ -317,40 +334,27 @@ function Felt() {
   );
 }
 
-/** Brushed brass, behind the plaque and the back of a piece. */
-function Brass() {
-  return (
-    <Svg style={StyleSheet.absoluteFill} width="100%" height="100%">
-      <Defs>
-        <LinearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
-          <Stop offset="0" stopColor={palettes.light.goldSoft} />
-          <Stop offset="1" stopColor={palettes.light.gold} />
-        </LinearGradient>
-      </Defs>
-      <Rect width="100%" height="100%" fill="url(#brass)" />
-    </Svg>
-  );
-}
-
-/** Turns over on tap: the piece on the front, what it's for on the back. */
-function Flip({ front, label, children }: { front: ReactNode; label: string; children: ReactNode }) {
+/**
+ * Turns over on tap: the piece on the front, what it's for on the back, in the piece's own outline. It narrows to an edge
+ * and widens again as the other side. A flat turn, because a 3D one slices into the layers behind it on iPhone.
+ */
+function Flip({ front, back, label }: { front: ReactNode; back: ReactNode; label: string }) {
   const turn = useSharedValue(0);
   const [flipped, setFlipped] = useState(false);
-  // Each face hides itself past the half turn (backfaceVisibility isn't reliable for SVG on every platform).
-  const near = useAnimatedStyle(() => ({ opacity: turn.value < 0.5 ? 1 : 0, transform: [{ perspective: 900 }, { rotateY: `${turn.value * 180}deg` }] }));
-  const far = useAnimatedStyle(() => ({ opacity: turn.value < 0.5 ? 0 : 1, transform: [{ perspective: 900 }, { rotateY: `${turn.value * 180 - 180}deg` }] }));
+  const near = useAnimatedStyle(() => ({ opacity: turn.value < 0.5 ? 1 : 0, transform: [{ scaleX: Math.max(0.01, 1 - turn.value * 2) }] }));
+  const far = useAnimatedStyle(() => ({ opacity: turn.value < 0.5 ? 0 : 1, transform: [{ scaleX: Math.max(0.01, turn.value * 2 - 1) }] }));
   return (
     <Tap
       haptic="select"
       scaleTo={0.96}
       onPress={() => {
-        turn.value = withTiming(flipped ? 0 : 1, { duration: 500, easing: Easing.out(Easing.cubic) });
+        turn.value = withTiming(flipped ? 0 : 1, { duration: 420, easing: Easing.inOut(Easing.cubic) });
         setFlipped(!flipped);
       }}
       accessibilityRole="button"
       accessibilityLabel={flipped ? `${label}, turn back` : `${label}, turn over`}>
       <Reanimated.View style={near}>{front}</Reanimated.View>
-      <Reanimated.View style={[styles.flipBack, far]}>{children}</Reanimated.View>
+      <Reanimated.View style={[styles.flipBack, far]}>{back}</Reanimated.View>
     </Tap>
   );
 }
@@ -393,7 +397,7 @@ function MomentCard({ courseId, hole, title, sub, width, onRound }: {
 const styles = themed(() => StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.cream },
   content: { paddingBottom: space.xxl * 2 },
-  case: { alignItems: 'center', gap: space.md, overflow: 'hidden' },
+  case: { alignItems: 'center', gap: space.md, overflow: 'hidden', backgroundColor: palettes.light.fairwayDeep },
   lines: { ...StyleSheet.absoluteFill, opacity: 0.13 },
   bar: { alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.lg },
   titles: { flex: 1, alignItems: 'center' },
@@ -402,10 +406,11 @@ const styles = themed(() => StyleSheet.create({
   star: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.paper },
   star0: { width: 40 },
   statusStrip: { position: 'absolute', left: 0, right: 0, top: 0, backgroundColor: colors.cream },
-  flipBack: { position: 'absolute', left: 0, top: 0, width: ITEM, height: ITEM, borderRadius: radius.xl, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', gap: space.sm, padding: space.lg },
-  backTitle: { fontFamily: fonts.displayBold, fontSize: 22, color: palettes.light.ink, textAlign: 'center' },
-  backText: { ...type.caption, fontSize: 14, color: palettes.light.ink, textAlign: 'center' },
-  hint: { ...type.caption, color: colors.onDarkMuted },
+  flipBack: { position: 'absolute', left: 0, top: 0, width: ITEM, height: ITEM },
+  backTitle: { fontFamily: fonts.displayBold, fontSize: 18, color: palettes.light.ink, textAlign: 'center' },
+  backText: { ...type.caption, fontSize: 12, color: palettes.light.ink, textAlign: 'center' },
+  hintPill: { borderRadius: radius.pill, paddingHorizontal: space.md, paddingVertical: 4, backgroundColor: palettes.light.fairwayDeep },
+  hint: { ...type.caption, color: palettes.light.cream },
   body: { padding: space.lg, gap: space.md },
   bodyText: { ...type.body, color: colors.ink, textAlign: 'center' },
   locked: { padding: space.lg, gap: space.sm },
