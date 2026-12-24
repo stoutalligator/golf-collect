@@ -1,24 +1,26 @@
 import type { ReactNode } from 'react';
 import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SlideInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Tap } from '@/components/motion';
+import { Animated, Tap } from '@/components/motion';
 import { Button } from '@/components/ui';
 import { colors, fonts, radius, space, themed } from '@/theme';
 
 /** A bottom sheet for changing one thing on a screen: a title, the choices, and Done. */
 export function FormSheet({ visible, title, onClose, children }: { visible: boolean; title: string; onClose: () => void; children: ReactNode }) {
   const insets = useSafeAreaInsets();
+  // The dim fades in where it is and only the sheet slides, so no dark edge travels up the screen.
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <View style={styles.wrap}>
         <Tap onPress={onClose} haptic="none" scaleTo={1} accessibilityRole="button" accessibilityLabel="Close" style={styles.backdrop}><View /></Tap>
-        <View style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, space.lg) }]} accessibilityViewIsModal>
+        <Animated.View entering={SlideInDown.duration(260)} style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, space.lg) }]} accessibilityViewIsModal>
           <View style={styles.grip} />
           <Text style={styles.title}>{title}</Text>
           <ScrollView style={styles.scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">{children}</ScrollView>
           <Button label="Done" onPress={onClose} />
-        </View>
+        </Animated.View>
       </View>
     </Modal>
   );
@@ -26,7 +28,7 @@ export function FormSheet({ visible, title, onClose, children }: { visible: bool
 
 const styles = themed(() => StyleSheet.create({
   wrap: { flex: 1, justifyContent: 'flex-end' },
-  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.4)' },
+  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.5)' },
   sheet: { maxHeight: '85%', backgroundColor: colors.cream, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, paddingHorizontal: space.lg, paddingTop: space.sm, gap: space.md },
   grip: { alignSelf: 'center', width: 38, height: 4, borderRadius: 2, backgroundColor: colors.rule },
   title: { fontFamily: fonts.display, fontSize: 22, color: colors.fairway },
