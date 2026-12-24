@@ -5,7 +5,7 @@ import { colors } from '@/theme';
 
 export default function TabsLayout() {
   return (
-    // The page color sits behind the tab bar's rounded corners.
+    // The tab bar floats over the page.
     <Tabs screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.cream } }} tabBar={(props) => <TabBar {...props} />}>
       <Tabs.Screen name="index" options={{ title: 'Home' }} />
       <Tabs.Screen name="courses" options={{ title: 'Courses' }} />

@@ -89,7 +89,7 @@ export function SheetScreen({ title, back, right, children, scroll = true, heade
       </View>
       <Body
         {...(scroll
-          ? { contentContainerStyle: styles.content, keyboardShouldPersistTaps: 'handled' as const, keyboardDismissMode: 'on-drag' as const, ...(live ? pull.scroll : {}) }
+          ? { contentContainerStyle: [styles.content, { paddingBottom: space.xxl * 3 + insets.bottom }], keyboardShouldPersistTaps: 'handled' as const, keyboardDismissMode: 'on-drag' as const, ...(live ? pull.scroll : {}) }
           : { style: [styles.content, { flex: 1 }] })}>
         {live ? pull.loader : null}
         {children}

@@ -14,7 +14,7 @@ import { CourseUnavailable } from '@/components/course-unavailable';
 import { CourseCard } from '@/components/course-card';
 import { CARD_SETS, cardSet, cardVariant } from '@/data/config/cards';
 import { cardSetsFor } from '@/domain/cards';
-import { Icon } from '@/components/icons';
+import { Icon, type IconName } from '@/components/icons';
 import { Animated, enterItem, popIn, Tap } from '@/components/motion';
 import { RoundRow } from '@/components/round-card';
 import { Avatar } from '@/components/social';
@@ -133,7 +133,17 @@ export default function CourseDetail() {
               <Icon name="pin" size={15} color={colors.inkMuted} />
               <Text style={styles.meta}>{course.city}, {course.state}  ·  {ACCESS_LABEL[course.access]}{course.architect ? `  ·  ${course.architect}` : ''}</Text>
             </View>
-            <Text style={styles.description}>{course.description}</Text>
+          </View>
+
+          <View style={{ gap: space.md }}>
+            <Button label="Log a Round" icon="flag" onPress={() => router.push(`/round/new?courseId=${course.id}`)} />
+            <View style={styles.actions}>
+              <Action icon="calendar" label="Schedule" onPress={() => router.push(`/schedule?courseId=${course.id}`)} />
+              {/* Every course can be played on a simulator: a sim round (sim stats and badges only, no real-course credit). */}
+              <Action icon="monitor" label="Simulator" onPress={() => router.push(`/round/new?courseId=${course.id}&sim=1`)} />
+              {mapped ? <Action icon="map" label="Hole maps" onPress={() => router.push(`/map/${course.id}?preview=1`)} /> : null}
+              {rounds.length ? <Action icon="list" label={`Rounds (${rounds.length})`} onPress={() => router.navigate(`/stats?view=rounds&courseId=${course.id}`)} /> : null}
+            </View>
           </View>
 
           <StatStrip
@@ -146,16 +156,7 @@ export default function CourseDetail() {
             ]}
           />
 
-          <View style={styles.actions}>
-            <Button label="Log a Round" icon="flag" onPress={() => router.push(`/round/new?courseId=${course.id}`)} style={{ flex: 1.2 }} />
-            <Button label="Schedule" icon="calendar" variant="secondary" onPress={() => router.push(`/schedule?courseId=${course.id}`)} style={{ flex: 1 }} />
-          </View>
-          {/* Every course can be played on a simulator: a sim round (sim stats and badges only, no real-course credit). */}
-          <Button label="Play on the Simulator" variant="secondary" onPress={() => router.push(`/round/new?courseId=${course.id}&sim=1`)} />
-          {mapped ? <Button label="Hole maps" icon="pin" variant="secondary" onPress={() => router.push(`/map/${course.id}?preview=1`)} /> : null}
-          {rounds.length ? (
-            <Button label={`Your rounds here (${rounds.length})`} variant="secondary" onPress={() => router.navigate(`/stats?view=rounds&courseId=${course.id}`)} />
-          ) : null}
+          <Text style={styles.description}>{course.description}</Text>
 
           <View style={{ gap: space.md }}>
             <SectionHeader title="Collectibles" count={`${col?.earnedCount ?? 0}/${col?.items.filter((i) => !i.locked).length ?? 0}`} action={tierName ? `${tierName} marker` : undefined} />
@@ -210,13 +211,27 @@ export default function CourseDetail() {
             <Text style={[styles.source, styles.sourceLink]}>{COURSE_DATA_CREDIT}</Text>
           </Tap>
           <Tap onPress={() => router.push(`/report-course?courseId=${course.id}`)} haptic="tap" scaleTo={0.97} accessibilityRole="button" accessibilityLabel="Report a problem with this course's data" style={styles.reportTap}>
-            <Icon name="flag" size={14} color={colors.fairway} />
+            <View style={styles.reportIcon}>
+              <Icon name="flag" size={14} color={colors.goldText} strokeWidth={1.9} />
+            </View>
             <Text style={styles.reportText}>Something off? Report it</Text>
           </Tap>
         </View>
       </ScrollView>
       {under ? <View pointerEvents="none" style={[styles.statusBacking, { height: insets.top }]} /> : null}
     </View>
+  );
+}
+
+/** A round button with its name under it, for the things you do less often than logging a round. */
+function Action({ icon, label, onPress }: { icon: IconName; label: string; onPress: () => void }) {
+  return (
+    <Tap onPress={onPress} scaleTo={0.92} accessibilityRole="button" accessibilityLabel={label} style={styles.action}>
+      <View style={styles.actionCircle}>
+        <Icon name={icon} size={22} color={colors.fairway} strokeWidth={1.7} />
+      </View>
+      <Text style={styles.actionLabel} numberOfLines={1}>{label}</Text>
+    </Tap>
   );
 }
 
@@ -276,7 +291,10 @@ const styles = themed(() => StyleSheet.create({
   inline: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   meta: { ...type.caption, fontSize: 13, color: colors.inkMuted, flexShrink: 1 },
   description: { ...type.body, fontSize: 16, lineHeight: 24, color: colors.ink, marginTop: space.xs },
-  actions: { flexDirection: 'row', gap: space.md },
+  actions: { flexDirection: 'row', justifyContent: 'space-around', gap: space.sm },
+  action: { flex: 1, alignItems: 'center', gap: 6 },
+  actionCircle: { width: 54, height: 54, borderRadius: 27, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.creamLight, ...shadow.button },
+  actionLabel: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.fairway },
   collectScroll: { marginHorizontal: -space.lg },
   collectRow: { gap: space.md, paddingHorizontal: space.lg, paddingVertical: space.xs },
   collectible: { alignItems: 'center', gap: 2, width: 92 },
@@ -286,7 +304,8 @@ const styles = themed(() => StyleSheet.create({
   source: { ...type.caption, fontSize: 11, color: colors.inkMuted, textAlign: 'center' },
   sourceTap: { gap: 2, paddingVertical: space.xs },
   sourceLink: { textDecorationLine: 'underline' },
-  reportTap: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, alignSelf: 'center', paddingHorizontal: space.md, minHeight: 36, borderRadius: radius.pill, backgroundColor: colors.paper, marginTop: -space.md },
+  reportTap: { flexDirection: 'row', alignItems: 'center', gap: space.sm, alignSelf: 'center', paddingLeft: 6, paddingRight: space.lg, minHeight: 44, borderRadius: radius.pill, backgroundColor: colors.creamLight, borderWidth: 1, borderColor: colors.gold, marginTop: -space.md, ...shadow.button },
+  reportIcon: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.goldSoft },
   reportText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.fairway },
   boardRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: 12, paddingHorizontal: space.lg },
   boardPos: { width: 16, fontFamily: fonts.displayBold, fontSize: 15, color: colors.goldText, textAlign: 'center' },

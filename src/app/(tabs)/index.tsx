@@ -84,7 +84,7 @@ export default function Home() {
   return (
     <View style={styles.root}>
       <Backdrop />
-      <ScrollView {...pull.scroll} contentContainerStyle={{ paddingTop: insets.top + space.xs, paddingBottom: space.xxl * 3 }}>
+      <ScrollView {...pull.scroll} contentContainerStyle={{ paddingTop: insets.top + space.xs, paddingBottom: space.xxl * 3 + insets.bottom }}>
         {pull.loader}
         <View style={styles.header}>
           <Mark size={34} />
