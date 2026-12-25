@@ -13,7 +13,7 @@ describe('card sets', () => {
   it('every configured set has base cards adding up to 100%, any bonus inserts, and distinct variants', () => {
     for (const set of CARD_SETS) {
       expect(oddsTotal(set.variants.filter((x) => x.rarity !== 'insert')), set.id).toBeCloseTo(100, 6);
-      expect([0, 20], set.id).toContain(oddsTotal(set.variants.filter((x) => x.rarity === 'insert')));
+      expect([0, 50], set.id).toContain(oddsTotal(set.variants.filter((x) => x.rarity === 'insert')));
       expect(new Set(set.variants.map((x) => x.id)).size).toBe(set.variants.length);
       expect(set.start <= set.end).toBe(true);
     }
@@ -59,14 +59,14 @@ describe('rolling a variant', () => {
 
   it('adds up odds by rarity', () => {
     const o = rarityOdds(CARD_SETS[0].variants);
-    expect(o).toEqual({ bogey: 49, par: 28, birdie: 16, insert: 20, eagle: 6, albatross: 1 });
+    expect(o).toEqual({ bogey: 49, par: 28, birdie: 16, insert: 50, eagle: 6, albatross: 1 });
   });
 });
 
 describe('a pack', () => {
   const variants = CARD_SETS[0].variants;
 
-  it('always has a base card, and an insert one time in five', () => {
+  it('always has a base card, and an insert half the time', () => {
     const N = 1000;
     const counts = new Map<string, number>();
     for (let i = 0; i < N; i++) {
@@ -75,7 +75,12 @@ describe('a pack', () => {
       const id = p.insert?.id ?? 'none';
       counts.set(id, (counts.get(id) ?? 0) + 1);
     }
-    expect(Object.fromEntries(counts)).toEqual({ 'insert-ducks': 200, none: 800 });
+    expect(Object.fromEntries(counts)).toEqual({ 'insert-ducks': 250, 'insert-signage': 250, none: 500 });
+  });
+
+  it("gives the duck where there's no street for a sign", () => {
+    expect(rollPack(variants, 0, 0.3).insert?.id).toBe('insert-signage');
+    expect(rollPack(variants, 0, 0.3, false).insert?.id).toBe('insert-ducks');
   });
 
   it('has no bonus in a set without inserts', () => {
@@ -106,6 +111,16 @@ describe('the card migrations', () => {
       now.push([m[1], m[2], m[3], m[4], Number(m[5]), Number(m[6])]);
     }
     for (const [, at, set, id] of ducks.matchAll(/set sort_order = (\d+) where set_id = '([^']+)' and id = '([^']+)'/g)) {
+      now.find((r) => r[0] === set && r[1] === id)![5] = Number(at);
+    }
+    const sign = readFileSync('supabase/migrations/20261224000600_signage_insert.sql', 'utf8');
+    for (const [, odds, set, id] of sign.matchAll(/set odds = ([\d.]+) where set_id = '([^']+)' and id = '([^']+)'/g)) {
+      now.find((r) => r[0] === set && r[1] === id)![4] = Number(odds);
+    }
+    for (const m of sign.matchAll(/\('([^']+)', '([^']+)', '([^']+)', '([^']+)', ([\d.]+), (\d+)\)/g)) {
+      now.push([m[1], m[2], m[3], m[4], Number(m[5]), Number(m[6])]);
+    }
+    for (const [, at, set, id] of sign.matchAll(/set sort_order = (\d+) where set_id = '([^']+)' and id = '([^']+)'/g)) {
       now.find((r) => r[0] === set && r[1] === id)![5] = Number(at);
     }
     const setAt = (r: (string | number)[]) => CARD_SETS.findIndex((s) => s.id === r[0]);

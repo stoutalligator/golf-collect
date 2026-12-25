@@ -4,7 +4,7 @@
  * what you got. The card is the pull: every sealed pack looks the same, so nothing gives away what's inside.
  *
  * A pack with a bonus insert then holds a second card: it waits face down beside the first, and turns over into its
- * die-cut shape when you swipe to it. `onRevealed` waits for that, so the pack isn't done until you've seen both.
+ * die-cut shape when you swipe to it (a street sign turns again, to be read). `onRevealed` waits for that, so the pack isn't done until you've seen both.
  *
  * This is just the stage (pack, cards, name and odds); the screen around it supplies the dark background and a
  * Continue button (shown after `onRevealed`). Always-dark colours, like the rest of the reveal.
@@ -25,10 +25,11 @@ import Reanimated, {
 import { CARD_H, CARD_W, useSvgId } from '@/components/cards/art';
 import { CardPack, packEdge, TEAR_Y } from '@/components/cards/card-pack';
 import { DuckPull } from '@/components/cards/duck';
+import { SignPull } from '@/components/cards/sign';
 import { Animated, Tap } from '@/components/motion';
-import { CourseCard, type CardCourse } from '@/components/course-card';
+import { CourseCard, Landscape, type CardCourse } from '@/components/course-card';
 import { cardSet, cardVariant, RARITY_STYLE } from '@/data/config/cards';
-import { RARITY_LABEL } from '@/domain/cards';
+import { RARITY_LABEL, SIGN_INSERT } from '@/domain/cards';
 import { haptics } from '@/lib/haptics';
 import { fonts, palettes, radius, space, themed, type } from '@/theme';
 
@@ -101,6 +102,9 @@ export function PackReveal({ course, setId = '2027', variantId, insertId, copies
   // With a second card, both are a little narrower, so its edge shows beside the first.
   const cardW = Math.min(bonus ? screenW * 0.7 : screenW - space.lg * 2, 330);
   const stageH = cardW * (CARD_H / CARD_W);
+  // A street sign is a horizontal card: once out it lies flat, as wide as the screen allows.
+  const sign = insertId === SIGN_INSERT;
+  const flatW = Math.min(screenW - space.md * 2, stageH);
   const packW = cardW * 0.86;
   const kp = packW / CARD_W;
   const packH = CARD_H * kp;
@@ -155,7 +159,7 @@ export function PackReveal({ course, setId = '2027', variantId, insertId, copies
     setPage(x > step * 0.5 ? 1 : 0);
     if (turned || x < step * 0.9) return;
     setTurned(true);
-    turn.set(withDelay(180, withTiming(1, { duration: 1250, easing: Easing.linear }, (done) => {
+    turn.set(withDelay(180, withTiming(1, { duration: sign ? 3000 : 1250, easing: Easing.linear }, (done) => {
       if (done) runOnJS(setSettled)(true);
     })));
     haptics.success();
@@ -231,12 +235,21 @@ export function PackReveal({ course, setId = '2027', variantId, insertId, copies
             onScroll={(e) => onSwipe(e.nativeEvent.contentOffset.x)}
             style={{ position: 'absolute', width: screenW, height: stageH + bleed * 2 }}
             contentContainerStyle={{ paddingHorizontal: (screenW - cardW) / 2, gap: GAP, alignItems: 'center' }}>
-            <CourseCard course={course} variant={variantId} setId={setId} date={date} roundId={roundId} width={cardW} copies={copies} />
+            {/* Out of the way while the sign, wider than a card, lies across it. */}
+            <View style={{ opacity: sign && turned && page === 1 ? 0 : 1 }}>
+              <CourseCard course={course} variant={variantId} setId={setId} date={date} roundId={roundId} width={cardW} copies={copies} />
+            </View>
             <View style={{ width: cardW, height: stageH, alignItems: 'center', justifyContent: 'center' }}>
               <Reanimated.View pointerEvents="none" style={[styles.halo, halo]}><Glow color={RARITY_STYLE.insert.flash} size={cardW * 1.45} /></Reanimated.View>
-              {settled
-                ? <CourseCard course={course} variant={insertId!} setId={setId} date={date} roundId={roundId} width={cardW} copies={insertCopies} />
-                : <DuckPull course={course} width={cardW} height={stageH} progress={turn} />}
+              {!sign ? (
+                settled
+                  ? <CourseCard course={course} variant={insertId!} setId={setId} date={date} roundId={roundId} width={cardW} copies={insertCopies} />
+                  : <DuckPull course={course} width={cardW} height={stageH} progress={turn} />
+              ) : settled ? (
+                <Landscape width={flatW}>
+                  {(w) => <CourseCard course={course} variant={insertId!} setId={setId} date={date} roundId={roundId} width={w} copies={insertCopies} />}
+                </Landscape>
+              ) : <SignPull course={course} width={cardW} height={stageH} flatWidth={flatW} progress={turn} />}
             </View>
           </ScrollView>
         ) : (

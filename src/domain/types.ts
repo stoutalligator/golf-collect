@@ -66,6 +66,8 @@ export interface Course {
   id: string; // slug
   name: string;
   city: string;
+  /** The road it's on, without the house number ("Billings Rd"), when the address has one. */
+  street?: string;
   state: string; // USPS code
   county?: string;
   /** Region id from src/data/config/regions.json (derived from state). Drives shared hero/vignette art. */
@@ -95,6 +97,7 @@ export interface CourseSummary {
   id: string;
   name: string;
   city: string;
+  street?: string;
   state: string;
   county?: string;
   region: string;
@@ -105,7 +108,7 @@ export interface CourseSummary {
 }
 
 export const summarizeCourse = (c: Course): CourseSummary => ({
-  id: c.id, name: c.name, city: c.city, state: c.state, county: c.county, region: c.region, access: c.access,
+  id: c.id, name: c.name, city: c.city, street: c.street, state: c.state, county: c.county, region: c.region, access: c.access,
   location: c.location, par: c.holes.reduce((s, h) => s + h.par, 0), holeCount: c.holes.length,
 });
 

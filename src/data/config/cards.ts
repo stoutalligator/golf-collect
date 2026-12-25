@@ -2,7 +2,7 @@
  * Trading card sets: which variants exist, their odds and when each set can be earned. Tune the odds here after
  * play-testing, never in code, then `npm run db:sync-cards`. The drawing is in components/cards.
  */
-import type { CardSetDef, CardVariantDef, Rarity } from '@/domain/cards';
+import { SIGN_INSERT, type CardSetDef, type CardVariantDef, type Rarity } from '@/domain/cards';
 
 const ladder = (bogey: number, par: number, birdie: number, eagle: number, albatross: number, inserts: CardVariantDef[] = []): CardVariantDef[] => [
   // Most common first (the roll walks this order).
@@ -21,9 +21,10 @@ export const CARD_SETS: CardSetDef[] = [
     design: 'poster',
     start: '2027-01-01',
     end: '2027-12-31',
-    // One pack in five has a bonus insert as well.
+    // Half of packs have a bonus insert as well, split evenly between the inserts.
     variants: ladder(49, 28, 16, 6, 1, [
-      { id: 'insert-ducks', name: 'Ducks All Day', rarity: 'insert', odds: 20 },
+      { id: 'insert-ducks', name: 'Ducks All Day', rarity: 'insert', odds: 25 },
+      { id: SIGN_INSERT, name: 'Signage Series', rarity: 'insert', odds: 25 },
     ]),
   },
   // Event set: the December 2026 Winter Classic. Sets that are open at the same time each give their own card.

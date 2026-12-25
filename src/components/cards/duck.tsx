@@ -5,7 +5,7 @@
  */
 import { useMemo, type ReactNode } from 'react';
 import { StyleSheet, View, type ImageStyle, type ViewStyle } from 'react-native';
-import Animated, { useAnimatedProps, useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
+import Animated, { useAnimatedProps, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import Svg, { Defs, G, LinearGradient, Path, Stop, Text as SvgText } from 'react-native-svg';
 
 import { getArt } from '@/art';
@@ -251,6 +251,35 @@ function Stock({ progress }: { progress: SharedValue<number> }) {
   );
 }
 
+/** The plain card is taller than the cut shape, so its drawing has room above and below the art's grid. */
+const STOCK = { x: -40, y: -320, w: W + 80, h: 1896 };
+const STOCK_BOX = `${STOCK.x} ${STOCK.y} ${STOCK.w} ${STOCK.h}`;
+const stockStyle = (width: number) => {
+  const w = width * SPREAD;
+  return { position: 'absolute', left: (STOCK.x / W) * w, top: (STOCK.y / W) * w, width: (STOCK.w / W) * w, height: (STOCK.h / W) * w } as const;
+};
+
+/** The face-down bonus card. Every insert waits looking like this, so nothing gives away which one it is. */
+function BonusFace({ width, progress }: { width: number; progress: SharedValue<number> }) {
+  return (
+    <Svg style={stockStyle(width)} viewBox={STOCK_BOX}>
+      <Stock progress={progress} />
+      <SvgText x={592} y={480} fontSize={52} fontFamily={fonts.bodySemibold} letterSpacing={6} fill="#e9dcbe" textAnchor="middle">BONUS INSERT</SvgText>
+      <SvgText x={592} y={800} fontSize={300} fontFamily={fonts.displayBold} fill="#e9dcbe" textAnchor="middle">?</SvgText>
+    </Svg>
+  );
+}
+
+/** That face on its own, in a card's box. */
+export function BonusWaiting({ width, height }: { width: number; height: number }) {
+  const still = useSharedValue(0);
+  return (
+    <View style={[dieBox(width, height), { transform: [{ scale: REST }] }]}>
+      <BonusFace width={width} progress={still} />
+    </View>
+  );
+}
+
 /**
  * The bonus card in a pack: it waits as an ordinary face-down card (`progress` 0), and as it turns over its edges draw
  * in until the rectangle is the duck (1). The turn is flat, so nothing slices into the layers behind on iPhone.
@@ -267,24 +296,14 @@ export function DuckPull({ course, width, height, progress }: { course: DuckCour
   });
   const shadow = useAnimatedStyle(() => ({ opacity: cutAt(progress.value) }));
   const box = dieBox(width, height);
-  const w = width * SPREAD;
-  // The plain card is taller than the cut shape, so its drawing has room above and below the art's grid.
-  const stock = { x: -40, y: -320, w: W + 80, h: 1896 };
-  const stockStyle = { position: 'absolute', left: (stock.x / W) * w, top: (stock.y / W) * w, width: (stock.w / W) * w, height: (stock.h / W) * w } as const;
-  const viewBox = `${stock.x} ${stock.y} ${stock.w} ${stock.h}`;
-
   return (
     <Animated.View pointerEvents="none" style={[box, size]}>
       <Animated.View style={[StyleSheet.absoluteFill, back]}>
-        <Svg style={stockStyle} viewBox={viewBox}>
-          <Stock progress={progress} />
-          <SvgText x={592} y={480} fontSize={52} fontFamily={fonts.bodySemibold} letterSpacing={6} fill="#e9dcbe" textAnchor="middle">BONUS INSERT</SvgText>
-          <SvgText x={592} y={800} fontSize={300} fontFamily={fonts.displayBold} fill="#e9dcbe" textAnchor="middle">?</SvgText>
-        </Svg>
+        <BonusFace width={width} progress={progress} />
       </Animated.View>
       <Animated.View style={[StyleSheet.absoluteFill, front]}>
         <Animated.View style={[StyleSheet.absoluteFill, shadow]}><Shadow /></Animated.View>
-        <Svg style={stockStyle} viewBox={viewBox}><Stock progress={progress} /></Svg>
+        <Svg style={stockStyle(width)} viewBox={STOCK_BOX}><Stock progress={progress} /></Svg>
         <Front course={course} detail foil={(side, child) => <View key={side} style={[StyleSheet.absoluteFill, styles.half]}>{child}</View>} />
       </Animated.View>
     </Animated.View>

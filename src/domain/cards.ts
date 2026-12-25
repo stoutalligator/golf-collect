@@ -13,6 +13,9 @@ export const RARITY_LABEL: Record<Rarity, string> = { bogey: 'Bogey', par: 'Par'
 /** The look of a set's cards. */
 export type CardDesign = 'poster' | 'winter';
 
+/** The street sign insert. A course with no street on file can't give one (the duck comes instead). */
+export const SIGN_INSERT = 'insert-signage';
+
 export interface CardVariantDef {
   /** The rarity's name, or `insert-<design>`. Saved with every pull, so never rename one without a migration. */
   id: string;
@@ -52,13 +55,13 @@ export function rollVariant(variants: CardVariantDef[], roll: number): CardVaria
 
 /**
  * What one pack holds: always a base card, and sometimes an insert as well. Each insert's odds are its percent of all
- * packs, so a roll past them means no bonus. The server does the same (migration 20261224000300).
+ * packs, so a roll past them means no bonus. The server does the same (migration 20261224000600).
  */
-export function rollPack(variants: CardVariantDef[], baseRoll: number, insertRoll: number): { base: CardVariantDef; insert?: CardVariantDef } {
+export function rollPack(variants: CardVariantDef[], baseRoll: number, insertRoll: number, hasStreet = true): { base: CardVariantDef; insert?: CardVariantDef } {
   const base = rollVariant(variants.filter((v) => v.rarity !== 'insert'), baseRoll);
   let at = Math.min(Math.max(insertRoll, 0), 0.999999999) * 100;
   for (const v of variants.filter((x) => x.rarity === 'insert')) {
-    if (at < v.odds) return { base, insert: v };
+    if (at < v.odds) return { base, insert: v.id === SIGN_INSERT && !hasStreet ? variants.find((x) => x.rarity === 'insert' && x.id !== SIGN_INSERT) : v };
     at -= v.odds;
   }
   return { base };

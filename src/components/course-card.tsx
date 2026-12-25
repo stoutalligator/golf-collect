@@ -14,19 +14,20 @@ import {
 } from '@/components/cards/art';
 import { FINISHES, Frame27Base, Frame27Foil, Frame27Top, type Finish } from '@/components/cards/frame27';
 import { DuckBack, DuckFront } from '@/components/cards/duck';
+import { SignBack, SignFront } from '@/components/cards/sign';
 import { CardSignature } from '@/components/cards/signature';
 import { Animated, Tap } from '@/components/motion';
 import { cardSet, cardVariant } from '@/data/config/cards';
-import { variantTitle, type Rarity } from '@/domain/cards';
+import { SIGN_INSERT, variantTitle, type Rarity } from '@/domain/cards';
 import type { RoundSummary } from '@/domain/stats';
 import { formatDate } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
 import { useAppData } from '@/state/app-data';
 import { fonts, palettes } from '@/theme';
 
-export interface CardCourse { id: string; name: string; city: string; state: string; region: string }
+export interface CardCourse { id: string; name: string; city: string; street?: string; state: string; region: string }
 
-type Design = 'poster' | 'winter' | 'ducks';
+type Design = 'poster' | 'winter' | 'ducks' | 'signage';
 interface Box { x: number; y: number; w: number; h: number; r: number }
 
 /** A box on the card grid, as percentages so one drawing works at any width. */
@@ -153,8 +154,8 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
   }
 
   const rarity: Rarity = def.rarity;
-  // The one insert, a die-cut card of its own.
-  const design: Design = rarity === 'insert' ? 'ducks' : set.design;
+  // Each insert is a design of its own.
+  const design: Design = rarity !== 'insert' ? set.design : def.id === SIGN_INSERT ? 'signage' : 'ducks';
   const level = rarityLevel(rarity);
   const summary = roundId ? data.summaries.get(roundId) : undefined;
   const art = artBox(design, level);
@@ -166,12 +167,17 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
   const detail = width >= 130;
 
   const pill = copies > 1 ? (
-    <View style={[styles.copies, finish || cut ? { top: height * 0.15, left: width * 0.09 } : { top: height * 0.035, right: width * 0.055 }, { paddingHorizontal: width * 0.035, borderRadius: width }]}>
+    <View style={[styles.copies, design === 'signage' ? { top: height * 0.035, left: width * 0.055 } : finish || cut ? { top: height * 0.15, left: width * 0.09 } : { top: height * 0.035, right: width * 0.055 }, { paddingHorizontal: width * 0.035, borderRadius: width }]}>
       <Text style={[styles.copiesText, { fontSize: Math.max(9, width * 0.07), lineHeight: Math.max(13, width * 0.1) }]}>{copies}×</Text>
     </View>
   ) : null;
 
-  const front = cut ? (
+  const front = design === 'signage' ? (
+    <>
+      <SignFront course={course} width={width} height={height} detail={detail} px={px} py={py} />
+      {pill}
+    </>
+  ) : cut ? (
     <>
       <DuckFront course={course} width={width} height={height} detail={detail} foil={(side, child) => <Shimmer key={side} px={px} side={side}>{child}</Shimmer>} />
       {pill}
@@ -256,7 +262,9 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
       <Animated.View pointerEvents="none" style={[styles.face, { borderRadius: radius }, cut && styles.cut, frontStyle]}>{front}</Animated.View>
       {interactive ? (
         <Animated.View pointerEvents="none" style={[styles.face, { borderRadius: radius }, cut && styles.cut, backStyle]}>
-          {cut
+          {design === 'signage'
+            ? <SignBack course={course} width={width} height={height} date={formatDate(date)} setName={set.name} odds={def.odds} />
+            : cut
             ? <DuckBack course={course} width={width} height={height} date={formatDate(date)} setName={set.name} odds={def.odds} />
             : <Drawing><Back finish={finish} course={course} date={date} title={variantTitle(def)} setName={set.name} odds={def.odds} summary={summary} /></Drawing>}
         </Animated.View>
@@ -362,3 +370,15 @@ const styles = StyleSheet.create({
   sparkle: { mixBlendMode: 'overlay' },
   glare: { mixBlendMode: 'soft-light' },
 });
+
+/** A horizontal card turned to be read, `width` across: the upright card laid on its side. */
+export function Landscape({ width, children }: { width: number; children: (cardWidth: number) => ReactNode }) {
+  const cardWidth = width / 1.5;
+  return (
+    <View style={{ width, height: cardWidth }}>
+      <View style={{ position: 'absolute', width: cardWidth, height: width, left: (width - cardWidth) / 2, top: (cardWidth - width) / 2, transform: [{ rotate: '-90deg' }] }}>
+        {children(cardWidth)}
+      </View>
+    </View>
+  );
+}

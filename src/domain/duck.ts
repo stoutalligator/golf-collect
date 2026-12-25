@@ -25,16 +25,20 @@ export function clubId(courseId: string, courseName: string): string {
   return courseId;
 }
 
-export function duckColour(courseId: string, courseName: string): DuckColour {
-  if (courseId === DUCK_ORIGINAL) return 'blue';
-  const id = clubId(courseId, courseName);
-  // FNV-1a, with one more mix so neighbouring ids spread out.
+/** FNV-1a, with one more mix so neighbouring ids spread out. */
+export function clubHash(id: string): number {
   let h = 0x811c9dc5;
   for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 0x01000193);
   h ^= h >>> 15;
   h = Math.imul(h, 0x2c1b3c6d);
   h ^= h >>> 12;
-  return DUCK_COLOURS[(h >>> 0) % DUCK_COLOURS.length];
+  return h >>> 0;
+}
+
+export function duckColour(courseId: string, courseName: string): DuckColour {
+  if (courseId === DUCK_ORIGINAL) return 'blue';
+  const id = clubId(courseId, courseName);
+  return DUCK_COLOURS[clubHash(id) % DUCK_COLOURS.length];
 }
 
 const DROP = /^(the|golf|country|club|course|links|resort|g\.?c\.?|c\.?c\.?|municipal|muni|public|par|&|and|at|tpc)$/i;

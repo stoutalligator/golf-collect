@@ -23,7 +23,7 @@ const db = createClient(url, key, { auth: { persistSession: false, autoRefreshTo
 
 type SeedTee = { id: string; name: string; par: number; totalYards: number; yardages: number[] | null; ratedHoles?: 9 | 18; ratings: { men?: { rating: number; slope: number }; women?: { rating: number; slope: number } } };
 type SeedCourse = {
-  id: string; name: string; city: string; state: string; county?: string; region: string; biome?: string; biomeSource?: unknown;
+  id: string; name: string; city: string; street?: string; state: string; county?: string; region: string; biome?: string; biomeSource?: unknown;
   access: string; location: { lat: number; lng: number }; website?: string; architect?: string; yearOpened?: number; description: string;
   holes: { number: number; par: number; handicap: number }[]; tees: SeedTee[]; tags?: string[];
   verification: { status: string; sources: { name: string; url: string; checked: string; license?: string }[]; notes: string[] };
@@ -55,7 +55,7 @@ async function inChunks<T>(label: string, rows: T[], size: number, write: (chunk
 const checkedOn = (c: SeedCourse) => c.verification.sources.map((s) => s.checked).sort().at(-1)!;
 
 await inChunks('courses', courses.map((c) => ({
-  id: c.id, name: c.name, city: c.city, state: c.state, county: c.county ?? null, region: c.region,
+  id: c.id, name: c.name, city: c.city, street: c.street ?? null, state: c.state, county: c.county ?? null, region: c.region,
   biome: c.biome ?? null, biome_source: c.biomeSource ?? null, access: c.access,
   lat: c.location.lat, lng: c.location.lng, website: c.website ?? null, architect: c.architect ?? null,
   year_opened: c.yearOpened ?? null, description: c.description,

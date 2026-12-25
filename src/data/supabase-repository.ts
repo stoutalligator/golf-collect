@@ -131,7 +131,7 @@ function toRound(r: RoundRow): Round {
 }
 
 type CourseRow = {
-  id: string; name: string; city: string; state: string; county: string | null; region: string; biome: Course['biome'] | null;
+  id: string; name: string; city: string; street: string | null; state: string; county: string | null; region: string; biome: Course['biome'] | null;
   biome_source: Course['biomeSource'] | null; access: CourseAccess; lat: number; lng: number; website: string | null; architect: string | null;
   year_opened: number | null; description: string; verification_status: Course['verification']['status']; verification_notes: string[];
   tags: string[];
@@ -162,6 +162,7 @@ function toCourse(c: CourseRow): Course {
     name: c.name,
     city: c.city,
     state: c.state,
+    street: c.street ?? undefined,
     county: c.county ?? undefined,
     region: c.region,
     biome: c.biome ?? undefined,
@@ -184,12 +185,12 @@ function toCourse(c: CourseRow): Course {
 }
 
 type IndexRow = {
-  id: string; name: string; city: string; state: string; county: string | null; region: string; access: CourseAccess;
+  id: string; name: string; city: string; street: string | null; state: string; county: string | null; region: string; access: CourseAccess;
   lat: number; lng: number; par: number | null; hole_count: number | null;
 };
 
 const toSummary = (c: IndexRow): CourseSummary => ({
-  id: c.id, name: c.name, city: c.city, state: c.state, county: c.county ?? undefined, region: c.region, access: c.access,
+  id: c.id, name: c.name, city: c.city, street: c.street ?? undefined, state: c.state, county: c.county ?? undefined, region: c.region, access: c.access,
   location: { lat: c.lat, lng: c.lng }, par: c.par ?? 0, holeCount: c.hole_count ?? 18,
 });
 
@@ -209,7 +210,7 @@ const toEventRound = (r: EventRoundRow): EventRound => ({
 
 /** Strip characters that would break a PostgREST `or=` filter. */
 /** The phone's saved copy of the course index, so search and Courses work at once on later launches. */
-const INDEX_KEY = 'gk.courseIndex';
+const INDEX_KEY = 'gk.courseIndex.v2';
 /** A round with its players and hole scores. */
 const ROUND_SELECT = 'id, owner_id, kind, course_id, sim_course_id, tee_id, played_on, tee_time, status, hole_numbers, created_at, completed_at, event_round_id, scored_by, group_id, format, created_tz_offset_min, round_players(id, profile_id, guest_name, is_owner, hole_scores(hole_number, strokes, putts, fairway, green, gir, penalties, chips, sand_shots, entered_by))';
 /** Other people's rounds loaded at launch (newest first): the feed, groups and events. */
@@ -243,7 +244,7 @@ function premiumFrom(ent: EntitlementRow | null, marked: boolean): PremiumStatus
   return { active, until: ent.expires_at ?? undefined, ended, source: ent.source };
 }
 
-const INDEX_COLUMNS = 'id, name, city, state, county, region, access, lat, lng, par, hole_count';
+const INDEX_COLUMNS = 'id, name, city, street, state, county, region, access, lat, lng, par, hole_count';
 const safeQuery = (q: string) => q.replace(/[^\p{L}\p{N} _.'-]/gu, '').trim().slice(0, 40);
 
 type OutboxOp =

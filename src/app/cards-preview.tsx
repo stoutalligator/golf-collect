@@ -7,19 +7,19 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { CourseCard } from '@/components/course-card';
+import { CourseCard, Landscape } from '@/components/course-card';
 import { Tap } from '@/components/motion';
 import { PackReveal } from '@/components/pack-reveal';
 import { Empty, SheetScreen } from '@/components/ui';
 import { CARD_SETS } from '@/data/config/cards';
-import { rollPack, variantTitle, type CardVariantDef } from '@/domain/cards';
+import { rollPack, SIGN_INSERT, variantTitle, type CardVariantDef } from '@/domain/cards';
 import { haptics } from '@/lib/haptics';
 import { useAppData } from '@/state/app-data';
 import { colors, fonts, palettes, radius, space, themed, type } from '@/theme';
 
 /** A random pull by the set's real odds (outside the component: it isn't pure). */
-const pull = (variants: CardVariantDef[]) => {
-  const p = rollPack(variants, Math.random(), Math.random());
+const pull = (variants: CardVariantDef[], hasStreet: boolean) => {
+  const p = rollPack(variants, Math.random(), Math.random(), hasStreet);
   return { variant: p.base.id, insert: p.insert?.id, key: Date.now() };
 };
 
@@ -43,7 +43,7 @@ export default function CardsPreview() {
   const start = () => {
     haptics.press();
     setRevealed(false);
-    const next = pull(set.variants);
+    const next = pull(set.variants, !!course?.street);
     // Choosing an insert shows it as the bonus, behind a base card.
     const pick = set.variants.find((v) => v.id === forced);
     setOpening(!pick ? next : pick.rarity === 'insert' ? { ...next, insert: pick.id } : { variant: pick.id, key: next.key });
@@ -82,7 +82,9 @@ export default function CardsPreview() {
         {!course ? <Empty title="No courses yet" body="Open the app online once so courses load." /> : (
           set.variants.map((v) => (
             <View key={v.id} style={styles.item}>
-              <CourseCard course={course} variant={v.id} setId={set.id} date={sample} width={cardWidth} />
+              {v.id === SIGN_INSERT ? (
+                <Landscape width={cardWidth}>{(w) => <CourseCard course={course} variant={v.id} setId={set.id} date={sample} width={w} />}</Landscape>
+              ) : <CourseCard course={course} variant={v.id} setId={set.id} date={sample} width={cardWidth} />}
               <Text style={styles.name}>{variantTitle(v)}</Text>
               <Text style={styles.meta}>{v.odds}% of packs</Text>
             </View>

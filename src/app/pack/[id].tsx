@@ -1,16 +1,16 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { GolfLoader } from '@/components/golf-loader';
-import { CourseCard } from '@/components/course-card';
+import { CourseCard, Landscape } from '@/components/course-card';
 import { useShowcaseCards } from '@/components/showcase';
 import { OpenPack } from '@/components/open-pack';
 import { Tap } from '@/components/motion';
 import { cardSet, cardVariant } from '@/data/config/cards';
-import { variantTitle } from '@/domain/cards';
+import { SIGN_INSERT, variantTitle } from '@/domain/cards';
 import { formatDate } from '@/lib/format';
 import { useAppData, useCourse } from '@/state/app-data';
 import { fonts, palettes, radius, space, themed, type } from '@/theme';
@@ -25,6 +25,7 @@ const colors = palettes.light;
 export default function PackScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
+  const { width: screenW } = useWindowDimensions();
   const data = useAppData();
   // The id is a sealed pack's, or a card's: yours, or a friend's that you're allowed to see.
   const pack = data.packs.find((p) => p.id === id && !p.openedAt) ?? data.packs.find((p) => !p.openedAt && (p.cardId === id || p.insertCardId === id) && !data.cards.find((x) => x.id === id)?.openedAt);
@@ -47,7 +48,12 @@ export default function PackScreen() {
           <GolfLoader onDark />
         ) : (
           <>
-            <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} roundId={card.roundId} width={310} copies={card.copies} />
+            {card.variant === SIGN_INSERT ? (
+              // A horizontal card, shown the way it reads.
+              <Landscape width={Math.min(screenW - space.lg * 2, 420)}>
+                {(w) => <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} roundId={card.roundId} width={w} copies={card.copies} />}
+              </Landscape>
+            ) : <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} roundId={card.roundId} width={310} copies={card.copies} />}
             {def ? <Text style={styles.kicker}>{variantTitle(def)}</Text> : null}
             <Text style={styles.sub}>{cardSet(card.setId)?.name} · {def?.odds}% of packs</Text>
             <Text style={styles.sub}>Earned {formatDate(card.earnedAt.slice(0, 10))}{played ? ` · shot ${played.strokes}` : ''}</Text>

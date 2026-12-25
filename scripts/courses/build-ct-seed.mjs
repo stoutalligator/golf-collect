@@ -4,6 +4,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { streetName } from './street.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
@@ -161,6 +162,7 @@ for (const entry of config.courses) {
     id: entry.id,
     name: entry.name,
     city: fact('city', d.city),
+    street: streetName(d.address, d.city),
     state: STATE,
     county: entry.county,
     region: regionFor(STATE),

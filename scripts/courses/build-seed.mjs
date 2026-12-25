@@ -19,6 +19,7 @@ import {
   stateIndex, statesInRegion, sum, teesFrom,
 } from './lib.mjs';
 import { findDuplicates } from './dedupe.mjs';
+import { streetName } from './street.mjs';
 
 const args = process.argv.slice(2);
 const refresh = args.includes('--refresh');
@@ -142,6 +143,7 @@ async function buildState(state) {
       id: uniqueId(name, d.city ?? entry.city),
       name,
       city: d.city ?? entry.city,
+      street: streetName(d.address, d.city ?? entry.city),
       state,
       region,
       access,
