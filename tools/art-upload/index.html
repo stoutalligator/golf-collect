@@ -398,6 +398,22 @@
 
     footer { text-align: center; color: var(--ink-muted); font-size: 12px; padding: 8px 16px 32px; }
     footer a { color: inherit; }
+  
+    /* ── Course assets ────────────────────────────────────────────── */
+    @font-face { font-family: 'PlayfairDisplay_700Bold'; src: url("assets/fonts/PlayfairDisplay_700Bold.ttf"); }
+    @font-face { font-family: 'PlayfairDisplay_400Regular_Italic'; src: url("assets/fonts/PlayfairDisplay_400Regular_Italic.ttf"); }
+    @font-face { font-family: 'Inter_700Bold'; src: url("assets/fonts/Inter_700Bold.ttf"); }
+    .as-search { width: 100%; min-height: 46px; padding: 0 14px; border-radius: var(--radius-md); border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: inherit; font-size: 16px; }
+    .as-list { max-height: 320px; overflow: auto; margin-top: 8px; }
+    .as-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+    .as-item { margin: 0; display: flex; flex-direction: column; gap: 6px; text-align: center; min-width: 0; }
+    .as-item.wide { grid-column: span 2; }
+    .as-art { flex: 1; display: grid; place-items: center; }
+    .as-art img, .as-art svg { display: block; max-width: 100%; height: auto; border-radius: var(--radius-md); }
+    .as-art svg { width: 100%; max-height: 420px; }
+    .as-item figcaption { font-size: 13px; }
+    .as-buttons { display: flex; gap: 6px; justify-content: center; }
+    .as-buttons button { cursor: pointer; }
   </style>
 </head>
 <body>
@@ -450,6 +466,10 @@
     <button id="tab-birdies" role="tab" aria-selected="false" aria-controls="panel-birdies" type="button">
       <svg class="icon" viewBox="0 0 24 24"><path d="M12 15V4"/><path d="m8 8 4-4 4 4"/><path d="M6 12v7h12v-7"/></svg>
       <span class="long">18Birdies import</span><span class="short">Import</span>
+    </button>
+    <button id="tab-assets" role="tab" aria-selected="false" aria-controls="panel-assets" type="button">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m8 11 4 4 4-4"/><path d="M6 19h12"/></svg>
+      <span class="long">Course assets</span><span class="short">Assets</span>
     </button>
   </nav>
 
@@ -729,6 +749,22 @@
       <button class="btn danger" id="bd-undo" type="button" style="margin-top: 16px" hidden>Remove my imported 18Birdies rounds</button>
     </section>
   </div>
+  <!-- ── Course assets ─────────────────────────────────────────── -->
+  <div id="panel-assets" role="tabpanel" aria-labelledby="tab-assets" hidden>
+    <section class="card rise">
+      <div class="card-head"><div><span class="label">Download</span><h2>Find a course</h2></div></div>
+      <input id="as-search" type="search" class="as-search" placeholder="Course or town" autocomplete="off" aria-label="Search courses">
+      <div id="as-list" class="as-list" role="listbox" aria-label="Matching courses" hidden></div>
+      <div id="as-status" class="status" aria-live="polite"></div>
+    </section>
+    <section class="card" id="as-head" hidden>
+      <div class="card-head">
+        <div><h2 id="as-name"></h2><span class="hint" id="as-sub"></span></div>
+        <button type="button" class="pill" id="as-all">Download all</button>
+      </div>
+    </section>
+    <div id="as-results"></div>
+  </div>
 </main>
 
 <footer id="footer" hidden>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL)</footer>
@@ -804,7 +840,7 @@
 
   // ── Tabs ────────────────────────────────────────────────────────────────
   function showTab(name) {
-    for (const t of ['heroes', 'maps', 'birdies']) {
+    for (const t of ['heroes', 'maps', 'birdies', 'assets']) {
       $(`tab-${t}`).setAttribute('aria-selected', String(t === name));
       $(`panel-${t}`).hidden = t !== name;
     }
@@ -813,6 +849,7 @@
   $('tab-heroes').addEventListener('click', () => showTab('heroes'));
   $('tab-maps').addEventListener('click', () => showTab('maps'));
   $('tab-birdies').addEventListener('click', () => showTab('birdies'));
+  $('tab-assets').addEventListener('click', () => showTab('assets'));
 
   // ── Course heroes ───────────────────────────────────────────────────────
   function renderCourses() {
@@ -1292,5 +1329,6 @@
     unlock();
   }
 </script>
+<script type="module" src="assets/course-assets.js"></script>
 </body>
 </html>
