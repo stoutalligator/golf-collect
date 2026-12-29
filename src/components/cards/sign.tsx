@@ -121,8 +121,9 @@ export interface SignLight {
 /** Where the light is on the sign (-1 to 1 each way) and how strongly the sheeting sends it back. */
 function lightAt(px: number, py: number, pull: number) {
   'worklet';
+  // Compared on `pull` itself: worked out as a fraction, a finished pull comes to just under 1 and never ends the sweep.
   const s = (pull - 0.8) / 0.2;
-  if (s > 0 && s < 1) return { x: -1.5 + 3 * s, y: -0.1, on: Math.sin(Math.PI * s) ** 0.6 };
+  if (pull > 0.8 && pull < 1) return { x: -1.5 + 3 * s, y: -0.1, on: Math.sin(Math.PI * s) ** 0.6 };
   const dx = px - 0.5;
   const dy = py - 0.5;
   // The tilt moves the light gently: at full strength it washes out the sheeting's texture.
@@ -168,18 +169,22 @@ function Light({ px, py, pull, glints, at = PLATE as ViewStyle }: SignLight & {
 /** A band of the award's scales: lit when the tilt brings the light round to it, shaded when not. */
 export interface Band { lit: ReactNode; shade: ReactNode }
 
+/**
+ * How lit a band is, 0 to 1. The bands take turns as the card tilts, and headlights from a pack run across them. It
+ * takes numbers, not shared values: the styles must read those themselves (see Light).
+ */
+function bandLevel(index: number, px: number, py: number, pull: number) {
+  'worklet';
+  const s = (pull - 0.8) / 0.2;
+  const sweeping = pull > 0.8 && pull < 1;
+  const x = sweeping ? -1.5 + 3 * s : (px - 0.5) * 2;
+  const y = sweeping ? 0 : (py - 0.5) * 2;
+  return Math.max(0, Math.cos(2 * Math.PI * (x * 1.1 + y * 0.6 - index / 3) * 0.8)) ** 1.5;
+}
+
 function ScaleBand({ band, index, px, py, pull }: SignLight & { band: Band; index: number }) {
-  // How lit this band is, 0 to 1. The bands take turns as the card tilts, and headlights from a pack run across them.
-  const level = () => {
-    'worklet';
-    const s = ((pull?.value ?? 0) - 0.8) / 0.2;
-    const sweeping = s > 0 && s < 1;
-    const x = sweeping ? -1.5 + 3 * s : ((px?.value ?? 0.5) - 0.5) * 2;
-    const y = sweeping ? 0 : ((py?.value ?? 0.5) - 0.5) * 2;
-    return Math.max(0, Math.cos(2 * Math.PI * (x * 1.1 + y * 0.6 - index / 3) * 0.8)) ** 1.5;
-  };
-  const lit = useAnimatedStyle(() => ({ opacity: 0.95 * level() }), [px, py, pull]);
-  const shade = useAnimatedStyle(() => ({ opacity: 0.62 * (1 - level()) }), [px, py, pull]);
+  const lit = useAnimatedStyle(() => ({ opacity: 0.95 * bandLevel(index, px?.value ?? 0.5, py?.value ?? 0.5, pull?.value ?? 0) }));
+  const shade = useAnimatedStyle(() => ({ opacity: 0.62 * (1 - bandLevel(index, px?.value ?? 0.5, py?.value ?? 0.5, pull?.value ?? 0)) }));
   return (
     <>
       <Animated.View style={[StyleSheet.absoluteFill, shade]}>{band.shade}</Animated.View>
