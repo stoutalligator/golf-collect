@@ -96,6 +96,13 @@ describe('a pack', () => {
 });
 
 describe('the card migrations', () => {
+  it('give the same inserts a 1/1, at the same chance, as the config', () => {
+    const sql = readFileSync('supabase/migrations/20261229000100_one_of_ones.sql', 'utf8');
+    const [, pct, set, ids] = sql.match(/set one_of_one_pct = ([\d.]+) where set_id = '([^']+)' and id in \(([^)]+)\)/)!;
+    const want = CARD_SETS.flatMap((s) => s.variants.filter((v) => v.oneOfOne).map((v) => [s.id, v.id, v.oneOfOne]));
+    expect(ids.split(',').map((id: string) => [set, id.trim().replace(/'/g, ''), Number(pct)])).toEqual(want);
+  });
+
   it('write the same variants and odds as the config', () => {
     const sql = readFileSync('supabase/migrations/20261223000100_card_rarities.sql', 'utf8');
     const rows = [...sql.matchAll(/\('([^']+)', '([^']+)', '([^']+)', '([^']+)', ([\d.]+), (\d+)\)/g)].map((m) => [m[1], m[2], m[3], m[4], Number(m[5]), Number(m[6])]);

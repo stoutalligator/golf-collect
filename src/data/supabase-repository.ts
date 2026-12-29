@@ -23,7 +23,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { AppSnapshot, CourseReport, EventRoundChanges, NewEvent, NewEventRound, PremiumStatus, ProfileChanges, Repository, SyncNotice, SyncStatus } from './repository';
 import type { SideGame } from '@/domain/sideGames';
 import type { SideMatch } from '@/domain/sideMatch';
-import type { CardPackRecord, CourseCard } from '@/domain/cards';
+import type { CardCount, CardPackRecord, CourseCard } from '@/domain/cards';
 import { parseShowcase } from '@/domain/showcase';
 
 // ── Row shapes (only the columns we read) ───────────────────────────────────
@@ -37,10 +37,10 @@ type HoleScoreRow = {
   hole_number: number; strokes: number; putts: number | null; fairway: FairwayResult | null; green?: GreenResult | null; gir: boolean | null;
   penalties: number | null; chips: number | null; sand_shots: number | null; entered_by?: string | null; };
 type RoundPlayerRow = { id: string; profile_id: string | null; guest_name: string | null; is_owner: boolean; hole_scores: HoleScoreRow[] };
-type CardRow = { id: string; course_id: string; set_id: string; variant: string; earned_at: string; round_id: string | null; opened_at: string | null; copies?: number };
+type CardRow = { id: string; course_id: string; set_id: string; variant: string; earned_at: string; round_id: string | null; opened_at: string | null; copies?: number; serial?: number | null; print_run?: number | null };
 const toCard = (c: CardRow): CourseCard => ({
   id: c.id, courseId: c.course_id, setId: c.set_id, variant: c.variant, earnedAt: c.earned_at,
-  roundId: c.round_id ?? undefined, openedAt: c.opened_at ?? undefined, copies: c.copies ?? 1,
+  roundId: c.round_id ?? undefined, openedAt: c.opened_at ?? undefined, copies: c.copies ?? 1, serial: c.serial ?? undefined, printRun: c.print_run ?? undefined,
 });
 
 type PackRow = { id: string; course_id: string; set_id: string; round_id: string | null; card_id: string; insert_card_id: string | null; pulled_at: string; opened_at: string | null };
@@ -914,6 +914,12 @@ export class SupabaseRepository implements Repository {
     return all;
   }
 
+  async circulation(courseId: string, setId: string): Promise<CardCount[]> {
+    const { data, error } = await this.db.rpc('card_circulation', { p_course: courseId, p_set: setId });
+    if (error) throw new Error(error.message);
+    return ((data ?? []) as { variant: string; serial: number | null; total: number }[]).map((c) => ({ variant: c.variant, serial: c.serial ?? undefined, total: Number(c.total) }));
+  }
+
   /** Opened cards by id: your own, and friends' cards they've put in their showcase (the database only returns those). */
   async showcaseCards(ids: string[]): Promise<CourseCard[]> {
     if (!ids.length) return [];
@@ -1165,6 +1171,8 @@ export class SupabaseRepository implements Repository {
     const neverSent = queued.some((op) => op.kind === 'round' && !op.holes) && !this.ownerSlot.has(id);
     if (!neverSent) await this.must(this.db.from('rounds').delete().eq('id', id), 'delete round');
     this.ownerSlot.delete(id);
+    // The database takes back the cards the round earned (best effort: the next load has them right anyway).
+    if (!neverSent && this.snap) await this.fetchCards().then((all) => this.patch(all)).catch(() => {});
     if (this.snap) this.patch({ rounds: this.snap.rounds.filter((r) => r.id !== id), friendRounds: this.snap.friendRounds.filter((r) => r.id !== id) });
   }
 

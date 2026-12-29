@@ -16,7 +16,7 @@ for (const set of CARD_SETS) {
   const base = oddsTotal(set.variants.filter((v) => v.rarity !== 'insert'));
   if (Math.abs(base - 100) > 0.001) throw new Error(`${set.id}: base odds add up to ${base}, not 100`);
   must(await db.from('card_sets').upsert({ id: set.id, name: set.name, starts_on: set.start, ends_on: set.end }), `set ${set.id}`);
-  const rows = set.variants.map((v, i) => ({ set_id: set.id, id: v.id, name: v.name, rarity: v.rarity, odds: v.odds, sort_order: i }));
+  const rows = set.variants.map((v, i) => ({ set_id: set.id, id: v.id, name: v.name, rarity: v.rarity, odds: v.odds, one_of_one_pct: v.oneOfOne ?? null, sort_order: i }));
   must(await db.from('card_variants').upsert(rows), `variants ${set.id}`);
   // Variants dropped from the config go too, unless a saved card already uses them (those stay, and are reported).
   const { data: have } = await db.from('card_variants').select('id').eq('set_id', set.id);

@@ -23,8 +23,8 @@ export const CARD_SETS: CardSetDef[] = [
     end: '2027-12-31',
     // Half of packs have a bonus insert as well, split evenly between the inserts.
     variants: ladder(49, 28, 16, 6, 1, [
-      { id: 'insert-ducks', name: 'Ducks All Day', rarity: 'insert', odds: 25 },
-      { id: SIGN_INSERT, name: 'Signage Series', rarity: 'insert', odds: 25 },
+      { id: 'insert-ducks', name: 'Ducks All Day', rarity: 'insert', odds: 25, oneOfOne: 1 },
+      { id: SIGN_INSERT, name: 'Signage Series', rarity: 'insert', odds: 25, oneOfOne: 1 },
     ]),
   },
   // Event set: the December 2026 Winter Classic. Sets that are open at the same time each give their own card.

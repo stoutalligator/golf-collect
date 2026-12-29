@@ -23,6 +23,9 @@ const pull = (variants: CardVariantDef[], hasStreet: boolean) => {
   return { variant: p.base.id, insert: p.insert?.id, key: Date.now() };
 };
 
+/** Marks a choice as the insert's 1/1. */
+const ONE = ':1of1';
+
 /** The pack reveal is always dark, like the round reveal. */
 const dark = palettes.light;
 
@@ -38,15 +41,16 @@ export default function CardsPreview() {
 
   // Which card the demo pack holds: random (by the real odds) or a chosen one, to try each rarity's effect.
   const [forced, setForced] = useState<string | null>(null);
-  const [opening, setOpening] = useState<{ variant: string; insert?: string; key: number } | null>(null);
+  const [opening, setOpening] = useState<{ variant: string; insert?: string; insertOne?: boolean; key: number } | null>(null);
   const [revealed, setRevealed] = useState(false);
   const start = () => {
     haptics.press();
     setRevealed(false);
     const next = pull(set.variants, !!course?.street);
     // Choosing an insert shows it as the bonus, behind a base card.
-    const pick = set.variants.find((v) => v.id === forced);
-    setOpening(!pick ? next : pick.rarity === 'insert' ? { ...next, insert: pick.id } : { variant: pick.id, key: next.key });
+    const one = !!forced?.endsWith(ONE);
+    const pick = set.variants.find((v) => v.id === forced?.replace(ONE, ''));
+    setOpening(!pick ? next : pick.rarity === 'insert' ? { ...next, insert: pick.id, insertOne: one } : { variant: pick.id, key: next.key });
   };
 
   return (
@@ -65,7 +69,7 @@ export default function CardsPreview() {
           <Text style={styles.demoTitle}>Open a pack</Text>
           <Text style={styles.demoSub}>What is inside:</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.pills}>
-            {[{ id: null, name: 'Random' }, ...set.variants].map((v) => {
+            {[{ id: null, name: 'Random' }, ...set.variants, ...set.variants.filter((v) => v.oneOfOne).map((v) => ({ id: v.id + ONE, name: `${v.name} 1/1` }))].map((v) => {
               const on = forced === v.id;
               return (
                 <Tap key={v.id ?? 'random'} onPress={() => setForced(v.id)} haptic="select" scaleTo={0.94} accessibilityRole="button" accessibilityState={{ selected: on }} style={[styles.pill, on && styles.pillOn]}>
@@ -78,6 +82,16 @@ export default function CardsPreview() {
             <Text style={styles.openText}>Open a pack</Text>
           </Tap>
         </View>
+
+        {course ? set.variants.filter((v) => v.oneOfOne).map((v) => (
+          <View key={v.id + ONE} style={styles.item}>
+            {v.id === SIGN_INSERT ? (
+              <Landscape width={cardWidth}>{(w) => <CourseCard course={course} variant={v.id} setId={set.id} date={sample} width={w} printRun={1} />}</Landscape>
+            ) : <CourseCard course={course} variant={v.id} setId={set.id} date={sample} width={cardWidth} printRun={1} />}
+            <Text style={styles.name}>{v.name} · 1/1</Text>
+            <Text style={styles.meta}>{v.oneOfOne}% of its pulls, one per course</Text>
+          </View>
+        )) : null}
 
         {!course ? <Empty title="No courses yet" body="Open the app online once so courses load." /> : (
           set.variants.map((v) => (
@@ -94,7 +108,7 @@ export default function CardsPreview() {
 
       {opening && course ? (
         <View style={[styles.overlay, { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.lg }]}>
-          <PackReveal key={opening.key} course={course} setId={set.id} variantId={opening.variant} insertId={opening.insert} date={sample} onRevealed={() => setRevealed(true)} />
+          <PackReveal key={opening.key} course={course} setId={set.id} variantId={opening.variant} insertId={opening.insert} insertOne={opening.insertOne} date={sample} onRevealed={() => setRevealed(true)} />
           <View style={styles.footer}>
             {revealed ? (
               <Tap onPress={() => setOpening(null)} haptic="press" scaleTo={0.97} accessibilityRole="button" style={styles.primary}>

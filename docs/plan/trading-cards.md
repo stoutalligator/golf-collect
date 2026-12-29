@@ -93,3 +93,10 @@ Target: **live before January 1, 2027** (that's the hard start; a round played b
 - Course Collector ("complete a full course collection") and Keepsake Keeper ("earn 50 collectibles") need updating for the new set sizes.
 - The exact balancing rule for the automatic two-item pick.
 - The odds are a first guess: tune after play-testing.
+
+## 1/1 inserts and deleted rounds (2026-12-29, migration 20261229000100)
+
+- One 1/1 per course, per insert (Ducks All Day, Signage Series), per set. Insert odds don't change: after an insert is rolled, `one_of_one_pct` (1%) decides whether it's the 1/1; if that course's is held, the regular insert comes instead. No location or pace rule.
+- A numbered card is its own `course_cards` row (`serial` of `print_run`), so numbered runs need no schema change. `card_circulation(course, set)` counts what exists.
+- Deleting a round takes back what its pack gave (a copy, or the card; a 1/1 is free again). The pack keeps its rolls, hidden, and the next round played that day gets them at its own course, so deleting never re-rolls. Deleting the account removes everything.
+- Art: D2 (solid gold duck, same everywhere) and S1 (gold trim on the course's sign colour). Gold layers come from `docs/brand/one-of-one-mocks/gold-art.py`.

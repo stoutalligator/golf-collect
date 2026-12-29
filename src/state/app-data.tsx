@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { ACHIEVEMENTS, collectiblesForCourse, TIERS } from '@/data/config/game';
 import { LocalRepository, type AppSnapshot, type CourseReport, type PremiumStatus, type EventRoundChanges, type SyncStatus, type NewEvent, type NewEventRound, type ProfileChanges, type Repository } from '@/data/repository';
 import type { EventFormat } from '@/domain/competition';
-import { withOpenedCopies, type CardPackRecord, type CourseCard } from '@/domain/cards';
+import { withOpenedCopies, type CardCount, type CardPackRecord, type CourseCard } from '@/domain/cards';
 import { SupabaseRepository } from '@/data/supabase-repository';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/state/auth';
@@ -120,6 +120,7 @@ export interface AppData extends AppSnapshot {
   showcaseCards(ids: string[]): Promise<CourseCard[]>;
   /** Mark a pack opened. */
   openPack(id: string): Promise<void>;
+  circulation(courseId: string, setId: string): Promise<CardCount[]>;
   /** Fetch a friend's whole history, so `playerData(id)` is complete (the launch only loads recent rounds). */
   loadPlayer(id: string): Promise<void>;
   /** A friend's opened trading cards, once `loadPlayer` has run. */
@@ -714,6 +715,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     loadPlayer,
     playerCards: (id) => histories[id]?.cards,
     claimCards: async () => { const all = await repo!.claimCards(); setSnap((s) => ({ ...s, ...all })); return all; },
+    circulation: async (courseId, setId) => repo!.circulation(courseId, setId),
     openPack: async (id) => {
       await repo!.openPack(id);
       setSnap((s) => {

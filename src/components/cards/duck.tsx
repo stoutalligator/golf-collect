@@ -1,7 +1,8 @@
 /**
  * The Ducks All Day insert: a die-cut card drawn from layered art (assets/art/inserts/ducks) on a 1184 × 1257 grid.
  * The umbrella carries the course's name, and it and the hat logo take the course's colour (domain/duck.ts). It sits
- * in an ordinary card's box, a little wider than it. Card colours live here (not in the theme): printed art.
+ * in an ordinary card's box, a little wider than it. Card colours live here (not in the theme): printed art. The 1/1
+ * (`one`) is the same duck in solid gold at every course, with its plate.
  */
 import { useMemo, type ReactNode } from 'react';
 import { StyleSheet, View, type ImageStyle, type ViewStyle } from 'react-native';
@@ -13,6 +14,7 @@ import { ArtImage } from '@/art/components';
 import { useSvgId } from '@/components/cards/art';
 import { LETTERS } from '@/components/cards/duck-letters';
 import * as paths from '@/components/cards/duck-paths';
+import { OnePlate } from '@/components/cards/one-plate';
 import { duckColour, DUCK_ORIGINAL, umbrellaLines, type DuckColour } from '@/domain/duck';
 import { shortCourseName } from '@/lib/names';
 import { fonts } from '@/theme';
@@ -136,7 +138,7 @@ function setName(name: string) {
 }
 
 /** The course on the umbrella, in a script like the original's. */
-function Lettering({ name, color }: { name: string; color: string }) {
+function Lettering({ name, color, outline = '#ffffff' }: { name: string; color: string; outline?: string }) {
   const { size, glyphs, under } = useMemo(() => setName(name), [name]);
   const unit = size / 100;
   // The outline is given in art units; a glyph's stroke is drawn at its own scale.
@@ -148,50 +150,57 @@ function Lettering({ name, color }: { name: string; color: string }) {
   );
   return (
     <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={`0 0 ${W} ${H}`}>
-      {layer('#ffffff', size * 0.02 + 2.6, 0.9, 1.4)}
+      {layer(outline, size * 0.02 + 2.6, 0.9, 1.4)}
       {layer(color, size * 0.02 + 0.8)}
     </Svg>
   );
 }
 
 /** The front, filling the die-cut box. `foil` wraps each light-catching layer so it can follow the tilt. */
-function Front({ course, detail, foil }: { course: DuckCourse; detail: boolean; foil: (side: 0 | 1, child: ReactNode) => ReactNode }) {
+function Front({ course, detail, foil, one }: { course: DuckCourse; detail: boolean; foil: (side: 0 | 1, child: ReactNode) => ReactNode; one?: boolean }) {
   const colour = duckColour(course.id, course.name);
   return (
     <>
-      <Art name="scene" />
+      <Art name={one ? 'gold-scene' : 'scene'} />
       {detail ? (
         <View style={[StyleSheet.absoluteFill, styles.overlay]}>
           {foil(0, <Art name="foil-a" />)}
           {foil(1, <Art name="foil-b" />)}
         </View>
       ) : null}
-      <Art name="fg" />
-      {colour === 'blue' ? null : <Art name={`umb-${colour}`} style={at(620, 60, 544, 248)} />}
-      {course.id === DUCK_ORIGINAL ? <Art name="franconia" style={at(729, 144, 309, 120)} /> : <Lettering name={course.name} color={INK[colour]} />}
-      <Art name={`hat-${colour}`} style={at(460, 198, 200, 140)} />
+      <Art name={one ? 'gold-fg' : 'fg'} />
+      {one ? <Art name="gold-umb" style={at(620, 60, 544, 248)} /> : colour === 'blue' ? null : <Art name={`umb-${colour}`} style={at(620, 60, 544, 248)} />}
+      {course.id === DUCK_ORIGINAL
+        ? <Art name={one ? 'gold-franconia' : 'franconia'} style={at(729, 144, 309, 120)} />
+        : <Lettering name={course.name} color={one ? '#241600' : INK[colour]} outline={one ? '#fff4c0' : undefined} />}
+      <Art name={one ? 'gold-hat' : `hat-${colour}`} style={at(460, 198, 200, 140)} />
       {detail ? <View style={[StyleSheet.absoluteFill, styles.overlay]}>{foil(1, <Edge />)}</View> : null}
+      {one ? (
+        <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={`0 0 ${W} ${H}`}>
+          <OnePlate x={592} y={1183} w={250} h={82} />
+        </Svg>
+      ) : null}
     </>
   );
 }
 
 const Shadow = () => <Art name="shadow" style={{ position: 'absolute', left: '-7.6%', top: '-3.5%', width: '115.2%', height: '114.32%', opacity: 0.55 }} />;
 
-export function DuckFront({ course, width, height, detail, foil }: {
-  course: DuckCourse; width: number; height: number; detail: boolean;
+export function DuckFront({ course, width, height, detail, foil, one }: {
+  course: DuckCourse; width: number; height: number; detail: boolean; one?: boolean;
   foil: (side: 0 | 1, child: ReactNode) => ReactNode;
 }) {
   return (
     <View pointerEvents="none" style={dieBox(width, height)}>
       <Shadow />
-      <Front course={course} detail={detail} foil={foil} />
+      <Front course={course} detail={detail} foil={foil} one={one} />
     </View>
   );
 }
 
 /** The back: the same cut, mirrored, with what you pulled. */
-export function DuckBack({ course, width, height, date, setName, odds }: {
-  course: DuckCourse; width: number; height: number; date: string; setName: string; odds: number;
+export function DuckBack({ course, width, height, date, setName, odds, one }: {
+  course: DuckCourse; width: number; height: number; date: string; setName: string; odds: number; one?: boolean;
 }) {
   const line = (text: string, y: number, size: number, color: string, font: string = fonts.bodySemibold) => (
     <SvgText x={592} y={y} fontSize={size} fontFamily={font} fill={color} textAnchor="middle">{text}</SvgText>
@@ -199,14 +208,14 @@ export function DuckBack({ course, width, height, date, setName, odds }: {
   const name = shortCourseName(course.name);
   return (
     <View pointerEvents="none" style={dieBox(width, height)}>
-      <Art name="back" />
+      <Art name={one ? 'gold-back' : 'back'} />
       <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={`0 0 ${W} ${H}`}>
         {line('INSERT', 395, 46, '#e3bd6c')}
         {line('Ducks All Day', 508, 98, '#f8eed8', fonts.displayBold)}
         <Path d="M432 556H712" stroke="#e3bd6c" strokeWidth={3} opacity={0.7} />
         {line(name, 640, Math.min(60, 1150 / Math.max(name.length, 1)), '#f8eed8', fonts.displayBold)}
         {line(date, 708, 45, '#c9d6c8')}
-        {line(`${odds}% of packs`, 772, 40, '#c9d6c8')}
+        {line(one ? '1 of 1' : `${odds}% of packs`, 772, one ? 52 : 40, one ? '#ffe998' : '#c9d6c8')}
         {line(setName, 985, 46, '#e3bd6c')}
       </Svg>
     </View>
@@ -238,14 +247,14 @@ const cutAt = (p: number) => {
 };
 
 /** The card under the art while it changes shape: gold edged like the waiting card, then chrome like the duck. */
-function Stock({ progress }: { progress: SharedValue<number> }) {
+function Stock({ progress, one }: { progress: SharedValue<number>; one?: boolean }) {
   const outer = useAnimatedProps(() => ({ d: mix(paths.CARD, paths.DUCK, cutAt(progress.value)) }));
   const chrome = useAnimatedProps(() => ({ d: mix(paths.CARD, paths.DUCK, cutAt(progress.value)), opacity: Math.min(1, cutAt(progress.value) * 1.6) }));
   const inner = useAnimatedProps(() => ({ d: mix(paths.CARD_INNER, paths.DUCK_INNER, cutAt(progress.value)) }));
   return (
     <>
       <AnimatedPath animatedProps={outer} fill="#d9b86a" />
-      <AnimatedPath animatedProps={chrome} fill="#d3d4dc" />
+      <AnimatedPath animatedProps={chrome} fill={one ? '#e2ad29' : '#d3d4dc'} />
       <AnimatedPath animatedProps={inner} fill="#1F3D2F" />
     </>
   );
@@ -284,7 +293,7 @@ export function BonusWaiting({ width, height }: { width: number; height: number 
  * The bonus card in a pack: it waits as an ordinary face-down card (`progress` 0), and as it turns over its edges draw
  * in until the rectangle is the duck (1). The turn is flat, so nothing slices into the layers behind on iPhone.
  */
-export function DuckPull({ course, width, height, progress }: { course: DuckCourse; width: number; height: number; progress: SharedValue<number> }) {
+export function DuckPull({ course, width, height, progress, one }: { course: DuckCourse; width: number; height: number; progress: SharedValue<number>; one?: boolean }) {
   const size = useAnimatedStyle(() => ({ transform: [{ scale: REST + (1 - REST) * cutAt(progress.value) }] }));
   const back = useAnimatedStyle(() => {
     const r = turnAt(progress.value);
@@ -303,8 +312,8 @@ export function DuckPull({ course, width, height, progress }: { course: DuckCour
       </Animated.View>
       <Animated.View style={[StyleSheet.absoluteFill, front]}>
         <Animated.View style={[StyleSheet.absoluteFill, shadow]}><Shadow /></Animated.View>
-        <Svg style={stockStyle(width)} viewBox={STOCK_BOX}><Stock progress={progress} /></Svg>
-        <Front course={course} detail foil={(side, child) => <View key={side} style={[StyleSheet.absoluteFill, styles.half]}>{child}</View>} />
+        <Svg style={stockStyle(width)} viewBox={STOCK_BOX}><Stock progress={progress} one={one} /></Svg>
+        <Front course={course} detail one={one} foil={(side, child) => <View key={side} style={[StyleSheet.absoluteFill, styles.half]}>{child}</View>} />
       </Animated.View>
     </Animated.View>
   );

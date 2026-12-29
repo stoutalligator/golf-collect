@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -10,7 +10,7 @@ import { useShowcaseCards } from '@/components/showcase';
 import { OpenPack } from '@/components/open-pack';
 import { Tap } from '@/components/motion';
 import { cardSet, cardVariant } from '@/data/config/cards';
-import { SIGN_INSERT, variantTitle } from '@/domain/cards';
+import { SIGN_INSERT, variantTitle, type CardCount } from '@/domain/cards';
 import { formatDate } from '@/lib/format';
 import { useAppData, useCourse } from '@/state/app-data';
 import { fonts, palettes, radius, space, themed, type } from '@/theme';
@@ -37,6 +37,16 @@ export default function PackScreen() {
   const [opened, setOpened] = useState(false);
   const def = card ? cardVariant(card.setId, card.variant) : undefined;
   const played = card?.roundId ? data.summaries.get(card.roundId) : undefined;
+  // How many of this card exist, across everybody. Left out when offline.
+  const [counts, setCounts] = useState<CardCount[]>([]);
+  useEffect(() => {
+    if (!card?.courseId) return;
+    let live = true;
+    data.circulation(card.courseId, card.setId).then((c) => { if (live) setCounts(c); }).catch(() => {});
+    return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [card?.id]);
+  const count = counts.find((c) => c.variant === card?.variant && c.serial === card?.serial)?.total;
 
   return (
     <View style={[styles.root, { paddingTop: insets.top + space.md, paddingBottom: Math.max(insets.bottom, space.lg) }]}>
@@ -51,11 +61,12 @@ export default function PackScreen() {
             {card.variant === SIGN_INSERT ? (
               // A horizontal card, shown the way it reads.
               <Landscape width={Math.min(screenW - space.lg * 2, 420)}>
-                {(w) => <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} roundId={card.roundId} width={w} copies={card.copies} />}
+                {(w) => <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} roundId={card.roundId} width={w} copies={card.copies} printRun={card.printRun} />}
               </Landscape>
-            ) : <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} roundId={card.roundId} width={310} copies={card.copies} />}
+            ) : <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} roundId={card.roundId} width={310} copies={card.copies} printRun={card.printRun} />}
             {def ? <Text style={styles.kicker}>{variantTitle(def)}</Text> : null}
-            <Text style={styles.sub}>{cardSet(card.setId)?.name} · {def?.odds}% of packs</Text>
+            <Text style={styles.sub}>{cardSet(card.setId)?.name} · {card.printRun === 1 ? '1 of 1' : `${def?.odds}% of packs`}</Text>
+            {count ? <Text style={styles.sub}>{card.printRun === 1 ? 'The only one for this course' : `${count} in circulation for this course`}</Text> : null}
             <Text style={styles.sub}>Earned {formatDate(card.earnedAt.slice(0, 10))}{played ? ` · shot ${played.strokes}` : ''}</Text>
             <Text style={styles.sub}>Tap to turn it over</Text>
           </>

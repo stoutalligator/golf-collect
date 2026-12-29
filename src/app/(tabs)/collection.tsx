@@ -125,7 +125,7 @@ function CardsTile() {
     <Tap onPress={() => router.push('/cards')} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={`Trading cards, ${owned.length}${sealed.length ? `, ${sealed.length} to open` : ''}`} style={styles.wide}>
       <View style={styles.wideArt}>
         {!featured ? <LockMark size={44} /> : showPack || !newest ? <CardPack course={course} setId={featured.setId} width={64} /> : (
-          <CourseCard course={course!} variant={newest.variant} setId={newest.setId} date={newest.earnedAt.slice(0, 10)} width={64} interactive={false} copies={newest.copies} />
+          <CourseCard course={course!} variant={newest.variant} setId={newest.setId} date={newest.earnedAt.slice(0, 10)} width={64} interactive={false} copies={newest.copies} printRun={newest.printRun} />
         )}
       </View>
       <View style={styles.tileText}>

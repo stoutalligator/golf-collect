@@ -19,7 +19,7 @@ export function OpenPack({ pack, course, date, onRevealed }: {
 
   return (
     <PackReveal course={course} setId={pack.setId} variantId={card.variant} insertId={insert?.variant}
-      copies={card.copies + (sealed ? 1 : 0)} insertCopies={insert ? insert.copies + (sealed ? 1 : 0) : 1}
+      copies={card.copies + (sealed ? 1 : 0)} insertCopies={insert ? insert.copies + (sealed ? 1 : 0) : 1} insertOne={insert?.printRun === 1}
       date={date} roundId={pack.roundId}
       onRevealed={() => { onRevealed?.(); void data.openPack(pack.id).catch(() => {}); }} />
   );

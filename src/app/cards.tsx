@@ -16,7 +16,7 @@ import { colors, fonts, palettes, radius, shadow, space, themed, type } from '@/
 
 /** How impressive a pull is, for choosing the one on the stage. */
 const RANK: Record<Rarity, number> = { bogey: 0, par: 1, birdie: 2, insert: 3, eagle: 4, albatross: 5 };
-const rankOf = (c: Card) => RANK[cardVariant(c.setId, c.variant)?.rarity ?? 'bogey'];
+const rankOf = (c: Card) => (c.printRun === 1 ? 100 : RANK[cardVariant(c.setId, c.variant)?.rarity ?? 'bogey']);
 
 /**
  * The trading card showcase: your best pull on a stage, a few totals, then a sideways row per set (sealed packs
@@ -89,7 +89,7 @@ function Stage({ card }: { card: Card }) {
     <View style={styles.stage}>
       <Gradient colors={[palettes.light.fairway, palettes.light.fairwayDeep]} />
       <View style={{ width: size, height: size * 1.5 }}>
-        {course ? <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} roundId={card.roundId} width={size} copies={card.copies} /> : null}
+        {course ? <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} roundId={card.roundId} width={size} copies={card.copies} printRun={card.printRun} /> : null}
       </View>
       <View style={{ alignItems: 'center', gap: 2 }}>
         <Text style={styles.stageName} numberOfLines={1}>{course ? shortCourseName(course.name) : ''}</Text>
@@ -149,7 +149,7 @@ function CardTile({ card }: { card: Card }) {
       style={{ width: size, gap: 3 }}
     >
       <View style={{ height: size * 1.5 }}>
-        {course ? <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} width={size} interactive={false} copies={card.copies} /> : <CardPack course={course} setId={card.setId} width={size} />}
+        {course ? <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} width={size} interactive={false} copies={card.copies} printRun={card.printRun} /> : <CardPack course={course} setId={card.setId} width={size} />}
       </View>
       <Text style={styles.course} numberOfLines={1}>{name}</Text>
       <Text style={styles.state} numberOfLines={1}>{def ? variantTitle(def) : ''}</Text>

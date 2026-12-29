@@ -22,7 +22,7 @@ export function CollectionArt({ item, size }: { item: CollectionItem; size: numb
 
 function CardArt({ card, width }: { card: Card; width: number }) {
   const { course } = useCourse(card.courseId);
-  return course ? <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} width={width} interactive={false} copies={card.copies} /> : <View style={{ width, height: width * 1.5 }} />;
+  return course ? <CourseCard course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} width={width} interactive={false} copies={card.copies} printRun={card.printRun} /> : <View style={{ width, height: width * 1.5 }} />;
 }
 
 /** Opens the thing: yours, or with `owner` a friend's, showing when and how they earned it. */

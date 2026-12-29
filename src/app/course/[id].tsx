@@ -272,7 +272,7 @@ function CourseCards({ course }: { course: Course }) {
             return (
               <Tap key={c.id} scaleTo={0.94} onPress={() => router.push(`/pack/${c.id}`)} style={styles.collectible} accessibilityRole="button" accessibilityLabel={`${set?.name} trading card, ${vname}`}>
                 <View style={{ height: 100, justifyContent: 'center' }}>
-                  <CourseCard course={course} variant={c.variant} setId={c.setId} date={c.earnedAt.slice(0, 10)} width={66} interactive={false} copies={c.copies} />
+                  <CourseCard course={course} variant={c.variant} setId={c.setId} date={c.earnedAt.slice(0, 10)} width={66} interactive={false} copies={c.copies} printRun={c.printRun} />
                 </View>
                 <Text style={styles.collectibleLabel} numberOfLines={2}>{set?.name ?? c.setId}</Text>
                 <Text style={styles.collectibleState}>{vname}</Text>

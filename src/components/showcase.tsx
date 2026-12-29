@@ -72,7 +72,7 @@ export function ShowcaseTile({ item, cards, size = 72, onPress, width = '33.33%'
   } else {
     const card = cards.get(item.id);
     if (!card || !course) return <View style={[styles.cell, { width }]} />;
-    art = <CardArt course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} width={Math.round(size * 0.68)} interactive={false} copies={card.copies} />;
+    art = <CardArt course={course} variant={card.variant} setId={card.setId} date={card.earnedAt.slice(0, 10)} width={Math.round(size * 0.68)} interactive={false} copies={card.copies} printRun={card.printRun} />;
     label = shortCourseName(course.name);
     go = () => router.push(`/pack/${card.id}`);
   }

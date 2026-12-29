@@ -76,7 +76,7 @@ function Glint() {
   );
 }
 
-export function PackReveal({ course, setId = '2027', variantId, insertId, copies = 1, insertCopies = 1, date, roundId, onRevealed }: {
+export function PackReveal({ course, setId = '2027', variantId, insertId, copies = 1, insertCopies = 1, insertOne, date, roundId, onRevealed }: {
   course: CardCourse & { id: string };
   setId?: string;
   /** The variant that was pulled (e.g. 'eagle'). */
@@ -86,6 +86,8 @@ export function PackReveal({ course, setId = '2027', variantId, insertId, copies
   /** How many of each you now have. */
   copies?: number;
   insertCopies?: number;
+  /** The bonus is this course's 1/1. */
+  insertOne?: boolean;
   /** The date shown on the card (ISO), normally the round's play date. */
   date: string;
   roundId?: string;
@@ -163,6 +165,8 @@ export function PackReveal({ course, setId = '2027', variantId, insertId, copies
       if (done) runOnJS(setSettled)(true);
     })));
     haptics.success();
+    // The 1/1 gets a second beat once it has turned over.
+    if (insertOne) setTimeout(() => haptics.success(), sign ? 3200 : 1450);
     onRevealed?.();
   };
   const halo = useAnimatedStyle(() => ({ opacity: turn.value }));
@@ -240,16 +244,16 @@ export function PackReveal({ course, setId = '2027', variantId, insertId, copies
               <CourseCard course={course} variant={variantId} setId={setId} date={date} roundId={roundId} width={cardW} copies={copies} />
             </View>
             <View style={{ width: cardW, height: stageH, alignItems: 'center', justifyContent: 'center' }}>
-              <Reanimated.View pointerEvents="none" style={[styles.halo, halo]}><Glow color={RARITY_STYLE.insert.flash} size={cardW * 1.45} /></Reanimated.View>
+              <Reanimated.View pointerEvents="none" style={[styles.halo, halo]}><Glow color={insertOne ? RARITY_STYLE.albatross.flash : RARITY_STYLE.insert.flash} size={cardW * 1.45} /></Reanimated.View>
               {!sign ? (
                 settled
-                  ? <CourseCard course={course} variant={insertId!} setId={setId} date={date} roundId={roundId} width={cardW} copies={insertCopies} />
-                  : <DuckPull course={course} width={cardW} height={stageH} progress={turn} />
+                  ? <CourseCard course={course} variant={insertId!} setId={setId} date={date} roundId={roundId} width={cardW} copies={insertCopies} printRun={insertOne ? 1 : undefined} />
+                  : <DuckPull course={course} width={cardW} height={stageH} progress={turn} one={insertOne} />
               ) : settled ? (
                 <Landscape width={flatW}>
-                  {(w) => <CourseCard course={course} variant={insertId!} setId={setId} date={date} roundId={roundId} width={w} copies={insertCopies} />}
+                  {(w) => <CourseCard course={course} variant={insertId!} setId={setId} date={date} roundId={roundId} width={w} copies={insertCopies} printRun={insertOne ? 1 : undefined} />}
                 </Landscape>
-              ) : <SignPull course={course} width={cardW} height={stageH} flatWidth={flatW} progress={turn} />}
+              ) : <SignPull course={course} width={cardW} height={stageH} flatWidth={flatW} progress={turn} one={insertOne} />}
             </View>
           </ScrollView>
         ) : (
@@ -290,7 +294,7 @@ export function PackReveal({ course, setId = '2027', variantId, insertId, copies
           <Animated.View style={styles.infoIn}>
             <Text style={styles.kicker}>{bonus && page === 0 ? 'Card 1 of 2' : shown.rarity === 'insert' ? RARITY_LABEL.insert : set.name}</Text>
             <Text style={styles.name}>{shown.name}</Text>
-            <Text style={styles.odds}>{shown.odds}% of packs{owned > 1 ? `  ·  you have ${owned}` : ''}</Text>
+            <Text style={styles.odds}>{shown === bonus && insertOne && turned ? '1 of 1 · the only one for this course' : `${shown.odds}% of packs${owned > 1 ? `  ·  you have ${owned}` : ''}`}</Text>
             {bonus && !turned ? (
               <Tap haptic="select" scaleTo={0.96} onPress={() => rail.current?.scrollTo({ x: step, animated: true })} accessibilityRole="button" style={styles.swipe}>
                 <Text style={styles.swipeText}>Swipe for your bonus card</Text>

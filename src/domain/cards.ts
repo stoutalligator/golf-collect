@@ -23,6 +23,8 @@ export interface CardVariantDef {
   rarity: Rarity;
   /** Chance of this variant, in percent of all packs. A set's base variants add up to 100; its inserts are a bonus on top. */
   odds: number;
+  /** Has a 1/1 per course: this percent of its pulls are it, while it's unclaimed. */
+  oneOfOne?: number;
 }
 
 export interface CardSetDef {
@@ -90,7 +92,13 @@ export interface CourseCard {
   openedAt?: string;
   /** How many times you've pulled it. */
   copies: number;
+  /** A numbered card: `serial` of `printRun` (1 of 1). Its own card, apart from the regular one. */
+  serial?: number;
+  printRun?: number;
 }
+
+/** How many of one card exist, across everybody (function `card_circulation`). */
+export interface CardCount { variant: string; serial?: number; total: number }
 
 /** One pack (table `card_packs`): what a round earned from a set. */
 export interface CardPackRecord {

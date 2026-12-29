@@ -60,7 +60,7 @@ export function DeleteRoundSheet({ round, visible, onClose, onDone }: { round: R
       title="Delete this round?"
       body={scramble
         ? 'The scramble card is removed from your feed and your teammates’ feeds. This can’t be undone.'
-        : 'It’s removed from your feed, and your stats, handicap and anything this round earned (collectibles, badges) are recalculated without it. Friends’ rounds from the same group aren’t affected. This can’t be undone.'}
+        : 'It’s removed from your feed, and everything it earned (trading cards, collectibles, badges) goes with it. Another round that day gets the same card pulls, not new ones. Friends’ rounds from the same group aren’t affected. This can’t be undone.'}
       onClose={onClose}
       actions={[{ label: 'Delete round', icon: 'trash', destructive: true, onPress: async () => { await data.deleteRound(round.id); onDone(); } }]}
     />

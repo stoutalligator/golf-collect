@@ -9,7 +9,7 @@ import { generateSocial } from './sample/social';
 import seed from './seed/courses.ct.json';
 import type { SideGame } from '@/domain/sideGames';
 import type { SideMatch } from '@/domain/sideMatch';
-import type { CardPackRecord, CourseCard } from '@/domain/cards';
+import type { CardCount, CardPackRecord, CourseCard } from '@/domain/cards';
 import type { ShowcaseItem } from '@/domain/showcase';
 
 /** Everything the app reads. `SupabaseRepository` (signed in) and `LocalRepository` (offline demo) both produce it. */
@@ -138,6 +138,8 @@ export interface Repository {
   playerHistory(id: string): Promise<{ rounds: Round[]; cards: CourseCard[] }>;
   /** Mark a card's pack opened (so its reveal plays once, on any phone). */
   openPack(id: string): Promise<void>;
+  /** How many of each of a course's cards from a set exist, across everybody. */
+  circulation(courseId: string, setId: string): Promise<CardCount[]>;
   /** Add or change a group's side match (while a round in the group is in progress). */
   setSideMatch(sm: SideMatch): Promise<void>;
   /** Remove a group's side match. */
@@ -349,6 +351,7 @@ export class LocalRepository implements Repository {
   async showcaseCards(): Promise<CourseCard[]> { return []; }
 
   async openPack() {}
+  async circulation(): Promise<CardCount[]> { return []; }
   async playerHistory(id: string) {
     const s = await this.load();
     return { rounds: s.friendRounds.filter((r) => r.ownerId === id), cards: [] };

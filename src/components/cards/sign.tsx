@@ -2,7 +2,8 @@
  * The Signage Series insert: a street sign bolted to a card, naming the road the course is on. It's a horizontal card,
  * drawn on a 1755 × 1170 grid (an ordinary card on its side): upright it reads sideways, and once pulled from a pack it
  * turns to be read. Layers are in assets/art/inserts/signage, the lettering in domain/sign-lettering.ts, the colour by
- * course in domain/sign.ts. Card colours live here (not in the theme): printed art.
+ * course in domain/sign.ts. Card colours live here (not in the theme): printed art. The 1/1 (`one`) keeps the course's
+ * colour, with its white trim, lettering and hardware in gold, and its plate.
  */
 import { useMemo, type ReactNode } from 'react';
 import { StyleSheet, View, type ImageStyle, type ViewStyle } from 'react-native';
@@ -13,6 +14,7 @@ import { getArt } from '@/art';
 import { ArtImage } from '@/art/components';
 import { useSvgId } from '@/components/cards/art';
 import { BonusWaiting } from '@/components/cards/duck';
+import { OnePlate } from '@/components/cards/one-plate';
 import { signColour, signStreet, type SignColour } from '@/domain/sign';
 import { SIGN_STROKE, signCaps, signName, signSpan, signText, type Ink } from '@/domain/sign-lettering';
 import { shortCourseName } from '@/lib/names';
@@ -22,6 +24,8 @@ const H = 1170;
 /** The sign's own band across the middle. */
 const MID_H = 896;
 const MID_Y = (H - MID_H) / 2;
+const WHITE = '#fbfcf8';
+const GOLD = '#ffe998';
 
 interface SignCourse { id: string; name: string; street?: string }
 
@@ -49,11 +53,11 @@ function Letters({ ink, color }: { ink: Ink[]; color: string }) {
 }
 
 /** Lettering with the slight drop it throws on the sheeting. */
-function Raised({ ink, dx = 1.5, dy = 4 }: { ink: Ink[]; dx?: number; dy?: number }) {
+function Raised({ ink, dx = 1.5, dy = 4, color = WHITE }: { ink: Ink[]; dx?: number; dy?: number; color?: string }) {
   return (
     <>
       <G transform={`translate(${dx} ${dy})`} opacity={0.5}><Letters ink={ink} color="#000000" /></G>
-      <Letters ink={ink} color="#fbfcf8" />
+      <Letters ink={ink} color={color} />
     </>
   );
 }
@@ -61,7 +65,7 @@ function Raised({ ink, dx = 1.5, dy = 4 }: { ink: Ink[]; dx?: number; dy?: numbe
 const HEAD = [...signSpan('Signage', 420, 86, 55, 338), ...signSpan('Series', 420, 156, 32, 160)];
 
 /** The backing and four corner pieces, with the app's mark and the series name. */
-function Backing({ tone }: { tone: SignColour }) {
+function Backing({ tone, one }: { tone: SignColour; one?: boolean }) {
   return (
     <>
       <Art name="leather" style={pct(0, -3, W, 1176)} />
@@ -69,16 +73,16 @@ function Backing({ tone }: { tone: SignColour }) {
       <Art name={`corner-t-${tone}`} style={{ ...pct(W - 640, 0, 640, 430), transform: [{ scaleX: -1 }] }} />
       <Art name={`corner-b-${tone}`} style={pct(0, H - 430, 640, 430)} />
       <Art name={`corner-b-${tone}`} style={{ ...pct(W - 640, H - 430, 640, 430), transform: [{ scaleX: -1 }] }} />
-      <Art name="mark" style={pct(68, 46, 279, 176)} />
+      <Art name={one ? 'gold-mark' : 'mark'} style={pct(68, 46, 279, 176)} />
       <Svg style={pct(W - 640, 0, 640, 430)} viewBox="0 0 640 430">
-        <Raised ink={HEAD} dx={0} dy={3} />
-        <Path d="M251 152.5h77v7h-77zM512 152.5h77v7h-77z" fill="#fbfcf8" />
+        <Raised ink={HEAD} dx={0} dy={3} color={one ? GOLD : WHITE} />
+        <Path d="M251 152.5h77v7h-77zM512 152.5h77v7h-77z" fill={one ? GOLD : WHITE} />
       </Svg>
     </>
   );
 }
 
-function Screw({ x, y, index, drive }: { x: number; y: number; index: number; drive?: SharedValue<number> }) {
+function Screw({ x, y, index, drive, one }: { x: number; y: number; index: number; drive?: SharedValue<number>; one?: boolean }) {
   // In a pack the screws spin in one after the other; anywhere else they're in.
   const style = useAnimatedStyle(() => {
     const k = drive ? Math.max(0, Math.min(1, (drive.value - 0.61 - index * 0.07) / 0.11)) : 1;
@@ -87,7 +91,7 @@ function Screw({ x, y, index, drive }: { x: number; y: number; index: number; dr
   });
   return (
     <Animated.View style={[pct(x - 42.5, MID_Y + y - 39.5, 85, 85) as ViewStyle, style]}>
-      <Art name="screw" style={StyleSheet.absoluteFill as ImageStyle} />
+      <Art name={one ? 'gold-screw' : 'screw'} style={StyleSheet.absoluteFill as ImageStyle} />
     </Animated.View>
   );
 }
@@ -160,9 +164,9 @@ function Light({ px, py, pull }: SignLight) {
 }
 
 /** The cut edge of the card. */
-const Edge = () => (
+const Edge = ({ one }: { one?: boolean }) => (
   <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={`0 0 ${W} ${H}`}>
-    <Rect x={2.5} y={2.5} width={W - 5} height={H - 5} rx={60} fill="none" stroke="#050605" strokeWidth={6} />
+    <Rect x={2.5} y={2.5} width={W - 5} height={H - 5} rx={60} fill="none" stroke={one ? '#e2ad29' : '#050605'} strokeWidth={one ? 14 : 6} />
     <Path d={`M62 9H${W - 62}`} stroke="#ffffff" strokeOpacity={0.18} strokeWidth={5} />
   </Svg>
 );
@@ -179,7 +183,7 @@ function Sheet({ children }: { children: ReactNode }) {
 }
 
 /** The front, lying flat (landscape). */
-function Front({ course, detail, ...light }: SignLight & { course: SignCourse; detail: boolean }) {
+function Front({ course, detail, one, ...light }: SignLight & { course: SignCourse; detail: boolean; one?: boolean }) {
   const tone = signColour(course.id, course.name);
   const street = signStreet(course.street, course.name);
   const name = useMemo(() => signName(street), [street]);
@@ -187,15 +191,20 @@ function Front({ course, detail, ...light }: SignLight & { course: SignCourse; d
   const screws = name.rows === 2 ? [[139, 440], [1616, 440]] : [[882, 250], [882, 655]];
   return (
     <Sheet>
-      <Backing tone={tone} />
-      <Art name={`plate-${tone}`} style={PLATE} />
+      <Backing tone={tone} one={one} />
+      <Art name={one ? `gold-plate-${tone}` : `plate-${tone}`} style={PLATE} />
       <Svg style={pct(0, MID_Y, W, MID_H)} viewBox={`0 0 ${W} ${MID_H}`}>
-        <Raised ink={name.ink} />
+        <Raised ink={name.ink} color={one ? GOLD : WHITE} />
         {screws.map(([x, y]) => <Circle key={`${x}-${y}`} cx={x} cy={y} r={13} fill="#050805" />)}
       </Svg>
-      {screws.map(([x, y], i) => <Screw key={`${x}-${y}`} x={x} y={y} index={i} drive={light.pull} />)}
+      {screws.map(([x, y], i) => <Screw key={`${x}-${y}`} x={x} y={y} index={i} drive={light.pull} one={one} />)}
       {detail ? <Light {...light} /> : null}
-      <Edge />
+      <Edge one={one} />
+      {one ? (
+        <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={`0 0 ${W} ${H}`}>
+          <OnePlate x={1530} y={1062} w={300} h={108} />
+        </Svg>
+      ) : null}
     </Sheet>
   );
 }
@@ -205,10 +214,10 @@ const sideways = (width: number, height: number): ViewStyle => ({
   position: 'absolute', width: height, height: width, left: (width - height) / 2, top: (height - width) / 2, transform: [{ rotate: '90deg' }],
 });
 
-export function SignFront({ course, width, height, detail, px, py }: SignLight & { course: SignCourse; width: number; height: number; detail: boolean }) {
+export function SignFront({ course, width, height, detail, px, py, one }: SignLight & { course: SignCourse; width: number; height: number; detail: boolean; one?: boolean }) {
   return (
     <View pointerEvents="none" style={sideways(width, height)}>
-      <Front course={course} detail={detail} px={px} py={py} />
+      <Front course={course} detail={detail} px={px} py={py} one={one} />
     </View>
   );
 }
@@ -228,8 +237,8 @@ function Nut({ x, y, id }: { x: number; y: number; id: string }) {
 }
 
 /** The back: bare aluminium, the bolts coming through, the print etched. */
-export function SignBack({ course, width, height, date, setName, odds }: {
-  course: SignCourse; width: number; height: number; date: string; setName: string; odds: number;
+export function SignBack({ course, width, height, date, setName, odds, one }: {
+  course: SignCourse; width: number; height: number; date: string; setName: string; odds: number; one?: boolean;
 }) {
   const id = useSvgId();
   const tone = signColour(course.id, course.name);
@@ -239,7 +248,7 @@ export function SignBack({ course, width, height, date, setName, odds }: {
     ...signCaps('Bonus insert', 455, 300, 27, 420, 12),
     ...signCaps('Signage Series', 1300, 300, 27, 420, 12),
     ...signText(`Pulled ${date}`, 560, 602, 36, 440),
-    ...signText(`${odds}% of packs`, 1194, 602, 36, 420),
+    ...signText(one ? '1 of 1' : `${odds}% of packs`, 1194, 602, 36, 420),
   ];
   return (
     <View pointerEvents="none" style={sideways(width, height)}>
@@ -281,8 +290,8 @@ const ease = (k: number) => {
  * The bonus card in a pack (`progress` 0 to 1, linear): it waits face down like any other, turns over standing upright
  * with the sign sideways, then turns to be read at `flatWidth`, the screws drive in and headlights pass across.
  */
-export function SignPull({ course, width, height, flatWidth, progress }: {
-  course: SignCourse; width: number; height: number; flatWidth: number; progress: SharedValue<number>;
+export function SignPull({ course, width, height, flatWidth, progress, one }: {
+  course: SignCourse; width: number; height: number; flatWidth: number; progress: SharedValue<number>; one?: boolean;
 }) {
   const turnOver = (p: number) => {
     'worklet';
@@ -303,7 +312,7 @@ export function SignPull({ course, width, height, flatWidth, progress }: {
     <View pointerEvents="none" style={{ width, height }}>
       <Animated.View style={[StyleSheet.absoluteFill, back]}><BonusWaiting width={width} height={height} /></Animated.View>
       <Animated.View style={[{ position: 'absolute', width: height, height: width, left: (width - height) / 2, top: (height - width) / 2 }, front]}>
-        <Front course={course} detail pull={progress} />
+        <Front course={course} detail pull={progress} one={one} />
       </Animated.View>
     </View>
   );

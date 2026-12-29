@@ -108,7 +108,7 @@ function PhoneTilt({ px, py }: { px: SharedValue<number>; py: SharedValue<number
   return null;
 }
 
-export function CourseCard({ course, variant, setId = '2027', date, roundId, width = 300, interactive = true, copies = 1, unsigned, style }: {
+export function CourseCard({ course, variant, setId = '2027', date, roundId, width = 300, interactive = true, copies = 1, printRun, unsigned, style }: {
   course: CardCourse;
   /** A variant id from the set (e.g. 'eagle' or 'insert-ducks'). */
   variant: string;
@@ -122,6 +122,8 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
   interactive?: boolean;
   /** How many of this card you have: from two up, a pill in the corner says so. */
   copies?: number;
+  /** For a numbered card, how many were made: 1 is the gold 1/1 insert. */
+  printRun?: number;
   /** Still in its pack: a signed card hasn't been signed yet, so it can sign itself as it comes out. */
   unsigned?: boolean;
   style?: StyleProp<ViewStyle>;
@@ -163,6 +165,7 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
   // The 2027 base card has its own frame.
   const finish: Finish | undefined = design === 'poster' && rarity !== 'insert' ? FINISHES[rarity] : undefined;
   const cut = design === 'ducks';
+  const one = printRun === 1;
   // Small cards skip the fine grain and the moving foil, which can't be seen at that size.
   const detail = width >= 130;
 
@@ -174,12 +177,12 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
 
   const front = design === 'signage' ? (
     <>
-      <SignFront course={course} width={width} height={height} detail={detail} px={px} py={py} />
+      <SignFront course={course} width={width} height={height} detail={detail} px={px} py={py} one={one} />
       {pill}
     </>
   ) : cut ? (
     <>
-      <DuckFront course={course} width={width} height={height} detail={detail} foil={(side, child) => <Shimmer key={side} px={px} side={side}>{child}</Shimmer>} />
+      <DuckFront course={course} width={width} height={height} detail={detail} one={one} foil={(side, child) => <Shimmer key={side} px={px} side={side}>{child}</Shimmer>} />
       {pill}
     </>
   ) : (
@@ -256,16 +259,16 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
   );
 
   const radius = CARD_RADIUS * k;
-  const label = `${shortCourseName(course.name)} trading card, ${variantTitle(def)}, ${set.name}${copies > 1 ? `, you have ${copies}` : ''}`;
+  const label = `${shortCourseName(course.name)} trading card, ${variantTitle(def)}, ${set.name}${one ? ', 1 of 1' : ''}${copies > 1 ? `, you have ${copies}` : ''}`;
   const faces = (
     <>
       <Animated.View pointerEvents="none" style={[styles.face, { borderRadius: radius }, cut && styles.cut, frontStyle]}>{front}</Animated.View>
       {interactive ? (
         <Animated.View pointerEvents="none" style={[styles.face, { borderRadius: radius }, cut && styles.cut, backStyle]}>
           {design === 'signage'
-            ? <SignBack course={course} width={width} height={height} date={formatDate(date)} setName={set.name} odds={def.odds} />
+            ? <SignBack course={course} width={width} height={height} date={formatDate(date)} setName={set.name} odds={def.odds} one={one} />
             : cut
-            ? <DuckBack course={course} width={width} height={height} date={formatDate(date)} setName={set.name} odds={def.odds} />
+            ? <DuckBack course={course} width={width} height={height} date={formatDate(date)} setName={set.name} odds={def.odds} one={one} />
             : <Drawing><Back finish={finish} course={course} date={date} title={variantTitle(def)} setName={set.name} odds={def.odds} summary={summary} /></Drawing>}
         </Animated.View>
       ) : null}
