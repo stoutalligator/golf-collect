@@ -125,7 +125,8 @@ function lightAt(px: number, py: number, pull: number) {
   if (s > 0 && s < 1) return { x: -1.5 + 3 * s, y: -0.1, on: Math.sin(Math.PI * s) ** 0.6 };
   const dx = px - 0.5;
   const dy = py - 0.5;
-  return { x: -0.35 + dx * 2.7, y: -0.5 + dy * 2.7, on: 0.1 + 0.9 * Math.min(1, Math.hypot(dx, dy) * 2.2) };
+  // The tilt moves the light gently: at full strength it washes out the sheeting's texture.
+  return { x: -0.35 + dx * 1.8, y: -0.5 + dy * 1.8, on: 0.1 + 0.9 * Math.min(1, Math.hypot(dx, dy) * 1.5) };
 }
 
 /** Retroreflective sheeting: the glow brightens the seams and the white far more than the black. */
@@ -139,11 +140,11 @@ function Light({ px, py, pull, glints, at = PLATE as ViewStyle }: SignLight & {
   const size = useSharedValue({ w: 0, h: 0 });
   const dodge = useAnimatedStyle(() => {
     const l = lightAt(px?.value ?? 0.5, py?.value ?? 0.5, pull?.value ?? 0);
-    return { opacity: 0.12 + l.on * 0.88, transform: [{ translateX: l.x * 0.34 * 1.5 * size.value.w }, { translateY: l.y * 0.26 * 2.1 * size.value.h }] };
+    return { opacity: 0.1 + l.on * 0.5, transform: [{ translateX: l.x * 0.34 * 1.5 * size.value.w }, { translateY: l.y * 0.26 * 2.1 * size.value.h }] };
   });
   const shade = useAnimatedStyle(() => {
     const l = lightAt(px?.value ?? 0.5, py?.value ?? 0.5, pull?.value ?? 0);
-    return { opacity: l.on * 0.5, transform: [{ translateX: l.x * 0.2 * 2.6 * size.value.w }, { translateY: l.y * 0.17 * 3.2 * size.value.h }] };
+    return { opacity: l.on * 0.35, transform: [{ translateX: l.x * 0.2 * 2.6 * size.value.w }, { translateY: l.y * 0.17 * 3.2 * size.value.h }] };
   });
   const glint = (l: ReturnType<typeof lightAt>, side: 0 | 1) => {
     'worklet';
@@ -278,11 +279,11 @@ export function SignBack({ course, width, height, date, setName, odds, one }: {
 }
 
 /** The Signage Series set award: its painted front, lit by the same reflective sheeting as the signs. */
-export function AwardSignFront({ art, glints, px, py, detail }: { art: ReactNode; glints: [ReactNode, ReactNode]; px: SharedValue<number>; py: SharedValue<number>; detail: boolean }) {
+export function AwardSignFront({ art, glints, detail, ...light }: SignLight & { art: ReactNode; glints: [ReactNode, ReactNode]; detail: boolean }) {
   return (
     <Sheet>
       {art}
-      {detail ? <Light px={px} py={py} glints={glints} at={StyleSheet.absoluteFill as ViewStyle} /> : null}
+      {detail ? <Light {...light} glints={glints} at={StyleSheet.absoluteFill as ViewStyle} /> : null}
       <Edge one />
     </Sheet>
   );

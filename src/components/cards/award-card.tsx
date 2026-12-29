@@ -6,7 +6,7 @@
 import { Image, type ImageSource } from 'expo-image';
 import { useRef } from 'react';
 import { Platform, StyleSheet, View, type ImageStyle } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
 import Svg, { Path, Text as SvgText } from 'react-native-svg';
 
 import { getArt } from '@/art';
@@ -50,13 +50,15 @@ function DuckAwardBack({ award, earned, width, height }: { award: CardAwardDef; 
   );
 }
 
-export function AwardCard({ award, width, earned, interactive = true }: {
+export function AwardCard({ award, width, earned, interactive = true, pull }: {
   award: CardAwardDef;
   width: number;
   /** The date achieved, already formatted, for the back. */
   earned?: string;
   /** Tilt and flip. Off for thumbnails. */
   interactive?: boolean;
+  /** A sign card coming out of its pack: sweeps headlights across it (see SignLight). */
+  pull?: SharedValue<number>;
 }) {
   const sign = award.variant === SIGN_INSERT;
   const height = width * awardRatio(award.id);
@@ -75,7 +77,7 @@ export function AwardCard({ award, width, earned, interactive = true }: {
   const label = `${award.name} set award card`;
 
   const front = sign ? (
-    <AwardSignFront art={<Art name={award.id} />} glints={[<Art key="a" name={`${award.id}-glint-a`} />, <Art key="b" name={`${award.id}-glint-b`} />]} px={px} py={py} detail={interactive} />
+    <AwardSignFront art={<Art name={award.id} />} glints={[<Art key="a" name={`${award.id}-glint-a`} />, <Art key="b" name={`${award.id}-glint-b`} />]} px={px} py={py} pull={pull} detail={interactive || !!pull} />
   ) : (
     <>
       <Art name={`${award.id}-shadow`} style={{ position: 'absolute', left: '-6.7%', top: '-6.1%', width: '113.4%', height: '112.2%', opacity: 0.55 }} />

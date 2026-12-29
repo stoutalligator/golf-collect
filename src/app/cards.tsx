@@ -8,7 +8,7 @@ import { AwardPack } from '@/components/cards/award-pack';
 import { CardPack } from '@/components/cards/card-pack';
 import { CourseCard } from '@/components/course-card';
 import { Animated, enterItem, Tap } from '@/components/motion';
-import { Empty, PillButton, ProgressBar, SheetScreen } from '@/components/ui';
+import { Chips, Empty, PillButton, ProgressBar, SheetScreen } from '@/components/ui';
 import { CARD_AWARDS, CARD_SETS, cardSet, cardVariant } from '@/data/config/cards';
 import { awardProgress, type CardAwardDef } from '@/domain/awards';
 import { cardSetsFor, variantTitle, type CardPackRecord, type CourseCard as Card, type Rarity } from '@/domain/cards';
@@ -22,13 +22,14 @@ const RANK: Record<Rarity, number> = { bogey: 0, par: 1, birdie: 2, insert: 3, e
 const rankOf = (c: Card) => (c.printRun === 1 ? 100 : RANK[cardVariant(c.setId, c.variant)?.rarity ?? 'bogey']);
 
 /**
- * The trading card showcase: your best pull on a stage, a few totals, then a sideways row per set (sealed packs
- * first). "See all" opens a set out into a grid.
+ * The trading card showcase, in two tabs. Cards: your best pull on a stage, a few totals, then a sideways row per set
+ * (sealed packs first); "See all" opens a set out into a grid. Sets: the set awards and how far along each is.
  */
 export default function Cards() {
   const data = useAppData();
   const open = cardSetsFor(todayISO(), CARD_SETS)[0];
   const [expanded, setExpanded] = useState<string[]>([]);
+  const [tab, setTab] = useState<'cards' | 'sets'>('cards');
   // Newest set first; a set you have no cards in is left out.
   const opened = data.cards.filter((c) => c.openedAt);
   const sealed = data.packs.filter((p) => !p.openedAt).sort((a, b) => b.pulledAt.localeCompare(a.pulledAt));
@@ -39,7 +40,13 @@ export default function Cards() {
 
   return (
     <SheetScreen title="Trading Cards" back>
-      {!best && !sealed.length ? (
+      <Chips options={[{ value: 'cards', label: 'Cards' }, { value: 'sets', label: 'Sets' }]} value={tab} onChange={setTab} />
+
+      {tab === 'sets' ? (
+        <View style={{ gap: space.sm }}>
+          {CARD_AWARDS.map((a) => <AwardRow key={a.id} award={a} />)}
+        </View>
+      ) : !best && !sealed.length ? (
         <Empty
           title="No cards yet"
           body={open ? `Finish a round at a course before ${formatDate(open.end)} and you'll earn a ${open.name} pack for it.` : 'Finish a live round at a course while a card set is open and you’ll earn a pack for it.'}
@@ -77,11 +84,6 @@ export default function Cards() {
           })}
         </>
       )}
-
-      <View style={{ gap: space.sm }}>
-        <Text style={styles.setTitle}>Set awards</Text>
-        {CARD_AWARDS.map((a) => <AwardRow key={a.id} award={a} />)}
-      </View>
     </SheetScreen>
   );
 }
