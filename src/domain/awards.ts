@@ -39,3 +39,19 @@ export function awardProgress(award: CardAwardDef, cards: CourseCard[]): AwardSt
   for (const c of mine) if (!steps.has(c.courseId)) steps.set(c.courseId, { courseId: c.courseId, cardId: c.id, earnedAt: c.earnedAt });
   return [...steps.values()].slice(0, award.courses);
 }
+
+/** A card you hold beyond what counts: `spare` of them. */
+export interface AwardExtra {
+  card: CourseCard;
+  spare: number;
+}
+
+/** Everything the award doesn't use: other courses past the number needed, 1/1s beside a counted card, and duplicates. */
+export function awardExtras(award: CardAwardDef, cards: CourseCard[]): AwardExtra[] {
+  const counted = new Set(awardProgress(award, cards).map((s) => s.cardId));
+  return cards
+    .filter((c) => c.setId === award.setId && c.variant === award.variant && c.openedAt)
+    .sort((a, b) => a.earnedAt.localeCompare(b.earnedAt))
+    .map((card) => ({ card, spare: card.copies - (counted.has(card.id) ? 1 : 0) }))
+    .filter((e) => e.spare > 0);
+}

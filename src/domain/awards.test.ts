@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { awardProgress, type CardAwardDef } from './awards';
+import { awardExtras, awardProgress, type CardAwardDef } from './awards';
 import type { CourseCard } from './cards';
 
 const award: CardAwardDef = { id: '2027-ducks', name: 'Ducks All Day', setId: '2027', variant: 'insert-ducks', courses: 2 };
@@ -21,5 +21,16 @@ describe('awardProgress', () => {
 
   it('stops at the number needed', () => {
     expect(awardProgress(award, [card('a', 'a', '01'), card('b', 'b', '02'), card('c', 'c', '03')])).toHaveLength(2);
+  });
+});
+
+describe('awardExtras', () => {
+  it('is every duplicate and every card past what counts', () => {
+    const cards = [card('a', 'a', '01', { copies: 3 }), card('b', 'b', '02'), card('c', 'c', '03')];
+    expect(awardExtras(award, cards).map((e) => [e.card.id, e.spare])).toEqual([['a', 2], ['c', 1]]);
+  });
+
+  it('leaves out sealed cards', () => {
+    expect(awardExtras(award, [card('a', 'a', '01', { openedAt: undefined })])).toEqual([]);
   });
 });

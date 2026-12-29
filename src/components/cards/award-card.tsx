@@ -77,7 +77,8 @@ export function AwardCard({ award, width, earned, interactive = true, pull }: {
   const label = `${award.name} set award card`;
 
   const front = sign ? (
-    <AwardSignFront art={<Art name={award.id} />} glints={[<Art key="a" name={`${award.id}-glint-a`} />, <Art key="b" name={`${award.id}-glint-b`} />]} px={px} py={py} pull={pull} detail={interactive || !!pull} />
+    <AwardSignFront art={<Art name={award.id} />} glints={[<Art key="a" name={`${award.id}-glint-a`} />, <Art key="b" name={`${award.id}-glint-b`} />]} px={px} py={py} pull={pull} detail={interactive || !!pull}
+      bands={[1, 2, 3].map((n) => ({ lit: <Art name={`${award.id}-scales-${n}`} />, shade: <Art name={`${award.id}-dim-${n}`} /> }))} />
   ) : (
     <>
       <Art name={`${award.id}-shadow`} style={{ position: 'absolute', left: '-6.7%', top: '-6.1%', width: '113.4%', height: '112.2%', opacity: 0.55 }} />

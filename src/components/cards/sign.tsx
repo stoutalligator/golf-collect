@@ -165,6 +165,29 @@ function Light({ px, py, pull, glints, at = PLATE as ViewStyle }: SignLight & {
   );
 }
 
+/** A band of the award's scales: lit when the tilt brings the light round to it, shaded when not. */
+export interface Band { lit: ReactNode; shade: ReactNode }
+
+function ScaleBand({ band, index, px, py, pull }: SignLight & { band: Band; index: number }) {
+  // How lit this band is, 0 to 1. The bands take turns as the card tilts, and headlights from a pack run across them.
+  const level = () => {
+    'worklet';
+    const s = ((pull?.value ?? 0) - 0.8) / 0.2;
+    const sweeping = s > 0 && s < 1;
+    const x = sweeping ? -1.5 + 3 * s : ((px?.value ?? 0.5) - 0.5) * 2;
+    const y = sweeping ? 0 : ((py?.value ?? 0.5) - 0.5) * 2;
+    return Math.max(0, Math.cos(2 * Math.PI * (x * 1.1 + y * 0.6 - index / 3) * 0.8)) ** 1.5;
+  };
+  const lit = useAnimatedStyle(() => ({ opacity: 0.95 * level() }), [px, py, pull]);
+  const shade = useAnimatedStyle(() => ({ opacity: 0.62 * (1 - level()) }), [px, py, pull]);
+  return (
+    <>
+      <Animated.View style={[StyleSheet.absoluteFill, shade]}>{band.shade}</Animated.View>
+      <Animated.View style={[StyleSheet.absoluteFill, styles.screen, lit]}>{band.lit}</Animated.View>
+    </>
+  );
+}
+
 /** The cut edge of the card. */
 const Edge = ({ one }: { one?: boolean }) => (
   <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={`0 0 ${W} ${H}`}>
@@ -279,10 +302,11 @@ export function SignBack({ course, width, height, date, setName, odds, one }: {
 }
 
 /** The Signage Series set award: its painted front, lit by the same reflective sheeting as the signs. */
-export function AwardSignFront({ art, glints, detail, ...light }: SignLight & { art: ReactNode; glints: [ReactNode, ReactNode]; detail: boolean }) {
+export function AwardSignFront({ art, glints, bands, detail, ...light }: SignLight & { art: ReactNode; glints: [ReactNode, ReactNode]; bands: Band[]; detail: boolean }) {
   return (
     <Sheet>
       {art}
+      {detail ? bands.map((band, i) => <ScaleBand key={i} band={band} index={i} {...light} />) : null}
       {detail ? <Light {...light} glints={glints} at={StyleSheet.absoluteFill as ViewStyle} /> : null}
       <Edge one />
     </Sheet>
@@ -368,6 +392,7 @@ export function SignPull({ course, width, height, flatWidth, progress, one }: {
 const styles = StyleSheet.create({
   sheet: { width: '100%', aspectRatio: W / H, overflow: 'hidden', backgroundColor: '#0c0d0c' },
   dodge: { mixBlendMode: 'color-dodge' },
+  screen: { mixBlendMode: 'screen' },
   shade: { position: 'absolute', width: '260%', height: '320%', left: '-80%', top: '-110%' },
   glow: { position: 'absolute', width: '150%', height: '210%', left: '-25%', top: '-55%' },
 });

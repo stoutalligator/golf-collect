@@ -10,7 +10,7 @@ import { CourseCard } from '@/components/course-card';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import { Chips, Empty, PillButton, ProgressBar, SheetScreen } from '@/components/ui';
 import { CARD_AWARDS, CARD_SETS, cardSet, cardVariant } from '@/data/config/cards';
-import { awardProgress, type CardAwardDef } from '@/domain/awards';
+import { awardExtras, awardProgress, type CardAwardDef } from '@/domain/awards';
 import { cardSetsFor, variantTitle, type CardPackRecord, type CourseCard as Card, type Rarity } from '@/domain/cards';
 import { formatDate, todayISO } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
@@ -93,7 +93,9 @@ function AwardRow({ award }: { award: CardAwardDef }) {
   const data = useAppData();
   const earned = data.awards.find((a) => a.awardId === award.id);
   const done = earned ? award.courses : awardProgress(award, data.cards).length;
-  const status = !earned ? `${done} of ${award.courses} courses` : earned.openedAt ? `Completed ${formatDate(earned.earnedAt.slice(0, 10))}` : 'Your award is waiting';
+  const extra = awardExtras(award, data.cards).reduce((n, e) => n + e.spare, 0);
+  const progress = !earned ? `${done} of ${award.courses} courses` : earned.openedAt ? `Completed ${formatDate(earned.earnedAt.slice(0, 10))}` : 'Your award is waiting';
+  const status = extra ? `${progress} · ${extra} extra` : progress;
   return (
     <Tap onPress={() => router.push(`/set/${award.id}`)} scaleTo={0.98} accessibilityRole="button" accessibilityLabel={`${award.name} set award, ${status}`} style={[styles.award, earned && !earned.openedAt && styles.awardReady]}>
       <View style={styles.awardArt}>

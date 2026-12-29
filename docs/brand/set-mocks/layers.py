@@ -53,3 +53,16 @@ save('2027-signage-glint-a', np.dstack([r * 1.15, g * 1.15, b]), gold)
 white = smooth(.6, .95, np.minimum(np.minimum(r, g), b))
 lettering = smooth(.75, 1, r) * smooth(.55, .8, g) * plate
 save('2027-signage-glint-b', sign[..., :3] * 1.2, np.maximum(white, lettering * .8))
+
+# The scales and the plate's streaks in three diagonal bands, which light in turn as the card tilts: a bright layer and
+# the shade that falls on a band when it isn't lit. The lettering is left alone so it stays readable.
+small = np.asarray(Image.open(ART / '2027-signage.webp').convert('RGB').resize((1000, 663), Image.LANCZOS), np.float32) / 255
+y, x = np.mgrid[0:663, 0:1000].astype(np.float32)
+r, b = small[..., 0], small[..., 2]
+clear = 1 - gaussian_filter(((x > 62) & (x < 952) & (y > 252) & (y < 436)).astype(np.float32), 7)
+metal = smooth(.2, .75, r) * smooth(.08, .45, r - b) * clear
+hot = np.clip(small * 1.5 + [.35, .3, .12], 0, 1)
+for k in range(3):
+    band = np.clip(np.cos(2 * np.pi * ((x + y * .9) / 330 - k / 3)), 0, 1) ** 2
+    save(f'2027-signage-scales-{k + 1}', hot, metal * band)
+    save(f'2027-signage-dim-{k + 1}', np.zeros_like(small), smooth(.05, .5, r - b) * clear * band)
