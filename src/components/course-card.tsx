@@ -62,7 +62,7 @@ function Falling({ k, up, moving, children }: { k: number; up?: boolean; moving:
 }
 
 /** A foil that shows more as the card tilts its way. */
-function Shimmer({ px, side, children }: { px: SharedValue<number>; side: 0 | 1; children: ReactNode }) {
+export function Shimmer({ px, side, children }: { px: SharedValue<number>; side: 0 | 1; children: ReactNode }) {
   const fade = useAnimatedStyle(() => {
     const t = Math.max(0, Math.min(1, (px.value - 0.5) * 2.4 + 0.5));
     return { opacity: 0.1 + 0.9 * (side ? t : 1 - t) };
@@ -71,7 +71,7 @@ function Shimmer({ px, side, children }: { px: SharedValue<number>; side: 0 | 1;
 }
 
 /** One face of the card at a given turn and tilt; it's hidden once it faces away. */
-function face(turn: number, x: number, y: number) {
+export function face(turn: number, x: number, y: number) {
   'worklet';
   const ry = turn + (x - 0.5) * 26;
   return {
@@ -87,7 +87,7 @@ const TILT_REACH = 0.35;
  * Moves the card with the phone. It's measured from however you're holding it, and that resting position slowly
  * follows you, so the card settles flat again. Gravity reads the same way on iOS and Android here.
  */
-function PhoneTilt({ px, py }: { px: SharedValue<number>; py: SharedValue<number> }) {
+export function PhoneTilt({ px, py }: { px: SharedValue<number>; py: SharedValue<number> }) {
   const gravity = useAnimatedSensor(SensorType.GRAVITY, { interval: 'auto' });
   const rest = useSharedValue<{ roll: number; pitch: number } | null>(null);
   useAnimatedReaction(

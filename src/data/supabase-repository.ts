@@ -23,6 +23,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { AppSnapshot, CourseReport, EventRoundChanges, NewEvent, NewEventRound, PremiumStatus, ProfileChanges, Repository, SyncNotice, SyncStatus } from './repository';
 import type { SideGame } from '@/domain/sideGames';
 import type { SideMatch } from '@/domain/sideMatch';
+import type { SetAward } from '@/domain/awards';
 import type { CardCount, CardPackRecord, CourseCard } from '@/domain/cards';
 import { parseShowcase } from '@/domain/showcase';
 
@@ -604,6 +605,7 @@ export class SupabaseRepository implements Repository {
       premiumStatus: premium,
       cards: trading.cards,
       packs: trading.packs,
+      awards: trading.awards,
     });
     this.reapplyOutbox();
     if (this.outbox.length) void this.flushOutbox();
@@ -883,15 +885,24 @@ export class SupabaseRepository implements Repository {
     if (this.snap) this.patch({ sideGames: this.snap.sideGames.filter((x) => x.groupKey !== groupKey) });
   }
 
-  /** Your cards and packs as the database has them now. */
-  private async fetchCards(): Promise<{ cards: CourseCard[]; packs: CardPackRecord[] }> {
-    const [cards, packs] = await Promise.all([
+  /** Your set awards. Best effort: a database without them yet just has none. */
+  private async fetchAwards(): Promise<SetAward[]> {
+    const { data, error } = await this.db.from('set_awards').select('award_id, earned_at, opened_at').eq('owner_id', this.userId);
+    if (error) return this.snap?.awards ?? [];
+    return ((data ?? []) as { award_id: string; earned_at: string; opened_at: string | null }[])
+      .map((a) => ({ awardId: a.award_id, earnedAt: a.earned_at, openedAt: a.opened_at ?? undefined }));
+  }
+
+  /** Your cards, packs and awards as the database has them now. */
+  private async fetchCards(): Promise<{ cards: CourseCard[]; packs: CardPackRecord[]; awards: SetAward[] }> {
+    const [awards, cards, packs] = await Promise.all([
+      this.fetchAwards(),
       this.db.from('course_cards').select('*').eq('owner_id', this.userId).order('earned_at'),
       this.db.from('card_packs').select('id, course_id, set_id, round_id, card_id, insert_card_id, pulled_at, opened_at').eq('owner_id', this.userId).order('pulled_at'),
     ]);
     const error = cards.error ?? packs.error;
     if (error) throw new Error(error.message);
-    return { cards: ((cards.data ?? []) as CardRow[]).map(toCard), packs: ((packs.data ?? []) as PackRow[]).map(toPack) };
+    return { cards: ((cards.data ?? []) as CardRow[]).map(toCard), packs: ((packs.data ?? []) as PackRow[]).map(toPack), awards };
   }
 
   private async loadCards() {
@@ -901,7 +912,7 @@ export class SupabaseRepository implements Repository {
       await this.db.rpc('claim_course_cards');
       return await this.fetchCards();
     } catch {
-      return { cards: this.snap?.cards ?? [], packs: this.snap?.packs ?? [] };
+      return { cards: this.snap?.cards ?? [], packs: this.snap?.packs ?? [], awards: this.snap?.awards ?? [] };
     }
   }
 
@@ -944,7 +955,20 @@ export class SupabaseRepository implements Repository {
         packs: (this.snap.packs ?? []).map((p) => (p.id === id ? { ...p, openedAt: at } : p)),
         cards: (this.snap.cards ?? []).map((c) => (c.id === pack.cardId || c.id === pack.insertCardId ? { ...c, openedAt: c.openedAt ?? at } : c)),
       });
+      // Opening it may have finished a set.
+      this.patch({ awards: await this.fetchAwards() });
     }
+  }
+
+  async openAward(id: string) {
+    await this.must(this.db.rpc('open_set_award', { p_award: id }), 'open award');
+    if (this.snap) this.patch({ awards: await this.fetchAwards() });
+  }
+
+  async awardCount(id: string) {
+    const { data, error } = await this.db.rpc('set_award_count', { p_award: id });
+    if (error) throw new Error(error.message);
+    return Number(data);
   }
 
   async claimPremium(plan: 'monthly' | 'yearly') {

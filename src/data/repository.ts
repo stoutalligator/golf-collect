@@ -9,6 +9,7 @@ import { generateSocial } from './sample/social';
 import seed from './seed/courses.ct.json';
 import type { SideGame } from '@/domain/sideGames';
 import type { SideMatch } from '@/domain/sideMatch';
+import type { SetAward } from '@/domain/awards';
 import type { CardCount, CardPackRecord, CourseCard } from '@/domain/cards';
 import type { ShowcaseItem } from '@/domain/showcase';
 
@@ -44,6 +45,8 @@ export interface AppSnapshot {
   cards?: CourseCard[];
   /** Your card packs, opened or not. */
   packs?: CardPackRecord[];
+  /** Set awards you've earned, opened or not. */
+  awards?: SetAward[];
 }
 
 export interface PremiumStatus {
@@ -131,13 +134,17 @@ export interface Repository {
   /** Refetch just the rounds in one group (live scores while playing), merged into the snapshot. */
   refreshGroup(groupKey: string): Promise<AppSnapshot>;
   /** Ask the server which trading cards your finished rounds have earned; returns all your cards afterwards (throws when offline). */
-  claimCards(): Promise<{ cards: CourseCard[]; packs: CardPackRecord[] }>;
+  claimCards(): Promise<{ cards: CourseCard[]; packs: CardPackRecord[]; awards: SetAward[] }>;
   /** Opened trading cards by id that you're allowed to see: friends' cards they've put in their showcase (and your own). */
   showcaseCards(ids: string[]): Promise<CourseCard[]>;
   /** A friend's whole history: every round of theirs you can see, and their opened trading cards. */
   playerHistory(id: string): Promise<{ rounds: Round[]; cards: CourseCard[] }>;
   /** Mark a card's pack opened (so its reveal plays once, on any phone). */
   openPack(id: string): Promise<void>;
+  /** Mark a set award's pack opened. */
+  openAward(id: string): Promise<void>;
+  /** How many players have earned a set award. */
+  awardCount(id: string): Promise<number>;
   /** How many of each of a course's cards from a set exist, across everybody. */
   circulation(courseId: string, setId: string): Promise<CardCount[]>;
   /** Add or change a group's side match (while a round in the group is in progress). */
@@ -347,10 +354,12 @@ export class LocalRepository implements Repository {
   async refreshGroup() { return this.load(); }
 
   // Trading cards need an account (the draw is made on the server).
-  async claimCards() { return { cards: [], packs: [] }; }
+  async claimCards() { return { cards: [], packs: [], awards: [] }; }
   async showcaseCards(): Promise<CourseCard[]> { return []; }
 
   async openPack() {}
+  async openAward() {}
+  async awardCount() { return 0; }
   async circulation(): Promise<CardCount[]> { return []; }
   async playerHistory(id: string) {
     const s = await this.load();

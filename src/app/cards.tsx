@@ -3,11 +3,14 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { Gradient } from '@/components/cards/art';
+import { AwardCard } from '@/components/cards/award-card';
+import { AwardPack } from '@/components/cards/award-pack';
 import { CardPack } from '@/components/cards/card-pack';
 import { CourseCard } from '@/components/course-card';
 import { Animated, enterItem, Tap } from '@/components/motion';
-import { Empty, PillButton, SheetScreen } from '@/components/ui';
-import { CARD_SETS, cardSet, cardVariant } from '@/data/config/cards';
+import { Empty, PillButton, ProgressBar, SheetScreen } from '@/components/ui';
+import { CARD_AWARDS, CARD_SETS, cardSet, cardVariant } from '@/data/config/cards';
+import { awardProgress, type CardAwardDef } from '@/domain/awards';
 import { cardSetsFor, variantTitle, type CardPackRecord, type CourseCard as Card, type Rarity } from '@/domain/cards';
 import { formatDate, todayISO } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
@@ -74,7 +77,34 @@ export default function Cards() {
           })}
         </>
       )}
+
+      <View style={{ gap: space.sm }}>
+        <Text style={styles.setTitle}>Set awards</Text>
+        {CARD_AWARDS.map((a) => <AwardRow key={a.id} award={a} />)}
+      </View>
     </SheetScreen>
+  );
+}
+
+/** How far along a set award is; its page shows the cards that count. */
+function AwardRow({ award }: { award: CardAwardDef }) {
+  const data = useAppData();
+  const earned = data.awards.find((a) => a.awardId === award.id);
+  const done = earned ? award.courses : awardProgress(award, data.cards).length;
+  const status = !earned ? `${done} of ${award.courses} courses` : earned.openedAt ? `Completed ${formatDate(earned.earnedAt.slice(0, 10))}` : 'Your award is waiting';
+  return (
+    <Tap onPress={() => router.push(`/set/${award.id}`)} scaleTo={0.98} accessibilityRole="button" accessibilityLabel={`${award.name} set award, ${status}`} style={[styles.award, earned && !earned.openedAt && styles.awardReady]}>
+      <View style={styles.awardArt}>
+        {earned?.openedAt
+          ? <AwardCard award={award} width={56} interactive={false} />
+          : <View style={{ opacity: earned ? 1 : 0.55 }}><AwardPack award={award} width={48} /></View>}
+      </View>
+      <View style={{ flex: 1, gap: 4 }}>
+        <Text style={styles.awardName}>{award.name}</Text>
+        <Text style={earned && !earned.openedAt ? styles.open2 : styles.totalLabel}>{status}</Text>
+        <ProgressBar value={done} max={award.courses} variant="segments" />
+      </View>
+    </Tap>
   );
 }
 
@@ -190,4 +220,9 @@ const styles = themed(() => StyleSheet.create({
   course: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.ink, textAlign: 'center' },
   state: { ...type.caption, fontSize: 11, color: colors.inkMuted, textAlign: 'center' },
   open: { fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.goldText, textAlign: 'center' },
+  open2: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.goldText },
+  award: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, borderRadius: radius.lg, backgroundColor: colors.creamLight, ...shadow.card },
+  awardReady: { borderWidth: 2, borderColor: colors.gold },
+  awardArt: { width: 56, height: 72, alignItems: 'center', justifyContent: 'center' },
+  awardName: { fontFamily: fonts.displayBold, fontSize: 17, color: colors.fairway },
 }));

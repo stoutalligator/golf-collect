@@ -129,32 +129,33 @@ function lightAt(px: number, py: number, pull: number) {
 }
 
 /** Retroreflective sheeting: the glow brightens the seams and the white far more than the black. */
-function Light({ px, py, pull }: SignLight) {
-  const read = () => {
-    'worklet';
-    return lightAt(px?.value ?? 0.5, py?.value ?? 0.5, pull?.value ?? 0);
-  };
+function Light({ px, py, pull, glints, at = PLATE as ViewStyle }: SignLight & {
+  /** The two layers that glint in turn, and where they lie; the sign's plate unless given. */
+  glints?: [ReactNode, ReactNode];
+  at?: ViewStyle;
+}) {
+  // Each style reads the tilt and pull itself: the animation library doesn't look inside a helper for shared values, so
+  // one that read them would leave the light standing still.
   const size = useSharedValue({ w: 0, h: 0 });
   const dodge = useAnimatedStyle(() => {
-    const l = read();
+    const l = lightAt(px?.value ?? 0.5, py?.value ?? 0.5, pull?.value ?? 0);
     return { opacity: 0.12 + l.on * 0.88, transform: [{ translateX: l.x * 0.34 * 1.5 * size.value.w }, { translateY: l.y * 0.26 * 2.1 * size.value.h }] };
   });
   const shade = useAnimatedStyle(() => {
-    const l = read();
+    const l = lightAt(px?.value ?? 0.5, py?.value ?? 0.5, pull?.value ?? 0);
     return { opacity: l.on * 0.5, transform: [{ translateX: l.x * 0.2 * 2.6 * size.value.w }, { translateY: l.y * 0.17 * 3.2 * size.value.h }] };
   });
-  const glint = (side: 0 | 1) => {
+  const glint = (l: ReturnType<typeof lightAt>, side: 0 | 1) => {
     'worklet';
-    const l = read();
     const w = 0.5 + 0.5 * Math.sin(l.x * 9 + l.y * 5);
     return { opacity: l.on * (0.05 + 0.32 * (side ? 1 - w : w)) };
   };
-  const first = useAnimatedStyle(() => glint(0));
-  const second = useAnimatedStyle(() => glint(1));
+  const first = useAnimatedStyle(() => glint(lightAt(px?.value ?? 0.5, py?.value ?? 0.5, pull?.value ?? 0), 0));
+  const second = useAnimatedStyle(() => glint(lightAt(px?.value ?? 0.5, py?.value ?? 0.5, pull?.value ?? 0), 1));
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill} onLayout={(e) => size.set({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
-      <Animated.View style={[PLATE as ViewStyle, styles.dodge, first]}><Art name="glint-0" style={StyleSheet.absoluteFill as ImageStyle} /></Animated.View>
-      <Animated.View style={[PLATE as ViewStyle, styles.dodge, second]}><Art name="glint-1" style={StyleSheet.absoluteFill as ImageStyle} /></Animated.View>
+      <Animated.View style={[at, styles.dodge, first]}>{glints ? glints[0] : <Art name="glint-0" style={StyleSheet.absoluteFill as ImageStyle} />}</Animated.View>
+      <Animated.View style={[at, styles.dodge, second]}>{glints ? glints[1] : <Art name="glint-1" style={StyleSheet.absoluteFill as ImageStyle} />}</Animated.View>
       <Animated.View style={[styles.shade, shade]}><Radial stops={[[0.12, '#000000', 0], [0.62, '#000000', 0.67], [1, '#000000', 0.8]]} /></Animated.View>
       <Animated.View style={[styles.glow, styles.dodge, dodge]}>
         <Radial stops={[[0, '#b4b8b0', 1], [0.18, '#9a9e96', 1], [0.42, '#6a6d67', 1], [0.7, '#2c2e2b', 1], [1, '#2c2e2b', 0]]} />
@@ -273,6 +274,51 @@ export function SignBack({ course, width, height, date, setName, odds, one }: {
         <Edge />
       </Sheet>
     </View>
+  );
+}
+
+/** The Signage Series set award: its painted front, lit by the same reflective sheeting as the signs. */
+export function AwardSignFront({ art, glints, px, py, detail }: { art: ReactNode; glints: [ReactNode, ReactNode]; px: SharedValue<number>; py: SharedValue<number>; detail: boolean }) {
+  return (
+    <Sheet>
+      {art}
+      {detail ? <Light px={px} py={py} glints={glints} at={StyleSheet.absoluteFill as ViewStyle} /> : null}
+      <Edge one />
+    </Sheet>
+  );
+}
+
+/** Its back: the bare aluminium of a sign, etched with when you earned it. Lies flat, like the front. */
+export function AwardSignBack({ name, earned, courses }: { name: string; earned?: string; courses: number }) {
+  const id = useSvgId();
+  const ink = [
+    ...signText(name, 877, 398, 104, 1180),
+    ...signCaps(`Collected at ${courses} courses`, 877, 504, 34, 1150),
+    ...signCaps('Set award', 455, 300, 27, 420, 12),
+    // Either side of the lower bolt.
+    ...signText(earned ? 'Achieved' : 'Sample', 560, 602, 36, 440),
+    ...(earned ? signText(earned, 1194, 602, 36, 420) : []),
+  ];
+  return (
+    <Sheet>
+      <Backing tone="black" one />
+      <Art name="back" style={PLATE} />
+      <Svg style={pct(0, MID_Y, W, MID_H)} viewBox={`0 0 ${W} ${MID_H}`}>
+        <Defs>
+          <LinearGradient id={id} x1="0" y1="0" x2="0.6" y2="1">
+            <Stop offset="0" stopColor="#f3f5f6" />
+            <Stop offset="0.5" stopColor="#a5abaf" />
+            <Stop offset="1" stopColor="#d5d9db" />
+          </LinearGradient>
+        </Defs>
+        <G transform="translate(0 2.5)" opacity={0.6}><Letters ink={ink} color="#ffffff" /></G>
+        <Letters ink={ink} color="#24302a" />
+        <Path d="M260 556H1494" stroke="#24302a" strokeWidth={3} opacity={0.45} />
+        <Nut x={877} y={252} id={id} />
+        <Nut x={877} y={650} id={id} />
+      </Svg>
+      <Edge one />
+    </Sheet>
   );
 }
 

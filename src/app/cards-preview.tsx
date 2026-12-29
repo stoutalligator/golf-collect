@@ -7,11 +7,13 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AwardReveal } from '@/components/cards/award-reveal';
 import { CourseCard, Landscape } from '@/components/course-card';
 import { Tap } from '@/components/motion';
 import { PackReveal } from '@/components/pack-reveal';
 import { Empty, SheetScreen } from '@/components/ui';
-import { CARD_SETS } from '@/data/config/cards';
+import { CARD_AWARDS, CARD_SETS } from '@/data/config/cards';
+import type { CardAwardDef } from '@/domain/awards';
 import { rollPack, SIGN_INSERT, variantTitle, type CardVariantDef } from '@/domain/cards';
 import { haptics } from '@/lib/haptics';
 import { useAppData } from '@/state/app-data';
@@ -43,6 +45,7 @@ export default function CardsPreview() {
   const [forced, setForced] = useState<string | null>(null);
   const [opening, setOpening] = useState<{ variant: string; insert?: string; insertOne?: boolean; key: number } | null>(null);
   const [revealed, setRevealed] = useState(false);
+  const [awarding, setAwarding] = useState<CardAwardDef | null>(null);
   const start = () => {
     haptics.press();
     setRevealed(false);
@@ -83,6 +86,15 @@ export default function CardsPreview() {
           </Tap>
         </View>
 
+        <View style={styles.demo}>
+          <Text style={styles.demoTitle}>Set award packs</Text>
+          {CARD_AWARDS.map((a) => (
+            <Tap key={a.id} onPress={() => setAwarding(a)} haptic="press" scaleTo={0.97} accessibilityRole="button" style={styles.open}>
+              <Text style={styles.openText}>Open {a.name}</Text>
+            </Tap>
+          ))}
+        </View>
+
         {course ? set.variants.filter((v) => v.oneOfOne).map((v) => (
           <View key={v.id + ONE} style={styles.item}>
             {v.id === SIGN_INSERT ? (
@@ -105,6 +117,18 @@ export default function CardsPreview() {
           ))
         )}
       </SheetScreen>
+
+      {awarding ? (
+        <View style={[styles.overlay, { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.lg }]}>
+          <View />
+          <AwardReveal award={awarding} />
+          <View style={styles.footer}>
+            <Tap onPress={() => setAwarding(null)} haptic="tap" accessibilityRole="button" hitSlop={10}>
+              <Text style={styles.cancel}>Close</Text>
+            </Tap>
+          </View>
+        </View>
+      ) : null}
 
       {opening && course ? (
         <View style={[styles.overlay, { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.lg }]}>

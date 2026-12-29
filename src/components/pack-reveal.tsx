@@ -23,7 +23,7 @@ import Reanimated, {
 } from 'react-native-reanimated';
 
 import { CARD_H, CARD_W, useSvgId } from '@/components/cards/art';
-import { CardPack, packEdge, TEAR_Y } from '@/components/cards/card-pack';
+import { CardPack, packEdge, TEAR_INSET, TEAR_Y } from '@/components/cards/card-pack';
 import { DuckPull } from '@/components/cards/duck';
 import { SignPull } from '@/components/cards/sign';
 import { Animated, Tap } from '@/components/motion';
@@ -202,11 +202,13 @@ export function PackReveal({ course, setId = '2027', variantId, insertId, copies
   // The jagged torn edge along the top of the opened pack body; it only shows as the foil tears off.
   const teeth = useMemo(() => {
     const n = 22;
-    const step = packW / n;
-    const h = Math.max(5, packW * 0.03);
-    const pts = [`0,${h}`];
-    for (let i = 0; i < n; i++) pts.push(`${i * step + step / 2},${i % 2 ? h : 0}`, `${(i + 1) * step},${h}`);
-    pts.push(`${packW},${h * 2}`, `0,${h * 2}`);
+    // The wrapper is drawn in a little from its box where it tears.
+    const side = (TEAR_INSET / CARD_W) * packW;
+    const step = (packW - side * 2) / n;
+    const h = Math.max(3, packW * 0.018);
+    const pts = [`${side},${h}`];
+    for (let i = 0; i < n; i++) pts.push(`${side + i * step + step / 2},${i % 2 ? h : 0}`, `${side + (i + 1) * step},${h}`);
+    pts.push(`${packW - side},${h * 2}`, `${side},${h * 2}`);
     return { points: pts.join(' '), h: h * 2 };
   }, [packW]);
   const teethStyle = useAnimatedStyle(() => ({ opacity: strip.value }));

@@ -2,6 +2,7 @@
  * Trading card sets: which variants exist, their odds and when each set can be earned. Tune the odds here after
  * play-testing, never in code, then `npm run db:sync-cards`. The drawing is in components/cards.
  */
+import type { CardAwardDef } from '@/domain/awards';
 import { SIGN_INSERT, type CardSetDef, type CardVariantDef, type Rarity } from '@/domain/cards';
 
 const ladder = (bogey: number, par: number, birdie: number, eagle: number, albatross: number, inserts: CardVariantDef[] = []): CardVariantDef[] => [
@@ -37,6 +38,14 @@ export const CARD_SETS: CardSetDef[] = [
     variants: ladder(45, 30, 17, 7, 1),
   },
 ];
+
+/** Set awards. The server's list is the `card_awards` table: add one there (a migration) and here together. */
+export const CARD_AWARDS: CardAwardDef[] = [
+  { id: '2027-ducks', name: 'Ducks All Day', setId: '2027', variant: 'insert-ducks', courses: 5 },
+  { id: '2027-signage', name: 'Signage Series', setId: '2027', variant: SIGN_INSERT, courses: 5 },
+];
+
+export const cardAward = (id: string) => CARD_AWARDS.find((a) => a.id === id);
 
 export const cardSet = (id: string) => CARD_SETS.find((s) => s.id === id);
 

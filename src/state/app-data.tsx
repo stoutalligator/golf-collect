@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { ACHIEVEMENTS, collectiblesForCourse, TIERS } from '@/data/config/game';
 import { LocalRepository, type AppSnapshot, type CourseReport, type PremiumStatus, type EventRoundChanges, type SyncStatus, type NewEvent, type NewEventRound, type ProfileChanges, type Repository } from '@/data/repository';
 import type { EventFormat } from '@/domain/competition';
+import type { SetAward } from '@/domain/awards';
 import { withOpenedCopies, type CardCount, type CardPackRecord, type CourseCard } from '@/domain/cards';
 import { SupabaseRepository } from '@/data/supabase-repository';
 import { supabase } from '@/lib/supabase';
@@ -114,8 +115,12 @@ export interface AppData extends AppSnapshot {
   cards: CourseCard[];
   /** Your card packs, opened or still sealed. */
   packs: CardPackRecord[];
+  /** Set awards you've earned, opened or not. */
+  awards: SetAward[];
+  openAward(id: string): Promise<void>;
+  awardCount(id: string): Promise<number>;
   /** Ask the server for the packs your finished rounds have earned; returns all your cards and packs afterwards. */
-  claimCards(): Promise<{ cards: CourseCard[]; packs: CardPackRecord[] }>;
+  claimCards(): Promise<{ cards: CourseCard[]; packs: CardPackRecord[]; awards: SetAward[] }>;
   /** Opened trading cards by id that you may see: friends' showcased cards (the server filters), and your own. */
   showcaseCards(ids: string[]): Promise<CourseCard[]>;
   /** Mark a pack opened. */
@@ -711,6 +716,12 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     premiumStatus: snap.premiumStatus ?? { active: !!snap.me.premium },
     cards: withOpenedCopies(snap.cards ?? [], snap.packs ?? []),
     packs: snap.packs ?? [],
+    awards: snap.awards ?? [],
+    openAward: async (id) => {
+      await repo!.openAward(id);
+      setSnap((s) => ({ ...s, awards: (s.awards ?? []).map((a) => (a.awardId === id ? { ...a, openedAt: a.openedAt ?? new Date().toISOString() } : a)) }));
+    },
+    awardCount: async (id) => repo!.awardCount(id),
     showcaseCards: (ids) => repo!.showcaseCards(ids),
     loadPlayer,
     playerCards: (id) => histories[id]?.cards,
@@ -727,6 +738,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
           cards: (s.cards ?? []).map((x) => (x.id === pack?.cardId || x.id === pack?.insertCardId ? { ...x, openedAt: x.openedAt ?? at } : x)),
         };
       });
+      // Opening it may have finished a set: the server says.
+      void repo!.claimCards().then((all) => setSnap((s) => ({ ...s, awards: all.awards }))).catch(() => {});
     },
     claimPremium: async (plan) => { const until = await repo!.claimPremium(plan); await reload(); return until; },
     endPremium: async () => { await repo!.endPremium(); await reload(); },
