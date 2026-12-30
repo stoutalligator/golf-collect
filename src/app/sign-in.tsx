@@ -8,6 +8,7 @@ import { Mark, SceneImage } from '@/art/components';
 import { Tap } from '@/components/motion';
 import { Button, Chips } from '@/components/ui';
 import { TextBox } from '@/components/text-box';
+import { appName } from '@/lib/legal';
 import { useAuth } from '@/state/auth';
 import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 
@@ -92,7 +93,7 @@ export default function SignIn() {
       <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.xl }]} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
         <View style={styles.brand}>
           <Mark size={56} />
-          <Text style={styles.wordmark}>Greens Keeper</Text>
+          <Text style={styles.wordmark}>{appName()}</Text>
           <Text style={styles.tagline}>PLAY · TRACK · COLLECT</Text>
         </View>
 
