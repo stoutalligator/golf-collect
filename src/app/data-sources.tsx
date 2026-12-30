@@ -10,6 +10,7 @@ import { Linking, StyleSheet, Text, View } from 'react-native';
 import { Group, ListRow, SheetScreen } from '@/components/ui';
 import { shareCourseData } from '@/lib/course-export';
 import { COURSE_DATA_CREDIT } from '@/lib/credits';
+import { notAffiliated } from '@/lib/legal';
 import { useCourse } from '@/state/app-data';
 import { colors, fonts, space, themed, type } from '@/theme';
 
@@ -34,6 +35,8 @@ export default function DataSources() {
           Course names, locations, scorecards and tees come from OpenGolfAPI, built on OpenStreetMap. We check every course
           before it’s listed, and research some by hand against the course’s own scorecard; each course page says which.
         </Text>
+        <Text style={styles.body}>Hole maps, and the artwork on collectibles and cards, are drawn by us from OpenStreetMap map data.</Text>
+        <Text style={styles.body}>{notAffiliated()}</Text>
       </View>
 
       <Group>

@@ -9,7 +9,7 @@ export const appName = (): string => Constants.expoConfig?.name ?? 'This app';
 
 /** Who runs the app and how to reach them. Shown at the end of both documents. */
 export const LEGAL = {
-  updated: 'December 24, 2026',
+  updated: 'December 30, 2026',
   /** Contact for privacy questions and data requests. */
   contact: '',
   /** State whose law governs the terms. */
@@ -20,6 +20,10 @@ export interface LegalSection {
   heading: string;
   paragraphs: string[];
 }
+
+/** Course names appear throughout the app and on what you collect: say what that does and doesn't mean. */
+export const notAffiliated = (name = appName()): string =>
+  `${name} isn’t affiliated with, sponsored by or endorsed by any golf course. Course names are used to identify where you played, and they remain their owners’.`;
 
 export function privacyPolicy(name = appName()): LegalSection[] {
   return [
@@ -33,15 +37,17 @@ export function privacyPolicy(name = appName()): LegalSection[] {
       heading: 'What we collect',
       paragraphs: [
         'Account: your email address and a password (stored only as a secure hash by our sign-in provider).',
-        'Profile: your name, username, home course and, if you add one, a profile photo.',
-        'Golf: the rounds you log or that others log with you (course, tees, date, hole scores and any stats you enter, such as putts, fairways and greens), side matches, the leagues and events you join or run, your saved courses, friends and friend requests, and the comments and reactions you post.',
+        'Profile: your name, username, home course and, if you add them, a tagline and a profile photo.',
+        'Golf: the rounds you log or schedule, or that others log with you (course, tees, date and time, your time zone, hole scores and any stats you enter, such as putts, fairways and greens), side matches, the leagues and events you join or run, your saved courses, friends and friend requests, and the comments and reactions you post.',
+        'Collection: the cards, packs, collectibles and badges you earn from your rounds.',
+        'Also: whether you have Premium, and any course corrections you send us.',
         'Notifications: if you turn notifications on, a push token for your phone so we can send friend requests, invites, comments and tee-time reminders.',
       ],
     },
     {
       heading: 'What we don’t collect',
       paragraphs: [
-        'Location: if you allow it, the app uses your phone’s location only on the phone, to sort courses near you. It isn’t sent to us or stored.',
+        'Location: if you allow it, the app uses your phone’s location only on the phone, to sort courses near you and show distances on hole maps. It isn’t sent to us or stored.',
         'Photos: the app only sees the one photo you choose for your profile.',
         'We don’t collect contacts, advertising identifiers, or browsing activity, and we don’t track you across other apps or websites.',
       ],
@@ -49,7 +55,8 @@ export function privacyPolicy(name = appName()): LegalSection[] {
     {
       heading: 'Who can see it',
       paragraphs: [
-        'Your friends and the people you play with (tagged on a round, in the same group, league or event) can see your name, username, profile photo, the rounds you share with them, and your comments and reactions. Anyone signed in can find you by username to send a friend request.',
+        'Anyone signed in can see your profile (name, username, tagline, photo, home course and state, whether you have Premium, and what you’ve chosen to showcase) and can find you by username to send a friend request.',
+        'Your friends can see your rounds, comments, reactions and the cards you’ve opened. People you play with (tagged on a round, or in the same group, league or event) can see the rounds you share with them.',
         'Profile photos are stored so the app can show them in feeds and on scorecards; anyone with a photo’s web address can view it.',
         'Scrambles and rounds you’re tagged on appear for everyone on that card.',
       ],
@@ -58,13 +65,14 @@ export function privacyPolicy(name = appName()): LegalSection[] {
       heading: 'Services we use',
       paragraphs: [
         'Supabase hosts our database, sign-in and file storage (in the United States). Expo and Apple deliver push notifications and app updates. They process data only to provide those services to us.',
-        'Course information (names, locations, scorecards) is public data from OpenStreetMap via OpenGolfAPI. The app reads it from our own database; nothing about you is sent to them.',
+        'Course information (names, locations, scorecards and hole maps) is public data from OpenStreetMap, OpenGolfAPI and courses’ own scorecards and websites. The app reads it from our own database; nothing about you is sent to them.',
       ],
     },
     {
       heading: 'Keeping and deleting your data',
       paragraphs: [
-        'We keep your data while you have an account. You can delete a round at any time, and Settings → Delete rounds or account permanently removes your account, profile, photo, rounds, friendships, comments, reactions, and any leagues or events you organize (for all their members).',
+        'We keep your data while you have an account. You can delete a round at any time, which also removes what you earned from it. Settings → Delete rounds or account permanently removes your account, profile, photo, rounds, collection, friendships, comments, reactions, and any leagues or events you organize (for all their members).',
+        'You can turn location and notifications off at any time in your iPhone’s Settings.',
         'If friends logged rounds you were tagged on, their rounds keep the scores they entered for you, without a link to your account.',
       ],
     },
@@ -91,7 +99,7 @@ export function termsOfService(name = appName()): LegalSection[] {
       heading: 'Your account',
       paragraphs: [
         'Give accurate details, keep your password to yourself, and tell us if you think someone else is using your account. You’re responsible for what happens under your account.',
-        'You can delete your account at any time in Settings.',
+        'You can delete your account at any time in Settings → Delete rounds or account.',
       ],
     },
     {
@@ -110,14 +118,17 @@ export function termsOfService(name = appName()): LegalSection[] {
     {
       heading: 'Course data and handicaps',
       paragraphs: [
-        'Course information comes from OpenStreetMap via OpenGolfAPI (© OpenStreetMap contributors, Open Database License 1.0), with our own checks. It may be incomplete or out of date; the course’s own scorecard is the authority.',
+        'Course information and hole maps come from OpenStreetMap, directly and via OpenGolfAPI (© OpenStreetMap contributors, Open Database License 1.0), and from courses’ own scorecards and websites, with our own checks. It may be incomplete or out of date; the course’s own scorecard is the authority. Distances on hole maps are approximate.',
         'Handicaps, stats and side-match results in the app are estimates for fun and practice. They aren’t an official handicap index.',
+        notAffiliated(name),
       ],
     },
     {
-      heading: 'Collectibles and badges',
+      heading: 'Cards, collectibles and badges',
       paragraphs: [
-        'Collectibles, badges and the app’s artwork are for use in the app. They have no cash value and can’t be sold or transferred.',
+        'Cards, packs, collectibles and badges are earned by playing and logging rounds. They aren’t sold. What’s in a pack is decided by chance, and each card shows how rare it is.',
+        'Play and log rounds honestly. If a round is deleted or wasn’t really played, what it earned can be removed.',
+        'Cards, collectibles, badges and the app’s artwork are for use in the app. They have no cash value and can’t be sold or transferred.',
       ],
     },
     {
