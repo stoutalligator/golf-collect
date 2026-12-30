@@ -23,13 +23,14 @@ import Reanimated, {
 } from 'react-native-reanimated';
 
 import { CARD_H, CARD_W, useSvgId } from '@/components/cards/art';
+import { BlueprintPull } from '@/components/cards/blueprint';
 import { CardPack, packEdge, TEAR_INSET, TEAR_Y } from '@/components/cards/card-pack';
 import { DuckPull } from '@/components/cards/duck';
 import { SignPull } from '@/components/cards/sign';
 import { Animated, Tap } from '@/components/motion';
 import { CourseCard, Landscape, type CardCourse } from '@/components/course-card';
 import { cardSet, cardVariant, RARITY_STYLE } from '@/data/config/cards';
-import { RARITY_LABEL, SIGN_INSERT } from '@/domain/cards';
+import { BLUEPRINT_INSERT, RARITY_LABEL, SIGN_INSERT } from '@/domain/cards';
 import { haptics } from '@/lib/haptics';
 import { fonts, palettes, radius, space, themed, type } from '@/theme';
 
@@ -250,7 +251,9 @@ export function PackReveal({ course, setId = '2027', variantId, insertId, copies
               {!sign ? (
                 settled
                   ? <CourseCard course={course} variant={insertId!} setId={setId} date={date} roundId={roundId} width={cardW} copies={insertCopies} printRun={insertOne ? 1 : undefined} />
-                  : <DuckPull course={course} width={cardW} height={stageH} progress={turn} one={insertOne} />
+                  : insertId === BLUEPRINT_INSERT
+                    ? <BlueprintPull course={course} width={cardW} height={stageH} progress={turn} one={insertOne} />
+                    : <DuckPull course={course} width={cardW} height={stageH} progress={turn} one={insertOne} />
               ) : settled ? (
                 <Landscape width={flatW}>
                   {(w) => <CourseCard course={course} variant={insertId!} setId={setId} date={date} roundId={roundId} width={w} copies={insertCopies} printRun={insertOne ? 1 : undefined} />}

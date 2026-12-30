@@ -14,14 +14,15 @@ import { PackReveal } from '@/components/pack-reveal';
 import { Empty, SheetScreen } from '@/components/ui';
 import { CARD_AWARDS, CARD_SETS } from '@/data/config/cards';
 import type { CardAwardDef } from '@/domain/awards';
+import { hasHoleMap } from '@/data/hole-maps';
 import { rollPack, SIGN_INSERT, variantTitle, type CardVariantDef } from '@/domain/cards';
 import { haptics } from '@/lib/haptics';
 import { useAppData } from '@/state/app-data';
 import { colors, fonts, palettes, radius, space, themed, type } from '@/theme';
 
 /** A random pull by the set's real odds (outside the component: it isn't pure). */
-const pull = (variants: CardVariantDef[], hasStreet: boolean) => {
-  const p = rollPack(variants, Math.random(), Math.random(), hasStreet);
+const pull = (variants: CardVariantDef[], course: { street: boolean; map: boolean }) => {
+  const p = rollPack(variants, Math.random(), Math.random(), course);
   return { variant: p.base.id, insert: p.insert?.id, key: Date.now() };
 };
 
@@ -49,7 +50,7 @@ export default function CardsPreview() {
   const start = () => {
     haptics.press();
     setRevealed(false);
-    const next = pull(set.variants, !!course?.street);
+    const next = pull(set.variants, { street: !!course?.street, map: hasHoleMap(course?.id) });
     // Choosing an insert shows it as the bonus, behind a base card.
     const one = !!forced?.endsWith(ONE);
     const pick = set.variants.find((v) => v.id === forced?.replace(ONE, ''));

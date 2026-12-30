@@ -16,6 +16,9 @@ export type CardDesign = 'poster' | 'winter';
 /** The street sign insert. A course with no street on file can't give one (the duck comes instead). */
 export const SIGN_INSERT = 'insert-signage';
 
+/** The course plan insert. Only a course with a hole map can give one (the duck comes instead). */
+export const BLUEPRINT_INSERT = 'insert-blueprint';
+
 export interface CardVariantDef {
   /** The rarity's name, or `insert-<design>`. Saved with every pull, so never rename one without a migration. */
   id: string;
@@ -57,13 +60,17 @@ export function rollVariant(variants: CardVariantDef[], roll: number): CardVaria
 
 /**
  * What one pack holds: always a base card, and sometimes an insert as well. Each insert's odds are its percent of all
- * packs, so a roll past them means no bonus. The server does the same (migration 20261224000600).
+ * packs, so a roll past them means no bonus. An insert the course can't give (a sign with no street, a blueprint with no
+ * map) becomes the first one it can. The server does the same (migration 20261229000300).
  */
-export function rollPack(variants: CardVariantDef[], baseRoll: number, insertRoll: number, hasStreet = true): { base: CardVariantDef; insert?: CardVariantDef } {
+export function rollPack(variants: CardVariantDef[], baseRoll: number, insertRoll: number, course: { street?: boolean; map?: boolean } = {}): { base: CardVariantDef; insert?: CardVariantDef } {
   const base = rollVariant(variants.filter((v) => v.rarity !== 'insert'), baseRoll);
   let at = Math.min(Math.max(insertRoll, 0), 0.999999999) * 100;
-  for (const v of variants.filter((x) => x.rarity === 'insert')) {
-    if (at < v.odds) return { base, insert: v.id === SIGN_INSERT && !hasStreet ? variants.find((x) => x.rarity === 'insert' && x.id !== SIGN_INSERT) : v };
+  const { street = true, map = true } = course;
+  const inserts = variants.filter((x) => x.rarity === 'insert');
+  const possible = (id: string) => (id !== SIGN_INSERT || street) && (id !== BLUEPRINT_INSERT || map);
+  for (const v of inserts) {
+    if (at < v.odds) return { base, insert: possible(v.id) ? v : inserts.find((x) => possible(x.id)) };
     at -= v.odds;
   }
   return { base };

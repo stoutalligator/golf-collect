@@ -13,12 +13,13 @@ import {
   CARD_H, CARD_RADIUS, CARD_W, Dots, Drawing, FOIL, Frost, GlareSpot, Gradient, ink, Line, Pips, rarityLevel, Scrim,
 } from '@/components/cards/art';
 import { FINISHES, Frame27Base, Frame27Foil, Frame27Top, type Finish } from '@/components/cards/frame27';
+import { BlueprintBack, BlueprintFront } from '@/components/cards/blueprint';
 import { DuckBack, DuckFront } from '@/components/cards/duck';
 import { SignBack, SignFront } from '@/components/cards/sign';
 import { CardSignature } from '@/components/cards/signature';
 import { Animated, Tap } from '@/components/motion';
 import { cardSet, cardVariant } from '@/data/config/cards';
-import { SIGN_INSERT, variantTitle, type Rarity } from '@/domain/cards';
+import { BLUEPRINT_INSERT, SIGN_INSERT, variantTitle, type Rarity } from '@/domain/cards';
 import type { RoundSummary } from '@/domain/stats';
 import { formatDate } from '@/lib/format';
 import { shortCourseName } from '@/lib/names';
@@ -27,7 +28,7 @@ import { fonts, palettes } from '@/theme';
 
 export interface CardCourse { id: string; name: string; city: string; street?: string; state: string; region: string }
 
-type Design = 'poster' | 'winter' | 'ducks' | 'signage';
+type Design = 'poster' | 'winter' | 'ducks' | 'signage' | 'blueprint';
 interface Box { x: number; y: number; w: number; h: number; r: number }
 
 /** A box on the card grid, as percentages so one drawing works at any width. */
@@ -157,7 +158,7 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
 
   const rarity: Rarity = def.rarity;
   // Each insert is a design of its own.
-  const design: Design = rarity !== 'insert' ? set.design : def.id === SIGN_INSERT ? 'signage' : 'ducks';
+  const design: Design = rarity !== 'insert' ? set.design : def.id === SIGN_INSERT ? 'signage' : def.id === BLUEPRINT_INSERT ? 'blueprint' : 'ducks';
   const level = rarityLevel(rarity);
   const summary = roundId ? data.summaries.get(roundId) : undefined;
   const art = artBox(design, level);
@@ -170,7 +171,7 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
   const detail = width >= 130;
 
   const pill = copies > 1 ? (
-    <View style={[styles.copies, design === 'signage' ? { top: height * 0.035, left: width * 0.055 } : finish || cut ? { top: height * 0.15, left: width * 0.09 } : { top: height * 0.035, right: width * 0.055 }, { paddingHorizontal: width * 0.035, borderRadius: width }]}>
+    <View style={[styles.copies, design === 'signage' ? { top: height * 0.035, left: width * 0.055 } : design === 'blueprint' ? { top: height * 0.13, left: width * 0.07 } : finish || cut ? { top: height * 0.15, left: width * 0.09 } : { top: height * 0.035, right: width * 0.055 }, { paddingHorizontal: width * 0.035, borderRadius: width }]}>
       <Text style={[styles.copiesText, { fontSize: Math.max(9, width * 0.07), lineHeight: Math.max(13, width * 0.1) }]}>{copies}×</Text>
     </View>
   ) : null;
@@ -178,6 +179,11 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
   const front = design === 'signage' ? (
     <>
       <SignFront course={course} width={width} height={height} detail={detail} px={px} py={py} one={one} />
+      {pill}
+    </>
+  ) : design === 'blueprint' ? (
+    <>
+      <BlueprintFront course={course} width={width} height={height} detail={detail} px={px} py={py} one={one} />
       {pill}
     </>
   ) : cut ? (
@@ -267,6 +273,8 @@ export function CourseCard({ course, variant, setId = '2027', date, roundId, wid
         <Animated.View pointerEvents="none" style={[styles.face, { borderRadius: radius }, cut && styles.cut, backStyle]}>
           {design === 'signage'
             ? <SignBack course={course} width={width} height={height} date={formatDate(date)} setName={set.name} odds={def.odds} one={one} />
+            : design === 'blueprint'
+            ? <BlueprintBack course={course} width={width} height={height} date={formatDate(date)} setName={set.name} odds={def.odds} one={one} />
             : cut
             ? <DuckBack course={course} width={width} height={height} date={formatDate(date)} setName={set.name} odds={def.odds} one={one} />
             : <Drawing><Back finish={finish} course={course} date={date} title={variantTitle(def)} setName={set.name} odds={def.odds} summary={summary} /></Drawing>}

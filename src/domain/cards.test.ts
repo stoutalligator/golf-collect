@@ -75,12 +75,18 @@ describe('a pack', () => {
       const id = p.insert?.id ?? 'none';
       counts.set(id, (counts.get(id) ?? 0) + 1);
     }
-    expect(Object.fromEntries(counts)).toEqual({ 'insert-ducks': 250, 'insert-signage': 250, none: 500 });
+    expect(Object.fromEntries(counts)).toEqual({ 'insert-ducks': 170, 'insert-signage': 170, 'insert-blueprint': 160, none: 500 });
   });
 
   it("gives the duck where there's no street for a sign", () => {
     expect(rollPack(variants, 0, 0.3).insert?.id).toBe('insert-signage');
-    expect(rollPack(variants, 0, 0.3, false).insert?.id).toBe('insert-ducks');
+    expect(rollPack(variants, 0, 0.3, { street: false }).insert?.id).toBe('insert-ducks');
+  });
+
+  it("gives another insert where there's no map for a blueprint", () => {
+    expect(rollPack(variants, 0, 0.4).insert?.id).toBe('insert-blueprint');
+    expect(rollPack(variants, 0, 0.4, { map: false }).insert?.id).toBe('insert-ducks');
+    expect(rollPack(variants, 0, 0.6, { map: false }).insert).toBeUndefined();
   });
 
   it('has no bonus in a set without inserts', () => {
@@ -100,7 +106,9 @@ describe('the card migrations', () => {
     const sql = readFileSync('supabase/migrations/20261229000100_one_of_ones.sql', 'utf8');
     const [, pct, set, ids] = sql.match(/set one_of_one_pct = ([\d.]+) where set_id = '([^']+)' and id in \(([^)]+)\)/)!;
     const want = CARD_SETS.flatMap((s) => s.variants.filter((v) => v.oneOfOne).map((v) => [s.id, v.id, v.oneOfOne]));
-    expect(ids.split(',').map((id: string) => [set, id.trim().replace(/'/g, ''), Number(pct)])).toEqual(want);
+    const blueprint = readFileSync('supabase/migrations/20261229000300_blueprint_insert.sql', 'utf8');
+    const added = [...blueprint.matchAll(/\('([^']+)', '([^']+)', '[^']+', 'insert', [\d.]+, \d+, ([\d.]+)\)/g)].map((m) => [m[1], m[2], Number(m[3])]);
+    expect([...ids.split(',').map((id: string) => [set, id.trim().replace(/'/g, ''), Number(pct)]), ...added]).toEqual(want);
   });
 
   it('write the same variants and odds as the config', () => {
@@ -129,6 +137,16 @@ describe('the card migrations', () => {
     }
     for (const [, at, set, id] of sign.matchAll(/set sort_order = (\d+) where set_id = '([^']+)' and id = '([^']+)'/g)) {
       now.find((r) => r[0] === set && r[1] === id)![5] = Number(at);
+    }
+    const blueprint = readFileSync('supabase/migrations/20261229000300_blueprint_insert.sql', 'utf8');
+    for (const [, odds, set, ids] of blueprint.matchAll(/set odds = ([\d.]+) where set_id = '([^']+)' and id in \(([^)]+)\)/g)) {
+      for (const [, id] of ids.matchAll(/'([^']+)'/g)) now.find((r) => r[0] === set && r[1] === id)![4] = Number(odds);
+    }
+    for (const [, at, set, id] of blueprint.matchAll(/set sort_order = (\d+) where set_id = '([^']+)' and id = '([^']+)'/g)) {
+      now.find((r) => r[0] === set && r[1] === id)![5] = Number(at);
+    }
+    for (const m of blueprint.matchAll(/\('([^']+)', '([^']+)', '([^']+)', '([^']+)', ([\d.]+), (\d+), [\d.]+\)/g)) {
+      now.push([m[1], m[2], m[3], m[4], Number(m[5]), Number(m[6])]);
     }
     const setAt = (r: (string | number)[]) => CARD_SETS.findIndex((s) => s.id === r[0]);
     now.sort((a, b) => setAt(a) - setAt(b) || (a[5] as number) - (b[5] as number));
