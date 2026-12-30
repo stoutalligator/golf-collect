@@ -181,10 +181,10 @@ function Cracks({ px, py }: Light) {
 
 const RAINBOW = ['#ff6ad5', '#ffd76a', '#7dffb2', '#62d8ff', '#a98bff', '#ff6ad5', '#ffd76a', '#7dffb2', '#62d8ff'];
 
-/** A wash of colour that slides across with the tilt. */
+/** A wash of colour that slides across with the tilt. It is twice the card, so it may move a quarter of itself at most before its edge shows. */
 function Rainbow({ px, py }: Light) {
   const id = useSvgId();
-  const style = useAnimatedStyle(() => ({ transform: [{ translateX: `${(0.5 - px.value) * 66}%` }, { translateY: `${(0.5 - py.value) * 66}%` }] }));
+  const style = useAnimatedStyle(() => ({ transform: [{ translateX: `${(0.5 - px.value) * 48}%` }, { translateY: `${(0.5 - py.value) * 48}%` }] }));
   return (
     <Animated.View style={[styles.wide, styles.soft, style]}>
       <Svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
