@@ -15,8 +15,7 @@ Greens Keeper is building its own course database. This is the one process for h
 | Rank | Source | Used for |
 |---|---|---|
 | 1 | **The course's own website** (scorecard, or course info page) | Anything it publishes: par, stroke index, yardages, ratings, access. This is the **Course Scorecard** step of research: find the course by name, then its website. |
-| 2 | **GolfPass** scorecard page | The card, when the course doesn't publish one |
-| 3 | **OpenGolfAPI** | Starting point for every course's card, and the bulk-import list. Its OpenStreetMap copy is **not** used for maps (it's stale; see below). |
+| 2 | **OpenGolfAPI** | Starting point for every course's card, and the bulk-import list. Its OpenStreetMap copy is **not** used for maps (it's stale; see below). |
 | — | **OpenStreetMap, read directly** (ODbL) | **Hole maps only** (hole lines, greens, tees, fairways, bunkers, water). Never card data. |
 | — | **Player reports** ("Something off? Report it") | A reason to look again, not a source. We check the report against rank 1 or 2 before changing anything. |
 
@@ -42,12 +41,13 @@ A bulk course is fine as it is until one of these happens:
 Every time, the same steps:
 
 1. **Check the course's website.** If it publishes a card (page, PDF or image), use it. That's enough: mark it `official`.
-2. **No card there? Use GolfPass.** Mark it `cross-checked`.
-3. **Neither has it?** Keep OpenGolfAPI's value and say so in the notes.
-4. **Record only what you checked.** Override just the values that differ (e.g. only the stroke index). Values you didn't check stay as they were.
-5. **Write it down:** the source URL, the date checked (`checked` on the entry), and a short note saying what differed and what we used.
+2. **No card there?** Look on the town's or operator's site. If there's none, keep OpenGolfAPI's value, leave it `single-source` and say so in the notes.
+3. **Record only what you checked.** Override just the values that differ (e.g. only the stroke index). Values you didn't check stay as they were.
+4. **Write it down:** the source URL, the date checked (`checked` on the entry), and a short note saying what differed and what we used.
 
-We don't need the club, GolfPass and OpenGolfAPI to all agree. One better source is the standard.
+We don't need the club and OpenGolfAPI to agree. The course's own card is enough.
+
+**Don't use GolfPass** (decided 2026-12-30): its terms allow personal, non-commercial use only and ban collecting its content. The same goes for other scorecard sites and golf apps (18Birdies, GolfLink, BlueGolf, TheGrint and the like) unless we've read their terms and they allow it.
 
 ## Making the change
 
@@ -82,7 +82,7 @@ The same picker runs in `scripts/art/art.mjs` (it builds the art prompts). Keep 
 | Status | Means |
 |---|---|
 | `official` | The card (or the part we corrected) comes from the course's own website or scorecard |
-| `cross-checked` | Checked against GolfPass (no official card available) |
+| `cross-checked` | Checked against a second source whose terms allow our use (rare; never GolfPass) |
 | `single-source` | OpenGolfAPI only; passed the automated checks |
 
 ## Hole maps
@@ -93,7 +93,7 @@ Hole maps come only from OpenStreetMap, read directly from Overpass (`scripts/co
 
 Some courses number their nines the other way round in OpenStreetMap: its hole 1 is the card's hole 10, and so on. The build recognises this when every hole line fits the card's hole nine numbers away and not as numbered, and it says so under the course's status. We don't guess which side is right:
 
-1. **Confirm against the course's card.** The course's own site (and GolfPass) must agree with our card's hole order. If they do, the card is right and the map is wrong.
+1. **Confirm against the course's card.** The course's own scorecard must agree with our card's hole order. If they do, the card is right and the map is wrong.
 2. **Record the adjustment in `scripts/courses/map-adjustments.json`**, with what we saw, where we checked it and the date. The build renumbers those courses' hole lines before the scorecard check.
 3. **Publish** with `--upload`, which writes the adjusted map to the database. Nobody edits the map rows by hand.
 4. Fixing the refs in OpenStreetMap is still the better long-term fix. Once it's done, remove the entry from `map-adjustments.json` and rebuild.
@@ -104,9 +104,9 @@ If the course's card is the one that's wrong, we fix the card (rank 1 or 2) and 
 
 We are building our own course database, not relying on one provider. Checked against the free options we could find (OpenGolfAPI, Teeradar, Golf Intelligence / Stracka, Zylalabs, SportsFirst, Data Golf), none gives hole-by-hole yardages and tees under clear free terms:
 
-- **Starting point:** OpenGolfAPI for the card and the course list (rank 3). It is community-maintained, partly built from OpenStreetMap, and its update history isn't published, so we treat its card as a starting point to check, not as fact.
+- **Starting point:** OpenGolfAPI for the card and the course list (rank 2). It is community-maintained, partly built from OpenStreetMap, and its update history isn't published, so we treat its card as a starting point to check, not as fact.
 - **Maps:** OpenStreetMap, read directly from the local extract (never card data).
-- **Validation and improvement:** the course's own website first, then GolfPass, checked one course at a time when there's a reason. Public golf sites are used to check facts, not copied in bulk.
+- **Validation and improvement:** the course's own website, checked one course at a time when there's a reason. Third-party scorecard sites are not used (2026-12-30).
 - **Gaps:** where a course has no usable map, we report why (see the coverage page) and fix OpenStreetMap or the card at the source.
 
 Any change to this approach goes in this section with its date.

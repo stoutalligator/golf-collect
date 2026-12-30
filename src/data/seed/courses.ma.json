@@ -623,7 +623,7 @@
           }
         ],
         "notes": [
-          "OpenGolfAPI had only tee totals (Blue 6,608, White 6,412, Red 5,565) that match no published hole breakdown; the card (par, stroke index, hole yardages for Blue/White/Gold/Red, ratings) comes from the club's scorecard. GolfPass's hole grid agrees except Blue #17 (370 there; the card's 343 matches its printed In of 3,049). Gold rating listed without gender, recorded as men's; Red as women's. Ladies' par matches the men's. Access type from the OpenGolfAPI listing; not yet confirmed."
+          "OpenGolfAPI had only tee totals (Blue 6,608, White 6,412, Red 5,565) that match no published hole breakdown; the card (par, stroke index, hole yardages for Blue/White/Gold/Red, ratings) comes from the club's scorecard. Blue #17's 343 matches the card's printed In of 3,049. Gold rating listed without gender, recorded as men's; Red as women's. Ladies' par matches the men's. Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
     },
@@ -881,18 +881,13 @@
             "checked": "2026-11-29"
           },
           {
-            "name": "GolfPass scorecard",
-            "url": "https://www.golfpass.com/travel-advisor/courses/7076-chicopee-country-club/scorecard-and-layout",
-            "checked": "2026-11-29"
-          },
-          {
             "name": "Chicopee Country Club official site",
             "url": "https://www.chicopeecountryclub.com/",
             "checked": "2026-11-29"
           }
         ],
         "notes": [
-          "OpenGolfAPI had hole yardages for Red only and tee totals (Blue 6,742, White 6,109) that match no card; the card (stroke index, Blue/White/Yellow/Red hole yardages, ratings) comes from the club's scorecard. Blue #13 is printed 340 but the card's In total (3,151) and GolfPass both give 348, so 348 is used. Red's front nine is printed 2,659 / 5,159 but its holes sum to 2,661 / 5,161; the hole yardages are used. Ratings are printed without gender: Blue, White and Yellow recorded as men's, Red (69.8 at 5,161 yards) as women's.",
+          "OpenGolfAPI had hole yardages for Red only and tee totals (Blue 6,742, White 6,109) that match no card; the card (stroke index, Blue/White/Yellow/Red hole yardages, ratings) comes from the club's scorecard. Blue #13 is printed 340 but the card's In total (3,151) gives 348, so 348 is used. Red's front nine is printed 2,659 / 5,159 but its holes sum to 2,661 / 5,161; the hole yardages are used. Ratings are printed without gender: Blue, White and Yellow recorded as men's, Red (69.8 at 5,161 yards) as women's.",
           "Site describes a municipally owned 18-hole course."
         ]
       }
@@ -1385,15 +1380,10 @@
             "name": "Heritage Country Club official scorecard (heritagecountryclub.com, scorecard image)",
             "url": "https://heritagecountryclub.com/wp-content/uploads/2026/03/516146333_25134574796133249_8073964504679516172_n.jpg",
             "checked": "2026-11-29"
-          },
-          {
-            "name": "GolfPass scorecard",
-            "url": "https://www.golfpass.com/travel-advisor/courses/7073-heritage-country-club/scorecard-and-layout",
-            "checked": "2026-11-29"
           }
         ],
         "notes": [
-          "OpenGolfAPI had Gold and Blue hole yardages but only totals for Black and Ladies, and listed the Ladies rating as men's; the card (Black, Gold and Blue hole yardages, all ratings) comes from the club's scorecard. GolfPass's grid differs on several Black holes (it totals 6,903 vs the card's 6,796) and Blue #7. The card gives no rating for Black. Ladies' par is 72 (hole 9 is a par 5 from the Ladies' tees); hole pars here are the men's. The Ladies back nine is printed 2,765 (total 5,415) but its holes as read sum to 2,745, so only the Ladies total is kept."
+          "OpenGolfAPI had Gold and Blue hole yardages but only totals for Black and Ladies, and listed the Ladies rating as men's; the card (Black, Gold and Blue hole yardages, all ratings) comes from the club's scorecard. The card gives no rating for Black. Ladies' par is 72 (hole 9 is a par 5 from the Ladies' tees); hole pars here are the men's. The Ladies back nine is printed 2,765 (total 5,415) but its holes as read sum to 2,745, so only the Ladies total is kept."
         ]
       }
     },
@@ -1789,15 +1779,10 @@
             "name": "The Ranch Golf Club official 2026 scorecard (theranchgolfclub.com, scorecard images)",
             "url": "https://www.theranchgolfclub.com/golf-course/course-information",
             "checked": "2026-11-29"
-          },
-          {
-            "name": "GolfPass scorecard",
-            "url": "https://www.golfpass.com/courses/20381-the-ranch-golf-club/scorecard-and-layout",
-            "checked": "2026-11-29"
           }
         ],
         "notes": [
-          "OpenGolfAPI listed four tees (Black 7,174, Blue 6,588, White 6,103, Gold 4,983) whose hole rows were mislabelled (its \"gold\" row is the Championship tee, \"black\" is Maple). The 2026 card names eight tees (Championship to Maple) with men's ratings for all and women's for Oak, Broadleaf and Maple; the whole card comes from it, and GolfPass's grid matches it. Rounds logged on the old White tee were moved to Hardwood (6,107 yds, the closest match). Women's stroke index not stored. Access type from the OpenGolfAPI listing; not yet confirmed."
+          "OpenGolfAPI listed four tees (Black 7,174, Blue 6,588, White 6,103, Gold 4,983) whose hole rows were mislabelled (its \"gold\" row is the Championship tee, \"black\" is Maple). The 2026 card names eight tees (Championship to Maple) with men's ratings for all and women's for Oak, Broadleaf and Maple; the whole card comes from it. Rounds logged on the old White tee were moved to Hardwood (6,107 yds, the closest match). Women's stroke index not stored. Access type from the OpenGolfAPI listing; not yet confirmed."
         ]
       }
     }

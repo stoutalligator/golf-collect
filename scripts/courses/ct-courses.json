@@ -7,11 +7,8 @@
       "name": "Keney Park Golf Course",
       "county": "Hartford",
       "ogapi": "Keney Park Golf Club",
-      "crossCheck": {
-        "name": "GolfPass scorecard",
-        "url": "https://www.golfpass.com/travel-advisor/courses/341-keney-park-golf-club/scorecard-and-layout",
-        "matched": "par, stroke index, Gold & Blue hole yardages, all tee ratings"
-      }
+      "override": "keney-park",
+      "checked": "2026-12-30"
     },
     {
       "id": "wintonbury-hills",
@@ -72,11 +69,6 @@
       "name": "Shennecossett Golf Course",
       "county": "New London",
       "ogapi": "Shennecossett Golf Club",
-      "crossCheck": {
-        "name": "GolfPass scorecard",
-        "url": "https://www.golfpass.com/courses/4366-shennecossett-golf-club/scorecard-and-layout",
-        "matched": "par, stroke index, Blue & White hole yardages, tee ratings"
-      },
       "biome": "coastal",
       "biomeSource": {
         "name": "Wikipedia: Shennecossett Golf Course",
@@ -131,7 +123,8 @@
         "name": "City of Norwich: Golf Course Authority",
         "url": "https://norwichct.gov/141/Golf-Course-Authority",
         "note": "Owned by the City of Norwich and run by the city's Norwich Golf Course Authority"
-      }
+      },
+      "checked": "2026-12-30"
     },
     {
       "id": "cedar-knob-golf-course",
@@ -144,7 +137,8 @@
         "name": "Cedar Knob official site (rates)",
         "url": "http://www.cedarknobgolfcourse.com/rates",
         "note": "Daily green fees for 9 and 18 holes, plus optional memberships; ownership not stated"
-      }
+      },
+      "checked": "2026-12-30"
     },
     {
       "id": "chippanee-golf-club",
@@ -157,11 +151,6 @@
         "name": "Chippanee Country Club official site",
         "url": "https://chippanee.com/",
         "note": "Describes itself as a privately owned club with membership"
-      },
-      "crossCheck": {
-        "name": "GolfPass scorecard",
-        "url": "https://www.golfpass.com/courses/4322-chippanee-golf-club/scorecard-and-layout",
-        "matched": "par, men's stroke index, Blue and White hole yardages, Blue/White/Red ratings and slopes"
       }
     },
     {
@@ -182,11 +171,6 @@
       "name": "Grassmere Country Club",
       "county": "Hartford",
       "ogapi": "Grassmere Country Club",
-      "crossCheck": {
-        "name": "GolfPass scorecard",
-        "url": "https://www.golfpass.com/travel-advisor/courses/4343-grassmere-country-club/scorecard-and-layout",
-        "matched": "par, stroke index, White and Red hole yardages"
-      },
       "override": "grassmere"
     },
     {
@@ -195,12 +179,7 @@
       "county": "Hartford",
       "ogapi": "Gillette Ridge",
       "checked": "2026-12-01",
-      "override": "gillette-ridge",
-      "crossCheck": {
-        "name": "GolfPass scorecard",
-        "url": "https://www.golfpass.com/courses/22681-gillette-ridge/scorecard-and-layout",
-        "matched": "par, stroke index (same as the official layout page), Black, Blue, White & Green hole yardages"
-      }
+      "override": "gillette-ridge"
     }
   ],
   "overrides": {
@@ -210,7 +189,7 @@
         "url": "http://www.airwaysgolf.com/golf.html"
       },
       "status": "official",
-      "note": "OpenGolfAPI par and stroke index match the official card; its Blue hole yardages did not, so all hole yardages and ratings come from the official card. GolfPass shows an older par-69 layout and was disregarded.",
+      "note": "OpenGolfAPI par and stroke index match the official card; its Blue hole yardages did not, so all hole yardages and ratings come from the official card.",
       "par": [
         4,
         4,
@@ -346,11 +325,11 @@
     },
     "norwich-golf-club": {
       "source": {
-        "name": "GolfPass scorecard (hole pars and yardages)",
-        "url": "https://www.golfpass.com/courses/4403-norwich-golf-club/scorecard-and-layout"
+        "name": "Norwich Golf Course official scorecard (PDF)",
+        "url": "https://www.norwichgolf.com/wp-content/uploads/sites/5594/2025/03/New-Scorecard-2025.pdf"
       },
-      "status": "cross-checked",
-      "note": "OpenGolfAPI's hole pars are garbled (mostly 5s), so hole pars and hole yardages come from the GolfPass card; its pars total 71 and its men's stroke index matches OpenGolfAPI hole for hole, and all four tee totals match. Ratings conflict (GolfPass Blue 69.4/125, White 67.3/122) and there's no readable official card (norwichgolf.com has an expired certificate), so OpenGolfAPI's ratings are kept. The 5,275-yard tee is 'Hybrid White' in OpenGolfAPI and 'Yellow'/'Gold' on GolfPass; the 5,040-yard tee is 'Red' (OpenGolfAPI, GolfPass card) or 'Green' (GolfPass tee table). Needs the club's current card.",
+      "status": "official",
+      "note": "OpenGolfAPI's hole pars are garbled (mostly 5s), so par, stroke index, hole yardages, ratings and tee names come from the course's own scorecard. Stroke index is the Blue/White row (Gold/Green has its own). Gold was listed as 'Hybrid White' and Green as 'Red' in OpenGolfAPI.",
       "par": [
         4,
         4,
@@ -397,8 +376,8 @@
           "name": "Blue",
           "ratings": {
             "men": {
-              "rating": 70,
-              "slope": 131
+              "rating": 69.4,
+              "slope": 125
             }
           },
           "yardages": [
@@ -427,8 +406,12 @@
           "name": "White",
           "ratings": {
             "men": {
-              "rating": 68,
-              "slope": 125
+              "rating": 67.3,
+              "slope": 122
+            },
+            "women": {
+              "rating": 73.1,
+              "slope": 126
             }
           },
           "yardages": [
@@ -454,11 +437,15 @@
         },
         {
           "id": "hybrid-white",
-          "name": "Hybrid White",
+          "name": "Gold",
           "ratings": {
             "men": {
-              "rating": 65.5,
-              "slope": 122
+              "rating": 65.3,
+              "slope": 115
+            },
+            "women": {
+              "rating": 70.3,
+              "slope": 120
             }
           },
           "yardages": [
@@ -484,11 +471,15 @@
         },
         {
           "id": "red",
-          "name": "Red",
+          "name": "Green",
           "ratings": {
+            "men": {
+              "rating": 64.2,
+              "slope": 113
+            },
             "women": {
-              "rating": 70.3,
-              "slope": 122
+              "rating": 69.0,
+              "slope": 117
             }
           },
           "yardages": [
@@ -516,11 +507,11 @@
     },
     "cedar-knob-golf-course": {
       "source": {
-        "name": "GolfPass scorecard (hole pars and yardages)",
-        "url": "https://www.golfpass.com/courses/4426-cedar-knob-golf-course/scorecard-and-layout"
+        "name": "Cedar Knob official scorecard (image)",
+        "url": "https://img1.wsimg.com/isteam/ip/a143722c-d244-4164-a221-58a395fbb1b4/somers_golf_scorecard.png"
       },
-      "status": "cross-checked",
-      "note": "OpenGolfAPI's hole pars are garbled (mostly 5s), so hole pars and hole yardages come from the GolfPass card; its pars total 72 and its men's stroke index matches OpenGolfAPI hole for hole. The course's own site (course details) confirms the Blue 6,734 (72.4/129), White 6,298 (70.3/125) and Red 5,784 (73.4/127) totals and ratings, which also match OpenGolfAPI; its hole-by-hole card is an image we didn't transcribe. Red is rated for women (women's par 74). Gold (5,920) has no published rating.",
+      "status": "official",
+      "note": "OpenGolfAPI's hole pars are garbled (mostly 5s), so par, stroke index and Blue, White and Red hole yardages come from the course's own scorecard. Red is rated for women (women's par 74). The card shows no Gold tee, so it was removed.",
       "par": [
         4,
         3,
@@ -623,31 +614,6 @@
           ]
         },
         {
-          "id": "gold",
-          "name": "Gold",
-          "ratings": {},
-          "yardages": [
-            375,
-            145,
-            450,
-            375,
-            175,
-            300,
-            450,
-            315,
-            315,
-            460,
-            360,
-            400,
-            340,
-            150,
-            340,
-            170,
-            450,
-            350
-          ]
-        },
-        {
           "id": "red",
           "name": "Red",
           "ratings": {
@@ -677,6 +643,12 @@
             340
           ]
         }
+      ],
+      "extraSources": [
+        {
+          "name": "Cedar Knob official site (course details)",
+          "url": "http://www.cedarknobgolfcourse.com/course-details"
+        }
       ]
     },
     "chippanee-golf-club": {
@@ -685,7 +657,7 @@
         "url": "https://chippanee.com/FACILITIES/Golf.aspx"
       },
       "status": "official",
-      "note": "OpenGolfAPI lists 20 holes; its first 18 match the official card's par and stroke index, the extra two are disregarded. The official Red hole 18 is 345 yards (OpenGolfAPI and GolfPass show 305, which is why their Red total is 5,588 vs. the card's 5,628). The card's White hole 18 reads '56', a typo for 356 (its White totals only add up with 356, which OpenGolfAPI and GolfPass also show). Ratings from the official card, matching GolfPass (OpenGolfAPI has older slopes: Blue 125, White 124, Red 71.3/118). Red is rated for women (women's par 73).",
+      "note": "OpenGolfAPI lists 20 holes; its first 18 match the official card's par and stroke index, the extra two are disregarded. The official Red hole 18 is 345 yards (OpenGolfAPI shows 305, which is why their Red total is 5,588 vs. the card's 5,628). The card's White hole 18 reads '56', a typo for 356 (its White totals only add up with 356, which OpenGolfAPI also shows). Ratings from the official card (OpenGolfAPI has older slopes: Blue 125, White 124, Red 71.3/118). Red is rated for women (women's par 73).",
       "par": [
         4,
         4,
@@ -825,7 +797,7 @@
         "url": "https://www.twinhillscountryclub.com/scorecard/"
       },
       "status": "official",
-      "note": "OpenGolfAPI's card for this course is the scorecard of a different Twin Hills (the private club in Longmeadow, MA: par 71, Gold/Blue/White/Red), so the whole card comes from Coventry's own scorecard: par 70, Blue/White/Gold/Red. Confirmed by the OpenStreetMap hole lines, which match these yardages hole by hole. GolfPass lists a different men's stroke index order; the official card's is used. Gold's rating is printed in the ladies' section without a gender; 64.6/111 at 5,176 yards is recorded as men's, Red's as women's. Year from the card (\"Established 1971\").",
+      "note": "OpenGolfAPI's card for this course is the scorecard of a different Twin Hills (the private club in Longmeadow, MA: par 71, Gold/Blue/White/Red), so the whole card comes from Coventry's own scorecard: par 70, Blue/White/Gold/Red. Confirmed by the OpenStreetMap hole lines, which match these yardages hole by hole. Gold's rating is printed in the ladies' section without a gender; 64.6/111 at 5,176 yards is recorded as men's, Red's as women's. Year from the card (\"Established 1971\").",
       "yearOpened": 1971,
       "par": [
         4,
@@ -996,7 +968,7 @@
         "url": "https://api.opengolfapi.org/api/v1/courses/2d28bc8c-7299-4885-a333-e176e24f642a"
       },
       "status": "single-source",
-      "note": "9-hole course. OpenGolfAPI's tee totals (White 3,070, Red 2,673) don't match its own hole yardages (2,870, 2,333), which GolfPass's card matches exactly, so the hole yardages are used and the totals follow them. No ratings recorded: OpenGolfAPI gives slopes without course ratings, and GolfPass's ratings (White 34.1/118, Red 32.4/102) don't say whether they're 9- or 18-hole and conflict with OpenGolfAPI's slopes. GolfPass also lists Blue (3,031), Gold (2,727) and Silver (1,791) tees, not added from a single source. Club website has no scorecard.",
+      "note": "9-hole course. OpenGolfAPI's tee totals (White 3,070, Red 2,673) don't match its own hole yardages (2,870, 2,333), so the hole yardages are used and the totals follow them. No ratings recorded: OpenGolfAPI gives slopes without course ratings. Club website has no scorecard.",
       "par": [
         4,
         4,
@@ -1058,7 +1030,7 @@
         "url": "https://www.gilletteridgegolf.com/layout/"
       },
       "status": "official",
-      "note": "OpenGolfAPI stroke index (16 4 8 6 12 18 2 14 10 / 7 5 9 17 15 13 11 3 1) disagreed with the club, which lists 18 4 6 12 10 8 2 16 14 / 11 7 9 17 15 13 5 3 1; GolfPass agrees with the club, so the club's index is used. Par and hole order match all sources. Tees and yardages are from OpenGolfAPI and match GolfPass hole by hole; the official site's scorecard is an image and has no yardage text. OpenStreetMap hole lines number the nines the other way round (checked 2026-12-01).",
+      "note": "OpenGolfAPI stroke index (16 4 8 6 12 18 2 14 10 / 7 5 9 17 15 13 11 3 1) disagreed with the club, which lists 18 4 6 12 10 8 2 16 14 / 11 7 9 17 15 13 5 3 1, so the club's index is used. Par and hole order match all sources. Tees and yardages are from OpenGolfAPI; the official site's scorecard is an image and has no yardage text. OpenStreetMap hole lines number the nines the other way round (checked 2026-12-01).",
       "handicap": [
         18,
         4,
@@ -1079,6 +1051,14 @@
         3,
         1
       ]
+    },
+    "keney-park": {
+      "source": {
+        "name": "Keney Park official scorecard (2025, PDF)",
+        "url": "https://www.keneyparkgolfcourse.com/images/documents/Keney_Park_Scorecard_2025.pdf"
+      },
+      "status": "official",
+      "note": "The course's 2025 scorecard matches OpenGolfAPI's par, stroke index, Gold, Blue, White and Green hole yardages and all ratings and slopes."
     }
   }
 }

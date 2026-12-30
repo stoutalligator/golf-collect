@@ -12,7 +12,8 @@ Greens Keeper only ships **researched** course facts. Every number traces to a s
 - **Facts only.** Name, town, county, state, access type, holes, par and stroke index per hole, tees (name, total yards, hole yardages, men's/women's rating and slope), coordinates, website, architect, year opened. That's it.
 - **Never copy** course descriptions, marketing text, logos, photos or hole diagrams. Descriptions are generated from verified facts by the build script.
 - **Never guess.** If a value can't be confirmed, omit it (`yardages: null`, no rating, no biome) and say why in `verification.notes`. A blank is better than a plausible wrong number.
-- **Don't use golf-station** data or code, and don't scrape sites whose terms forbid it. Reading a public scorecard page to cross-check is fine; bulk-copying a provider's database is not.
+- **Don't use golf-station** data or code, and don't scrape sites whose terms forbid it.
+- **Don't use GolfPass** or other third-party scorecard sites or golf apps (18Birdies, GolfLink, BlueGolf, TheGrint and the like), not even to check a value. GolfPass's terms allow personal, non-commercial use only and ban collecting its content.
 - **Licensing:** OpenGolfAPI data is © OpenStreetMap contributors, ODbL 1.0. Keep the attribution and source entries intact; ODbL share-alike applies if we publish a derived database (open question in `docs/product-vision.md`).
 - **Don't hand-edit** `src/data/seed/courses.ct.json`. Change the research config and rebuild.
 
@@ -20,8 +21,8 @@ Greens Keeper only ships **researched** course facts. Every number traces to a s
 
 **[docs/course-data.md](../../../docs/course-data.md) sets the rules; follow it.** In short:
 
-- **Trust order for the card:** the course's own website/scorecard (the **Course Scorecard** step: find the course by name, then its site) → GolfPass → OpenGolfAPI. Hole maps come from OpenStreetMap read directly, never from the card, and never the other way round.
-- **One better source is the standard.** Check the course's website. If it has a card, use it (`official`); if not, GolfPass (`cross-checked`). Don't require every source to agree.
+- **Trust order for the card:** the course's own website/scorecard (the **Course Scorecard** step: find the course by name, then its site; the town's or operator's site counts) → OpenGolfAPI. Hole maps come from OpenStreetMap read directly, never from the card, and never the other way round.
+- **The course's card is enough.** If it publishes one, use it (`official`). If not, keep OpenGolfAPI's values (`single-source`) and say so.
 - **Improve as we go.** Look at a course when a player reports it, something looks wrong, or we're featuring it. No sweeps re-validating data nobody questioned.
 - **Override only what you checked**, and record the source, date and what differed.
 
@@ -60,15 +61,12 @@ Greens Keeper only ships **researched** course facts. Every number traces to a s
 
 4. **Build and read the checks:** `node scripts/courses/build-ct-seed.mjs` (add `--refresh` to re-fetch). The script fails on: not 18 holes, stroke index not exactly 1-18, par outside 3-6. When a tee has a yardage for every hole it uses them and derives the total (a different listed total is noted). Read every note it prints for the course.
 
-5. **Course Scorecard:** find the course's website and check what it publishes: a scorecard, or course info with the card. If it has no card, use a **GolfPass** scorecard page. One of them is enough (see the trust order in [course-data.md](../../../docs/course-data.md)). Compare what it shows:
+5. **Course Scorecard:** find the course's website and check what it publishes: a scorecard (page, PDF or image; read the file itself), or course info with the card. If it has no card, keep OpenGolfAPI's values and note it (see the trust order in [course-data.md](../../../docs/course-data.md)). Compare what it shows:
    - par for every hole and stroke index for every hole,
    - hole yardages for at least two tees,
    - rating and slope for each tee and gender.
 
-   If they match, add a `crossCheck` block naming exactly what matched:
-   ```json
-   "crossCheck": { "name": "GolfPass scorecard", "url": "https://…/scorecard-and-layout", "matched": "par, stroke index, Blue & White hole yardages, tee ratings" }
-   ```
+   If they match, the course is `official`: add an override with just the `source`, `status` and a `note` naming what matched (step 6).
 
 6. **Resolve conflicts with the official card.** If OpenGolfAPI disagrees with the course's own scorecard, the official card wins. Add an override and point the entry at it with `"override": "<key>"`:
    ```json
@@ -84,7 +82,7 @@ Greens Keeper only ships **researched** course facts. Every number traces to a s
    ```
    An override may give only the part it corrects (e.g. just `handicap`, or `par` + `handicap`); what it leaves out (tees, yardages) stays as OpenGolfAPI lists it. Give a re-verified entry its own `"checked": "YYYY-MM-DD"`. After rebuilding the curated seed, rebuild the state file (`build-seed.mjs --state XX`; unchanged courses keep their dates), then `npm run db:import-courses -- --state XX`.
 
-   If there's no official card, use GolfPass's values over OpenGolfAPI's, and write the disagreement in a note. Watch for **renovated or rerouted layouts**: an older card can disagree for good reason, so prefer the newest dated source and say which layout you used.
+   Watch for **renovated or rerouted layouts**: an older card can disagree for good reason, so prefer the newest dated card and say which layout you used.
 
 7. **Access type** (`public`, `municipal`, `semi-private`, `private`). OpenGolfAPI's `type` is often wrong. Confirm it on the official site (membership-only language means private, town or city ownership means municipal) and record it:
    ```json
@@ -103,7 +101,7 @@ Greens Keeper only ships **researched** course facts. Every number traces to a s
 ## Verification levels
 
 - **official**: matches the course's own published scorecard (override applied or verified against it).
-- **cross-checked**: checked against GolfPass (the course publishes no card).
+- **cross-checked**: checked against a second source whose terms allow our use (rare; never GolfPass).
 - **single-source**: OpenGolfAPI only, and all automated checks pass. The normal state for bulk courses until there's a reason to look (see the process).
 
 ## Report back
