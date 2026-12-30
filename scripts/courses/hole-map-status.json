@@ -1103,8 +1103,7 @@
  "angel-park-golf-club-mountain-course": {
   "name": "Angel Park Golf Club (Mountain Course)",
   "state": "nv",
-  "reason": "more than one line per hole",
-  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "map": true,
   "checked": "2026-12-30"
  },
  "angel-park-golf-club-palm-course": {
@@ -40277,8 +40276,7 @@
  "mirror-lake-golf-club-mountain-course": {
   "name": "Mirror Lake Golf Club Mountain Course",
   "state": "ga",
-  "reason": "more than one line per hole",
-  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "map": true,
   "checked": "2026-12-30"
  },
  "misquamicut-club": {
@@ -42336,15 +42334,13 @@
  "new-seabury-dunes-course-the-club-course": {
   "name": "New Seabury Dunes Course (The Club Course)",
   "state": "ma",
-  "reason": "more than one line per hole",
-  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "map": true,
   "checked": "2026-12-30"
  },
  "new-seabury-ocean-course-the-club-course": {
   "name": "New Seabury Ocean Course (The Club Course)",
   "state": "ma",
-  "reason": "more than one line per hole",
-  "detail": "holes with more than one line: 14",
+  "map": true,
   "checked": "2026-12-30"
  },
  "new-smyrna-golf-club": {
@@ -65461,8 +65457,7 @@
  "the-olympic-club-ocean-course": {
   "name": "The Olympic Club Ocean Course",
   "state": "ca",
-  "reason": "more than one line per hole",
-  "detail": "holes with more than one line: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+  "map": true,
   "checked": "2026-12-30"
  },
  "the-omni-grove-park-inn": {

@@ -121,6 +121,29 @@ export function linesByHole(features) {
   return { lines, duplicated: [...duplicated].sort((a, b) => a - b) };
 }
 
+/** A line's name is a course label when at least this many lines share it; fewer and it's likely a hole's own name. */
+const COURSE_LABEL_LINES = 5;
+const words = (s) => String(s ?? '').toLowerCase().replace(/[^a-z]+/g, ' ').split(' ').filter((w) => w && !['hole', 'course', 'golf', 'club', 'the'].includes(w));
+
+/**
+ * Where courses share one outline, their hole lines repeat numbers, but the lines are often named for their course
+ * ("Ocean 4", "Mountain Course 7"). Then: keep the lines named for this course, or, when no name is ours, drop the ones
+ * named for another. Only when numbers repeat and the names settle it completely; otherwise nothing is changed.
+ */
+export function ownCourseLines(features, courseName) {
+  if (!linesByHole(features).duplicated.length) return features;
+  const label = (f) => words(f.name).join(' ');
+  const count = new Map();
+  for (const f of features) if (f.type === 'hole_line' && label(f)) count.set(label(f), (count.get(label(f)) ?? 0) + 1);
+  const labels = [...count].filter(([, n]) => n >= COURSE_LABEL_LINES).map(([l]) => l);
+  if (!labels.length) return features;
+  const ours = new Set(words(courseName));
+  const mine = labels.filter((l) => l.split(' ').every((w) => ours.has(w)));
+  const keep = (f) => (mine.length ? mine.includes(label(f)) : !labels.includes(label(f)));
+  const kept = features.filter((f) => f.type !== 'hole_line' || keep(f));
+  return linesByHole(kept).duplicated.length ? features : kept;
+}
+
 /**
  * Which golf course outline (leisure=golf_course) is this course's? [{ type, id, name, center: { lat, lon } }] in,
  * one out (or null). The best name match wins (nearest on a tie); with no name match, a lone outline right next to

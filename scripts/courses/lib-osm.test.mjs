@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { areaId, chooseOutline, clusterPoints, holeRef, linesByHole, metres, nearestCluster, toFeatures } from './lib-osm.mjs';
+import { areaId, chooseOutline, clusterPoints, holeRef, linesByHole, metres, nearestCluster, ownCourseLines, toFeatures } from './lib-osm.mjs';
 
 const g = (...pts) => pts.map(([lat, lon]) => ({ lat, lon }));
 
@@ -128,5 +128,32 @@ describe('finding the outline of a course', () => {
   it('turns an outline into an Overpass area id', () => {
     expect(areaId({ type: 'way', id: 28430836 })).toBe(2428430836);
     expect(areaId({ type: 'relation', id: 4090477 })).toBe(3604090477);
+  });
+});
+
+describe('courses sharing an outline', () => {
+  const lines = (label, from, to) => Array.from({ length: to - from + 1 }, (_, i) => ({ type: 'hole_line', hole_number: from + i, ...(label ? { name: `${label} ${from + i}` } : {}) }));
+  const green = { type: 'green' };
+  const names = (fs) => [...new Set(fs.filter((f) => f.type === 'hole_line').map((f) => f.name?.replace(/ \d+$/, '') ?? ''))];
+
+  it('keeps the lines named for this course', () => {
+    const all = [...lines('Ocean', 1, 18), ...lines('Lakes', 1, 18), ...lines(null, 4, 4), green];
+    const kept = ownCourseLines(all, 'The Olympic Club Ocean Course');
+    expect(names(kept)).toEqual(['Ocean']);
+    expect(kept).toHaveLength(19);
+  });
+  it('drops lines named for another course when none is named for this one', () => {
+    const all = [...lines(null, 1, 18), ...lines('Mountain Course', 1, 18)];
+    expect(names(ownCourseLines(all, 'Mirror Lake Golf Club Lake Course'))).toEqual(['']);
+  });
+  it('changes nothing when names leave numbers repeated', () => {
+    const all = [...lines('Tortolita', 1, 9), ...lines('Wild Burro', 1, 9)];
+    expect(ownCourseLines(all, 'Dove Mountain Tortolita Wild Burro')).toBe(all);
+  });
+  it("ignores a hole's own name, and lines that don't repeat", () => {
+    const own = [...lines(null, 1, 18), { type: 'hole_line', hole_number: 3, name: 'Biarritz' }];
+    expect(ownCourseLines(own, 'Some Course')).toBe(own);
+    const single = lines('Mountain', 1, 18);
+    expect(ownCourseLines(single, 'Lake Course')).toBe(single);
   });
 });

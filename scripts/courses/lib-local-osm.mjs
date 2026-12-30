@@ -128,7 +128,7 @@ export function localCourseFeatures(course, opts) {
         if (distYd <= STRAY_YARDS && !outlineRings.some((rings) => r.coords.some((p) => inRings(p, rings)))) strays.push({ hole_number: n, distYd, coords: r.coords });
         continue;
       }
-      features.push({ type: 'hole_line', osmId, hole_number: n, geometry: { type: 'LineString', coordinates: r.coords } });
+      features.push({ type: 'hole_line', osmId, hole_number: n, ...(r.name ? { name: r.name } : {}), geometry: { type: 'LineString', coordinates: r.coords } });
       continue;
     }
     const type = r.type === 'lateral_water_hazard' ? 'water_hazard' : r.type;

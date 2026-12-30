@@ -16,7 +16,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { linesByHole } from './lib-osm.mjs';
+import { linesByHole, ownCourseLines } from './lib-osm.mjs';
 import { chunkState, localCourseFeatures } from './lib-local-osm.mjs';
 import { EXTRACT_NAMES, extractFor } from './extracts.mjs';
 
@@ -89,6 +89,8 @@ async function build(courseId) {
     const other = (n) => (n <= 9 ? n + 9 : n - 9);
     found.features = found.features.map((f) => (f.type === 'hole_line' ? { ...f, hole_number: other(f.hole_number) } : f));
   }
+  // Courses sharing an outline: the lines' own names can say which are ours.
+  found.features = ownCourseLines(found.features, c.name);
   const { lines: lineFeatures, duplicated } = linesByHole(found.features);
   const lines = new Map([...lineFeatures].map(([n, f]) => [n, f.geometry.coordinates]));
   // A site with several courses or nines can have two lines for the same hole number: we can't tell which is ours.
