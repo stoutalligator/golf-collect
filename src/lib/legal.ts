@@ -40,7 +40,7 @@ export function privacyPolicy(name = appName()): LegalSection[] {
         'Profile: your name, username, home course and, if you add them, a tagline and a profile photo.',
         'Golf: the rounds you log or schedule, or that others log with you (course, tees, date and time, your time zone, hole scores and any stats you enter, such as putts, fairways and greens), side matches, the leagues and events you join or run, your saved courses, friends and friend requests, and the comments and reactions you post.',
         'Collection: the cards, packs, collectibles and badges you earn from your rounds.',
-        'Also: whether you have Premium, and any course corrections you send us.',
+        'Also: whether you have Premium, any course corrections you send us, the players you block, and any reports you make about a player or comment (with a copy of what was reported).',
         'Notifications: if you turn notifications on, a push token for your phone so we can send friend requests, invites, comments and tee-time reminders.',
       ],
     },
@@ -59,6 +59,7 @@ export function privacyPolicy(name = appName()): LegalSection[] {
         'Your friends can see your rounds, comments, reactions and the cards you’ve opened. People you play with (tagged on a round, or in the same group, league or event) can see the rounds you share with them.',
         'Profile photos are stored so the app can show them in feeds and on scorecards; anyone with a photo’s web address can view it.',
         'Scrambles and rounds you’re tagged on appear for everyone on that card.',
+        'If you block someone, they can no longer find or contact you and you don’t see each other’s comments or reactions. Names still show on scorecards and leagues you already share. They aren’t told, and reports are only seen by us.',
       ],
     },
     {
@@ -71,7 +72,7 @@ export function privacyPolicy(name = appName()): LegalSection[] {
     {
       heading: 'Keeping and deleting your data',
       paragraphs: [
-        'We keep your data while you have an account. You can delete a round at any time, which also removes what you earned from it. Settings → Delete rounds or account permanently removes your account, profile, photo, rounds, collection, friendships, comments, reactions, and any leagues or events you organize (for all their members).',
+        'We keep your data while you have an account. You can delete a round at any time, which also removes what you earned from it. Settings → Delete rounds or account permanently removes your account, profile, photo, rounds, collection, friendships, comments, reactions, and any leagues or events you organize (for all their members). A report made about you or by you may be kept, without a link to your account.',
         'You can turn location and notifications off at any time in your iPhone’s Settings.',
         'If friends logged rounds you were tagged on, their rounds keep the scores they entered for you, without a link to your account.',
       ],
@@ -112,7 +113,8 @@ export function termsOfService(name = appName()): LegalSection[] {
     {
       heading: 'Fair play',
       paragraphs: [
-        'Don’t harass or impersonate anyone, post anything unlawful or abusive, try to access other people’s accounts or data, or copy, scrape or disrupt the service. We may remove content or suspend accounts that break these rules.',
+        'There’s no tolerance for abusive or objectionable content or behavior. Don’t harass or impersonate anyone, post anything unlawful, hateful, sexual or abusive (in names, photos, taglines, league names or comments), try to access other people’s accounts or data, or copy, scrape or disrupt the service.',
+        'You can report a player or a comment, and block a player. We review reports within 24 hours and may remove content or suspend accounts that break these rules. Some words are blocked automatically.',
       ],
     },
     {

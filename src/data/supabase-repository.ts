@@ -20,7 +20,7 @@ import { prefetchCourseArt, setCourseArt, type CourseArtRow } from '@/art/remote
 import { prefetchHoleMaps, setHoleMaps, type HoleMapRow } from '@/data/hole-maps';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import type { AppSnapshot, CourseReport, EventRoundChanges, NewEvent, NewEventRound, PremiumStatus, ProfileChanges, Repository, SyncNotice, SyncStatus } from './repository';
+import type { AppSnapshot, CourseReport, EventRoundChanges, NewEvent, NewEventRound, PlayerReport, PremiumStatus, ProfileChanges, Repository, SyncNotice, SyncStatus } from './repository';
 import type { SideGame } from '@/domain/sideGames';
 import type { SideMatch } from '@/domain/sideMatch';
 import type { SetAward } from '@/domain/awards';
@@ -297,6 +297,7 @@ export class SupabaseRepository implements Repository {
       friends: byId(prev.friends, next.friends),
       others: byId(prev.others, next.others),
       requests: keepValue(prev.requests, next.requests),
+      blocked: byId(prev.blocked, next.blocked),
       courseIndex: byId(prev.courseIndex, next.courseIndex),
       courses: byId(prev.courses, next.courses),
       simCourses: byId(prev.simCourses, next.simCourses),
@@ -516,9 +517,10 @@ export class SupabaseRepository implements Repository {
     if (this.snap && !force) return this.snap;
     await this.readOutbox();
     const me = this.userId;
-    const [ref, friendships, myRoundRows, otherRoundRows, wish, eventRows, memberRows, eventRoundRows, matchRows, entitlement, sideMatches, sideGames, trading] = await Promise.all([
+    const [ref, friendships, blockRows, myRoundRows, otherRoundRows, wish, eventRows, memberRows, eventRoundRows, matchRows, entitlement, sideMatches, sideGames, trading] = await Promise.all([
       this.referenceData(),
       this.must(this.db.from('friendships').select('requester_id, addressee_id, status'), 'friendships'),
+      this.must(this.db.from('blocks').select('blocked_id').order('created_at', { ascending: false }), 'blocks'),
       // All of your rounds (they're your stats and collection), and other people's most recent ones (feed, groups,
       // events). Kept apart so friends' rounds can never push your own older rounds out.
       this.must(this.db.from('rounds').select(ROUND_SELECT).eq('owner_id', me).order('played_on', { ascending: false }).limit(1000), 'rounds'),
@@ -551,7 +553,8 @@ export class SupabaseRepository implements Repository {
       return toRound(r);
     });
     const taggedIds = [...rounds.flatMap((r) => r.playerIds), ...eventMembers.map((m) => m.playerId), ...events.map((e) => e.organizerId)];
-    const ids = [...new Set([me, ...friendIds, ...incomingIds, ...outgoingIds, ...taggedIds])];
+    const blockedIds = (blockRows as { blocked_id: string }[]).map((b) => b.blocked_id);
+    const ids = [...new Set([me, ...friendIds, ...incomingIds, ...outgoingIds, ...blockedIds, ...taggedIds])];
     // Profiles and full scorecards don't depend on each other, so they load together.
     const wishlist = (wish as { course_id: string }[]).map((w) => w.course_id);
     const simIds = new Set(ref.simCourses.map((c) => c.id));
@@ -589,6 +592,7 @@ export class SupabaseRepository implements Repository {
       friends: pick(friendIds),
       others: pick([...new Set(taggedIds)].filter((id) => id !== me && !friendIds.includes(id))),
       requests: { incoming: pick(incomingIds), outgoing: pick(outgoingIds) },
+      blocked: pick(blockedIds),
       courseIndex: [...SupabaseRepository.known.values()].sort((a, b) => a.name.localeCompare(b.name)),
       courses: this.loadedCourses(),
       simCourses: ref.simCourses,
@@ -1351,10 +1355,28 @@ export class SupabaseRepository implements Repository {
       if (name.split(/\s+/).some((part) => part.startsWith(words[0]))) return 3;
       return 4;
     };
+    const blocked = new Set((this.snap?.blocked ?? []).map((p) => p.id));
     return rows
+      .filter((p) => !blocked.has(p.id))
       .sort((a, b) => score(a) - score(b) || (a.display_name ?? '').localeCompare(b.display_name ?? ''))
       .slice(0, 25)
       .map((p) => toPlayer(p, this.userId));
+  }
+
+  async blockPlayer(playerId: string) {
+    // The database ends the friendship, requests and invites between you.
+    const { error } = await this.db.from('blocks').insert({ blocker_id: this.userId, blocked_id: playerId });
+    if (error && error.code !== '23505') throw new Error('Couldn’t block them. Check your connection and try again.');
+  }
+
+  async unblockPlayer(playerId: string) {
+    const { error } = await this.db.from('blocks').delete().eq('blocker_id', this.userId).eq('blocked_id', playerId);
+    if (error) throw new Error('Couldn’t unblock them. Check your connection and try again.');
+  }
+
+  async report({ playerId, commentId, reason }: PlayerReport) {
+    const { error } = await this.db.from('player_reports').insert({ reporter_id: this.userId, reported_id: playerId, comment_id: commentId ?? null, reason });
+    if (error) throw new Error(/reports today|any more/.test(error.message) ? error.message : 'Couldn’t send that. Check your connection and try again.');
   }
 
   async sendFriendRequest(playerId: string) {

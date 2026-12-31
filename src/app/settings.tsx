@@ -87,6 +87,7 @@ export default function Settings() {
       )}
 
       <Group>
+        {auth.offline ? null : <ListRow icon="user" label="Blocked players" onPress={() => router.push('/blocked')} />}
         <ListRow icon="book" label="Course data & credits" sub="OpenStreetMap · OpenGolfAPI · license" onPress={() => router.push('/data-sources')} />
         <ListRow icon="layers" label="Trading card preview" sub="See each finish and open a test pack (temporary)" onPress={() => router.push('/cards-preview')} />
         <ListRow icon="lock" label="Privacy policy" onPress={() => router.push('/privacy')} />

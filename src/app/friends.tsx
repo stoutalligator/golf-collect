@@ -16,6 +16,7 @@ import { Icon } from '@/components/icons';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import { Avatar } from '@/components/social';
 import { NameMark } from '@/components/premium';
+import { SafetySheet, type SafetyTarget } from '@/components/safety-sheet';
 import { Button, Chips, Empty, Group, IconButton, SearchField, SectionHeader, SheetScreen } from '@/components/ui';
 import type { Player } from '@/domain/types';
 import { formatDate } from '@/lib/format';
@@ -135,6 +136,7 @@ function FriendsTab({ onFind }: { onFind: () => void }) {
 function RequestsTab({ busy, act, onFind }: { busy: string | null; act: Act; onFind: () => void }) {
   const data = useAppData();
   const { incoming, outgoing } = data.requests;
+  const [safety, setSafety] = useState<SafetyTarget | null>(null);
   if (!incoming.length && !outgoing.length) {
     return (
       <View style={styles.section}>
@@ -150,10 +152,18 @@ function RequestsTab({ busy, act, onFind }: { busy: string | null; act: Act; onF
           <SectionHeader title="Received" count={String(incoming.length)} />
           <Group inset={space.lg}>
             {incoming.map((p) => (
-              <PersonRow key={p.id} player={p}>
-                <SmallButton label="Decline" quiet busy={busy === `${p.id}-no`} onPress={() => act(`${p.id}-no`, () => data.respondToRequest(p.id, false))} />
-                <SmallButton label="Accept" busy={busy === p.id} onPress={() => act(p.id, () => data.respondToRequest(p.id, true))} />
-              </PersonRow>
+              // The answers sit on their own line, so the name has room beside the report menu.
+              <View key={p.id}>
+                <PersonRow player={p}>
+                  <Tap onPress={() => setSafety({ player: p })} haptic="tap" scaleTo={0.9} hitSlop={10} accessibilityRole="button" accessibilityLabel={`Report or block ${p.name}`}>
+                    <Icon name="more" size={20} color={colors.inkMuted} />
+                  </Tap>
+                </PersonRow>
+                <View style={styles.answers}>
+                  <SmallButton label="Decline" quiet busy={busy === `${p.id}-no`} onPress={() => act(`${p.id}-no`, () => data.respondToRequest(p.id, false))} />
+                  <SmallButton label="Accept" busy={busy === p.id} onPress={() => act(p.id, () => data.respondToRequest(p.id, true))} />
+                </View>
+              </View>
             ))}
           </Group>
         </View>
@@ -170,6 +180,7 @@ function RequestsTab({ busy, act, onFind }: { busy: string | null; act: Act; onF
           </Group>
         </View>
       ) : null}
+      <SafetySheet target={safety} onClose={() => setSafety(null)} />
     </View>
   );
 }
@@ -202,13 +213,14 @@ function FindTab({ busy, act, onInvite }: { busy: string | null; act: Act; onInv
 
   // People you may know: in your leagues/events, or tagged in rounds with you, and not already connected.
   const suggestions = useMemo(() => {
+    const blocked = new Set((data.blocked ?? []).map((p) => p.id));
     const mine = new Set(data.eventMembers.filter((m) => m.playerId === data.me.id && m.status === 'joined').map((m) => m.eventId));
     const ids = [
       ...data.eventMembers.filter((m) => mine.has(m.eventId) && m.status !== 'declined').map((m) => m.playerId),
       ...data.others.map((p) => p.id),
     ];
     return [...new Set(ids)]
-      .filter((id) => id !== data.me.id && !friendIds.has(id) && !outgoingIds.has(id) && !incomingIds.has(id))
+      .filter((id) => id !== data.me.id && !blocked.has(id) && !friendIds.has(id) && !outgoingIds.has(id) && !incomingIds.has(id))
       .map((id) => data.playerById(id))
       .filter((p): p is Player => !!p)
       .slice(0, 12);
@@ -297,6 +309,7 @@ function SmallButton({ label, onPress, busy, quiet }: { label: string; onPress: 
 
 const styles = themed(() => StyleSheet.create({
   section: { gap: space.md },
+  answers: { flexDirection: 'row', justifyContent: 'flex-end', gap: space.sm, paddingHorizontal: space.md, paddingBottom: space.md },
   sectionWide: { gap: space.xl },
   note: { ...type.caption, fontSize: 13, color: colors.inkMuted },
   error: { ...type.body, fontSize: 14, color: colors.danger },

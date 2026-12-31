@@ -6,6 +6,8 @@
 //   npm run db:reports -- resolve <id> fixed "Updated from the 2026 card"
 //   npm run db:reports -- resolve <id> confirmed|wont_fix|duplicate|open ["note"]
 //
+//   npm run db:reports -- players                       # reports about players and comments (see player-reports.mjs)
+//
 // Fix the data through the research pipeline (scripts/courses → npm run db:import-courses), then resolve the report.
 // Needs EXPO_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env (service role: runs only on your machine).
 import { createClient } from '@supabase/supabase-js';
@@ -78,4 +80,11 @@ async function list() {
   console.log(`\n${reports.length} report(s).`);
 }
 
-await (args[0] === 'resolve' ? resolve() : list());
+// Reports about players and comments live in ./player-reports.mjs (`npm run db:reports -- players`).
+if (args[0] === 'players') {
+  await (await import('./player-reports.mjs')).run(db, args.slice(1));
+} else {
+  await (args[0] === 'resolve' ? resolve() : list());
+  const { count } = await db.from('player_reports').select('id', { count: 'exact', head: true }).eq('status', 'open');
+  if (count) console.log(`\n${count} open player report(s): npm run db:reports -- players`);
+}

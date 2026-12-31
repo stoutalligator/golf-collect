@@ -105,7 +105,7 @@ export default function NewEvent() {
       });
       router.replace(`/event/${id}`);
     } catch (e) {
-      setError(e instanceof Error ? e.message : `Could not create the ${kind}.`);
+      setError(e instanceof Error ? e.message.replace(/^[^:]+: (?=That wording)/, '') : `Could not create the ${kind}.`);
       setBusy(false);
     }
   };

@@ -2,7 +2,7 @@ import { AppState } from 'react-native';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import { ACHIEVEMENTS, collectiblesForCourse, TIERS } from '@/data/config/game';
-import { LocalRepository, type AppSnapshot, type CourseReport, type PremiumStatus, type EventRoundChanges, type SyncStatus, type NewEvent, type NewEventRound, type ProfileChanges, type Repository } from '@/data/repository';
+import { LocalRepository, type AppSnapshot, type CourseReport, type PlayerReport, type PremiumStatus, type EventRoundChanges, type SyncStatus, type NewEvent, type NewEventRound, type ProfileChanges, type Repository } from '@/data/repository';
 import type { EventFormat } from '@/domain/competition';
 import type { SetAward } from '@/domain/awards';
 import { withOpenedCopies, type CardCount, type CardPackRecord, type CourseCard } from '@/domain/cards';
@@ -203,6 +203,9 @@ export interface AppData extends AppSnapshot {
   sendFriendRequest(playerId: string): Promise<void>;
   respondToRequest(playerId: string, accept: boolean): Promise<void>;
   removeFriend(playerId: string): Promise<void>;
+  blockPlayer(playerId: string): Promise<void>;
+  unblockPlayer(playerId: string): Promise<void>;
+  report(report: PlayerReport): Promise<void>;
   createEvent(input: NewEvent): Promise<string>;
   joinEvent(code: string): Promise<string>;
   respondToEvent(eventId: string, accept: boolean): Promise<void>;
@@ -221,7 +224,7 @@ const Ctx = createContext<AppData | null>(null);
 const NEARBY_COUNT = 25;
 
 const EMPTY: AppSnapshot = {
-  me: { id: 'me', name: '', initials: '', isMe: true }, friends: [], others: [], requests: { incoming: [], outgoing: [] },
+  me: { id: 'me', name: '', initials: '', isMe: true }, friends: [], others: [], requests: { incoming: [], outgoing: [] }, blocked: [],
   courseIndex: [], courses: [], simCourses: [], rounds: [], friendRounds: [], wishlist: [], social: { reactions: {}, comments: {} },
   events: [], eventMembers: [], eventRounds: [], eventMatches: [], sideMatches: [], sideGames: [],
 };
@@ -386,7 +389,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   // search results don't redo anyone's stats; a group refresh re-summarises only the rounds that changed.
   const {
     courses, simCourses, rounds: myRounds, friendRounds, me, friends, others,
-    events, eventMembers, eventRounds, eventMatches, sideMatches: sideMatchList, sideGames: sideGameList, social, courseIndex,
+    events, eventMembers, eventRounds, eventMatches, sideMatches: sideMatchList, sideGames: sideGameList, social, courseIndex, blocked,
   } = snap;
   const premiumEnded = snap.premiumStatus?.ended;
   const indexMap = useMemo(() => new Map(courseIndex.map((c) => [c.id, c])), [courseIndex]);
@@ -394,7 +397,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const core = useMemo(() => {
     const courseMap = new Map(courses.map((c) => [c.id, c]));
     const simMap = new Map(simCourses.map((c) => [c.id, c]));
-    const players = new Map([me, ...friends, ...others].map((p) => [p.id, p]));
+    const players = new Map([me, ...friends, ...others, ...(blocked ?? [])].map((p) => [p.id, p]));
     // A sim round is on a sim course or on a real course played on the simulator. 9-hole courses play as 18 virtual
     // holes when you go around twice (see domain/layout).
     const layoutFor = (r: Round): HoleLayout | undefined => (r.kind === 'sim' ? simMap.get(r.courseId) ?? playableOf(courseMap.get(r.courseId)) : playableOf(courseMap.get(r.courseId)));
@@ -653,7 +656,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       courseById: (id: string) => courseMap.get(id),
       simCourseById: (id: string) => simMap.get(id),
     };
-  }, [courses, simCourses, myRounds, friendRounds, me, friends, others, events, eventMembers, eventRounds, eventMatches, sideMatchList, sideGameList, premiumEnded, histories]);
+  }, [courses, simCourses, myRounds, friendRounds, me, friends, others, blocked, events, eventMembers, eventRounds, eventMatches, sideMatchList, sideGameList, premiumEnded, histories]);
 
   // The feed: completed rounds, newest first. What each round earned is worked out only when its post is shown.
   const feed = useMemo<FeedPost[]>(() => {
@@ -785,6 +788,10 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     sendFriendRequest: async (id) => { await repo!.sendFriendRequest(id); await reload(); },
     respondToRequest: async (id, accept) => { await repo!.respondToRequest(id, accept); await reload(); },
     removeFriend: async (id) => { await repo!.removeFriend(id); await reload(); },
+    // A full re-read: their rounds, comments and reactions change with it.
+    blockPlayer: async (id) => { await repo!.blockPlayer(id); await reload(true); },
+    unblockPlayer: async (id) => { await repo!.unblockPlayer(id); await reload(true); },
+    report: (r) => repo!.report(r),
     createEvent: async (input) => { const id = await repo!.createEvent(input); await reload(); return id; },
     joinEvent: async (code) => { const id = await repo!.joinEvent(code); await reload(); return id; },
     respondToEvent: async (id, accept) => { await repo!.respondToEvent(id, accept); await reload(); },

@@ -8,6 +8,7 @@ import { Avatar, joinableRound, ReactionBar } from '@/components/social';
 import { teamNumbers } from '@/domain/teams';
 import { DeleteRoundSheet, DiscardRoundSheet } from '@/components/round-actions';
 import { NameMark } from '@/components/premium';
+import { SafetySheet, type SafetyTarget } from '@/components/safety-sheet';
 import { Button, Empty, SheetScreen, StatStrip } from '@/components/ui';
 import { formatToPar, type HoleResult } from '@/domain/stats';
 import { roundOwner, type Hole, type Round } from '@/domain/types';
@@ -194,14 +195,20 @@ export default function Scorecard() {
 function Conversation({ round }: { round: Round }) {
   const data = useAppData();
   const [text, setText] = useState('');
+  const [error, setError] = useState<string>();
+  const [safety, setSafety] = useState<SafetyTarget | null>(null);
   const reactions = data.social.reactions[round.id] ?? [];
   const comments = data.social.comments[round.id] ?? [];
   const send = async () => {
     const t = text.trim();
     if (!t) return;
     setText('');
-    // Not sent: give the words back.
-    await data.addComment(round.id, t).catch(() => setText((now) => now || t));
+    setError(undefined);
+    // Not sent: give the words back, and say why.
+    await data.addComment(round.id, t).catch((e: Error) => {
+      setText((now) => now || t);
+      setError(/wording/.test(e.message) ? 'That wording isn’t allowed. Try something else.' : 'Couldn’t send that. Check your connection and try again.');
+    });
   };
   return (
     <View style={styles.convo}>
@@ -215,9 +222,16 @@ function Conversation({ round }: { round: Round }) {
               <Text style={styles.commentWho}>{p?.id === data.me.id ? 'You' : p?.name}</Text>
               <Text style={styles.commentText}>{c.text}</Text>
             </View>
+            {p && p.id !== data.me.id && !data.offline ? (
+              <Tap onPress={() => setSafety({ player: p, commentId: c.id })} haptic="tap" scaleTo={0.9} hitSlop={10} accessibilityRole="button" accessibilityLabel={`Report or block ${p.name}`} style={styles.commentMore}>
+                <Icon name="more" size={18} color={colors.inkMuted} />
+              </Tap>
+            ) : null}
           </View>
         );
       })}
+      {error ? <Text style={styles.commentError} accessibilityLiveRegion="polite">{error}</Text> : null}
+      <SafetySheet target={safety} onClose={() => setSafety(null)} />
       <View style={styles.composer}>
         <TextBox
           style={{ flex: 1 }}
@@ -326,6 +340,8 @@ const styles = themed(() => StyleSheet.create({
   convo: { gap: space.md, backgroundColor: colors.creamLight, borderRadius: radius.lg, padding: space.lg, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.rule },
   comment: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' },
   bubble: { flex: 1, backgroundColor: colors.cream, borderRadius: radius.md, paddingVertical: 8, paddingHorizontal: space.md },
+  commentMore: { padding: 4 },
+  commentError: { ...type.caption, color: colors.danger },
   commentWho: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.ink },
   commentText: { ...type.body, fontSize: 14, color: colors.ink },
   composer: { flexDirection: 'row', alignItems: 'center', gap: space.sm },

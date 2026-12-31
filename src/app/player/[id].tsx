@@ -1,10 +1,11 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { ProfileView } from '@/components/profile-view';
 import { Avatar } from '@/components/social';
-import { Card, Empty } from '@/components/ui';
+import { SafetySheet } from '@/components/safety-sheet';
+import { Button, Card, Empty, IconButton, SheetScreen } from '@/components/ui';
 import { Tap } from '@/components/motion';
 import { roundOwner } from '@/domain/types';
 import { oneDecimal, todayISO } from '@/lib/format';
@@ -21,11 +22,24 @@ export default function Player() {
   const pd = data.playerData(id);
   const { loadPlayer } = data;
   useEffect(() => { void loadPlayer(id); }, [id, loadPlayer]);
+  const [safety, setSafety] = useState(false);
+  const blocked = (data.blocked ?? []).find((p) => p.id === id);
+  if (blocked) {
+    return (
+      <SheetScreen title={blocked.name} back>
+        <Empty title="You’ve blocked this player" body="Unblock them in Settings to see their profile again." />
+        <Button variant="secondary" label="Blocked players" onPress={() => router.push('/blocked')} />
+      </SheetScreen>
+    );
+  }
   if (!pd) return <Empty title="Player not found" body="" />;
   return (
-    <ProfileView pd={pd}>
-      <HeadToHead them={pd} />
-    </ProfileView>
+    <>
+      <ProfileView pd={pd} headerRight={data.offline || pd.player.id === data.me.id ? null : <IconButton name="more" label="Report or block" onPress={() => setSafety(true)} />}>
+        <HeadToHead them={pd} />
+      </ProfileView>
+      <SafetySheet target={safety ? { player: pd.player } : null} onClose={() => setSafety(false)} />
+    </>
   );
 }
 

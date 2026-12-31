@@ -20,6 +20,8 @@ export interface AppSnapshot {
   /** People who appear on rounds you can see but aren't your friends (e.g. tagged by a friend). */
   others: Player[];
   requests: { incoming: Player[]; outgoing: Player[] };
+  /** Players you've blocked (Settings → Blocked players). */
+  blocked: Player[];
   /** Every course, lightweight (browse + search). */
   courseIndex: CourseSummary[];
   /** Full scorecards loaded so far: courses in visible rounds, your wishlist, and any opened on demand. */
@@ -169,6 +171,11 @@ export interface Repository {
   sendFriendRequest(playerId: string): Promise<void>;
   respondToRequest(playerId: string, accept: boolean): Promise<void>;
   removeFriend(playerId: string): Promise<void>;
+  /** End the friendship and stop the two of you finding or contacting each other. They aren't told. */
+  blockPlayer(playerId: string): Promise<void>;
+  unblockPlayer(playerId: string): Promise<void>;
+  /** Report a player (or one of their comments) for us to review. */
+  report(report: PlayerReport): Promise<void>;
   /** Returns the new event's id. */
   createEvent(input: NewEvent): Promise<string>;
   /** Join with a share code; returns the event id. */
@@ -193,6 +200,13 @@ export interface Repository {
   setAvatar(jpegBase64: string | null): Promise<void>;
   /** Offline demo only: restore the generated sample data. */
   resetToSample?(): Promise<void>;
+}
+
+export type ReportReason = 'name_photo' | 'harassment' | 'spam' | 'other';
+export interface PlayerReport {
+  playerId: string;
+  commentId?: string;
+  reason: ReportReason;
 }
 
 export interface ProfileChanges {
@@ -266,7 +280,7 @@ export class LocalRepository implements Repository {
     const s = await this.read();
     return {
       me: { ...ME, premium: true }, // the offline demo shows everything, Premium included
-      friends: FRIENDS, others: [], requests: { incoming: [], outgoing: [] },
+      friends: FRIENDS, others: [], requests: { incoming: [], outgoing: [] }, blocked: [],
       events: [], eventMembers: [], eventRounds: [], eventMatches: [], sideMatches: s.sideMatches ?? [], sideGames: s.sideGames ?? [],
       courseIndex: courses.map(summarizeCourse), courses, simCourses: [], rounds: s.rounds, friendRounds: s.friendRounds, wishlist: s.wishlist, social: s.social,
     };
@@ -346,6 +360,12 @@ export class LocalRepository implements Repository {
   async respondToRequest() {}
 
   async removeFriend() {}
+
+  async blockPlayer() {}
+
+  async unblockPlayer() {}
+
+  async report() {}
 
   private needsAccount(): never {
     throw new Error('Leagues and events need an account (this is the offline demo).');
