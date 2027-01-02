@@ -60,11 +60,14 @@ export function AvatarStack({ players, size = 22 }: { players: Player[]; size?: 
 const toParColor = (t: number) => (t <= -2 ? chart.eagle : t === -1 ? chart.birdie : t === 0 ? chart.par : t === 1 ? chart.bogey : chart.double);
 
 /** One block per hole, colored on the diverging to-par scale (gold under, gray par, slate over). */
-export function RoundStrip({ results, height = 10 }: { results: HoleResult[]; height?: number }) {
+export function RoundStrip({ results, height = 10, toPlay = 0 }: { results: HoleResult[]; height?: number; toPlay?: number }) {
   return (
     <View style={{ flexDirection: 'row', gap: 2 }} accessibilityLabel={`Hole by hole: ${results.map((r) => formatToPar(r.toPar)).join(', ')}`}>
       {results.map((r) => (
         <View key={r.hole.number} style={{ flex: 1, height, borderRadius: 2, backgroundColor: toParColor(r.toPar) }} />
+      ))}
+      {Array.from({ length: Math.max(0, toPlay) }, (_, i) => (
+        <View key={`to-play-${i}`} style={{ flex: 1, height, borderRadius: 2, borderWidth: 1, borderColor: colors.rule }} />
       ))}
     </View>
   );
@@ -189,6 +192,8 @@ export function FeedCard({ post }: { post: FeedPost }) {
   const isMe = owner.id === data.me.id;
   const open = () => router.push(`/round/${round.id}`);
   const nine = summary.holesPlanned === 9;
+  // Still being played: the same card, with how far they are instead of what they earned.
+  const live = round.status === 'active';
   const join = joinableRound(data, round);
   // Side match result for this player: "Won best ball with Mike" / "Halved best ball" (once it's settled).
   const side = data.sideMatchFor(round);
@@ -210,6 +215,7 @@ export function FeedCard({ post }: { post: FeedPost }) {
           </View>
           <Text style={styles.when} numberOfLines={1}>{formatDate(round.date)} · {course ? `${course.city}, ${course.state}` : 'Simulator'}</Text>
         </View>
+        {live ? <Text style={styles.liveTag}>LIVE</Text> : null}
         {round.kind === 'sim' ? <Text style={styles.simTag}>SIM</Text> : round.format === 'scramble' ? <Text style={styles.simTag}>SCRAMBLE</Text> : null}
       </Tap>
       {/* The course name, score and the rest of the card open the scorecard; each "with" player opens their profile
@@ -218,7 +224,7 @@ export function FeedCard({ post }: { post: FeedPost }) {
 
         <View style={styles.scoreRow}>
           <View style={{ flex: 1 }}>
-            <Tap onPress={open} scaleTo={0.985} accessibilityRole="button" accessibilityLabel={`${owner.name} shot ${summary.strokes} at ${courseName}`}>
+            <Tap onPress={open} scaleTo={0.985} accessibilityRole="button" accessibilityLabel={live ? `${owner.name} is playing ${courseName}, through ${summary.holesPlayed}` : `${owner.name} shot ${summary.strokes} at ${courseName}`}>
               <Text style={styles.course} numberOfLines={2}>{courseName}</Text>
             </Tap>
             {post.with.length ? (
@@ -234,12 +240,12 @@ export function FeedCard({ post }: { post: FeedPost }) {
             ) : null}
           </View>
           <Tap onPress={open} scaleTo={0.97} accessibilityRole="button" accessibilityLabel="Open scorecard">
-            <ScoreBox strokes={summary.strokes} toPar={summary.toPar} note={nine ? '· 9' : undefined} />
+            <ScoreBox strokes={summary.strokes} toPar={summary.toPar} note={live ? `thru ${summary.holesPlayed}` : nine ? '· 9' : undefined} />
           </Tap>
         </View>
         <Tap onPress={open} scaleTo={0.985} accessibilityRole="button" accessibilityLabel={`${owner.name} at ${courseName}: scorecard`} style={{ gap: space.md }}>
 
-        <RoundStrip results={summary.results} />
+        <RoundStrip results={summary.results} toPlay={live ? summary.holesPlanned - summary.holesPlayed : 0} />
 
         {sideChip ? (
           <View style={styles.sideChip}>
@@ -250,7 +256,7 @@ export function FeedCard({ post }: { post: FeedPost }) {
 
         {quickStats(summary).length ? <InlineStats items={quickStats(summary)} /> : null}
 
-        {earned.total > 0 && course ? (
+        {!live && earned.total > 0 && course ? (
           <View style={styles.earned}>
             <View style={{ flexDirection: 'row', gap: 2 }}>
               {earned.tier ? <Collectible courseId={course.id} kind="ball-marker" tier={earned.tier.tier} size={40} /> : null}
@@ -272,7 +278,7 @@ export function FeedCard({ post }: { post: FeedPost }) {
         </Tap>
       </View>
 
-      {join.tagged ? (
+      {join.tagged && !live ? (
         <Tap onPress={() => router.push(`/round/new?join=${round.id}`)} haptic="press" scaleTo={0.98} swish accessibilityRole="button" style={styles.joinTagged}>
           <Icon name="flag" size={16} color={colors.cream} />
           <Text style={styles.joinTaggedText}>You played this round? Add your scores</Text>
@@ -280,7 +286,7 @@ export function FeedCard({ post }: { post: FeedPost }) {
       ) : null}
       <View style={styles.rule} />
       <ReactionBar roundId={round.id} reactions={post.reactions} comments={post.comments.length} onComment={open} />
-      {!join.tagged && join.recent ? (
+      {!join.tagged && join.recent && !live ? (
         <Tap onPress={() => router.push(`/round/new?join=${round.id}`)} haptic="tap" scaleTo={0.97} accessibilityRole="button" accessibilityLabel={`Played with ${owner.name.split(' ')[0]}? Add your scores`} style={styles.joinLink}>
           <Icon name="plus" size={13} color={colors.fairway} />
           <Text style={styles.joinLinkText}>Played too? Add your scores</Text>
@@ -332,6 +338,7 @@ const styles = themed(() => StyleSheet.create({
   who: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.ink },
   when: { ...type.caption, color: colors.inkMuted },
   simTag: { ...type.label, fontSize: 9, color: colors.slate, borderWidth: 1, borderColor: colors.slate, borderRadius: 4, paddingHorizontal: 4, paddingVertical: 1 },
+  liveTag: { fontFamily: fonts.bodySemibold, fontSize: 9, letterSpacing: 0.8, color: colors.cream, backgroundColor: colors.fairway, borderRadius: 4, overflow: 'hidden', paddingHorizontal: 6, paddingVertical: 2 },
   scoreRow: { flexDirection: 'row', alignItems: 'flex-end', gap: space.md },
   course: { fontFamily: fonts.display, fontSize: 20, lineHeight: 25, color: colors.ink },
   withRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 6 },

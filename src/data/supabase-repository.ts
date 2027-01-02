@@ -20,7 +20,7 @@ import { prefetchCourseArt, setCourseArt, type CourseArtRow } from '@/art/remote
 import { prefetchHoleMaps, setHoleMaps, type HoleMapRow } from '@/data/hole-maps';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import type { AppSnapshot, CourseReport, EventRoundChanges, NewEvent, NewEventRound, PlayerReport, PremiumStatus, ProfileChanges, Repository, SyncNotice, SyncStatus } from './repository';
+import type { AppSnapshot, CourseReport, EventRoundChanges, NewEvent, NewEventRound, PlayerReport, PremiumStatus, ProfileChanges, Repository, SyncNotice, SyncStatus, FollowLevel } from './repository';
 import type { SideGame } from '@/domain/sideGames';
 import type { SideMatch } from '@/domain/sideMatch';
 import type { SetAward } from '@/domain/awards';
@@ -805,6 +805,10 @@ export class SupabaseRepository implements Repository {
       'group rounds',
     )) as RoundRow[];
     const fresh = rows.map(toRound);
+    // A round first seen this way (a friend who just teed off) needs its scorecard before it can be shown.
+    const before = SupabaseRepository.fullCourses.size;
+    await this.fetchCourses(fresh.map((r) => r.courseId));
+    if (SupabaseRepository.fullCourses.size !== before) this.patch({ courses: this.loadedCourses() });
     const merge = (list: Round[], mine: boolean) => {
       const byId = new Map(list.map((r) => [r.id, r]));
       for (const r of fresh) if ((r.ownerId === this.userId) === mine) byId.set(r.id, r);
@@ -816,13 +820,24 @@ export class SupabaseRepository implements Repository {
     const side = await this.loadSideMatches(groupKey);
     const sideMatches = [...snap.sideMatches.filter((x) => x.groupKey !== groupKey), ...side];
     const sideGames = [...snap.sideGames.filter((x) => x.groupKey !== groupKey), ...(await this.loadSideGames(groupKey))];
-    this.snap = { ...snap, rounds: merge(snap.rounds, true), friendRounds: merge(snap.friendRounds, false), sideMatches, sideGames };
+    this.snap = { ...(this.snap ?? snap), rounds: merge(snap.rounds, true), friendRounds: merge(snap.friendRounds, false), sideMatches, sideGames };
     this.reapplyOutbox();
     // Nothing new: hand back the same copy, so the whole app isn't redrawn every tick.
     const ids = new Set(fresh.map((r) => r.id));
     const group = (s: AppSnapshot) => JSON.stringify([s.rounds.filter((r) => ids.has(r.id)), s.friendRounds.filter((r) => ids.has(r.id)), s.sideMatches, s.sideGames]);
     if (group(this.snap!) === group(snap)) this.snap = snap;
     return this.snap!;
+  }
+
+  async roundFollow(roundId: string): Promise<FollowLevel | null> {
+    const row = (await this.must(this.db.from('round_follows').select('level').eq('round_id', roundId).eq('profile_id', this.userId).maybeSingle(), 'round alerts')) as { level: FollowLevel } | null;
+    return row?.level ?? null;
+  }
+
+  async setRoundFollow(roundId: string, level: FollowLevel | null) {
+    await this.must(level
+      ? this.db.from('round_follows').upsert({ round_id: roundId, profile_id: this.userId, level })
+      : this.db.from('round_follows').delete().eq('round_id', roundId).eq('profile_id', this.userId), 'round alerts');
   }
 
   /** Side matches you can see (or one group's). Tolerant: no table yet (migration not applied) = none. */

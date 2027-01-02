@@ -19,6 +19,7 @@ import { colors, fonts, radius, shadow, space, themed, type } from '@/theme';
 import { EarnedThisRound } from '@/components/earned-this-round';
 import { Tap } from '@/components/motion';
 import { SyncNotices } from '@/components/sync-notices';
+import { HoleAlerts, useLiveRefresh } from '@/components/live-rounds';
 import { SideGameResultBlock } from '@/components/side-games/result';
 import { SideMatchCard } from '@/components/side-match';
 import { ScoreMark } from '@/components/score-mark';
@@ -30,8 +31,10 @@ export default function Scorecard() {
   const round = data.roundById(id);
   const summary = round ? data.summaries.get(round.id) : undefined;
   const layout = round ? data.layoutFor(round) : undefined;
+  // A friend's round in progress keeps itself up to date; one this phone hasn't seen yet (a "teed off" alert) is fetched.
+  const looking = useLiveRefresh(id, round);
   if (!round || !summary || !layout) {
-    return <SheetScreen title="Scorecard" back><Empty title="Round not found" body="It may have been deleted." /></SheetScreen>;
+    return <SheetScreen title="Scorecard" back><Empty title={looking ? 'Loading round…' : 'Round not found'} body={looking ? 'One moment.' : 'It may have been deleted.'} /></SheetScreen>;
   }
 
   const name = data.roundCourseName(round);
@@ -91,6 +94,7 @@ export default function Scorecard() {
           <Icon name="chevron-right" size={16} color={colors.inkMuted} />
         </Tap>
       ) : null}
+      <HoleAlerts round={round} />
       {round.eventRoundId ? <EventChip eventRoundId={round.eventRoundId} /> : null}
       {join.ok && round.status === 'complete' ? (
         <Button
@@ -174,7 +178,7 @@ export default function Scorecard() {
         <Text style={styles.note}>Stats use the {summary.putts.entered} {summary.putts.entered === 1 ? 'hole' : 'holes'} where they were entered ({oneDecimal(summary.putts.total / summary.putts.entered)} putts/hole).</Text>
       ) : null}
 
-      {round.status === 'complete' ? <Conversation round={round} /> : null}
+      <Conversation round={round} />
 
       {isMine || (round.status === 'active' && round.scoredBy === data.me.id) ? (
         <Tap haptic="tap" scaleTo={0.95} onPress={() => setConfirmDelete(true)} accessibilityRole="button" style={styles.delete}>
@@ -191,7 +195,7 @@ export default function Scorecard() {
   );
 }
 
-/** Reactions and comments on a completed round. */
+/** Reactions and comments on a round, finished or in progress. */
 function Conversation({ round }: { round: Round }) {
   const data = useAppData();
   const [text, setText] = useState('');

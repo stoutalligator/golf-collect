@@ -14,6 +14,9 @@ import type { CardCount, CardPackRecord, CourseCard } from '@/domain/cards';
 import type { ShowcaseItem } from '@/domain/showcase';
 
 /** Everything the app reads. `SupabaseRepository` (signed in) and `LocalRepository` (offline demo) both produce it. */
+/** Hole alerts on a friend's round: birdies or better and doubles or worse, or every hole. */
+export type FollowLevel = 'big' | 'all';
+
 export interface AppSnapshot {
   me: Player;
   friends: Player[];
@@ -135,6 +138,10 @@ export interface Repository {
   deleteRound(id: string): Promise<void>;
   /** Refetch just the rounds in one group (live scores while playing), merged into the snapshot. */
   refreshGroup(groupKey: string): Promise<AppSnapshot>;
+  /** Which hole alerts you asked for on a friend's round in progress (null = none). */
+  roundFollow(roundId: string): Promise<FollowLevel | null>;
+  /** Ask for, change or (null) stop hole alerts on a friend's round. */
+  setRoundFollow(roundId: string, level: FollowLevel | null): Promise<void>;
   /** Ask the server which trading cards your finished rounds have earned; returns all your cards afterwards (throws when offline). */
   claimCards(): Promise<{ cards: CourseCard[]; packs: CardPackRecord[]; awards: SetAward[] }>;
   /** Opened trading cards by id that you're allowed to see: friends' cards they've put in their showcase (and your own). */
@@ -372,6 +379,13 @@ export class LocalRepository implements Repository {
   }
 
   async refreshGroup() { return this.load(); }
+
+  // Nothing pushes in the offline demo; the choice is just remembered while the app is open.
+  private follows = new Map<string, FollowLevel>();
+  async roundFollow(roundId: string) { return this.follows.get(roundId) ?? null; }
+  async setRoundFollow(roundId: string, level: FollowLevel | null) {
+    if (level) this.follows.set(roundId, level); else this.follows.delete(roundId);
+  }
 
   // Trading cards need an account (the draw is made on the server).
   async claimCards() { return { cards: [], packs: [], awards: [] }; }

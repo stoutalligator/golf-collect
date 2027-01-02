@@ -11,6 +11,7 @@ import { Icon } from '@/components/icons';
 import { Animated, enterItem, Tap } from '@/components/motion';
 import { DiscardRoundSheet } from '@/components/round-actions';
 import { SyncNotices } from '@/components/sync-notices';
+import { useLiveFeed } from '@/components/live-rounds';
 import { welcomeSeen } from '@/lib/welcome';
 import { Avatar, FeedCard } from '@/components/social';
 import { roundOwner } from '@/domain/types';
@@ -80,6 +81,7 @@ export default function Home() {
   const nextMine = nextEvent ? myEventRound(data, nextEvent.round.id) : undefined;
 
   const posts = data.feed.filter((p) => (filter === 'all' ? true : filter === 'me' ? p.owner.id === data.me.id : p.owner.id !== data.me.id));
+  useLiveFeed(data.feed);
 
   return (
     <View style={styles.root}>

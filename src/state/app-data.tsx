@@ -2,7 +2,7 @@ import { AppState } from 'react-native';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import { ACHIEVEMENTS, collectiblesForCourse, TIERS } from '@/data/config/game';
-import { LocalRepository, type AppSnapshot, type CourseReport, type PlayerReport, type PremiumStatus, type EventRoundChanges, type SyncStatus, type NewEvent, type NewEventRound, type ProfileChanges, type Repository } from '@/data/repository';
+import { LocalRepository, type AppSnapshot, type CourseReport, type PlayerReport, type PremiumStatus, type EventRoundChanges, type SyncStatus, type NewEvent, type NewEventRound, type ProfileChanges, type Repository, type FollowLevel } from '@/data/repository';
 import type { EventFormat } from '@/domain/competition';
 import type { SetAward } from '@/domain/awards';
 import { withOpenedCopies, type CardCount, type CardPackRecord, type CourseCard } from '@/domain/cards';
@@ -16,6 +16,7 @@ import { courseHandicap, seasonOver, strokesPerHole } from '@/domain/competition
 import { SIDE_MATCH_ALLOWANCE, sideMatchLine, sideMatchResult, sideMatchWinner, sideTeamOf, type SideCard, type SideMatch, type SideResult } from '@/domain/sideMatch';
 import { sideGameResult, strokesOffLow, type SideGame, type SideGameResult } from '@/domain/sideGames';
 import { todayISO } from '@/lib/format';
+import { isLive } from '@/domain/live';
 import { buildEventView, type EventData } from '@/state/event-view';
 import { courseCollection, type CourseCollection, type ItemState } from '@/domain/collection';
 import { careerStats, summarizeRound, type CareerStats, type HoleLayout, type RoundSummary } from '@/domain/stats';
@@ -199,6 +200,8 @@ export interface AppData extends AppSnapshot {
   refresh(): Promise<void>;
   /** Refetch one group's rounds (live scores on the play screen). */
   refreshGroup(groupKey: string): Promise<void>;
+  roundFollow(roundId: string): Promise<FollowLevel | null>;
+  setRoundFollow(roundId: string, level: FollowLevel | null): Promise<void>;
   searchPlayers(query: string): Promise<Player[]>;
   sendFriendRequest(playerId: string): Promise<void>;
   respondToRequest(playerId: string, accept: boolean): Promise<void>;
@@ -658,16 +661,18 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     };
   }, [courses, simCourses, myRounds, friendRounds, me, friends, others, blocked, events, eventMembers, eventRounds, eventMatches, sideMatchList, sideGameList, premiumEnded, histories]);
 
-  // The feed: completed rounds, newest first. What each round earned is worked out only when its post is shown.
+  // The feed: friends' rounds being played right now, then completed rounds, newest first. What each round earned is
+  // worked out only when its post is shown.
   const feed = useMemo<FeedPost[]>(() => {
     const { allRounds, players, summaries, roundGroup, earnedInRound } = core;
     return allRounds
-      .filter((r) => r.status === 'complete')
-      .sort(byNewest)
+      .filter((r) => r.status === 'complete' || (roundOwner(r) !== me.id && r.scoredBy !== me.id && isLive(r, todayISO())))
+      .sort((a, b) => Number(b.status === 'active') - Number(a.status === 'active') || byNewest(a, b))
       .flatMap((round) => {
         const owner = players.get(roundOwner(round));
         const summary = summaries.get(round.id);
-        if (!owner || !summary) return [];
+        // A live round shows once its first score is in.
+        if (!owner || !summary || (round.status === 'active' && !summary.holesPlayed)) return [];
         let earned: RoundEarnings | undefined;
         return [{
           round,
@@ -683,7 +688,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
           comments: social.comments[round.id] ?? [],
         }];
       });
-  }, [core, social]);
+  }, [core, social, me.id]);
 
   const derived = useMemo(() => {
     const { allRounds: _allRounds, players: _players, courseMap, simMap, ...pub } = core;
@@ -779,6 +784,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         // Live scores are best effort; the next tick tries again.
       }
     },
+    roundFollow: async (id) => (repo ? repo.roundFollow(id) : null),
+    setRoundFollow: async (id, level) => { await repo?.setRoundFollow(id, level); },
     setSideMatch: async (sm) => { await repo!.setSideMatch(sm); await reload(); },
     removeSideMatch: async (key) => { await repo!.removeSideMatch(key); await reload(); },
     setSideGame: async (sg) => { await repo!.setSideGame(sg); await reload(); },

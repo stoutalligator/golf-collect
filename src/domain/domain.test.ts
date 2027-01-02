@@ -299,11 +299,11 @@ describe('achievements', () => {
     expect(tierLine(one)).toBe('2 / 10 to Bronze');
   });
 
-  it('the set: 45 badges with unique ids, ten counts, none locked behind Premium', () => {
-    expect(ACHIEVEMENTS).toHaveLength(45);
-    expect(new Set(ACHIEVEMENTS.map((a) => a.id)).size).toBe(45);
-    expect(ACHIEVEMENTS.filter((a) => a.tiers)).toHaveLength(10);
-    expect(ACHIEVEMENTS.filter((a) => a.repeat)).toHaveLength(17);
+  it('the set: 51 badges with unique ids, twelve counts, none locked behind Premium', () => {
+    expect(ACHIEVEMENTS).toHaveLength(51);
+    expect(new Set(ACHIEVEMENTS.map((a) => a.id)).size).toBe(51);
+    expect(ACHIEVEMENTS.filter((a) => a.tiers)).toHaveLength(12);
+    expect(ACHIEVEMENTS.filter((a) => a.repeat)).toHaveLength(20);
     expect(ACHIEVEMENTS.filter((a) => a.secret)).toHaveLength(10);
     expect(ACHIEVEMENTS.some((a) => 'premium' in a)).toBe(false);
   });
