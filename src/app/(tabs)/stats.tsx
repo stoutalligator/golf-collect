@@ -36,7 +36,7 @@ export default function Stats() {
       <Chips
         value={view}
         onChange={setView}
-        options={[{ value: 'overview', label: 'Overview' }, { value: 'rounds', label: 'Rounds' }, { value: 'sim', label: 'Sim' }]}
+        options={[{ value: 'overview', label: 'Stats' }, { value: 'sim', label: 'Sim Stats' }, { value: 'rounds', label: 'Rounds' }]}
       />
       {view === 'rounds' ? (
         <RoundsList courseId={params.courseId} />
@@ -360,7 +360,9 @@ function Delta({ value }: { value: number }) {
 function RoundsList({ courseId }: { courseId?: string }) {
   const data = useAppData();
   const course = courseId ? data.courseById(courseId) : undefined;
-  const rounds = data.roundsByDate.filter((r) => !course || (r.kind === 'course' && r.courseId === course.id));
+  const [kind, setKind] = useState<'all' | 'course' | 'sim'>('all');
+  // A course filter is already real-course rounds only, so the kind filter is hidden with it.
+  const rounds = data.roundsByDate.filter((r) => (course ? r.kind === 'course' && r.courseId === course.id : kind === 'all' || r.kind === kind));
   return (
     <>
       {course ? (
@@ -368,9 +370,16 @@ function RoundsList({ courseId }: { courseId?: string }) {
           <Text style={styles.filterText} numberOfLines={1}>{course.name}</Text>
           <Icon name="x" size={14} color={colors.cream} />
         </Tap>
-      ) : null}
+      ) : (
+        <Chips
+          variant="soft"
+          value={kind}
+          onChange={setKind}
+          options={[{ value: 'all', label: 'All' }, { value: 'course', label: 'Course' }, { value: 'sim', label: 'Sim' }]}
+        />
+      )}
       {rounds.length === 0 ? (
-        <Empty title="No rounds" body="Tap + to log a round." />
+        <Empty title={!course && kind === 'sim' ? 'No sim rounds yet' : 'No rounds'} body="Tap + to log a round." />
       ) : (
         <Animated.View entering={enterItem(0)}>
           <Group inset={space.md}>
